@@ -153,7 +153,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Where does Cogwork keep the switch of SP-SC-22, the on or off value of a host and the picked login: in the Settings file as settings, or with the credentials?\nThey are settings for the machine. The two of a host have the host in the key (for example `sourceControl.hosts.<host>.enabled`, `sourceControl.hosts.<host>.login`). The token is in the Credential store.",
-    "reason": "ADR 0062: a secret is not a setting, and these three are not secrets. Each has a default and a reset.",
+    "reason": "ADR 0062: a secret is not a setting, and these three are not secrets. Each has a default and a reset. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"

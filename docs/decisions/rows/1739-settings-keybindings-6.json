@@ -141,7 +141,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "**A warning before a draft is lost:** on leaving the page, and on a menu action of a row that has a draft. Escape discards the full draft of a row: the key and the \"When\". No more control, and no warning. A Project change does not lose a draft, because it does not make the page again (SP-KB-202).",
+    "words": "**No warning before a draft is lost,** on leaving the page or on a menu action of a row that has a draft. Escape discards the full draft of a row: the key and the \"When\". No more control. A Project change does not lose a draft, because it does not make the page again (SP-KB-202).",
     "reason": "Cogwork\nThe prototype drops each draft with no question.\nChange (2026-12-18): t3code has no control. The gap was that Escape kept a \"When\" draft that nothing could discard.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md",

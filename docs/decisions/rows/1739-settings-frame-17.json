@@ -1,0 +1,17 @@
+[
+  {
+    "id": "SP-FR-263",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The `settings` Tool is a second writer. An agent in a thread with Full access can set and reset a setting for the machine or for one Project, and can change the Keybinding rules. An agent can also edit a Settings file. Each of these changes must show in the open Settings page at once, the same as a change by hand (SP-FR-207): the value of the row, the reset button, the banner. A control with a draft follows SP-FR-208.",
+    "reason": "The prototype has one writer: the page. | ADR 0062, \"The Tool for the agent\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

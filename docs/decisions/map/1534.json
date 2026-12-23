@@ -1,0 +1,39 @@
+[
+  {
+    "ticket": 1534,
+    "read": "0337276b",
+    "statements": 16,
+    "items": [
+      {
+        "words": "The npm package of the candidate is `electron-debug-mcp`. The npm package `electron-mcp-server` is a",
+        "rows": [],
+        "none": "no-statement: MC-01: Cogwork does not add `electron-debug-mcp`. `apps/desktop/AGENTS.md` names the tool and its repository, and says that it is rejected."
+      },
+      {
+        "words": "`click_ax` of `electron-debug-mcp` clicks the first best match and reports a success when a name mat",
+        "rows": [],
+        "none": "no-statement: MC-01: Cogwork does not add `electron-debug-mcp`, so no agent calls `click_ax`."
+      },
+      {
+        "words": "The tool list of `electron-debug-mcp` has `attach_by_pid`, `get_clipboard`, `set_clipboard`, `evalua",
+        "rows": [],
+        "none": "no-statement: MC-01: Cogwork does not add `electron-debug-mcp`."
+      },
+      {
+        "words": "The `chrome-devtools-mcp` package has a command line program, `chrome-devtools`, with one command fo",
+        "rows": [],
+        "none": "no-statement: MC-01 and `.mcp.json` use the MCP server of the package. Nothing uses the command line program."
+      },
+      {
+        "words": "`chrome-devtools-mcp`: `take_screenshot` refused a `filePath` outside the roots that the client gave",
+        "rows": [],
+        "none": "agents-doc: `apps/desktop/AGENTS.md`: \"When `take_screenshot` refuses a `filePath`, use the OS temp folder (`$TMPDIR`; on macOS, `/tmp` is a different folder). The server permits only the roots that the harness gives it.\""
+      },
+      {
+        "words": "the guide gives the cure for the second (`includeSnapshot: true`)",
+        "rows": [],
+        "none": "agents-doc: `apps/desktop/AGENTS.md`: \"Set `includeSnapshot: true` on `click`, `fill`, and `hover`: the answer holds the next snapshot\"."
+      }
+    ]
+  }
+]

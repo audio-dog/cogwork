@@ -216,6 +216,21 @@ describe("the printed view of a build ticket", () => {
     expect(printTicketBody(listed, "Serves: TH-30\n")).toContain("    - **R-01** (rule,");
   });
 
+  it("prints into a ticket for a part of a feature the rules of the feature and the rows that its lines cite", () => {
+    const listed = indexRows(rowsWith({ ...renameFeature, bears: [...renameFeature.bears, uiRule.id] }));
+    const printed = printTicketBody(listed, "Serves: TH-27.1\n");
+
+    expect(printed).toContain("- **R-01** (rule,");
+    expect(printed).toContain("- Rows that the lines of this ticket cite\n  - **LP-44** (prototype item");
+    expect(printTicketBody(listed, "Serves: TH-27.1, LP-44\n")).not.toContain("Rows that the lines");
+  });
+
+  it("does not give a ticket for a journey the proof of the features of the journey", () => {
+    expect(printTicketBody(index, "Serves: JO-01\n")).toContain(
+      "- A Scenario has the row as a tag or as a step: JO-01\n",
+    );
+  });
+
   it("follows the `Serves:` line when the line changes", () => {
     const printed = printTicketBody(index, body);
     const after = printTicketBody(index, printed.replace("Serves: TH-27", "Serves: AU-03"));

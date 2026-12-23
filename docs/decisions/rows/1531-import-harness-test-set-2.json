@@ -1,0 +1,174 @@
+[
+  {
+    "id": "HT-401",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-4-01: The agent asks for an approval in a turn. During the wait: the turn is open, the process is alive, the action is not done, and the log has the request event. After Approve: the action is done, and the log has the answer event. Each of the three Harnesses has the approval request, so no Harness runs an absent form. System: shared. Capability that the case proves: Approval request (HC-6). Features: AQ-01. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 4`, `HI-mod 7`, `t3code tool_call_read_only_on_request`.",
+    "reason": "CU-04 and FK-13 (2026-12-21) changed the cell of Cursor: the list of 2026-12-18 said that Cursor has no approval request in the first build. Now it has one, through `local.onToolApproval` of `@cursor/sdk`. The case ran on Cursor with `@cursor/sdk` 1.6.1 and `touch ht4.txt`: the turn waited, and the command ran only after Approve. FK-20 (2026-12-21): in a replay the fake makes no file. The case reads \"the action is done\" from the tool result of the Harness in the two modes, and it looks for the file only on the real Harness.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-402",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-4-02: The person declines an approval request. The action is not done, and the Harness gets the decline. System: shared. Capability that the case proves: Approval request (HC-6). Features: AQ-01. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 5`, `t3code tool_call_denied_write`.",
+    "reason": "CU-04 and FK-13 (2026-12-21) changed the cell of Cursor: the list of 2026-12-18 said that Cursor has no approval request in the first build. Now it has one, through `local.onToolApproval` of `@cursor/sdk`. A decline on Cursor did not run. FK-20 (2026-12-21): in a replay the fake makes no file. The case reads \"the action is done\" from the tool result of the Harness in the two modes, and it looks for the file only on the real Harness. The cell of Claude Code comes from the facts of #1526 (a decline), not from a list of prototype cases.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-403",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-4-03: The person answers \"Always allow this session\". The same command comes again in a later turn. In the same process the Harness does not ask again. After a new process the Harness asks again, because the answer ends with the process (HI-42, PO-01). System: shared. Capability that the case proves: Approve for the session (HC-9). Features: AQ-01. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 13`, `HI-mod 12`.",
+    "reason": "CU-04 and FK-13 (2026-12-21) changed the cell of Cursor: the list of 2026-12-18 said that Cursor has no approval request in the first build. Now it has one, through `local.onToolApproval` of `@cursor/sdk`, and AQ-01 gives it the answer \"Always allow this session\". That answer did not run on Cursor. After a new process: Codex asked again (ran). Not verified on Claude Code: a result note of the prototype calls the case \"'Always allow' survives restart (Claude)\", and that does not agree with PO-01.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-404",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-4-04: The agent sends two questions in one request. One wait has the two questions, and the two answers reach the agent. System: shared. Capability that the case proves: Agent question (HC-10). Features: AQ-04. State on the real Harness, from the prototypes: Claude Code: not run; Codex: ran and passed; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 8`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-405",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-4-05: The agent asks a question with the tool of the Harness. One wait shows the question and its options. The answer reaches the Harness. System: shared. Capability that the case proves: Agent question (HC-10). Features: AQ-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: the case does not apply. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 6`, `Codex 7`, `t3code plan_questions`.",
+    "reason": "The cell of Claude Code comes from the facts of #1526 (a question through `canUseTool`). `Codex 6` ran with the feature `default_mode_request_user_input`, and HI-48 keeps that feature off. `Codex 7` ran in plan mode. On Cursor the question comes through the Tool `ask-person`, which is HT-4-06.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-406",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-4-06: The agent calls the question Tool of Cogwork (`ask-person`). The request shows. The person answers after 330 seconds, and the answer reaches the agent in the same turn. Claude Code has no `ask-person` (HI-48), so its form is: a Cogwork Tool that waits 330 seconds completes, with the time key `timeout` in the entry (EN-22). System: shared. Capability that the case proves: Agent question (HC-10). Features: AQ-04, MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-51`, `CT-52`, `HI-mod 9`.",
+    "reason": "A replay does not need 330 seconds; the real CLI does. On Claude Code the case ran with a probe Tool.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-407",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-4-07: A Subagent in the background asks for an approval when no turn runs. The activity is *waiting for a person*. The answer reaches the Subagent. System: shared. Capability that the case proves: Request with no turn running (HC-11). Features: AQ-01, AQ-03. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: the case does not apply. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-50`, `HI-mod 8`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-408",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-4-08: An approval request comes when no live turn can show it. The adapter answers `decline` at once, and the action is not done. System: shared. Capability that the case proves: Approval request (HC-6). Features: AQ-01 (doubtful: the nearest feature). State on the real Harness, from the prototypes: Claude Code: not run; Codex: ran and passed; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 18`.",
+    "reason": "The case comes from `chat()` with no live turn. In the rework each turn is live, so the case may not exist.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-409",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-4-09: A Subagent, or a Subagent of a Subagent, asks for an approval during a turn. The request shows in the parent thread with its origin, and the answer reaches the Subagent. System: shared. Capability that the case proves: Approval request (HC-6). Features: AQ-03. State on the real Harness, from the prototypes: Claude Code: not run (doubtful: the sources do not say if the Harness has this behaviour); Codex: not run; Cursor: not run (doubtful: the sources do not say if the Harness has this behaviour). The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code subagent_v2_approval`, `t3code subagent_v2_nested_approval`.",
+    "reason": "CU-04 and FK-13 (2026-12-21) changed the cell of Cursor: the list of 2026-12-18 said that Cursor has no approval request in the first build. Now it has one, through `local.onToolApproval` of `@cursor/sdk`. The list said that the case does not apply to Cursor. A Subagent of Cursor runs in the turn of its parent (BG-23). Not verified: if its action reaches `local.onToolApproval`. AQ-03 names Codex. Claude Code has no t3code recording for it; HT-4-07 ran its request with no turn running.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-410",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-4-10: The Permission mode of the thread decides if a command or an edit causes an approval request. Claude Code: Supervised (`default`), Auto-accept edits (`acceptEdits`) and Auto (`auto`) ask through `canUseTool`; in Full access (`bypassPermissions`) an ask rule of the person still asks. Codex: `untrusted` (Supervised) asks for each command that no exec policy rule allows, `echo` included; `on-request` with `workspaceWrite` runs a command in the sandbox with no prompt, and an install, a `gh` call or a commit fails first and then asks. Cursor: with the callback `local.onToolApproval` the SDK asks; with no callback, which is Full access, it asks for nothing. The build confirms each value on the installed versions. Forms that t3code records: a read in a read-only sandbox, a write in the working folder with no request, a write with the granular policy, and a write in Auto on Claude Code. System: shared. Capability that the case proves: Approval request in each Permission mode (HC-7). Features: MO-05, AQ-01. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code tool_call_read_only`, `t3code tool_call_workspace_never`, `t3code tool_call_restricted_granular`, `t3code claude_auto_mode`.",
+    "reason": "CU-04 and FK-13 (2026-12-21) changed the cell of Cursor: the list of 2026-12-18 said that Cursor has no approval request in the first build. Now it has one, through `local.onToolApproval` of `@cursor/sdk`. The list said for Cursor \"the sandbox blocks, and no request comes\". Not verified on Cursor: which action asks in Supervised, in Auto-accept edits and in Auto. The facts of Claude Code and Codex are from #1526 (read in source). One case for the forms of each Permission mode. The build can split it by mode. No prototype ran a form.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599513831",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-501",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-01: The agent starts a command in the background and ends its turn. The list has one `command` item. The activity is *idle* (no mark). The process stays. An event between turns goes to the log with a cursor. In a replay the case needs a hold: it calls `mark(\"the-command-still-runs\")` after its checks, and the fake stops at that entry of the Recording until the case reaches the same call. System: shared. Capability that the case proves: Background work: command (HC-23). Features: SA-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed, only with the patched `@cursor/sdk`. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-01`, `Codex 19`, `HI-mod 4`, `t3code claude_background_task_after_root`.",
+    "reason": "FK-02 and FK-03 (2026-12-21) added the hold: a replay does not wait for the times, so without it the state \"the turn ended and the command runs\" is too short, and the case failed on each Harness after 90 seconds. FK-16: on Cursor it ran with the three edits of the patch (BG-01) in memory. FK-25: on Codex the driver of the prototype also listed a command in the foreground, so the list alone does not prove that the command is in the background.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-502",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-02: A Subagent runs in the background after the turn of its parent. The activity is *working* with no mark. The status of the session is `idle`. System: shared. Capability that the case proves: Background work: Subagent (HC-24). Features: SA-01, SA-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: the case does not apply. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-02`, `t3code claude_background_subagent_after_root`, `t3code claude_background_subagent_lifecycle`.",
+    "reason": "On Cursor a Subagent runs in the turn of its parent, so no background Subagent occurs (BG-23). The t3code scenario `claude_background_subagent_lifecycle` also stops one Subagent and sends a message to a second one.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-503",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-03: A Monitor reports two times while it runs. Each report starts a wake turn, and the item stays in the list. System: shared. Capability that the case proves: Background work: Monitor (HC-25). Features: SA-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: the case does not apply; Cursor: the case does not apply. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-03`, `t3code claude_background_monitor_wake`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-504",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-04: The second source of the Harness has the same ids as the list of background work. The second source is, on Claude Code, `background_tasks_changed` (the full set); on Codex, `thread/backgroundTerminals/list` (experimental); on Cursor, the shells that the patch of `@cursor/sdk` keeps. System: shared. Capability that the case proves: Background work: command (HC-23). Features: SA-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed, only with the patched `@cursor/sdk`. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-04`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-process.md"
+    ],
+    "proof": "harness-case"
+  }
+]

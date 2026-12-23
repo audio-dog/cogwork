@@ -19,7 +19,7 @@
     "ticket": 1755,
     "kind": "decision",
     "system": "shared",
-    "words": "One state of a Run has three sets of words: the card (LP-59: \"Approval\", \"Input\", \"Working\", \"Done\"), the row in Runs and in Needs you (WR-50 to WR-56: \"Needs approval\", \"Needs input\", \"Running\", \"Finished\"), and the banner (WR-62: \"Needs you\", \"Running\", \"Completed\"). Which words does the build use? One table of words, with two lengths: [the status of a Run, as the build makes it](https://github.com/audio-dog/cogwork/blob/prototype/1755-workflows-runs-layout/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md#8-the-status-of-a-run-as-the-build-makes-it). Each list row (the card, the row in Runs, the row in Needs you) uses the short word. The banner uses the long word. The banner state \"Needs you\" goes. Two states get a word: \"Plan\" and \"Not done\". The groups of Runs are \"Needs you\", \"Working\", \"Queued\", \"Finished\".",
+    "words": "One state of a Run has three sets of words: the card (LP-59: \"Approval\", \"Input\", \"Working\", \"Done\"), the row in Runs and in Needs you (WR-50 to WR-56: \"Needs approval\", \"Needs input\", \"Running\", \"Finished\"), and the banner (WR-62: \"Needs you\", \"Running\", \"Completed\"). Which words does the build use? One table of words, with two lengths: [the status of a Run, as the build makes it](https://github.com/audio-dog/cogwork/blob/prototype/1755-workflows-runs-layout/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md#8-the-status-of-a-run-as-the-build-makes-it). Each list row (the card, the row in Runs, the row in Needs you) uses the short word. The banner uses the long word. The banner state \"Needs you\" goes. Two states get a word: \"Plan\" and \"Not done\". The groups of Runs are \"Needs you\", \"Working\", \"Queued\", \"Finished\", in this order. The status of a Run: the first rule that matches gives it. Each rule gives the group in Runs, the short word, the long word, the icon (Remix) and the colour. (1) A person stopped the Run, it ended as cancelled (CM-03, WM-41): \"Needs you\" while it is a Park, then \"Finished\"; \"Stopped\"; \"Stopped\"; `RiStopCircleLine`; warning. (2) The Run ended as failed (WM-41): \"Needs you\" while it is a Park, then \"Finished\"; \"Failed\"; \"Failed\"; `RiErrorWarningLine`; destructive. (3) The Run ended as not done, the agent gave a failed result (WM-41): \"Needs you\" while it is a Park, then \"Finished\"; \"Not done\"; \"Not done\"; `RiCloseCircleLine`; warning. (4) The agent waits for an approval: \"Needs you\"; \"Approval\"; \"Needs approval\"; `RiShieldKeyholeLine`; warning. (5) The agent waits for an answer: \"Needs you\"; \"Input\"; \"Needs input\"; `RiQuestionLine`; info. (6) A plan waits for the person (WM-06): \"Needs you\"; \"Plan\"; \"Plan ready\"; `RiFileListLine`; warning. (7) The Work item waits in the queue for the Workflow (WM-55): \"Queued\"; \"Queued\" with the reason of the wait (NW-22); no banner; `RiTimeLine`; muted. (8) The Run ended as done (WM-41): \"Finished\"; \"Done\"; \"Done\"; `RiCheckboxCircleLine`; success. (9) Each other case, the Run is active and does not wait for the person: \"Working\"; \"Working\" with the time; \"Working\"; `RiLoader2Line`; info. A Run whose turn ended while background work continues shows \"Waiting\" with the time, as the card does (LP-60), and is in the group \"Working\" [I]. The icons and the colours of rules 3 and 6 are an agent decision.",
     "reason": "The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
@@ -35,7 +35,7 @@
     "kind": "decision",
     "system": "afk",
     "words": "A Run can have more than one thread (CM-01, AU-05). Which thread does the row of a Run open, and does each thread of a Run have a card in All? The row of a Run opens the first thread of the Run: the thread that got the Work context (WM-40). A thread that the agent started in the Run has no row and no card. It is in the Subagents tab of the right panel of the first thread (LP-151), as for a chat thread.",
-    "reason": "CM-12: such a thread is a Subagent thread of the Run. t3code leaves a subagent thread out of its lists and its search [S].",
+    "reason": "CM-12: such a thread is a Subagent thread of the Run. t3code leaves a subagent thread out of its lists and its search [S]. Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
@@ -50,7 +50,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Does the search field search the Runs: the Workflow, the item, the Trigger? Yes. The thread of a Run matches by the fields of a chat thread (the title, the branch, the Project, the pull request), and by the Workflow and the Work item. It does not match by the Trigger. The search narrows the list of the filter that is on, so a queued entry matches only while \"Runs\" is on.",
-    "reason": "A row shows the Workflow and the item, so a person looks for them. The fields are those of t3code [S]. The rule for the filter is an inference [I].",
+    "reason": "A row shows the Workflow and the item, so a person looks for them. The fields are those of t3code [S]. The rule for the filter is an inference [I]. Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
@@ -65,7 +65,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Does the View menu (\"Group by\" Status, Project, Worktree) change the list of Runs? Does Runs have its own choice \"Group by Workflow\"? No. The View menu does not change Runs or Needs you. While one of them is on, the View button is disabled. Runs has no \"Group by Workflow\".",
-    "reason": "The Workflow filter does that job. A control with no effect is an error. **The ask bounds the design.**",
+    "reason": "The Workflow filter does that job. A control with no effect is an error. **The ask bounds the design.** Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
@@ -95,7 +95,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "The order of the Runs in a group, and of the rows in Needs you. The most recent activity first, in Needs you and in each group of Runs. In \"Queued\": the oldest wait first.",
-    "reason": "The inbox rule of t3code: a thread goes to the top when it returns [S]. A queued entry has no fixed position (WR-A3).",
+    "reason": "The inbox rule of t3code: a thread goes to the top when it returns [S]. A queued entry has no fixed position (WR-A3). Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
@@ -110,7 +110,7 @@
     "kind": "decision",
     "system": "afk",
     "words": "The order of the Workflows in the menu of the Workflow filter. The order of the list of Workflows in the Workflows mode (WR-74). If that list has no rule of its own, by name.",
-    "reason": "One order for one set.",
+    "reason": "One order for one set. Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
@@ -125,7 +125,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Does the Workflow filter also apply in Needs you? No (WR-A5).",
-    "reason": "The reason of WR-Q1: a filter must not hide a thing that waits. The list is short.",
+    "reason": "The reason of WR-Q1: a filter must not hide a thing that waits. The list is short. Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
@@ -154,8 +154,8 @@
     "ticket": 1755,
     "kind": "decision",
     "system": "shared",
-    "words": "Keyboard: a shortcut for the Workflows button, and for each filter. Four commands, with no default key: one that opens and closes the Workflows, and one for each filter. The command palette lists them, and a person binds them in the keybindings file. The thread navigation commands (previous, next, jump 1 to 9) follow the rows that the filter shows.",
-    "reason": "ST-03, ST-32. t3code has no key to copy, and its thread navigation follows the visible rows [S].",
+    "words": "Keyboard: a shortcut for the Workflows button, and for each filter. Four commands, with no default key: one that opens and closes the Workflows, and one for each filter. The command palette lists them, and a person binds them in the keybindings file. The thread navigation commands (previous, next, jump 1 to 9) follow the rows that the filter shows. The chips and the menus take Tab, Enter, Space and the arrow keys of their components.",
+    "reason": "ST-03, ST-32. t3code has no key to copy, and its thread navigation follows the visible rows [S]. Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
@@ -185,7 +185,7 @@
     "kind": "decision",
     "system": "afk",
     "words": "The page for one Work item, and the entries of \"Needs you\" for a Park and for a shared problem (NW-07, NW-08). Where does a shared problem (for example a Harness that is signed out) show in this list? Not decided here. It stays in \"Not yet specified\" on the map, and a prototype decides it. This grill gives that prototype four facts. A Park is the rule for a Run that ended and is in \"Needs you\" (WR-A1). Settle is the dismiss, so a Park row needs only \"Try again\" (WR-Q6). WM-A9 asks for one group for the Parks with the same cause, and the list of WR-35 is flat. One shared problem can put many rows into \"Queued\" (WR-A3).",
-    "reason": "NW-07, NW-08 and WM-A9 name a UI prototype as the place of the decision.",
+    "reason": "NW-07, NW-08 and WM-A9 name a UI prototype as the place of the decision. Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
@@ -200,7 +200,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "The open row in Runs and in Needs you has medium-weight text also when it is read. The card of LP-55 keeps the weight of its state. Which rule for both? One rule, that of LP-55: the title has the weight of its state, also in the open row. One function gives the state of a row, for the card and for the row of a Run.",
-    "reason": "LP-53, LP-55. Two rules for one fact do not agree.",
+    "reason": "LP-53, LP-55. Two rules for one fact do not agree. Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
@@ -230,7 +230,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Do the rows of Runs and Needs you fade in and out as the rows of All do (LP-105, LP-106)? Yes, for a row that comes into the list, goes out of it, or moves because a state changed: the motion of LP-104 to LP-107. A change of filter has no motion. No motion with `prefers-reduced-motion`, and none when more than 40 rows fade in one update.",
-    "reason": "LP-D6. A change of filter shows a different list. The two guards are those of t3code [S].",
+    "reason": "LP-D6. A change of filter shows a different list. The two guards are those of t3code [S]. Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
@@ -245,22 +245,7 @@
     "kind": "decision",
     "system": "afk",
     "words": "Does the one-line row and the slim row of a Run thread get a mark of its Run, for example a flash icon before the title? Yes. The one-line row and the slim row of the thread of a Run have a 12 px muted flash icon before the title.",
-    "reason": "WR-D8 puts each Run into the list, so each form of a row must tell a Run from a chat. The flash icon is the mark of WR-44.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
-      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
-    ],
-    "proof": {
-      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
-    }
-  },
-  {
-    "id": "WR-Q18",
-    "ticket": 1755,
-    "kind": "decision",
-    "system": "shared",
-    "words": "The icon \"Running\" in a Run row is still; the spinner of the banner turns. Which one? The icon is still, in the row and in the banner. The row shows the time that the Run works, as the card does (LP-59).",
-    "reason": "t3code: the icon of a working row is still, the row shows the time, and the thread view has no spinner [S]. LP-D3.",
+    "reason": "WR-D8 puts each Run into the list, so each form of a row must tell a Run from a chat. The flash icon is the mark of WR-44. Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
       "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"

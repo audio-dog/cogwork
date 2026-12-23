@@ -1,0 +1,203 @@
+[
+  {
+    "id": "HT-825",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "afk",
+    "words": "HT-8-25: An agent gives a task to a second agent with a Cogwork Tool (`thread-start`), and it reads the status of that task (`thread-read`). System: AFK. Capability that the case proves: none. Features: SA-02. State on the real Harness, from the prototypes: Claude Code: not run (doubtful: the sources do not say if the Harness has this behaviour); Codex: not run; Cursor: not run (doubtful: the sources do not say if the Harness has this behaviour). The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code delegated_task_status`.",
+    "reason": "The case comes from a t3code scenario only; a test of the MCP tools of t3code uses the recording. A thread that an agent starts belongs to the AFK system (SL-05). The names of the Tools are from TO-11 and TO-60. The doubtful states are of Harnesses with no recording.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-901",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-9-01: One turn changes one file with the edit tool and one file with a shell command. On the real Harness, the turn diff of the two checkpoints holds the two files and no other file. The check does not use the file events of the Harness. In a replay, the case checks that Cogwork takes a checkpoint at the end of the turn that the adapter reports. System: shared. Capability that the case proves: none. Features: DI-08, DI-12. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the real CLI reads or writes (files, settings). On a replay, the case checks what the adapter sends. Older ids: `CR-1`, `CR-6` (`CR` is a check of the checkpoint and rewind prototype, not a row).",
+    "reason": "FK-20 (2026-12-21) changed the replay: the list said that the fake must make the file changes. In a replay the fake makes no file, and a check of a file is for a live run. The turn diff is Git logic. It is in the set because the adapter gives the end of each turn. The module tests HM-10 to HM-13 check the turn diff with no Harness.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-902",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-9-02: `thread-move` in the middle of a turn. After the move, the working folder of the next tool call is the worktree folder. The session id, or the id of the Codex thread, does not change. The agent continues after one message. A change that was not committed stays in the Project folder. System: shared. Capability that the case proves: Inputs changeable in a live process (HC-14). Features: GI-12. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: not run. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: what the real CLI reads or writes (files, settings). On a replay, the case checks what the adapter sends. Older ids: `CR-move` (`CR` is a check of the checkpoint and rewind prototype, not a row).",
+    "reason": "The working folder is an input that no adapter can change in a live process, so the case proves the new process that resumes (GC-21, PO-23).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1001",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-01: A check of an account sends no prompt, and the usage is the same before and after it. System: shared. Capability that the case proves: Account check (HC-31). Features: US-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: the sign-in. On a replay, the case checks what the adapter sends. Older ids: `Limit 1`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1002",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-02: A check has a deadline, and a time-out gives \"not known\". System: shared. Capability that the case proves: Account check (HC-31). Features: US-04. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Limit 2`.",
+    "reason": "No source has a run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1003",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-03: A check starts no MCP server and no hook of the person. System: shared. Capability that the case proves: Account check (HC-31). Features: US-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: not run; Cursor: the case does not apply. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the real CLI reads or writes (files, settings). On a replay, the case checks what the adapter sends. Older ids: `Limit 3`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1004",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-04: A check gives the account that a turn of that account uses: the account of its own folder, not the account that signed in last. System: shared. Capability that the case proves: Account check (HC-31). Features: US-04, PS-05. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: not run (doubtful: the sources do not say if the Harness has this behaviour). The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: the sign-in. On a replay, the case checks what the adapter sends. Older ids: `Limit 4`, `Account 8`.",
+    "reason": "Cursor takes an explicit key in each call. No case ran for it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1005",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-05: An answer of the read with a field that the decoder does not know does not fail. System: shared. Capability that the case proves: Limit read (HC-32). Features: US-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Limit 5`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1006",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-06: An account whose limits cannot be read gives \"not known\", with no failure of the account. Claude Code: an API key, and a gateway token. Codex: no sign-in, an API key, and a model provider that does not use the ChatGPT sign-in. Cursor: an answer with no `planUsage`. System: shared. Capability that the case proves: Limit read (HC-32). Features: US-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Limit 6`, `Limit 8`, `Limit 9`, `Limit 10`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1007",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-07: An account with no valid sign-in reports \"signed out\", not a limit, and the first account stays signed in. Claude Code and Codex: the account folder of a new account. Cursor: a key that is not valid. System: shared. Capability that the case proves: Account check (HC-31). Features: PS-01, PS-05. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: the sign-in. On a replay, the case checks what the adapter sends. Older ids: `Account 1`, `Limit 11`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1008",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-08: A turn stops at a usage limit. It ends as failed with the cause \"usage limit\". The process is usable for the next turn, or it ends cleanly. The stop has the reset time that the Harness gives: Claude Code the time of the event, from seconds; Codex the time of the full window of the snapshot; Cursor none. System: shared. Capability that the case proves: Limit signal (HC-33). Features: TC-14, US-08. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: cannot run live on request, so its Recording is written by hand from the types; Cursor: cannot run live on request, so its Recording is written by hand from the types. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Limit 13`, `Limit 14`, `Limit 18`, `Limit 22`, `t3code usage_limit`.",
+    "reason": "HA-19 has the limit signal of each Harness. The adapter needs `@cursor/sdk` 1.6.0 or later for the code. The messages of the real stop of Claude Code, and the two that are written from the types, are in `packages/engine/prototype-usage-limits/fixtures/` of the branch `prototype/1748-harness-limit-reads`. Only Claude Code has a recording of a real limit stop. That recording must be kept. The Codex file and the Cursor file are written from the types. A live run needs an account that is at its limit, and no command can make that state.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md",
+      "https://github.com/audio-dog/cogwork/tree/prototype/1748-harness-limit-reads/packages/engine/prototype-usage-limits/fixtures"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1009",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-09: A short rate limit is not a limit stop. Claude Code: `api_retry`, and then a turn that completes. Codex: `error` with `willRetry: true`. Cursor: no output for 5 minutes during a wait of the SDK is not a failure. System: shared. Capability that the case proves: Limit signal (HC-33). Features: TC-14 (doubtful: the nearest feature). State on the real Harness, from the prototypes: Claude Code: cannot run live on request, so its Recording is written by hand from the types; Codex: cannot run live on request, so its Recording is written by hand from the types; Cursor: cannot run live on request, so its Recording is written by hand from the types. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Limit 16`, `Limit 20`, `Limit 23`.",
+    "reason": "Each of the three was read in source only. A live run needs a rate limit of the service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1010",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-10: A turn of the first account makes a new entry in the first folder. At the next process start, the account folder has a link to it. System: shared. Capability that the case proves: Second account (HC-34). Features: PS-05. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: the case does not apply. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the real CLI reads or writes (files, settings). On a replay, the case checks what the adapter sends. Older ids: `Account 2`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1011",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-11: A turn of the second account gets the settings, the Skills and the MCP servers of the first account. System: shared. Capability that the case proves: Second account (HC-34). Features: PS-05. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed (doubtful); Cursor: the case does not apply. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the real CLI reads or writes (files, settings). On a replay, the case checks what the adapter sends. Older ids: `Account 4`.",
+    "reason": "The resolution says that Codex works as decided. Its table has no Codex case for the settings.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1012",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-12: A thread changes from the first account to the second. The same Session continues, and the reply uses a fact of the first turn. Cursor: a turn with key B continues an agent that key A made. System: shared. Capability that the case proves: Second account (HC-34). Features: PS-05. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the agent knows. The check is a codeword: the prompt asks for one word, and the check looks for that word only. On a replay, the case checks what the adapter sends. Older ids: `Account 6`, `Account 10`.",
+    "reason": "#1763 (2026-12-18) changed the cell of Claude Code: a process on the folder of the second account resumed the conversation of the first folder, and the reply had the word of the first turn. It ran with a gateway token. Not verified: the same with the sign-in of the accounts, because the account was at its spend limit, and two different claude.ai accounts. HA-10: the adapter passes `--allow-account-switch` on each resume.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md",
+      "https://github.com/audio-dog/cogwork/issues/1763#issuecomment-7848705668"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1013",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-13: One turn runs on each account at the same time. Each completes, and each native conversation is whole. System: shared. Capability that the case proves: Second account (HC-34). Features: PS-05. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the real CLI reads or writes (files, settings). On a replay, the case checks what the adapter sends. Older ids: `Account 7`.",
+    "reason": "#1763 (2026-12-18) ran it on Claude Code with a gateway token: each process gave its full reply, and each transcript was complete.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md",
+      "https://github.com/audio-dog/cogwork/issues/1763#issuecomment-7848705668"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-1014",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-10-14: A sign-in that Cogwork starts gives a link, and it ends as signed in, cancelled, or timed out. System: shared. Capability that the case proves: Sign-in (HC-35). Features: PS-03. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: the sign-in. On a replay, the case checks what the adapter sends. Older ids: `Account 9`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  }
+]

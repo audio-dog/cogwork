@@ -355,7 +355,7 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "The writer model control is the model picker of the chat composer, with no effort control. t3code has its own model picker and a traits picker.",
+    "words": "The writer model control is the model picker of the chat composer, with the effort button beside it while the separate writer model is on (SP-MP-71). t3code has its own model picker and a traits picker.",
     "reason": "SP-D6.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md"

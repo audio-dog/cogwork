@@ -1,0 +1,55 @@
+[
+  {
+    "id": "MA-401",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The retention of the Usage page (US-11) is a rule of the display. It limits only which turns the Usage page shows. It deletes no turn row: the rows of the turns in the Thread store have no limit of age. t3code is different: its key `usageHistoryRetentionDays` (default 92, or `\"unlimited\"`) limits the usage history that its server keeps.",
+    "reason": "The turn rows are the only record of the time, the model and the tokens after SS-02 or SS-03 removes a conversation. The resolution of #1529 states it (2026-12-14).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-402",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A fork point must be the end of a turn: the position of the event `harness.operation.finished` of that turn in the log of the parent. `harness.input.settled` comes one event before it and is not the end of the turn. Cogwork makes no fork from a turn that runs. A side chat that starts while a turn of the parent runs takes the end of the last turn that ended (inference, from the source point `latest_stable` of t3code).",
+    "reason": "With a fork point in the middle of a turn, the range of the parent has the start of an operation and not its end, and it can have an input that no turn took in the range. The fork then shows a turn with no end. Read in source, by a review of the prototype (2026-12-17). t3code refuses a fork from a run that is in progress (`isForkableSourceRunStatus` in `ThreadForkService.ts`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7822988875",
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-cases.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-403",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The cursor that a client continues from must be a cursor of the thread itself. The follow of a client keeps the cursor of the last event of the thread itself. It does not keep the cursor of the last event that it folded, because after a read of earlier turns of a fork that event can be in the log of the parent. The start `After` of the follow call accepts only a cursor of the thread itself. A fork that has no event of its own must also continue after a lost socket.",
+    "reason": "In the prototype, a fork with no event of its own could not continue after a lost socket: the cursor of the fold was a cursor in the log of the parent. Read in source, by a review of the prototype (2026-12-17).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7822988875",
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-cases.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-404",
+    "ticket": 1529,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A rewind of the parent and a fork: a fork whose fork point is before the rewind still shows the turns that the rewind removed. A fork whose fork point is after the rewind gets the rewind event and does not show them. This needs no more code: the log keeps each record of a removed turn at its position (ran), the rewind is an event that the log gets after the turn (ran), and the fold gets the events of the parent only up to the fork point (PH-A3). Not verified: the read of a fork with a rewind in the log of its parent did not run.",
+    "reason": "From the prototype of the rewind (#1741, 2026-12-17). t3code gives the same result: a fork shows a run of its parent, unless the run was rolled back before the fork was made.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7821315192",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477040"
+    ],
+    "proof": "module-test"
+  }
+]

@@ -1,0 +1,203 @@
+[
+  {
+    "id": "HT-808",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-08: The agent calls a Tool with wrong input: a value that is not in the enum, and an excess property. The result has `isError: true` and the path of each issue. For the `result` Tool with a schema, a second call in the same turn has a value that fits. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-20`, `WM-34`.",
+    "reason": "The source check of `WM-34` is \"the agent corrects it in the same turn\". `CT-21` has the rate of that (HM-33, a measurement).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-809",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-09: A Tool failure with a reason and a retry time reaches the agent. The check is a codeword that only the failure has. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: what the agent knows. The check is a codeword: the prompt asks for one word, and the check looks for that word only. On a replay, the case checks what the adapter sends. Older ids: `CT-22`.",
+    "reason": "In the prototype the check was: the agent reports the reason and the retry time.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-810",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-10: A result with an image reaches the agent. The check is a codeword that only the image shows. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: what the agent knows. The check is a codeword: the prompt asks for one word, and the check looks for that word only. On a replay, the case checks what the adapter sends. Older ids: `CT-23`.",
+    "reason": "In the prototype the check was: the agent says what the image shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-811",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-11: The MCP protocol version that the Harness uses: Claude Code `2025-11-25`, Codex `2025-06-18`, `@cursor/sdk` `2025-11-25`. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: which protocol version the real CLI uses. On a replay, the case checks what the adapter sends. Older ids: `CT-26`.",
+    "reason": "EP-05 (2026-12-21) changed what a replay proves: in a replay the protocol version is the version of the fake (on Codex `2025-11-25` in place of `2025-06-18`), so the case must not check it there. The list said that the Recording proves the case. On Cursor it ran with the `mcpServers` entry only, and the build does not write that entry (EN-02).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md",
+      "https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-812",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-12: A number input arrives as a JSON number. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-27`.",
+    "reason": "A number with a string form in its schema arrives as a string from the Claude Code agent, so no number in the Tool list has a string form (EN-03). That rule is a test of `cogwork-tools`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-813",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-13: Below Full access, a Tool that only reads causes no approval request. `thread-read` is reachable in each Permission mode: one item, a long item in parts, a range, a search, an image. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04, MO-05. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-30`, `BW-52`, `Handoff 12`.",
+    "reason": "The state of Claude Code follows the result note of #1744 (2026-12-18): the case passed, through an API gateway and not on the sign-in. `thread-read` on Claude Code ran only in `bypassPermissions`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-814",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-14: Below Full access, a Tool that sets a state, and is not destructive and not open-world, causes no approval request. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04, MO-05. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-31`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-815",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-15: The approval requests for a Cogwork Tool in each Permission mode. Claude Code with the rule `mcp__cogwork`: no request in the four Permission modes, for each kind of Tool. Codex, for a destructive, open-world Tool: a request to the person in Supervised and in Auto-accept edits; the reviewer agent answers in Auto; in Full access the adapter accepts with no person. The host runs the Tool 0 times before the answer and 1 time after it. Cursor: a custom tool runs with the sandbox of the SDK on and off, and the SDK asks for no approval. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04, MO-05. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-32`, `CT-33`, `CT-35`, `CT-37`, `CT-38`, `BW-53`, `Codex 15`.",
+    "reason": "This row merges the form of each Harness. The source lists have them as five cases of one Harness.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-816",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-16: The person declines a request for a Tool. The Tool does not run, and the agent gets the refusal. System: shared. Capability that the case proves: Approval request (HC-6). Features: MS-04, AQ-01. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: the case does not apply. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-34`.",
+    "reason": "On Claude Code with no allow rule. With the rule, no request comes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-817",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-17: The call id reaches the Tool host, and it is the id of the tool call in the events of the Harness. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-40`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-818",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-18: After a time limit, the next call of the agent has a new id. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: not run. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-43`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-819",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-19: A Tool that runs 10 seconds completes. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-50`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-820",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-20: With no time key in the entry (`timeout` on Claude Code, `tool_timeout_sec` on Codex), the Harness ends the call: Claude Code at 60 seconds, Codex at 300 seconds. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: the case does not apply. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-51`.",
+    "reason": "The case guards a setting that fails with no error in the real Harness. The recording proves what the adapter sends.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-821",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-21: The Harness ends a call. The handler stops, and a question that waits for a person goes. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-53`.",
+    "reason": "On Cursor it ran with the `mcpServers` entry only. The handler stopped on each Harness. The question of the probe Tool stayed, so the second half failed on each Harness: the Tool of the build must pass it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-822",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-22: The daemon stops during a call. The call fails in less than 1 second, and the Harness process lives. In the prototype the agent then told the person. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: the behaviour of the real CLI under the signal. On each pull request the fake runs as a real process, so the case also runs there. Older ids: `CT-60`.",
+    "reason": "Not decided: the case says what the prototype showed, with the endpoint as a process of its own. In the build a daemon stop also stops each Harness process, no process lives longer than the daemon, and a new process gets a new token (PO-42, PO-50). So the build can check the call that fails and the new token of the new process, and not that the old process lives (inference).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-823",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-23: The daemon stops between two turns and starts again. The old token is unknown, and the call gets an error. In the prototype the agent then told the person. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-61`.",
+    "reason": "Not decided: the case says what the prototype showed, with the endpoint as a process of its own. In the build a daemon stop also stops each Harness process, no process lives longer than the daemon, and a new process gets a new token (PO-42, PO-50). So the build can check the call that fails and the new token of the new process, and not that the old process lives (inference).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-824",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-24: The way back after a daemon stop. Claude Code gets a new token with `setMcpServers`. Codex gets a new process with `thread/resume`. The Cursor adapter gets a new token. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-62`.",
+    "reason": "Not decided: the case says what the prototype showed, with the endpoint as a process of its own. In the build a daemon stop also stops each Harness process, no process lives longer than the daemon, and a new process gets a new token (PO-42, PO-50). So the build can check the call that fails and the new token of the new process, and not that the old process lives (inference).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md"
+    ],
+    "proof": "harness-case"
+  }
+]

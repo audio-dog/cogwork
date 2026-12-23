@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Linear\"\nLabel: \"Linear\"\nThe row has the Linear icon (18 px), the label (14 px, medium), an optional workspace name (SP-SC-46), an optional badge (SP-SC-50), a summary line below, and an arrow button at the right. It has no switch. The row background changes on hover.",
+    "words": "Row \"Linear\"\nLabel: \"Linear\"\nThe row has the Linear icon (18 px), the label (14 px, medium), an optional workspace name (SP-SC-46), an optional badge (SP-SC-50), a summary line below, and an arrow button at the right. It has no switch. The row background changes on hover.\nSetting: not a setting",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx` `LinearTrackerRow`, `source-control-row.tsx`)\nW\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Status dot on the Linear icon\n8 px, top left of the icon. Green in the state \"connected\". Grey (muted, 35 %) in \"disconnected\" and in \"rejected\".",
+    "words": "Status dot on the Linear icon\n8 px, top left of the icon. Green in the state \"connected\". Grey (muted, 35 %) in \"disconnected\" and in \"rejected\".\nSetting: not a setting",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx`)\nW\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Workspace name after the label\nThe name of the Linear workspace. Fixture: \"Acme\".\nShows only in the state \"connected\". 12 px, muted, cut with \"…\".",
+    "words": "Workspace name after the label\nThe name of the Linear workspace. Fixture: \"Acme\".\nShows only in the state \"connected\". 12 px, muted, cut with \"…\".\nSetting: not a setting: a fact that Linear gives for the key",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx`)\nS: the build must read the real name.\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Summary line, state \"connected\"\nThree forms by the count of Projects that have one team or more: \"Connected as ${account} · no projects linked yet. Link one to a Linear team to list its issues.\" (0); \"Connected as ${account} · 1 project linked\" (1); \"Connected as ${account} · ${n} projects linked\" (2 or more). Fixture account: \"Sam Rivera\".\n12 px, muted. The count changes at once when a binding changes (SP-SC-58). The account name is plain text (SP-D12).",
+    "words": "Summary line, state \"connected\"\nThree forms by the count of Projects that have one team or more: \"Connected as ${account} · no projects linked yet. Link one to a Linear team to list its issues.\" (0); \"Connected as ${account} · 1 project linked\" (1); \"Connected as ${account} · ${n} projects linked\" (2 or more). Fixture account: \"Sam Rivera\".\n12 px, muted. The count changes at once when a binding changes (SP-SC-58). The account name is plain text (SP-D12).\nSetting: not a setting",
     "reason": "`settings/IssueTrackerSettings.tsx`; `packages/client-runtime/src/state/issueTrackers.ts` (`source-control-trackers.tsx` `summaries`)\nW\nServes: IS-04, IS-06, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Summary line, state \"disconnected\"\n\"Not connected. Add your personal API key to list its issues.\"\n12 px, muted.",
+    "words": "Summary line, state \"disconnected\"\n\"Not connected. Add your personal API key to list its issues.\"\n12 px, muted.\nSetting: not a setting",
     "reason": "the same\nW\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Summary line, state \"rejected\"\n\"The saved credential was rejected.\"\n12 px, muted. Linear did not accept the saved key.",
+    "words": "Summary line, state \"rejected\"\n\"The saved credential was rejected.\"\n12 px, muted. Linear did not accept the saved key.\nSetting: not a setting",
     "reason": "the same\nW\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Badge after the label\n\"Credential rejected\"\nA destructive (red) badge. Shows only in the state \"rejected\".",
+    "words": "Badge after the label\n\"Credential rejected\"\nA destructive (red) badge. Shows only in the state \"rejected\".\nSetting: not a setting",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx`)\nW\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Arrow button at the right of the row\nAria label: \"Toggle Linear details\"\nOpens or closes the details. The arrow turns 180° when open. `aria-expanded` follows the state. Closed by default.",
+    "words": "Arrow button at the right of the row\nAria label: \"Toggle Linear details\"\nOpens or closes the details. The arrow turns 180° when open. `aria-expanded` follows the state. Closed by default.\nSetting: not a setting: view state, not kept",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-row.tsx`)\nW\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Details of the row\nA panel below the row in the same card. It holds rows of the shared row layout (title and description at the left, control at the right), one below the other: SP-SC-53, then in the state \"connected\" SP-SC-57 and one SP-SC-58 for each Project.",
+    "words": "Details of the row\nA panel below the row in the same card. It holds rows of the shared row layout (title and description at the left, control at the right), one below the other: SP-SC-53, then in the state \"connected\" SP-SC-57 and one SP-SC-58 for each Project.\nSetting: not a setting",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx`)\nW\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Personal API key\"\nTitle: \"Personal API key\". Description: \"Stored in the Credential store.\" and the link SP-SC-54.\nThe title is the label of the field SP-SC-55: a click on it puts the cursor in the field. The row shows in each state.",
+    "words": "Row \"Personal API key\"\nTitle: \"Personal API key\". Description: \"Stored in the Credential store.\" and the link SP-SC-54.\nThe title is the label of the field SP-SC-55: a click on it puts the cursor in the field. The row shows in each state.\nSetting: not a setting: a secret in the Credential store",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx`)\nW\nServes: IS-04, SE-05",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Link in the description\n\"Create one\"\nOpens `https://linear.app/settings/account/security` in the browser, in a new window. Underlined, with an external-link icon of 12 px.",
+    "words": "Link in the description\n\"Create one\"\nOpens `https://linear.app/settings/account/security` in the browser, in a new window. Underlined, with an external-link icon of 12 px.\nSetting: not a setting",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-row.tsx` `ExternalInlineLink`)\nW\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Field for the key\nPlaceholder: \"Not set\" in the state \"disconnected\"; \"Stored secret, enter a new value to replace\" in \"connected\" and \"rejected\".\nA password input, height 28 px, no autocomplete. The control is 14rem wide (the field and the button SP-SC-56 together); in a narrow row it takes the full width. The field is always empty at the start: it never shows the saved key. The key saves when the cursor leaves the field. Enter moves the cursor out, which saves. An empty field saves nothing and changes nothing. After a save the field is empty again, and the row goes to \"connected\" or \"rejected\". A new key replaces the saved key.",
+    "words": "Field for the key\nPlaceholder: \"Not set\" in the state \"disconnected\"; \"Stored secret, enter a new value to replace\" in \"connected\" and \"rejected\".\nA password input, height 28 px, no autocomplete. The control is 14rem wide (the field and the button SP-SC-56 together); in a narrow row it takes the full width. The field is always empty at the start: it never shows the saved key. The key saves when the cursor leaves the field. Enter moves the cursor out, which saves. An empty field saves nothing and changes nothing. After a save the field is empty again, and the row goes to \"connected\" or \"rejected\". A new key replaces the saved key.\nSetting: not a setting: a secret",
     "reason": "`settings/IssueTrackerSettings.tsx`, `settings/SecretInput.tsx` (`source-control-trackers.tsx`)\nW (fake: no key is kept; the text `rejected` gives the state \"rejected\")\nServes: IS-04, SE-05, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-55-to-sp-sc-60.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Icon button after the field\nAria label: \"Disconnect Linear\"\nA small ghost button with an X icon in the destructive colour. Shows in the states \"connected\" and \"rejected\". A click goes to \"disconnected\" at once, with no confirmation. In the prototype the bindings of the Projects stay in memory and show again after a new connect.",
+    "words": "Icon button after the field\nAria label: \"Disconnect Linear\"\nA small ghost button with an X icon in the destructive colour. Shows in the states \"connected\" and \"rejected\". A click goes to \"disconnected\" at once, with no confirmation. In the prototype the bindings of the Projects stay in memory and show again after a new connect.\nSetting: not a setting",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx`)\nW\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-55-to-sp-sc-60.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Projects\"\nTitle: \"Projects\". Description: \"Pick one or more Linear teams for each project. Their issues list beside the repository's own, and agents file new issues in the first one unless asked for another.\"\nA heading row with no control. Shows only in the state \"connected\".",
+    "words": "Row \"Projects\"\nTitle: \"Projects\". Description: \"Pick one or more Linear teams for each project. Their issues list beside the repository's own, and agents file new issues in the first one unless asked for another.\"\nA heading row with no control. Shows only in the state \"connected\".\nSetting: not a setting",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx` `ProjectBindings`)\nW\nServes: IS-04, IS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-55-to-sp-sc-60.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Binding row, one for each Project of the app\nTitle: the name of the Project (fixture: \"cogwork\", \"docs-site\", \"billing-api\"). No description. Aria label of the select: \"Linear team for ${project}\".\nShows only in the state \"connected\". The rows are in the order of the Project list. The control is a select with many values, small size, 14rem wide (full width in a narrow row). A click on an option adds or removes that team and keeps the menu open. The first team in the value is the team where an agent files a new issue. A change updates the summary SP-SC-47. The order of the value is the order of the clicks, so a person changes the first team only by a remove and a new add (see SP-SC-124). A Project with many Repositories has one binding: the tracker stays on the Project (A6 of the survey).",
+    "words": "Binding row, one for each Project of the app\nTitle: the name of the Project (fixture: \"cogwork\", \"docs-site\", \"billing-api\"). No description. Aria label of the select: \"Linear team for ${project}\".\nShows only in the state \"connected\". The rows are in the order of the Project list. The control is a select with many values, small size, 14rem wide (full width in a narrow row). A click on an option adds or removes that team and keeps the menu open. The first team in the value is the team where an agent files a new issue. A change updates the summary SP-SC-47. The order of the value is the order of the clicks, so a person changes the first team only by a remove and a new add (see SP-SC-124). A Project with many Repositories has one binding: the tracker stays on the Project (A6 of the survey).\nSetting: not a setting: a binding of the Project to teams, a record of the Project. Default: no team.",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx`)\nW (not kept)\nServes: IS-04, IS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-55-to-sp-sc-60.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text in the button of the binding select\n\"Not bound\" with no team. With teams: the team names joined with \", \", such as \"Engineering, Design\".\nThe text is cut when it is longer than the button. A team that Linear no longer has shows as its key.",
+    "words": "Text in the button of the binding select\n\"Not bound\" with no team. With teams: the team names joined with \", \", such as \"Engineering, Design\".\nThe text is cut when it is longer than the button. A team that Linear no longer has shows as its key.\nSetting: the same binding",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx` `teamNames`)\nW\nServes: IS-04, IS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-55-to-sp-sc-60.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Options of the binding select\nOne for each team of the workspace: \"${name} (${key})\". Fixture: \"Engineering (ENG)\", \"Design (DES)\", \"Platform (PLT)\".\nA picked option has a check. The menu is as wide as the button or wider. The options are in one `SelectGroup` (SP-D5). The list of teams comes from Linear.",
+    "words": "Options of the binding select\nOne for each team of the workspace: \"${name} (${key})\". Fixture: \"Engineering (ENG)\", \"Design (DES)\", \"Platform (PLT)\".\nA picked option has a check. The menu is as wide as the button or wider. The options are in one `SelectGroup` (SP-D5). The list of teams comes from Linear.\nSetting: the same binding",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx`)\nS for the list: the build must read the real teams.\nServes: IS-04, IS-06, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-55-to-sp-sc-60.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Commits & pull requests\"\nSection id `source-control-text-generation`. The card has: the writing row (SP-SC-62), then the fold \"Advanced\" (SP-SC-70).",
+    "words": "Section heading\n\"Commits & pull requests\"\nSection id `source-control-text-generation`. The card has: the writing row (SP-SC-62), then the fold \"Advanced\" (SP-SC-70).\nSetting: not a setting",
     "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control.tsx`, `source-control-data.ts`)\nW\nServes: MO-11a, SC-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Commit and pull request writing\"\nTitle: \"Commit and pull request writing\". The description follows the value (SP-SC-64 to SP-SC-66).\nThe control is the select SP-SC-63. When the value is \"Custom instructions\", the text area SP-SC-67 shows below the title and the control, inside the same row. Hidden search words: \"repository conventions conventional commits custom instructions commit messages change pr pull request merge request titles descriptions body style prompt write my own\".",
+    "words": "Row \"Commit and pull request writing\"\nTitle: \"Commit and pull request writing\". The description follows the value (SP-SC-64 to SP-SC-66).\nThe control is the select SP-SC-63. When the value is \"Custom instructions\", the text area SP-SC-67 shows below the title and the control, inside the same row. Hidden search words: \"repository conventions conventional commits custom instructions commit messages change pr pull request merge request titles descriptions body style prompt write my own\".\nSetting: `sourceControl.writingStyle`, default `\"repository\"`, machine+Project. The Project file cannot hold it (PF-05)",
     "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control.tsx` `WritingStyleRow`)\nW for the value. S for the effect on the text that a model writes.\nServes: MO-11a, SC-02, GC-61, SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Select in the row\nAria label: \"Commit and pull request writing\". Three options: \"Repository conventions\", \"Conventional Commits\", \"Custom instructions\".\nSmall size. The button is 14rem wide from 640 px, and the full width below. It shows the label of the value. The menu opens below, aligned to the right edge of the button, as wide as the button or wider and never wider than the free space. The options are in one `SelectGroup` (SP-D5). An option has only a label: no icon, no second line. A pick saves at once. The shared control: SP-FR-98 to SP-FR-100.",
+    "words": "Select in the row\nAria label: \"Commit and pull request writing\". Three options: \"Repository conventions\", \"Conventional Commits\", \"Custom instructions\".\nSmall size. The button is 14rem wide from 640 px, and the full width below. It shows the label of the value. The menu opens below, aligned to the right edge of the button, as wide as the button or wider and never wider than the free space. The options are in one `SelectGroup` (SP-D5). An option has only a label: no icon, no second line. A pick saves at once. The shared control: SP-FR-98 to SP-FR-100.\nSetting: the same key. Values: `\"repository\"`, `\"conventional\"`, `\"custom\"`.",
     "reason": "`settings/SourceControlWritingSettings.tsx` (`settings-prototype-row.tsx` `SelectControl`)\nW\nServes: MO-11a, SC-02, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description for \"Repository conventions\"\n\"Commit messages and pull request titles and descriptions match each project's history.\"\nThe default description.",
+    "words": "Description for \"Repository conventions\"\n\"Commit messages and pull request titles and descriptions match each project's history.\"\nThe default description.\nSetting: the same key",
     "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control-data.ts`)\nW\nServes: SC-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"

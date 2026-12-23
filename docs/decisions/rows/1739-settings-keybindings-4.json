@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button at the top right, outline, small, plus icon\n\"Condition\"\nAdds one condition at the top level. With an existing expression, the result is `{expression} && terminalFocus`. With none, it is `terminalFocus`. Disabled while the text has an error.",
+    "words": "Button at the top right, outline, small, plus icon\n\"Condition\"\nAdds one condition at the top level. With an existing expression, the result is `{expression} && terminalFocus`. With none, it is `terminalFocus`. Disabled while the text has an error.\nSetting: NS-rule",
     "reason": "`KS:633-662` (`WE:170-199`, `:391-394`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button at the top right, outline, small, plus icon\n\"Group\"\nAdds one group at the top level: `terminalFocus || !terminalFocus`. With an existing expression, the result is `{expression} && (terminalFocus || !terminalFocus)`. Disabled while the text has an error.",
+    "words": "Button at the top right, outline, small, plus icon\n\"Group\"\nAdds one group at the top level: `terminalFocus || !terminalFocus`. With an existing expression, the result is `{expression} && (terminalFocus || !terminalFocus)`. Disabled while the text has an error.\nSetting: NS-rule",
     "reason": "`KS:633-662` (`WE:46-50`, `:394`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text field for the expression, mono font, extra small text, 1.75 rem high (`InputGroup`)\nPlaceholder \"Always\". aria-label \"When expression\"\nEach change is read at once. Text that is correct becomes the draft, and the visual editor shows it. Empty text is \"no condition\". Text with an error does not change the draft: the draft keeps the last correct value. A change in the visual editor writes the text again in the form of SP-KB-77.",
+    "words": "Text field for the expression, mono font, extra small text, 1.75 rem high (`InputGroup`)\nPlaceholder \"Always\". aria-label \"When expression\"\nEach change is read at once. Text that is correct becomes the draft, and the visual editor shows it. Empty text is \"no condition\". Text with an error does not change the draft: the draft keeps the last correct value. A change in the visual editor writes the text again in the form of SP-KB-77.\nSetting: NS-rule",
     "reason": "`KS:666-675` (`WE:374-390`, `:412-426`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The grammar of the text\nA context key (a letter or `_`, then letters, digits, `_`, `.`, `-`), `!`, `&&`, `||`, `(` and `)`. `!` binds first, then `&&`, then `||`. `true` and `false` are context keys. No other operator, no number and no quoted text is correct.",
+    "words": "The grammar of the text\nA context key (a letter or `_`, then letters, digits, `_`, `.`, `-`), `!`, `&&`, `||`, `(` and `)`. `!` binds first, then `&&`, then `||`. `true` and `false` are context keys. No other operator, no number and no quoted text is correct.\nSetting: NS-rule",
     "reason": "`KL`, ADR 0062 (`W:24-74`)\nW\nServes: SET-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Error line below the text field: red, extra small, with a circle-x icon\n\"Use variables with !, &&, ||, and parentheses.\"\nShows while the text is not correct. The field then has the invalid state (`aria-invalid`). \"Save\" of the row is disabled.",
+    "words": "Error line below the text field: red, extra small, with a circle-x icon\n\"Use variables with !, &&, ||, and parentheses.\"\nShows while the text is not correct. The field then has the invalid state (`aria-invalid`). \"Save\" of the row is disabled.\nSetting: NS-view",
     "reason": "`KL:152` (`W:76-84`; `WE:427-432`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Cover on the visual editor while the text has an error\n\"Fix the expression above to continue editing visually.\"\nRed extra small text in the centre of a blurred cover with a red border. The visual editor below it takes no input and no focus (`inert`). It still shows the last correct value.",
+    "words": "Cover on the visual editor while the text has an error\n\"Fix the expression above to continue editing visually.\"\nRed extra small text in the centre of a blurred cover with a red border. The visual editor below it takes no input and no focus (`inert`). It still shows the last correct value.\nSetting: NS-view",
     "reason": "`KS:714-718` (`WE:435-456`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Closing the popover with an error in the text\nThe text with the error is dropped. The row keeps the last correct draft, and \"Save\" is enabled again.",
+    "words": "Closing the popover with an error in the text\nThe text with the error is dropped. The row keeps the last correct draft, and \"Save\" is enabled again.\nSetting: NS-view",
     "reason": "Cogwork (`WE:475-478`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Warning icon at the end of the text field\naria-label \"Unknown condition: {key}\" for one, or \"Unknown conditions: {key}, {key}\" for more (alphabetical order, each one time)\nShows when the correct text has a context key that the app does not know (SP-KB-96). It can get keyboard focus. It does not disable \"Save\".",
+    "words": "Warning icon at the end of the text field\naria-label \"Unknown condition: {key}\" for one, or \"Unknown conditions: {key}, {key}\" for more (alphabetical order, each one time)\nShows when the correct text has a context key that the app does not know (SP-KB-96). It can get keyboard focus. It does not disable \"Save\".\nSetting: NS-view",
     "reason": "`KS:253-275` (`WE:52-53`, `:89-107`, `:421-425`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tooltip of the unknown-condition warning, above the icon, at most 18 rem wide\n\"Cogwork does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.\"\nThe same tooltip is on the warning icon in a condition select (SP-KB-92).",
+    "words": "Tooltip of the unknown-condition warning, above the icon, at most 18 rem wide\n\"Cogwork does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.\"\nThe same tooltip is on the warning icon in a condition select (SP-KB-92).\nSetting: NS-view",
     "reason": "`KS:253-275` (`WE:102-105`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Visual editor with no condition: a box with a dashed border\nButtons \"Condition\" (primary) and \"Group\" (outline), each with a plus icon\nThe same effect as SP-KB-80 and SP-KB-81 with no expression.",
+    "words": "Visual editor with no condition: a box with a dashed border\nButtons \"Condition\" (primary) and \"Group\" (outline), each with a plus icon\nThe same effect as SP-KB-80 and SP-KB-81 with no expression.\nSetting: NS-rule",
     "reason": "`KS:699-712` (`WE:443-449`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Condition line: one bordered line for one context key\nThree controls in a line: the \"Not\" toggle, the condition select, the minus button. An expression with one condition shows as one such line.",
+    "words": "Condition line: one bordered line for one context key\nThree controls in a line: the \"Not\" toggle, the condition select, the minus button. An expression with one condition shows as one such line.\nSetting: NS-rule",
     "reason": "`KS:382-407` (`WE:231-250`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Not\" toggle of a condition, outline, small (`Toggle`)\n\"Not\". aria-label \"Negate {key}\"\nPressed when the condition has `!`. A press adds or removes the `!`.",
+    "words": "\"Not\" toggle of a condition, outline, small (`Toggle`)\n\"Not\". aria-label \"Negate {key}\"\nPressed when the condition has `!`. A press adds or removes the `!`.\nSetting: NS-rule",
     "reason": "`KS:382-407` (`WE:208-229`, `:236-240`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Condition select, small, takes the free width of the line (`Select` with `SelectGroup`, SP-D5)\nPlaceholder \"Condition\". The options are the context keys of SP-KB-96, in that order, each in plain text\nThe list is at most 18 rem high and at least as wide as its trigger; it opens at the start edge. A choice replaces the context key and keeps the `!`. A context key that the app does not know shows as the first option, and the trigger shows the warning icon of SP-KB-87 (aria-label \"Unknown condition: {key}\"; here the icon cannot get keyboard focus).",
+    "words": "Condition select, small, takes the free width of the line (`Select` with `SelectGroup`, SP-D5)\nPlaceholder \"Condition\". The options are the context keys of SP-KB-96, in that order, each in plain text\nThe list is at most 18 rem high and at least as wide as its trigger; it opens at the start edge. A choice replaces the context key and keeps the `!`. A context key that the app does not know shows as the first option, and the trigger shows the warning icon of SP-KB-87 (aria-label \"Unknown condition: {key}\"; here the icon cannot get keyboard focus).\nSetting: NS-rule",
     "reason": "`KS:382-407` (`WE:109-137`)\nW\nServes: ST-03, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Minus button: ghost, small icon button, at the end of a condition line or of a group header\naria-label and tooltip (above, after 200 ms): at the top level \"Clear all conditions\"; on a condition in a group \"Remove condition\"; on a group in a group \"Remove group and its conditions\"\nAt the top level it removes the full expression (\"Always\"). In a group it removes that one part. A group that then has one part becomes that part.",
+    "words": "Minus button: ghost, small icon button, at the end of a condition line or of a group header\naria-label and tooltip (above, after 200 ms): at the top level \"Clear all conditions\"; on a condition in a group \"Remove condition\"; on a group in a group \"Remove group and its conditions\"\nAt the top level it removes the full expression (\"Always\"). In a group it removes that one part. A group that then has one part becomes that part.\nSetting: NS-rule",
     "reason": "`KL:124-134` (`W:98-102`; `WE:139-168`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Group: a bordered box for parts joined with one operator\nHeader: a select (6 rem wide) with the options \"and\" and \"or\"; the buttons \"Condition\" and \"Group\" (outline, small, plus icon); the minus button at the end\nThe parts show below the header, each on a tree line (one vertical line and one short horizontal line at its start). A part is a condition line, a group or a negated group. Parts with the same operator show as one flat list: `a && b && c` is one group with three parts. A change of the operator applies to each part of the group. \"Condition\" adds `terminalFocus` as the last part. \"Group\" adds a group with the other operator as the last part: `terminalFocus || !terminalFocus` in an \"and\" group, `terminalFocus && !terminalFocus` in an \"or\" group. A group in a group has a different background.",
+    "words": "Group: a bordered box for parts joined with one operator\nHeader: a select (6 rem wide) with the options \"and\" and \"or\"; the buttons \"Condition\" and \"Group\" (outline, small, plus icon); the minus button at the end\nThe parts show below the header, each on a tree line (one vertical line and one short horizontal line at its start). A part is a condition line, a group or a negated group. Parts with the same operator show as one flat list: `a && b && c` is one group with three parts. A change of the operator applies to each part of the group. \"Condition\" adds `terminalFocus` as the last part. \"Group\" adds a group with the other operator as the last part: `terminalFocus || !terminalFocus` in an \"and\" group, `terminalFocus && !terminalFocus` in an \"or\" group. A group in a group has a different background.\nSetting: NS-rule",
     "reason": "`KS:410-578` (`WE:252-357`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-94-to-sp-kb-97.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Negated group: a bordered box for `!( … )`\nHeader: a pressed \"Not\" toggle with the aria-label \"Negate group\", and the minus button at the end\nThe group shows below on a tree line. A press on \"Not\" removes the `!` and keeps the group. The visual editor has no control that adds `!` to a group: the person types `!(…)` in the text field.",
+    "words": "Negated group: a bordered box for `!( … )`\nHeader: a pressed \"Not\" toggle with the aria-label \"Negate group\", and the minus button at the end\nThe group shows below on a tree line. A press on \"Not\" removes the `!` and keeps the group. The visual editor has no control that adds `!` to a group: the person types `!(…)` in the text field.\nSetting: NS-rule",
     "reason": "`KS:410-578` (`WE:262-295`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-94-to-sp-kb-97.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The context keys that the app knows (the options of the condition select)\nIn order: `terminalFocus`, `terminalOpen`, `composerEmpty`, `isDesktop`, `true`, `false`, then `composerFocus`, `draftThreadRoute`, `editableFocus`, `isMac`, `modelPickerOpen`, `previewFocus`, `rightPanelOpen`, `turnRunning`, `usagePageOpen`\nThe first six are a fixed list. The other nine are each context key of a default rule that is not in the fixed list, in alphabetical order. `terminalOpen` is in no default rule. A new condition starts as `terminalFocus`, the first of the list.",
+    "words": "The context keys that the app knows (the options of the condition select)\nIn order: `terminalFocus`, `terminalOpen`, `composerEmpty`, `isDesktop`, `true`, `false`, then `composerFocus`, `draftThreadRoute`, `editableFocus`, `isMac`, `modelPickerOpen`, `previewFocus`, `rightPanelOpen`, `turnRunning`, `usagePageOpen`\nThe first six are a fixed list. The other nine are each context key of a default rule that is not in the fixed list, in alphabetical order. `terminalOpen` is in no default rule. A new condition starts as `terminalFocus`, the first of the list.\nSetting: NS-list",
     "reason": "`KL:73-93`, `:460-474` (`D:223`; `RS:258-270`)\nW\nServes: SET-11, SET-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-94-to-sp-kb-97.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A `when` text in the file that is not correct\nThe prototype reads it as no condition: the condition button shows \"Always\", and the row starts with a draft, so \"Save\" shows at once. No fixture has this state. The build shows it as a file problem (SP-KB-221).",
+    "words": "A `when` text in the file that is not correct\nThe prototype reads it as no condition: the condition button shows \"Always\", and the row starts with a draft, so \"Save\" shows at once. No fixture has this state. The build shows it as a file problem (SP-KB-221).\nSetting: NS-rule",
     "reason": "Cogwork (`W:86-89`; `R:79-85`)\nS\nServes: SET-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-94-to-sp-kb-97.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"New keybinding\", in its own card above the groups and below the toolbar\nTitle \"New keybinding\"\nShows after a click on \"Add keybinding\" (SP-KB-11). It has a light muted background. The search of the page does not hide it. One such row at a time. Controls on the right, in order: the \"Command\" menu, the conflict warning, the key field, \"Save\", the X button.",
+    "words": "Row \"New keybinding\", in its own card above the groups and below the toolbar\nTitle \"New keybinding\"\nShows after a click on \"Add keybinding\" (SP-KB-11). It has a light muted background. The search of the page does not hide it. One such row at a time. Controls on the right, in order: the \"Command\" menu, the conflict warning, the key field, \"Save\", the X button.\nSetting: NS-view",
     "reason": "`KS:1399-1434` (`N:93-181`; `P:212-223`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"When\" line of the row\n\"When\", then the condition button with \"Always\". aria-label \"Edit when clause for new keybinding\", or \"Edit when clause for {label}\" after a command is selected\nThe same line and editor as on a row (file `-when`). It starts with no condition. The choice of a command does not fill it.",
+    "words": "\"When\" line of the row\n\"When\", then the condition button with \"Always\". aria-label \"Edit when clause for new keybinding\", or \"Edit when clause for {label}\" after a command is selected\nThe same line and editor as on a row (file `-when`). It starts with no condition. The choice of a command does not fill it.\nSetting: NS-rule",
     "reason": "`KS:1405-1415` (`N:131-139`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Command\" menu: the trigger, an outline small button, 14 rem wide (`Combobox`)\n\"Command\" with no choice, or the label of the selected command (truncated). aria-label \"Command\"\nThe menu is open when the row shows, and its search field has focus. A person can change the command after a choice.",
+    "words": "\"Command\" menu: the trigger, an outline small button, 14 rem wide (`Combobox`)\n\"Command\" with no choice, or the label of the selected command (truncated). aria-label \"Command\"\nThe menu is open when the row shows, and its search field has focus. A person can change the command after a choice.\nSetting: NS-view",
     "reason": "`KS:1238-1310` (`N:35-67`)\nW\nServes: ST-03, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Command\" menu: the search field at the top of the list\nPlaceholder and aria-label \"Search\"\nIt filters the items. An item matches when the query is in the text \"{command id} {label}\". The match ignores case and accents. The first match is highlighted, so Enter selects it.",
+    "words": "\"Command\" menu: the search field at the top of the list\nPlaceholder and aria-label \"Search\"\nIt filters the items. An item matches when the query is in the text \"{command id} {label}\". The match ignores case and accents. The first match is highlighted, so Enter selects it.\nSetting: NS-view",
     "reason": "`KL:400-406` (`N:56-57`, `:70`; `RS:236-237`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -334,7 +334,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Command\" menu: the empty text\n\"No results found.\"\nShows when no item matches.",
+    "words": "\"Command\" menu: the empty text\n\"No results found.\"\nShows when no item matches.\nSetting: NS-view",
     "reason": "`KS:1263-1308` (`N:71`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"

@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The import menu when the Project file does not parse\nThe last good values stay, for each thing the file holds: the settings keys, the actions that it offers, the icon path and the two commands.",
+    "words": "The import menu when the Project file does not parse\nThe last good values stay, for each thing the file holds: the settings keys, the actions that it offers, the icon path and the two commands.\nSetting: not a setting",
     "reason": "same | W | Serves: PF-16 Change (2026-12-18): PF-16: a file that does not parse follows SET-24. The t3code words describe t3code, which drops the full file.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md",
@@ -20,7 +20,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row for a key that the Project file cannot hold\nTitle: \".cogwork/settings.jsonc cannot hold `{key}`\" (the key in a code font). Description: \"Cogwork ignores this key. The other keys of the file apply.\"\nOne row for each such key. In the first build the Project file holds only the things of PF-05: the default mode (\"Workspace\": Current checkout or New worktree), the submodule mode, the sparse pattern file, the ignore of a Repository, the icon path, the actions that the file offers, and the two custom worktree commands. A key of the Project file that is not in this list shows as \"cannot hold\" (PF-16). The other keys of the file still apply. A key that Cogwork does not know and a value that is not valid get no row here. The banner of problems (SP-FR-144) lists all four kinds, also the two of this section, so a parse error and a key that the file cannot hold show two times on this page. The rule of the build for \"cannot hold\" is narrower than the rule of the prototype (SP-PR-268).",
+    "words": "Row for a key that the Project file cannot hold\nTitle: \".cogwork/settings.jsonc cannot hold `{key}`\" (the key in a code font). Description: \"Cogwork ignores this key. The other keys of the file apply.\"\nOne row for each such key. In the first build the Project file holds only the things of PF-05: the default mode (\"Workspace\": Current checkout or New worktree), the submodule mode, the sparse pattern file, the ignore of a Repository, the icon path, the actions that the file offers, and the two custom worktree commands. A key of the Project file that is not in this list shows as \"cannot hold\" (PF-16). The other keys of the file still apply. A key that Cogwork does not know and a value that is not valid get no row here. The banner of problems (SP-FR-144) lists all four kinds, also the two of this section, so a parse error and a key that the file cannot hold show two times on this page. The rule of the build for \"cannot hold\" is narrower than the rule of the prototype (SP-PR-268).\nSetting: not a setting: a state of the Project file",
     "reason": "Cogwork (projects-actions) | W | Serves: PF-16, PF-04, SP-D16 Change (2026-12-18): PF-05, with **The ask bounds the design**: \"A later setting needs only a change of the Scopes of its definition.\"",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-88-to-sp-pr-89.md",
@@ -36,7 +36,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Place of these rows\nIn the section \"Actions\", after the last action row, in the same bordered group. The parse row is first.",
+    "words": "Place of these rows\nIn the section \"Actions\", after the last action row, in the same bordered group. The parse row is first.\nSetting: not a setting",
     "reason": "same | W | Serves: PF-16",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-88-to-sp-pr-89.md"
@@ -51,7 +51,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The dialog\nA dialog of the app, `lg` wide at most. Its height is the window height minus 4rem at most, and it scrolls. \"Add action\" opens it with empty fields, the play icon and all switches off. The edit button of a row opens it with the values of the action. Nothing is saved before the submit.",
+    "words": "The dialog\nA dialog of the app, `lg` wide at most. Its height is the window height minus 4rem at most, and it scrolls. \"Add action\" opens it with empty fields, the play icon and all switches off. The edit button of a row opens it with the values of the action. Nothing is saved before the submit.\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -66,7 +66,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Title\n\"Add Action\" (new) or \"Edit Action\" (an action that exists)",
+    "words": "Title\n\"Add Action\" (new) or \"Edit Action\" (an action that exists)\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -81,7 +81,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description\n\"Actions are project-scoped commands you can run from the top bar or keybindings.\"",
+    "words": "Description\n\"Actions are project-scoped commands you can run from the top bar or keybindings.\"\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -96,7 +96,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Field label \"Name\"\n\"Name\"\nThe label of the name input. The icon button is at the left of the input, in the same line.",
+    "words": "Field label \"Name\"\n\"Name\"\nThe label of the name input. The icon button is at the left of the input, in the same line.\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -111,7 +111,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Icon button of the action\nAria label: \"Choose icon\"\nA square outline button of size 9 that shows the current icon. A click opens the icon popover.",
+    "words": "Icon button of the action\nAria label: \"Choose icon\"\nA square outline button of size 9 that shows the current icon. A click opens the icon popover.\nSetting: the icon of the action",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -126,7 +126,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Icon popover\nIt opens aligned to the start of the icon button. A grid of 3 columns with a gap of 2.",
+    "words": "Icon popover\nIt opens aligned to the start of the icon button. A grid of 3 columns with a gap of 2.\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -141,7 +141,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One option for each icon (6)\n\"Play\", \"Test\", \"Lint\", \"Configure\", \"Build\", \"Debug\"\nEach option is a button with the icon above the label, very small text, a border. The current one has a border and a background in the primary colour. A click selects the icon and closes the popover. Default: \"Play\".",
+    "words": "One option for each icon (6)\n\"Play\", \"Test\", \"Lint\", \"Configure\", \"Build\", \"Debug\"\nEach option is a button with the icon above the label, very small text, a border. The current one has a border and a background in the primary colour. A click selects the icon and closes the popover. Default: \"Play\".\nSetting: the icon of the action: `play`, `test`, `lint`, `configure`, `build`, `debug`",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -156,7 +156,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text input \"Name\"\nPlaceholder: \"Test\"\nIt has the focus when the dialog opens. The spaces at the two ends are removed on save. Enter sends the form.",
+    "words": "Text input \"Name\"\nPlaceholder: \"Test\"\nIt has the focus when the dialog opens. The spaces at the two ends are removed on save. Enter sends the form.\nSetting: the name of the action",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -171,7 +171,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Field \"Keybinding\"\nLabel: \"Keybinding\". Placeholder: \"Press shortcut\".\nA read-only text input: a person cannot type text into it. It shows the stored key text.",
+    "words": "Field \"Keybinding\"\nLabel: \"Keybinding\". Placeholder: \"Press shortcut\".\nA read-only text input: a person cannot type text into it. It shows the stored key text.\nSetting: the shortcut of the action, or none",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -186,7 +186,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "How \"Keybinding\" records keys\nWith the focus in the field, a key press becomes the shortcut: the modifiers that are down in the order \"mod\" (Command or Control), \"alt\", \"shift\", then the key in lower case, joined with \"+\" (for example \"mod+shift+t\"). A key with no modifier is accepted too. A press of only a modifier key does nothing. Tab moves the focus as usual. Escape with no modifier is not recorded, so it closes the dialog. Each other key press does not reach the page.",
+    "words": "How \"Keybinding\" records keys\nWith the focus in the field, a key press becomes the shortcut: the modifiers that are down in the order \"mod\" (Command or Control), \"alt\", \"shift\", then the key in lower case, joined with \"+\" (for example \"mod+shift+t\"). A key with no modifier is accepted too. A press of only a modifier key does nothing. Tab moves the focus as usual. Escape with no modifier is not recorded, so it closes the dialog. Each other key press does not reach the page.\nSetting: as SP-PR-98",
     "reason": "t3code | W; S for the key form: see SP-PR-209. | Serves: PJ-08, SP-D3",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -201,7 +201,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "How to clear \"Keybinding\"\nBackspace or Delete with no modifier clears the shortcut.",
+    "words": "How to clear \"Keybinding\"\nBackspace or Delete with no modifier clears the shortcut.\nSetting: as SP-PR-98",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -216,7 +216,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Help text of \"Keybinding\"\n\"Press a shortcut. Use `Backspace` to clear. Projects using the same action share its shortcut.\" (\"Backspace\" in a code font)\nVery small, muted, below the field.",
+    "words": "Help text of \"Keybinding\"\n\"Press a shortcut. Use `Backspace` to clear. Projects using the same action share its shortcut.\" (\"Backspace\" in a code font)\nVery small, muted, below the field.\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -231,7 +231,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Field \"Command\"\nLabel: \"Command\". Placeholder: \"bun test\".\nA text area. The command can have more than one line. The spaces at the two ends are removed on save.",
+    "words": "Field \"Command\"\nLabel: \"Command\". Placeholder: \"bun test\".\nA text area. The command can have more than one line. The spaces at the two ends are removed on save.\nSetting: the command of the action",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -246,7 +246,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Field \"Preview URL (optional)\"\nLabel: \"Preview URL (optional)\". Placeholder: \"http://localhost:5173\".\nA text input. The text is trimmed on save. An empty text is \"no URL\". The form of the URL is not checked.",
+    "words": "Field \"Preview URL (optional)\"\nLabel: \"Preview URL (optional)\". Placeholder: \"http://localhost:5173\".\nA text input. The text is trimmed on save. An empty text is \"no URL\". The form of the URL is not checked.\nSetting: the preview URL of the action, or none",
     "reason": "t3code | W | Serves: PJ-08, A2",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -261,7 +261,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Help text of \"Preview URL (optional)\"\n\"Open this URL in your browser when this action runs.\"\nVery small, muted, below the field.",
+    "words": "Help text of \"Preview URL (optional)\"\n\"Open this URL in your browser when this action runs.\"\nVery small, muted, below the field.\nSetting: not a setting",
     "reason": "Cogwork words (t3code: \"…in the in-app preview…\") | W | Serves: A2",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -276,7 +276,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch row \"Run automatically on worktree creation\"\n\"Run automatically on worktree creation\"\nEach switch row is a bordered line: the text at the left, the switch at the right. A click on the text changes the switch. Off by default. It gives the badge \"setup\" in the list.",
+    "words": "Switch row \"Run automatically on worktree creation\"\n\"Run automatically on worktree creation\"\nEach switch row is a bordered line: the text at the left, the switch at the right. A click on the text changes the switch. Off by default. It gives the badge \"setup\" in the list.\nSetting: `runOnWorktreeCreate` of the action",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -291,7 +291,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch row \"Wait for it to finish before the agent starts\"\n\"Wait for it to finish before the agent starts\"\nOff by default. When SP-PR-105 is off: the switch is disabled and the row has 60% opacity. The switch keeps its position while it is disabled, but the action is saved with \"off\".",
+    "words": "Switch row \"Wait for it to finish before the agent starts\"\n\"Wait for it to finish before the agent starts\"\nOff by default. When SP-PR-105 is off: the switch is disabled and the row has 60% opacity. The switch keeps its position while it is disabled, but the action is saved with \"off\".\nSetting: `waitForSetup` of the action",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md"
@@ -306,7 +306,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch row \"Run in the thread's worktree when the thread settles\"\n\"Run in the thread's worktree when the thread settles\"\nOff by default. It gives the badge \"on settle\" in the list.",
+    "words": "Switch row \"Run in the thread's worktree when the thread settles\"\n\"Run in the thread's worktree when the thread settles\"\nOff by default. It gives the badge \"on settle\" in the list.\nSetting: `runOnSettle` of the action",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
@@ -321,7 +321,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch row \"Stop this action when the thread settles\"\n\"Stop this action when the thread settles\"\nOff by default. It does not depend on SP-PR-107.",
+    "words": "Switch row \"Stop this action when the thread settles\"\n\"Stop this action when the thread settles\"\nOff by default. It does not depend on SP-PR-107.\nSetting: `stopOnSettle` of the action",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
@@ -336,7 +336,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Validation text\n\"Name is required.\" or \"Command is required.\"\nIn the destructive colour, small, below the switch rows. It shows after a submit that fails. Only the first failure shows: the name is checked first. The text stays until the next submit. The dialog stays open.",
+    "words": "Validation text\n\"Name is required.\" or \"Command is required.\"\nIn the destructive colour, small, below the switch rows. It shows after a submit that fails. Only the first failure shows: the name is checked first. The text stays until the next submit. The dialog stays open.\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
@@ -351,7 +351,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Delete\"\n\"Delete\"\nA destructive button, at the left end of the footer when the window is wide. It shows only for an action that exists. It hides the editor and opens the confirmation (SP-PR-115).",
+    "words": "Button \"Delete\"\n\"Delete\"\nA destructive button, at the left end of the footer when the window is wide. It shows only for an action that exists. It hides the editor and opens the confirmation (SP-PR-115).\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
@@ -366,7 +366,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Cancel\"\n\"Cancel\"\nOutline. It closes the dialog and saves nothing.",
+    "words": "Button \"Cancel\"\n\"Cancel\"\nOutline. It closes the dialog and saves nothing.\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
@@ -381,7 +381,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Submit button\n\"Save action\" (new) or \"Save changes\" (an action that exists)\nThe primary button. It is never disabled. It sends the form.",
+    "words": "Submit button\n\"Save action\" (new) or \"Save changes\" (an action that exists)\nThe primary button. It is never disabled. It sends the form.\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
@@ -396,7 +396,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "What a submit does\nIt trims the name, the command and the URL, and checks them (SP-PR-109). A new action goes to the end of the list. An edit replaces the action in its place. The dialog closes. With a Project selected, the list of the Project is written (SP-PR-62). The same name or the same command as a different action is permitted.",
+    "words": "What a submit does\nIt trims the name, the command and the URL, and checks them (SP-PR-109). A new action goes to the end of the list. An edit replaces the action in its place. The dialog closes. With a Project selected, the list of the Project is written (SP-PR-62). The same name or the same command as a different action is permitted.\nSetting: the list of actions",
     "reason": "t3code | W | Serves: PJ-08, PF-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
@@ -411,7 +411,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Other ways to close the editor\nThe close button of the dialog, Escape (when no shortcut is being recorded with a modifier), and a click outside. Each one saves nothing.",
+    "words": "Other ways to close the editor\nThe close button of the dialog, Escape (when no shortcut is being recorded with a modifier), and a click outside. Each one saves nothing.\nSetting: not a setting",
     "reason": "t3code | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"

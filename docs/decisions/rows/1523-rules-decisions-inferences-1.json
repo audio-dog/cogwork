@@ -248,7 +248,7 @@
     "ticket": 1523,
     "kind": "inference",
     "system": "shared",
-    "words": "In a Project with many Repositories, the issue tracker and the Workflow settings stay on the Project. The code host comes from each Repository. **A Project has zero or one Issue tracker.** A Project with none is for the chat only. A person with two trackers makes two Projects.",
+    "words": "In a Project with many Repositories, the issue tracker and the Workflow settings stay on the Project. Pull requests come from the remote of each Repository: each Repository has its own Source control provider. **A Project has zero or one Issue tracker.** A Project with none is for the chat only. A person with two trackers makes two Projects.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
       "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",

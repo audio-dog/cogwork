@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Expiry notice in the row (HA-14)\n\"Sign-in expires on {day} {month}\"\nWarning colour with a yellow dot, below the status text. It shows when the account is signed in and the end date is 7 days away or less, also for an account that is off.",
+    "words": "Expiry notice in the row (HA-14)\n\"Sign-in expires on {day} {month}\"\nWarning colour with a yellow dot, below the status text. It shows when the account is signed in and the end date is 7 days away or less, also for an account that is off.\nSetting: Live",
     "reason": "Cogwork (additions)\nW\nServes: HA-14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Sign in again\", next to the expiry notice\n\"Sign in again\"\nOutline, small. A click starts the sign-in: the row \"Account\" in \"Setup\" shows the waiting state. It is the same flow as \"Change account\". Disabled when the account is off, and while a sign-in waits. After the sign-in completes, a Claude or Codex account has no end date, and the notice goes.",
+    "words": "Button \"Sign in again\", next to the expiry notice\n\"Sign in again\"\nOutline, small. A click starts the sign-in: the row \"Account\" in \"Setup\" shows the waiting state. It is the same flow as \"Change account\". Disabled when the account is off, and while a sign-in waits. After the sign-in completes, a Claude or Codex account has no end date, and the notice goes.\nSetting: Live",
     "reason": "Cogwork (additions, state)\nS: the sign-in is not real.\nServes: HA-14, PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row title\n\"Usage\"\nThe row has no control. It always shows, for each Harness.",
+    "words": "Row title\n\"Usage\"\nThe row has no control. It always shows, for each Harness.\nSetting: Live",
     "reason": "Cogwork (additions)\nW\nServes: HA-18, HA-05",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Usage line: one group of models\n\"Has usage\"; \"No usage left until {time}\"; \"No usage left\" (no reset time is known); \"Not known\"\nOne line. A line with no usage left has the normal text colour, and each other line is muted.",
+    "words": "Usage line: one group of models\n\"Has usage\"; \"No usage left until {time}\"; \"Not known\" (also for a limit at 100 % with no reset time, HA-20)\nOne line. A line with no usage left has the normal text colour, and each other line is muted.\nSetting: Live",
     "reason": "Cogwork (additions, accounts)\nS: fixture data.\nServes: HA-18, HA-19, HA-20",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Usage lines: more than one group of models\n\"{models}: {state}\". Fixture: \"Claude Opus 4.5: No usage left until Mon 09:00\" and \"Other models: Has usage\"\nOne line for each group, in a list. A group is the set of models that one limit window applies to.",
+    "words": "Usage lines: more than one group of models\n\"{models}: {state}\". Fixture: \"Claude Opus 4.5: No usage left until Mon 09:00\" and \"Other models: Has usage\"\nOne line for each group, in a list. A group is the set of models that one limit window applies to.\nSetting: Live",
     "reason": "Cogwork (additions)\nS\nServes: HA-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "State \"Not known\"\n\"Not known\"\nShows when \"Usage access\" is off, or the account is signed out, or no usage is known. HA-18: for the product, \"not known\" counts as \"has usage\".",
+    "words": "State \"Not known\"\n\"Not known\"\nShows when \"Usage access\" is off, or the account is signed out, or no usage is known. HA-18: for the product, \"not known\" counts as \"has usage\".\nSetting: Live",
     "reason": "Cogwork (accounts)\nW\nServes: HA-18, US-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Form of the reset time\nFixture: \"14:05\", \"Mon 09:00\"\nThe fixture shows a time for a reset on the same day, and the short weekday with the time for a later day. The code has only these two texts.",
+    "words": "Form of the reset time\nFixture: \"14:05\", \"Mon 09:00\"\nThe fixture shows a time for a reset on the same day, and the short weekday with the time for a later day. The code has only these two texts.\nSetting: Live",
     "reason": "Cogwork (accounts)\nS: the build must format a real time.\nServes: HA-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row title\n\"Display name\"\nNo description. The controls are the colour button, then the text field.",
+    "words": "Row title\n\"Display name\"\nNo description. The controls are the colour button, then the text field.\nSetting: Record: label",
     "reason": "`PIC` (editor)\nW\nServes: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text field\naria-label \"Display name\"; placeholder: the Harness label (\"Codex\", \"Claude\", \"Cursor\")\nHeight 1.75rem, width 14rem when the row is 32rem wide or more, full width below. No spell check. It saves when the field loses focus, and Enter makes it lose focus. The text is trimmed. An empty text is permitted: the name is then the Harness label only. A change shows at once in the list, in the heading and in each aria-label. The id of the account does not change.",
+    "words": "Text field\naria-label \"Display name\"; placeholder: the Harness label (\"Codex\", \"Claude\", \"Cursor\")\nHeight 1.75rem, width 14rem when the row is 32rem wide or more, full width below. No spell check. It saves when the field loses focus, and Enter makes it lose focus. The text is trimmed. An empty text is permitted: the name is then the Harness label only. A change shows at once in the list, in the heading and in each aria-label. The id of the account does not change.\nSetting: Record: label",
     "reason": "`PIC` (editor)\nW\nServes: PS-06, HA-01, HA-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Accent colour button, no colour set\naria-label \"Add accent color for {name}\"\nA ghost icon button (small) with a plus icon. It opens the colour popover.",
+    "words": "Accent colour button, no colour set\naria-label \"Add accent color for {name}\"\nA ghost icon button (small) with a plus icon. It opens the colour popover.\nSetting: Record: colour",
     "reason": "`ACP` (color)\nW\nServes: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Accent colour button, colour set\naria-label \"Change accent color for {name}\"; text for screen readers \"Change accent color\"\nThe button is filled with the colour and has no icon. It opens the colour popover.",
+    "words": "Accent colour button, colour set\naria-label \"Change accent color for {name}\"; text for screen readers \"Change accent color\"\nThe button is filled with the colour and has no icon. It opens the colour popover.\nSetting: Record: colour",
     "reason": "`ACP` (color)\nW\nServes: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Hex field\naria-label \"Custom hex accent color\"\nMonospace, height 1.75rem, no spell check. It shows the draft. Valid form: \"#\" and six hex digits, upper or lower case. Text that is not valid is not saved, and no error text shows.",
+    "words": "Hex field\naria-label \"Custom hex accent color\"\nMonospace, height 1.75rem, no spell check. It shows the draft. Valid form: \"#\" and six hex digits, upper or lower case. Text that is not valid is not saved, and no error text shows.\nSetting: Record: colour",
     "reason": "`ACP` (color)\nW\nServes: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Live save, when the account has a colour\nEach valid change of the slider or of the hex field saves at once. The dot on the icon and the fill of the button follow.",
+    "words": "Live save, when the account has a colour\nEach valid change of the slider or of the hex field saves at once. The dot on the icon and the fill of the button follow.\nSetting: Record: colour",
     "reason": "`ACP` (color)\nW\nServes: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Add color\"\n\"Add color\"\nShows only when the account has no colour. Disabled while the draft is not a valid hex colour. A click saves the draft.",
+    "words": "Button \"Add color\"\n\"Add color\"\nShows only when the account has no colour. Disabled while the draft is not a valid hex colour. A click saves the draft.\nSetting: Record: colour",
     "reason": "`ACP` (color)\nW\nServes: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Clear color\"\n\"Clear color\"\nShows only when the account has a colour, in a footer of the popover with a line above. A ghost button with an \"x\" icon, full width, text at the left. A click removes the colour.",
+    "words": "Button \"Clear color\"\n\"Clear color\"\nShows only when the account has a colour, in a footer of the popover with a line above. A ghost button with an \"x\" icon, full width, text at the left. A click removes the colour.\nSetting: Record: colour",
     "reason": "`ACP` (color)\nW\nServes: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row title and description, Codex\n\"Usage access\" / \"Reads its session history.\"\nThe description says what Cogwork reads to get the usage of the account.",
+    "words": "Row title and description, Codex\n\"Usage access\" / \"Reads its session history.\"\nThe description says what Cogwork reads to get the usage of the account.\nSetting: Record",
     "reason": "`PIC`, `usage/UsageAccessReads.tsx` (editor, data)\nW\nServes: US-02, HA-16",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description, Claude\n\"Reads its session history, and its sign-in to match limits to your account.\"\nNo words about reset credits (US-06 is Later).",
+    "words": "Description, Claude\n\"Reads its session history, and its sign-in to match limits to your account.\"\nNo words about reset credits (US-06 is Later).\nSetting: Record",
     "reason": "`usage/UsageAccessReads.tsx` (data)\nW\nServes: US-02, HA-16",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description, Cursor\n\"Asks Cursor for your account's usage, using the API key you gave Cogwork.\"",
+    "words": "Description, Cursor\n\"Asks Cursor for your account's usage, using the API key you gave Cogwork.\"\nSetting: Record",
     "reason": "`usage/UsageAccessReads.tsx` (data)\nW\nServes: US-02, HA-17",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch\naria-label \"Usage access for {name}\"\nOff: the row \"Usage\" shows \"Not known\" and the usage line of the list hides. Fixture: on for Codex, Claude and Claude · Work; off for Cursor. A new account has it off.",
+    "words": "Switch\naria-label \"Usage access for {name}\"\nOff: the row \"Usage\" shows \"Not known\" and the usage line of the list hides. Fixture: on for Codex, Claude and Claude · Work; off for Cursor. A new account has it off.\nSetting: Record: usage access. Off for a new account.",
     "reason": "`PIC` (editor, accounts)\nS: the build must start and stop the usage read.\nServes: US-02, HA-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"

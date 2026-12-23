@@ -1,0 +1,101 @@
+[
+  {
+    "id": "MA-328",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A prototype file that a different screen still uses stays until that screen is built, also when RD-2101 to RD-2113 give it to the screen of this ticket. The ticket that builds the last screen that uses the file deletes it. `pnpm knip` shows the other direction: it fails when a change leaves a file or an export with no user, and the build ticket deletes that file or export also.",
+    "reason": "The screen of a file comes from its name, and a file of one screen can import a file of a different screen.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-prototypes-1.md"
+    ],
+    "proof": {
+      "none": "a rule for the scope of the build tickets; Knip in CI shows a file with no user (CS-24)"
+    }
+  },
+  {
+    "id": "MA-329",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A pull request that deletes a prototype screen also deletes the prototype Scenarios that make its pictures. So the picture compare of DC-15 uses the pictures that the prototype Scenarios make on the base commit of that pull request. `pnpm --filter @cogwork/scenarios prototype-states src/<file>` makes them in a checkout of the base commit, after a build of the desktop app.",
+    "reason": "RD-2101 to RD-2113 delete the route and its Scenarios in the change that makes the screen.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-prototypes-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-prototypes-2.md",
+      "https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"
+    ],
+    "proof": {
+      "none": "a step of the picture compare: its result shows it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-624",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "chat",
+    "words": "The built app blocks an image with a `blob:` URL, so an image tile of an attachment that uses one has no picture. The cause: the Content-Security-Policy in `apps/desktop/src/renderer/index.html` has `img-src 'self' data:`. The prototype makes the URL of a tile with `URL.createObjectURL(file)`. The build of the attachments (LP-232, LP-286) either adds `blob:` to `img-src`, or gives the tile a `data:` URL. Check it in the built app with a Scenario, because the prototype component does not work there.",
+    "reason": "#1771: the pictures of the built app show the tile with no picture. The policy and the call in `layout-prototype-composer-parts-attachments.tsx` are read in source on `main`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/index.html"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-625",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Do not update Electron to 43.10.0, 43.10.1, 44.13.3, 45.8.2 or a later version until one of these is true: (1) [electron/electron#56405](https://github.com/electron/electron/issues/56405) is fixed in that version; (2) no size container (a CSS container query, `@container`) is inside a `MessageScrollerItem`; (3) `MessageScrollerItem` in `packages/ui/src/components/message-scroller.tsx` has no `content-visibility: auto`. If not, the window crashes with `SIGTRAP` (exit code 133) when a size container is in an item that is off the screen. The range `^43.3.0` in `apps/desktop/package.json` permits 43.10, so a refresh of the lockfile can bring it. 43.3.0, 43.9.2, 44.12.2 and 45.7.0 do not have the cause.",
+    "reason": "Ran in CI: with the pair, 8 of 12 file runs crash on 43.10.1 and 6 of 12 on 45.8.2; with no `@container` on the message of the person, or with no `content-visibility: auto`, 0 of 12. Read in source: the Electron patch `cherry-pick-0eaf4124b068.patch` makes a `DCHECK` of Chromium a fatal `CHECK(!GetStyleEngine().SkippedContainerRecalc())`. It is in 43.10.0, 43.10.1, 44.13.3 and 45.8.2; the versions 44.13.0 to 44.13.2 and 45.7.1 to 45.8.1 were not read. A person meets the crash too, with no Playwright.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7926313094",
+      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7925137072"
+    ],
+    "proof": {
+      "none": "a fact for the build"
+    }
+  },
+  {
+    "id": "MA-626",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Keep a size container (`@container`) out of each `MessageScrollerItem` of the timeline: the pair crashes the window on a newer Electron. The prototype has the pair at `layout-prototype-messages-person.tsx:192`, on the message of the person. No style reads that `@container` (read in source), so the build removes it with no change of a style rule. The `CardHeader` of `packages/ui` is a size container also (`@container/card-header`), and so is `FieldGroup` (`@container/field-group`): do not put them in a row of the timeline. The `@container` around the full timeline (`layout-prototype-timeline.tsx:327`) is outside the items and is safe.",
+    "reason": "Ran in CI: with no `@container` on the message of the person, 0 crashes in the chat thread states on Electron 43.10.1 and 45.8.2. Not run: a picture compare after the removal, and the crash of the product pair, `SubagentRow` of `run-transcript.tsx` with a `Card` (RD-710 deletes that file). `FieldGroup` is read in source on `main`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7926313094"
+    ],
+    "proof": {
+      "none": "a fact for the build"
+    }
+  },
+  {
+    "id": "MA-627",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: the locale of the machine still changes the form of a time in a picture (\"10:00 AM\" or \"10:00\"). The harness of the Scenarios sets the clock and the time zone (UP-14), and not the locale. So take the two pictures of a compare on one machine or in one CI workflow, or set the locale in the harness first. A Scenario does not check the form of a time as an exact text, unless it sets the time format setting.",
+    "reason": "The resolution of #1771, \"Not verified\". `packages/scenarios/src/instance.mjs` sets `TZ: \"UTC\"` and no locale (read in source on `main`). The last two sentences of `words` are the consequence, and they did not run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"
+    ],
+    "proof": {
+      "none": "a fact for the picture compare (DC-15)"
+    }
+  },
+  {
+    "id": "MA-628",
+    "ticket": 1771,
+    "kind": "inference",
+    "system": "chat",
+    "words": "The Content-Security-Policy of the window (`img-src 'self' data:` in `apps/desktop/src/renderer/index.html`) also permits no `https:` image. So an image with an `https:` URL in a reply of the agent (LP-249) does not load in the built app. The build gives such an image to the window in a form that the policy permits, or it changes the policy. Read in source, not run.",
+    "reason": "The same cause as the block of `blob:` images. LP-249 shows \"Image unavailable\" when an image fails, so the fault does not look like a fault.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/index.html"
+    ],
+    "proof": "scenario"
+  }
+]

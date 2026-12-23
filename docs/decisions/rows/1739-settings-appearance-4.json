@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Label of the layout block\n\"Layout · drag items to move them\"\n12px, muted, at the left. The button SP-AP-84 is on the same line at the right.",
+    "words": "Label of the layout block\n\"Layout · drag items to move them\"\n12px, muted, at the left. The button SP-AP-84 is on the same line at the right.\nSetting: not a setting",
     "reason": "`SR:404` (`P:rows` `LayoutLanes`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Spacer\"\n\"Spacer\" (plus icon before the text)\nGhost button, size `xs`, muted. A click adds a new spacer chip at the end of the Bottom lane. There is no limit on the number of spacers.",
+    "words": "Button \"Spacer\"\n\"Spacer\" (plus icon before the text)\nGhost button, size `xs`, muted. A click adds a new spacer chip at the end of the Bottom lane. There is no limit on the number of spacers.\nSetting: layout",
     "reason": "`SR:389` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text of the empty Hidden lane\n\"Drop an item here to hide it.\"\nShows in the Hidden lane when it has no chip. 12px, muted.",
+    "words": "Text of the empty Hidden lane\n\"Drop an item here to hide it.\"\nShows in the Hidden lane when it has no chip. 12px, muted.\nSetting: not a setting",
     "reason": "`SR:442` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Chip\n\"Project icon\"\nSquare icon.",
+    "words": "Chip\n\"Project icon\"\nSquare icon.\nSetting: layout",
     "reason": "same | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Chip\n\"Project name\"\nFolder icon.",
+    "words": "Chip\n\"Project name\"\nFolder icon.\nSetting: layout",
     "reason": "same | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Chip\n\"Branch and worktree\"\nBranch icon. It has a form menu: the chip shows \"Icon and name\" or \"Icon only\", and a chevron button.",
+    "words": "Chip\n\"Branch and worktree\"\nBranch icon. It has a form menu: the chip shows \"Icon and name\" or \"Icon only\", and a chevron button.\nSetting: layout",
     "reason": "same | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Chip\n\"Running terminals\"\nTerminal icon.",
+    "words": "Chip\n\"Running terminals\"\nTerminal icon.\nSetting: layout",
     "reason": "same | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Chip\n\"Pull request\"\nPull request icon.",
+    "words": "Chip\n\"Pull request\"\nPull request icon.\nSetting: layout",
     "reason": "same | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Chip\n\"Linked issues\"\nIssue icon (a circle with a dot).",
+    "words": "Chip\n\"Linked issues\"\nIssue icon (a circle with a dot).\nSetting: layout",
     "reason": "same | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Chip\n\"Harness\"\nCPU icon. t3code calls it \"Provider\".",
+    "words": "Chip\n\"Harness\"\nCPU icon. t3code calls it \"Provider\".\nSetting: layout",
     "reason": "same | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Chip\n\"Running subagents\"\nRobot icon.",
+    "words": "Chip\n\"Running subagents\"\nRobot icon.\nSetting: layout",
     "reason": "same | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Chip\n\"Time and status\"\nClock icon.",
+    "words": "Chip\n\"Time and status\"\nClock icon.\nSetting: layout",
     "reason": "same | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tooltip of a chip\nThe chip name, for example \"Pull request\"\nShows above the chip on hover and on keyboard focus. Not on a spacer. It lets a person read a name that is cut.",
+    "words": "Tooltip of a chip\nThe chip name, for example \"Pull request\"\nShows above the chip on hover and on keyboard focus. Not on a spacer. It lets a person read a name that is cut.\nSetting: not a setting",
     "reason": "`SR:404` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Drag of a chip with the pointer\nThe chip that the person drags shows at 40% opacity in its old place until the drop. A drag that ends outside a lane changes nothing.",
+    "words": "Drag of a chip with the pointer\nThe chip that the person drags shows at 40% opacity in its old place until the drop. A drag that ends outside a lane changes nothing.\nSetting: layout",
     "reason": "`SR:404` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Drop on a lane (not on a chip)\nThe chip goes to the end of that lane.",
+    "words": "Drop on a lane (not on a chip)\nThe chip goes to the end of that lane.\nSetting: layout",
     "reason": "`SR:442` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -334,7 +334,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Drop on a chip\nThe chip goes immediately before that chip, in the lane of that chip. A drop of a chip on itself changes nothing.",
+    "words": "Drop on a chip\nThe chip goes immediately before that chip, in the lane of that chip. A drop of a chip on itself changes nothing.\nSetting: layout",
     "reason": "`SR:404` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -349,7 +349,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Rule: the title always shows\n\"Thread title\" cannot go to \"Hidden\". While the person drags it, the Hidden lane shows at 50% opacity and does not accept the drop. Arrow Down from the Bottom lane does nothing for it.",
+    "words": "Rule: the title always shows\n\"Thread title\" cannot go to \"Hidden\". While the person drags it, the Hidden lane shows at 50% opacity and does not accept the drop. Arrow Down from the Bottom lane does nothing for it.\nSetting: layout",
     "reason": "`SR:413` (`P:rows-data` `canPlaceSidebarRowItem`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -364,7 +364,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Rule: a hidden spacer is removed\nA spacer that a person moves to \"Hidden\" (drop or Arrow Down) is deleted. The Hidden lane never holds a spacer.",
+    "words": "Rule: a hidden spacer is removed\nA spacer that a person moves to \"Hidden\" (drop or Arrow Down) is deleted. The Hidden lane never holds a spacer.\nSetting: layout",
     "reason": "`SR:389` (`P:rows-data` `moveSidebarRowToken`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -379,7 +379,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Keyboard: Arrow Left, Arrow Right on a chip with focus\nThe chip moves one place to the start or to the end of its lane. At the first or the last place the key does nothing. The key does not scroll the dialog.",
+    "words": "Keyboard: Arrow Left, Arrow Right on a chip with focus\nThe chip moves one place to the start or to the end of its lane. At the first or the last place the key does nothing. The key does not scroll the dialog.\nSetting: layout",
     "reason": "`SR:404` (`P:rows` `keyMoveTargets`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -394,7 +394,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Keyboard: Arrow Up, Arrow Down on a chip with focus\nThe chip moves to the lane above or below (sequence: Top, Middle, Bottom, Hidden). It keeps its place number, or goes to the end when the new lane is shorter. At the Top lane Arrow Up does nothing. At the Hidden lane Arrow Down does nothing.",
+    "words": "Keyboard: Arrow Up, Arrow Down on a chip with focus\nThe chip moves to the lane above or below (sequence: Top, Middle, Bottom, Hidden). It keeps its place number, or goes to the end when the new lane is shorter. At the Top lane Arrow Up does nothing. At the Hidden lane Arrow Down does nothing.\nSetting: layout",
     "reason": "`SR:404` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -409,7 +409,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Form menu button of a chip (chevron), on \"Thread title\" and \"Branch and worktree\" only\nAria label: \"Show Thread title as\", \"Show Branch and worktree as\"\nA ghost icon button, size `icon-xs`, in the same box as the chip, after the form text. A click opens the menu. The menu aligns with the start of the button.",
+    "words": "Form menu button of a chip (chevron), on \"Thread title\" and \"Branch and worktree\" only\nAria label: \"Show Thread title as\", \"Show Branch and worktree as\"\nA ghost icon button, size `icon-xs`, in the same box as the chip, after the form text. A click opens the menu. The menu aligns with the start of the button.\nSetting: layout",
     "reason": "`SR:561` (`P:rows` `ItemFormMenu`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -424,7 +424,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Heading of the form menu\n\"Show Thread title as\", \"Show Branch and worktree as\"\nThe heading and the radio items are in one `DropdownMenuGroup` (SP-D5). One item is always selected.",
+    "words": "Heading of the form menu\n\"Show Thread title as\", \"Show Branch and worktree as\"\nThe heading and the radio items are in one `DropdownMenuGroup` (SP-D5). One item is always selected.\nSetting: not a setting",
     "reason": "`SR:548-557` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
@@ -439,7 +439,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Radio item of \"Thread title\"\n\"One line\"\nDefault. The title shows on one line with an ellipsis.",
+    "words": "Radio item of \"Thread title\"\n\"One line\"\nDefault. The title shows on one line with an ellipsis.\nSetting: layout: form `truncate`",
     "reason": "`SR:548` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"

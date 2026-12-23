@@ -1,0 +1,30 @@
+[
+  {
+    "id": "MA-1204",
+    "ticket": 1729,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The target for the Thread store: no call of the store blocks the event loop of the daemon for more than 50 ms. Ran, on a quiet machine: an `append` with the automatic checkpoint blocks for 27 ms in the worst of 13 runs, the open of a thread of 50 MB for 9 ms, and `deleteLog` of 50 MB for 29 ms. A snapshot write does not block. Two calls do not meet the target: a vacuum of all free pages in one call blocks for 81 to 155 ms, so each vacuum call has a page count (TM-05), and one of 97 large checkpoints in the build of a 50 MB thread blocked for 51 ms.",
+    "reason": "The ticket sets the target. The numbers are of the resolution. They are the base for TM-02 (no worker thread) and TM-05.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1729",
+      "https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457"
+    ],
+    "proof": {
+      "none": "a measured target; TM-05 has the test for the page count"
+    }
+  },
+  {
+    "id": "MA-1207",
+    "ticket": 1729,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: the time of an `append` with the projector of SS-30 in its transaction. The measurement gave 0.74 ms at the 95th percentile with eight threads that stream, and it had no projector. The targets are less than 2 ms for an `append` at the 95th percentile, and no block of the event loop of more than 50 ms. The build ticket of the projector measures the `append` again with eight threads. TM-02 (no worker thread) depends on this result.",
+    "reason": "The resolution of #1729 names it in \"Not measured, and the limits\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457",
+      "https://github.com/audio-dog/cogwork/issues/1729"
+    ],
+    "proof": "module-test"
+  }
+]

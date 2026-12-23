@@ -1,0 +1,45 @@
+[
+  {
+    "id": "MA-1025",
+    "ticket": 1758,
+    "kind": "finding",
+    "system": "shared",
+    "words": "When a script starts Claude Code from inside a Claude Code session, Claude Code answers \"Not logged in\" if the `CLAUDE_*` and `ANTHROPIC_*` variables of that session stay in its environment. Ran. A script for a live run removes these variables first, or it starts with `env -i` and gives only `PATH`, `HOME`, `TMPDIR` and `USER`. When the live run uses a gateway (TS-26), the script then adds the gateway variables by name.",
+    "reason": "The error text sends an agent to a sign-in that is not necessary. The same can occur in the product when a person starts the daemon from a terminal of a Claude Code session (inference).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1758",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-not-verified.md"
+    ],
+    "proof": {
+      "none": "a fact for an agent that starts a live run"
+    }
+  },
+  {
+    "id": "MA-1026",
+    "ticket": 1758,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: Claude Code on its sign-in, with no API gateway. Each Claude Code case of the portable handoff ran through a gateway. On the sign-in, the token count of a handoff (24,194 tokens for 63,933 bytes, PH-32) and the context window of a model can be different. The rule of PH-32 (4 bytes for each token) does not change with it. The first live run on a sign-in reads `contextWindow` again and compares it with the Harness catalog (PH-34).",
+    "reason": "The sign-in of the machine was at its spend limit until 2027-01-01.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1758#issuecomment-7847430531",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-not-verified.md"
+    ],
+    "proof": {
+      "none": "a check for a live run: it needs the sign-in of the person"
+    }
+  },
+  {
+    "id": "MA-1027",
+    "ticket": 1758,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Harness catalog has a context window of 1,000,000 tokens for the Claude models `claude-sonnet-5-5`, `claude-opus-5-5` and `claude-haiku-5-5`. Claude Code 2.1.337 reported this number as `contextWindow` in the `modelUsage` of each result message, through an API gateway. Ran on each of the three models. For Codex, `modelContextWindow` of the model of the prototype was 258,400. Cursor reports no window (IN-01).",
+    "reason": "PH-34: a value that the Harness reports at run time has priority, and the catalog has the value before the first result.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1758#issuecomment-7847430531",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-decisions-that-must-change.md"
+    ],
+    "proof": "module-test"
+  }
+]

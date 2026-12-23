@@ -1,0 +1,104 @@
+[
+  {
+    "id": "MA-513",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A save refuses a Workflow document in these cases, because the text does not decode:** a key that the schema does not have, for example `transitions` (an unknown key is an error, and it is not ignored); an empty body; a setting of a Run, for example `account`, in a Workflow that has `sends-to`; a Trigger that is not a schedule in a Workflow that has `sends-to`; the key `started-by` on a Trigger that is not a GitHub Trigger. The schema uses `Schema.optionalKey` and `onExcessProperty: \"error\"`. Three other cases are not refused: a chain Trigger that names no Workflow, a match on a field that the result does not have, and a match on a value that the field cannot have. They depend on a second Workflow, so each one is a Diagnostic that stops the Workflow.",
+    "reason": "Ran with one document for each case (`docs/research/workflow-model-examples/refused/`, 2026-12-15). A document of `main` with `transitions` must not pass with no message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/check.mjs",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/refused/a-transition.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/refused/no-instructions.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-514",
+    "ticket": 1528,
+    "kind": "finding",
+    "system": "afk",
+    "words": "For \"a person with write access\" (SP-08, WM-30) and for the mark of the Work context (WM-10), Cogwork reads `GET /repos/{owner}/{repo}/collaborators/{username}/permission`. Write access is the value `admin` or `write` of `permission`. GitHub gives `maintain` as `write`, and `triage` as `read`. The field `author_association` is an approximation: it can only say \"no\". A value that is not `OWNER`, `MEMBER` or `COLLABORATOR` has no write access, and each of these three values needs the permission read. `trustedAuthor` in `packages/engine/src/github/client.ts` on `main` does this, with the read `readCollaboratorPermission` of the same file (read in source); the Trigger rule uses the same function. The person of the rule is the one who caused the event: for a label, the person who added the label, not the author of the issue.",
+    "reason": "`author_association` says how a person is related to the repository, and not what the person can do. The input of 2026-12-10 marks the fact as read in docs, with an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7599513254",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/engine/src/github/client.ts"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-515",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The instructions of a Workflow must not push the agent to report success.** \"I did not do it, because…\" is a normal end: the agent calls `result` with a failure and the reason. This is a rule for the text of each shipped template, for the short text that Cogwork adds to each Run (WM-23), and for a reminder (TO-08). Each template says when to give a failed result.",
+    "reason": "In 9 days, 14 of 16 agents reported success with the check still red (NW-03).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7744346435",
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-517",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**After Start over, a chat thread that points at the worktree folder of the Work item stays.** It keeps its conversation, and the preview of Start over names it. Its next turn shows the setup card of GC-06 with the failure, and no turn starts, because Start over deleted the worktree folder and the branch. Cogwork does not make a new branch for it.",
+    "reason": "The answer to the open point of #1530. GC-16: when the branch is gone, the card shows. That Cogwork makes no new branch follows from GC-06: it never selects a different folder by itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7786208055",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7747686614"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-537",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The keys and the parameters of the Trigger entries in a Workflow document.** An entry is one item of `triggers` with `when: <key>`. Schedule: `schedule.every` (`interval`, for example `1h`: a number and `m`, `h` or `d`), `schedule.daily` (`at: \"09:00\"`, and optional `weekdays`, numbers from 0 to 6), `schedule.once` (`at`, a date and a time). Issue, with the prefix `github` or `linear`: `<prefix>.issue-has-label` (`label`), `<prefix>.new-issue`, `<prefix>.new-comment-from-person` (optional `label`: only for an issue with this label). The first two accept `filters`: `<prefix>.issue-not-blocked`, `<prefix>.blockers-have-open-pull-requests`, `<prefix>.issue-has-no-open-pull-request`. Pull request: `github.pull-request-checks-failed`, `github.pull-request-conflicts-with-base`, `github.pull-request-behind-merged-pull-request`, `github.new-pull-request`, `github.new-commit`, `github.new-review-comment-from-person`, `github.new-finding-from-bot` (`bot`). Granola: `granola.note-generated`, `granola.note-edited`. Cogwork: `cogwork.run-ended` (`workflow`, the name of a Workflow; optional `result: value` or `result: failure`; optional `where`, a map from a field of the result to its value). Each GitHub entry accepts `started-by`: `write-access` (the default), `anyone`, or `{ people: [<login>] }`. The Slack entries keep the keys of `main`: `slack.i-am-mentioned`, `slack.message-in-channel`, `slack.reaction-added`. The filter for the Assignee allowlist keeps `github.assignees` and `linear.assignees`.",
+    "reason": "The schema of `check.mjs` decoded the 18 example documents with these names (ran), and the editor prototype uses the same names. They were working names; the later tickets kept them. That the Slack entries and the Assignee allowlist keep the keys of `main` is an inference: the check did not have them.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/check.mjs",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-Q1",
+    "ticket": 1528,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "B. It keeps the group for the Parks with the same cause, it gives a shared problem one entry with its action, and it adds no page. One broken install made 13 Parks (#1528), and B clears them with one \"Try again\".",
+    "reason": "The question for the maintainer: In \"Needs you\", how do the Parks (Runs that ended with work left) and a shared problem (for example a Harness that is signed out) show? The prototype on `main` (`/layout-prototype?layout=D&needsYou=A`, `B` or `C`, pull request 1789) has three variants: A, flat rows with \"Try again\" and Settle on hover; B, groups by cause, with one \"Try again\" for all Parks of a cause and the fix of a shared problem as a button; C, one row for a cause, which opens a page with its Parks in the main view. Today one decision asks for one group for the Parks with the same cause (WM-46, NW-05, WM-A9), and the accepted list of \"Needs you\" is flat (WR-35). What the answer changes: A: WR-35 stays, and the sentence on one group goes from WM-46, NW-05 and WM-A9; 13 Parks need 13 clicks. B: WR-35 changes from a flat list to groups by cause, and \"Try again\" works on a group. C: the main view also gets a page for a cause and a page for a shared problem. In each case WR-Q13 gets its answer, and the component of the variant is the start of the build ticket (DC-16).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528",
+      "https://github.com/audio-dog/cogwork/issues/1767",
+      "https://github.com/audio-dog/cogwork/issues/1769"
+    ],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "MA-Q2",
+    "ticket": 1528,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "One open pull request in the list is sufficient, for the item and for each blocker.",
+    "reason": "The question for the maintainer: A Work item has a list of pull requests, with one for each Repository at most (GC-74). When does the item \"have an open pull request\", for the filter \"has no open pull request\" of the Implement template and for the end of its Run (WM-31): when one pull request of the list is open, or when each Repository that the Run changed has one? The same question applies to the filter \"the blockers have open pull requests\" (WM-32) for one blocker. What the answer changes: One is sufficient: the filter reads only the list, and an Implement Run is done when the first pull request is open, also when the agent opened none in a second Repository; its result must name the missing one. One in each changed Repository: the engine must find which Repositories the Run changed, and a Run that opened only a part of the pull requests becomes a Park.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528",
+      "https://github.com/audio-dog/cogwork/issues/1530"
+    ],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  }
+]

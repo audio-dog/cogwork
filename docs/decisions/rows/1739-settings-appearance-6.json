@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Font picker button of \"Monospace font\"\nThe name of the selected font, or \"SF Mono\". Aria label: \"Monospace font family\"\nSP-AP-146. The list has only monospace fonts (SP-AP-150).",
+    "words": "Font picker button of \"Monospace font\"\nThe name of the selected font, or \"SF Mono\". Aria label: \"Monospace font family\"\nSP-AP-146. The list has only monospace fonts (SP-AP-150).\nSetting: `typography.codeFamily`",
     "reason": "`settings/FontFamilyPicker.tsx` | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Size select of \"Monospace font\"\nItems: \"10 px\" … \"18 px\". Aria label: \"Code font size\"\nDefault \"13 px\". A search for \"Code font size\" jumps to this row, or to the row \"Code font\" when \"Separate fonts\" is on. The prototype keeps each size as text: SP-AP-230.",
+    "words": "Size select of \"Monospace font\"\nItems: \"10 px\" … \"18 px\". Aria label: \"Code font size\"\nDefault \"13 px\". A search for \"Code font size\" jumps to this row, or to the row \"Code font\" when \"Separate fonts\" is on. The prototype keeps each size as text: SP-AP-230.\nSetting: `typography.codeSize`",
     "reason": "`TY:329-350` | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Code preview\nHeader line: \"src/formatUser.ts\". Four lines, each with a mark and a text: \" \" `export function formatUser(user: User) {`; \"-\" `  return user.name.toUpperCase();`; \"+\" ``  return `${user.name} <${user.email}>`; // 0O 1lI``; \" \" `}`\nA box with a border and round corners. The header line is muted, with a line below it. The \"-\" line has a faint red background, the \"+\" line a faint green background. The marks are muted and cannot be selected. The lines do not wrap. The font is the code font, then \"SF Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace. The size is the code size. The text \"0O 1lI\" lets a person compare letters that look the same.",
+    "words": "Code preview\nHeader line: \"src/formatUser.ts\". Four lines, each with a mark and a text: \" \" `export function formatUser(user: User) {`; \"-\" `  return user.name.toUpperCase();`; \"+\" ``  return `${user.name} <${user.email}>`; // 0O 1lI``; \" \" `}`\nA box with a border and round corners. The header line is muted, with a line below it. The \"-\" line has a faint red background, the \"+\" line a faint green background. The marks are muted and cannot be selected. The lines do not wrap. The font is the code font, then \"SF Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace. The size is the code size. The text \"0O 1lI\" lets a person compare letters that look the same.\nSetting: not a setting",
     "reason": "`settings/SettingsFontPreviews.tsx` (`P:typo` `CodeFontPreview`) | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Terminal preview\nAria label: \"Terminal font preview\". Seven lines: \"→ cogwork git:(main) ✗ pnpm build\", an empty line, \" VITE v7.1.1 ready in 1.24s\", an empty line, \" ✓ 85 passed △ 2 warnings ✗ 0 failed\", an empty line, \"→ cogwork git:(main) ✗ \"\nA `pre` box with a border and round corners. In the row \"Monospace font\" it uses the code family and the code size. In the row \"Terminal font\" it uses the terminal family and the terminal size. Same fallback fonts as SP-AP-139.",
+    "words": "Terminal preview\nAria label: \"Terminal font preview\". Seven lines: \"→ cogwork git:(main) ✗ pnpm build\", an empty line, \" VITE v7.1.1 ready in 1.24s\", an empty line, \" ✓ 85 passed △ 2 warnings ✗ 0 failed\", an empty line, \"→ cogwork git:(main) ✗ \"\nA `pre` box with a border and round corners. In the row \"Monospace font\" it uses the code family and the code size. In the row \"Terminal font\" it uses the terminal family and the terminal size. Same fallback fonts as SP-AP-139.\nSetting: not a setting",
     "reason": "`settings/SettingsFontPreviews.tsx` (`P:typo` `TerminalFontPreview`) | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Code font\" (only when \"Separate fonts\" is on)\nTitle: \"Code font\". Description: \"Code blocks, diffs, and file previews.\"\nA font row with the code preview SP-AP-139 below it. The picker (aria label \"Code font family\", default name \"SF Mono\", only monospace fonts) and the size select (aria label \"Code font size\", 10 to 18 px, default 13) are as SP-AP-137 and SP-AP-138. Search words: \"typography family size monospace font code blocks diffs file previews\".",
+    "words": "Row \"Code font\" (only when \"Separate fonts\" is on)\nTitle: \"Code font\". Description: \"Code blocks, diffs, and file previews.\"\nA font row with the code preview SP-AP-139 below it. The picker (aria label \"Code font family\", default name \"SF Mono\", only monospace fonts) and the size select (aria label \"Code font size\", 10 to 18 px, default 13) are as SP-AP-137 and SP-AP-138. Search words: \"typography family size monospace font code blocks diffs file previews\".\nSetting: `typography.codeFamily`, `typography.codeSize` (see SP-AP-136)",
     "reason": "`TY:139` | W | Serves: ST-09, SP-D11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Terminal font\" (only when \"Separate fonts\" is on)\nTitle: \"Terminal font\". Description: \"Terminal output, independent from code blocks and diffs.\"\nA font row with the terminal preview SP-AP-140 below it. Search words: \"typography family size monospace output\".",
+    "words": "Row \"Terminal font\" (only when \"Separate fonts\" is on)\nTitle: \"Terminal font\". Description: \"Terminal output, independent from code blocks and diffs.\"\nA font row with the terminal preview SP-AP-140 below it. Search words: \"typography family size monospace output\".\nSetting: `typography.terminalFamily`: text. Default `\"\"` (shows as \"SF Mono\"). `typography.terminalSize`: 8 to 20 px. Default `12`. machine",
     "reason": "`TY:185` | W | Serves: ST-09, SP-D11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Font picker button of \"Terminal font\"\nThe name of the selected font, or \"SF Mono\". Aria label: \"Terminal font family\"\nSP-AP-146. Only monospace fonts.",
+    "words": "Font picker button of \"Terminal font\"\nThe name of the selected font, or \"SF Mono\". Aria label: \"Terminal font family\"\nSP-AP-146. Only monospace fonts.\nSetting: `typography.terminalFamily`",
     "reason": "`settings/FontFamilyPicker.tsx` | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Size select of \"Terminal font\"\nItems: \"8 px\" … \"20 px\". Aria label: \"Terminal font size\"\nDefault \"12 px\". A search for \"Terminal font size\" jumps to the row \"Terminal font\".",
+    "words": "Size select of \"Terminal font\"\nItems: \"8 px\" … \"20 px\". Aria label: \"Terminal font size\"\nDefault \"12 px\". A search for \"Terminal font size\" jumps to the row \"Terminal font\".\nSetting: `typography.terminalSize`",
     "reason": "`TY:185-227` | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset button of a font row\nTooltip: \"Reset to default\". Aria label: \"Reset {row title} to default\", for example \"Reset Monospace font to default\"\nOne button for the two values. It shows when the file holds the family key or the size key of the row. A click removes the two keys.",
+    "words": "Reset button of a font row\nTooltip: \"Reset to default\". Aria label: \"Reset {row title} to default\", for example \"Reset Monospace font to default\"\nOne button for the two values. It shows when the file holds the family key or the size key of the row. A click removes the two keys.\nSetting: not a setting",
     "reason": "`TY:86-91` (`P:typo` `FontRow`) | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Font picker, general\nThe button text is the font name, one line with truncation\nThe Combobox of `@cogwork/ui`. The button is an outline button, size `sm`, normal weight, the name at the left. A click opens a list 18rem wide that aligns with the end of the button. The value of the list is the selected font, or the default item. A choice writes the family at once and closes the list. The list cannot have \"no choice\".",
+    "words": "Font picker, general\nThe button text is the font name, one line with truncation\nThe Combobox of `@cogwork/ui`. The button is an outline button, size `sm`, normal weight, the name at the left. A click opens a list 18rem wide that aligns with the end of the button. The value of the list is the selected font, or the default item. A choice writes the family at once and closes the list. The list cannot have \"no choice\".\nSetting: see each row",
     "reason": "`settings/FontFamilyPicker.tsx` (`P:typo` `FontFamilyPicker`) | W | Serves: ST-09, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search field of the font picker, at the top of the list\nPlaceholder: \"Search fonts…\". Aria label: \"Search fonts\"\nThe person types a part of a font name, and the list shows only the fonts that match. The first match is highlighted at once, so Enter selects it. Arrow keys move the highlight. Escape closes the list.",
+    "words": "Search field of the font picker, at the top of the list\nPlaceholder: \"Search fonts…\". Aria label: \"Search fonts\"\nThe person types a part of a font name, and the list shows only the fonts that match. The first match is highlighted at once, so Enter selects it. Arrow keys move the highlight. Escape closes the list.\nSetting: not a setting",
     "reason": "`settings/FontFamilyPicker.tsx:206` | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "First item of the font list: the default font\nThe name of the default font (\"SF Pro\", the interface font, or \"SF Mono\": see each row), and at the right the faint words \"System default\" (10px)\nA choice of this item writes `\"\"`. It is selected when the value is `\"\"`. In the picker of \"Prompt font\" the same font name can show two times: SP-AP-232. It shows also in a search, when its font name matches.",
+    "words": "First item of the font list: the default font\nThe name of the default font (\"SF Pro\", the interface font, or \"SF Mono\": see each row), and at the right the faint words \"System default\" (10px)\nA choice of this item writes `\"\"`. It is selected when the value is `\"\"`. In the picker of \"Prompt font\" the same font name can show two times: SP-AP-232. It shows also in a search, when its font name matches.\nSetting: not a setting",
     "reason": "`settings/FontFamilyPicker.tsx` | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Font items of the list\nThe font name\nEach name shows in its own font. A long name is cut with an ellipsis. The sequence is the alphabet. The fixture list of the prototype: \"Avenir Next\", \"Berkeley Mono\", \"Fira Code\", \"Geist\", \"Geist Mono\", \"Helvetica Neue\", \"IBM Plex Mono\", \"IBM Plex Sans\", \"Inter\", \"JetBrains Mono\", \"Menlo\", \"Monaco\", \"New York\", \"SF Mono\", \"SF Pro\".",
+    "words": "Font items of the list\nThe font name\nEach name shows in its own font. A long name is cut with an ellipsis. The sequence is the alphabet. The fixture list of the prototype: \"Avenir Next\", \"Berkeley Mono\", \"Fira Code\", \"Geist\", \"Geist Mono\", \"Helvetica Neue\", \"IBM Plex Mono\", \"IBM Plex Sans\", \"Inter\", \"JetBrains Mono\", \"Menlo\", \"Monaco\", \"New York\", \"SF Mono\", \"SF Pro\".\nSetting: not a setting: a fixture list",
     "reason": "`settings/FontFamilyPicker.tsx` (`P:data` `installedFonts`) | S: the build must list the fonts that are installed on the machine. | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Monospace filter of the font list\nThe pickers of \"Monospace font\", \"Code font\" and \"Terminal font\" list only monospace fonts. In the fixture: \"Berkeley Mono\", \"Fira Code\", \"Geist Mono\", \"IBM Plex Mono\", \"JetBrains Mono\", \"Menlo\", \"Monaco\", \"SF Mono\". The pickers of \"Interface font\" and \"Prompt font\" list each font.",
+    "words": "Monospace filter of the font list\nThe pickers of \"Monospace font\", \"Code font\" and \"Terminal font\" list only monospace fonts. In the fixture: \"Berkeley Mono\", \"Fira Code\", \"Geist Mono\", \"IBM Plex Mono\", \"JetBrains Mono\", \"Menlo\", \"Monaco\", \"SF Mono\". The pickers of \"Interface font\" and \"Prompt font\" list each font.\nSetting: not a setting",
     "reason": "`TY:477-539` | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-150-to-sp-ap-155.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Empty text of the font list\n\"No fonts found.\"\nShows when no font matches the search.",
+    "words": "Empty text of the font list\n\"No fonts found.\"\nShows when no font matches the search.\nSetting: not a setting",
     "reason": "`settings/FontFamilyPicker.tsx:212` | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-150-to-sp-ap-155.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Word wrap\" with a switch\nTitle: \"Word wrap\". Description: \"Wrap long lines in code blocks, diffs, and file previews by default.\" Aria label of the switch: \"Wrap code, diffs, and file previews by default\"\nDefault on. It does not change the previews of this section. Search words: \"long lines code blocks diffs file previews\".",
+    "words": "Row \"Word wrap\" with a switch\nTitle: \"Word wrap\". Description: \"Wrap long lines in code blocks, diffs, and file previews by default.\" Aria label of the switch: \"Wrap code, diffs, and file previews by default\"\nDefault on. It does not change the previews of this section. Search words: \"long lines code blocks diffs file previews\".\nSetting: `typography.wordWrap`: boolean. Default `true`. machine",
     "reason": "`TY:260` | W | Serves: TL-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-150-to-sp-ap-155.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Advanced\" fold of the section\n\"Advanced\"\nSP-FR-120 to SP-FR-123. It holds \"Separate fonts\" and, on macOS, \"Font smoothing\".",
+    "words": "\"Advanced\" fold of the section\n\"Advanced\"\nSP-FR-120 to SP-FR-123. It holds \"Separate fonts\" and, on macOS, \"Font smoothing\".\nSetting: not a setting",
     "reason": "`TY:377-382` | W | Serves: ST-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-150-to-sp-ap-155.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Advanced › row \"Separate fonts\" with a switch\nTitle: \"Separate fonts\". Description: \"Set the code and terminal fonts separately instead of one monospace font.\"\nDefault off. On: the row \"Monospace font\" goes, and the rows \"Code font\" and \"Terminal font\" show in its place (SP-AP-124). Off: the opposite. The values of the terminal keys stay in the file while the switch is off. Search words: \"typography advanced code terminal font family size individually\".",
+    "words": "Advanced › row \"Separate fonts\" with a switch\nTitle: \"Separate fonts\". Description: \"Set the code and terminal fonts separately instead of one monospace font.\"\nDefault off. On: the row \"Monospace font\" goes, and the rows \"Code font\" and \"Terminal font\" show in its place (SP-AP-124). Off: the opposite. The values of the terminal keys stay in the file while the switch is off. Search words: \"typography advanced code terminal font family size individually\".\nSetting: `typography.separateFonts`: boolean. Default `false`. machine",
     "reason": "`TY:299` | W | Serves: ST-09, SP-D11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-150-to-sp-ap-155.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Advanced › row \"Font smoothing\" with a switch\nTitle: \"Font smoothing\". Description: \"Use thinner grayscale text smoothing instead of the macOS default.\"\nDefault on. The row shows on macOS only. On other systems the fold has one row, and the search still finds \"Font smoothing\": SP-AP-231. Search words: \"typography text grayscale anti aliasing macos thin\".",
+    "words": "Advanced › row \"Font smoothing\" with a switch\nTitle: \"Font smoothing\". Description: \"Use thinner grayscale text smoothing instead of the macOS default.\"\nDefault on. The row shows on macOS only. On other systems the fold has one row, and the search still finds \"Font smoothing\": SP-AP-231. Search words: \"typography text grayscale anti aliasing macos thin\".\nSetting: `typography.fontSmoothing`: boolean. Default `true`. machine",
     "reason": "`TY:229` | W | Serves: ST-26",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-150-to-sp-ap-155.md"

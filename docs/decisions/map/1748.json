@@ -1,0 +1,135 @@
+[
+  {
+    "ticket": 1748,
+    "read": "d1f32c75",
+    "statements": 49,
+    "items": [
+      {
+        "words": "No Harness holds a turn at a limit: the turn fails immediately, so Cogwork must continue it itself.",
+        "rows": [],
+        "none": "duplicate: The item of #1711 'This answers the \"Not verified\" point: Claude Code does not hold a turn at a limit' of this batch: it has the `fix` of HE-11."
+      },
+      {
+        "words": "Claude Code: an API key, and a gateway token: rate_limits_available: false, subscription_type: null.",
+        "rows": [
+          "MA-222"
+        ]
+      },
+      {
+        "words": "Cursor: This account gets no planUsage, so its limits are not known.",
+        "rows": [
+          "MA-223"
+        ]
+      },
+      {
+        "words": "A model of Cursor stops only when autoPercentUsed and apiPercentUsed are full. Each other model stop",
+        "rows": [
+          "MA-224"
+        ]
+      },
+      {
+        "words": "The usage limit codes are FREE_USER_USAGE_LIMIT and PRO_USER_USAGE_LIMIT.",
+        "rows": [
+          "MA-225"
+        ]
+      },
+      {
+        "words": "The SDK waits out RATE_LIMITED itself, with no message, for 5 minutes at most.",
+        "rows": [
+          "MA-226"
+        ]
+      },
+      {
+        "words": "The interface of the usage state function, as it ran: UsageWindow, AccountLimits, LimitStop, UsageSt",
+        "rows": [
+          "MA-227",
+          "MA-228"
+        ]
+      },
+      {
+        "words": "The fixed output for a fake CLI: three files. Claude Code: a record of the real CLI at a limit. Code",
+        "rows": [
+          "MA-112"
+        ]
+      },
+      {
+        "words": "Passed to #1532: where the reads and the function live. [The limit stop is one event of a turn: the",
+        "rows": [
+          "MA-311",
+          "MA-312",
+          "MA-332"
+        ]
+      },
+      {
+        "words": "The Harness catalog needs the model family of each model.",
+        "rows": [
+          "MA-313"
+        ]
+      },
+      {
+        "words": "Not verified: numbers of a Claude plan window; API key and setup-token reads; a real limit stop on C",
+        "rows": [],
+        "none": "duplicate: The item of #1711 'Not verified: the numbers of a plan window of Claude Code' of this batch. Its rows MA-201 to MA-204 hold each point, also `rate_limit_event` in a permitted turn and the code of `@cursor/sdk` 1.6.0."
+      },
+      {
+        "words": "Passed to #1531: 23 cases for the limit read and the limit signal, and the fixed output.",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: prototype/1748-harness-limit-reads:docs/research/harness-limit-reads-prototype-decisions.md"
+      },
+      {
+        "words": "Claude Code: with extra usage on, one window extra_usage with no reset time. A full plan window does",
+        "rows": [
+          "MA-234"
+        ]
+      },
+      {
+        "words": "Codex, ordinaryUsageAllowed: false: the translation adds a full window with no reset time, so the st",
+        "rows": [
+          "MA-235"
+        ]
+      },
+      {
+        "words": "Each read has a deadline at its port, and a time-out becomes NotKnown. A check has a deadline. No re",
+        "rows": [
+          "MA-103"
+        ]
+      },
+      {
+        "words": "After a limit stop, the Claude Agent SDK throws from the message stream when the input ends. This is",
+        "rows": [
+          "MA-237"
+        ]
+      },
+      {
+        "words": "Cursor: a key that is not valid gives \"signed out\", not a limit.",
+        "rows": [
+          "MA-104"
+        ]
+      },
+      {
+        "words": "Codex: the sequence at a usage limit: the snapshot, `error` with `usageLimitExceeded` and `willRetry",
+        "rows": [
+          "MA-239"
+        ]
+      },
+      {
+        "words": "The units. Claude Code: resetsAt of the event is in seconds, and resets_at of the read is an ISO 860",
+        "rows": [
+          "MA-240"
+        ]
+      },
+      {
+        "words": "The options for \"no MCP server and no hook\" are strictMcpConfig: true, mcpServers: {} and settings:",
+        "rows": [
+          "MA-241"
+        ]
+      },
+      {
+        "words": "What each fake must do (case 13: the fixed output for a fake CLI)",
+        "rows": [
+          "MA-113"
+        ]
+      }
+    ]
+  }
+]

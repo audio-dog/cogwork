@@ -1,0 +1,17 @@
+[
+  {
+    "id": "MA-Q14",
+    "ticket": 1513,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Yes. The code that starts a Harness process removes this one variable, so the result of DA-08 stays with a new cause.",
+    "reason": "The question for the maintainer: A finding of the Data folder ticket (DA-08) says that an agent does not get `COGWORK_HOME`, because the environment of a Harness is an allow list without it. That allow list goes (SP-06), and the desktop app gives the daemon `COGWORK_HOME`, so each agent would get it. Does Cogwork remove `COGWORK_HOME` from the environment of a Harness process? What the answer changes: Yes: one line at the process start and one test; a `cogwork` command in the shell of an agent then uses `~/.cogwork`, also when its own instance uses a different Data folder. The new row MA-1017 then needs an exception: it permits a removed variable only when the variable breaks a Harness. No: the agent gets the variable, and a command or a test of Cogwork in its shell reaches the instance that started the agent. In the two cases the sentence on the allow list in DA-08 goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1513"
+    ],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  }
+]

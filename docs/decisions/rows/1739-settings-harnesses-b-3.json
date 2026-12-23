@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Select of \"Compact idle threads\"\naria-label \"Compact idle threads\"; options \"Use default\", \"When you return\", \"Never\"\nSmall. Default \"Use default\" (the empty value). It saves on selection. The menu opens with its left edge at the left edge of the select. \"When you return\" or \"Never\" counts as a saved field for the reset button.",
+    "words": "Select of \"Compact idle threads\"\naria-label \"Compact idle threads\"; options \"Use default\", \"When you return\", \"Never\"\nSmall. Default \"Use default\" (the empty value). It saves on selection. The menu opens with its left edge at the left edge of the select. \"When you return\" or \"Never\" counts as a saved field for the reset button.\nSetting: Record",
     "reason": "`PSF` (runtime, data) | W; no effect. | Serves: PS-10a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Launch arguments\", Codex\n\"Launch arguments\" / \"Additional CLI arguments passed to codex app-server on session start.\" / no placeholder\nOne text for all arguments.",
+    "words": "Row \"Launch arguments\", Codex\n\"Launch arguments\" / \"Additional CLI arguments passed to codex app-server on session start.\" / no placeholder\nOne text for all arguments.\nSetting: Record: launch arguments",
     "reason": "`PSF` (data) | W; no effect. | Serves: PS-06, HA-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Launch arguments\", Claude\n\"Launch arguments\" / \"Additional CLI arguments passed on session start.\" / no placeholder\nOne text for all arguments.",
+    "words": "Row \"Launch arguments\", Claude\n\"Launch arguments\" / \"Additional CLI arguments passed on session start.\" / no placeholder\nOne text for all arguments.\nSetting: Record: launch arguments",
     "reason": "`PSF` (data) | W; no effect. | Serves: PS-06, HA-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row title and description\n\"Variables\" / \"API keys, base URLs, and other per-account CLI settings.\"\nThe boxes of the variables show below the row, full width.",
+    "words": "Row title and description\n\"Variables\" / \"API keys, base URLs, and other per-account CLI settings.\"\nThe boxes of the variables show below the row, full width.\nSetting: Record: environment variables",
     "reason": "`PIC` (\"per-instance\") (runtime) | W | Serves: PS-06, SE-04, HA-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Add variable\"\n\"Add variable\"\nOutline, small, with a plus icon. It adds an empty box at the end. A new variable is sensitive.",
+    "words": "Button \"Add variable\"\n\"Add variable\"\nOutline, small, with a plus icon. It adds an empty box at the end. A new variable is sensitive.\nSetting: Record",
     "reason": "`PIC` (runtime) | W | Serves: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Name field\nPlaceholder \"VARIABLE_NAME\"; aria-label \"Environment variable name {number}\" (the number starts at 1)\nMonospace, height 1.75rem. No spell check. It saves, trimmed, when the field loses focus. A name must start with a letter or \"_\", and then have only letters, digits and \"_\". A name that is not empty and not valid marks the field `aria-invalid`. No error text shows.",
+    "words": "Name field\nPlaceholder \"VARIABLE_NAME\"; aria-label \"Environment variable name {number}\" (the number starts at 1)\nMonospace, height 1.75rem. No spell check. It saves, trimmed, when the field loses focus. A name must start with a letter or \"_\", and then have only letters, digits and \"_\". A name that is not empty and not valid marks the field `aria-invalid`. No error text shows.\nSetting: Record",
     "reason": "`PIC` (runtime) | W; the prototype also keeps a name that is not valid. | Serves: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Remove button of a variable\naria-label \"Remove environment variable {name}\", or with the number when the name is empty\nA ghost icon button (1.25rem) with a red \"x\" icon. It removes the variable at once, with no confirm.",
+    "words": "Remove button of a variable\naria-label \"Remove environment variable {name}\", or with the number when the name is empty\nA ghost icon button (1.25rem) with a red \"x\" icon. It removes the variable at once, with no confirm.\nSetting: Record",
     "reason": "`PIC` (runtime) | W | Serves: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Value field, plain text\nPlaceholder \"value\"; aria-label \"Environment variable value {number}\"\nMonospace, height 1.75rem. A text field that shows the saved value. It saves when the field loses focus with a text that is not empty. An empty field does not change the saved value.",
+    "words": "Value field, plain text\nPlaceholder \"value\"; aria-label \"Environment variable value {number}\"\nMonospace, height 1.75rem. A text field that shows the saved value. It saves when the field loses focus with a text that is not empty. An empty field does not change the saved value.\nSetting: Record",
     "reason": "`PIC` (runtime) | W | Serves: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Value field, sensitive\nPlaceholder \"value\" (nothing saved) or \"Saved\" (a value is saved)\nA password field, no autocomplete. After a save the field is empty with the placeholder \"Saved\". A saved sensitive value never shows. A new text replaces the saved value.",
+    "words": "Value field, sensitive\nPlaceholder \"value\" (nothing saved) or \"Saved\" (a value is saved)\nA password field, no autocomplete. After a save the field is empty with the placeholder \"Saved\". A saved sensitive value never shows. A new text replaces the saved value.\nSetting: Not a setting: a secret in the Credential store (HA-04)",
     "reason": "`PIC` (runtime) | S: nothing is stored apart. | Serves: SE-04, HA-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-139-to-sp-ha-144.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Lock button\naria-label \"Mark environment variable {name} as sensitive\" (or with the number); tooltip \"Sensitive, stored separately\" (on) or \"Plain text\" (off)\nA ghost icon button (1.25rem), with a closed lock (sensitive) or an open lock. It has `aria-pressed`. A click changes the mode. It is disabled when the variable is sensitive and has a saved value: a person types a new value first.",
+    "words": "Lock button\naria-label \"Mark environment variable {name} as sensitive\" (or with the number); tooltip \"Sensitive, stored separately\" (on) or \"Plain text\" (off)\nA ghost icon button (1.25rem), with a closed lock (sensitive) or an open lock. It has `aria-pressed`. A click changes the mode. It is disabled when the variable is sensitive and has a saved value: a person types a new value first.\nSetting: Record",
     "reason": "`PIC` (runtime) | W | Serves: SE-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-139-to-sp-ha-144.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fixture variable of Claude · Work\nName \"ANTHROPIC_BASE_URL\", value \"https://llm.work.example.com\", plain text\nIt stands for an account that uses a different API address. A variable counts as a saved field for the reset button of a first account.",
+    "words": "Fixture variable of Claude · Work\nName \"ANTHROPIC_BASE_URL\", value \"https://llm.work.example.com\", plain text\nIt stands for an account that uses a different API address. A variable counts as a saved field for the reset button of a first account.\nSetting: Record",
     "reason": "Cogwork (accounts) | W | Serves: PS-06, HA-A1",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-139-to-sp-ha-144.md"

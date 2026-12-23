@@ -1,0 +1,64 @@
+[
+  {
+    "ticket": 1712,
+    "read": "1c362fda",
+    "statements": 67,
+    "items": [
+      {
+        "words": "PH-50. For a rewind, the event needs the cause \"rewind\", the two Sessions, the covered part, and the",
+        "rows": [
+          "MA-929"
+        ]
+      },
+      {
+        "words": "Not decided: how a rewind of the parent shows in the part before the fork point.",
+        "rows": [
+          "MA-404"
+        ]
+      },
+      {
+        "words": "Not verified: the error that each Harness gives for a lost native conversation, and how an adapter t",
+        "rows": [],
+        "none": "duplicate: The item of #1744 'The error of a lost native conversation (case 10)' of this batch. Its rows hold the errors and the test of 'lost'."
+      },
+      {
+        "words": "Passed to the test set: a case for each of the four capabilities (PH-02), for PH-03 and for PH-42.",
+        "rows": [
+          "PH-02",
+          "PH-03",
+          "PH-42",
+          "TS-04"
+        ]
+      },
+      {
+        "words": "The decision to turn the capability on stays with the chat spec: the text path serves each Harness",
+        "rows": [
+          "MA-Q4"
+        ]
+      },
+      {
+        "words": "In t3code, a setting above 16,000 tokens has no effect: one constant, 64,000, limits the setting and",
+        "rows": [
+          "MA-249"
+        ]
+      },
+      {
+        "words": "PH-34. Claude Code reports contextWindow in the modelUsage of each result message",
+        "rows": [
+          "MA-250"
+        ]
+      },
+      {
+        "words": "PH-01 against HA-07: the second account folder holds only the sign-in",
+        "rows": [
+          "PH-01"
+        ]
+      },
+      {
+        "words": "PH-01: each Cursor account gets a handoff",
+        "rows": [],
+        "none": "The join of the checks decided it from the tickets: PH-01 decides a handoff for each Cursor account. The prototype of #1747 (case 14) then ran `Agent.resume` with a second key on the same local store, and the agent had the conversation. No comment changes PH-01 for Cursor."
+      }
+    ]
+  }
+]

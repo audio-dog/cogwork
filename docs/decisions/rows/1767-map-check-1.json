@@ -1,0 +1,41 @@
+[
+  {
+    "id": "MA-323",
+    "ticket": 1767,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The daemon calculates the status of a Run with one function, from the latest Run that points at the thread (WR-G1). More than one case can be true at one time, and the first case that is true gives the status. The order: 1. Stopped: a person stopped the Run (WR-50). 2. Failed: the Run ended as failed (WR-51). 3. Not done: the Run ended as not done, because the agent gave a failed result (WM-41). 4. Approval: the agent waits for an approval (WR-52). 5. Input: the agent waits for an answer (WR-53). 6. Plan: a plan waits for the person (WM-06). 7. Queued: the Work item waits in the queue for the Workflow (WR-54). 8. Done: the Run ended as done (WR-55). 9. Working: each other case (WR-56).",
+    "reason": "Section 8 of the catalog, 'The status of a Run, as the build makes it', from the answers of #1767. The numbers of WR-50 to WR-56 in the prototype had no place for Not done and Plan.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-324",
+    "ticket": 1767,
+    "kind": "decision",
+    "system": "afk",
+    "words": "State 3 of the status of a Run: the Run ended as not done, because the agent gave a failed result (WM-41). Each list row (the card, the row in Runs, the row in Needs you) shows \"Not done\". The Run banner shows \"Not done\". The icon is `RiCloseCircleLine` in the colour `warning`, and it is still. The group in Runs is \"Needs you\" while the Run is a Park, then \"Finished\".",
+    "reason": "WR-Q2 adds the state. The icon and the colour are a decision of the agent, and the maintainer accepted the full table on 2026-12-18. `layout-prototype-runs-data.ts` on `main` has them.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-325",
+    "ticket": 1767,
+    "kind": "decision",
+    "system": "afk",
+    "words": "State 6 of the status of a Run: a plan waits for the person (WM-06). Each list row (the card, the row in Runs, the row in Needs you) shows \"Plan\". The Run banner shows \"Plan ready\". The icon is `RiFileListLine` in the colour `warning`, and it is still. The group in Runs is \"Needs you\".",
+    "reason": "WR-Q2 adds the state. The icon and the colour are a decision of the agent, and the maintainer accepted the full table on 2026-12-18. `layout-prototype-runs-data.ts` on `main` has them.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": "module-test"
+  }
+]

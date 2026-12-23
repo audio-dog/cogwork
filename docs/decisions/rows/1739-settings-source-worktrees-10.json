@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A way for a person to see that a Project file gives a value (for example \"Start from remote\" is off for \"cogwork\" because of its Project file). With a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title (SP-D19). The maintainer did not confirm this consequence.",
+    "words": "A way for a person to see that a Project file gives a value (for example \"Start from remote\" is off for \"cogwork\" because of its Project file). With a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title (SP-D19).",
     "reason": "Review 1, \"What SP-D1 changes for a person\"\nSP-D1 removed the mark; no decision replaces it.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
@@ -291,7 +291,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The four fixture results of \"Last run\", in this order\n1: title \"ts-settings-search\", reason \"The pull request is merged.\", Project \"~/sites/cogwork\", Folder \"~/.cogwork/worktrees/cogwork/ts-settings-search\", Thread \"Add search to the Settings pages\", size \"812 MB\". 2: \"ts-invoice-rounding\", \"The thread was inactive for 30 days.\", \"~/work/billing-api\", \"~/.cogwork/worktrees/billing-api/ts-invoice-rounding\", \"Fix the invoice rounding\", \"498 MB\". 3: \"ts-nav-redesign\", \"The worktree has uncommitted changes.\", \"~/sites/docs-site\", \"~/.cogwork/worktrees/docs-site/ts-nav-redesign\", \"Redesign the docs navigation\", \"236 MB\". 4: \"ts-flaky-test\", \"The folder is in use by another process.\", \"~/sites/cogwork\", \"~/.cogwork/worktrees/cogwork/ts-flaky-test\", \"Find the flaky daemon test\", no size.\nResults 1 and 2 are \"removed\", 3 is \"kept\", 4 is \"failed\". A kept result shows its size. A result row has no label and no icon for its outcome, as in t3code: a person reads the outcome from the reason, from the red colour of a failed reason, and from the summary of the fold line.",
+    "words": "The four fixture results of \"Last run\", in this order\n1: title \"ts-settings-search\", reason \"The pull request is merged.\", Project \"~/sites/cogwork\", Folder \"~/.cogwork/worktrees/cogwork/ts-settings-search\", Thread \"Add search to the Settings pages\", size \"812 MB\". 2: \"ts-invoice-rounding\", \"The thread was inactive for 30 days.\", \"~/work/billing-api\", \"~/.cogwork/worktrees/billing-api/ts-invoice-rounding\", \"Fix the invoice rounding\", \"498 MB\". 3: \"ts-nav-redesign\", \"The worktree has uncommitted changes.\", \"~/sites/docs-site\", \"~/.cogwork/worktrees/docs-site/ts-nav-redesign\", \"Redesign the docs navigation\", \"236 MB\". 4: \"ts-flaky-test\", \"The folder is in use by another process.\", \"~/sites/cogwork\", \"~/.cogwork/worktrees/cogwork/ts-flaky-test\", \"Find the flaky daemon test\", no size.\nResults 1 and 2 are \"removed\", 3 is \"kept\", 4 is \"failed\". A kept result shows its size. A result row has no label and no icon for its outcome, as in t3code: a person reads the outcome from the reason, from the red colour of a failed reason, and from the summary of the fold line.\nSetting: not a setting: the report",
     "reason": "`settings/StorageSettings.tsx:307-436` (`worktrees-cleanup.tsx` `initialCleanupReport`)\nS (fixture)\nServes: GI-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
@@ -321,7 +321,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Keyboard and focus of the fold line \"Last run\"\nThe line is a button over the full width. With the keyboard focus it shows a ring of 2 px inside its edge. A search jump to \"Last run\" gives the focus to the block of the fold and opens it. A click on \"Delete now\" does not change the open or closed state of the fold. The arrow has no motion when the system asks for less motion.",
+    "words": "Keyboard and focus of the fold line \"Last run\"\nThe line is a button over the full width. With the keyboard focus it shows a ring of 2 px inside its edge. A search jump to \"Last run\" gives the focus to the block of the fold and opens it. A click on \"Delete now\" does not change the open or closed state of the fold. The arrow has no motion when the system asks for less motion.\nSetting: not a setting: view state",
     "reason": "`settings/FoldedSettingsSection.tsx` (`worktrees-cleanup.tsx` `LastRunFold`)\nW\nServes: GI-09, SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"

@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Customize\"\n\"Customize\"\nOutline button, size `sm`, 10rem wide (full width on a narrow window). A click opens the dialog \"Sidebar thread rows\" (SP-AP-70).",
+    "words": "Button \"Customize\"\n\"Customize\"\nOutline button, size `sm`, 10rem wide (full width on a narrow window). A click opens the dialog \"Sidebar thread rows\" (SP-AP-70).\nSetting: not a setting",
     "reason": "`settings/SidebarRowLayoutRow.tsx:130` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset button of the row \"Sidebar thread rows\"\nTooltip: \"Reset to default\". Aria label: \"Reset sidebar thread rows to default\"\nShows after the row title when the layout is not the default layout (SP-AP-82). A click puts the default layout back.",
+    "words": "Reset button of the row \"Sidebar thread rows\"\nTooltip: \"Reset to default\". Aria label: \"Reset sidebar thread rows to default\"\nShows after the row title when the layout is not the default layout (SP-AP-82). A click puts the default layout back.\nSetting: not a setting",
     "reason": "`settings/SidebarRowLayoutRow.tsx` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Effort display\" with a select\nTitle: \"Effort display\". Description: \"Show reasoning effort in the composer as its name, such as High, or as bars.\" Items: \"Word (default)\", \"Bars\". Closed: \"Word\", \"Bars\". Aria label: \"Effort display\"\nDefault \"Word\". As SP-AP-32. The bars form of the composer is an open point: SP-AP-233, SP-AP-237. Search words: \"reasoning effort thinking bars graph word label level composer\".",
+    "words": "Row \"Effort display\" with a select\nTitle: \"Effort display\". Description: \"Show reasoning effort in the composer as its name, such as High, or as bars.\" Items: \"Word (default)\", \"Bars\". Closed: \"Word\", \"Bars\". Aria label: \"Effort display\"\nDefault \"Word\". As SP-AP-32. The bars form of the composer is an open point: SP-AP-233, SP-AP-237. Search words: \"reasoning effort thinking bars graph word label level composer\".\nSetting: `interface.effortDisplay`: `label` | `bars`. Default `label`. machine",
     "reason": "`AP:347` | W | Serves: MO-15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Render math\" with a switch\nTitle: \"Render math\". Description: \"Typeset LaTeX math, such as $x^2$ or \\[x^2\\], in messages and Markdown previews. The composer keeps TeX source editable.\"\nDefault off. Search words: \"latex tex katex equations formulas markdown\".",
+    "words": "Row \"Render math\" with a switch\nTitle: \"Render math\". Description: \"Typeset LaTeX math, such as $x^2$ or \\[x^2\\], in messages and Markdown previews. The composer keeps TeX source editable.\"\nDefault off. Search words: \"latex tex katex equations formulas markdown\".\nSetting: `interface.mathRendering`: boolean. Default `false`. machine",
     "reason": "`AP:380` | W | Serves: ST-11, BR-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-57-to-sp-ap-63.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Advanced\" fold of the section\n\"Advanced\"\nSP-FR-120 to SP-FR-123. It holds the rows \"Panel animations\" and \"Composer context\". A search jump to one of the two opens it.",
+    "words": "\"Advanced\" fold of the section\n\"Advanced\"\nSP-FR-120 to SP-FR-123. It holds the rows \"Panel animations\" and \"Composer context\". A search jump to one of the two opens it.\nSetting: not a setting",
     "reason": "`settings/AdvancedSettings.tsx:13`, `AP:405` | W | Serves: ST-11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-57-to-sp-ap-63.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Advanced › row \"Panel animations\"\nTitle: \"Panel animations\". Description: \"Set how fast panels open and close.\"\nA row with the preview SP-AP-60, the value box SP-AP-62 and the slider SP-AP-61. Layout of the control: two columns, the preview (7rem) then the value box with the slider (13rem), gap 16px. On a narrow window: 5rem, then the remaining width, gap 12px. The row has no search words: the search finds it by the title.",
+    "words": "Advanced › row \"Panel animations\"\nTitle: \"Panel animations\". Description: \"Set how fast panels open and close.\"\nA row with the preview SP-AP-60, the value box SP-AP-62 and the slider SP-AP-61. Layout of the control: two columns, the preview (7rem) then the value box with the slider (13rem), gap 16px. On a narrow window: 5rem, then the remaining width, gap 12px. The row has no search words: the search finds it by the title.\nSetting: `interface.panelAnimationDurationMs`: a whole number from 0 to 400, in milliseconds. Default `0` (no animation). machine",
     "reason": "`AP:412` (`PanelAnimationsRow`) | W | Serves: ST-11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-57-to-sp-ap-63.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Preview of \"Panel animations\"\nAria label: \"Replay panel animation preview\"\nA button 40px high with a border: a small drawing of the app with a sidebar at the left, three lines of text and a composer strip in the centre, and a panel at the right. It starts with the panels open. Each click changes between open and closed: the sidebar goes from 16px to 0, the right panel from 20px to 0, the strip from 8px to 0. The change takes the number of milliseconds of the setting, with ease-out. At 0 ms the change is immediate. With \"reduce motion\" there is no animation. Keyboard focus: a ring.",
+    "words": "Preview of \"Panel animations\"\nAria label: \"Replay panel animation preview\"\nA button 40px high with a border: a small drawing of the app with a sidebar at the left, three lines of text and a composer strip in the centre, and a panel at the right. It starts with the panels open. Each click changes between open and closed: the sidebar goes from 16px to 0, the right panel from 20px to 0, the strip from 8px to 0. The change takes the number of milliseconds of the setting, with ease-out. At 0 ms the change is immediate. With \"reduce motion\" there is no animation. Keyboard focus: a ring.\nSetting: not a setting",
     "reason": "`settings/PanelAnimationsPreview.tsx:15` (`PanelAnimationsPreview`) | W | Serves: ST-11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-57-to-sp-ap-63.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Slider of \"Panel animations\"\nAria label: \"Panel animation duration\"\nAs SP-AP-27. Minimum 0, maximum 400, step 25.",
+    "words": "Slider of \"Panel animations\"\nAria label: \"Panel animation duration\"\nAs SP-AP-27. Minimum 0, maximum 400, step 25.\nSetting: see SP-AP-59",
     "reason": "`AP:441` | W | Serves: ST-11, SP-D13",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-57-to-sp-ap-63.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Value box of \"Panel animations\", at the left of the slider\n\"{value} ms\", for example \"0 ms\", \"250 ms\" (a space before \"ms\")\nAs SP-AP-28, with a minimum width of 4rem.",
+    "words": "Value box of \"Panel animations\", at the left of the slider\n\"{value} ms\", for example \"0 ms\", \"250 ms\" (a space before \"ms\")\nAs SP-AP-28, with a minimum width of 4rem.\nSetting: see SP-AP-59",
     "reason": "`AP:412` | W | Serves: ST-11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-57-to-sp-ap-63.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Advanced › row \"Composer context\" with a switch\nTitle: \"Composer context\". Description: \"Keep branch and worktree controls below the composer after a thread starts.\" Aria label of the switch: \"Keep composer context visible in active threads\"\nDefault off. No search words.",
+    "words": "Advanced › row \"Composer context\" with a switch\nTitle: \"Composer context\". Description: \"Keep branch and worktree controls below the composer after a thread starts.\" Aria label of the switch: \"Keep composer context visible in active threads\"\nDefault off. No search words.\nSetting: `interface.persistComposerContext`: boolean. Default `false`. machine",
     "reason": "`AP:505` | W | Serves: ST-11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-57-to-sp-ap-63.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Dialog\nMaximum width 48rem. Maximum height: the window height less 4rem; the dialog content scrolls. Content from top to bottom, gap 20px: Preview, Layout, the note, Row height, the footer. Each change applies at once to the layout and to the preview. There is no \"Cancel\" and no \"Save\".",
+    "words": "Dialog\nMaximum width 48rem. Maximum height: the window height less 4rem; the dialog content scrolls. Content from top to bottom, gap 20px: Preview, Layout, the note, Row height, the footer. Each change applies at once to the layout and to the preview. There is no \"Cancel\" and no \"Save\".\nSetting: not a setting",
     "reason": "`SR:142-183` (`P:rows` `SidebarThreadRowsRow`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Dialog title\n\"Sidebar thread rows\"",
+    "words": "Dialog title\n\"Sidebar thread rows\"\nSetting: not a setting",
     "reason": "`SR:142` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Dialog description\n\"Choose what each thread row shows, and where.\"",
+    "words": "Dialog description\n\"Choose what each thread row shows, and where.\"\nSetting: not a setting",
     "reason": "`SR:142` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Close button of the dialog (top corner)\nThe close button of the Dialog part\nIt closes the dialog and keeps the layout. Escape and a click outside do the same.",
+    "words": "Close button of the dialog (top corner)\nThe close button of the Dialog part\nIt closes the dialog and keeps the layout. Escape and a click outside do the same.\nSetting: not a setting",
     "reason": "`packages/ui/src/components/dialog.tsx` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Label of the preview block\n\"Preview\"\n12px, muted, at the left. The button SP-AP-75 is on the same line at the right.",
+    "words": "Label of the preview block\n\"Preview\"\n12px, muted, at the left. The button SP-AP-75 is on the same line at the right.\nSetting: not a setting",
     "reason": "`SR:693` (`P:rows-preview`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Randomize\"\n\"Randomize\" (shuffle icon before the text)\nGhost button, size `xs`, muted. Each click moves the first sample thread to the end of the list. After four clicks the list is as at the start.",
+    "words": "Button \"Randomize\"\n\"Randomize\" (shuffle icon before the text)\nGhost button, size `xs`, muted. Each click moves the first sample thread to the end of the list. After four clicks the list is as at the start.\nSetting: not a setting",
     "reason": "`SR:742` | S: not random. The build shows random sample threads, as t3code. | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Preview box\nA box with a border and a muted background, maximum height 24rem, with a vertical scroll. A panel with the sidebar colors is in its centre. Start width of the panel: 256px.",
+    "words": "Preview box\nA box with a border and a muted background, maximum height 24rem, with a vertical scroll. A panel with the sidebar colors is in its centre. Start width of the panel: 256px.\nSetting: not a setting",
     "reason": "`SR:693` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Sample thread rows in the panel\nThread 1: title \"Fix the flaky reconnect test and tighten the retry backoff\", Project \"cogwork\", time \"Working\", branch \"fix/reconnect-flake\", 1 terminal, 2 subagents, pull request \"#412\", issue \"#398\", Harness \"Claude Code\". Thread 2: \"Rename the settings sections\", \"docs\", \"2m\", no other facts. Thread 3: \"Add keyboard shortcuts to the diff panel\", \"cogwork\", \"Done\", branch \"feat/diff-shortcuts\", \"#407\", \"Codex\". Thread 4: \"Investigate slow startup on large repositories\", \"engine\", \"1h\", branch \"perf/startup\", 2 terminals, \"Claude Code\"\nFour rows, 12px text. Each row draws the lanes Top, Middle and Bottom of the layout as three lines, from top to bottom. The Hidden lane does not show. The samples are different on purpose: a thread with all facts, one with none, and two between.",
+    "words": "Sample thread rows in the panel\nThread 1: title \"Fix the flaky reconnect test and tighten the retry backoff\", Project \"cogwork\", time \"Working\", branch \"fix/reconnect-flake\", 1 terminal, 2 subagents, pull request \"#412\", issue \"#398\", Harness \"Claude Code\". Thread 2: \"Rename the settings sections\", \"docs\", \"2m\", no other facts. Thread 3: \"Add keyboard shortcuts to the diff panel\", \"cogwork\", \"Done\", branch \"feat/diff-shortcuts\", \"#407\", \"Codex\". Thread 4: \"Investigate slow startup on large repositories\", \"engine\", \"1h\", branch \"perf/startup\", 2 terminals, \"Claude Code\"\nFour rows, 12px text. Each row draws the lanes Top, Middle and Bottom of the layout as three lines, from top to bottom. The Hidden lane does not show. The samples are different on purpose: a thread with all facts, one with none, and two between.\nSetting: not a setting: sample data",
     "reason": "`SR:693` (`P:rows-data` `sampleThreads`) | S: the build draws the real sidebar row part with sample data. | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Click on a sample row\nThe row shows as selected (the accent color of the sidebar, `aria-pressed`). A second click takes the selection off. Only one row is selected. Hover shows the same color. Keyboard focus: a ring.",
+    "words": "Click on a sample row\nThe row shows as selected (the accent color of the sidebar, `aria-pressed`). A second click takes the selection off. Only one row is selected. Hover shows the same color. Keyboard focus: a ring.\nSetting: not a setting",
     "reason": "`SR:693` | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Empty line of a sample row\nA line with no content for that thread (spacers do not count) does not show, and the row is lower. With \"Same height\" (SP-AP-119) the line shows as an empty line of 16px, so each row has the same height.",
+    "words": "Empty line of a sample row\nA line with no content for that thread (spacers do not count) does not show, and the row is lower. With \"Same height\" (SP-AP-119) the line shows as an empty line of 16px, so each row has the same height.\nSetting: layout",
     "reason": "`SR:877` (`P:rows-preview` `PreviewLine`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Handle \"Preview width\", on the end edge of the panel\nAria label: \"Preview width\"\nA vertical separator (`role=\"separator\"`, `aria-valuenow` = the width in px) with a thin line. The pointer is a column-resize pointer. The line gets the primary color on hover and on keyboard focus. Drag: the width changes by two times the pointer distance, because the panel stays in the centre. Arrow Left and Arrow Right change the width by 16px. A double click sets 256px. Minimum 208px. Maximum: the width of the box less 32px. The width is not stored (SP-AP-235).",
+    "words": "Handle \"Preview width\", on the end edge of the panel\nAria label: \"Preview width\"\nA `<button>`, as the other resize handles of the product, with a thin vertical line. It has no `role=\"separator\"` and no `aria-valuenow`. The pointer is a column-resize pointer. The line gets the primary color on hover and on keyboard focus. Drag: the width changes by two times the pointer distance, because the panel stays in the centre. Arrow Left and Arrow Right change the width by 16px. A double click sets 256px. Minimum 208px. Maximum: the width of the box less 32px. The width is not stored (SP-AP-235).\nSetting: not a setting: window state of the dialog",
     "reason": "`SR:647` (`P:rows-preview` `PreviewWidthHandle`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
@@ -334,7 +334,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Default layout\nTop: Project icon, Project name, a spacer, Time and status. Middle: Thread title (form \"One line\"). Bottom: a spacer, Running terminals, Running subagents, Pull request, Linked issues, Harness. Hidden: Branch and worktree (form \"Icon and name\"). Row height: \"Fit each thread\".",
+    "words": "Default layout\nTop: Project icon, Project name, a spacer, Time and status. Middle: Thread title (form \"One line\"). Bottom: a spacer, Running terminals, Running subagents, Pull request, Linked issues, Harness. Hidden: Branch and worktree (form \"Icon and name\"). Row height: \"Fit each thread\".\nSetting: layout, default",
     "reason": "`packages/client-runtime/src/threadRowLayout.ts` (`P:rows-data` `defaultSidebarRowLayout`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"

@@ -1,0 +1,44 @@
+[
+  {
+    "ticket": 1525,
+    "read": "f0e1868c",
+    "statements": 76,
+    "items": [
+      {
+        "words": "CM-A3 is replaced by WR-D8: \"with no filter on, the list in the left sidebar has the thread of each",
+        "rows": [
+          "CM-06"
+        ]
+      },
+      {
+        "words": "One log holds one session tree: the root thread and its child threads (agent runs and Subagents). Th",
+        "rows": [
+          "MA-1202"
+        ]
+      },
+      {
+        "words": "The `harness` field of the package is the name of a `defineHarness` definition, not a Cogwork Harnes",
+        "rows": [
+          "MA-1203"
+        ]
+      },
+      {
+        "words": "CM-06 against WR-D8",
+        "rows": [],
+        "none": "duplicate: The item \"CM-A3 is replaced by WR-D8\" of ticket 1525 in this file has the new words of CM-06."
+      },
+      {
+        "words": "CM-03 against WM-46 and SL-36: an action \"Dismiss\"",
+        "rows": [
+          "CM-03"
+        ]
+      },
+      {
+        "words": "CM-15 and WM-41 against HA-28: the cause \"usage limit\"",
+        "rows": [
+          "CM-15"
+        ]
+      }
+    ]
+  }
+]

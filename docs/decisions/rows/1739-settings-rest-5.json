@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a select\nTitle: \"Default diff file state\". Description: \"Start with files expanded or collapsed when opening diffs.\" Options: \"Expanded\", \"Collapsed\"\nDefault \"Collapsed\". Trigger width 10rem. Search words: \"collapsed expanded collapse expand files\".",
+    "words": "Row with a select\nTitle: \"Default diff file state\". Description: \"Start with files expanded or collapsed when opening diffs.\" Options: \"Expanded\", \"Collapsed\"\nDefault \"Collapsed\". Trigger width 10rem. Search words: \"collapsed expanded collapse expand files\".\nSetting: `diffs.fileState`: `expanded` | `collapsed`. Default `collapsed`. machine",
     "reason": "`SP:1796` | W | Serves: DI-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Diff colors\"\nTitle: \"Diff colors\". Description: \"Choose colors for additions and deletions, including change counts.\"\nA row with the select SP-DI-6. Search words: \"red green blue orange additions deletions changes counts palette colorblind\".",
+    "words": "Row \"Diff colors\"\nTitle: \"Diff colors\". Description: \"Choose colors for additions and deletions, including change counts.\"\nA row with the select SP-DI-6. Search words: \"red green blue orange additions deletions changes counts palette colorblind\".\nSetting: `diffs.colorScheme`: `red-green` | `blue-orange`. Default `red-green`. machine",
     "reason": "`SP:1674` (`P:page-diffs.tsx` `DiffColorsControl`) | W | Serves: DI-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Select of \"Diff colors\", closed\nTwo color dots, then \"Red & green\" or \"Blue & orange\" (without \"(default)\"). Aria label: \"Diff colors\"\nTrigger width 10rem (full width on a narrow window). The list is as SP-FR-99: it aligns with the end of the trigger and is as wide as the trigger or wider. The dots in the trigger have the same sequence as in the list item of the value. With a value that is not one of the two, no dots show. The row obeys the read-only rule SP-FR-116. The dots are 8px circles with a gap of 4px, hidden from screen readers.",
+    "words": "Select of \"Diff colors\", closed\nTwo color dots, then \"Red & green\" or \"Blue & orange\" (without \"(default)\"). Aria label: \"Diff colors\"\nTrigger width 10rem (full width on a narrow window). The list is as SP-FR-99: it aligns with the end of the trigger and is as wide as the trigger or wider. The dots in the trigger have the same sequence as in the list item of the value. With a value that is not one of the two, no dots show. The row obeys the read-only rule SP-FR-116. The dots are 8px circles with a gap of 4px, hidden from screen readers.\nSetting: see SP-DI-5",
     "reason": "`SP:1674` | W | Serves: DI-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "List item 1 of \"Diff colors\"\nTwo dots, then \"Red & green (default)\"\nDots from left to right: red (the deletion color), green (the addition color). The prototype uses fixed colors: Tailwind `red-500` and `green-500`.",
+    "words": "List item 1 of \"Diff colors\"\nTwo dots, then \"Red & green (default)\"\nDots from left to right: red (the deletion color), green (the addition color). The prototype uses fixed colors: Tailwind `red-500` and `green-500`.\nSetting: value `red-green`",
     "reason": "`SP:1697-1707` | W | Serves: DI-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "List item 2 of \"Diff colors\"\nTwo dots, then \"Blue & orange\"\nDots from left to right: blue (the addition color), orange (the deletion color). The sequence is the opposite of item 1, so that it agrees with the words. Fixed colors: `blue-500` and `orange-500`.",
+    "words": "List item 2 of \"Diff colors\"\nTwo dots, then \"Blue & orange\"\nDots from left to right: blue (the addition color), orange (the deletion color). The sequence is the opposite of item 1, so that it agrees with the words. Fixed colors: `blue-500` and `orange-500`.\nSetting: value `blue-orange`",
     "reason": "`SP:1697-1707` | W | Serves: DI-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Pull requests\"\nNo description. No action. The section has one row.",
+    "words": "Section heading\n\"Pull requests\"\nNo description. No action. The section has one row.\nSetting: not a setting",
     "reason": "`SP:1843` | W | Serves: DI-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a switch\nTitle: \"Open subagents, pull requests, and changes panels proactively\". Description: \"Open active subagents and linked pull requests first. Otherwise, open Changes for edits to at least 3 files or 50 lines.\"\nDefault off. The title is long: it wraps in the text column of the row. Search words: \"proactive automatically open subagents agents diff pull request pr right panel agent completion\".",
+    "words": "Row with a switch\nTitle: \"Open subagents, pull requests, and changes panels proactively\". Description: \"Open active subagents and linked pull requests first. Otherwise, open Changes for edits to at least 3 files or 50 lines.\"\nDefault off. The title is long: it wraps in the text column of the row. Search words: \"proactive automatically open subagents agents diff pull request pr right panel agent completion\".\nSetting: `panels.proactive`: boolean. Default `false`. machine",
     "reason": "`SP:1844` | W | Serves: DI-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"

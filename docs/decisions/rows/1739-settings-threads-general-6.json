@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Permissions\": what a new thread gets when its Harness does not have the default mode. The composer prototype keeps the mode in the list, disabled with a cause (\"Cursor doesn't support approvals yet.\"), and the thread runs in \"Full access\".",
+    "words": "\"Permissions\": each of the three Harnesses has the four Permission modes, because Cursor gets the approval request in the first build (CU-04). So a new thread gets the default mode on each Harness. The cause \"Cursor doesn't support approvals yet.\" of the composer prototype, and the change of the thread to \"Full access\" for it, are not built. When the Claude settings of the person turn a mode off, SP-15 applies: the mode shows disabled, with the cause, and with bypass off the thread runs with approval checks and shows a notice.",
     "reason": "The Settings select has no Harness. | `layout-prototype-composer-model.tsx:123-136`",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"

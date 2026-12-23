@@ -1,0 +1,317 @@
+[
+  {
+    "id": "HC-1",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Steer: a capability that each Harness adapter declares as data (HI-12). Claude Code: Only with `msg_lifecycle_v1`; joins at the next tool result. Codex: `turn/steer`; before the next request to the model. Cursor: Immediately. Decision: HI-12, HI-20. Cases of the Harness test set that prove it: HT-2-01, HT-2-02, HT-2-03, HT-2-04, HT-2-05, HT-3-02, HT-3-03, HT-13-02.",
+    "reason": "HI-20 has the event of each Harness that says \"the Harness took the steer\". An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-2",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Steer during compaction: a capability that each Harness adapter declares as data (HI-12). Claude Code: Yes. Codex: Yes. Cursor: No: the message is queued. Decision: HI-23. Cases of the Harness test set that prove it: HT-2-07, HT-2-05. No prototype ran it.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-3",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Steer with a file: a capability that each Harness adapter declares as data (HI-12). Claude Code: Not verified. Codex: Not verified. Cursor: No. The steer stops the turn and starts it again with the message (HI-A5). Decision: HI-A5. Cases of the Harness test set that prove it: HT-2-08. No prototype ran it.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-4",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Stop: a capability that each Harness adapter declares as data (HI-12). Claude Code: `interrupt` with `cancelQueued`, and `stopTask` for each command. Codex: `turn/interrupt`, and `thread/backgroundTerminals/clean`. Cursor: `run.cancel()`, and one call for each kept shell. Decision: HI-02, HI-30. Cases of the Harness test set that prove it: HT-3-01 to HT-3-05, HT-5-12.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-5",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Stop of one item: a capability that each Harness adapter declares as data (HI-12). Claude Code: `stopTask`. Codex: A call for the item. Cursor: A call for the shell. Decision: HI-02. Cases of the Harness test set that prove it: HT-5-06.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-6",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Approval request: a capability that each Harness adapter declares as data (HI-12). Claude Code: The four answers of HI-41. Codex: The four answers of HI-41. Cursor: Yes, through the callback `local.onToolApproval` of `@cursor/sdk`. Decision: HI-41, CU-04. Cases of the Harness test set that prove it: HT-4-01, HT-4-02, HT-4-08, HT-4-09, HT-8-16, HT-3-04. On Cursor an approval ran (HT-4-01). A decline, and the answer \"Always allow this session\", did not run there.",
+    "reason": "CU-04 and FK-13 (2026-12-21) changed the form of Cursor: the list of 2026-12-18 said that Cursor has no approval request in the first build. An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-7",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Approval request in each Permission mode: a capability that each Harness adapter declares as data (HI-12). Claude Code: The mode decides which action asks: HT-4-10 has the facts. Codex: The mode decides which action asks: HT-4-10 has the facts. Cursor: Not verified which action asks in Supervised, in Auto-accept edits and in Auto. In Full access the adapter sets no callback, and nothing asks. Decision: ADR 0052, MO-05. Cases of the Harness test set that prove it: HT-4-10, HT-13-22; for a Cogwork Tool: HT-8-13 to HT-8-15. Not run for a command or an edit.",
+    "reason": "CU-04 and FK-13 (2026-12-21) changed the form of Cursor: the list of 2026-12-18 said that Cursor has no approval request in the first build, and that its sandbox blocks the action. An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-8",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Decline with a reason: a capability that each Harness adapter declares as data (HI-12). Claude Code: Yes. Codex: No. Cursor: No: AQ-02 names Claude Code only. Decision: HI-41. Cases of the Harness test set that prove it: HT-13-03.",
+    "reason": "HI-41: a decline with a reason exists on Claude Code only. An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-9",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Approve for the session: a capability that each Harness adapter declares as data (HI-12). Claude Code: Yes. Codex: `acceptForSession`; lost with the process. Cursor: Not verified. AQ-01 gives Cursor this answer, and no run used it. Decision: HI-42. Cases of the Harness test set that prove it: HT-4-03.",
+    "reason": "CU-04 and FK-13 (2026-12-21) changed the form of Cursor: the list of 2026-12-18 said that Cursor has no approval request in the first build. On each Harness the answer ends with the process (HI-42, PO-01). Not verified on Claude Code: if the CLI asks again after a new process (HT-4-03). An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-10",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Agent question: a capability that each Harness adapter declares as data (HI-12). Claude Code: Its own tool, through `canUseTool`. Codex: Its own tool in plan mode. In other threads, the Cogwork Tool `ask-person`. Cursor: The Cogwork Tool `ask-person`. Decision: HI-48. Cases of the Harness test set that prove it: HT-4-04, HT-4-05, HT-4-06.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-11",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Request with no turn running: a capability that each Harness adapter declares as data (HI-12). Claude Code: Yes. Codex: Yes. Cursor: No. Decision: PO-05. Cases of the Harness test set that prove it: HT-4-07.",
+    "reason": "On Cursor a Subagent runs in the turn of its parent (BG-23), so no such request comes. An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-12",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Plan mode: a capability that each Harness adapter declares as data (HI-12). Claude Code: `permissionMode: \"plan\"`. Codex: `collaborationMode`. Cursor: `mode: \"plan\"`. Decision: HI-50. Cases of the Harness test set that prove it: HT-12-01, HT-12-02, HT-4-05. HT-12-01 ran on no Harness.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-13",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Proposed plan: a capability that each Harness adapter declares as data (HI-12). Claude Code: The `ExitPlanMode` call. Codex: A plan item. Cursor: A plan from the tool stream. Decision: HI-52. Cases of the Harness test set that prove it: HT-12-01. Ran on no Harness.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-14",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Inputs changeable in a live process: a capability that each Harness adapter declares as data (HI-12). Claude Code: `setPermissionMode`: each Permission mode, when the process started with the permission to skip. Codex: The Permission mode and the model on each turn. Cursor: None: a new process. Decision: PO-22. Cases of the Harness test set that prove it: HT-6-03, HT-6-11, HT-9-02. The change of the model did not run. No Harness can change the working folder in a live process: it needs a new process (HT-9-02).",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-15",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Native resume: a capability that each Harness adapter declares as data (HI-12). Claude Code: By session id. Codex: `thread/resume`. Cursor: `Agent.resume`. Decision: PH-02. Cases of the Harness test set that prove it: HT-7-01, HT-7-13, HT-7-14.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-16",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Native fork from an earlier point: a capability that each Harness adapter declares as data (HI-12). Claude Code: `forkSession` with `upToMessageId`. Codex: `thread/fork` with `lastTurnId`. Cursor: No. Decision: PH-02. Cases of the Harness test set that prove it: HT-7-02, HT-7-03, HT-7-17.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-17",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Native rewind: a capability that each Harness adapter declares as data (HI-12). Claude Code: `resumeSessionAt`, which is an option at the start of a process and not a call. Codex: `thread/revert`, for a thread that is loaded, paginated and not ephemeral. Cursor: None: a new Session with a portable handoff. Decision: PH-02, GC-52. Cases of the Harness test set that prove it: HT-7-04 to HT-7-10, HT-7-18, HT-13-04, HT-13-05, HT-13-11, HT-13-12.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-18",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "History as messages: a capability that each Harness adapter declares as data (HI-12). Claude Code: No. Codex: `thread/inject_items`. The capability starts off (PH-43). Cursor: No. Decision: PH-02, PH-43. Cases of the Harness test set that prove it: HT-7-11.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-19",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Portable handoff as text: in the list of the capabilities, and each Harness has it. Claude Code: Yes. Codex: Yes. Cursor: Yes. Decision: PH-01. Cases of the Harness test set that prove it: HT-7-12, HT-7-03. It is not a capability that an adapter declares: the module `harness` makes the prompt.",
+    "reason": "",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-20",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Slash command as a prompt: a capability that each Harness adapter declares as data (HI-12). Claude Code: Yes. Codex: No. Cursor: No. Decision: PH-42. Cases of the Harness test set that prove it: HT-7-15.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-21",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Compaction: a capability that each Harness adapter declares as data (HI-12). Claude Code: `/compact`. Codex: `thread/compact/start`. Cursor: `/compress`. Decision: HI-55. Cases of the Harness test set that prove it: HT-7-19, HT-13-19, HT-13-20. Not run.",
+    "reason": "HI-55 gives `/compress` for Cursor. The research of the Harness events (ET-20) read a different call in the SDK: `agent.summarize()`. Neither ran. An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-22",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Goals: a capability that each Harness adapter declares as data (HI-12). Claude Code: Yes. Codex: Yes. Cursor: No. Decision: HI-55. Cases of the Harness test set that prove it: HT-7-20. Not run.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-23",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Background work: command: a capability that each Harness adapter declares as data (HI-12). Claude Code: Yes. Codex: Yes. Cursor: Yes, with the patch of `@cursor/sdk` (BG-01). Decision: HI-60. Cases of the Harness test set that prove it: HT-5-01, HT-5-04, HT-5-05, HT-5-14, HT-13-16.",
+    "reason": "The list also names HT-13-15, which is a fact of the SDK with no patch: no build runs it. An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-24",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Background work: Subagent: a capability that each Harness adapter declares as data (HI-12). Claude Code: Yes. Codex: Yes. Cursor: No. Decision: HI-60. Cases of the Harness test set that prove it: HT-5-02.",
+    "reason": "BG-23: a Subagent of Cursor runs in the turn of its parent. An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-25",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Background work: Monitor: a capability that each Harness adapter declares as data (HI-12). Claude Code: Yes. Codex: No. Cursor: No. Decision: HI-60. Cases of the Harness test set that prove it: HT-5-03.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HC-26",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Subagents: a capability that each Harness adapter declares as data (HI-12). Claude Code: Yes. Codex: Yes. Cursor: In the turn of the parent only. Decision: HI-60, SA-01. Cases of the Harness test set that prove it: HT-5-15, HT-5-16, HT-5-17, HT-6-10. Not run. The sources give no capability table for a Subagent in a turn.",
+    "reason": "An adapter declares the capability only when its case passed on the real Harness (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  }
+]

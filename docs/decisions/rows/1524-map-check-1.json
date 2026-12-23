@@ -1,0 +1,14 @@
+[
+  {
+    "id": "MA-1001",
+    "ticket": 1524,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The question before a push that runs local Git hooks (AQ-07) comes each time. It has no answer \"Always allow this session\". It also comes in plan mode, when the Permission mode is Full access. It names the branch and the hooks (LP-257). When the person declines, the Tool pushes nothing, opens no pull request, and returns a Tool failure that says so. When a hook changes while the person reads the question, the Tool asks again. After 3 questions in one call it pushes nothing. t3code pushes with the hooks off when its client cannot show the question. In Cogwork the live Session holds the request (GC-63), so this case does not occur on the three Harnesses. Read in docs and in source: t3code at `61ee644f`, `docs/user/permission-modes.md`, `apps/server/src/mcp/toolkits/pullRequests/handlers.ts` and `projectCommandsForAgent` in `apps/server/src/workspace/TaskFolders.ts`.",
+    "reason": "AM-04: this Tool asks by itself, as an exact copy of t3code. The hooks are code of the owner of the Repository.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
+    "proof": "module-test"
+  }
+]

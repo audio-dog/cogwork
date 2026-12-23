@@ -45,6 +45,8 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
     ],
-    "proof": "structure-check"
+    "proof": {
+      "none": "the Knip check decides the verdict"
+    }
   }
 ]

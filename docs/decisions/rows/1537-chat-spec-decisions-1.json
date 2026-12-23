@@ -70,8 +70,8 @@
     "ticket": 1537,
     "kind": "rule",
     "system": "shared",
-    "words": "When the rows and the UI prototype leave a detail of an In feature open, Cogwork does it as t3code does at the commit of the reference. The spec holds the detail as a reference row with a link to the t3code source, and writes no assumption.",
-    "reason": "The maintainer decided (2026-12-22): standing rules for the classes of assumption, so that an area does not ask the same question for each feature. The re-run of the thread areas wrote 26 assumptions of this class for 36 features.",
+    "words": "When the rows and the UI prototype leave a detail of an In feature open, Cogwork does it as t3code does at the commit of the reference. The spec does not copy the detail. The feature row names the files of t3code that hold the feature, the build ticket lists them, and the agent that builds reads them before it writes code.",
+    "reason": "The maintainer decided (2026-12-22): the goal of the spec is that no decision is lost on the way to a ticket, and not a copy of t3code. A ticket holds the decisions in full, what the feature is, and where t3code has it. The re-run of the thread areas that copied t3code wrote 708 reference rows and 26 assumptions of this class for 36 features.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
     "proof": {
       "none": "a rule for how the spec is written"
@@ -82,7 +82,7 @@
     "ticket": 1537,
     "kind": "rule",
     "system": "shared",
-    "words": "A text that no row and no UI prototype gives has the words of t3code: a fault message, a tooltip, an empty state, a dialog text. \"Cogwork\" replaces the name of the t3code app in the text. A fault text that no Scenario can reach is a reference row with the proof `module-test`.",
+    "words": "A text that no row and no UI prototype gives has the words of t3code: a fault message, a tooltip, an empty state, a dialog text. \"Cogwork\" replaces the name of the t3code app in the text. The agent that builds takes the text from the files of t3code that the ticket names.",
     "reason": "The maintainer decided (2026-12-22): standing rules for the classes of assumption, so that an area does not ask the same question for each feature. The re-run of the thread areas wrote 25 assumptions of this class for 36 features.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
     "proof": {

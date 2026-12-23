@@ -1,0 +1,44 @@
+[
+  {
+    "ticket": 1694,
+    "read": "13ba4e37",
+    "statements": 22,
+    "items": [
+      {
+        "words": "The part \"The generated test, in plain words\" says what the test is. [Events of the test: a check fa",
+        "rows": [],
+        "none": "duplicate: The item of #1681 with the quote \"The generated test makes thousands of random sequences ...\". Its row is MA-523, and its sources name the comments of #1694."
+      },
+      {
+        "words": "Owner rule: after each event, each pull request with a failed check has an owner and a reason. An it",
+        "rows": [
+          "MA-528"
+        ]
+      },
+      {
+        "words": "it.effect.prop gives one Scope and one TestClock to all runs of a property, so each history must get",
+        "rows": [
+          "MA-529"
+        ]
+      },
+      {
+        "words": "Oracles does not take it.effect: oracleProperty registers its own tests and its driver returns a Pro",
+        "rows": [
+          "MA-530"
+        ]
+      },
+      {
+        "words": "The harness of the branch is a start for the generated test of NW-60.",
+        "rows": [
+          "MA-531"
+        ]
+      },
+      {
+        "words": "1. The three old bugs, put back one at a time [R]. [The table, and the two sequences that no person w",
+        "rows": [
+          "MA-536"
+        ]
+      }
+    ]
+  }
+]

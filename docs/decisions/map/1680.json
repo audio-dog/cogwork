@@ -1,0 +1,38 @@
+[
+  {
+    "ticket": 1680,
+    "read": "d569abba",
+    "statements": 20,
+    "items": [
+      {
+        "words": "The engine made 543 Parks: 424 in one event of 26 minutes, and 119 others (80 in the last 14 days).",
+        "rows": [
+          "MA-1105"
+        ]
+      },
+      {
+        "words": "19 classes (W-01 to W-19). 11 make a Park. 8 leave no record for a person. The tickets add three mor",
+        "rows": [],
+        "none": "no-statement: The table \"The classes\" of #1681 maps each class to a decision that a row holds: NW-06 (W-01, W-03, W-04, W-06, W-07, W-08, W-09), SP-06 (W-02), TO-41 and AM-11 (W-05), NW-05 (W-10), NW-04 (W-11), NW-24 (W-12), NW-22 and NW-42 (W-13), NW-03 and NW-31 (W-14), NW-33 (W-15), NW-50 (W-16),"
+      },
+      {
+        "words": "With a Park, yes, but three classes show a raw error or a wrong reason. With no Park, no.",
+        "rows": [
+          "MA-1106"
+        ]
+      },
+      {
+        "words": "The `MissingOperation` Parks are a readiness failure with a wrong reason (#892, #935), not a change",
+        "rows": [],
+        "none": "deleted: RD-404 deletes `ParkReason` and `ParkRecord` (a Park is calculated, WM-46). The Operation goes also (WM-01). The wrong reason is in the new row of the item \"With a Park, yes, but three classes show a raw error\"."
+      },
+      {
+        "words": "Not answered: The cause of the wait of 58 minutes on pull request 1677. ... Why the assignee gate pa",
+        "rows": [
+          "MA-1107",
+          "MA-1108"
+        ]
+      }
+    ]
+  }
+]

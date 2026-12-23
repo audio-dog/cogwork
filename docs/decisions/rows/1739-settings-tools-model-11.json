@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SP-TO-51",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Name\" in import mode\nA suggested name\nThe field starts with a name made from the name in the config of the agent: lower case; each run of characters other than a to z, 0 to 9, \"-\" and \"_\" becomes one \"-\"; characters before the first letter go; \"-\" at the end goes; 48 characters at most; \"server\" when nothing stays. When Cogwork has that name, or the name is reserved, the suggestion gets \"-2\", then \"-3\" and so on. Fixture: \"Figma Dev Mode\" gives \"figma-dev-mode\". A person can change it.\nSetting: the same",
+    "reason": "`settings/ToolsSettingsPanel.tsx:1003`; `packages/contracts/src/agentTools.ts:271-292` (`tools-model.ts` `suggestMcpServerName`)\nW\nMS-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-52",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Toggle of two buttons below \"Name\"\nAria label: \"How Cogwork reaches it\". Buttons: \"Command\", \"URL\".\nShows only in add mode. Outline style, small, the two buttons joined. Default: \"Command\". A click on the other button changes the fields below (SP-TO-54, or SP-TO-55 and SP-TO-56), the words of the variables list, and shows or hides \"Client registration\". A click on the picked button changes nothing. The texts and the variables that a person typed stay when the kind changes.\nSetting: The kind of the server: `stdio` or `http`.",
+    "reason": "`settings/McpServerDialog.tsx:205-221` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

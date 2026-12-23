@@ -1,0 +1,159 @@
+[
+  {
+    "id": "MA-735",
+    "ticket": 1522,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`session.send` of `@tanstack/ai-harness` takes an `inputId`, and one input id runs one time. A second send with the same id on a new host for the same thread returns the stored answer, and the model gets one call (ran, `@tanstack/ai-harness` 0.8.0). So the module makes the input id before the send and keeps it with the message. When it does not know if a send arrived, it sends again with the same id.",
+    "reason": "WM-40 and SL-33 send a message again after a daemon restart. HI-63 uses an own id for a wake turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1522#issuecomment-7599314991",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-736",
+    "ticket": 1522,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The log of a thread holds the text of a reply two times: in the records `harness.event`, which are the stream, and in the record `harness.transcript`, which is the context for the model (ran). A client reads the events, and not the transcript. If a fold reads both, each reply shows two times. Cogwork accepts the double size, because it keeps each record of the log.",
+    "reason": "SS-20: `keepLogRecords` stays `all`. The size of a log in IN-08 includes the double text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1522#issuecomment-7599314991",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md",
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7821773470"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-737",
+    "ticket": 1522,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The store contract of `@tanstack/ai-persistence` requires that a method rejects with `RangeError`, `TypeError` or `Error` for an argument that it refuses, and that some methods return `null`. The lint of Cogwork forbids a global error class in the failure channel and `return null` in Effect code. The prototype solved this: a refused argument is a defect. The store calls `Effect.die` with the class that the contract names, and the Promise of the method rejects with it (ran: the 75 conformance cases pass). A refused argument is not a typed failure of the store. No lint suppression is necessary.",
+    "reason": "SS-10: Cogwork implements the `LogStore` and the `SessionIndexStore`. The prototype has the classes in one small file, `thread-store-contract.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1522#issuecomment-7599314991",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-738",
+    "ticket": 1522,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`subscribe` of the `LogStore` uses a listener registry of the Thread store. The store calls the listeners through `sql.afterCommit`, so a listener never sees a record before its commit (ran). One registry serves each store instance in the daemon process, and the conformance suite tests this with a second instance (`twin`). The store does not use the `Reactivity` service of `SqlClient`: it does not isolate a listener that throws, and it is marked unstable (read in source).",
+    "reason": "One daemon runs on one Data folder, so a signal to a second process is not necessary.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1522#issuecomment-7599314991",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-739",
+    "ticket": 1522,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Three points for the maintainers of TanStack AI, apart from the live turn: the conformance suite requires `console.error` when a log listener throws; the contract makes a refused argument reject with a global error class; the package ships no SQL store. They go into the ticket of the pull request, #1696.",
+    "reason": "Each one cost work outside TanStack AI.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1522#issuecomment-7599314991",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": {
+      "none": "a point for the pull request ticket #1696, outside Cogwork"
+    }
+  },
+  {
+    "id": "MA-740",
+    "ticket": 1522,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The prototype put a time limit on each call to the host of `@tanstack/ai-harness`: 30 seconds for `host.open`, and 10 seconds for each `session.close`, `host.close` and `operation.cancel` (ran). An open that passes its limit is a typed failure. A close or a cancel that passes its limit writes a warning to the log and does not fail. At a daemon stop, a smaller limit applies: the close of the host and the stop of each Harness process together take less than 5 seconds.",
+    "reason": "PO-34: the desktop app gives the daemon 5 seconds. `docs/agent-patterns/effect-time-bounds.md` asks for a time limit at each boundary.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-741",
+    "ticket": 1522,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The Thread store has no write gate. A method that writes more than one row runs in `sql.withTransaction` (ran in the prototype). It does not use `ControlStore.withWrite`: that gate puts the coordination writes of the Control store into one order, and the log does not need it.",
+    "reason": "The Thread store is a second file, `threads.db`, and no transaction includes the two files (SS-11). The measurement ran eight threads with no gate (TM-02).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-742",
+    "ticket": 1522,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The harness definition of Cogwork sets no `durability.timeoutMs`. That option of `@tanstack/ai-harness` counts from the first run of an input, and a wait for the person or a retry does not stop it (read in source and in docs, 0.8.0). Its default is no time limit. The time limit of a Run counts only the time in which the Run works, so the Workflow code measures it. A turn of a chat has no time limit.",
+    "reason": "WM-44: one time limit, which does not count a wait for the person. HI-44: a request has no timer. The report left open which of the two limits applies.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-743",
+    "ticket": 1522,
+    "kind": "finding",
+    "system": "shared",
+    "words": "When a listener of the log throws, the Thread store calls `Console.error`, because the conformance suite requires `console.error` (ran). This call does not go through the Effect logger, so the daemon log does not have the failure. The store must also write the failure with `Effect.logError`, or the loss of a listener is silent. The other listeners still get the record.",
+    "reason": "The second call is a conclusion, and it did not run. The heuristic is \"Test what fails silently\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md",
+      "https://github.com/audio-dog/cogwork/issues/1522#issuecomment-7599314991"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-744",
+    "ticket": 1522,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The host of `@tanstack/ai-harness` uses real timers: the 100 ms buffer that joins text deltas, and the renewal of the ownership of a log. `TestClock` cannot move them. So a test that runs the real host uses `it.live` and not `it.effect` (ran). A test of a pure part, such as the fold, the projector or the activity, does not run the host and stays on `it.effect`.",
+    "reason": "With `it.effect`, a wait for the host never ends.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": {
+      "none": "a fact for the tests of the Thread store and of the module"
+    }
+  },
+  {
+    "id": "MA-745",
+    "ticket": 1522,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The spans of the methods of the Thread store do not show below the span of the turn. The host of `@tanstack/ai-harness` calls the store from Promise code, and each call starts a new Effect run with no parent span. So a trace of one turn does not show the time of its store calls. To connect them, put the thread id on the spans of the store as an attribute.",
+    "reason": "Not run. The last sentence is a conclusion.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": {
+      "none": "an inference, not a build"
+    }
+  },
+  {
+    "id": "MA-746",
+    "ticket": 1522,
+    "kind": "inference",
+    "system": "shared",
+    "words": "Cogwork gives `createHarnessHost` no `access` option. That option is for a server with many users. In Cogwork the host has one caller, the Harness interaction module, and the access rule is at the channel: the daemon socket has the mode `0600`, and a call of an agent at the Tool endpoint needs the token of its thread. No RPC and no Tool reaches the host directly.",
+    "reason": "ADR 0005: the trust boundary is the channel, not the payload. PO-11: a caller names a thread. The report said that the host needs an access rule when it gets a caller.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": "structure-check"
+  }
+]

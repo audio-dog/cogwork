@@ -1,0 +1,33 @@
+[
+  {
+    "ticket": 1698,
+    "read": "ff23e187",
+    "statements": 96,
+    "items": [
+      {
+        "words": "On Cursor, a resumed Cursor program must get the custom tools again.",
+        "rows": [
+          "MA-1019"
+        ]
+      },
+      {
+        "words": "Not verified: What a new Claude Code process knows of an \"Always allow this session\" answer after a",
+        "rows": [
+          "MA-1020"
+        ]
+      },
+      {
+        "words": "The token must exist before the process starts: Claude Code and Codex connect to the endpoint before",
+        "rows": [
+          "MA-1034"
+        ]
+      },
+      {
+        "words": "PO-04 against PO-22: Claude is in the list of the refused changes",
+        "rows": [
+          "MA-Q13"
+        ]
+      }
+    ]
+  }
+]

@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The dialog\nA dialog of the app, `lg` wide at most. Its fields start from the current icon of the Project. Nothing is saved before \"Save icon\".",
+    "words": "The dialog\nA dialog of the app, `lg` wide at most. Its fields start from the current icon of the Project. Nothing is saved before \"Save icon\".\nSetting: not a setting",
     "reason": "`S/ProjectIconPickerDialog.tsx:120-294` | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Title\n\"Choose project icon\"",
+    "words": "Title\n\"Choose project icon\"\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description\n\"Choose an icon, emoji, or monogram.\"",
+    "words": "Description\n\"Choose an icon, emoji, or monogram.\"\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tabs of the icon kind\nAria label: \"Icon type\". Items: \"Icons\", \"Emoji\", \"Monogram\".\nA small outline toggle group. One item is always selected. Each tab keeps its own choice while the dialog is open.",
+    "words": "Tabs of the icon kind\nAria label: \"Icon type\". Items: \"Icons\", \"Emoji\", \"Monogram\".\nA small outline toggle group. One item is always selected. Each tab keeps its own choice while the dialog is open.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The tab that shows when the dialog opens\nThe tab of the kind of the current icon. For \"Automatic\" or a file: \"Icons\".",
+    "words": "The tab that shows when the dialog opens\nThe tab of the kind of the current icon. For \"Automatic\" or a file: \"Icons\".\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Colour part\nLabel: \"Color\". Aria label of the group: \"Icon color\".\nIt shows on the tabs \"Icons\" and \"Monogram\". It hides on \"Emoji\". One colour is shared by the two tabs. First value: the colour of the current icon, or \"blue\".",
+    "words": "Colour part\nLabel: \"Color\". Aria label of the group: \"Icon color\".\nIt shows on the tabs \"Icons\" and \"Monogram\". It hides on \"Emoji\". One colour is shared by the two tabs. First value: the colour of the current icon, or \"blue\".\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Colour button (18 of them)\nAria label, the colour name: \"gray\", \"red\", \"orange\", \"amber\", \"yellow\", \"lime\", \"green\", \"emerald\", \"teal\", \"cyan\", \"sky\", \"blue\", \"indigo\", \"violet\", \"purple\", \"fuchsia\", \"pink\", \"rose\"\nA round button of size 6 with a round swatch of size 4 (the 500 step of each Tailwind colour). The buttons wrap, with a gap of 1.5. The selected one has a border and `aria-pressed`. A focus ring shows for the keyboard.",
+    "words": "Colour button (18 of them)\nAria label, the colour name: \"gray\", \"red\", \"orange\", \"amber\", \"yellow\", \"lime\", \"green\", \"emerald\", \"teal\", \"cyan\", \"sky\", \"blue\", \"indigo\", \"violet\", \"purple\", \"fuchsia\", \"pink\", \"rose\"\nA round button of size 6 with a round swatch of size 4 (the 500 step of each Tailwind colour). The buttons wrap, with a gap of 1.5. The selected one has a border and `aria-pressed`. A focus ring shows for the keyboard.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tab \"Icons\": search field\nPlaceholder: \"Search all icons\". Aria label: \"Search icons\". Role: search box.\nIt filters the grid while the person types: an icon stays when its name contains the text (trimmed, no case).",
+    "words": "Tab \"Icons\": search field\nPlaceholder: \"Search all icons\". Aria label: \"Search icons\". Role: search box.\nIt filters the grid while the person types: an icon stays when its name contains the text (trimmed, no case).\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tab \"Icons\": the grid\nA box of height 40 that scrolls. 8 columns, 10 when the window is wide, gap 1. The prototype has 17 icons: folder, code, terminal, rocket, book-open, database, cloud, globe, box, bug, flask, hammer, shield, star, heart, leaf, compass. First value: the current icon, or \"folder\".",
+    "words": "Tab \"Icons\": the grid\nA box of height 40 that scrolls. 8 columns, 10 when the window is wide, gap 1. The prototype has 17 icons: folder, code, terminal, rocket, book-open, database, cloud, globe, box, bug, flask, hammer, shield, star, heart, leaf, compass. First value: the current icon, or \"folder\".\nSetting: not a setting",
     "reason": "same | W; S for the icon set: the build offers the full icon set of Cogwork. | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tab \"Icons\": one icon button\nAria label: the icon name\nA square button. The icon has the selected colour. The selected one has a border and a background, and `aria-pressed`. Hover gives a background.",
+    "words": "Tab \"Icons\": one icon button\nAria label: the icon name\nA square button. The icon has the selected colour. The selected one has a border and a background, and `aria-pressed`. Hover gives a background.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tab \"Icons\": empty text\n\"No icons found.\"\nCentred, small, muted, when no icon name contains the search text.",
+    "words": "Tab \"Icons\": empty text\n\"No icons found.\"\nCentred, small, muted, when no icon name contains the search text.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tab \"Monogram\": preview\nA square of size 12 at the left: the letters in white on the selected colour. While the letters are not valid, it shows the first two letters of the Project name.",
+    "words": "Tab \"Monogram\": preview\nA square of size 12 at the left: the letters in white on the selected colour. While the letters are not valid, it shows the first two letters of the Project name.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tab \"Monogram\": field \"Letters\"\nLabel: \"Letters\"\nA text input. First value: the letters of the current monogram, or the first two letters or digits of the Project name, in capitals. The browser does not complete it. The saved text is normalized (NFKC), trimmed and in capitals.",
+    "words": "Tab \"Monogram\": field \"Letters\"\nLabel: \"Letters\"\nA text input. First value: the letters of the current monogram, or the first two letters or digits of the Project name, in capitals. The browser does not complete it. The saved text is normalized (NFKC), trimmed and in capitals.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tab \"Monogram\": hint\n\"One or two letters or numbers.\"\nVery small, muted, below the input. It is the description of the input for a screen reader.",
+    "words": "Tab \"Monogram\": hint\n\"One or two letters or numbers.\"\nVery small, muted, below the input. It is the description of the input for a screen reader.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tab \"Monogram\": validation\nValid: one or two characters, each a letter or a digit of any script. If not valid: the input is marked invalid (`aria-invalid`) and \"Save icon\" is disabled. No error text shows.",
+    "words": "Tab \"Monogram\": validation\nValid: one or two characters, each a letter or a digit of any script. If not valid: the input is marked invalid (`aria-invalid`) and \"Save icon\" is disabled. No error text shows.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tab \"Emoji\": the grid\nAria label of each button: the emoji\n16 emoji in a grid of 8 columns (10 when wide): 🚀 📦 🧪 🔧 📚 🌐 🎨 ⚡ 🐛 🔒 🧭 💡 🗂️ 🧱 🌱 ⭐. The selected one has a border and a background, and `aria-pressed`. First value: the current emoji, or 🚀.",
+    "words": "Tab \"Emoji\": the grid\nAria label of each button: the emoji\n16 emoji in a grid of 8 columns (10 when wide): 🚀 📦 🧪 🔧 📚 🌐 🎨 ⚡ 🐛 🔒 🧭 💡 🗂️ 🧱 🌱 ⭐. The selected one has a border and a background, and `aria-pressed`. First value: the current emoji, or 🚀.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tab \"Emoji\": field for a different emoji\nLabel: \"Or paste any emoji\". Placeholder: \"Paste an emoji\". Aria label: \"Custom emoji\".\nThe first emoji in the text becomes the selection. A text with no emoji changes nothing. An emoji that is not in the grid has no mark in the grid.",
+    "words": "Tab \"Emoji\": field for a different emoji\nLabel: \"Or paste any emoji\". Placeholder: \"Paste an emoji\". Aria label: \"Custom emoji\".\nThe first emoji in the text becomes the selection. A text with no emoji changes nothing. An emoji that is not in the grid has no mark in the grid.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Cancel\"\n\"Cancel\"\nOutline. It closes the dialog and saves nothing.",
+    "words": "Button \"Cancel\"\n\"Cancel\"\nOutline. It closes the dialog and saves nothing.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Save icon\"\n\"Save icon\"\nThe primary button. It saves the choice of the tab that shows (icon with colour, emoji, or monogram with colour) and closes the dialog. Disabled only on \"Monogram\" with letters that are not valid. The row then shows the new preview, description and reset button.",
+    "words": "Button \"Save icon\"\n\"Save icon\"\nThe primary button. It saves the choice of the tab that shows (icon with colour, emoji, or monogram with colour) and closes the dialog. Disabled only on \"Monogram\" with letters that are not valid. The row then shows the new preview, description and reset button.\nSetting: the icon in the Project record",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Other ways to close\nThe close button of the dialog, Escape, and a click outside. Each one saves nothing.",
+    "words": "Other ways to close\nThe close button of the dialog, Escape, and a click outside. Each one saves nothing.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The dialog\nA dialog of the app in the form of a command palette: `lg` wide at most, no padding, no close button. From top to bottom: the search field, the list, the footer.",
+    "words": "The dialog\nA dialog of the app in the form of a command palette: `lg` wide at most, no padding, no close button. From top to bottom: the search field, the list, the footer.\nSetting: not a setting",
     "reason": "`S/ProjectFaviconPickerDialog.tsx:102-140` | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Title, for a screen reader only\n\"Choose project icon\" (title and aria label)\nNot visible.",
+    "words": "Title, for a screen reader only\n\"Choose project icon\" (title and aria label)\nNot visible.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -334,7 +334,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search field\nPlaceholder: \"Search image files…\"\nIt has the focus when the dialog opens. Height 11, no box, a line below it. It filters the list: a file stays when its path contains the text (trimmed, no case).",
+    "words": "Search field\nPlaceholder: \"Search image files…\"\nIt has the focus when the dialog opens. Height 11, no box, a line below it. It filters the list: a file stays when its path contains the text (trimmed, no case).\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-28-to-sp-pr-50.md"
@@ -349,7 +349,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Enter in the search field\nIt selects the first file of the list and closes the dialog. With an empty list it does nothing. The arrow keys do not move in the list.",
+    "words": "Enter in the search field\nIt selects the first file of the list and closes the dialog. With an empty list it does nothing. The arrow keys do not move in the list.\nSetting: not a setting",
     "reason": "same | W; S for the arrow keys: see SP-PR-204. | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-51-to-sp-pr-59.md"
@@ -364,7 +364,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The list\nA box of height 64 that scrolls, with padding 2.",
+    "words": "The list\nA box of height 64 that scrolls, with padding 2.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-51-to-sp-pr-59.md"
@@ -379,7 +379,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One row for each image file\nLine 1: the file name. Line 2: the path in the Project folder.\nAn image icon, the name in medium weight, the path very small and muted. Each line truncates. Hover and keyboard focus give a background. A click saves the file as the icon and closes the dialog. The description of \"Project icon\" then shows the path.",
+    "words": "One row for each image file\nLine 1: the file name. Line 2: the path in the Project folder.\nAn image icon, the name in medium weight, the path very small and muted. Each line truncates. Hover and keyboard focus give a background. A click saves the file as the icon and closes the dialog. The description of \"Project icon\" then shows the path.\nSetting: the icon file in the Project record",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-51-to-sp-pr-59.md"
@@ -394,7 +394,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The list with no match\nThe list is empty. No text shows.",
+    "words": "The list with no match\nThe list is empty. No text shows.\nSetting: not a setting",
     "reason": "same | S: the build shows an empty text. | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-51-to-sp-pr-59.md"
@@ -409,7 +409,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Footer hint\n\"Select icon ↵\"\nVery small, muted, at the left of the footer.",
+    "words": "Footer hint\n\"Select icon ↵\"\nVery small, muted, at the left of the footer.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-51-to-sp-pr-59.md"
@@ -424,7 +424,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Footer button \"Open in Finder\"\n\"Open in Finder\"\nA very small ghost button at the right. In the prototype it saves the fixed path `~/Pictures/project-icon.png` and closes. t3code names the file manager of the system (\"Open in {file manager}\").",
+    "words": "Footer button \"Open in Finder\"\n\"Open in Finder\"\nA very small ghost button at the right. In the prototype it saves the fixed path `~/Pictures/project-icon.png` and closes. t3code names the file manager of the system (\"Open in {file manager}\").\nSetting: the icon file in the Project record",
     "reason": "same | S: the build opens the file dialog of the system and saves the file that the person picks. | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-51-to-sp-pr-59.md"
@@ -439,7 +439,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Footer button \"Close\"\n\"Close\"\nA very small ghost button. It closes the dialog and saves nothing.",
+    "words": "Footer button \"Close\"\n\"Close\"\nA very small ghost button. It closes the dialog and saves nothing.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-51-to-sp-pr-59.md"

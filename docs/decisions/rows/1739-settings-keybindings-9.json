@@ -5,7 +5,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Does a row with a draft get a \"Cancel\" control, and does the app warn before a draft is lost? (SP-KB-212, SP-KB-213)\nEscape discards the full draft of a row: the key and the \"When\". No more control, and no warning. A Project change does not lose a draft, because it does not make the page again (SP-KB-202).",
-    "reason": "Change (2026-12-18): t3code has no control. The gap was that Escape kept a \"When\" draft that nothing could discard.",
+    "reason": "Change (2026-12-18): t3code has no control. The gap was that Escape kept a \"When\" draft that nothing could discard. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -20,7 +20,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "What are the limits of a key text, a `when` text and the number of rules? (SP-KB-210)\n64 characters for a key, 256 for a `when`, 64 levels of `when` nesting, 256 rules, and 24 characters for an action id with the pattern `^[a-z0-9][a-z0-9-]*$`. A rule past a limit is a problem of the file.",
-    "reason": "Change (2026-12-18): t3code `contracts/src/keybindings.ts:4-8`. **Bound the resource, not the axis.**",
+    "reason": "Change (2026-12-18): t3code `contracts/src/keybindings.ts:4-8`. **Bound the resource, not the axis.** Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search field of the toolbar (SP-KB-7): the input type\nA text input with the role `searchbox`. The Enter key of an on-screen keyboard shows \"search\" (`enterKeyHint`). Enter does nothing: the list is filtered while the person types.",
+    "words": "Search field of the toolbar (SP-KB-7): the input type\nA text input with the role `searchbox`. The Enter key of an on-screen keyboard shows \"search\" (`enterKeyHint`). Enter does nothing: the list is filtered while the person types.\nSetting: NS-view",
     "reason": "`KS:120-158` (`P:42-46`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Unassigned\" row, during a recording with no key recorded\n\"No keyboard shortcut assigned. Click Unassigned to set one.\" and, in the field, \"Press shortcut\"\nThe line below the title stays the sentence of SP-KB-64 until a key is recorded. Then the row has a draft, and the \"When\" line shows with the `when` of the removed default.",
+    "words": "\"Unassigned\" row, during a recording with no key recorded\n\"No keyboard shortcut assigned. Click Unassigned to set one.\" and, in the field, \"Press shortcut\"\nThe line below the title stays the sentence of SP-KB-64 until a key is recorded. Then the row has a draft, and the \"When\" line shows with the `when` of the removed default.\nSetting: NS-view",
     "reason": "`KS:1127-1128` (`R:308-310`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Command\" menu: a command that has a row\nA person can select each command, also one that has one or more rows. The key caps of SP-KB-104 show its bindings. A save then adds one more rule for the command. The code sets no focus after a choice: where the focus goes was not seen in the app.",
+    "words": "\"Command\" menu: a command that has a row\nA person can select each command, also one that has one or more rows. The key caps of SP-KB-104 show its bindings. A save then adds one more rule for the command. The code sets no focus after a choice: where the focus goes was not seen in the app.\nSetting: NS-view",
     "reason": "`KS:1238-1310` (`N:52-62`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"When\" editor: the group inside a negated group\nThe group below a pressed \"Not\" toggle (SP-KB-95) has no minus button of its own. The minus button of the negated group removes the two together. `!!a` is correct text: it shows as a negated group that holds the condition line of `!a`.",
+    "words": "\"When\" editor: the group inside a negated group\nThe group below a pressed \"Not\" toggle (SP-KB-95) has no minus button of its own. The minus button of the negated group removes the two together. `!!a` is correct text: it shows as a negated group that holds the condition line of `!a`.\nSetting: NS-rule",
     "reason": "`KS:410-578` (`WE:262-295`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"When\" editor: a group that gets the operator of its parent\nWhen a person changes the operator of a group to the operator of the group around it, the two groups become one flat list (SP-KB-94: parts with the same operator show as one list). The text loses the parentheses.",
+    "words": "\"When\" editor: a group that gets the operator of its parent\nWhen a person changes the operator of a group to the operator of the group around it, the two groups become one flat list (SP-KB-94: parts with the same operator show as one list). The text loses the parentheses.\nSetting: NS-rule",
     "reason": "`KS:410-578` (`WE:297-305`; `W:104-110`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A rule of the person whose command is not in the list\nTitle from the id: `nope.thing` gives \"Nope: Thing\". Badge \"Custom\"\nThe row shows in the group \"Other\" (or in the group of its prefix), with the key, the \"When\" line and the menu item \"Remove\". The \"Command\" menu also lists the command while the row exists. Such a rule can come only from the file. The build shows it as a file problem (SP-KB-221). Ran on 2026-12-18.",
+    "words": "A rule of the person whose command is not in the list\nTitle from the id: `nope.thing` gives \"Nope: Thing\". Badge \"Custom\"\nThe row shows in the group \"Other\" (or in the group of its prefix), with the key, the \"When\" line and the menu item \"Remove\". The \"Command\" menu also lists the command while the row exists. Such a rule can come only from the file. The build shows it as a file problem (SP-KB-221). Ran on 2026-12-18.\nSetting: NS-rule",
     "reason": "Cogwork (`RS:114-129`, `:253-256`; `D:128-131`, `:247-250`)\nS\nServes: SET-11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A save that writes a rule twice\nThe prototype does not look for an equal rule of the person. (a) \"Add\" of a rule that is equal to a rule of the person writes a second equal rule; the page shows one row; \"Remove\" deletes one of the two, and the row stays. (b) \"Save\" on a \"Custom\" row with the key and the `when` of a different rule of the same command gives two equal rules. (c) A `when` draft `false` on a default row writes the remove rule twice, and the row becomes \"Unassigned\". Ran on 2026-12-18. See SP-KB-330.",
+    "words": "A save that writes a rule twice\nThe prototype does not look for an equal rule of the person. (a) \"Add\" of a rule that is equal to a rule of the person writes a second equal rule; the page shows one row; \"Remove\" deletes one of the two, and the row stays. (b) \"Save\" on a \"Custom\" row with the key and the `when` of a different rule of the same command gives two equal rules. (c) A `when` draft `false` on a default row writes the remove rule twice, and the row becomes \"Unassigned\". Ran on 2026-12-18. See SP-KB-330.\nSetting: NS-rule",
     "reason": "Cogwork (`RS:159-193`)\nS\nServes: SET-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"New keybinding\" with the key of a default and the condition `false`\n\"Save\" writes `{ key, command, \"when\": \"false\" }`. The page reads it as a remove rule: the default row of that key becomes an \"Unassigned\" row. This is the same result as \"Unassign\". Ran on 2026-12-18.",
+    "words": "\"New keybinding\" with the key of a default and the condition `false`\n\"Save\" writes `{ key, command, \"when\": \"false\" }`. The page reads it as a remove rule: the default row of that key becomes an \"Unassigned\" row. This is the same result as \"Unassign\". Ran on 2026-12-18.\nSetting: NS-rule",
     "reason": "Cogwork (`RS:66-67`, `:159-160`)\nW\nServes: SET-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A rule with `when: \"false\"` whose command has no default with that key\nBadge \"Custom\". \"When\": `false`\nIt shows as a usual row with the key caps and the condition `false`, not as \"Unassigned\". The menu has \"Remove\", and \"Reset to default\" when the command has a default. It never has a conflict, and it has no key cap in the \"Command\" menu. It can stand for a remove rule of a default that a later version of Cogwork does not have. Ran on 2026-12-18.",
+    "words": "A rule with `when: \"false\"` whose command has no default with that key\nBadge \"Custom\". \"When\": `false`\nIt shows as a usual row with the key caps and the condition `false`, not as \"Unassigned\". The menu has \"Remove\", and \"Reset to default\" when the command has a default. It never has a conflict, and it has no key cap in the \"Command\" menu. It can stand for a remove rule of a default that a later version of Cogwork does not have. Ran on 2026-12-18.\nSetting: NS-rule",
     "reason": "Cogwork (`RS:66-67`, `:204-208`)\nS: see SP-KB-331\nServes: SET-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"

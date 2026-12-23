@@ -1,0 +1,27 @@
+[
+  {
+    "ticket": 1524,
+    "read": "389861d4",
+    "statements": 49,
+    "items": [
+      {
+        "words": "t3code pull_request_create asks before a push that runs local Git hooks: \"prompts you every time\", n",
+        "rows": [
+          "MA-1001"
+        ]
+      },
+      {
+        "words": "AM-04 against TE-18 and EN-18: a call does not ask in any mode",
+        "rows": [
+          "AM-04"
+        ]
+      },
+      {
+        "words": "AM-12 against MS-08: \"Found in your agents\" is Later",
+        "rows": [
+          "AM-12"
+        ]
+      }
+    ]
+  }
+]

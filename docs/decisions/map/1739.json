@@ -1,0 +1,215 @@
+[
+  {
+    "ticket": 1739,
+    "read": "16852087",
+    "statements": 90,
+    "items": [
+      {
+        "words": "Each part has the item rows (each thing..., with its exact words, its behaviour and states, its sett",
+        "rows": [
+          "SP-AP-126",
+          "SP-AP-129",
+          "SP-AP-136",
+          "SP-AP-142",
+          "SP-AP-152",
+          "SP-AP-154",
+          "SP-AP-155",
+          "SP-WT-4",
+          "SP-WT-28",
+          "SP-WT-49",
+          "SP-WT-51",
+          "SP-WT-52",
+          "SP-HA-211",
+          "SP-HA-213",
+          "SP-SC-5",
+          "SP-SC-71",
+          "SP-SC-72",
+          "SP-PR-61",
+          "SP-HA-35",
+          "SP-PR-127"
+        ]
+      },
+      {
+        "words": "Setting key and scope: machine | machine+Project | machine+Project+Project file.",
+        "rows": [
+          "SP-FR-189",
+          "SP-FR-190",
+          "SP-TH-118",
+          "SP-WT-101",
+          "SP-SC-115",
+          "SP-PR-268",
+          "SP-WT-28",
+          "SP-TH-16"
+        ]
+      },
+      {
+        "words": "Setting defaults and values: interface.contrast default 100; interface.glassOpacity default 80; inte",
+        "rows": [
+          "SP-AP-26",
+          "SP-AP-29",
+          "SP-AP-59",
+          "SP-TH-76",
+          "SP-TH-119",
+          "SP-TH-120",
+          "SP-TH-121",
+          "SP-TH-68",
+          "SP-MP-23"
+        ]
+      },
+      {
+        "words": "The table of the App commands (89 lines: command id, label, group, default keys, `when`) comes from",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: main:docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md (52 entries) and main:docs/research/settings-pages-catalog-keybindings-commands-the-app-commands.md (37 entries)"
+      },
+      {
+        "words": "Each part has 'Left out': rows of t3code with Defer or Reject.",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: main:docs/research/settings-pages-catalog-*.md, the sections \"Left out\" (21 files on spec/1537-chat)"
+      },
+      {
+        "words": "Left out: rows of t3code with Defer or Reject (the maintainer accepted the prototype as a whole, SP-",
+        "rows": [
+          "MA-1144"
+        ]
+      },
+      {
+        "words": "Setting scope of SP-SC-4: machine+Project+Project file",
+        "rows": [
+          "SP-SC-4"
+        ]
+      },
+      {
+        "words": "Setting scope of SP-SC-62: machine+Project+Project file",
+        "rows": [
+          "SP-SC-62"
+        ]
+      },
+      {
+        "words": "Setting scope of SP-SC-67: machine+Project+Project file",
+        "rows": [
+          "SP-SC-67"
+        ]
+      },
+      {
+        "words": "Setting scope of SP-SC-71: machine+Project+Project file",
+        "rows": [
+          "SP-SC-71"
+        ]
+      },
+      {
+        "words": "Setting scope of SP-SC-72: machine+Project+Project file",
+        "rows": [
+          "SP-SC-72"
+        ]
+      },
+      {
+        "words": "Setting scope of SP-WT-7: machine+Project+Project file",
+        "rows": [
+          "SP-WT-7"
+        ]
+      },
+      {
+        "words": "Setting scope of SP-WT-12: machine+Project+Project file",
+        "rows": [
+          "SP-WT-12"
+        ]
+      },
+      {
+        "words": "Setting scope of SP-WT-15: machine+Project+Project file",
+        "rows": [
+          "SP-WT-15"
+        ]
+      },
+      {
+        "words": "Setting scope of SP-WT-18: machine+Project+Project file",
+        "rows": [
+          "SP-WT-18"
+        ]
+      },
+      {
+        "words": "Setting scope of SP-TO-28: machine+Project+Project file",
+        "rows": [
+          "SP-TO-28"
+        ]
+      },
+      {
+        "words": "SP-SC-74: This row has no effort control. SP-SC-110: with no effort control.",
+        "rows": [
+          "SP-SC-74"
+        ]
+      },
+      {
+        "words": "SP-SC-110: The writer model control is the model picker of the chat composer, with no effort control",
+        "rows": [
+          "SP-SC-110"
+        ]
+      },
+      {
+        "words": "SP-MP-71: the writer model gets an effort control. The table of definitions has no key for it.",
+        "rows": [
+          "MA-1145"
+        ]
+      },
+      {
+        "words": "SP-TH-83 against CU-04 and FK-13",
+        "rows": [
+          "SP-TH-83"
+        ]
+      },
+      {
+        "words": "SP-TH-138 against CU-04 and FK-13",
+        "rows": [
+          "SP-TH-138"
+        ]
+      },
+      {
+        "words": "SP-MP-50: the disabled reason \"Cursor doesn't support approvals yet.\"",
+        "rows": [
+          "SP-MP-50"
+        ]
+      },
+      {
+        "words": "SP-FR-39 against UP-10: the search field",
+        "rows": [
+          "SP-FR-39"
+        ]
+      },
+      {
+        "words": "SP-FR-40 against UP-10: the \"/\" key hint",
+        "rows": [
+          "SP-FR-40"
+        ]
+      },
+      {
+        "words": "SP-FR-41 against UP-10: the clear button",
+        "rows": [
+          "SP-FR-41"
+        ]
+      },
+      {
+        "words": "SP-FR-45 against UP-10: the result list",
+        "rows": [
+          "SP-FR-45"
+        ]
+      },
+      {
+        "words": "SP-FR-46 against UP-10: one result",
+        "rows": [
+          "SP-FR-46"
+        ]
+      },
+      {
+        "words": "SP-FR-254 against UP-10: \"the search field is an `InputGroup`\"",
+        "rows": [
+          "SP-FR-254"
+        ]
+      },
+      {
+        "words": "SP-AP-81 against ticket 1771: `role=\"separator\"`",
+        "rows": [
+          "SP-AP-81"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "MA-928",
+    "ticket": 1741,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Claude Code, the rewind point (the value of `resumeSessionAt`) must survive a daemon stop. The CLI stores the rewind only when a turn ends in the process that started with this value (ran). So after a rewind with no later turn, a process with a plain `resume` has the removed turns again. Not verified: where Cogwork keeps the rewind point across a daemon stop. The build ticket stores it with the Session, gives it to each new process until one turn ended in such a process, and then removes it. The proof is a rewind, a daemon stop with no turn between, and a next turn in which the agent does not know the removed fact.",
+    "reason": "GC-52: Cogwork must prevent a resume of the conversation as it was before the rewind.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1741#issuecomment-7821316224",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7821313637",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-and-rewind-not-verified.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/claude/FINDINGS.md"
+    ],
+    "proof": "harness-case"
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "ticket": 1530,
+    "read": "280d3f09",
+    "statements": 137,
+    "items": [
+      {
+        "words": "The event names the removed turns, and the fold removes those turns. The unit of a rewind is the tur",
+        "rows": [
+          "MA-Q7"
+        ]
+      },
+      {
+        "words": "Cogwork records the request for a rewind before it changes anything. A request that did not end runs",
+        "rows": [
+          "MA-Q8"
+        ]
+      },
+      {
+        "words": "The order is: the native conversation, then the files, then the event in the log.",
+        "rows": [
+          "MA-Q9"
+        ]
+      },
+      {
+        "words": "The rewind is one write to the log, if Cogwork does not need replaceTranscript. If it does, the even",
+        "rows": [
+          "MA-902"
+        ]
+      },
+      {
+        "words": "The rewind of the native conversation must be safe to do again. Codex: a second thread/revert for a",
+        "rows": [
+          "MA-903"
+        ]
+      },
+      {
+        "words": "A submodule (GC-41). The capture of a Repository does not hold the files of a submodule [R]. The pro",
+        "rows": [
+          "MA-Q10"
+        ]
+      },
+      {
+        "words": "git push --mirror sends the checkpoints [R]. git push --all does not, and a clone does not get them.",
+        "rows": [
+          "MA-904"
+        ]
+      },
+      {
+        "words": "GC-40: The capture uses a temporary index, so it does not change the index, HEAD, the branch or the",
+        "rows": [
+          "GC-40"
+        ]
+      },
+      {
+        "words": "Diffs, Git actions and pull requests work on one Repository at a time.",
+        "rows": [
+          "MA-905"
+        ]
+      },
+      {
+        "words": "Passed to the Workflow model: the check of the result Tool when a Work item has more than one pull r",
+        "rows": [
+          "MA-Q2"
+        ]
+      },
+      {
+        "words": "Glossary: new terms Working folder, Worktree folder, Checkpoint; dated notes on Worktree manager, Br",
+        "rows": [
+          "MA-906",
+          "MA-907"
+        ]
+      }
+    ]
+  }
+]

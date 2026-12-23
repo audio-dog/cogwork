@@ -1,0 +1,15 @@
+[
+  {
+    "id": "MA-532",
+    "ticket": 1755,
+    "kind": "inference",
+    "system": "afk",
+    "words": "**A Run whose turn ended while background work continues shows \"Waiting\" with the time,** on the card and on its row in Runs. It is in the group \"Working\", and it is not in \"Needs you\". This is the word of the card of a chat thread (LP-60). It is a more exact word for the last case of the status table (WR-56): the Run is active and does not wait for the person.",
+    "reason": "An inference of the agent of #1767 [I]. The tickets give no word for the Run banner in this state. HI-04: such a Run does not end, because its thread is *working*.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md"
+    ],
+    "proof": "scenario"
+  }
+]

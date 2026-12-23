@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Footer button \"Sign in to Codex\" (Codex only)\n\"Sign in to Codex\"\nPrimary. It makes the account with the default label (or the label, colour and fields that the draft has), and shows the sign-in step.",
+    "words": "Footer button \"Sign in to Codex\" (Codex only)\n\"Sign in to Codex\"\nPrimary. It makes the account with the default label (or the label, colour and fields that the draft has), and shows the sign-in step.\nSetting: Record",
     "reason": "`APD` (add-dialog)\nW\nServes: PS-05, PS-03, HA-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Label\"\n\"Label\" / \"Shown in the account list.\" / placeholder \"e.g. Work\"\nA text field, height 1.75rem, 14rem wide in a wide row. It starts with the default label \"Account {n}\", where n is the count of accounts of the Harness plus 1 (fixture: \"Account 2\" for Codex and Cursor, \"Account 3\" for Claude). Enter goes to the step \"Config\". When the field is empty at \"Add account\", the default label is used.",
+    "words": "Row \"Label\"\n\"Label\" / \"Shown in the account list.\" / placeholder \"e.g. Work\"\nA text field, height 1.75rem, 14rem wide in a wide row. It starts with the default label \"Account {n}\", where n is the count of accounts of the Harness plus 1 (fixture: \"Account 2\" for Codex and Cursor, \"Account 3\" for Claude). Enter goes to the step \"Config\". When the field is empty at \"Add account\", the default label is used.\nSetting: Record: label",
     "reason": "`APD`; the default label is Cogwork (add-dialog, accounts)\nW\nServes: PS-05, PS-06, HA-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Accent color\"\n\"Accent color\" / \"Optional marker shown in the picker.\"\nThe colour button and popover of the editor (see the editor file). The aria-label uses the label, or the Harness label when the label is empty. Default: no colour.",
+    "words": "Row \"Accent color\"\n\"Accent color\" / \"Optional marker shown in the picker.\"\nThe colour button and popover of the editor (see the editor file). The aria-label uses the label, or the Harness label when the label is empty. Default: no colour.\nSetting: Record: colour",
     "reason": "`APD` (add-dialog, color)\nW\nServes: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fields for Codex\n\"Binary path\", \"Launch arguments\"\nThe same rows as the editor section \"Runtime\": the same titles, descriptions, placeholders (\"codex\"; none) and save behaviour. The folder field is not here: Cogwork makes the folder (HA-07).",
+    "words": "Fields for Codex\n\"Binary path\", \"Launch arguments\"\nThe same rows as the editor section \"Runtime\": the same titles, descriptions, placeholders (\"codex\"; none) and save behaviour. The folder field is not here: Cogwork makes the folder (HA-07).\nSetting: Record",
     "reason": "`APD` (add-dialog, runtime)\nW\nServes: PS-06, HA-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fields for Claude\n\"Binary path\", \"Auto-compact after\", \"Compact idle threads\", \"Launch arguments\"\nThe same rows as the editor, with the same check and error text of \"Auto-compact after\". The folder field is not here.",
+    "words": "Fields for Claude\n\"Binary path\", \"Auto-compact after\", \"Compact idle threads\", \"Launch arguments\"\nThe same rows as the editor, with the same check and error text of \"Auto-compact after\". The folder field is not here.\nSetting: Record",
     "reason": "`APD` (add-dialog, runtime)\nW\nServes: PS-06, PS-10a, HA-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Field for Cursor: row \"Cursor API key\"\n\"Cursor API key\" / \"Optional. Overrides browser sign-in for this account.\" / placeholder \"Paste API key\"\nA password field, height 1.75rem, 14rem wide in a wide row, no autocomplete, no spell check.",
+    "words": "Field for Cursor: row \"Cursor API key\"\n\"Cursor API key\" / \"Optional. Overrides browser sign-in for this account.\" / placeholder \"Paste API key\"\nA password field, height 1.75rem, 14rem wide in a wide row, no autocomplete, no spell check.\nSetting: Not a setting: a secret in the Credential store (HA-09)",
     "reason": "Cogwork (add-dialog)\nS: nothing is stored.\nServes: PS-03, HA-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Footer button \"Add account\", Codex and Claude\n\"Add account\"\nPrimary. It makes the account and closes the dialog.",
+    "words": "Footer button \"Add account\", Codex and Claude\n\"Add account\"\nPrimary. It makes the account and closes the dialog.\nSetting: Record",
     "reason": "`APD` (\"Add instance\") (add-dialog)\nW\nServes: PS-05, HA-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Footer button \"Add account\", Cursor with a key\n\"Add account\"\nIt makes the account with the key saved and closes the dialog. The status of the account is \"Authenticated · API key\".",
+    "words": "Footer button \"Add account\", Cursor with a key\n\"Add account\"\nIt makes the account with the key saved and closes the dialog. The status of the account is \"Authenticated · API key\".\nSetting: Record",
     "reason": "Cogwork (add-dialog)\nW\nServes: PS-05, HA-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Footer button \"Add account\", Cursor with no key\n\"Add account\"\nIt makes the account and shows the sign-in step.",
+    "words": "Footer button \"Add account\", Cursor with no key\n\"Add account\"\nIt makes the account and shows the sign-in step.\nSetting: Record",
     "reason": "Cogwork (add-dialog)\nW\nServes: PS-05, PS-03, HA-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The id of the new account\nExample: label \"Work\" on Claude gives `claude-work`; \"Account 2\" on Codex gives `codex-account-2`\nThe id is the Harness id, \"-\", and the label in lower case with each run of other characters as one \"-\". When the id is taken, \"-2\", \"-3\" and so on is added. The dialog has no field for the id. A later change of the label does not change the id.",
+    "words": "The id of the new account\nExample: label \"Work\" on Claude gives `claude-work`; \"Account 2\" on Codex gives `codex-account-2`\nThe id is the Harness id, \"-\", and the label in lower case with each run of other characters as one \"-\". When the id is taken, \"-2\", \"-3\" and so on is added. The dialog has no field for the id. A later change of the label does not change the id.\nSetting: Record: id",
     "reason": "Cogwork; t3code has a field \"Instance ID\" (accounts)\nW\nServes: HA-02, SET-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The new account in the list\nIt is after the other accounts of its Harness, and it is selected. It is on, signed out (or \"Authenticated · API key\"), with \"Usage access\" off, no usage, and the version of the first account of the Harness (none for Cursor).",
+    "words": "The new account in the list\nIt is after the other accounts of its Harness, and it is selected. It is on, signed out (or \"Authenticated · API key\"), with \"Usage access\" off, no usage, and the version of the first account of the Harness (none for Cursor).\nSetting: Record",
     "reason": "`APD` (accounts, state)\nW\nServes: PS-05, HA-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Sign-in step: content\nThe row \"Account\" of the editor: \"Sign in.\" and the button \"Sign in\"\nThe step header is gone. The row works as in the editor: \"Sign in\", then \"Open browser\", the copy button, \"Cancel\", and the paste form of Codex. The person must click \"Sign in\" to start the flow.",
+    "words": "Sign-in step: content\nThe row \"Account\" of the editor: \"Sign in.\" and the button \"Sign in\"\nThe step header is gone. The row works as in the editor: \"Sign in\", then \"Open browser\", the copy button, \"Cancel\", and the paste form of Codex. The person must click \"Sign in\" to start the flow.\nSetting: Live",
     "reason": "`ProviderWizardAuthenticationStep.tsx` (add-dialog, sign-in)\nS: the sign-in is not real.\nServes: PS-03, HA-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"
@@ -349,7 +349,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Compact idle threads\": title and description\n\"Compact idle threads\" / \"When to compact an idle Claude thread over 200,000 tokens: after you return, or never. Each Claude account can override this.\"",
+    "words": "Row \"Compact idle threads\": title and description\n\"Compact idle threads\" / \"When to compact an idle Claude thread over 200,000 tokens: after you return, or never. Each Claude account can override this.\"\nSetting: `harnesses.idleCompaction`",
     "reason": "`SP` (data)\nW\nServes: PS-10a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"
@@ -364,7 +364,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Select of that row\naria-label \"Compact idle threads\"; options \"When you return\", \"Never\"\nSmall. Default \"When you return\". The menu opens with its right edge at the right edge of the select. A Claude account with \"Use default\" in its own row follows this value.",
+    "words": "Select of that row\naria-label \"Compact idle threads\"; options \"When you return\", \"Never\"\nSmall. Default \"When you return\". The menu opens with its right edge at the right edge of the select. A Claude account with \"Use default\" in its own row follows this value.\nSetting: `harnesses.idleCompaction`, default `on-return` (values `on-return`, `never`), `machine`",
     "reason": "`SP` (data, frame)\nS: no effect.\nServes: PS-10a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"
@@ -379,7 +379,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Harness update checks\": title and description\n\"Harness update checks\" / \"Check installed Harness CLIs for newer available versions.\"",
+    "words": "Row \"Harness update checks\": title and description\n\"Harness update checks\" / \"Check installed Harness CLIs for newer available versions.\"\nSetting: `harnesses.updateChecks`",
     "reason": "`SP` (page Maintenance, \"Provider update checks\") (data)\nW\nServes: PS-07, ST-14a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"
@@ -394,7 +394,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch of that row\naria-label \"Check Harness versions\"\nDefault on.",
+    "words": "Switch of that row\naria-label \"Check Harness versions\"\nDefault on.\nSetting: `harnesses.updateChecks`, default `true`, `machine`",
     "reason": "`SP` (data, frame)\nS: no effect. Off does not remove the advisory or \"Update all\" in the prototype.\nServes: PS-07, ST-14a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"

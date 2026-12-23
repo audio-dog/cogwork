@@ -1,0 +1,17 @@
+[
+  {
+    "id": "SP-FR-85",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row prop `description`\nThe description of the setting\nSmall muted text below the title, 4 px below. At most 672 px wide (`max-w-2xl`), with balanced line ends (`text-pretty`).\nSetting: not a setting",
+    "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: ST-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  }
+]

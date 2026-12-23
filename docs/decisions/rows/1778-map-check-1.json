@@ -1,0 +1,32 @@
+[
+  {
+    "id": "MA-810",
+    "ticket": 1778,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`pnpm decisions report` counts a live run that passed in each file of `docs/decisions/results`. `pnpm scenarios:live` replaces an entry only in `docs/decisions/results/<journey row ID>.json`. So a pass that a person or an agent writes by hand into another file stays after a later failure, and the report shows no gap. Read in source. Write no `live-run` entry by hand: only the command writes one.",
+    "reason": "A finding of the resolution. The last sentence is an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7921340989",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/src/report.ts"
+    ],
+    "proof": {
+      "none": "a limit of a temporary script"
+    }
+  },
+  {
+    "id": "MA-825",
+    "ticket": 1778,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: that a real live run writes its entry into `docs/decisions/results/<journey row ID>.json`. Only unit tests cover the code, because no Scenario had the tag of a journey row on 2026-12-21. The agent that makes the first live run of a journey reads the entry and runs `pnpm decisions report` to see that the pass counts.",
+    "reason": "From \"Not verified\" of the two comments. The last sentence is an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7921340989",
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7922061227"
+    ],
+    "proof": {
+      "none": "the first live run of a journey proves it"
+    }
+  }
+]

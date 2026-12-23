@@ -4,12 +4,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Message, field \"URL\"\n\"Enter an http:// or https:// URL.\"\nURL server, and the text is not an `http` or `https` URL and does not start with a reference. The reference forms: `${NAME}`, `${env:NAME}`, `${NAME:-default}`.",
+    "words": "Message, field \"URL\"\n\"Enter an http:// or https:// URL.\"\nURL server, and the text is not an `http` or `https` URL and does not start with a reference. The reference forms: `${NAME}`, `${env:NAME}`, `${NAME:-default}`.\nSetting: not a setting",
     "reason": "the same (`tools-form.ts` `startsWithReference`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -17,12 +19,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Message, field \"Client ID\"\n\"Enter the client ID you registered.\"\nURL server with \"Manual\", and the field is empty.",
+    "words": "Message, field \"Client ID\"\n\"Enter the client ID you registered.\"\nURL server with \"Manual\", and the field is empty.\nSetting: not a setting",
     "reason": "the same\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -30,12 +34,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Message, field \"Issuer, if not the server's own\"\n\"Enter an http:// or https:// URL.\"\nURL server with \"Manual\", and the field has a text that is not an `http` or `https` URL. An empty field is good.",
+    "words": "Message, field \"Issuer, if not the server's own\"\n\"Enter an http:// or https:// URL.\"\nURL server with \"Manual\", and the field has a text that is not an `http` or `https` URL. An empty field is good.\nSetting: not a setting",
     "reason": "the same\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -43,12 +49,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Message, field \"Token endpoint, if not on the issuer's address\"\n\"Enter an http:// or https:// URL.\"\nThe same rule as SP-TO-82.",
+    "words": "Message, field \"Token endpoint, if not on the issuer's address\"\n\"Enter an http:// or https:// URL.\"\nThe same rule as SP-TO-82.\nSetting: not a setting",
     "reason": "the same\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -56,12 +64,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Message, variable row\n\"Give it a name without spaces.\"\nThe name is empty, or has a space, \"=\" or \":\". The rows are checked from the top; the first row with a problem gets the message.",
+    "words": "Message, variable row\n\"Give it a name without spaces.\"\nThe name is empty, or has a space, \"=\" or \":\". The rows are checked from the top; the first row with a problem gets the message.\nSetting: not a setting",
     "reason": "the same (`tools-form.ts` `variableReasons`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -69,12 +79,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Message, variable row\n\"This name is already used above.\"\nA row above has the same name. Header names compare with no regard to upper and lower case. Environment variable names compare exactly.",
+    "words": "Message, variable row\n\"This name is already used above.\"\nA row above has the same name. Header names compare with no regard to upper and lower case. Environment variable names compare exactly.\nSetting: not a setting",
     "reason": "the same\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -82,12 +94,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Message, variable row\n\"Enter a value, or remove it.\"\n\"Secret\" is on, the value is empty, and the row has no saved value. A row with \"Secret\" off can have an empty value.",
+    "words": "Message, variable row\n\"Enter a value, or remove it.\"\n\"Secret\" is on, the value is empty, and the row has no saved value. A row with \"Secret\" off can have an empty value.\nSetting: not a setting",
     "reason": "the same\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -95,12 +109,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Save in add and import mode\nThe server goes into the list with its name, kind, address or command, arguments, variables and client. Spaces at the ends of the name, the command, the URL, a variable name and the client fields go. A secret value is not kept with the server: only the fact that it is saved. A value with \"Secret\" off is kept as typed. The client is kept only for \"Manual\" with a client ID. The new server is on. The row shows at its place in the order (SP-TO-13) at once. A URL server with a manual client goes to \"Needs sign-in\"; each other new server goes to \"Other servers\". No toast shows. In import mode the row of \"Found in your agents\" then shows \"Added\" when the rule SP-TO-104 is true.",
+    "words": "Save in add and import mode\nThe server goes into the list with its name, kind, address or command, arguments, variables and client. Spaces at the ends of the name, the command, the URL, a variable name and the client fields go. A secret value is not kept with the server: only the fact that it is saved. A value with \"Secret\" off is kept as typed. The client is kept only for \"Manual\" with a client ID. The new server is on. The row shows at its place in the order (SP-TO-13) at once. A URL server with a manual client goes to \"Needs sign-in\"; each other new server goes to \"Other servers\". No toast shows. In import mode the row of \"Found in your agents\" then shows \"Added\" when the rule SP-TO-104 is true.\nSetting: The server list (in t3code: `mcpServers.<name>`), machine",
     "reason": "`settings/mcpServerForm.logic.ts:225`; `settings/McpServerDialog.tsx:139-163` (`tools-form.ts` `serverOf`, `tools.tsx` `save`)\nW (page state; the sign-in state is a fixture rule)\nMS-07, MS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -113,7 +129,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -121,12 +139,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Found in your agents\"\nAn h2, 16 px, semibold. Section id `agent-mcp-servers`. The second section of the page. It shows at each level.",
+    "words": "Section heading\n\"Found in your agents\"\nAn h2, 16 px, semibold. Section id `agent-mcp-servers`. The second section of the page. It shows at each level.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:799-813` (`tools-agents.tsx` `AgentMcpServersSection`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -134,12 +154,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section description, below the heading\n\"Servers from your agents' own configs. Adding one copies it to Cogwork without changing their files.\"\n12 px, muted, the full width below the heading line.",
+    "words": "Section description, below the heading\n\"Servers from your agents' own configs. Adding one copies it to Cogwork without changing their files.\"\n12 px, muted, the full width below the heading line.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:804-807` (`tools-agents.tsx`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -147,12 +169,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search entry of the section\nTitle: \"Found in your agents\". Hidden words: \"import mcp servers claude codex cursor config\".\nThe result opens the page and scrolls to the section heading.",
+    "words": "Search entry of the section\nTitle: \"Found in your agents\". Hidden words: \"import mcp servers claude codex cursor config\".\nThe result opens the page and scrolls to the section heading.\nSetting: not a setting",
     "reason": "`settings/settingsSearch.ts:1225-1236` (`tools-data.ts`)\nW\nSET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -160,12 +184,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Filter select at the right of the section heading\nAria label: \"Show servers from\". The button shows \"All agents\", or the logo and the name of the picked agent.\nSmall size, minimum width 10rem. Shows only when the servers come from two agents or more. Default: \"All agents\". A pick shows only the servers that the picked agent has (a server of two agents shows for each of them). The choice is not saved: it is \"All agents\" again at the next visit. When the picked agent no longer has a server, the filter goes back to \"All agents\". The menu opens below, aligned to the right edge, as wide as the button or wider; the options are in one `SelectGroup` (SP-D5).",
+    "words": "Filter select at the right of the section heading\nAria label: \"Show servers from\". The button shows \"All agents\", or the logo and the name of the picked agent.\nSmall size, minimum width 10rem. Shows only when the servers come from two agents or more. Default: \"All agents\". A pick shows only the servers that the picked agent has (a server of two agents shows for each of them). The choice is not saved: it is \"All agents\" again at the next visit. When the picked agent no longer has a server, the filter goes back to \"All agents\". The menu opens below, aligned to the right edge, as wide as the button or wider; the options are in one `SelectGroup` (SP-D5).\nSetting: not a setting: view state, not kept",
     "reason": "`settings/ToolsSettingsPanel.tsx:867-895` (`tools-agents.tsx`)\nW\nMS-08, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -173,12 +199,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "First option of the filter\n\"All agents\"\nShows each server found.",
+    "words": "First option of the filter\n\"All agents\"\nShows each server found.\nSetting: not a setting",
     "reason": "the same\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -186,12 +214,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One option of the filter for each agent found\nThe logo of the agent (14 px) and its name: \"Claude\", \"Codex\", \"Cursor\"\nThe options are in the order in which the agents first occur in the list of servers found. An agent with no server has no option.",
+    "words": "One option of the filter for each agent found\nThe logo of the agent (14 px) and its name: \"Claude\", \"Codex\", \"Cursor\"\nThe options are in the order in which the agents first occur in the list of servers found. An agent with no server has no option.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:867-895` (`tools-parts.tsx` `AgentOption`, `AgentIcon`)\nW\nMS-08, R4",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -199,12 +229,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Table layout of the list\nWhen the card is 42rem wide or wider: four columns of 13rem (the server), the free space (the address or command), 9rem to 11.5rem (\"From\"), and the width of the widest state. When narrower, a row has three lines: the name, the address, the \"From\" text; the state is at the right over the three lines.",
+    "words": "Table layout of the list\nWhen the card is 42rem wide or wider: four columns of 13rem (the server), the free space (the address or command), 9rem to 11.5rem (\"From\"), and the width of the widest state. When narrower, a row has three lines: the name, the address, the \"From\" text; the state is at the right over the three lines.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:907-916` (`tools-parts.tsx` `agentGrid`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -212,12 +244,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Column headings\n\"Server\", \"Address or command\", \"From\". The fourth column has no heading.\nShow only when the card is 42rem wide or wider. 12 px, muted (75 %), with a line below. Hidden from a screen reader.",
+    "words": "Column headings\n\"Server\", \"Address or command\", \"From\". The fourth column has no heading.\nShow only when the card is 42rem wide or wider. 12 px, muted (75 %), with a line below. Hidden from a screen reader.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:907-916` (`tools-agents.tsx`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -225,12 +259,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Order of the rows\nFirst each server that a person can add, then each server that is added, then each server that is not supported. In each part the order is by name (A to Z, with no regard to upper and lower case). A row moves at once when its state changes.",
+    "words": "Order of the rows\nFirst each server that a person can add, then each server that is added, then each server that is not supported. In each part the order is by name (A to Z, with no regard to upper and lower case). A row moves at once when its state changes.\nSetting: not a setting",
     "reason": "`settings/toolsSettings.logic.ts:215-226` (`tools-model.ts` `sortAgentMcpServers`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -238,12 +274,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row of a server found\nOne row for each server name and set of sources. Minimum height 42 px, a line above each row but the first, a background on hover. Parts: the icon and name (SP-TO-99), the address (SP-TO-100), the \"From\" cell (SP-TO-106), the state (SP-TO-101, SP-TO-103 or SP-TO-105). The row has no switch and no menu.",
+    "words": "Row of a server found\nOne row for each server name and set of sources. Minimum height 42 px, a line above each row but the first, a background on hover. Parts: the icon and name (SP-TO-99), the address (SP-TO-100), the \"From\" cell (SP-TO-106), the state (SP-TO-101, SP-TO-103 or SP-TO-105). The row has no switch and no menu.\nSetting: not a setting: a fact read from the configs",
     "reason": "`settings/ToolsSettingsPanel.tsx:919-1010` (`tools-agents.tsx` `AgentMcpServerRow`)\nS (fixture list)\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -251,12 +289,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Icon and name of a row\nThe name as it is in the config, such as \"Figma Dev Mode\". Tooltip: the full name.\nThe same part as SP-TO-15 and SP-TO-16: a terminal icon for a command server, a globe icon for each other server; 14 px, medium, cut with \"…\". The name and the icon are dimmed when the state is \"Added\" or \"Unsupported\".",
+    "words": "Icon and name of a row\nThe name as it is in the config, such as \"Figma Dev Mode\". Tooltip: the full name.\nThe same part as SP-TO-15 and SP-TO-16: a terminal icon for a command server, a globe icon for each other server; 14 px, medium, cut with \"…\". The name and the icon are dimmed when the state is \"Added\" or \"Unsupported\".\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:921`, `:1038-1051` (`tools-parts.tsx` `McpServerTitle`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -264,12 +304,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Address or command of a row\nThe URL, or the command with its arguments. For a server that is not supported: \"SSE transport\". Tooltip: the full text (not for \"SSE transport\").\nThe same part as SP-TO-17: a code font, 12 px, muted, cut with \"…\". \"SSE transport\" is in the normal font. It never shows a variable, a header or a secret.",
+    "words": "Address or command of a row\nThe URL, or the command with its arguments. For a server that is not supported: \"SSE transport\". Tooltip: the full text (not for \"SSE transport\").\nThe same part as SP-TO-17: a code font, 12 px, muted, cut with \"…\". \"SSE transport\" is in the normal font. It never shows a variable, a header or a secret.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:949-953` (`tools-agents.tsx`, `tools-parts.tsx` `ServerAddressText`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -277,12 +319,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "State \"can add\": button\n\"Add\". Aria label: \"Add ${server} to Cogwork\".\nA small outline button at the right. A click opens the dialog in import mode (SP-TO-46) with: the suggested name (SP-TO-51), the kind, the address or the command and its arguments, and one variable row for each variable or header of the config. A variable with a reference (`${NAME}`) comes with its text. A written secret value does not come: its row has \"Secret\" on and no value, and a person must type it or remove the row. The row stays \"can add\" until the dialog saves.",
+    "words": "State \"can add\": button\n\"Add\". Aria label: \"Add ${server} to Cogwork\".\nA small outline button at the right. A click opens the dialog in import mode (SP-TO-46) with: the suggested name (SP-TO-51), the kind, the address or the command and its arguments, and one variable row for each variable or header of the config. A variable with a reference (`${NAME}`) comes with its text. A written secret value does not come: its row has \"Secret\" on and no value, and a person must type it or remove the row. The row stays \"can add\" until the dialog saves.\nSetting: not a setting: an action",
     "reason": "`settings/ToolsSettingsPanel.tsx:996-1007`; `packages/contracts/src/agentTools.ts:247-262` (`tools-agents.tsx` `AddState`, `tools.tsx`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -290,12 +334,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Disabled state of \"Add\" for a Project\nTooltip and aria label: \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\"\nWith a Project selected each \"Add\" button is disabled. The tooltip shows on hover and on keyboard focus, as for SP-TO-5.",
+    "words": "Disabled state of \"Add\" for a Project\nTooltip and aria label: \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\"\nWith a Project selected each \"Add\" button is disabled. The tooltip shows on hover and on keyboard focus, as for SP-TO-5.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:997-1002` (`tools-parts.tsx` `EditControl`)\nW\nMS-08, MS-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -303,12 +349,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "State \"added\"\n\"Added\", with a check icon before it. Tooltip: \"Already in Cogwork.\"\n12 px, muted, in place of the button. The tooltip shows on hover. The text does not take the keyboard focus. The row is dimmed (SP-TO-99, SP-TO-106).",
+    "words": "State \"added\"\n\"Added\", with a check icon before it. Tooltip: \"Already in Cogwork.\"\n12 px, muted, in place of the button. The tooltip shows on hover. The text does not take the keyboard focus. The row is dimmed (SP-TO-99, SP-TO-106).\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:973-982` (`tools-agents.tsx` `AddedState`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -316,12 +364,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Rule for the state \"added\"\nA server found is \"added\" when the list of Cogwork has a server for which all of these are true: the name is the suggested name of the server found, or that name with \"-2\", \"-3\" and so on; the URL is the same, or the command and each argument are the same; the variables have the same count and the same names; each variable that is not a secret has the same value. When a person removes or changes that server, the row shows \"Add\" again.",
+    "words": "Rule for the state \"added\"\nA server found is \"added\" when the list of Cogwork has a server for which all of these are true: the name is the suggested name of the server found, or that name with \"-2\", \"-3\" and so on; the URL is the same, or the command and each argument are the same; the variables have the same count and the same names; each variable that is not a secret has the same value. When a person removes or changes that server, the row shows \"Add\" again.\nSetting: not a setting",
     "reason": "`settings/toolsSettings.logic.ts:201-213` (`tools-model.ts` `isAgentMcpServerAdded`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   }
 ]

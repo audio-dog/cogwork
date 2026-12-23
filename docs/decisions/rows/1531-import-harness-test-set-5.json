@@ -1,0 +1,203 @@
+[
+  {
+    "id": "HT-711",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-7-11: Give the earlier part to a new native conversation as messages (Codex: `thread/inject_items`). The agent knows a fact of the items: on a new native conversation, after a turn, and after a resume in a new process. A call that fails leaves nothing. Absent form, which is HT-7-12: the turn gets the portable handoff as text before the message. System: shared. Capability that the case proves: History as messages (HC-18). Features: MO-02, SH-09. State on the real Harness, from the prototypes: Claude Code: does not have the capability and runs the absent form; Codex: ran and passed; Cursor: does not have the capability and runs the absent form. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the agent knows. The check is a codeword: the prompt asks for one word, and the check looks for that word only. On a replay, the case checks what the adapter sends. Older ids: `Handoff 4`.",
+    "reason": "PH-43: this capability starts off, and the text path serves each Harness.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-712",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-7-12: A turn on a new Session gets the portable handoff as text before the message. The agent knows a fact of the earlier part, and it does not do a request that is only in the history. System: shared. Capability that the case proves: Portable handoff as text (HC-19). Features: MO-02, SH-09. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the agent knows. The check is a codeword: the prompt asks for one word, and the check looks for that word only. On a replay, the case checks what the adapter sends. Older ids: `Handoff 8`, `CR-24` (`CR` is a check of the checkpoint and rewind prototype, not a row).",
+    "reason": "The state of Claude Code follows the result note of #1744 (2026-12-18): the case passed, through an API gateway and not on the sign-in.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-713",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-7-13: The native conversation is lost. The resume gives the error that the adapter maps to \"lost\". A new Session with a portable handoff continues the turn, and the first input goes. The boot does not stop. The exact error text is part of the case for Claude Code and Codex. The error on Claude Code: one `result` with `subtype: \"error_during_execution\"` and `errors: [\"No conversation found with session ID: <id>\"]`. On Codex: `thread/resume` fails with the code `-32600` and `no rollout found for thread id <id>`. On Cursor: `Agent.resume` throws `AgentNotFoundError` with `code: \"agent_not_found\"`. System: shared. Capability that the case proves: Native resume (HC-15). Features: TC-08, SH-09. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the real CLI reads or writes (files, settings). On a replay, the case checks what the adapter sends. Older ids: `Handoff 5`, `HI-mod 19`.",
+    "reason": "The state of Claude Code follows the result note of #1744 (2026-12-18): the case passed, through an API gateway and not on the sign-in. `Handoff 5` and `HI-mod 19` (Codex: `no rollout found`) are one case. Claude Code deletes a native conversation that is idle for 30 days, so the case is a usual event there.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-details.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-714",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-7-14: The process ends during the resume. The adapter does not report \"lost\". System: shared. Capability that the case proves: Native resume (HC-15). Features: TC-08. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: the behaviour of the real CLI under the signal. On each pull request the fake runs as a real process, so the case also runs there. Older ids: `Handoff 6`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-715",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-7-15: The first message of a new Session is a native slash command. The command runs as a command with no handoff, and the next turn carries the handoff. Absent form: the same message goes to the model as text, with the handoff. System: shared. Capability that the case proves: Slash command as a prompt (HC-20). Features: CO-10, SH-09. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: does not have the capability and runs the absent form, which ran and passed; Cursor: does not have the capability and runs the absent form, which ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Handoff 7`.",
+    "reason": "The state of Claude Code follows the result note of #1744 (2026-12-18): the case passed, through an API gateway and not on the sign-in.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-716",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-7-16: A side chat. The agent answers the question, and it does not continue the task of the parent. System: shared (doubtful: the list of what the two systems share does not name it). Capability that the case proves: none. Features: TH-27. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the agent knows. The check is a codeword: the prompt asks for one word, and the check looks for that word only. On a replay, the case checks what the adapter sends. Older ids: `Handoff 11`.",
+    "reason": "The state of Claude Code follows the result note of #1744 (2026-12-18): the case passed, through an API gateway and not on the sign-in. The list of what the two systems share (SL-01 to SL-41) does not name the side chat. Codex ran it with the native fork, Cursor and Claude Code with a handoff.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-717",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-7-17: Rewind inside a fork. The fork loses the removed turns, and the parent does not change. System: shared. Capability that the case proves: Native fork from an earlier point (HC-16). Features: TH-28, DI-09. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run (doubtful: the sources do not say if the Harness has this behaviour); Cursor: does not have the capability and runs the absent form (doubtful: the sources do not say if the Harness has this behaviour). The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the agent knows. The check is a codeword: the prompt asks for one word, and the check looks for that word only. On a replay, the case checks what the adapter sends. Older ids: `t3code thread_fork_native_fork_local_rollback`.",
+    "reason": "The case comes from a t3code scenario only. The doubtful states are of Harnesses with no t3code recording. On Cursor the case goes through a portable handoff.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-718",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-7-18: Rewind to a turn that the person stopped. The conversation ends at that turn, and the next turn works. System: shared. Capability that the case proves: Native rewind (HC-17). Features: DI-09, TC-06. State on the real Harness, from the prototypes: Claude Code: not run (doubtful: the sources do not say if the Harness has this behaviour); Codex: not run; Cursor: does not have the capability and runs the absent form (doubtful: the sources do not say if the Harness has this behaviour). The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: what the agent knows. The check is a codeword: the prompt asks for one word, and the check looks for that word only. On a replay, the case checks what the adapter sends. Older ids: `t3code thread_rollback_to_stopped_turn`.",
+    "reason": "The case comes from a t3code scenario only. The doubtful states are of Harnesses with no t3code recording. On Cursor the case goes through a portable handoff.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-719",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "chat",
+    "words": "HT-7-19: Compact the conversation after a turn (Claude Code: `/compact`; Codex: `thread/compact/start`; Cursor: `/compress`). The events give the start and the end of the compaction, and the next turn works. System: chat only. Capability that the case proves: Compaction (HC-21). Features: TC-12. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code claude_compact_after_peer_turn`.",
+    "reason": "HI-55 gives the call of each Harness. For Cursor, the research of the Harness events (ET-20) read a different one in the SDK: `agent.summarize()` starts a compaction. Neither ran on Cursor. The case comes from a t3code scenario only. Codex and Cursor have no t3code recording.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-720",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "chat",
+    "words": "HT-7-20: Set a goal with the command of the Harness (`/goal`). The events give the goal. Absent form (HI-01): the command does not show. System: chat only. Capability that the case proves: Goals (HC-22). Features: TC-11. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: does not have the capability and runs the absent form. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `new: HI-55`.",
+    "reason": "No source has a case. The row comes from HI-55.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-801",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-01: The agent calls a Tool that only reads. One host call runs, and the result names the thread of the caller. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-01`, `Codex 14`.",
+    "reason": "FK-15 (2026-12-21): the case has two live runs and a strict replay on each Harness. On Cursor the callback of the custom tool sends the call to the adapter, and the adapter makes it at the endpoint.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-802",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-02: A request with no token, or with an unknown token, gets the HTTP status 401. No Tool runs. Codex: an entry with no token gives the status `failed`, and the agent has no Tool. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04. State on the real Harness, from the prototypes: Claude Code: not run; Codex: ran and passed; Cursor: the case does not apply. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-03`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-803",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-03: The owner revokes the token while the process lives. The next call does not run the Tool, and the process lives. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-04`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-804",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-04: The Tool list of a thread. `result` is only in a thread that owes a result. `ask-person` is only in a Codex thread and a Cursor thread. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-05`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-805",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-05: A call arrives for each Tool of the list. Codex needs `omit_tools_from: [\"deferred\"]`. Claude Code finds a Tool with `ToolSearch`. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: what the agent knows. The check is a codeword: the prompt asks for one word, and the check looks for that word only. On a replay, the case checks what the adapter sends. Older ids: `CT-06`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-806",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-06: A resume with no entry, or with no custom tools, gives a thread with no Cogwork Tool: the Harness does not keep them. System: shared. Capability that the case proves: Cogwork Tool transport (HC-29). Features: MS-04. State on the real Harness, from the prototypes: Claude Code: not run; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `CT-10`.",
+    "reason": "The case guards a setting that fails with no error in the real Harness. The recording proves what the adapter sends.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-807",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-8-07: The token is in no file, no environment variable and no command line of the Harness process. System: shared. Capability that the case proves: none. Features: MS-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: what the real CLI reads or writes (files, settings). On a replay, the case checks what the adapter sends. Older ids: `CT-11`.",
+    "reason": "On Claude Code the command line only. A session file was not checked.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md"
+    ],
+    "proof": "harness-case"
+  }
+]

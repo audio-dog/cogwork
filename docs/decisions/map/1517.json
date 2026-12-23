@@ -1,0 +1,65 @@
+[
+  {
+    "ticket": 1517,
+    "read": "09eb80ea",
+    "statements": 17,
+    "items": [
+      {
+        "words": "503 (53%) met a Cogwork restriction. 18 Runs stopped because of it. About 145 more did less than the",
+        "rows": [],
+        "none": "no-statement: The reason of the sandbox decision. SP-01 (reason: '947 Runs') and SP-06 hold the decision, PD-22 holds the direction, and ADR 0048 on main holds the numbers."
+      },
+      {
+        "words": "What the data covers: 2,489 Runs; Run events exist for 947 (38%). Limits: most Runs are on the Cogwo",
+        "rows": [],
+        "none": "no-statement: The limits of the data of the research. SP-01 and SP-06 do not depend on them."
+      },
+      {
+        "words": "The blocks are: the commit hook log (258 Runs), `listen EPERM` on a local socket (114), the `pnpm` s",
+        "rows": [],
+        "none": "no-statement: Each of the four blocks comes from the native sandbox of Claude Code (read in the note: `sandbox.enabled: true`). SP-06 removes that sandbox, the private cache folder and the network domain list, so the build does nothing for a single block."
+      },
+      {
+        "words": "Two blocks are fixed, one is not. ... the local socket block is still in 87 of 332 Runs in the week",
+        "rows": [],
+        "none": "no-statement: The local socket block comes from the native sandbox, and SP-06 removes it. The build fixes no single block."
+      },
+      {
+        "words": "Approval with no person (ask compiles to deny): 49 Runs, 2 stopped, 47 went around.",
+        "rows": [],
+        "none": "no-statement: The count is a reason. The remedy is in SP-06 ('an `ask` becomes a deny' goes) and SP-12 (the approval request waits, with no timer)."
+      },
+      {
+        "words": "Missing Tool: no `Write` or `Edit` on Claude Code | all 524 `full` Claude Code Runs",
+        "rows": [
+          "MA-901"
+        ]
+      },
+      {
+        "words": "No shell for a Subagent | 7 of 34 Cursor Implement Runs did less",
+        "rows": [],
+        "none": "built: `packages/engine/operating-instructions/implement-agent/LOCAL-GATE.md` on main, section 'Review': 'paste its full output into every reviewer prompt as the review scope. A reviewer subagent can be unable to run shell commands.' RD-1823 moves this text to the Implement template and does not nam"
+      },
+      {
+        "words": "The stops come from the sandbox together with the hard local gate. The agent cannot run a check, the",
+        "rows": [],
+        "none": "no-statement: The cause goes: SP-06 removes the sandbox and the sandbox text of the instructions, TO-52 and WM-41 remove `stuck`, and WM-23 removes the Operating-instructions package. No ticket decides a change of the local gate itself."
+      },
+      {
+        "words": "424 Parks ... have the Park reason `PlanRejected` (\"cursor does not project Skills\"). The engine did",
+        "rows": [],
+        "none": "deleted: RD-1210 and RD-1746 remove the `PlanRejected` Park record. IN-09 gives the way in which each Harness, Cursor included, gets a Skill."
+      },
+      {
+        "words": "A restriction sometimes caused a worse action: a `node_modules` symlink in a pull request, 17 Runs w",
+        "rows": [],
+        "none": "no-statement: Examples of the harm of the sandbox and of the deny rules. SP-06 removes the two."
+      },
+      {
+        "words": "16 of the 47 `stuck` results in the last month were correct stops; 5 Runs stopped on an instruction",
+        "rows": [],
+        "none": "no-statement: A count of correct stops. NW-03 and WM-41 hold the related decision: 'I did not do it, because…' is a normal end, with a failed result."
+      }
+    ]
+  }
+]

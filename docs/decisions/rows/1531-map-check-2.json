@@ -1,0 +1,18 @@
+[
+  {
+    "id": "MA-114",
+    "ticket": 1531,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A live run of Claude Code with the sign-in of the person must start from a shell that can reach that sign-in. Ran on 2026-12-17: from the sandboxed shell of an agent, Claude Code replied `Not logged in · Please run /login`. From the terminal of the maintainer it ran. An agent that gets this reply reports the live run as not run. It is not a failure of the case, and the agent starts no sign-in.",
+    "reason": "Until 2027-01-01 the live runs of Claude Code use Ramp Router (TS-26), which needs no sign-in. After that date this condition applies. The rule on the report is the rule of `packages/scenarios/AGENTS.md` for a live run of a journey.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7821004276",
+      "https://github.com/audio-dog/cogwork/issues/1735#issuecomment-7820986740",
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/docs/research/harness-interaction-prototype-results.md"
+    ],
+    "proof": {
+      "none": "a condition of a live run: a replay cannot show it"
+    }
+  }
+]

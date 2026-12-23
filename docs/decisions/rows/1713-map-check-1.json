@@ -1,0 +1,209 @@
+[
+  {
+    "id": "MA-405",
+    "ticket": 1713,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each message id that a Harness adapter emits must be unique in the thread, also across turns and across Harness processes. `StreamProcessor` joins two messages that have one id, in different turns, with no error: the reply of a later turn goes into the message of the first turn (ran). When a Harness gives no id (Cursor: a `text-delta` has none) or gives an id that repeats, the adapter makes the id. A fake Harness CLI follows the same rule.",
+    "reason": "The first run of the fold on the Claude Code adapter: the fake CLI gave each process the id `assistant-1`, and turn 3 had no reply. The real CLI gives ids that do not repeat (`msg_…`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7822989350",
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-cases.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-interface.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-406",
+    "ticket": 1713,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The event that opens a request (PO-61) carries the kind of the request as a field: approval request or agent question (HI-40). The fold reads that field. It does not conclude the kind from the form of the answer schema.",
+    "reason": "In `@tanstack/ai-harness`, an approval request and an agent question are both `harness.question`, and only the answer schema is different (ran). The prototype had to guess from `properties.approved`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7822989350",
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-407",
+    "ticket": 1713,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The event that ends a request (PO-61) carries the answer of the person, and not only the id and the reason. A client that opens the thread later shows the answer from that event. For a secret request, the event says that the secret is saved and does not hold the secret (inference).",
+    "reason": "`harness.question.answered` of the package has only the id (ran). The prototype wrote the answer as an event of the Cogwork plugin.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7822989350",
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-408",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The names of the events on the feed of `@tanstack/ai-harness` are in `docs/harness/protocol.md` of the repository of TanStack AI (wire protocol, version 2). The npm package does not have that file. Four more events are on the feed and not in that list: `harness.command.result` (read in source), `interrupts:committed`, `STATE_SNAPSHOT` and `MESSAGES_SNAPSHOT` (ran). No feature of the timeline needs one of the four. An event that the Cogwork reducer does not know changes nothing in the timeline, and it is not an error.",
+    "reason": "A reducer that knows only the documented names meets four others.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7717637830",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-shared.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-409",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The research did not decide the form of the reference of a timeline item (PH-93). The build decides it. The facts: an event keeps its position in the log of its thread, and Cogwork never removes a record of a thread that it keeps (SS-06), so the thread id with the position of the first event of the item is a reference for each kind of item (inference). The other ids: a user message has the `inputId` of `harness.input.accepted`; an assistant message has its `messageId`; a tool call has its `toolCallId`. A proposed plan, an error and the result of a Stop have no id that is the same on each Harness. Claude Code: more than one `assistant` frame can have one `message.id`, one for each content block. Codex: each item has an `id`, and the live notifications and the turn history give the same item. Cursor: a tool call has a `callId`, and a text has no id. Read in source.",
+    "reason": "A handoff lists the items that it did not hold, and `thread-read` reads one item by its reference (PH-91, PH-93).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784563739",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-claude-detail-tl-1-to-tl-8.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-codex-detail-tl-1-to-tl-8.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-cursor-detail-tl-1-to-tl-8.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-410",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A file that a shell command changes gives no file event on any Harness. So \"Open diff\" of the activity log (DI-11) shows only for a change that the edit tool of the Harness made. The turn diff of two checkpoints (GC-43) has each file. Codex: ran: `printf … >> notes.txt` gave a `commandExecution` item only. `apply_patch` as one shell command gave a `fileChange` item and no `commandExecution` item. `apply_patch` inside a longer shell command gave no `fileChange` item. Codex gives its edit tool only to a model whose catalog entry has `apply_patch_tool_type`; without it, the agent edits through the shell. Cursor: read in source. Claude Code: inference.",
+    "reason": "The row \"file change\" of the activity log must not promise each changed file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-follow-up.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/codex/FINDINGS.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-411",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The working folder, the exit code and the duration of a command. Codex: the item `commandExecution` has `cwd`, `exitCode` and `durationMs`; its `command` has the shell before it (`/bin/zsh -lc '…'`), and `commandActions[].command` has the command alone. Cursor: `result.value` of the `shell` call has `exitCode` and `executionTime`; the working folder is the folder of the agent. A command that fails has `status: \"success\"` on Cursor, so the adapter reads `exitCode`. Claude Code: the only working folder is `cwd` of the `init` frame. No field has the exit code of a command in the foreground: the result has `is_error`, and `tool_use_result` has `stdout`, `stderr` and `interrupted`. The end of a background command has the code only in the text of `summary`, for example \"(exit code 0)\". So on Claude Code the row of a failed command shows that it failed, and shows no number when no text gives one. Codex and Cursor ran; Claude Code is read in source, and the two texts ran.",
+    "reason": "Fact 4 of the 17 facts that an adapter must add. LP-211 shows `exit {code}`, and PH-21 puts the exit code into a handoff.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-events-to-add.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-claude-detail-tl-9-to-pl-04.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-cursor-detail-tl-9-to-pl-04.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-412",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The task list of the agent (PL-04) comes as a full copy on each Harness, and each copy replaces the list. Codex: the notification `turn/plan/updated` with `plan[]` (`step`, `status`: `pending`, `inProgress`, `completed`). Cursor: the tool call `updateTodos` with `result.value.todos` (`content`, `status`, also `cancelled`); take the result, because the arguments can be a part of the list (inference). Claude Code: the tool `TodoWrite` with `todos` (`content`, `status`: `pending`, `in_progress`, `completed`, `activeForm`). The Claude Code adapter sets `CLAUDE_CODE_ENABLE_TODO_TOOLS=1`, so that each model has the tools, and `CLAUDE_CODE_ENABLE_TASKS=0`. Without the second one, the CLI gives the Task tools (`TaskCreate`, `TaskUpdate`), where each call is only a change. The two variables are read in docs, which name `TodoWrite` \"legacy\". The shapes are read in source. Not run on any Harness.",
+    "reason": "Fact 7 of the 17 facts that an adapter must add.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-events-to-add.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-claude-detail-tl-9-to-pl-04.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-codex-detail-tl-9-to-pl-04.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-cursor-detail-tl-9-to-pl-04.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-413",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The adapter gives the kind of an error as `code` on `RUN_ERROR`, with a message that a person can read. Claude Code: `terminal_reason` of the `result` frame and `error` of the `assistant` frame. A stop and a failure both give the subtype `error_during_execution`; `terminal_reason` `aborted_tools` or `aborted_streaming` is a stop. The adapter never shows the internal text that starts with `[ede_diagnostic]`. Codex: `codexErrorInfo` of the `error` notification or of `turn.error`; an `error` with `willRetry: true` is not the end of the turn and gives no `RUN_ERROR`, because `chat()` stops at the first `RUN_ERROR`. Cursor: the `code` of `RunResult.error`, or the class of a thrown `CursorSdkError`. Cursor can also write a transport error as the text of the reply, for example `Error: RetriableError: …`; t3code finds it in `packages/provider-cursor/src/server/transportFailure.ts`. Read in source; the `[ede_diagnostic]` text ran.",
+    "reason": "Fact 12 of the 17 facts that an adapter must add. The translators of TanStack AI keep only the message or the subtype.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-events-to-add.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-claude-detail-tl-9-to-pl-04.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-codex-detail-tl-9-to-pl-04.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-cursor-detail-tl-9-to-pl-04.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-414",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A retry notice of the Harness is a fact for the timeline: the Harness tries a request again, and the turn continues. The adapter emits it as a `CUSTOM` chunk. Claude Code: the frame `api_retry` with `attempt`, `max_retries`, `retry_delay_ms` and `error`. Codex: the notification `error` with `willRetry: true`; t3code shows each one as a retry row. Cursor: `local.onConnectionStateChange` with `reconnecting` and `attempt`, then `connected`; the stream is quiet for the full retry. Read in source.",
+    "reason": "Fact 13 of the 17 facts that an adapter must add. Without it, the thread looks stopped while the Harness waits.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-events-to-add.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-codex-detail-tl-9-to-pl-04.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-cursor-detail-tl-1-to-tl-8.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-415",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A compaction gives two facts, its start and its end, and the adapter emits each as a `CUSTOM` chunk. Claude Code: the start is the frame `status` with `status: \"compacting\"`; the end is `status` with `compact_result` (`success` or `failed`), and `compact_boundary` with `trigger` (`manual` or `auto`), `pre_tokens` and `post_tokens`. Codex: `item/started` and `item/completed` of the item `contextCompaction`, which has only an `id`; the notification `thread/compacted` is deprecated. Cursor: `summary-started`, then `summary-completed` with `failed` or `fallback`; only `agent.summarize()` starts one on request. The same events come for an automatic compaction. Codex and Cursor do not give the cause. Read in source; no run compacted a conversation.",
+    "reason": "Fact 14 of the 17 facts that an adapter must add. LP-221 shows the start, the end and the counts.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-events-to-add.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-claude-detail-sa-01-to-aq-06.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-codex-detail-sa-01-to-aq-06.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-cursor-detail-sa-01-to-aq-06.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-416",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The model in use, when it changes, is a fact that the adapter emits as a `CUSTOM` chunk. Claude Code: `model` of the `init` frame at the start of each turn. Codex: `model` of the response of `thread/start` and `thread/resume`; `threadSettings.model` of `thread/settings/updated`, which needs `capabilities.experimentalApi: true` in `initialize`; and `toModel` of `model/rerouted`, whose only reason is `highRiskCyberActivity`. Cursor: `RunResult.model` at the end of the run; no update of the stream has the model. Not verified: the value of `RunResult.model` for the model id `default`. Read in source; the `init` frame ran.",
+    "reason": "Fact 16 of the 17 facts that an adapter must add.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-events-to-add.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-codex-detail-tl-1-to-tl-8.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-cursor-detail-tl-1-to-tl-8.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-417",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Claude Code, the adapter sets the option `forwardSubagentText: true` of the Claude Agent SDK to get the text of a Subagent. With the default, the SDK gives only the `tool_use` and `tool_result` blocks of a Subagent, so the read-only child thread (SA-01) has no text. The SDK gives no text deltas of a Subagent. t3code does not set this option. Read in source; not run.",
+    "reason": "An option that each adapter must set, or the Harness does not send the event.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-events-to-add.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-claude-detail-sa-01-to-aq-06.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-418",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The adapter applies the auto-compact threshold of Claude Code (PS-10a) as t3code does: the setting `autoCompactWindow` of the CLI as a number, and the environment variable `CLAUDE_CODE_AUTO_COMPACT_WINDOW` with the same value, because the variable has priority over the setting. The lowest value is 100,000 tokens (read in docs). Claude Code compacts 33,000 tokens before the window. With no value, the adapter sets neither of them. Read in source of t3code; not run.",
+    "reason": "An option of the adapter for TC-12 and PS-10a.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-events-to-add.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-claude-detail-sa-01-to-aq-06.md"
+    ],
+    "proof": "harness-case"
+  }
+]

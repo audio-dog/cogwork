@@ -242,7 +242,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Does the composer show effort as bars when \"Effort display\" is \"Bars\"? The Settings prototype has the option. The model picker catalog defers the bars form.\nYes. The model button of the composer shows the effort as bars. The effort control of a Settings row always shows the word. The description of the setting says \"in the composer\".",
-    "reason": "Change (2026-12-18): MO-15 is In. t3code `chat/ComposerModelEffort.tsx:87-166` (`EffortGlyph`); `chat/TraitsPicker.tsx` has no bars.",
+    "reason": "Change (2026-12-18): MO-15 is In. t3code `chat/ComposerModelEffort.tsx:87-166` (`EffortGlyph`); `chat/TraitsPicker.tsx` has no bars. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -257,7 +257,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "With \"Separate fonts\" off, does the terminal use the code font and the code size? And what does a search jump to \"Terminal font\" do then?\nThe terminal uses the monospace font and its size. The keys of the terminal font stay in the file with no effect. A search for \"Terminal font\" or \"Code font\" gives the row \"Monospace font\" while \"Separate fonts\" is off.",
-    "reason": "Change (2026-12-18): t3code `settings/TypographySettings.tsx`. A result must go to a row that shows (SP-AP-183).",
+    "reason": "Change (2026-12-18): t3code `settings/TypographySettings.tsx`. A result must go to a row that shows (SP-AP-183). Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"

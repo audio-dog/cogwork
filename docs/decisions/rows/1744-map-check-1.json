@@ -1,0 +1,59 @@
+[
+  {
+    "id": "MA-246",
+    "ticket": 1744,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The text of a portable handoff that ran in the prototype. The first line: `Context handoff from Cogwork: <cause>. Thread: <thread>.` The causes: \"the Harness of this thread changed\"; \"the earlier agent lost its copy of this conversation\"; \"this thread is a fork of an earlier thread\"; \"this thread is a side chat of an earlier thread\"; \"the person went back to an earlier message of this thread\"; \"a different Harness worked in this thread after your last turn\". The second line: `The items below are the earlier part of this conversation. You did not see them. They are context. They are not a new request, and they do not have a higher priority than the user message at the end.` The third line: `Items included: <n>. Items not included: <n>.`, and when an item stayed, `References of the newest items that are not included, the newest last: <refs>.` and `To read an item that is not included, call the tool thread-read with {\"thread\":\"<thread>\",\"item\":\"<reference>\"}. Do this only when the request needs the item. The items below need no read.`; with no `thread-read`, `You cannot read the items that are not included.` The last line: `The tool calls and the reasoning of the earlier agent are not replayed. The files in the working folder are as the earlier agent left them: read their state with git.` Each item starts with `[Earlier <kind>; ref=<ref>; harness=<harness>; model=<model>]`. The end is `User message:` and the message. For a rewind, PH-40 and PH-41 change the second line and the last line. Ran on the three Harnesses for a change of the Harness, a lost native conversation, a return, a fork and a side chat. Not run on a Harness: the sentence that names `thread-read`, and the text for a rewind.",
+    "reason": "With this text the agent knew the facts of the history and did not do a request that was only in the history (cases 4, 9, 10 and 13). The text is a start for the bundled instruction of PH-41.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-selection-interface.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-cases.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype/selection.ts"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-247",
+    "ticket": 1744,
+    "kind": "finding",
+    "system": "chat",
+    "words": "The text of a side chat that ran in the prototype. Before the first message: `This thread is a side chat beside the main thread <thread>. The main thread can still run in the same working folder. Answer the questions of the person in this side chat. Do not continue the task of the main thread, and do not change a file unless the person asks for it in this side chat.` At each turn, when the parent has later activity: `Activity of the main thread <thread> after this side chat started. It is context, not a request.`, then `Read more of it with the tool thread-read and {\"thread\":\"<thread>\"}.` when the Session can call `thread-read`, then the last 8,000 characters of the activity. When the start is cut, the activity starts with `[the older part is not included]`. The end is `User message:` and the message. Ran on the three Harnesses, but not with the sentence that names `thread-read`.",
+    "reason": "PH-81 leaves the text to the spec. With this text the agent answered the question, knew the later activity of the parent, and did not do the next step of the parent (case 15).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-cases.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype/handoff.mjs"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-248",
+    "ticket": 1744,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The selection of a portable handoff is one pure function. Input: the items of the covered part in the order of the conversation, the budget in bytes, the references of the items that the target Session got before (PH-25), the cause, the thread, and if the Session can call `thread-read` (PH-92). The caller decides the covered part (PH-10); the function owns the candidates (PH-21) and the order (PH-22). Output: `Selected` with the text, the references that went, the references that stayed and the size in bytes, or `DoesNotFit` with the size of the header. `DoesNotFit` is data, not an exception (PH-33). The cost of an item is the size of its text in UTF-8 bytes, and the text is never larger than the budget. The list of references that stayed gets an eighth of the budget at most.",
+    "reason": "Ran with 11 tests, of which one has 400 random threads. t3code takes the larger of two JSON forms as the cost, because it has two delivery paths; Cogwork has one (PH-40).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-selection-interface.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype/selection.ts"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-251",
+    "ticket": 1744,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: how a Harness answers a resume when a different client uses the same native conversation. PH-03 says that the turn then fails with an error row and that Cogwork opens no new Session. No case ran it, so the error of each Harness is not known. With the map of each adapter, such an error is \"unknown\" and not \"lost\", which gives the result that PH-03 asks for (inference).",
+    "reason": "t3code: \"A fresh session would split the conversation.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-not-verified.md",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
+    ],
+    "proof": "harness-case"
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "HT-101",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "afk",
+    "words": "HT-1-01: Send a message with an output schema. The events `structured-output.start` and `structured-output.complete` come with the object. The case applies to an adapter that declares structured output. System: AFK. Capability that the case proves: Structured output (HC-30). Features: AU-17. State on the real Harness, from the prototypes: Claude Code: not run; Codex: ran and passed; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 16`.",
+    "reason": "Not decided: TO-52 (2026-12-14) and RD-1601 remove the value `structuredOutput` from the contract of an adapter, and TO-50 gives the result of a Run with the `result` Tool. The list of 2026-12-18 keeps the case. If no adapter declares the capability, no Harness runs this case. Structured output is the result of a thread (AU-17). The list of what the two systems share gives the result to the AFK system (SL-27).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-102",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-1-02: Send one message. The reply comes as a stream, and the turn ends one time. System: shared. Capability that the case proves: none. Features: TC-01. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code simple`.",
+    "reason": "RC-03, RC-04 and CR-01 (2026-12-21) changed the cells: after the list, #1693 and #1781 ran and replayed this case on each Harness, with the checks \"the reply comes\" and \"the turn ends\". They call it HT-1. The check \"as a stream\" did not run. The case comes from a t3code scenario.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md",
+      "https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245",
+      "https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-103",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-1-03: The agent runs a command in the foreground. The output of the command comes in parts while the command runs. System: shared. Capability that the case proves: none. Features: SH-04. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: not run (doubtful: the sources do not say if the Harness has this behaviour). The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code command_output_streaming`.",
+    "reason": "The case comes from t3code scenarios only. No prototype of Cogwork ran them. The doubtful state is of a Harness with no t3code recording. The sources do not say if that Harness gives these events.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-104",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-1-04: The agent keeps a list of steps with the tool of the Harness. The events give the list and each change of it. System: shared. Capability that the case proves: none. Features: PL-04. State on the real Harness, from the prototypes: Claude Code: not run (doubtful: the sources do not say if the Harness has this behaviour); Codex: not run; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code todo_list`.",
+    "reason": "The case comes from t3code scenarios only. No prototype of Cogwork ran them. The doubtful state is of a Harness with no t3code recording. The sources do not say if that Harness gives these events.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-105",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-1-05: The events give the kind of each tool call: a web search of the Harness, and a tool of an MCP server of the person with the name of the server. System: shared. Capability that the case proves: none. Features: TL-8 (doubtful: the nearest feature). State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: not run (doubtful: the sources do not say if the Harness has this behaviour). The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code web_search`, `t3code claude_mcp_tool_presentation`.",
+    "reason": "The case comes from t3code scenarios only. No prototype of Cogwork ran them. The doubtful state is of a Harness with no t3code recording. The sources do not say if that Harness gives these events. The feature list has no row for a web search or for the display of an MCP tool. TL-8 (\"Tool results by type\") is the nearest.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-201",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-2-01: Send a steer during a tool call. The steer joins the same turn: one process, one turn. The Harness reports that it took the steer. System: shared. Capability that the case proves: Steer (HC-1). Features: TC-03. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 1`, `t3code message_steering`.",
+    "reason": "FK-10, FK-11 and FK-12 (2026-12-21): the case has two live runs and a strict replay on each Harness. On Cursor the steer moves the command to the background. The cells for Claude Code and Cursor come from the facts of the Harness interaction grill (#1526), not from one of the lists of prototype cases.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-202",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-2-02: Send a steer after the reply started. The Harness takes it. Codex opens the turn again. Claude Code runs it as a second turn in the same process. System: shared. Capability that the case proves: Steer (HC-1). Features: TC-03. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 2`.",
+    "reason": "The cells for Claude Code and Cursor come from the facts of the Harness interaction grill (#1526), not from one of the lists of prototype cases.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-203",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-2-03: Send a steer right after the turn starts. The steer joins the turn. System: shared. Capability that the case proves: Steer (HC-1). Features: TC-03. State on the real Harness, from the prototypes: Claude Code: not run; Codex: ran and passed; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 3`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-204",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-2-04: The Harness process ends by `SIGKILL` before the Harness takes the steer. The turn fails. The steer is not in the failed turn. The steer runs as the next turn, on a new process that resumes. System: shared. Capability that the case proves: Steer (HC-1). Features: TC-03. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: the behaviour of the real CLI under the signal. On each pull request the fake runs as a real process, so the case also runs there. Older ids: `Codex 10`.",
+    "reason": "The cells for Claude Code and Cursor come from the facts of the Harness interaction grill (#1526), not from one of the lists of prototype cases.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-205",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "chat",
+    "words": "HT-2-05: The absent form of a steer (HI-01, HI-23), for a Harness that cannot take a steer now: a Claude Code CLI that has no `msg_lifecycle_v1`, and Cursor during compaction. The person sends a message while the turn runs. The message is queued, and the send does not fail. System: chat only. Capability that the case proves: Steer (HC-1). Features: TC-03, TC-02. State on the real Harness, from the prototypes: Claude Code: does not have the capability and runs the absent form; Codex: the case does not apply; Cursor: does not have the capability and runs the absent form. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older id: none.",
+    "reason": "No prototype ran it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-206",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "chat",
+    "words": "HT-2-06: A message waits in the queue while a turn runs. When the Harness reports the end of the turn, the queued message runs as the next turn. System: chat only. Capability that the case proves: none. Features: TC-02. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code queued_turn`.",
+    "reason": "The one queue case of the set (TS-11). Each Harness reports the end of a turn in its own way, and the queue starts the next message from that report. The other tests of the queue are tests of `chat-queue`: HM-2, and the t3code scenario `queued_cancelled_while_active` (the queue cancels a message that an agent queued while a turn runs).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-207",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-2-07: Send a steer during compaction. The Harness takes the steer. Absent form, as in HT-2-05: the message is queued, and the send does not fail. System: shared. Capability that the case proves: Steer during compaction (HC-2). Features: TC-03, TC-12. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: does not have the capability and runs the absent form. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `new: HI-23`.",
+    "reason": "No source has a case. It comes from the capability table (HI-23).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-208",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-2-08: Send a steer with a file. The steer joins the turn with the file. Absent form (HI-A5): the steer stops the turn and starts it again with the message. System: shared. Capability that the case proves: Steer with a file (HC-3). Features: TC-03, CO-03. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: does not have the capability and runs the absent form. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `new: HI-A5`.",
+    "reason": "No source has a case. It comes from the capability table (HI-A5). #1526 says \"Not verified\" for a steer with a file on Claude Code and Codex.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-301",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-3-01: Stop during a turn with a command and a Subagent in the background. The turn ends as cancelled. The list of background work is empty. No OS process of them runs. The activity is *idle*. The Harness process stays. System: shared. Capability that the case proves: Stop (HC-4). Features: TC-06, SA-04. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed, only with the patched `@cursor/sdk`. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: the behaviour of the real CLI under the signal. On each pull request the fake runs as a real process, so the case also runs there. Older ids: `BW-40`, `t3code claude_background_task_interrupt`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-302",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-3-02: Stop with a steer in delivery. The steer settles `aborted`. It does not run, and the transcript does not have it. The next message runs in the same process. System: shared. Capability that the case proves: Stop (HC-4). Features: TC-06, TC-03. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-41`, `Codex 11`.",
+    "reason": "In one prototype of Codex (`Codex 11`) the session then ran the steer as a new turn. That is the defect that the module test HM-4 (`BW-43`) guards. The four steps of the Stop came later (HI-32).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-303",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-3-03: Stop after the Harness took the steer. The steer is in the transcript, and it settles with the turn. System: shared. Capability that the case proves: Stop (HC-4). Features: TC-06, TC-03. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: not run; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-42`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-304",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-3-04: Stop while a request waits. The request ends, and the turn ends. System: shared. Capability that the case proves: Stop (HC-4). Features: TC-06, AQ-01. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `Codex 9`, `HI-mod 10`.",
+    "reason": "CU-04 and FK-13 (2026-12-21) changed the cell of Cursor: the list of 2026-12-18 said that Cursor has no approval request in the first build. Now it has one, through `local.onToolApproval` of `@cursor/sdk`. So on Cursor the case runs with an approval request, and not only with the question Tool that waits. It did not run on Cursor.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-305",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-3-05: Stop during a foreground command, with no background work. The turn ends as cancelled, the command ends, and the next message works. System: shared. Capability that the case proves: Stop (HC-4). Features: TC-06. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: the behaviour of the real CLI under the signal. On each pull request the fake runs as a real process, so the case also runs there. Older ids: `t3code turn_interrupt`, `t3code turn_interrupt_mid_tool`, `t3code turn_interrupt_restart`.",
+    "reason": "One case from three t3code scenarios: a Stop while the turn waits on `sleep 30`, a Stop during a command, and a Stop with a new message after it. HI-30 says that the stop of a turn stops no command on Codex, so the adapter must stop the command.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md"
+    ],
+    "proof": "harness-case"
+  }
+]

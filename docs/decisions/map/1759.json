@@ -1,0 +1,63 @@
+[
+  {
+    "ticket": 1759,
+    "read": "28a3766c",
+    "statements": 24,
+    "items": [
+      {
+        "words": "Each case that the two account limits stopped ran and passed ... No case needs a patch.",
+        "rows": [],
+        "none": "duplicate: The item of #1730 'No case needs a patch.', class `none`."
+      },
+      {
+        "words": "Claude plan mode asks before each Cogwork Tool that does not only read. The spec decides: the person",
+        "rows": [],
+        "none": "duplicate: The item of #1527 'In plan mode, Claude Code sends an approval request for each Tool with readOnlyHint: false', class `question`."
+      },
+      {
+        "words": "A resumed program must get the custom tools again.",
+        "rows": [],
+        "none": "duplicate: The item of #1698 'On Cursor, a resumed Cursor program must get the custom tools again.' Row MA-1019."
+      },
+      {
+        "words": "After the daemon starts again, the adapter gets a new token and the same program works.",
+        "rows": [],
+        "none": "no-statement: PO-50: no process lives longer than the daemon. PO-42 and PO-35: a daemon stop ends each process, and the boot stops each process that is alive. EN-02: the Cursor adapter needs no token. EN-24 has the end of the old tokens. The result note says: 'the row of the daemon restart is a chec"
+      },
+      {
+        "words": "When the adapter stops, the program ends, and a new program resumes the agent.",
+        "rows": [
+          "MA-1028"
+        ]
+      },
+      {
+        "words": "What a host call had shown differently: ... no further request after a 401 (an agent call sends agai",
+        "rows": [],
+        "none": "no-statement: PO-50 and the row MA-1034: the module revokes the token only after the process ended. `claude/FINDINGS.md` has the table of the differences between a host call and an agent call."
+      },
+      {
+        "words": "ADR 0058 needs a dated note with TE-01, TE-02 and TE-03.",
+        "rows": [],
+        "none": "built: `docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md` on `main` has 'Amendment (2026-12-17)' with TE-01, TE-02 and TE-03. EN-01, EN-02 and EN-03 have the decisions."
+      },
+      {
+        "words": "Not verified: the Tool host in the process of the Cursor adapter.",
+        "rows": [
+          "MA-1029"
+        ]
+      },
+      {
+        "words": "Not verified: a wait longer than 330 seconds, and a revoke of the token during a call that waits.",
+        "rows": [
+          "MA-1030"
+        ]
+      },
+      {
+        "words": "Not verified: a model other than haiku, gpt-6-luna and default. TE-03 shows that a model can change",
+        "rows": [
+          "MA-1031"
+        ]
+      }
+    ]
+  }
+]

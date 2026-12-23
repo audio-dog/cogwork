@@ -1,0 +1,27 @@
+[
+  {
+    "ticket": 1519,
+    "read": "269ce083",
+    "statements": 22,
+    "items": [
+      {
+        "words": "deliverSteers of @tanstack/ai-harness stored a steer two times and removed the last steer of the que",
+        "rows": [],
+        "none": "built: `patches/@tanstack__ai-harness@0.8.0.patch` on `main`: `deliverSteers` has the two checks `if (!this.steerQueue.includes(steer)) continue`. PT-09: \"Make the change on the branch `patch/live-turn-cogwork-1519`\"."
+      },
+      {
+        "words": "The adapter starts claude with --setting-sources project by default. On a machine where the CLI reac",
+        "rows": [
+          "MA-705"
+        ]
+      },
+      {
+        "words": "The approval message cut a tool input at 500 characters and showed only the command of a Bash call,",
+        "rows": [
+          "MA-706",
+          "MA-707"
+        ]
+      }
+    ]
+  }
+]

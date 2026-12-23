@@ -6,9 +6,9 @@ import * as Schema from "effect/Schema";
 
 import { AreaFile, AuditFile } from "./area.ts";
 import { DecisionsError } from "./decisions-error.ts";
+import { MapCheckFile } from "./map.ts";
 import type { SpecFile } from "./printed-view.ts";
 import { namesInScenarioListing, namesInText, ScenarioListing, textProofPlaces } from "./proof-names.ts";
-import type { Ticket } from "./report.ts";
 import { indexRows, specFolders, specNames } from "./row-index.ts";
 import { ResultFile, RowFile } from "./row.ts";
 import { type RunCommand, runCommandWith } from "./subprocess.ts";
@@ -17,6 +17,7 @@ const rowsFolder = "docs/decisions/rows";
 const resultsFolder = "docs/decisions/results";
 const areasFolder = "docs/decisions/areas";
 const auditsFolder = "docs/decisions/audits";
+const mapFolder = "docs/decisions/map";
 const scenariosFolder = "packages/scenarios";
 
 const cannotRead = (file: string) => (cause: { readonly message: string }) =>
@@ -27,6 +28,7 @@ const decodeRowFile = Schema.decodeUnknownEffect(RowFile, strict);
 const decodeResultFile = Schema.decodeUnknownEffect(ResultFile, strict);
 const decodeAreaFile = Schema.decodeUnknownEffect(AreaFile, strict);
 const decodeAuditFile = Schema.decodeUnknownEffect(AuditFile, strict);
+const decodeMapCheckFile = Schema.decodeUnknownEffect(MapCheckFile, strict);
 const decodeScenarioListing = Schema.decodeUnknownEffect(ScenarioListing);
 
 const linesOf = (text: string) => text.split("\n").filter((line) => line !== "");
@@ -80,11 +82,13 @@ export const readResults = (root: string) => readJsonFiles(root, resultsFolder, 
 
 export const readAreas = (root: string) => readJsonFiles(root, areasFolder, decodeAreaFile);
 
+export const readMapChecks = (root: string) => readJsonFiles(root, mapFolder, decodeMapCheckFile);
+
 export const readAudits = (root: string) => readJsonFiles(root, auditsFolder, decodeAuditFile);
 
 export const readDrafts = (root: string, folder: string) =>
   Effect.map(readFiles(root, folder, ".md"), (files) =>
-    files.map(({ path, text }, position): Ticket => ({
+    files.map(({ path, text }, position) => ({
       number: position + 1,
       draft: path,
       open: true,

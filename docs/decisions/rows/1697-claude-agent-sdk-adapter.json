@@ -6,7 +6,9 @@
     "system": "shared",
     "words": "**Yes. The Claude Code Harness moves to an adapter that Cogwork owns, on the Claude Agent SDK.**",
     "reason": "The move costs one adapter of about 600 to 900 lines, and it removes two of the four patches. The SDK gives nothing that the CLI does not give. A program with no SDK got the same frames from the CLI, and a `control_request` that it wrote by hand removed a steer [R]. So the three points of the steer decision \"to prove with the real CLI\" are proven on the CLI route too. Thus the choice is who writes the client for that wire. The vendor maintains the SDK with each CLI release, and the chat needs more of its calls (plan mode, a model change, background work, a fork). The patched TanStack adapter ends: the changes for the steer decision do not pass the test for a patch change, because an adapter that Cogwork owns is a seam that works. If the terms of Anthropic change, the same adapter can talk to the CLI directly.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "structure-check"
   },
   {
@@ -15,7 +17,9 @@
     "kind": "decision",
     "system": "shared",
     "words": "The maintainer answered the sign-in question on 2026-12-09: Host login stays the default mode on the SDK, as in t3code.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "harness-case"
   },
   {
@@ -24,7 +28,9 @@
     "kind": "decision",
     "system": "shared",
     "words": "The product uses two names: \"Claude\" for the agent that a person picks, and \"Claude Code\" only for the installed CLI that Cogwork drives.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "document"
   },
   {
@@ -32,9 +38,11 @@
     "ticket": 1697,
     "kind": "decision",
     "system": "shared",
-    "words": "**Keep** (exports): the translator, `buildPrompt`, the session id event, and the Tool bridge and `resolveApproval` of `@tanstack/ai-sandbox`.",
-    "reason": "A correction to this ticket: the installed `@tanstack/ai-claude-code` also exports `translateSdkStream` [S]. It is the largest file of the adapter (710 lines), and the probe uses it with no change [R].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "words": "Cogwork keeps no export of `@tanstack/ai-claude-code` and no export of `@tanstack/ai-sandbox` in the Claude Code adapter: the two packages go (DL-02). The adapter has its own code for the translation of the frames of the Claude Agent SDK into chunks, the prompt of a turn, the session id event, and the answer to an approval request. The adapter does not use the Tool bridge (PO-51): the daemon serves the Cogwork Tools from one MCP endpoint (TO-12).",
+    "reason": "CA-04 is of 2026-12-09: it kept the translator, `buildPrompt`, the session id event, and the Tool bridge and `resolveApproval` of `@tanstack/ai-sandbox`. Change (2026-12-16): DL-02 removes the two packages, and RD-1928 confirms it. `translateSdkStream` of `@tanstack/ai-claude-code` 1.2.0 (710 lines) fits the frames with no change [R], but it reads too little for the timeline (HE-03, HE-07, HE-19).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "structure-check"
   },
   {
@@ -43,7 +51,9 @@
     "kind": "decision",
     "system": "shared",
     "words": "**Write again**: the start of the process on `ChildProcessSpawner`, the live turn, the policy map, the instructions, the file diff, and the two security corrections of the approval message.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "structure-check"
   },
   {
@@ -53,7 +63,9 @@
     "system": "shared",
     "words": "**Drop**: the projection of Skills and MCP, the runner file for the schema, the MCP config file, the approval tool on the HTTP bridge, and the journal.",
     "reason": "Cogwork declares `journal` and `takeover` and no code uses them [S].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "structure-check"
   },
   {
@@ -62,7 +74,9 @@
     "kind": "decision",
     "system": "shared",
     "words": "Cogwork asks TanStack AI to export nothing.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": {
       "none": "no request to TanStack AI; nothing to build"
     }
@@ -73,7 +87,9 @@
     "kind": "decision",
     "system": "shared",
     "words": "`harness-native-arguments.ts` loses its JSON workaround: the SDK takes the settings, the MCP servers and the effort as options [R].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "structure-check"
   },
   {
@@ -83,7 +99,9 @@
     "system": "shared",
     "words": "**Which patches go away.** `@tanstack/ai-claude-code` (925 lines) and `@tanstack/ai-sandbox` (111 lines) [R]. `@tanstack/ai` and `@tanstack/ai-harness` stay.",
     "reason": "What is left of the contribution: the `LiveTurn` capability and the session part.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "structure-check"
   },
   {
@@ -92,7 +110,9 @@
     "kind": "decision",
     "system": "shared",
     "words": "The Claude Code commits of the change are then code that Cogwork does not run: [Open the pull request for the live turn against TanStack AI](https://github.com/audio-dog/cogwork/issues/1696) decides if they stay in the pull request.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": {
       "none": "deferred to #1696"
     }
@@ -104,7 +124,9 @@
     "system": "shared",
     "words": "What the answers ask of the build: Cogwork starts the unmodified Claude Code that the person installed, the sign-in is `claude auth login` of that CLI, Cogwork does not read or store its credentials, and Cogwork does not pay for or resell usage.",
     "reason": "Decided by the maintainer, not by the agent.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "harness-case"
   },
   {
@@ -114,7 +136,9 @@
     "system": "shared",
     "words": "**The CLI range rises to Claude Code 2.1.326 or newer** with the SDK.",
     "reason": "An older CLI fails at start when the SDK sends MCP servers over stdin (`unknown option '--await-initialize'`) [R, 2.1.83]. The 2.1.83 CLI has no lifecycle frames [S]. An older SDK (0.3.321) with the newer CLI passed [R]. An adapter can read the capability `msg_lifecycle_v1` from the `init` frame.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "harness-case"
   },
   {
@@ -124,7 +148,9 @@
     "system": "shared",
     "words": "A stream with no last `result` is a failed turn.",
     "reason": "**The exit code of the sandbox does not show a failure.** `wait()` of the local-process sandbox gives 0 for a process that a signal stopped [S], [R].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "module-test"
   },
   {
@@ -134,7 +160,9 @@
     "system": "shared",
     "words": "The adapter stops with `interrupt({ cancelQueued: true })`.",
     "reason": "**A plain `interrupt()` does not cancel a steer.** The CLI then runs the steer as a turn of its own [R].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "harness-case"
   },
   {
@@ -144,7 +172,9 @@
     "system": "shared",
     "words": "**Set the `env` option of the SDK.**",
     "reason": "Its default gives `process.env` of the daemon to the CLI [S].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "harness-case"
   },
   {
@@ -154,7 +184,9 @@
     "system": "shared",
     "words": "Remove its eight CLI binary packages (412 MB for one platform), as t3code does [S].",
     "reason": "**The SDK package**: 5.3 MB, proprietary license.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
     "proof": "structure-check"
   },
   {
@@ -163,7 +195,9 @@
     "kind": "decision",
     "system": "shared",
     "words": "**The preference of the maintainer, 2026-12-09.** No patch to TanStack AI is the best result. A smaller patch, and thus a smaller pull request to TanStack AI, is also a win. Use this when a later ticket decides a transport or a change to the patches.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166"
+    ],
     "proof": {
       "none": "a direction for later tickets"
     }
@@ -175,7 +209,9 @@
     "system": "shared",
     "words": "The two patches go away in the build ticket that adds the Cogwork adapter, not before: `live-turn-patch.test.ts` runs the patched TanStack adapter now, and it is the only guard of the patches.",
     "reason": "What Cogwork needs from TanStack AI drops from 518 source lines to 194.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166"
+    ],
     "proof": "structure-check"
   },
   {
@@ -185,7 +221,9 @@
     "system": "shared",
     "words": "So [Prototype the Codex adapter on codex app-server with the live turn](https://github.com/audio-dog/cogwork/issues/1520) must report which patches its adapter needs. The same applies to the Cursor ticket.",
     "reason": "If the Codex adapter reads its lines from `sandbox.process.spawn`, as the Claude probe does, the `@tanstack/ai-sandbox` patch goes away for each Harness [I].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166"
+    ],
     "proof": {
       "none": "a scope rule for #1520 and the Cursor ticket"
     }
@@ -197,7 +235,9 @@
     "system": "shared",
     "words": "[Open the pull request for the live turn against TanStack AI](https://github.com/audio-dog/cogwork/issues/1696) owns the contents of the pull request, so it owns this decision.",
     "reason": "Can the two patches that stay become smaller, or go away? Not tested.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166"
+    ],
     "proof": {
       "none": "deferred to #1696"
     }

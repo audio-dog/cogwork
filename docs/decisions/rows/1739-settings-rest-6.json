@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "TanStack Hotkeys is the library for keybindings and hotkeys. Cogwork uses its lower layer.",
+    "words": "TanStack Hotkeys is the library for keybindings and hotkeys. Cogwork uses its lower layer: key text, display, recorder, match.",
     "reason": "The maintainer. The catalog layer of the library has no `when` and no order of rules ([assessment](https://github.com/audio-dog/cogwork/blob/prototype/1739-settings-pages/docs/research/settings-pages-prototype-tanstack-hotkeys.md)). Review 1.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-sp-d1-to-sp-d17.md",
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "A custom worktree command has a badge and a button (\"Approve\", \"Revoke\"), as in t3code. It has no switch.",
+    "words": "A custom worktree command of the Project file has a badge (\"Approved\", \"Needs approval\") and a button (\"Approve\", \"Revoke\"), as in t3code. It has no switch.",
     "reason": "The maintainer chose from two forms. The ticket input said \"a switch\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-sp-d1-to-sp-d17.md",
@@ -186,7 +186,9 @@
     "system": "shared",
     "words": "Each other question of the first pass has the answer \"as the prototype does\".",
     "reason": "The maintainer accepted the prototype as a whole. Each question is in the table \"Accepted with the prototype\" of its catalog part.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
     "proof": {
       "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
     }
