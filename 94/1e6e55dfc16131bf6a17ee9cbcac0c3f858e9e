@@ -1,0 +1,55 @@
+docs/decisions/areas/chat-projects-settings-2.json
+  s_c8d82926218d7d::t_9689fbb75d683a 1-562
+docs/decisions/areas/chat-projects-settings.json
+  s_c8d82926218d7d::t_991c30db84221c 25-28,33-96,99-618
+docs/decisions/audits/chat-projects-settings-1-a.json
+  s_c8d82926218d7d::t_3f741e443ff987 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,194-198,204-208,214-218,224-228,234-238,244-248
+docs/decisions/audits/chat-projects-settings-1-b.json
+  s_c8d82926218d7d::t_a65faed1e8e9f6 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,234-238,244-248,264-268,274-278,284-288,294-298,304-308,314-318
+docs/decisions/audits/chat-projects-settings-1-c.json
+  s_c8d82926218d7d::t_beb47abe546db4 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,224-228,234-238,244-248,254-258,264-268,274-278,284-288,294-298,304-308,314-318,324-328,334-338,344-348
+docs/decisions/rows/1523-features-projects-2.json
+  s_c8d82926218d7d::t_25238899ab93ec 27-29,167-199,247-255,295-296,363-366,406-411,450-451,453-463,573-586,624-627
+docs/decisions/rows/chat-projects-settings-1.json
+  s_c8d82926218d7d::t_0afbc82b9e5c21 22,117,121,370
+docs/decisions/rows/chat-projects-settings-10.json
+  s_c8d82926218d7d::t_4b6c974a905df4 1-288
+docs/decisions/rows/chat-projects-settings-11.json
+  s_c8d82926218d7d::t_82779fa3abe037 1-332
+docs/decisions/rows/chat-projects-settings-12.json
+  s_c8d82926218d7d::t_7b6ad54b677d90 1-299
+docs/decisions/rows/chat-projects-settings-13.json
+  s_c8d82926218d7d::t_7a68cbd79f38e0 1-103
+docs/decisions/rows/chat-projects-settings-2.json
+  s_c8d82926218d7d::t_7cf6b32613cbaa 44,198
+docs/decisions/rows/chat-projects-settings-3.json
+  s_c8d82926218d7d::t_c04af435a664a0 51,66,132,143,249,253,363
+docs/decisions/rows/chat-projects-settings-4.json
+  s_c8d82926218d7d::t_cd65b95c6e4994 11,22
+docs/decisions/rows/chat-projects-settings-5.json
+  s_c8d82926218d7d::t_00c65e0d286bd5 85,98,185,202
+docs/decisions/rows/chat-projects-settings-6.json
+  s_c8d82926218d7d::t_da1aa505e5ba38 29,33,40,44,161,165,172,176,297,392,396
+docs/decisions/rows/chat-projects-settings-7.json
+  s_c8d82926218d7d::t_5bae3d3263c627 73,95,106,220,227,231,260,264,326,348,359,363
+docs/decisions/rows/chat-projects-settings-8.json
+  s_c8d82926218d7d::t_34564edb6f9e45 7,40,128,139,161-164,167,240,244,295,306,317-320,323,330,334,385,389
+docs/decisions/rows/chat-projects-settings-assumptions-1.json
+  s_c8d82926218d7d::t_aea397edc570ae 106,117,128,140,151-152,168-201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "941e6e55dfc16131bf6a17ee9cbcac0c3f858e9e",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
