@@ -1,0 +1,25 @@
+docs/decisions/areas/chat-verification-proof.json
+  s_c8d82926218d7d::t_ad3ccdf5914d0f 137-138
+docs/decisions/rows/1514-scenario-tests.json
+  s_c8d82926218d7d::t_bd8d2379da3fe9 134-136
+docs/decisions/rows/1714-decisions-to-proof-1.json
+  s_c8d82926218d7d::t_14ce6e3e12d1a3 130-131
+docs/spec/chat/verification-proof-3.md
+  s_c8d82926218d7d::t_9705f89b26eb00 14,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "989d1e9aef6e0aeb20afc77280d86cc9543d010d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
