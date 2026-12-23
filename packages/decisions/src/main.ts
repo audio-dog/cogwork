@@ -5,7 +5,7 @@ import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import { areaCommand, areasCommand, printCommand, reportCommand } from "./commands.ts";
+import { areaCommand, areasCommand, mapCommand, printCommand, reportCommand } from "./commands.ts";
 import * as GitHub from "./github.ts";
 
 const decisions = Command.withSubcommands(Command.make("decisions"), [
@@ -13,6 +13,7 @@ const decisions = Command.withSubcommands(Command.make("decisions"), [
   printCommand,
   areaCommand,
   areasCommand,
+  mapCommand,
 ]);
 
 NodeRuntime.runMain(

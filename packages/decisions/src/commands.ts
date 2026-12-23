@@ -15,6 +15,7 @@ import {
   readAudits,
   readCommitsHeldBy,
   readDrafts,
+  readMapChecks,
   readProofNames,
   readResults,
   readRowIndex,
@@ -24,6 +25,7 @@ import {
 import { DecisionsError, GapsFound } from "./decisions-error.ts";
 import { renderFindings } from "./finding.ts";
 import { GitHub } from "./github.ts";
+import { mapFindings } from "./map.ts";
 import { printSpecFiles, servedIds } from "./printed-view.ts";
 import {
   printedBodyOf,
@@ -269,6 +271,23 @@ export const areaCommand = Command.make(
   ({ slug, stage, drafts }) =>
     Effect.flatMap(Path.Path, (path) => area(repositoryRoot(path), slug, stage, drafts)),
 ).pipe(Command.withDescription("Show what one area lacks to complete a stage. Exits with 1 on a gap."));
+
+export const map = Effect.fn("Decisions.map")(function* (root: string, number: number) {
+  const github = yield* GitHub;
+  const [index, records, tickets] = yield* Effect.all(
+    [readRowIndex(root), readMapChecks(root), github.mapTickets(number)],
+    { concurrency: "unbounded" },
+  );
+  const findings = mapFindings(index, tickets, records);
+  yield* writeOut(renderFindings(`The map ${number}, ${tickets.length} ticket(s)`, findings));
+  if (findings.length > 0) return yield* new GapsFound();
+});
+
+export const mapCommand = Command.make(
+  "map",
+  { number: Argument.Int("number").pipe(Argument.withDescription("The issue of the map")) },
+  ({ number }) => Effect.flatMap(Path.Path, (path) => map(repositoryRoot(path), number)),
+).pipe(Command.withDescription("Show each closed ticket of the map that no record compares with the rows."));
 
 export const areasCommand = Command.make("areas", { drafts: draftsFlag }, ({ drafts }) =>
   Effect.flatMap(Path.Path, (path) => areas(repositoryRoot(path), drafts)),

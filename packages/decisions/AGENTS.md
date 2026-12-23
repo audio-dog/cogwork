@@ -46,6 +46,7 @@ pnpm decisions report --pull-request 1234  # what the CI job `decisions` runs
 pnpm decisions print                       # write the rows into the spec files and the open build tickets
 pnpm decisions report --drafts <folder>    # the cover of draft tickets (*.md), before they are issues
 pnpm decisions print --drafts <folder>     # write the spec files and the draft tickets, and nothing on GitHub
+pnpm decisions map <number>                # each closed ticket of the map that no record compares with the rows
 pnpm decisions areas                       # the plan of the areas, and the stage at which each area stops
 pnpm decisions area <slug> --stage write   # what one area lacks to complete a stage: link, write, audit, tickets
 ```

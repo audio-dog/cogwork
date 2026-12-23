@@ -46,6 +46,7 @@ const testLayer = Layer.provideMerge(
         GitHub.of({
           tickets: Effect.map(Ref.get(state), ({ tickets }) => tickets),
           pullRequest: (number) => Effect.succeed({ number, body: "", closes: [] }),
+          mapTickets: () => Effect.succeed([]),
           writeBody: (number, body) =>
             Ref.update(state, ({ tickets, written }) => ({
               tickets: tickets.map((ticket) => (ticket.number === number ? { ...ticket, body } : ticket)),

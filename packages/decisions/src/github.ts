@@ -5,12 +5,14 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
 import { DecisionsError } from "./decisions-error.ts";
+import type { MapTicket } from "./map.ts";
 import type { PullRequest, Ticket } from "./report.ts";
 import { type RunCommand, runCommandWith } from "./subprocess.ts";
 
 export interface GitHubService {
   readonly tickets: Effect.Effect<ReadonlyArray<Ticket>, DecisionsError>;
   readonly pullRequest: (number: number) => Effect.Effect<PullRequest, DecisionsError>;
+  readonly mapTickets: (map: number) => Effect.Effect<ReadonlyArray<MapTicket>, DecisionsError>;
   readonly writeBody: (ticket: number, body: string) => Effect.Effect<void, DecisionsError>;
 }
 
@@ -33,6 +35,19 @@ const closedByQuery = `query($owner: String!, $name: String!, $number: Int!) {
     pullRequest(number: $number) {
       body
       closingIssuesReferences(first: ${linkLimit}) { totalCount nodes { ${issueFields} } }
+    }
+  }
+}`;
+
+const commentLimit = 100;
+
+const mapQuery = `query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
+  repository(owner: $owner, name: $name) {
+    issue(number: $number) {
+      subIssues(first: 50, after: $endCursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes { number state body comments(first: ${commentLimit}) { totalCount nodes { body } } }
+      }
     }
   }
 }`;
@@ -74,6 +89,26 @@ const ClosedIssues = Schema.fromJsonString(
   }),
 );
 
+const MapIssue = Schema.Struct({
+  number: Schema.Int,
+  state: Schema.Literals(["OPEN", "CLOSED"]),
+  body: Schema.String,
+  comments: links(Schema.Struct({ body: Schema.String })),
+});
+
+const MapPages = Schema.fromJsonString(
+  Schema.Array(
+    Schema.Struct({
+      data: Schema.Struct({
+        repository: Schema.Struct({
+          issue: Schema.Struct({ subIssues: Schema.Struct({ nodes: Schema.Array(MapIssue) }) }),
+        }),
+      }),
+    }),
+  ),
+);
+
+const decodeMapPages = Schema.decodeUnknownEffect(MapPages);
 const decodeIssuePages = Schema.decodeUnknownEffect(IssuePages);
 const decodeClosedIssues = Schema.decodeUnknownEffect(ClosedIssues);
 
@@ -110,6 +145,23 @@ export const ticketsOfIssuePages = (answer: string) =>
   decodeIssuePages(answer).pipe(
     Effect.mapError(cannotReadAnswer),
     Effect.flatMap((pages) => ticketsOf(pages.flatMap(({ data }) => data.repository.issues.nodes))),
+  );
+
+const mapTicketOf = ({ number, state, body, comments }: typeof MapIssue.Type) => ({
+  number,
+  open: state === "OPEN",
+  text: [body, ...comments.nodes.map((comment) => comment.body)].join("\n\n").replaceAll("\r\n", "\n"),
+});
+
+export const mapTicketsOfPages = (answer: string) =>
+  decodeMapPages(answer).pipe(
+    Effect.mapError(cannotReadAnswer),
+    Effect.map((pages) => pages.flatMap(({ data }) => data.repository.issue.subIssues.nodes)),
+    Effect.filterOrFail(
+      (issues) => issues.every(({ comments }) => hasEachLink(comments)),
+      () => new DecisionsError({ message: `A ticket of the map has more than ${commentLimit} comments.` }),
+    ),
+    Effect.map((issues) => issues.map(mapTicketOf)),
   );
 
 const pullRequestOf = (number: number) => (answer: string) =>
@@ -150,6 +202,18 @@ export const make = (run: RunCommand): GitHubService => {
         "-f",
         `query=${closedByQuery}`,
       ]).pipe(Effect.flatMap(pullRequestOf(number))),
+    mapTickets: (map) =>
+      gh(`gh api graphql (the tickets of the map ${map})`, [
+        "api",
+        "graphql",
+        "--paginate",
+        "--slurp",
+        ...repositoryFields,
+        "-F",
+        `number=${map}`,
+        "-f",
+        `query=${mapQuery}`,
+      ]).pipe(Effect.flatMap(mapTicketsOfPages)),
     writeBody: (ticket, body) =>
       gh(`gh api (the body of #${ticket})`, [
         "api",
