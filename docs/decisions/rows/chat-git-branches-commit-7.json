@@ -1,0 +1,356 @@
+[
+  {
+    "id": "GI-11.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is a Repository, and it also holds the Repository `web`. \"New worktree\" is selected. A person opens the menu of the Repositories. The menu has no field \"Base branch\", and the row below the composer shows the control of the base branch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.tsx#L917-L954"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["GC-11", "GC-13"]
+  },
+  {
+    "id": "GI-11.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder with only `api`, and that folder has a folder `web` with a file in it. A person clicks \"Other repositories...\" in the details card and selects \"web\". A toast shows \"Could not add web\" and \"already holds files, so no worktree can go there.\", and the details card does not show the Repository \"web\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L283-L294",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/workspace/TaskFolders.ts#L1631-L1632"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": []
+  },
+  {
+    "id": "GI-11.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. A person typed \"develop\" in the field \"Base branch\" and sent the message. The person opens the home screen again with the same Project and \"New worktree\". The row below the composer shows \"Repositories start from develop where they have it\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/worktreeRepositoryChoiceStore.ts#L13-L30"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["GC-13"]
+  },
+  {
+    "id": "GI-11.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Projects hold the Repository `web`, and it is ignored only in the first Project. A person selects \"New worktree\" in the second Project and opens the menu of the Repositories. The menu has \"web\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["SP-PR-272", "PM-20"]
+  },
+  {
+    "id": "GI-12.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The agent of a Local thread calls the Tool `thread-move` with the branch `feat/search`. The new worktree folder has the worktrees `api` and `web` at the same relative paths, each on the branch `feat/search`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-21", "GC-02", "GC-11", "PM-31"]
+  },
+  {
+    "id": "GI-13.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"checkout\" in the search field of Settings. The results have \"Automatically pull\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-4"]
+  },
+  {
+    "id": "GI-13.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Automatically pull\" is on for the machine, and a Project has no value of its own. A person selects the Project on the page \"Source control & issues\". The switch \"Automatically pull\" is on, and the row shows no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-4", "SP-SC-11"]
+  },
+  {
+    "id": "GI-13.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected, and the row \"Automatically pull\" shows its reset button. A person puts the pointer on the button. A tooltip shows \"Reset to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-11"]
+  },
+  {
+    "id": "GI-13.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project with its own value for \"Automatically pull\" is selected on the page \"Source control & issues\". A person puts the pointer on the reset button of the row. A tooltip shows \"Reset to inherited value\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-11"]
+  },
+  {
+    "id": "GI-15.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has no Project. A person clicks \"Open in Cursor\" in the details card. Cursor gets the path of the Scratch folder of the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPanel.tsx#L193"
+    ],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["GC-01", "LP-293"]
+  },
+  {
+    "id": "GI-15.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has no Project, and the details card shows \"Open in Cursor\". A person presses Command+O on macOS, or Control+O on other systems. Cursor gets the path of the Scratch folder of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["GC-01", "KB-2"]
+  },
+  {
+    "id": "GI-15.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The preferred editor is Cursor, and the file `a.ts` is open in the right panel. A person clicks the button with the accessible name \"Open file in preferred editor\" in the header of the file. Cursor gets the path of `a.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1755-L1769",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L259"
+    ],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["SP-Q511"]
+  },
+  {
+    "id": "GI-15.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the editors Cursor and VS Code, and the file `a.ts` is open in the right panel. A person clicks \"Choose editor\" in the header of the file and selects \"VS Code\", and then clicks \"Open file in preferred editor\". VS Code gets the path of `a.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1755-L1769",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L196-L206"
+    ],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["SP-Q511"]
+  },
+  {
+    "id": "GI-15.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The preferred editor is the file manager, and the file `a.ts` is open in the right panel. A person clicks \"Open file in preferred editor\". The file manager shows `a.ts` in its folder, and it does not open the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L140-L148"
+    ],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": []
+  },
+  {
+    "id": "GI-15.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card shows \"Open in Cursor\", and the file `a.ts` is open in the right panel. A person presses Command+O on macOS, or Control+O on other systems. Cursor gets the path of `a.ts`, and not the path of the folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L4575-L4581",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPickerShortcut.ts#L24-L47"
+    ],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["KB-2"]
+  },
+  {
+    "id": "GI-16.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Worktrees\" of Settings. The row \"Start from remote\" has the description \"Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-7"]
+  },
+  {
+    "id": "GI-16.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"fetched\" in the search field of Settings. The results have \"Start from remote\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-7"]
+  },
+  {
+    "id": "GI-16.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected on the page \"Worktrees\", and no person changed \"Start from remote\". A person turns the switch off and then on again. The row shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-85"]
+  },
+  {
+    "id": "GI-17.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Local mode had its first turn on `main`. A person creates the branch `feat/search` in the branch picker of the details card. No banner \"Branch changed from\" shows above the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-17",
+    "cites": ["AS-4801", "GC-18"]
+  },
+  {
+    "id": "GI-17.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the worktree folder of `fix/login`. A person creates the branch `feat/search` in the branch picker of the first thread and opens the second thread. The details card of the second thread shows \"feat/search\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-17",
+    "cites": ["AS-4603", "GC-02"]
+  },
+  {
+    "id": "GI-17.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. A thread works in a worktree folder with the two. A person opens the details card. The card shows the rows \"api\" and \"web\", and it has no branch picker.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPanel.tsx#L195-L205"
+    ],
+    "proof": "scenario",
+    "feature": "GI-17",
+    "cites": ["MA-905", "AS-4605"]
+  },
+  {
+    "id": "GI-17.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a message. A person opens the branch picker in the details card and types \"#42\". The list has no item \"Checkout pull request\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1222-L1223",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L4610-L4612"
+    ],
+    "proof": "scenario",
+    "feature": "GI-17",
+    "cites": []
+  },
+  {
+    "id": "GI-17.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the branch control in the row below the composer and selects \"Copy branch name\". The clipboard has the name of the branch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbarBranchSelector.tsx#L971-L980"
+    ],
+    "proof": "scenario",
+    "feature": "GI-17",
+    "cites": []
+  },
+  {
+    "id": "GI-17.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"feat/search\", which no branch has, in the field \"Search refs...\" of the details card and presses Enter. The Project folder is on the new branch `feat/search`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchPicker.tsx#L118-L130"
+    ],
+    "proof": "scenario",
+    "feature": "GI-17",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-17.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"#42\" in the field \"Search refs...\" on the home screen and presses Enter. The dialog \"Checkout pull request\" opens with \"42\" in its text field.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchPicker.tsx#L118-L130"
+    ],
+    "proof": "scenario",
+    "feature": "GI-17",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-18.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Local mode had its first turn on `main`, and the Project folder has a changed file. A person clicks \"Commit on new branch\" in the dialog \"Commit changes\". The details card shows the new branch, and no banner \"Branch changed from\" shows above the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["AS-4801", "GC-18"]
+  },
+  {
+    "id": "GI-18.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the worktree folder of `fix/login`, which has a changed file. A person clicks \"Commit on new branch\" in the dialog \"Commit changes\" of the first thread and opens the second thread. The details card of the second thread shows the new branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["AS-4603", "GC-02"]
+  },
+  {
+    "id": "GI-18.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. A person clicks \"Edit\" and removes the check mark of `b.ts`. The checkbox \"Include all files\" shows the mixed state.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1877-L1887"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": []
+  },
+  {
+    "id": "GI-18.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. The checkboxes show, and only `b.ts` has no check mark. A person clicks \"Include all files\". The two files and \"Include all files\" have a check mark.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1877-L1887"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["GC-60"]
+  }
+]

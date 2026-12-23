@@ -45,7 +45,9 @@
       "PM-33",
       "PM-A3",
       "SP-07",
-      "SP-PR-217"
+      "SP-PR-217",
+      "GC-A4",
+      "SP-PR-272"
     ]
   },
   {
@@ -92,7 +94,10 @@
       "SP-07",
       "SP-PR-269",
       "SP-WT-94",
-      "AS-4703"
+      "AS-4703",
+      "GC-02",
+      "GC-11",
+      "HC-14"
     ]
   },
   {
@@ -125,7 +130,8 @@
       "SP-SC-11",
       "SP-SC-103",
       "SP-SC-115",
-      "SP-SC-128"
+      "SP-SC-128",
+      "SP-SC-104"
     ]
   },
   {
@@ -170,7 +176,8 @@
       "apps/web/src/editorLabels.ts",
       "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
       "packages/contracts/src/editor.ts",
-      "apps/server/src/process/externalLauncher.ts"
+      "apps/server/src/process/externalLauncher.ts",
+      "apps/web/src/components/files/FilePreviewPanel.tsx"
     ],
     "bears": ["GC-A1", "SP-Q511", "KB-2", "LP-293", "GC-01", "SP-AP-38"]
   },
@@ -196,7 +203,7 @@
       "apps/server/src/workspace/TaskFolders.ts",
       "apps/server/src/vcs/GitVcsDriverCore.ts"
     ],
-    "bears": ["GC-13", "SP-WT-3", "SP-WT-7", "SP-WT-57", "SP-WT-94", "SP-WT-101"]
+    "bears": ["GC-13", "SP-WT-3", "SP-WT-7", "SP-WT-57", "SP-WT-94", "SP-WT-101", "SP-WT-85"]
   },
   {
     "id": "GI-17",
@@ -221,7 +228,7 @@
       "apps/server/src/git/GitManager.ts",
       "apps/server/src/vcs/GitVcsDriverCore.ts"
     ],
-    "bears": ["GC-60", "GC-A1", "GC-18"]
+    "bears": ["GC-60", "GC-A1", "GC-18", "AS-4801", "GC-02", "AS-4603", "MA-905", "AS-4605"]
   },
   {
     "id": "GI-18",
@@ -243,7 +250,18 @@
       "apps/server/src/git/GitManager.ts",
       "apps/server/src/vcs/GitVcsDriverCore.ts"
     ],
-    "bears": ["GC-60", "GC-61", "GC-18", "GC-62", "MA-905", "SP-SC-120"]
+    "bears": [
+      "GC-60",
+      "GC-61",
+      "GC-18",
+      "GC-62",
+      "MA-905",
+      "SP-SC-120",
+      "AS-4801",
+      "GC-02",
+      "AS-4603",
+      "SP-Q511"
+    ]
   },
   {
     "id": "GI-19",

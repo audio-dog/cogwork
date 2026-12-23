@@ -84,7 +84,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The branch picker shows 'Create new ref \"feat/search\"'. A person selects it. The picker closes, the details card shows \"feat/search\", and the Project folder is on the new branch `feat/search`.",
+    "words": "The branch picker shows 'Create new ref \"feat/search\"'. A person selects it. The picker closes, the keyboard focus is in the composer, the details card shows \"feat/search\", and the Project folder is on the new branch `feat/search`.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbarBranchSelector.tsx#L647-L679"

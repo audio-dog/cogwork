@@ -43,7 +43,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-10",
-    "cites": ["SP-PR-160", "SP-PR-161", "SP-PR-163", "SP-PR-172", "SP-D17"]
+    "cites": ["SP-PR-160", "SP-PR-161", "SP-PR-163", "SP-PR-172", "SP-D17", "SP-Q220"]
   },
   {
     "id": "GI-10.5",
@@ -164,7 +164,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-10",
-    "cites": ["SP-PR-170", "SP-PR-171"]
+    "cites": ["SP-PR-170", "SP-PR-171", "SP-PR-243"]
   },
   {
     "id": "GI-10.16",
@@ -366,6 +366,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-10",
-    "cites": ["PF-11", "SP-PR-158"]
+    "cites": ["PF-11", "SP-PR-158", "GC-30"]
   }
 ]

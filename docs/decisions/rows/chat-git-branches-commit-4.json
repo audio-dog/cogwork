@@ -254,7 +254,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the page \"Worktrees\" of Settings. The section \"Creation\" has the row \"Start from remote\", and its switch is on.",
+    "words": "A person opens the page \"Worktrees\" of Settings. The section \"Creation\" has the row \"Start from remote\", and its switch, with the aria label \"Start new worktrees from remote by default\", is on.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
     ],
@@ -366,10 +366,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"New worktree\" is selected on the home screen, and \"Start from remote\" is on in Settings. A person opens the picker of the base branch. The switch \"Start from remote\" is below the list, and it is on.",
+    "words": "\"New worktree\" is selected on the home screen, and \"Start from remote\" is on in Settings. A person opens the picker of the base branch. The switch \"Start from remote\", with the accessible name \"Start worktree from remote\", is below the list, and it is on.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchPicker.tsx#L160-L200"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchPicker.tsx#L160-L200",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchPicker.tsx#L182"
     ],
     "proof": "scenario",
     "feature": "GI-16",

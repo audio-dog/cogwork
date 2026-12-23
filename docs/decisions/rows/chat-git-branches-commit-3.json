@@ -150,7 +150,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-12",
-    "cites": ["GC-21", "GC-A5", "PO-23", "HT-902"]
+    "cites": ["GC-21", "GC-A5", "PO-23", "HT-902", "HC-14"]
   },
   {
     "id": "GI-12.4",
@@ -293,7 +293,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the page \"Source control & issues\" of Settings. The section \"Repositories\" has the row \"Automatically pull\" with the text \"Keeps the default branch current when the checkout has no local changes or commits.\", and its switch is off.",
+    "words": "A person opens the page \"Source control & issues\" of Settings. The section \"Repositories\" has the row \"Automatically pull\" with the text \"Keeps the default branch current when the checkout has no local changes or commits.\", and its switch, with the aria label \"Default automatic pull\", is off.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-13",
@@ -315,11 +315,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Automatically pull\" is on for the machine. A person selects a Project on the page \"Source control & issues\" and turns the switch off. The switch is off for the Project, and it is on for \"All projects\".",
+    "words": "\"Automatically pull\" is on for the machine. A person selects a Project on the page \"Source control & issues\" and turns the switch off. The switch is off for the Project, and the row shows the reset button with the aria label \"Reset Automatically pull to default\". The switch is on for \"All projects\".",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-13",
-    "cites": ["SP-SC-4"]
+    "cites": ["SP-SC-4", "SP-SC-11"]
   },
   {
     "id": "GI-13.4",
