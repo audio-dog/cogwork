@@ -1,0 +1,47 @@
+docs/decisions/audits/chat-threads-sidebar-tools-4-2.json
+  s_c8d82926218d7d::t_b1d56a66ace0dc 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,123-127,133-137,153-157,163-167,173-177,183-187,193-197,203-207,213-217,223-227,243-247,253-257,263-267,273-277,283-287
+docs/decisions/audits/chat-threads-sidebar-tools-4.json
+  s_c8d82926218d7d::t_abcf635f86ed2e 14-18,24-28,53-57,73-77,83-87
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_4625b364aae3dc 538-542
+docs/decisions/rows/1523-features-threads-detail-2.json
+  s_c8d82926218d7d::t_2f03b9be1db1b8 90-91,168-170,188,297-301,437-439,566-575,633-638
+docs/decisions/rows/chat-threads-sidebar-tools-10.json
+  s_c8d82926218d7d::t_ff86706bc55bbb 7,40,44,51,55,62,66,73,77
+docs/decisions/rows/chat-threads-sidebar-tools-14.json
+  s_c8d82926218d7d::t_cbed2b5c5bc8ed 291,295
+docs/decisions/rows/chat-threads-sidebar-tools-15.json
+  s_c8d82926218d7d::t_9232a1d4fd54e0 1-310
+docs/decisions/rows/chat-threads-sidebar-tools-16.json
+  s_c8d82926218d7d::t_eb7b03fffc24d0 1-123
+docs/decisions/rows/chat-threads-sidebar-tools-3.json
+  s_c8d82926218d7d::t_04cacd84a30631 279,290
+docs/decisions/rows/chat-threads-sidebar-tools-5.json
+  s_c8d82926218d7d::t_061f7f037757b1 275
+docs/decisions/rows/chat-threads-sidebar-tools-6.json
+  s_c8d82926218d7d::t_3330cf0fe77075 282,293,297,304,308,315,319,326,330
+docs/decisions/rows/chat-threads-sidebar-tools-8.json
+  s_c8d82926218d7d::t_450a37bfe87341 35,41,48,54
+docs/decisions/rows/chat-threads-sidebar-tools-9.json
+  s_c8d82926218d7d::t_3f4a8b66701879 420
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-1.json
+  s_c8d82926218d7d::t_8fc7bf96f3e3b8 51
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-2.json
+  s_c8d82926218d7d::t_d61c39114e64ab 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "825dc01c0d3a175ef3eb40964061c145d31e6ea1",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
