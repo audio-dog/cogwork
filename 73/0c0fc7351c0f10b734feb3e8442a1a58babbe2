@@ -1,0 +1,27 @@
+docs/adr/0046-each-provider-credential-has-one-request-budget.md
+  s_c8d82926218d7d::t_0efabe87c937e4 133-134
+packages/engine/src/shared-read.test.ts
+  s_c8d82926218d7d::t_5768fdd03306d0 21,39-53
+packages/engine/src/shared-read.ts
+  s_c8d82926218d7d::t_b2e4f030624aa4 16,25-27,36-37,47-50,57
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_c8d82926218d7d::t_be5ce427fc5aa8 11,14,29,31,36,183-214,481-489
+packages/engine/src/trigger-observation-assignees.ts
+  s_c8d82926218d7d::t_7835d5f2065335 30-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "730c0fc7351c0f10b734feb3e8442a1a58babbe2",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
