@@ -1,0 +1,51 @@
+docs/decisions/areas/chat-projects-add.json
+  s_c8d82926218d7d::t_b40cafc7650887 7,29-644
+docs/decisions/rows/1523-features-projects-1.json
+  s_c8d82926218d7d::t_d12d3ef549b208 14-56,71-80,95-124,139-158,175-180,213-275,290-321,337-347,389-420,437-450,510-567,584-592,611-683
+docs/decisions/rows/chat-projects-add-1.json
+  s_c8d82926218d7d::t_4c43dcfc131cc8 1-370
+docs/decisions/rows/chat-projects-add-10.json
+  s_c8d82926218d7d::t_9aa360f519fa84 1-386
+docs/decisions/rows/chat-projects-add-11.json
+  s_c8d82926218d7d::t_c9d5e9fbb3c892 1-362
+docs/decisions/rows/chat-projects-add-12.json
+  s_c8d82926218d7d::t_0694c6116b6c6b 1-354
+docs/decisions/rows/chat-projects-add-13.json
+  s_c8d82926218d7d::t_a56bf207c5fbb0 1-101
+docs/decisions/rows/chat-projects-add-2.json
+  s_c8d82926218d7d::t_b38736aef5ece0 1-366
+docs/decisions/rows/chat-projects-add-3.json
+  s_c8d82926218d7d::t_8463408c0c496a 1-372
+docs/decisions/rows/chat-projects-add-4.json
+  s_c8d82926218d7d::t_b0d500a7ece0cd 1-376
+docs/decisions/rows/chat-projects-add-5.json
+  s_c8d82926218d7d::t_087d4e9c5b39a0 1-365
+docs/decisions/rows/chat-projects-add-6.json
+  s_c8d82926218d7d::t_34d7e69a3093c0 1-371
+docs/decisions/rows/chat-projects-add-7.json
+  s_c8d82926218d7d::t_fa67cff6670d93 1-389
+docs/decisions/rows/chat-projects-add-8.json
+  s_c8d82926218d7d::t_d99b24315116be 1-389
+docs/decisions/rows/chat-projects-add-9.json
+  s_c8d82926218d7d::t_bd6f08c95f1fbe 1-398
+docs/decisions/rows/chat-projects-add-assumptions-1.json
+  s_c8d82926218d7d::t_269edde371a1f8 1-179
+docs/spec/chat/projects-add.md
+  s_c8d82926218d7d::t_a62d18aeb679b4 1-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "21e8aee0e46906cfd182b31d2dd71e19ebbdde5a",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
