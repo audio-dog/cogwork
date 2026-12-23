@@ -79,6 +79,22 @@
       {
         "row": "MA-1025",
         "reason": "The environment of a script that starts a live run, which no feature of the area builds."
+      },
+      {
+        "row": "AS-307",
+        "reason": "Not SH-13: the row is about the setting that opens the right panel by itself, which DI-03 and TH-25 build, and it changes nothing in the tab \"Linked\"."
+      },
+      {
+        "row": "TO-60",
+        "reason": "Not SH-15: the row is about the wait for a child thread and about `thread-read`, which SA-02 and SH-09 build, and `thread-list` does not wait and gives no result of a thread."
+      },
+      {
+        "row": "HT-825",
+        "reason": "Not SH-15: the case proves `thread-start` and `thread-read`, which SA-02 and SH-09 build, and it makes no call of `thread-list`."
+      },
+      {
+        "row": "MA-409",
+        "reason": "Not SH-15: the row is about the reference of one timeline item, which SH-09 gives in a handoff and reads with `thread-read`, and `thread-list` gives only threads."
       }
     ],
     "toOthers": [
@@ -164,14 +180,6 @@
       },
       {
         "row": "PO-04",
-        "feature": "MO-02"
-      },
-      {
-        "row": "AS-6401",
-        "feature": "TL-7"
-      },
-      {
-        "row": "AS-6401",
         "feature": "MO-02"
       },
       {

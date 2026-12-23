@@ -554,30 +554,5 @@
       "packages/provider-cursor/src/server/adapter.ts"
     ],
     "bears": ["HE-12", "LP-209", "ET-12", "HE-20", "LP-201", "MA-420", "AS-6304"]
-  },
-  {
-    "id": "SH-07",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Copy a message; export a table; copy a formula",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "A button copies a message. A table exports as an image. A formula copies as TeX.",
-    "files": [
-      "apps/web/src/components/chat/MessageCopyButton.tsx",
-      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
-      "apps/web/src/components/chat/TimelineUserMessageRow.tsx",
-      "apps/web/src/components/chat/MarkdownTable.tsx",
-      "apps/web/src/components/chat/tablePng.ts",
-      "apps/web/src/markdown-clipboard.ts",
-      "apps/web/src/components/ChatMarkdown.tsx",
-      "apps/web/src/hooks/useCopyToClipboard.ts",
-      "apps/web/src/components/ui/anchoredCopyToast.ts"
-    ],
-    "bears": ["LP-231", "LP-236", "LP-246", "SP-AP-57"]
   }
 ]
