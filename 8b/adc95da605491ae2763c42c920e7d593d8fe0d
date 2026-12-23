@@ -1,0 +1,35 @@
+docs/decisions/areas/workflows-app-control.json
+  s_c8d82926218d7d::t_5dd9d8d7d5bf38 18-72
+docs/decisions/rows/1523-features-automation-model-2.json
+  s_c8d82926218d7d::t_8595fc4a84ca1e 33,35-43,45-92,108-120,135-173,188-229,278-305
+docs/decisions/rows/workflows-app-control-1.json
+  s_c8d82926218d7d::t_4643b3c4896155 1-369
+docs/decisions/rows/workflows-app-control-2.json
+  s_c8d82926218d7d::t_457ba4e7159be5 1-361
+docs/decisions/rows/workflows-app-control-3.json
+  s_c8d82926218d7d::t_e7248555fcb3ca 1-391
+docs/decisions/rows/workflows-app-control-4.json
+  s_c8d82926218d7d::t_1dafb3350e3da2 1-365
+docs/decisions/rows/workflows-app-control-assumptions-1.json
+  s_c8d82926218d7d::t_eef322254cd270 1-167
+docs/decisions/rows/workflows-app-control-assumptions-2.json
+  s_c8d82926218d7d::t_da57a7fd0afcbd 1-24
+docs/spec/workflows/app-control.md
+  s_c8d82926218d7d::t_ce3215551d6d53 1-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8badc95da605491ae2763c42c920e7d593d8fe0d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
