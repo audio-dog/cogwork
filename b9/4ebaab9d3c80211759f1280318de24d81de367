@@ -1,0 +1,23 @@
+docs/decisions/rows/1523-features-automation-workflow-editor.json
+  s_c8d82926218d7d::t_7beab3cd9153fb 707-714
+docs/decisions/rows/workflows-workflow-editor-12.json
+  s_c8d82926218d7d::t_37dfe455d93709 51,55,320-330
+docs/decisions/rows/workflows-workflow-editor-assumptions-1.json
+  s_c8d82926218d7d::t_2a1546671352fc 117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b94ebaab9d3c80211759f1280318de24d81de367",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
