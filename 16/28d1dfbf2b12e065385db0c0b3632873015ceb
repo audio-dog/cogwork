@@ -1,0 +1,49 @@
+docs/decisions/areas/chat-threads-panel.json
+  s_c8d82926218d7d::t_a75991b6403a9e 100,113,130,159-161,166,179,184-187,189-190,193-194,197-198,200-203,206-305
+docs/decisions/rows/1523-features-threads-detail-2.json
+  s_c8d82926218d7d::t_fb57406f12d8a6 46
+docs/decisions/rows/1523-features-threads-detail-3.json
+  s_c8d82926218d7d::t_265d05ce23cc49 50-63,89-108
+docs/decisions/rows/1537-threads-panel-1.json
+  s_c8d82926218d7d::t_c1ed111b9ac2c6 59,81,194,227
+docs/decisions/rows/1537-threads-panel-2.json
+  s_c8d82926218d7d::t_7817e388daa14c 135,146,159,413
+docs/decisions/rows/1537-threads-panel-3.json
+  s_c8d82926218d7d::t_5be15ff5372a82 13,26,39,46,50,61,68-71,74,109,122,146,203,216,230
+docs/decisions/rows/1537-threads-panel-4.json
+  s_c8d82926218d7d::t_197a6a5bfd079c 271,313-314,317,335,339,346,350
+docs/decisions/rows/1537-threads-panel-6.json
+  s_c8d82926218d7d::t_7849285ef9499b 11,80,94,107,121,135,148,161,172,186,200
+docs/decisions/rows/1537-threads-panel-7.json
+  s_c8d82926218d7d::t_e7c151568c1e0f 171,193,204,243,337,348
+docs/decisions/rows/1537-threads-panel-8.json
+  s_c8d82926218d7d::t_b54a198a859145 1-279
+docs/decisions/rows/1537-threads-panel-assumptions-1.json
+  s_c8d82926218d7d::t_1c4f636a03b29a 30,91,95-96
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_905a066072b2a7::t_3e816648164fef 122-137,201-202,220,266-274,301,359-366
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1628d1dfbf2b12e065385db0c0b3632873015ceb",
+  "prompts": {},
+  "sessions": {
+    "s_905a066072b2a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aedec18bde0f6ff36",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
