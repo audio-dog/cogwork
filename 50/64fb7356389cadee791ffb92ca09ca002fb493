@@ -1,0 +1,37 @@
+docs/decisions/areas/chat-harness-setup-options.json
+  s_c8d82926218d7d::t_aa4b2ab686cef6 53-68
+docs/decisions/audits/chat-harness-setup-options-1-a.json
+  s_c8d82926218d7d::t_339e1a578c6e72 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,114-118,124-128,134-138,144-148,154-158,164-168,174-178,194-198,204-208,224-228,244-248,254-258,264-268
+docs/decisions/rows/1523-features-harness-setup-1.json
+  s_c8d82926218d7d::t_b5b8c475db7f30 641-642,681-682
+docs/decisions/rows/1523-features-harness-setup-2.json
+  s_c8d82926218d7d::t_34a2cfda062799 57-58,84-85,140-156,179,226-227
+docs/decisions/rows/chat-harness-setup-options-1.json
+  s_c8d82926218d7d::t_ed331fb55bad6e 20,31,42,211
+docs/decisions/rows/chat-harness-setup-options-2.json
+  s_c8d82926218d7d::t_1c7cb13b5cce09 51,154,161,172,187,198
+docs/decisions/rows/chat-harness-setup-options-3.json
+  s_c8d82926218d7d::t_b25931677c2386 40,161,183,286,293,300,313,327
+docs/decisions/rows/chat-harness-setup-options-4.json
+  s_c8d82926218d7d::t_5a35c71fbaedb0 22,196,236-378
+docs/decisions/rows/chat-harness-setup-options-5.json
+  s_c8d82926218d7d::t_c4f3e1d3f92cbc 1-57
+docs/decisions/rows/chat-harness-setup-options-assumptions-1.json
+  s_c8d82926218d7d::t_014be237cb69b0 7,18-19,23,30-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5064fb7356389cadee791ffb92ca09ca002fb493",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
