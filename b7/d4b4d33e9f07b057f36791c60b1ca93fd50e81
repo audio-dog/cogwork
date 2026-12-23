@@ -1,0 +1,35 @@
+docs/decisions/rows/chat-harness-test-cases-assumptions-1.json
+  s_c8d82926218d7d::t_33e125da025cd2 1-79
+docs/spec/chat/harness-test-cases-2.md
+  s_c8d82926218d7d::t_96afd0485b31c4 1-56
+docs/decisions/areas/chat-harness-test-cases.json
+  s_c8d82926218d7d::t_74a58d473ef66d 7-58,78-323
+docs/spec/chat/harness-test-cases-4.md
+  s_c8d82926218d7d::t_68b3533492d543 1-64
+docs/spec/chat/harness-test-cases-5.md
+  s_c8d82926218d7d::t_166fabd05a0a97 1-49
+docs/spec/chat/harness-test-cases-3.md
+  s_c8d82926218d7d::t_228675edf5b694 1-54
+docs/spec/chat/harness-test-cases.md
+  s_c8d82926218d7d::t_a0730287b3a037 1-60
+docs/decisions/areas/chat-harness-test-cases-2.json
+  s_c8d82926218d7d::t_6cc94a63cb3672 1-153
+docs/decisions/rows/chat-harness-test-cases-assumptions-2.json
+  s_c8d82926218d7d::t_e51700abc9f624 1-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7d4b4d33e9f07b057f36791c60b1ca93fd50e81",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
