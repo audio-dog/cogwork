@@ -122,7 +122,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",
-    "cites": ["LP-107", "LP-36"]
+    "cites": ["LP-107", "LP-36", "LP-108"]
   },
   {
     "id": "TH-08.16",
@@ -228,11 +228,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The app starts. The footer of the sidebar has only three icon buttons: \"Settings\", \"Workflows\" and \"Usage\". It has no button \"Pull requests\" and no button \"Issues\".",
+    "words": "The app starts. The footer of the sidebar has only three icon buttons, from the left: \"Settings\", \"Workflows\" and \"Usage\". It has no button \"Pull requests\" and no button \"Issues\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",
-    "cites": ["LP-9", "LP-10", "LP-164", "MA-617"]
+    "cites": ["LP-9", "LP-10", "LP-164", "MA-617", "WR-70"]
   },
   {
     "id": "TH-08.26",

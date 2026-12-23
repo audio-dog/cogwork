@@ -124,7 +124,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-04",
-    "cites": ["SP-CH-8", "SP-CH-3"]
+    "cites": ["SP-CH-3", "SP-KB-217"]
   },
   {
     "id": "TH-09.28",
@@ -219,12 +219,12 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The folder of a Project is not a Repository, and a chat thread works in it. A person looks at the card of the thread. The third line of the card shows the icon of the Harness at the right, and it shows no branch icon and no branch.",
+    "words": "A Project has no Repository, and a chat thread works in the Project folder. A person looks at the card of the thread. The third line of the card shows the icon of the Harness at the right, and it shows no branch icon and no branch.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L1586"
     ],
     "proof": "scenario",
     "feature": "TH-08",
-    "cites": ["LP-49"]
+    "cites": ["AS-104", "LP-49"]
   }
 ]

@@ -65,7 +65,8 @@
       "HA-23",
       "AS-108",
       "AS-109",
-      "AS-110"
+      "AS-110",
+      "SP-TH-83"
     ]
   },
   {
@@ -118,7 +119,8 @@
       "AS-104",
       "AS-105",
       "KB-16",
-      "AS-108"
+      "AS-108",
+      "LP-128"
     ]
   },
   {
@@ -175,7 +177,6 @@
       "LP-D4",
       "LP-D8",
       "SP-CH-3",
-      "SP-CH-8",
       "KB-46",
       "KB-47",
       "SP-TH-81",
@@ -259,7 +260,8 @@
       "LP-D4",
       "LP-D8",
       "AS-101",
-      "MA-517"
+      "MA-517",
+      "SP-TH-79"
     ]
   },
   {
@@ -278,6 +280,7 @@
       "docs/user/thread-sidebar.md",
       "apps/web/src/components/Sidebar.tsx",
       "apps/web/src/components/Sidebar.logic.ts",
+      "apps/web/src/components/Sidebar.motion.ts",
       "apps/web/src/components/sidebar/SidebarListMarkers.tsx",
       "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
       "apps/web/src/components/sidebar/SidebarChrome.tsx",
@@ -361,7 +364,17 @@
       "MA-325",
       "MA-532",
       "MA-1004",
-      "LP-53"
+      "LP-53",
+      "AS-104",
+      "WR-70",
+      "LP-104",
+      "LP-105",
+      "LP-112",
+      "LP-56",
+      "LP-108",
+      "LP-110",
+      "LP-111",
+      "LP-113"
     ]
   },
   {
@@ -416,7 +429,8 @@
       "AS-106",
       "KB-11",
       "MA-622",
-      "MA-1101"
+      "MA-1101",
+      "LP-D6"
     ]
   },
   {

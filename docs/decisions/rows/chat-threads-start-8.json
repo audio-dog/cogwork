@@ -292,11 +292,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person puts the pointer on the icon button \"Workflows\" in the footer of the sidebar. The tooltip \"Workflows\" shows.",
+    "words": "A person puts the pointer on the icon button \"Workflows\" in the footer of the sidebar. The tooltip \"Workflows\" shows above the button.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",
-    "cites": ["LP-9"]
+    "cites": ["LP-9", "WR-70"]
   },
   {
     "id": "TH-09.32",
