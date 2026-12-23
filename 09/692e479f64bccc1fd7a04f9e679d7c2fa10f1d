@@ -1,0 +1,71 @@
+docs/decisions/areas/chat-projects-add-2.json
+  s_c8d82926218d7d::t_6ccb7702a96cf1 1-210
+docs/decisions/areas/chat-projects-add.json
+  s_c8d82926218d7d::t_8e25abd1d3e6ca 249-292
+docs/decisions/audits/chat-projects-add-1-a.json
+  s_c8d82926218d7d::t_7cef782f659e80 14-18,24-28,34-38,44-48,54-58,64-68,74-78,94-98,104-108,114-118,124-128,134-138,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,264-268,274-278,284-288,294-298
+docs/decisions/audits/chat-projects-add-1-b.json
+  s_c8d82926218d7d::t_287a4bc8ab237b 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258,264-268
+docs/decisions/audits/chat-projects-add-1-c.json
+  s_c8d82926218d7d::t_331827352a8d57 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218
+docs/decisions/audits/chat-projects-add-1-d.json
+  s_c8d82926218d7d::t_cd3980ed62acea 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258,264-268,274-278,284-288,294-298,304-308,314-318,324-328,334-338
+docs/decisions/audits/chat-projects-add-1-e.json
+  s_c8d82926218d7d::t_2ed3b74d8b0648 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178
+docs/decisions/rows/1523-features-projects-1.json
+  s_c8d82926218d7d::t_5ab863cb1f1682 26-27,55-76,128-130,146-149,206-207,300-311,334-335,357-364,391-394,469-475,477-479
+docs/decisions/rows/1523-features-projects-4.json
+  s_c8d82926218d7d::t_aef8ed8d57f2af 1-317
+docs/decisions/rows/chat-projects-add-1.json
+  s_c8d82926218d7d::t_aaa6796e3daf26 66
+docs/decisions/rows/chat-projects-add-10.json
+  s_c8d82926218d7d::t_05f6e55f7df5c3 29,51,55,132,238,242,253,365
+docs/decisions/rows/chat-projects-add-11.json
+  s_c8d82926218d7d::t_39ab0a1252c9cd 53,59,272,323
+docs/decisions/rows/chat-projects-add-12.json
+  s_c8d82926218d7d::t_9dfe0b8ac37b8c 29,33,73,95,99,183,205,209-221,305,309,349,353,364
+docs/decisions/rows/chat-projects-add-13.json
+  s_c8d82926218d7d::t_3d627b9c779371 66,73,77
+docs/decisions/rows/chat-projects-add-14.json
+  s_c8d82926218d7d::t_d3de5b5fb66c00 1-364
+docs/decisions/rows/chat-projects-add-15.json
+  s_c8d82926218d7d::t_ec60eb66d565d7 1-367
+docs/decisions/rows/chat-projects-add-16.json
+  s_c8d82926218d7d::t_f931a9dca30549 1-280
+docs/decisions/rows/chat-projects-add-2.json
+  s_c8d82926218d7d::t_fececd37e04c74 7,11,18,22,117,152,154-155,192,218
+docs/decisions/rows/chat-projects-add-3.json
+  s_c8d82926218d7d::t_b9db7fca956115 87,89-90,94,192,205,216,227,231,238,242,339,341-342
+docs/decisions/rows/chat-projects-add-4.json
+  s_c8d82926218d7d::t_b5e972549228cd 111,124,346
+docs/decisions/rows/chat-projects-add-5.json
+  s_c8d82926218d7d::t_bb1bbaee2206c9 242,249,286
+docs/decisions/rows/chat-projects-add-6.json
+  s_c8d82926218d7d::t_a20efcf37d2f4b 22,77,165,183,218,222,301,365,369
+docs/decisions/rows/chat-projects-add-7.json
+  s_c8d82926218d7d::t_d60440291b403f 18,22,262,365
+docs/decisions/rows/chat-projects-add-8.json
+  s_c8d82926218d7d::t_7aed9c6e078e7f 7,134,200,266,273,277,295,299,310,321
+docs/decisions/rows/chat-projects-add-9.json
+  s_c8d82926218d7d::t_d07e324cafc87a 139,143,315,385
+docs/decisions/rows/chat-projects-add-assumptions-1.json
+  s_c8d82926218d7d::t_a20e8d22ea31f9 29,95,117-118,122,129,140-141
+docs/decisions/rows/chat-projects-add-assumptions-2.json
+  s_c8d82926218d7d::t_757b7a97655d84 1-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "09692e479f64bccc1fd7a04f9e679d7c2fa10f1d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
