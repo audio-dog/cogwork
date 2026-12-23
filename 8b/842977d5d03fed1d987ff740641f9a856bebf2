@@ -1,0 +1,65 @@
+docs/decisions/areas/chat-settings-appearance-2.json
+  s_c8d82926218d7d::t_dd591ea35ff363 1-50
+docs/decisions/audits/chat-settings-appearance-1-a.json
+  s_c8d82926218d7d::t_8dc7dc33db5c77 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258,264-268,274-278
+docs/decisions/audits/chat-settings-appearance-1-b.json
+  s_c8d82926218d7d::t_30bdb0ddef5b94 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258,264-268,274-278,284-288,294-298,323-327,333-337,343-347,353-357
+docs/decisions/audits/chat-settings-appearance-1-c.json
+  s_c8d82926218d7d::t_cec156e7da2697 14-18,24-28,34-38,44-48,54-58,64-68,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,234-238,244-248,254-258,264-268,274-278,284-288,294-298,304-308,314-318,324-328,344-348,354-358,364-368,374-378,384-388
+docs/decisions/audits/chat-settings-appearance-1-d.json
+  s_c8d82926218d7d::t_356d95d32905ef 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,114-118,124-128,134-138,144-148,154-158,164-168
+docs/decisions/rows/1523-features-appearance-1.json
+  s_c8d82926218d7d::t_c9c6a7a7053d12 92-104,136-140,195-203,228-230,249-255,280-281,352-359
+docs/decisions/rows/1523-features-settings-general-1.json
+  s_c8d82926218d7d::t_9896b853e81fbd 27-30,86-96,116-117,142-151,218-220,253-260,310-312
+docs/decisions/rows/chat-settings-appearance-1.json
+  s_c8d82926218d7d::t_80f5544042601f 207,295,306,319,330,344,368,394
+docs/decisions/rows/chat-settings-appearance-10.json
+  s_c8d82926218d7d::t_f9a5fe2406c765 68,132,136,248,259,323,327,345
+docs/decisions/rows/chat-settings-appearance-11.json
+  s_c8d82926218d7d::t_5fb7d30ef7cf77 7,11,112,147,211,312,316,323,327,391
+docs/decisions/rows/chat-settings-appearance-12.json
+  s_c8d82926218d7d::t_c97b2cba4503d6 7,18
+docs/decisions/rows/chat-settings-appearance-13.json
+  s_c8d82926218d7d::t_74e7f6f0729437 1-354
+docs/decisions/rows/chat-settings-appearance-14.json
+  s_c8d82926218d7d::t_c0d6df1161a429 1-340
+docs/decisions/rows/chat-settings-appearance-15.json
+  s_c8d82926218d7d::t_c51c46f2af4398 1-346
+docs/decisions/rows/chat-settings-appearance-16.json
+  s_c8d82926218d7d::t_5b041c3750bdd9 1-200
+docs/decisions/rows/chat-settings-appearance-2.json
+  s_c8d82926218d7d::t_f37a3ba2ccb6a7 11,73,77,117,128
+docs/decisions/rows/chat-settings-appearance-3.json
+  s_c8d82926218d7d::t_15f02581a61b06 242,294
+docs/decisions/rows/chat-settings-appearance-4.json
+  s_c8d82926218d7d::t_8cfc67b202a66d 318,324
+docs/decisions/rows/chat-settings-appearance-6.json
+  s_c8d82926218d7d::t_5806aac380a1de 46,124,265,278,291
+docs/decisions/rows/chat-settings-appearance-7.json
+  s_c8d82926218d7d::t_03db5464dbc70c 33,35,94,100,107,111,221,232-235,249
+docs/decisions/rows/chat-settings-appearance-8.json
+  s_c8d82926218d7d::t_508f4a3880c779 117,227
+docs/decisions/rows/chat-settings-appearance-9.json
+  s_c8d82926218d7d::t_c8fb18bbab2ebe 374,378
+docs/decisions/rows/chat-settings-appearance-assumptions-1.json
+  s_c8d82926218d7d::t_ede5cde11005ed 7,29,63,107,112,159-191
+docs/spec/chat/settings-appearance.md
+  s_c8d82926218d7d::t_90dee9fd85c057 5-7,11,18,25,32,39,46,53,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b842977d5d03fed1d987ff740641f9a856bebf2",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
