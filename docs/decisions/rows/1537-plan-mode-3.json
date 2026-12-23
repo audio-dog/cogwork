@@ -270,11 +270,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Workflow has one Run, and the plan of the Run waits for the person. A person sends \"Go ahead\", the agent of the Run gives the value \"The parser is split\" with the Tool `result`, and its turn ends. The agent of a different thread calls the Tool `runs` to list the Runs of the Workflow. The fake Harness gets a Tool result with one Run, and the result of that Run is \"The parser is split\".",
+    "words": "A Workflow has one Run, and the plan of the Run waits for the person. A person sends \"Go ahead\", the agent of the Run gives the value \"The parser is split\" with the Tool `result`, and its turn ends. The agent of a different thread calls the Tool `runs` to list the Runs of the Workflow, gets one Run, and calls the Tool again to read that Run. The fake Harness gets a Tool result with the value \"The parser is split\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PL-05",
-    "cites": ["MA-509", "WM-06", "SL-16", "TO-11"]
+    "cites": ["MA-509", "WM-06", "SL-16", "TO-11", "WM-70", "AS-7301"]
   },
   {
     "id": "PL-05.15",
