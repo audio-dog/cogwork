@@ -1,0 +1,416 @@
+[
+  {
+    "id": "GI-05.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Git configuration has the name \"Ada\" and an email address. A person clicks \"Commit, push & PR\". The author of the new commit is \"Ada\" with that address, and its message has no trailer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["GC-61", "SP-SC-120"]
+  },
+  {
+    "id": "GI-05.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is on the default branch `main` and has a changed file. A person clicks \"Commit & push\" in the details card. A dialog opens with the title \"Commit & push to default ref?\" and the buttons \"Abort\", \"Commit & push to main\" and \"Check out feature branch & continue\", and the remote gets no commit.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L551",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L2105"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["GC-62"]
+  },
+  {
+    "id": "GI-05.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is on the default branch `main` and has a changed file. A person clicks \"Commit\" in \"Git action options\" and then \"Commit\" in the dialog \"Commit changes\". The commit is on `main`, and no question about the default branch shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["GC-62"]
+  },
+  {
+    "id": "GI-05.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent changes a file in a turn, and the branch had no change before. The turn ends. The Git action of the details card shows \"Commit, push & PR\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["GC-44"]
+  },
+  {
+    "id": "GI-05.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of the open thread shows \"Commit, push & PR\". A person commits and pushes the change with Git in a different program. The Git action shows \"Create PR\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["GC-44"]
+  },
+  {
+    "id": "GI-05.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Commit, push & PR\", and the fake GitHub gave the pull request the number 12. The details card of the thread shows a row with \"#12\" and \"Open\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["GC-71", "CM-42"]
+  },
+  {
+    "id": "GI-05.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person made a pull request with \"Commit, push & PR\" in a thread, and starts the app again. The details card of the thread shows the pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["CM-42", "GC-71"]
+  },
+  {
+    "id": "GI-05.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder with the Repositories `web` and `api`. A person opens its details card. The section of the Repositories has the rows \"web\" and \"api\", each with the branch of the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L125"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["MA-905", "AS-4605", "PM-33"]
+  },
+  {
+    "id": "GI-05.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card shows the rows \"web\" and \"api\". A person clicks \"web\". The Git action of `web` shows below the row \"web\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L162"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["MA-905", "AS-4605", "FS-D1"]
+  },
+  {
+    "id": "GI-05.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"web\" of the details card is open. A person clicks \"api\". The Git action of `api` shows below the row \"api\", and the row \"web\" is closed.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L302"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["MA-905", "AS-4605"]
+  },
+  {
+    "id": "GI-05.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repositories `web` and `api` of a worktree folder each have a changed file. A person opens the row \"web\" of the details card and clicks \"Commit, push & PR\". The pull request is in the GitHub repository of `web`, and the change in `api` is not committed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["MA-905", "PM-24", "PM-33"]
+  },
+  {
+    "id": "GI-05.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repositories `web` and `api` of a worktree folder each have a changed file. A person clicks \"Commit, push & PR\" in the row \"web\" and then in the row \"api\". The fake GitHub has one pull request in the repository of `web` and one in the repository of `api`, from the same branch name.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["PM-33", "PM-24"]
+  },
+  {
+    "id": "GI-05.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Source control & issues\" of Settings. The section \"Version Control\" has the row \"Git\" with the version of Git on the machine and the text \"Available\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["SP-SC-12", "SP-SC-14", "SP-SC-107"]
+  },
+  {
+    "id": "GI-05.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Source control & issues\" of Settings. The row \"Git\" has the switch \"Git availability\", which is on and does not react, and the row has no arrow button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["SP-SC-16", "SP-SC-15", "SP-SC-127"]
+  },
+  {
+    "id": "GI-05.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app cannot find Git on the machine. A person opens the page \"Source control & issues\" of Settings. The row \"Git\" shows \"Not available on this machine: Install Git from https://git-scm.com/downloads or with your package manager.\", and the switch \"Git availability\" is off.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/sourceControl/SourceControlDiscovery.ts#L56"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["AS-4606", "SP-SC-81"]
+  },
+  {
+    "id": "GI-05.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Git\" shows that Git is not available, and then the person installs Git. The person clicks \"Rescan Git and hosting integrations\". The row \"Git\" shows the version and \"Available\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["SP-SC-13", "SP-SC-78"]
+  },
+  {
+    "id": "GI-05.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the button at the right of the heading \"Version Control\". The tooltip is \"Rescan Git and hosting integrations\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["SP-SC-13", "SP-SC-107"]
+  },
+  {
+    "id": "GI-05.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"version control\" in Settings. The results have \"Source control\" with the page \"Source control & issues\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["SP-SC-12"]
+  },
+  {
+    "id": "GI-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has no Repository, and a thread of it is open. A person opens the details card. It has the button \"Initialize Git\", and no \"Git action options\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1627"
+    ],
+    "proof": "scenario",
+    "feature": "GI-06",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "GI-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card shows \"Initialize Git\". A person clicks it. The Project folder has a `.git` folder, the button \"Initialize Git\" goes, and the details card shows the Git action.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "GI-06",
+    "cites": ["GC-60", "GC-A1"]
+  },
+  {
+    "id": "GI-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has no Repository, and its folder has files. A person clicks \"Initialize Git\" in the details card of a thread. The files are not changed, and the new Repository has no commit.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "GI-06",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Initialize Git\" in the details card, and the Repository has one commit. The person opens the home screen with that Project. The menu \"Workspace\" has \"New worktree\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L86"
+    ],
+    "proof": "scenario",
+    "feature": "GI-06",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has no Repository, and the disk permits no new file in it. A person clicks \"Initialize Git\" in the details card. A toast shows \"Git initialization failed\", and the button \"Initialize Git\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1526"
+    ],
+    "proof": "scenario",
+    "feature": "GI-06",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is not a Repository, and it has the Repository `web`. A person opens the details card of a thread of the Project. It has no button \"Initialize Git\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPanel.tsx#L202"
+    ],
+    "proof": "scenario",
+    "feature": "GI-06",
+    "cites": []
+  },
+  {
+    "id": "GI-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is open. A person opens the details card. It has no button \"Initialize Git\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPanel.tsx#L131"
+    ],
+    "proof": "scenario",
+    "feature": "GI-06",
+    "cites": []
+  },
+  {
+    "id": "GI-07.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project action \"Install\" runs on worktree creation and does not end. A person sends a message with \"New worktree\". The thread shows the setup card with \"Setting up worktree…\", the stages \"Fetch base branch\" and \"Check out files\" with a check mark, and the stage \"Install\" that runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242", "AS-4608", "GC-17", "SP-PR-105"]
+  },
+  {
+    "id": "GI-07.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action printed 6 lines and did not end. A person looks at the setup card. The card shows the last 4 lines below the stage of the action.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242"]
+  },
+  {
+    "id": "GI-07.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup card shows. A person clicks \"Details\". The card shows \"Branch\" with the name of the branch, and \"Setup\" with the command of the setup action.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242"]
+  },
+  {
+    "id": "GI-07.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action runs. A person clicks \"Open terminal\" on the setup card. The terminal of the setup action opens with its output.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242"]
+  },
+  {
+    "id": "GI-07.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action runs, and it does not end. A person looks at the setup card. It has the buttons \"Details\", \"Open terminal\", \"Work locally\" and \"Cancel\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242"]
+  },
+  {
+    "id": "GI-07.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action runs, and the agent waits for it. A person clicks \"Work locally\" on the setup card. The agent starts in the Project folder with the message of the person, and the details card shows \"Current checkout\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242", "GC-06"]
+  },
+  {
+    "id": "GI-07.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action runs, and the agent waits for it. A person clicks \"Cancel\" on the setup card. The card shows \"Worktree setup cancelled\", and the agent gets no message.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/WorktreeSetupCard.tsx#L124"
+    ],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242"]
+  },
+  {
+    "id": "GI-07.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action ends with success, and the agent starts. A person looks at the setup card. It is one line with \"Worktree ready\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242"]
+  },
+  {
+    "id": "GI-07.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action ends with an error. A person looks at the thread. The setup card is one line with \"Worktree ready, setup script failed\", and the agent works in the worktree folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/WorktreeSetupCard.tsx#L117"
+    ],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242", "NW-A5"]
+  },
+  {
+    "id": "GI-07.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action has \"Wait for it to finish before the agent starts\" on, and it does not end. A person sends a message with \"New worktree\". The agent gets no message until the action ends.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["SP-PR-106", "SP-PR-208", "PF-10"]
+  }
+]
