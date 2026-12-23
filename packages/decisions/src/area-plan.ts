@@ -28,7 +28,9 @@ const sameSlug = (areas: ReadonlyArray<Area>) =>
   Map.groupBy(areas, ({ slug }) => slug)
     .entries()
     .filter(([, same]) => same.length > 1)
-    .map(([slug, same]) => planFinding(slug, `${same.length} areas have this slug`))
+    .map(([slug, same]) =>
+      planFinding(slug, `${same.length} records have this slug, and their spec or their IDs differ`),
+    )
     .toArray();
 
 const featureOfOtherSpec = (area: Area) => (feature: Feature) => {

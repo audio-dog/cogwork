@@ -18,6 +18,10 @@ const idEdgePattern = /^[`*]+|[`*.]+$/g;
 
 const notice = "<!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->";
 
+// oxfmt changes the text of a row (`*x*` to `_x_`), and the printed view is then stale. It honours these marks.
+const formatOff = "<!-- prettier-ignore-start -->";
+const formatOn = "<!-- prettier-ignore-end -->";
+
 export const idsIn = (text: string) =>
   text
     .split(/[\s,]+/)
@@ -51,6 +55,7 @@ const detailOf = (row: Row) =>
       feature: ({ answer }) => [answer],
       "prototype-item": ({ aspect }) => [aspect],
       assumption: ({ state }) => [state],
+      rule: ({ when }) => (when === undefined ? [] : [`for a ticket with a row of ${when}`]),
     },
     () => [],
   );
@@ -60,7 +65,8 @@ const proofLabel = ({ proof }: Row) =>
 
 const renderRow = (row: Row) => {
   const labels = [row.kind.replace("-", " "), ...detailOf(row), systemLabels[row.system], proofLabel(row)];
-  const reason = row.reason === undefined ? [] : [`Reason: ${oneLine(row.reason)}`];
+  const reasonText = oneLine(row.reason ?? "");
+  const reason = reasonText === "" ? [] : [`Reason: ${reasonText}`];
   const sources = row.sources.map((source, position) => `[${position + 1}](${source})`).join(" ");
   const fields = [oneLine(row.words), ...reason, ...(sources === "" ? [] : [`Sources: ${sources}`])];
   return `**${row.id}** (${labels.join(", ")}) ${fields.join(" · ")}`;
@@ -212,46 +218,62 @@ const renderOtherFeatures = (view: View, own: ReadonlyArray<Feature>, rows: Read
   ];
 };
 
-const renderRules = (index: RowIndex, ids: ReadonlyArray<string>) => {
+type Rule = Extract<Row, { readonly kind: "rule" }>;
+
+const isOfKind = (when: NonNullable<Rule["when"]>) =>
+  when === "prototype-item" ? Row.guards["prototype-item"] : hasProof(when);
+
+const isForTheTicket = (index: RowIndex, rows: ReadonlyArray<Row>) => (rule: Rule) =>
+  rule.when === undefined ? index.listedBy(rule.id).length === 0 : rows.some(isOfKind(rule.when));
+
+const renderRules = (index: RowIndex, ids: ReadonlyArray<string>, rows: ReadonlyArray<Row>) => {
   const ofParts = rowsOf(index, partFeaturesOf(index, ids))
     .filter(Row.guards.feature)
-    .flatMap(({ bears }) => rowsOf(index, bears));
-  const forEachTicket = index.rows.filter(({ id }) => index.listedBy(id).length === 0);
-  const rules = [...new Set([...forEachTicket, ...ofParts])].filter(Row.guards.rule);
+    .flatMap(({ bears }) => rowsOf(index, bears))
+    .filter(Row.guards.rule);
+  const forTheTicket = index.rows.filter(Row.guards.rule).filter(isForTheTicket(index, rows));
+  const rules = [...new Set([...forTheTicket, ...ofParts])];
   if (rules.length === 0) return [];
   return ["", "Rules for this ticket:", "", ...rules.map((rule) => `- ${renderRow(rule)}`)];
 };
 
-const renderCited = (view: View, ids: ReadonlyArray<string>) => {
-  const cited = rowsOf(view.index, ids)
+const citedIdsOf = (index: RowIndex, ids: ReadonlyArray<string>) => {
+  const cited = rowsOf(index, ids)
     .filter(Row.guards["acceptance-line"])
     .flatMap(({ cites }) => cites);
-  const unnamed = [...new Set<string>(cited)].filter((id) => !ids.includes(id));
-  if (unnamed.length === 0) return [];
-  return ["- Rows that the lines of this ticket cite", ...unnamed.map((id) => `  - ${renderId(view, id)}`)];
+  return [...new Set<string>(cited)].filter((id) => !ids.includes(id));
 };
+
+const renderCited = (view: View, cited: ReadonlyArray<string>) =>
+  cited.length === 0
+    ? []
+    : ["- Rows that the lines of this ticket cite", ...cited.map((id) => `  - ${renderId(view, id)}`)];
 
 const renderServes = (base: View, ids: ReadonlyArray<string>) => {
   const own = ownFeaturesOf(base.index, ids);
   const view = { ...base, own: new Set(own.map(({ id }) => id)) };
   const rows = printedRowsOf(view, ids);
+  const cited = citedIdsOf(view.index, ids);
   return [
     ...renderProofs(rows),
     ...renderFeaturesOfLines(view, ids),
     ...ids.flatMap((id) => renderWithChildren(view, id)),
-    ...renderCited(view, ids),
+    ...renderCited(view, cited),
     ...renderOtherFeatures(view, own, rows),
-    ...renderRules(view.index, ids),
+    ...renderRules(view.index, ids, [...rows, ...rowsOf(view.index, cited)]),
   ];
 };
 
-const renderBlock = (view: View, part: string, mark: string, ids: ReadonlyArray<string>) =>
-  [
+const renderBlock = (view: View, part: string, mark: string, ids: ReadonlyArray<string>) => {
+  const body =
+    part === "serves" ? renderServes(view, ids) : ids.flatMap((id) => renderWithChildren(view, id));
+  return [
     `<!-- decisions:${part}${mark}-->`,
     notice,
-    ...(part === "serves" ? renderServes(view, ids) : ids.flatMap((id) => renderWithChildren(view, id))),
+    ...(body.length === 0 ? [] : [formatOff, ...body, formatOn]),
     "<!-- decisions:end -->",
   ].join("\n");
+};
 
 export const fileNameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
 

@@ -46,7 +46,7 @@ pnpm decisions report --pull-request 1234  # what the CI job `decisions` runs
 pnpm decisions print                       # write the rows into the spec files and the open build tickets
 pnpm decisions report --drafts <folder>    # the cover of draft tickets (*.md), before they are issues
 pnpm decisions print --drafts <folder>     # write the spec files and the draft tickets, and nothing on GitHub
-pnpm decisions map <number>                # each closed ticket of the map that no record compares with the rows
+pnpm decisions map <number>                # each ticket of the map that no record compares with the rows as it is now
 pnpm decisions areas                       # the plan of the areas, and the stage at which each area stops
 pnpm decisions area <slug> --stage write   # what one area lacks to complete a stage: link, write, audit, tickets
 ```
@@ -102,7 +102,8 @@ names in `cites` the prototype rows that it covers. The report then asks no
 acceptance line for those rows.
 
 A `rule` is a rule for each ticket: `print` writes it into each build ticket. A rule in the `bears` of
-a feature is only in the tickets of that feature.
+a feature is only in the tickets of that feature. A rule with the key `when` (a proof kind, or
+`prototype-item`) is only in a ticket that prints a row with that proof, or of that kind.
 
 The proof of an **In** feature is not `none`. The proof of each other feature is `none`. The proof of
 an acceptance line and of a journey is `scenario`.
@@ -118,45 +119,8 @@ A result has one of two forms:
 ## An area
 
 An area is a set of features that one agent completes, with the rows that it places and the sources
-that it reads. [write-a-spec.md](write-a-spec.md) gives the stages of an area. The data of the areas goes
-with this package.
-
-- `docs/decisions/areas/*.json`: each file is a JSON array of area records.
-- `docs/decisions/audits/*.json`: each file is a JSON array of audit records.
-
-| Key of an area          | Value                                                                                                 |
-| ----------------------- | ----------------------------------------------------------------------------------------------------- |
-| `slug`, `spec`, `about` | The name in file names and commands (it ends with a letter), `chat` or `workflows`, and one sentence. |
-| `features`              | The IDs of its features, with each answer. Each feature is in one area.                               |
-| `rows`                  | The IDs of the rows that no feature lists yet and that the area places.                               |
-| `assumptionIds`         | `{ "prefix": "AS", "from": 101, "to": 199 }`: the IDs that the area gives to its assumptions.         |
-| `reads`                 | The sources whose rows the area places, each one: a link of the `sources` of a row, with no line.     |
-| `notHere`               | `{ "row", "reason" }`: a row that the check lists, and that bears on no feature of the area.          |
-| `toOthers`              | `{ "row", "feature" }`: a row that bears on a feature of a different area, which then places it.      |
-
-An audit record is one read of one feature by an agent that did not write it:
-`{ "area", "round", "feature", "read", "listed", "covered", "items" }`. `read` is a digest of the text
-of the feature at the time of the read: its lines, and each row that it lists.
-`pnpm decisions area <slug>` prints it. An item is
-`{ "words", "source", "verdict": "in-part" | "not-covered" | "wrong", "rows", "resolution" }`, and the
-agent that fixes adds `resolution`: `{ "kind": "fixed", "rows" }` or `{ "kind": "rejected", "reason" }`.
-
-`pnpm decisions areas` shows these gaps of the plan: a feature with no area or with two; a row that no
-feature lists and that no area has; two areas that can make one ID. `pnpm decisions area` shows, to the
-stage that `--stage` names:
-
-- **link:** a row of a source of `reads`, a row whose words name a feature of the area, and a row that
-  a different area gives to a feature of the area, that no feature of the area lists and that `notHere`
-  does not name. For a row that a different area gives, the `notHere` reason names the feature;
-- **write:** a row in the `bears` of an In feature that a Scenario shows, with no acceptance line of
-  that feature; a line with no source, with a row that its feature does not list, or with a form that
-  no Scenario runs; each gap of `report --spec` for the rows of the area, but not an open assumption
-  and not a view that `print` did not write yet;
-- **audit:** an In feature with no audit round; an item with no resolution; a feature whose newest
-  round had an item to fix, or read a text that changed after it; a record whose counts cannot be true,
-  two records of one round, and a record of a feature that is not an In feature of the area;
-- **tickets:** a row of the area that no ticket serves; a ticket that names an ID that no row has, or
-  whose body is too large for an issue. `--drafts <folder>` reads the draft tickets (`*.md`) of a folder.
+that it reads. [areas.md](areas.md) gives the keys of an area record, of an audit record and of a
+record of the map check, and what `areas`, `area` and `map` show.
 
 ## A spec file
 
@@ -291,6 +255,7 @@ body of the pull request does not name in code marks. A merged pull request coun
 - `src/report.ts` holds the chain and the flags as functions of data. `src/printed-view.ts` holds the
   marks and the text of a view. Change a rule there, with a test in `report.test.ts`.
 - `src/area.ts` holds the schemas of an area and an audit. `src/area-plan.ts` and
-  `src/area-check.ts` hold the checks of `areas` and `area`, with tests in `area-check.test.ts`.
+  `src/area-check.ts` hold the checks of `areas` and `area`, with tests in `area-check.test.ts` and
+  `area-rows-audit.test.ts`. `src/map.ts` holds the check of `map`.
 - `src/checkout.ts` and `src/github.ts` read the files, the Scenarios, Git, and GitHub.
 - The script compares IDs and text. It does not judge the meaning of a text, and it makes no model call.

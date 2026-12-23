@@ -8,7 +8,15 @@ import * as Path from "effect/Path";
 import * as Stdio from "effect/Stdio";
 import * as Stream from "effect/Stream";
 
-import { areaCheckOf, inFeaturesOf, type Stage, stages, stopOf, textReadOf } from "./area-check.ts";
+import {
+  areaCheckOf,
+  inFeaturesOf,
+  rowsTextReadOf,
+  type Stage,
+  stages,
+  stopOf,
+  textReadOf,
+} from "./area-check.ts";
 import { planFindings } from "./area-plan.ts";
 import {
   readAreas,
@@ -192,12 +200,17 @@ export const area = Effect.fn("Decisions.area")(function* (
   const findings = areaCheckOf(areaEvidence)(named, stage);
   const { index } = areaEvidence.evidence;
   const textRead = textReadOf(index);
+  const inFeatures = inFeaturesOf(index, named);
+  const digestLines =
+    inFeatures.length === 0
+      ? [`  the rows of the area  ${rowsTextReadOf(index, named)}`]
+      : inFeatures.map((feature) => `  ${feature.id}  ${textRead(feature)}`);
   yield* writeOut(
     [
       renderFindings(`The area ${slug}, to the stage ${stage}`, findings),
       "",
-      "The digest of the text of each In feature, for the key `read` of an audit record:",
-      ...inFeaturesOf(index, named).map((feature) => `  ${feature.id}  ${textRead(feature)}`),
+      "The digest of the text that an auditor reads, for the key `read` of an audit record:",
+      ...digestLines,
     ].join("\n"),
   );
   if (findings.length > 0) return yield* new GapsFound();
@@ -278,6 +291,9 @@ export const map = Effect.fn("Decisions.map")(function* (root: string, number: n
     [readRowIndex(root), readMapChecks(root), github.mapTickets(number)],
     { concurrency: "unbounded" },
   );
+  if (tickets.length === 0) {
+    return yield* new DecisionsError({ message: `The issue ${number} has no sub-issue.` });
+  }
   const findings = mapFindings(index, tickets, records);
   yield* writeOut(renderFindings(`The map ${number}, ${tickets.length} ticket(s)`, findings));
   if (findings.length > 0) return yield* new GapsFound();

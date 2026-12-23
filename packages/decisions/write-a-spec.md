@@ -76,7 +76,7 @@ Each step closes a loss with a list that the script can test:
 | An auditor that made its own list first read the text of each In feature as it is now, and found no loss.   | `pnpm decisions area <slug> --stage audit`                     |
 | A ticket serves each row of the area. No ticket is too large for an issue.                                  | `pnpm decisions area <slug> --stage tickets --drafts <folder>` |
 
-AGENTS.md, "An area", gives the data files of the areas and of the audits.
+[areas.md](areas.md) gives the data files of the areas, of the audits and of the map check.
 
 ## The rules of the sources
 
@@ -123,8 +123,11 @@ tickets. A decision in the prose of a ticket, in a later comment, in a document 
 to, or in a column that the import left out is in no row, and then no ticket builds it. One check
 covers the two specs, and it runs again for a ticket that changed:
 
-1. **Get the text** of each ticket that `pnpm decisions map <number of the map>` shows, with its
-   comments, as one file for each ticket.
+1. **Get the text** of each ticket of the map with `gh`: the body and each comment, in the order of
+   time, as one file for each ticket, with a line `<!-- COMMENT <id> <time> -->` before each comment.
+   `pnpm decisions map <number of the map>` names each closed ticket that has no record, and each
+   ticket whose text changed after its record. Compare the spec ticket of the run also: it is open,
+   and it holds the input comments of the other tickets.
 2. **List the statements.** One agent for each group of tickets of about 100,000 bytes
    ([stages/map-check.md](stages/map-check.md)). It lists each statement that the build or the spec
    has to respect, and marks each one that no row holds.
@@ -141,13 +144,9 @@ covers the two specs, and it runs again for a ticket that changed:
 6. **Import each list** that the agents named, one row for one entry, by script.
 7. **Write one record for each ticket** into `docs/decisions/map/<ticket>.json`: `ticket`, `read` (the
    digest of the text, which `pnpm decisions map` shows), `statements` (how many the first agent
-   listed), and `items`: each statement that no row held, with its `words`, and `rows` (the rows that
-   hold it now) or `none` (the reason why no row is necessary).
-
-In the first run of this check, 75 tickets had 4,069 statements. 495 were in no row, and the second
-agents found 178 more. They became 404 new rows, 15 open questions and 132 corrections. About 400 rows
-came from seven lists that only documents held. The column with the key, the default and the scope of
-each setting was absent from 1,118 rows.
+   listed), and `items` ([areas.md](areas.md), "The map check"). Write the record when the rows are
+   in: a comment that came after the text of step 1 is not read, so compare the digest of the text
+   that the agents read with the digest that `map` shows.
 
 Done when `pnpm decisions map <number of the map>` exits with 0, and
 `pnpm decisions report --spec <chat | workflows>` lists the rows of the spec and has no section "The
@@ -195,6 +194,11 @@ A round is two agents for each area:
    feature. It is a new agent each round. It never sees the report of an earlier round.
 2. **A fixer** ([stages/fix.md](stages/fix.md)). It reads the row of each item, then fixes the item or
    rejects it with what the row says, and writes the resolution into the record.
+
+An area with no feature has no feature text. Its row can be in a `rows` part while the builder of a
+feature needs it: then the row gets a ticket of its own, and the ticket of the feature does not print
+it. Its auditor follows [stages/audit.md](stages/audit.md), "An area with no feature", and writes one
+record for the area.
 
 `pnpm decisions area <slug> --stage audit` then names each feature that needs a next round: a feature
 with a fixed item, and a feature whose text changed after its last round. Run the next round for those

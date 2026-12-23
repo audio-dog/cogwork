@@ -112,9 +112,6 @@ Each of these is a `row` when no row has it:
   ticket (or the same area) and use the same form. A finding that a build ticket must prove names the
   kind of proof that proves it.
 
-For an open question, do not write a row: write a `question`. The session makes an open assumption
-from it, with the recommended answer as its words.
-
 ## A statement that the check did not list
 
 The check is not complete. When you read a ticket for an item and see a different statement that the

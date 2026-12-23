@@ -19,7 +19,7 @@ You can change each row that this work wrote: each acceptance line, and each ass
 ## Check
 
 ```sh
-pnpm exec oxfmt docs/decisions docs/spec
+pnpm exec oxfmt <each data file and each spec file that you changed>
 pnpm decisions areas
 pnpm decisions report --spec <spec>
 ```

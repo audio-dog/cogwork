@@ -231,6 +231,40 @@ describe("the printed view of a build ticket", () => {
     );
   });
 
+  it("prints a rule for one kind of ticket only into a ticket that has a row of that kind", () => {
+    const forScreens = indexRows(rowsWith({ ...uiRule, when: "prototype-item" }));
+    const forHarnessCases = indexRows(rowsWith({ ...uiRule, when: "harness-case" }));
+    const forModuleTests = indexRows(rowsWith({ ...uiRule, when: "module-test" }));
+
+    expect(printTicketBody(forScreens, body)).toContain("- **R-01** (rule, for a ticket with a row of");
+    expect(printTicketBody(forScreens, "Serves: AU-03\n")).not.toContain("**R-01**");
+    expect(printTicketBody(forHarnessCases, body)).not.toContain("**R-01**");
+    expect(printTicketBody(forModuleTests, "Serves: CM-12\n")).toContain("- **R-01** (rule,");
+  });
+
+  it("prints such a rule when the ticket has the row only because a line cites it, or when a feature lists the rule", () => {
+    const forScreens = { ...uiRule, when: "prototype-item" as const };
+    const listed = indexRows(rowsWith(forScreens, { ...pinFeature, bears: [uiRule.id] }));
+
+    expect(printTicketBody(indexRows(rowsWith(forScreens)), "Serves: TH-27.1\n")).toContain(
+      "- **R-01** (rule,",
+    );
+    expect(printTicketBody(listed, body)).toContain("- **R-01** (rule,");
+    expect(printTicketBody(listed, "Serves: AU-03\n")).not.toContain("- **R-01** (rule,");
+  });
+
+  it("puts the rows between marks that stop the formatter, and no mark into a part with no row", () => {
+    const printed = printTicketBody(index, body);
+
+    expect(printed).toContain(
+      "Do not edit it. -->\n<!-- prettier-ignore-start -->\nProof that this ticket owes",
+    );
+    expect(printed).toContain("\n<!-- prettier-ignore-end -->\n<!-- decisions:end -->");
+    expect(printChatSpec(index, "<!-- decisions:rows -->\n<!-- decisions:end -->\n")).not.toContain(
+      "prettier-ignore",
+    );
+  });
+
   it("follows the `Serves:` line when the line changes", () => {
     const printed = printTicketBody(index, body);
     const after = printTicketBody(index, printed.replace("Serves: TH-27", "Serves: AU-03"));

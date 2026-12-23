@@ -10,7 +10,7 @@ Your work is not a copy of t3code. A ticket holds three things:
 2. **What the feature is:** `does` of the feature row, the sentence of the feature inventory. It is there already.
 3. **Where t3code has it:** `files` of the feature row. The agent that builds reads those files, and builds as they do where no row decides (CD-07). You name the files. You do not describe them.
 
-An **area** is a set of features. Its record is in `docs/decisions/areas/*.json`. Keep each entry of `notHere` and `toOthers` on one line of the file: the commit hook permits 20,000 bytes, and `oxfmt` keeps the form. Agents work on an area one after the other, each with its own brief in this folder: one writes, one audits, one fixes. The session that started you gives you your stage, the slug of your area, the path of your Git worktree, and the path of a scratch folder.
+An **area** is a set of features. Its record is in `docs/decisions/areas/*.json`. Keep each entry of `notHere` and `toOthers` on one line of the file: the commit hook permits 20,000 bytes, and `oxfmt` keeps the form. A record that grows above the limit continues in a second file, `<spec>-<slug>-2.json`: the same `slug`, `spec`, `about` and `assumptionIds`, and the next entries of the lists. The script reads the two as one record. Agents work on an area one after the other, each with its own brief in this folder: one writes, one audits, one fixes. The session that started you gives you your stage, the slug of your area, the path of your Git worktree, and the path of a scratch folder.
 
 ## Hard limits
 
@@ -93,6 +93,8 @@ Each assumption is in the `bears` of each feature of your area that it bears on.
 
 A Scenario starts the built app on a new Data folder and drives its window. A line is a step of a Scenario, so its start and its result are things that a Scenario can reach and check.
 
+The list below is what the build gives a Scenario, and not what `packages/scenarios` has today. The rows of the area `verification-proof` hold each ability (its section "What a Scenario can do"), and a ticket builds each one before the tickets that use it. When a line of your area needs a thing that is not in the list, say so in your report: it becomes a row of that area.
+
 A line can start from:
 
 - an act of a person in the window: a click, a key, a text, a drag, a change of the window size;
@@ -121,7 +123,7 @@ A line about a row of a list names where the row is: the list, or the shelf, and
 
 The check lists each row that comes from a source of `reads`, and each row whose words name a feature of your area, when no feature of your area has it in `bears`. Read the words of each one. Do not decide by its ID prefix: a row of the Workflows prototype can put a rule on a thread surface. Then link it, or add `{ "row": "<ID>", "reason": "<one sentence: what the row is about, and why no feature of the area needs it>" }` to `notHere` of your area record.
 
-A row can bear on a feature of a different area: a row of your `rows`, a row that you put into `notHere`, or a row that your feature lists and that a second feature also needs. For each such feature that does not list the row, add `{ "row": "<ID>", "feature": "<feature ID>" }` to `toOthers`. The check of that area then lists the row, and its agent links it and writes the line. When the row does not bear on that feature, its agent adds or changes the `notHere` entry, and the reason names the feature: "Not TH-08: the row is about the motion of one row". A `notHere` reason that does not name the feature does not answer. A row of your `rows` that you give to a different area needs no `rows` part: a `rows` part brings no row into the ticket of a feature.
+A row can bear on a feature of a different area: a row of your `rows`, a row of a source of `reads`, or a row that your feature lists and that a second feature also needs. For each such feature that does not list the row, add `{ "row": "<ID>", "feature": "<feature ID>" }` to `toOthers`. A row of `toOthers` is placed: it needs no `notHere` entry. The check of that area then lists the row, and its agent links it and writes the line. When the row does not bear on that feature, its agent adds or changes the `notHere` entry, and the reason names the feature: "Not TH-08: the row is about the motion of one row". A `notHere` reason that does not name the feature does not answer. A row of your `rows` that you give to a different area needs no `rows` part: a `rows` part brings no row into the ticket of a feature.
 
 ## Check, commit and report
 
