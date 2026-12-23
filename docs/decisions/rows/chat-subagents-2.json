@@ -1,0 +1,382 @@
+[
+  {
+    "id": "SA-02.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Work\" has no usage left until 16:30. The agent of a chat thread calls the Tool `thread-start` with a model of \"Work\". The Tool call gives a failure with the usage limit and the reset time 16:30, and no Subagent starts on a different model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["HA-31"]
+  },
+  {
+    "id": "SA-02.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-start` with `fork: true` and ends its turn while the fork works. The end of the timeline of the first thread shows no line \"Waiting\", and no turn starts there when the fork ends its turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["AS-5302"]
+  },
+  {
+    "id": "SA-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness started the Subagent \"Read the logs\", and the agent started the Subagent \"Check the tests\" with the Tool `thread-start`. A person clicks \"Open subagents in panel\" in the section \"Lineage\" of the details card. The tab \"Subagents\" shows a row for each of the two.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L42"
+    ],
+    "proof": "scenario",
+    "feature": "SA-03",
+    "cites": ["LP-294", "CM-30"]
+  },
+  {
+    "id": "SA-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Side panel\", and the tab \"Subagents\" shows the row \"Read the logs\". A person clicks the row. The right panel shows a tab \"Read the logs\" with the timeline of the Subagent, and the chat column continues to show the open thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L42"
+    ],
+    "proof": "scenario",
+    "feature": "SA-03",
+    "cites": ["SP-CH-14", "SP-CH-10"]
+  },
+  {
+    "id": "SA-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Main view\", and the tab \"Subagents\" shows the row \"Read the logs\". A person clicks the row. The main view shows the thread of the Subagent.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L42"
+    ],
+    "proof": "scenario",
+    "feature": "SA-03",
+    "cites": ["SP-CH-14", "SP-CH-10"]
+  },
+  {
+    "id": "SA-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs, and the Subagent \"Check the tests\", which the agent started with the Tool `thread-start`, works. A person clicks \"Stop generation\" in the composer of the parent. The row \"Check the tests\" in the timeline shows \"Stopped\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L43"
+    ],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "SA-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs, and a Subagent that the Harness started works in the background. A person clicks \"Stop generation\" in the composer of the parent. The row of the Subagent in the timeline shows \"Stopped\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["HI-02", "HI-30", "HT-301"]
+  },
+  {
+    "id": "SA-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagent \"Check the tests\" started the Subagent \"Read the logs\", the two work, and the turn of the first thread runs. A person clicks \"Stop generation\" in the composer of the first thread. The tab \"Subagents\" shows \"Stopped\" for the two.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "SA-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs, and a command of an earlier turn runs in the background. A person clicks \"Stop generation\" in the composer. The turn stops, and the end of the timeline shows no line for the command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["HI-02", "HI-30", "BG-16"]
+  },
+  {
+    "id": "SA-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No turn runs, and a Subagent and a command run in the background. A person clicks \"Stop\" in the line \"Waiting on 1 subagent and 1 command\" at the end of the timeline. The line goes, and the row of the Subagent in the timeline shows \"Stopped\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L45"
+    ],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["LP-273", "HI-02"]
+  },
+  {
+    "id": "SA-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No turn runs, and a person stopped the background work of the thread with \"Stop\" in the line at the end of the timeline. The clock moves 10 minutes forward. The timeline shows no new turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["HI-63", "HT-512"]
+  },
+  {
+    "id": "SA-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"2 subagents\" in the timeline is open, and the Subagents \"Read the logs\" and \"Check the tests\" work. A person clicks \"Stop subagent Read the logs\". The row \"Read the logs\" shows \"Stopped\", and the row \"Check the tests\" shows \"Running\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log-subagents.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["LP-223", "HI-02", "HT-506"]
+  },
+  {
+    "id": "SA-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No turn runs, and two Subagents work in the background. A person stops one of them with the button in its row in the timeline. The timeline shows no new turn while the second Subagent works.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["HT-506", "HI-63"]
+  },
+  {
+    "id": "SA-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The commands `npm run dev` and `npm test` run in the background, and the dialog \"Background work\" is open. A person clicks \"Stop\" at `npm test`. The dialog shows `npm run dev` with \"Running\", and it does not show `npm test`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["AS-5306", "HI-02"]
+  },
+  {
+    "id": "SA-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagent \"Read the logs\" works, and the details card is open. A person clicks \"Stop subagent Read the logs\" in the section \"Lineage\". The row \"Read the logs\" in the timeline shows \"Stopped\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "SA-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagent \"Check the tests\" works. The agent that started it calls the Tool `thread-stop` with the Subagent. The tab \"Subagents\" shows \"Stopped\" for \"Check the tests\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["TO-11", "AS-5304"]
+  },
+  {
+    "id": "SA-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs in the thread \"Fix the login\", which is in \"Full access\". The agent of a thread in \"Supervised\" calls the Tool `thread-stop` with \"Fix the login\". The turn of \"Fix the login\" stops.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["AS-5304", "TO-10"]
+  },
+  {
+    "id": "SA-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Fix the login\" has no work that runs. The agent of a different thread calls the Tool `thread-stop` with \"Fix the login\". The Tool call gives no failure.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["TO-30"]
+  },
+  {
+    "id": "SA-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread uses Cursor, and its Subagent \"Read the logs\" works. The row \"Read the logs\" in the timeline has no button \"Stop subagent Read the logs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["AS-5307", "HI-01"]
+  },
+  {
+    "id": "SA-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in \"Supervised\". Its agent calls the Tool `thread-start` with the Permission mode \"Full access\". The Tool call gives a failure, and the tab \"Subagents\" shows no new Subagent.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L44"
+    ],
+    "proof": "scenario",
+    "feature": "SA-05",
+    "cites": ["AM-03", "SL-05"]
+  },
+  {
+    "id": "SA-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in \"Auto-accept edits\". Its agent calls the Tool `thread-start` with the Permission mode \"Supervised\". The composer of the Subagent shows the Permission mode \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-05",
+    "cites": ["AM-03", "AS-5301"]
+  },
+  {
+    "id": "SA-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in \"Auto-accept edits\". Its agent calls the Tool `thread-start` with no Permission mode. The composer of the Subagent shows the Permission mode \"Auto-accept edits\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-05",
+    "cites": ["AS-5301"]
+  },
+  {
+    "id": "SA-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in \"Supervised\", and the thread \"Fix the login\" is in \"Full access\". The agent of the first thread calls the Tool `thread-send` with \"Fix the login\" and a message. The Tool call gives a failure, and the timeline of \"Fix the login\" does not show the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-05",
+    "cites": ["AM-03"]
+  },
+  {
+    "id": "SA-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent starts the command `npm run dev` in the background and ends its turn. A line at the end of the timeline shows \"Running · npm run dev\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L45"
+    ],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["LP-273", "HI-60"]
+  },
+  {
+    "id": "SA-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent ends its turn while the Subagent \"Read the logs\" works. A line at the end of the timeline shows \"Waiting · Read the logs\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-notices-background-work.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["LP-273", "HI-61"]
+  },
+  {
+    "id": "SA-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent ends its turn while the Subagent \"Read the logs\" and the command `npm run dev` run. A line at the end of the timeline shows \"Waiting on 1 subagent and 1 command\", then \"Read the logs\" and \"npm run dev\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-notices-background-work.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["LP-273"]
+  },
+  {
+    "id": "SA-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent ends its turn while two commands run in the background. A line at the end of the timeline shows \"Running 2 commands\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-notices-background-work.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["LP-273"]
+  },
+  {
+    "id": "SA-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread uses Claude Code. The agent starts the Monitor \"Watch the log\" and ends its turn. A line at the end of the timeline shows \"Running · Watch the log\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["LP-273", "HI-60", "HC-25"]
+  },
+  {
+    "id": "SA-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One command runs in the background, and no turn runs. The line at the end of the timeline shows the time since the start of the command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["MA-621"]
+  },
+  {
+    "id": "SA-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent ends its turn while the Subagent \"Read the logs\" and the command `npm run dev` run. A person clicks \"Details\" in the line at the end of the timeline. The dialog \"Background work\" shows \"Read the logs\" with \"Waiting\" and the button \"Open subagent\", and \"Command\" with \"Running\" and the text `npm run dev`. Each of the two has the button \"Stop\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-notices-background-work.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["LP-273", "AS-5306"]
+  },
+  {
+    "id": "SA-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Side panel\", and the dialog \"Background work\" shows the Subagent \"Read the logs\". A person clicks \"Open subagent\". The dialog closes, and the right panel shows a tab \"Read the logs\" with the timeline of the Subagent.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-notices-background-work.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["LP-273", "SP-CH-14"]
+  },
+  {
+    "id": "SA-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The line at the end of the timeline shows \"Running · npm run dev\" in full. The line has \"Stop\" and no \"Details\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-notices-background-work.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["LP-273"]
+  }
+]
