@@ -1,0 +1,237 @@
+[
+  {
+    "id": "PS-14.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.178.0. A person selects the account \"Codex\" on the page \"Harnesses\". The heading of the editor shows \"v0.178.0\" at the right.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-55"]
+  },
+  {
+    "id": "PS-14.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the account \"Cursor\" on the page \"Harnesses\". The row \"Cursor\" of the list and the heading of its editor show no version and no version icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-23", "SP-HA-286"]
+  },
+  {
+    "id": "PS-14.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Claude CLI is not installed. A person opens the page \"Harnesses\". The row \"Claude\" of the list shows no version and no version icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-23", "SP-HA-24"]
+  },
+  {
+    "id": "PS-14.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The first Claude account shows \"v2.1.347\". A person adds the account \"Work\" for Claude with no binary path of its own. The new row \"Claude · Work\" of the list shows \"v2.1.347\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-205", "SP-HA-23", "SP-HA-301"]
+  },
+  {
+    "id": "PS-14.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude · Work\" has the path of a second Claude CLI with the version 2.1.340 in \"Binary path\", and the account \"Claude\" uses the version 2.1.347. A person opens the page \"Harnesses\". The row \"Claude · Work\" shows \"v2.1.340\", and the row \"Claude\" shows \"v2.1.347\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-301", "SP-HA-226"]
+  },
+  {
+    "id": "PS-14.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.178.0 and its newest version is 0.180.0, and Claude has its newest version. A person opens the page \"Harnesses\". The row \"Codex\" of the list shows the button \"Update available, view details\" after the version, and the row \"Claude\" has no such button.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-24", "SP-HA-41"]
+  },
+  {
+    "id": "PS-14.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has a newer version. A person selects the account \"Codex\" on the page \"Harnesses\". The heading of the editor shows the button \"Update available, view details\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-56", "SP-HA-41"]
+  },
+  {
+    "id": "PS-14.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Codex\" of the list shows the version icon. A person moves the pointer to the icon. A tooltip shows \"Update available\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-41"]
+  },
+  {
+    "id": "PS-14.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The newest version of Codex is 0.180.0, and the account \"Claude\" is selected on the page \"Harnesses\". A person clicks the version icon in the row \"Codex\". A popover opens with \"Update available\" and \"Update available: install v0.180.0.\", and the account \"Claude\" is still selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-41", "SP-HA-42", "SP-HA-43", "SP-HA-44"]
+  },
+  {
+    "id": "PS-14.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The popover of the version icon of \"Codex\" is open. A person presses Escape. The popover closes, and the page \"Harnesses\" is still open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-42"]
+  },
+  {
+    "id": "PS-14.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The popover of the version icon of \"Codex\" is open. A person clicks the heading \"Accounts\". The popover closes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-42"]
+  },
+  {
+    "id": "PS-14.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex 0.178.0 is the newest version, and the page \"Harnesses\" is open. The version 0.180.0 comes out, and a person clicks the button \"Refresh account status\". The row \"Codex\" shows the version icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-24", "SP-HA-41"]
+  },
+  {
+    "id": "PS-14.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Codex\" shows \"v0.178.0\" and the version icon. The person installs Codex 0.180.0 in a terminal and clicks the button \"Refresh account status\". The row \"Codex\" shows \"v0.180.0\" and no version icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-23", "SP-HA-24"]
+  },
+  {
+    "id": "PS-14.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Check Harness versions\" is off, and Codex 0.178.0 has a newer version. A person opens the page \"Harnesses\". The row \"Codex\" shows \"v0.178.0\" and no version icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-228"]
+  },
+  {
+    "id": "PS-14.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude has the version 2.1.300, which is older than the oldest version that Cogwork supports, 2.1.326. A person moves the pointer to the version icon in the row \"Claude\" of the list. The icon has the name \"Unsupported version, view details\", and a tooltip shows \"Unsupported version\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-222", "CA-12", "AS-3601"]
+  },
+  {
+    "id": "PS-14.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude has the version 2.1.300, which is older than the oldest version that Cogwork supports, 2.1.326. A person clicks the version icon in the row \"Claude\". A popover opens with \"Unsupported version\" and \"Use v2.1.326 for full support.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-222", "CA-12", "AS-3601"]
+  },
+  {
+    "id": "PS-14.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude has the version 2.1.300, which is older than the oldest version that Cogwork supports, 2.1.326. A person opens the page \"Harnesses\". The status line of the row \"Claude\" ends with \"Unsupported\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-223", "AS-3601"]
+  },
+  {
+    "id": "PS-14.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The status line of the row \"Claude\" ends with \"Unsupported\", because its version is 2.1.300. A person moves the pointer to the status line. A tooltip shows \"Use v2.1.326 for full support.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-223", "AS-3601"]
+  },
+  {
+    "id": "PS-14.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude has the version 2.1.300, which is older than the oldest version that Cogwork supports, 2.1.326. A person opens a thread of the account \"Claude\". A banner at the top of the timeline shows \"Claude 2.1.300 is unsupported\" and \"Claude 2.1.300 does not work with this Cogwork release. Update Claude to 2.1.326, then retry.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["AS-3601", "CA-12", "MA-719"]
+  },
+  {
+    "id": "PS-14.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude has the version 2.1.300, which is older than the oldest version that Cogwork supports, 2.1.326. A person sends a message in a thread of the account \"Claude\". The fake Harness gets no message, and the banner \"Claude 2.1.300 is unsupported\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["AS-3601", "CA-12", "MA-719"]
+  },
+  {
+    "id": "PS-14.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Check Harness versions\" is off, and Claude has the version 2.1.300. A person opens the page \"Harnesses\". The row \"Claude\" shows the version icon with the name \"Unsupported version, view details\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["AS-3605", "SP-HA-228", "SP-HA-222"]
+  }
+]

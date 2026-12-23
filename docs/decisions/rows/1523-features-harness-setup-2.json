@@ -45,7 +45,17 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Auto-compact threshold, idle compaction, `--chrome` for Claude in Chrome, routing through OpenRouter.",
-    "files": ["docs/user/providers-claude.md", "apps/server/src/provider/ClaudeProvider.ts"],
+    "files": [
+      "docs/user/providers-claude.md",
+      "packages/contracts/src/settings.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "apps/web/src/components/settings/ProviderSettingsForm.tsx",
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "packages/client-runtime/src/state/contextWindow.ts",
+      "packages/shared/src/claudeCompaction.ts",
+      "apps/web/src/components/ChatView.tsx",
+      "apps/web/src/components/chat/ComposerPrimaryActions.tsx"
+    ],
     "bears": [
       "HI-55",
       "HE-14",
@@ -59,7 +69,20 @@
       "SP-HA-128",
       "SP-HA-129",
       "SP-HA-293",
-      "SP-Q410"
+      "SP-Q410",
+      "MA-418",
+      "SP-HA-229",
+      "SP-HA-214",
+      "SP-HA-215",
+      "SP-HA-216",
+      "SP-HA-3",
+      "SP-HA-5",
+      "SP-HA-57",
+      "SP-HA-121",
+      "LP-288",
+      "SL-14",
+      "PO-23",
+      "AS-3606"
     ]
   },
   {
@@ -77,7 +100,7 @@
     "answer": "Later",
     "does": "Auto-compact threshold, idle compaction, `--chrome` for Claude in Chrome, routing through OpenRouter.",
     "files": ["docs/user/providers-claude.md", "apps/server/src/provider/ClaudeProvider.ts"],
-    "bears": ["HA-A1", "DL-17"]
+    "bears": ["HA-A1", "DL-17", "SP-HA-292"]
   },
   {
     "id": "PS-11",
@@ -108,8 +131,13 @@
     "proof": "scenario",
     "answer": "In",
     "does": "MCP servers and plugins load from `~/.cursor`. The project `.cursor/mcp.json` loads only in Full access. Cloud agents are not supported.",
-    "files": ["docs/user/providers-grok.md", "packages/provider-cursor/src/server/adapter.ts"],
-    "bears": ["DA-09", "MS-05", "SP-05", "AM-14"]
+    "files": [
+      "docs/user/providers-grok.md",
+      "packages/provider-cursor/src/server/adapter.ts",
+      "packages/provider-cursor/src/server/workspaceMcpServers.ts",
+      "packages/provider-cursor/src/server/CursorAgentSdk.ts"
+    ],
+    "bears": ["DA-09", "SP-05", "AM-14", "CD-02", "SK-09", "SK-10", "CP-03", "PO-52", "MA-1134", "SP-TO-127"]
   },
   {
     "id": "PS-13",
@@ -124,8 +152,15 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A \"+\" below the provider list opens the Add provider wizard.",
-    "files": ["apps/web/src/components/chat/ComposerAddProviderDialog.tsx"],
-    "bears": ["HA-01"]
+    "files": [
+      "apps/web/src/components/chat/ComposerAddProviderDialog.tsx",
+      "apps/web/src/components/chat/ModelPickerSidebar.tsx",
+      "apps/web/src/components/chat/ModelPickerContent.tsx",
+      "apps/web/src/components/chat/ProviderModelPicker.tsx",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/settings/AddProviderInstanceDialog.tsx"
+    ],
+    "bears": ["HA-01", "SP-HA-12", "SP-HA-271", "LP-284"]
   },
   {
     "id": "PS-14",
@@ -139,10 +174,17 @@
     "proof": "scenario",
     "answer": "In",
     "does": "See the \"Out of date\" row above.",
-    "files": ["apps/web/src/components/settings/providerStatus.ts"],
+    "files": [
+      "apps/web/src/components/settings/providerStatus.ts",
+      "apps/web/src/components/settings/ProviderInstanceCard.tsx",
+      "apps/web/src/components/chat/ProviderStatusBanner.tsx",
+      "apps/server/src/provider/providerCompatibility.ts",
+      "apps/server/src/provider/model-manifest.json",
+      "packages/provider-core/src/server/compatibility.ts",
+      "packages/provider-core/src/server/maintenanceResolver.ts"
+    ],
     "bears": [
       "PS-07",
-      "ST-14a",
       "SP-HA-23",
       "SP-HA-24",
       "SP-HA-41",
@@ -151,7 +193,21 @@
       "SP-HA-55",
       "SP-HA-56",
       "SP-HA-301",
-      "SP-HA-286"
+      "SP-HA-286",
+      "SP-HA-205",
+      "SP-HA-222",
+      "SP-HA-223",
+      "SP-HA-224",
+      "SP-HA-226",
+      "SP-HA-228",
+      "CA-12",
+      "MA-719",
+      "MA-720",
+      "AS-3601",
+      "AS-3602",
+      "AS-3605",
+      "MA-748",
+      "SP-HA-44"
     ]
   },
   {

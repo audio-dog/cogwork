@@ -1,0 +1,380 @@
+[
+  {
+    "id": "PS-07.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.178.0, and its newest version is 0.180.0. A person opens the page \"Harnesses\", clicks the version icon in the row \"Codex\" of the list, and clicks \"Install v0.180.0\". The button shows \"Updating\" and is disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-41", "SP-HA-45", "SP-HA-225", "SP-HA-224"]
+  },
+  {
+    "id": "PS-07.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The update of Codex from 0.178.0 to 0.180.0 works, and the page \"Harnesses\" is open. The status line of the row \"Codex\" in the list starts with \"Updating · \".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-221", "SP-HA-225"]
+  },
+  {
+    "id": "PS-07.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The update of Codex from 0.178.0 to 0.180.0 works, and the popover of the row \"Codex\" is open. The update ends. The row \"Codex\" shows \"v0.180.0\", and it has no version icon and no popover.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-45", "SP-HA-24", "SP-HA-225"]
+  },
+  {
+    "id": "PS-07.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" is selected on the page \"Harnesses\", and its update from 0.178.0 to 0.180.0 works. The update ends. The heading of the editor shows \"v0.180.0\" with no version icon, and the row \"Status\" has no update button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-56", "SP-HA-69", "SP-HA-225"]
+  },
+  {
+    "id": "PS-07.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Install v0.180.0\" in the popover of the row \"Codex\". The update ends with the failure \"disk is full\". The popover shows a line with \"disk is full\" below the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-225", "SP-HA-45"]
+  },
+  {
+    "id": "PS-07.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Install v0.180.0\" in the row \"Status\" of the editor of \"Codex\". The update ends with the failure \"disk is full\". The row \"Status\" shows a line with \"disk is full\" below the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-225", "SP-HA-69"]
+  },
+  {
+    "id": "PS-07.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The update of Codex from 0.178.0 to 0.180.0 ended with a failure. The row \"Codex\" in the list shows \"v0.178.0\" and the version icon, and the popover has the button \"Install v0.180.0\", which is enabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-225", "SP-HA-24", "SP-HA-45"]
+  },
+  {
+    "id": "PS-07.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.178.0, and its newest version is 0.180.0. A person clicks the version icon in the row \"Codex\". The popover shows the button \"Install v0.180.0\", then \"or, update manually using\", then the command \"npm install -g @openai/codex@latest\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-45", "SP-HA-46", "SP-HA-47"]
+  },
+  {
+    "id": "PS-07.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude has the version 2.1.347, and its newest version is 2.1.350. A person clicks the version icon in the row \"Claude\" of the list. The popover shows the button \"Install v2.1.350\" and the command \"claude update\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-45", "SP-HA-47"]
+  },
+  {
+    "id": "PS-07.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The popover of the version icon of \"Codex\" is open. A person moves the pointer to the button \"Copy update command\". A tooltip shows \"Copy command\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-48"]
+  },
+  {
+    "id": "PS-07.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The popover of the version icon of \"Codex\" is open. A person clicks \"Copy update command\". The clipboard has \"npm install -g @openai/codex@latest\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-48", "SP-HA-47"]
+  },
+  {
+    "id": "PS-07.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The popover of the version icon of \"Codex\" is open. A person clicks \"Copy update command\". A toast shows \"Codex update command copied\" and \"Run it in a terminal when you are ready to update.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-227", "SP-HA-48"]
+  },
+  {
+    "id": "PS-07.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.178.0, and its newest version is 0.180.0. A person selects the account \"Codex\" on the page \"Harnesses\". The row \"Status\" of the editor shows the button \"Install v0.180.0\" below the status text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-69"]
+  },
+  {
+    "id": "PS-07.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Status\" of the editor of \"Codex\" shows the button \"Install v0.180.0\". A person clicks the button, and the update ends. The row \"Codex\" in the list shows \"v0.180.0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-69", "SP-HA-225"]
+  },
+  {
+    "id": "PS-07.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.178.0, and its newest version is 0.180.0. The switch of the account \"Codex\" is off, and a person selects this account. The row \"Status\" of the editor shows \"Disabled\" and the button \"Install v0.180.0\", which is enabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-36", "SP-HA-69"]
+  },
+  {
+    "id": "PS-07.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch of the account \"Codex\" is off, and the row \"Status\" of its editor shows the button \"Install v0.180.0\". A person clicks the button, and the update ends. The heading of the editor shows \"v0.180.0\", and the switch is still off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-36", "SP-HA-69"]
+  },
+  {
+    "id": "PS-07.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The installed versions of Claude and Codex are the newest versions. A person opens the page \"Harnesses\". The heading \"Accounts\" has no button \"Update all\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-13"]
+  },
+  {
+    "id": "PS-07.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Only Codex has a newer version, and the account \"Codex\" is off. A person opens the page \"Harnesses\". The heading \"Accounts\" shows the button \"Update all\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-13", "SP-HA-36"]
+  },
+  {
+    "id": "PS-07.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex and Claude each have a newer version, and there are the accounts \"Codex\", \"Claude\", \"Claude · Work\" and \"Cursor\". A person moves the pointer to \"Update all\". A tooltip shows \"Codex, Claude\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-14", "SP-HA-286"]
+  },
+  {
+    "id": "PS-07.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex and Claude each have a newer version. A person clicks \"Update all\" on the page \"Harnesses\". The button shows \"Updating…\" while the two updates work.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-13", "SP-HA-314", "SP-HA-225"]
+  },
+  {
+    "id": "PS-07.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Update all\", and Codex 0.180.0 and Claude 2.1.350 are the newest versions. The two updates end. The row \"Codex\" shows \"v0.180.0\", the row \"Claude\" shows \"v2.1.350\", and the button \"Update all\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-13", "SP-HA-225"]
+  },
+  {
+    "id": "PS-07.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Update all\" for Codex and Claude. The two updates end with no failure. A toast shows \"2 Harnesses updated\" and \"New sessions will use the updated Harnesses.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-225", "AS-3603"]
+  },
+  {
+    "id": "PS-07.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Update all\" for Codex and Claude. The update of Claude ends, and the update of Codex ends with the failure \"disk is full\". A toast shows \"1 of 2 Harness updates failed\" and a line with \"Codex\" and \"disk is full\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-225", "AS-3603"]
+  },
+  {
+    "id": "PS-07.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Update all\" for Codex and Claude. The update of Claude ends, and the update of Codex ends with a failure. The row \"Claude\" shows the new version, and the button \"Update all\" shows again with the tooltip \"Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-13", "SP-HA-14", "SP-HA-225"]
+  },
+  {
+    "id": "PS-07.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have no binary path of their own, and Claude 2.1.350 is the newest version. A person updates from the popover of the row \"Claude · Work\", and the update ends. The rows \"Claude\" and \"Claude · Work\" each show \"v2.1.350\" with no version icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-301", "SP-HA-226"]
+  },
+  {
+    "id": "PS-07.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have no binary path of their own, and only Claude has a newer version. A person clicks \"Update all\", and the update ends. The log of the fake Harness has the command \"claude update\" one time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-301", "SP-HA-226"]
+  },
+  {
+    "id": "PS-07.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude · Work\" has the path of a second Claude CLI in \"Binary path\", and each of the two CLIs has a newer version. A person updates from the popover of the row \"Claude\", and the update ends. The row \"Claude · Work\" keeps its old version and its version icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-301", "SP-HA-226"]
+  },
+  {
+    "id": "PS-07.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude · Work\" has the path of a second Claude CLI in \"Binary path\", and each of the two CLIs has a newer version. A person clicks \"Update all\", and the updates end. The rows \"Claude\" and \"Claude · Work\" each show the new version, and the log of the fake Harness has one update for each of the two CLIs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-301", "SP-HA-226"]
+  },
+  {
+    "id": "PS-07.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn works in a Claude thread. A person updates Claude on the page \"Harnesses\", and the update ends. The turn continues, and its reply completes in the timeline.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": []
+  },
+  {
+    "id": "PS-07.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Harnesses\" with \"All projects\" selected, and no Settings file has a value for the update checks. The section \"Advanced\" shows the row \"Harness update checks\" with \"Check installed Harness CLIs for newer available versions.\" and the switch \"Check Harness versions\", which is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-212", "SP-HA-213", "SP-HA-294", "SP-Q409"]
+  },
+  {
+    "id": "PS-07.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Check Harness versions\" is on. A person clicks the switch. The switch is off, and the file `settings.jsonc` of the Data folder has the key `harnesses.updateChecks` with the value `false`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-213"]
+  },
+  {
+    "id": "PS-07.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has a newer version, and the row \"Codex\" shows the version icon. A person turns off \"Check Harness versions\". The row \"Codex\" has no version icon, the row \"Status\" of its editor has no update button, and \"Update all\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-228", "SP-HA-24", "SP-HA-13"]
+  },
+  {
+    "id": "PS-07.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has a newer version, and \"Check Harness versions\" is off. A person turns on the switch and clicks the button \"Refresh account status\". The row \"Codex\" shows the version icon, and \"Update all\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-228", "SP-HA-13"]
+  },
+  {
+    "id": "PS-07.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Check Harness versions\" is off, and \"All projects\" is selected. A person moves the pointer to the button \"Reset Harness update checks to default\" after the title of the row. A tooltip shows \"Reset to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-214"]
+  }
+]
