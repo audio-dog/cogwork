@@ -1,0 +1,27 @@
+docs/decisions/areas/chat-mcp-project-skills.json
+  s_c8d82926218d7d::t_89ffa2af4c9c94 7
+docs/decisions/rows/1523-features-tools-skills-secrets-9.json
+  s_c8d82926218d7d::t_a1f1ab755ef39c 94-95,269-276,393-396
+docs/decisions/rows/chat-mcp-project-skills-2.json
+  s_c8d82926218d7d::t_765c19e6542f9c 233,237
+docs/decisions/rows/chat-mcp-project-skills-4.json
+  s_c8d82926218d7d::t_1623f99630a7d6 11,33
+docs/spec/chat/mcp-project-skills.md
+  s_c8d82926218d7d::t_e8b1ae1a9a8049 42-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "880aef69c53f0b8555496446cf5e966d478e44fe",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
