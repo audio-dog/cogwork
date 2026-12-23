@@ -153,7 +153,6 @@
       { "row": "RD-226", "feature": "TC-01" },
       { "row": "RD-227", "feature": "AU-05" },
       { "row": "RD-228", "feature": "TC-01" },
-      { "row": "RD-229", "feature": "TC-01" },
       { "row": "RD-229", "feature": "PS-06" },
       { "row": "RD-230", "feature": "GI-01" },
       { "row": "RD-230", "feature": "GI-07" },
@@ -391,7 +390,12 @@
       { "row": "RD-2024", "feature": "SC-11a" },
       { "row": "RD-2024", "feature": "AU-05" },
       { "row": "AS-7601", "feature": "TC-01" },
-      { "row": "AS-7601", "feature": "AU-05" }
+      { "row": "AS-7601", "feature": "AU-05" },
+      { "row": "AS-7601", "feature": "PS-06" },
+      { "row": "AS-7602", "feature": "ST-32" },
+      { "row": "AS-7602", "feature": "RM-10a" },
+      { "row": "AS-7603", "feature": "AU-13" },
+      { "row": "AS-7603", "feature": "AU-05" }
     ]
   }
 ]
