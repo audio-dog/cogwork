@@ -1,0 +1,41 @@
+packages/decisions/src/area-rows-audit.test.ts
+  s_c8d82926218d7d::t_80ac8cae6a5b86 5
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_83a97a7eee888f 1,218-221,265-270
+packages/decisions/areas.md
+  s_c8d82926218d7d::t_80ac8cae6a5b86 52
+  s_c8d82926218d7d::t_3c6480b1556e18 56-57
+packages/decisions/stages/join.md
+  s_c8d82926218d7d::t_80ac8cae6a5b86 27
+packages/decisions/write-a-spec.md
+  s_c8d82926218d7d::t_3c6480b1556e18 238-239
+  s_c8d82926218d7d::t_80ac8cae6a5b86 111-113,204-205,214
+packages/decisions/split-into-tickets.md
+  s_c8d82926218d7d::t_80ac8cae6a5b86 52
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_80ac8cae6a5b86 38-39,171-172
+packages/decisions/src/printed-view.test.ts
+  s_c8d82926218d7d::t_80ac8cae6a5b86 161-167
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_80ac8cae6a5b86 276,337
+packages/decisions/stages/fix.md
+  s_c8d82926218d7d::t_80ac8cae6a5b86 33
+packages/decisions/src/area-check.test.ts
+  s_c8d82926218d7d::t_83a97a7eee888f 405,407-410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2a7960a915bf492ecb618a0d97cd53d4d4517118",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
