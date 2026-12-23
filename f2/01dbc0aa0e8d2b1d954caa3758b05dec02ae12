@@ -1,0 +1,25 @@
+packages/engine/src/coordination-stacked-on.ts
+  s_99e165b93ff99d::t_929c9ad727a644 42-43
+packages/engine/src/issue-tracker-router.test.ts
+  s_99e165b93ff99d::t_24f2b203b2ae1c 308-363
+packages/engine/src/issue-tracker-router.ts
+  s_99e165b93ff99d::t_ac8210960872d6 1,10,37-59,65
+packages/engine/src/issue-tracker.ts
+  s_99e165b93ff99d::t_921ea9193c1952 18,205-206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f201dbc0aa0e8d2b1d954caa3758b05dec02ae12",
+  "prompts": {},
+  "sessions": {
+    "s_99e165b93ff99d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad04d8f4eb70c9df0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
