@@ -1,0 +1,27 @@
+packages/decisions/split-into-tickets.md
+  s_c8d82926218d7d::t_c4b47f5fd5cd90 47-58
+packages/decisions/src/printed-view.test.ts
+  s_c8d82926218d7d::t_8085002c7d07a9 195-210
+  s_c8d82926218d7d::t_fef05a655af8f9 18
+packages/decisions/build-a-ticket.md
+  s_c8d82926218d7d::t_c4b47f5fd5cd90 64-67
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_8085002c7d07a9 101-113,115-122,241-243
+  s_c8d82926218d7d::t_5c538eaecd9c00 244,246
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ad00faa965e6f06ff8d319a2f80ee5931ba5a110",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
