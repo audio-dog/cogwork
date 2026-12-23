@@ -1,0 +1,25 @@
+docs/decisions/areas/chat-composer-commands-drafts.json
+  s_c8d82926218d7d::t_583781685d8117 46-49
+docs/decisions/rows/1523-features-composer-1.json
+  s_c8d82926218d7d::t_b8a25b88d88b89 245-248,317-319
+docs/decisions/rows/chat-composer-commands-drafts-1.json
+  s_c8d82926218d7d::t_6c7196ea510886 178
+docs/decisions/rows/chat-composer-commands-drafts-7.json
+  s_c8d82926218d7d::t_6691b88ebe4b18 14-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a2fab3813213e4c3a0d07ad88be07f33768fe82c",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
