@@ -21,7 +21,10 @@
       { "row": "AS-3001", "reason": "Not SA-02: plan mode of a child thread. PL-05 lists it." },
       { "row": "AS-3002", "reason": "Not SA-02: plan mode of a child thread. PL-05 lists it." },
       { "row": "AS-3003", "reason": "Not SA-02: plan mode of a child thread. PL-05 lists it." },
-      { "row": "TS-05", "reason": "Not SA-06: the rule is about a control, here Stop. SA-04 lists it." },
+      {
+        "row": "TS-05",
+        "reason": "Not SA-06: it is about a control, here Stop. A different feature lists it."
+      },
       { "row": "MA-414", "reason": "The retry notice of a Harness in the timeline: TL-11 lists it." },
       { "row": "SL-29", "reason": "The end of a Run writes nothing by itself: AU-05 lists it." },
       { "row": "WR-Q17", "reason": "The flash icon of a Run thread: TH-14, TH-15, TH-23 list it." }

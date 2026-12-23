@@ -245,7 +245,7 @@
     ],
     "proof": "scenario",
     "feature": "TE-01",
-    "cites": ["GC-06"]
+    "cites": ["GC-06", "AS-4610"]
   },
   {
     "id": "TE-01.22",

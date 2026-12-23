@@ -14,7 +14,7 @@
         "rows": ["LP-270"],
         "resolution": {
           "kind": "fixed",
-          "rows": ["AS-6007"]
+          "rows": ["AS-4106"]
         }
       },
       {
@@ -24,7 +24,7 @@
         "rows": ["LP-270"],
         "resolution": {
           "kind": "fixed",
-          "rows": ["AS-6007"]
+          "rows": ["AS-4106"]
         }
       },
       {
@@ -34,7 +34,7 @@
         "rows": ["TC-13.23", "TC-13.24", "LP-267"],
         "resolution": {
           "kind": "fixed",
-          "rows": ["AS-6007", "TC-13.23", "TC-13.24"]
+          "rows": ["AS-4106", "TC-13.23", "TC-13.24"]
         }
       },
       {

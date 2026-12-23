@@ -92,7 +92,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person sent no message in a Run that changed to the fallback model. A person looks at the notifications. The change gave no notification.",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A person sent no message in a Run, and the Run changes to the fallback model. No system notification shows.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",

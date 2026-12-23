@@ -35,10 +35,6 @@
       },
       {
         "row": "TS-05",
-        "feature": "SA-06"
-      },
-      {
-        "row": "TS-05",
         "feature": "TH-28"
       },
       {
@@ -47,19 +43,7 @@
       },
       {
         "row": "TS-05",
-        "feature": "PL-01"
-      },
-      {
-        "row": "TS-05",
-        "feature": "AQ-08"
-      },
-      {
-        "row": "TS-05",
         "feature": "AQ-10"
-      },
-      {
-        "row": "TS-05",
-        "feature": "CO-03"
       },
       {
         "row": "TS-05",
@@ -99,10 +83,6 @@
       },
       {
         "row": "MA-101",
-        "feature": "CO-10"
-      },
-      {
-        "row": "MA-101",
         "feature": "CO-11"
       },
       {
@@ -132,10 +112,6 @@
       {
         "row": "MA-101",
         "feature": "MO-01"
-      },
-      {
-        "row": "MA-101",
-        "feature": "SH-15"
       },
       {
         "row": "MA-101",

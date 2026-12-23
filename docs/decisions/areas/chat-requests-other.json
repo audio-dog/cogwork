@@ -28,7 +28,7 @@
       },
       {
         "row": "TS-05",
-        "reason": "Not AQ-08: the buttons and the menu of an approval request are the controls of AQ-01, and AQ-08 shows them on one more kind of request. HC-6 and HC-9, which AQ-08 lists, give the rule for the adapter in their reasons. AQ-10 lists the row for the placeholder of a decline with a reason."
+        "reason": "Not AQ-08: the buttons and the menu of an approval request are the controls of AQ-01, and AQ-08 shows them on one more kind of request. HC-6 and HC-9, which AQ-08 lists, give the rule for the adapter in their reasons. A different feature of the area lists the row for the placeholder of a decline with a reason."
       },
       {
         "row": "SP-CH-13",

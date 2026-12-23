@@ -53,17 +53,5 @@
     "sources": [],
     "proof": "scenario",
     "state": "open"
-  },
-  {
-    "id": "AS-6007",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "LP-270 gives the banner of a send that waits, and LP-267 keeps it above the composer while a question shows. No Scenario can reach this state: Cogwork prepares an attached image in an instant. A module test of the composer proves it. A person sends a message while an attached image is not ready, and the message does not go. The banner above the composer shows \"Sending once image is ready\", or \"Sending once {n} images are ready\" for two or more images, and then \"Sending message\" when each image is ready. It also has the text \"Edit or press Esc to cancel\" and the button \"Cancel\". A click on \"Cancel\", the key Esc or an edit of the text stops the send, and the text and the images stay in the composer. With no such act, the message goes when each image is ready. While a question of the agent shows, the banner stays above the composer. The other choice: a Scenario holds the preparation of an image.",
-    "reason": "The prototype has the three titles (`heldSendLabel` in `layout-prototype-notices-composer-banners.tsx`) and keeps the banner beside a question (`layout-prototype-notices.tsx`). t3code stops the send in the same three ways (`ChatComposer.tsx`, `ComposerHeldSendBanner.tsx`).",
-    "sources": [],
-    "proof": "module-test",
-    "state": "open",
-    "cites": ["LP-270", "LP-267"]
   }
 ]

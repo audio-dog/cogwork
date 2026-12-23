@@ -145,9 +145,6 @@
       { "row": "PO-41", "feature": "TC-08" },
       { "row": "LP-224", "feature": "TL-1" },
       { "row": "AS-6001", "feature": "TC-02" },
-      { "row": "AS-6007", "feature": "CO-03" },
-      { "row": "AS-6007", "feature": "AQ-04" },
-      { "row": "AS-6007", "feature": "AQ-06" },
       { "row": "AS-6002", "feature": "CO-10" },
       { "row": "AS-6002", "feature": "ST-04" }
     ]

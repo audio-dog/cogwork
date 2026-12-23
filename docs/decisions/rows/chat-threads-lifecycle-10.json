@@ -15,11 +15,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A closed folder has a thread that waits for the answer to a question and a thread that failed. Its header shows a dot in the warning colour.",
+    "words": "A closed folder has one thread that waits for the answer to a question that blocks the turn, and one thread that failed. Its header shows a dot in the warning colour.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-14",
-    "cites": ["LP-41"]
+    "cites": ["LP-41", "AS-6104"]
   },
   {
     "id": "TH-14.23",
