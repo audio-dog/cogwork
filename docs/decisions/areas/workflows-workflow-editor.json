@@ -77,10 +77,6 @@
       { "row": "LP-157", "reason": "Replaced by WR-D2: AU-06 lists it." },
       { "row": "LP-158", "reason": "Replaced by WR-D2: no list of all Runs on a page." },
       { "row": "LP-159", "reason": "Replaced by WR-D7: the thread of a Run opens in the main view." },
-      {
-        "row": "LP-160",
-        "reason": "It only names the catalog of the editor, and each row of that catalog is placed."
-      },
       { "row": "LP-161", "reason": "Replaced by WE-D5: no Attention list." },
       { "row": "LP-D1", "reason": "Replaced by WE-D5 and WE-D8." },
       { "row": "CM-A3", "reason": "Replaced by WR-D8: AU-06 has the thread of a Run in the list." },
@@ -115,10 +111,6 @@
         "reason": "Not AU-05: the row is about the removal of the conversation of a Run after 30 days, which AU-22 builds."
       },
       {
-        "row": "AS-7501",
-        "reason": "Not AU-05: AS-7020 has the lower number, decides the same point, and is in the feature."
-      },
-      {
         "row": "WR-83",
         "reason": "Not AU-05: the row is about the heading of the list at a narrow width and the open row of the list. AU-06 builds the two, with AU-06.163 and AU-06.168."
       },
@@ -134,8 +126,6 @@
     "toOthers": [
       { "row": "MA-Q1", "feature": "AU-06" },
       { "row": "MA-Q18", "feature": "ST-01" },
-      { "row": "MA-Q17", "feature": "ST-32" },
-      { "row": "MA-Q17", "feature": "ST-31" },
       { "row": "FS-A8", "feature": "AU-06" },
       { "row": "LP-Q2", "feature": "AU-06" },
       { "row": "WE-3", "feature": "AU-06" },
@@ -183,11 +173,8 @@
       { "row": "WR-64", "feature": "AU-06" },
       { "row": "AS-7002", "feature": "AU-08" },
       { "row": "AS-7003", "feature": "AU-08" },
-      { "row": "AS-7007", "feature": "ST-01" },
       { "row": "AS-7007", "feature": "AU-22" },
-      { "row": "AS-7007", "feature": "ST-31" },
       { "row": "AS-7008", "feature": "AU-06" },
-      { "row": "AS-7008", "feature": "ST-01" },
       { "row": "AS-7009", "feature": "AU-14" },
       { "row": "AS-7009", "feature": "AU-08" },
       { "row": "AS-7010", "feature": "AU-06" },
