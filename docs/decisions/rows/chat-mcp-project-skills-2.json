@@ -230,11 +230,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a thread started a second thread with the Tool `thread-start` and waits for it. The agent of the second thread calls the Tool `result` with a value. The result of the call of `thread-start` in the timeline of the first thread has the value.",
+    "words": "The agent of a thread started a second thread with the Tool `thread-start` and ended its turn. The agent of the second thread calls the Tool `result` with the value \"3 tests failed\" and ends its turn. A new turn starts in the first thread with no act of a person, and the fake Harness gets \"3 tests failed\" with it.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-04",
-    "cites": ["AM-08"]
+    "cites": ["AM-08", "TO-60", "AS-7314"]
   },
   {
     "id": "MS-04.10",
