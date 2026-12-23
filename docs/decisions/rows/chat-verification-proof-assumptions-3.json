@@ -7,7 +7,7 @@
     "words": "Lines of the GitHub Triggers need events that no verb makes: a person with or without write access opens an issue, adds a label or writes a comment, a bot reports a finding, an issue has an assignee or a blocker, a pull request gets a commit, a review comment or a conflict, or is above a different one in a stack. No row gives the fake GitHub a second account. The spec assumes these verbs. `github.person({ login, permission, type })` adds an account: `permission` is `write` or `read`, and `type` is `User` or `Bot`. The account of the instance has the permission `write`. Each verb that a person can cause takes `by`, a login, and the default is the account of the instance. The verbs are `openIssue({ title, labels, assignees, blockedBy, by })`, `closeIssue(number)`, `addLabel(number, label, { by })`, `assign(number, login)`, `reviewComment(number, { body, by })`, `pushCommit(number, { by })` and `makeConflict(number)`, which commits a change of the same lines to the base. `openPullRequest` also takes `by`, `closes` (an issue) and `below` (the pull request under it in the stack). `comment` of FG-04 takes an account of `person` as its author. The fake answers the reads of the adapter from this data: the permission of an account, the person who added a label (MA-514), the blockers, the assignees, the review comments, the merge state and the stack. FG-05 stays for each other verb. The other choice: FG-05 with no change, so each ticket adds the verb that it needs first.",
     "reason": "SP-08, WM-30 and MA-514 make the start of a Run depend on the person who caused the event, and the Triggers of WM-32 are these events. Today the fake gives the permission `write` to each account, and no blocker, no review comment and no stack (read in source, `fake-github.mjs`). One set of verbs gives the tickets of the Triggers one blocker.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -18,7 +18,7 @@
     "words": "A replay does not wait for the times, so a state between the end of a turn and the next event of background work is too short to see (FK-02). A line needs that state: a person snoozes a thread whose turn ended, and then a Subagent in its background asks for an approval. A `mark` entry gives the hold (FK-03, HT-501), and no row says that the Recording of HT-4-07 or HT-5-02 has one. The spec assumes a hold with no `mark` entry: with the value `after-turn` for `hold` of AS-2309, the fake sends the end of the turn and stops before the next entry. The thread then has its background work and no turn. `cogwork.releaseTurn()` lets the fake continue. The Recording does not change. The other choice: each such case gets a `mark` entry with a new live run.",
     "reason": "The fake knows the end of the turn, because it plays the part of the turn for each turn (AS-2306). A place that the fake finds by itself needs no model call.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -29,7 +29,7 @@
     "words": "RM-10a says that a thread continues when the person closes the window, and AS-2318 only quits the app. The spec assumes `cogwork.closeWindow()`, which closes the window as its close button does, and `cogwork.openWindow()`, which shows the window as a click on the icon of the app does. The setting that keeps the app open after a close is on for these calls. Between the two calls the app, the daemon and the Harness process run, and a Scenario can release a turn (AS-2309), move the clock (AS-2305) and read a notification (AS-2321). The other choice: a line about a closed window gets a test of the main process, and no Scenario.",
     "reason": "The app hides its window at a close when `closeToHide` is on, and quits when it is off. It shows the window at the event `activate` (read in source, `main/window.ts`, `main/index.ts`). Not ran.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -40,7 +40,7 @@
     "words": "A line names a state in the window, and the Recording of a case gives it (AS-2306). No row says which case gives which state. The spec assumes this list. A reply, and the end of the turn: HT-1-02. An approval request, and its answers: HT-4-01, HT-4-02, HT-4-03. A question of the agent: HT-4-04, HT-4-05. A plan that waits for the person: HT-12-01. A call of a Cogwork Tool: HT-8-01, HT-8-05. A mark on background work: HT-5-07. Background work after the end of the turn: HT-5-01. A Subagent in the turn, or after it: HT-5-15, HT-5-02. An approval request of a Subagent: HT-4-07, HT-4-09. A Stop, and a steer: HT-3-05, HT-2-01. A stop at a usage limit: HT-10-08, with the messages of MA-112 and MA-113. A turn that fails, because of the sign-in: HT-10-15. A turn that fails, because the process ended: HT-6-05. A state that is not in the list follows AS-2311. The other choice: each ticket finds its case in the Harness test set.",
     "reason": "Each case is the one whose words have the state (HT-102, HT-201, HT-305, HT-401 to HT-405, HT-407, HT-409, HT-501, HT-502, HT-507, HT-515, HT-605, HT-801, HT-805, HT-1008, HT-1015, HT-1201). Some of them have no Recording for a Harness yet: the ticket makes it (MA-102).",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -51,7 +51,20 @@
     "words": "Lines start from a file, a folder or a Git state on the disk, and some end in one. No row says how a Scenario makes or reads it. The spec assumes that a Scenario does this with Node, because it is a program on the machine of the instance: it writes, changes and deletes a file or a folder in a Project folder, a worktree folder or the Data folder, and it reads each file there. It opens no database of the app. `cogwork.git(folder, ...args)` runs Git with the home folder of the instance, so a push goes to the fake remote (FG-03) and Git reads no settings of the person. The other choice: the fixture has one verb for each state.",
     "reason": "A person changes these files in the same way, with an editor and with Git. The fake GitHub runs Git with that home folder today, and a Scenario cannot call it (read in source, `fake-github.mjs`).",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2330",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "No row says how an ability of a Scenario is proved (AS-2301 to AS-2329: the data at the start, the clock, a turn that the Scenario controls, the fake GitHub, the window). The spec assumes that a test of the module `packages/scenarios` proves each one. The test starts an instance, uses the ability, and reads the result from the daemon, from the files of the instance, or from the window of the app as it is on the base commit. It uses no screen that a later ticket builds, so the ticket of an ability has no blocker among the tickets of the features. It adds no Scenario file: the CI step that proves each new Scenario runs the Scenario on the base commit with the fixture of the head, so a Scenario that needs no change of the app passes on the two sides, and the step fails it as not proven. The other choice: each ability has a Scenario of its own, and the CI step leaves out the Scenarios of the abilities.",
+    "reason": "Two agents that read the tickets of two abilities as the builder found the same two faults: the Scenario of the ability needed the thread list and the timeline, which the tickets of the features build after it, and the pull request could not pass the CI step `scenarios:prove` (read in source: `packages/scenarios/src/prove.mjs` takes the Scenario and the fixture from the head on the two sides).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": {
+      "none": "an open assumption on how the abilities of a Scenario are proved: the tickets of the abilities follow it"
+    },
     "state": "open"
   }
 ]

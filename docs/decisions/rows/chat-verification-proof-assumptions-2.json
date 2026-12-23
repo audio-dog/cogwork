@@ -7,7 +7,7 @@
     "words": "A Harness writes the title of a thread, the name of a branch and the text of a commit (MO-11a). Cogwork sends these requests by itself, so they can come before or after a turn. The spec assumes that such a request takes no entry of the queue of AS-2306. The fake answers it with the text that the Scenario set with `cogwork.generatedText({ title })`, and with a fixed text when the Scenario set none. The log of AS-2312 holds the request. The other choice: these requests take entries from the same queue.",
     "reason": "With one queue, the order of the entries depends on the moment of a request that the Scenario does not start.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -18,7 +18,7 @@
     "words": "MA-1313 says that the fake answers the version and the check of the account by itself, with a version that Cogwork supports and an account that is signed in, and that a Scenario can change the two values. Lines also start from a Harness that is not installed, has a given list of models with their effort levels, or has a given usage. The spec assumes that `cogwork.harnessState({ harness, installed, version, signedIn, models, usage })` writes a file that each fake reads for each check, so a state can change while the app runs. With `installed: false`, the fake is not in `PATH`. The default is a supported version, signed in, with no usage limit. Cursor has no program to ask: its check is two HTTP calls to `api2.cursor.sh` (HA-13, MA-314), and the proxy refuses a host with no fake (FG-02). So the proxy of the instance gets a handler for that host, as FG-01 has for GitHub. It answers the two calls from the same file: the usage, or the HTTP 401 of MA-104 when `signedIn` is false. The fixture writes a key for Cursor into the Credential store of the instance (HA-09), and the replay module gives the models. `installed` and `version` do nothing for Cursor. The other choice: one Recording for each state.",
     "reason": "RC-08 and MA-113 say in which messages the models and the usage of Claude Code and Codex are. The pages of the Harnesses, the model picker and the Usage page need these states. With no answer for `api2.cursor.sh`, the check of Cursor fails in each Scenario. Not ran: a handler for that host.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -29,7 +29,7 @@
     "words": "FG-04 lists the verbs of the fake GitHub, and FG-05 says that the Scenario that first needs a verb adds it. No verb merges or closes a pull request. The spec assumes `github.mergePullRequest(number)` and `github.closePullRequest(number)`. The merge makes a real merge commit on the base branch of the fake remote, and sets the pull request to closed and merged at the time of the instance. The close sets it to closed and not merged. Cogwork sees the change with its own next read, and the Scenario moves the clock (AS-2305) for that read. A merge that Cogwork or its agent sends through the GitHub API has the same result. The verbs for people, issues, comments, commits and a conflict are in AS-2325. A review, a check that passes and an error answer of GitHub are more verbs, and FG-05 applies to them. The other choice: the Scenario changes the pull request in the data of the app.",
     "reason": "FG-01: the app runs its real GitHub adapter. Today `merged` is always `false` (read in source, `fake-github.mjs`).",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -40,7 +40,7 @@
     "words": "The fake GitHub holds one repository, `acme/example`. Lines need a Project with many Repositories, and two Projects with a pull request each. The spec assumes that `github.repository(name)` adds the repository `acme/<name>` with its own remote and its own clone, and that each verb takes a repository, with `acme/example` as the default. `github.openPullRequest` also takes a branch that is in the remote, so the branch of a thread with a worktree folder can have a pull request. The other choice: one fake GitHub for each repository.",
     "reason": "The `insteadOf` rule of FG-03 covers each repository of the fake folder already. PJ-05 is In, and TH-19 has lines with two Projects.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -51,7 +51,7 @@
     "words": "FG-05 says that Linear has no fake, and IS-04 (Linear) is In. The spec assumes that a provider other than GitHub gets a fake in the same way as FG-01: a handler for its host in the proxy of the instance, with the verbs that the lines need. The ticket that builds the provider makes the fake. Until then the proxy refuses the host (FG-02). The other choice: an adapter at the Issue tracker port of the engine.",
     "reason": "FG-01 gives the reason for GitHub, and it holds for each host.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -62,7 +62,7 @@
     "words": "Lines start the app again on the same Data folder, and today an instance starts one time. The spec assumes `cogwork.quit()`, which closes the app as a person does and waits for its end, and `cogwork.start()`, which starts it with the same folders, the same clock and the same fakes. `cogwork.restart()` does the two. `cogwork.window` is then the new window. Between the two calls a Scenario can change a file, remove a folder or move the clock. A Scenario does not quit during the start of the app (MA-1114). AS-2327 closes only the window. The other choice: a reload of the window.",
     "reason": "A reload does not read the files of the main process and of the daemon again.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -73,7 +73,7 @@
     "words": "SS-60 asks for a Scenario in which the daemon stops during a turn, and TC-09 needs a restart of the daemon. The spec assumes `cogwork.stopDaemon(signal)`, which sends SIGTERM or SIGKILL to the daemon process of the instance and waits for its end. The desktop app then starts the daemon again by itself, as it does today for 3 stops at most. The window stays open. With a hold (AS-2309), the stop comes at a known place of the turn. The other choice: only a restart of the app (AS-2318).",
     "reason": "The engine supervisor of the desktop app has this restart (read in source, `engine-supervisor.ts`). A restart of the app does not show that an open window gets the rest of a reply.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -84,7 +84,7 @@
     "words": "The desktop app has one window, and a Scenario cannot open a second one. The spec assumes that no line starts from a second window. A line about a change that comes from a different place, such as the CLI, an agent or a second client, uses the client of AS-2301 while the window is open. The other choice: the fixture starts a second window on the same daemon.",
     "reason": "The app takes a single-instance lock on its Data folder and shows its one window again at a second start (read in source, `main/index.ts`). No feature gives a second window.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -97,7 +97,7 @@
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/scripts/scenarios/start-app.ts"
     ],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -108,7 +108,7 @@
     "words": "MA-622 asks for each chat screen in dark mode and in a narrow window, and lines name a window size. CI runs on Linux, and a line can name a time (\"10:51 AM\") or a key of macOS. The spec assumes that each Scenario has fixed values, so two pictures of one state agree on each machine. From UP-14 come the light colour scheme, reduced motion, the time zone UTC, and macOS as the platform that the window reads. The fixture adds one window size, and the locale `en-US` for the window and for the daemon. MA-627 leaves the locale open; with a fixed one, a line can check the exact form of a time. A Scenario presses `Meta` for the modifier key, not `ControlOrMeta`. The options `windowSize` and `colorScheme` of the test change these two values before the first step, and `cogwork.resizeWindow({ width, height })` changes the size later. No option changes the locale, the time zone or the platform. The other choice: the size, the colour scheme, the locale and the platform of the machine.",
     "reason": "UP-14 gives the values for the prototype Scenarios, and says that the Scenario of a built screen needs the same ones for a picture compare (DC-15). `prototype-states.mjs` sets the platform of the window today, and `instance.mjs` sets the time zone for each Scenario (read in source). AS-417 has the test for a different locale. Not ran: the locale.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -119,7 +119,7 @@
     "words": "A journey is one Scenario file that runs on the Fake Harness CLI in CI and on a real Harness in a live run (DC-10). The spec assumes that in a live run each part that controls the fake does nothing: the Recording, the values, the hold, the generated text and the state of the Harness, as `cogwork.scriptTurn` does today. The data of AS-2301 to AS-2303, the fake GitHub, the restart and the calls of the system work as in CI. A journey does not move the clock, and it checks nothing that needs a hold or the log of AS-2312. The other choice: a journey has two files.",
     "reason": "`packages/scenarios/AGENTS.md` has the rules for a journey on a real model. A real Harness and its sign-in use the real time.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -130,7 +130,7 @@
     "words": "MV-05 makes the module that the Cursor program loads a launch input, and MA-131 leaves open how a Scenario gives it. The spec assumes an environment variable, `COGWORK_CURSOR_SDK_MODULE`, with the path of the module. The fixture sets it for the desktop app, the desktop app gives it to the daemon with its environment, and the Cursor adapter puts it into the launch input. With no value, the module is `@cursor/sdk`. The other choice: a key in a Settings file.",
     "reason": "`COGWORK_NODE` and `COGWORK_ENGINE_ENTRY` go to the desktop app in the same way (read in source). A setting is for a person, and it shows in Settings. Not ran.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   }
 ]

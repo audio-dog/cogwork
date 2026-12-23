@@ -9,7 +9,7 @@
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/scripts/scenarios/t3.ts"
     ],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -20,7 +20,7 @@
     "words": "Lines start from a thread that is old, settled, snoozed, archived, pinned or unread. The spec assumes that a Scenario makes each state with the act that causes it, through the client of AS-2301, and makes an age with the clock of AS-2305. For a thread with no activity for 8 days, it makes the thread, moves the clock 8 days, and then makes the newer threads. When a rule of the app changes a thread in that time, the Scenario turns the rule off before the move, or it does the act after the move. The fixture writes no time into a database. The other choice: the fixture takes a date for each thread and writes it into the database.",
     "reason": "It follows AS-2301. The rule that the line proves, such as the automatic settlement, then reads times that the app wrote.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -31,7 +31,7 @@
     "words": "Lines start from a Settings file, a keybindings file or a Project file with a given text, also a text that does not parse (SET-02, SF-02, PF-01). The spec assumes that a Scenario writes these files as text. An option of the test, `dataFiles`, holds the files that the fixture writes into the Data folder before the app starts. While the app runs, the Scenario writes them below `cogwork.dataFolder` or in the Project folder, as a person does with an editor. The other choice: the Scenario sets each value on a page of Settings.",
     "reason": "The files are an interface of the app for a person. A value that is not valid and a key that Cogwork does not know cannot come from a page.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -42,7 +42,7 @@
     "words": "Lines of the thread surfaces start from the thread of a Run that works, waits, or ended as failed or as not done. A Trigger starts a Run, or a person starts it by hand with \"Run now\" (WM-35). The spec assumes that the fixture makes such a thread with the real parts: one small Workflow document of the fixture, the command of \"Run now\" for the Work item that the Scenario gives, sent through the client of AS-2301, and a turn of the Fake Harness CLI whose end the Scenario gives (FG-06, AS-2306). `cogwork.run({ item, end })` does these steps and gives the ID of the thread. The item is an issue or a pull request of the fake GitHub, and no event of the fake GitHub is necessary. A line about a Trigger does not use `cogwork.run`: it causes the event with the verbs of FG-04, AS-2315 and AS-2325. The ticket that builds \"Run now\" adds this part to the fixture, so it blocks each ticket with such a line. The other choice: the fixture writes the record of a Run into the Control store.",
     "reason": "It follows AS-2301 and WM-35. A start by hand needs no match of a Trigger, so a line about a thread does not depend on the Triggers.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -53,7 +53,7 @@
     "words": "Lines move the time: a snooze ends after 61 minutes, a thread has no activity for 8 days. The clock of UP-14 is only in the window, and it does not move the daemon. The spec assumes one clock for the instance. A file in the instance folder holds the difference from the real time. `COGWORK_NODE` names a wrapper that starts the daemon with a preload script of `packages/scenarios`. The script replaces `Date` and the timers of Node with the time of the file, and it ends each timer that is due after a move, one time. It does not reach a Harness process. The window gets the same time from the clock of Playwright. The fake GitHub and the Fake Harness CLI read the same file. The option `startTime` sets the time at the start, for example a Monday at 9:51, in UTC. `cogwork.moveClock({ minutes: 61 })` moves the daemon and then the window, only forward. The main process of the desktop app keeps the real time. The other choice: a setting of the daemon that moves its clock.",
     "reason": "FG-01 keeps each fake at the edge, so the built app has no code for a test. The desktop app reads `COGWORK_NODE` already (read in source, `main/index.ts`). Ran on 2026-12-22 with a small preload script and `tsx`, which starts the daemon of an app that is not packaged: a sleep of Effect of 60 minutes ended when the file moved 61 minutes. Not ran: the real daemon, and the clock of Playwright together with it.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -66,7 +66,7 @@
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/scripts/scenarios/t3.ts"
     ],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -88,7 +88,7 @@
     "words": "MV-07 says that a value of a Scenario goes only into an `in` entry of a Recording. A call of a Cogwork Tool is a `call` entry (TS-17, EP-01), and a line gives its input, for example `thread-send` to a thread that the Scenario made. The spec assumes that a Scenario gives values for `in` entries and for `call` entries: the text of a reply, the command of an approval request, a question with its options, the text of a plan, the title of a Subagent, the reset time of a usage limit, the name and the input of a Tool. The fake puts them into its copy of the Recording, and never into an `out` entry. When Cogwork sends such a value back, for example the command in the answer to an approval request, the fake does not compare that field (AS-2307). It sends the Tool call to the real Tool endpoint, so the Tool runs. When a Scenario gives the input of a Tool, the fake does not compare the answer of the Tool. The other choice: one Recording for each text and each input.",
     "reason": "A `call` entry goes from the Harness to Cogwork, as an `in` entry does, so the reason of MV-07 holds for it. On Cursor the call is an `in` entry with an answer in an `out` entry (FK-15), so the rule for the answer is necessary.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -101,7 +101,7 @@
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/provider-testing/src/replayGate.ts"
     ],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -112,7 +112,7 @@
     "words": "A replay does not do the action, and the fake makes no file (FK-20). Lines need a turn that changes files: the turn diff, the counts of lines, the panel that opens after the turn. The spec assumes that the fixture changes the files: `cogwork.nextTurn({ files })` holds the turn before its end, writes the files into the working folder of the thread, and releases the turn. Cogwork then takes its checkpoint of real files. The other choice: the fake writes the files.",
     "reason": "The fake stays a strict replay with no action of its own (FK-20, MA-125).",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   },
   {
@@ -134,7 +134,7 @@
     "words": "Lines check what the Harness gets: the text with the first message of a side chat, the model of a request for a title, the result of a Tool call. No row gives a Scenario a way to read it. The spec assumes that the fake writes a log in the instance folder: the launch arguments, each message from Cogwork, each Tool call with its result, and the signal that ended the process, with the working folder of the process. `cogwork.harnessLog()` gives the entries. A Scenario that fails attaches the log. The other choice: a Scenario checks only the window, and these lines become cases of the Harness test set.",
     "reason": "The fake GitHub has the same part: `comments` reads what Cogwork wrote (FG-04). A side chat and a title are behaviours of the app, and a case drives only the adapter.",
     "sources": [],
-    "proof": "scenario",
+    "proof": "module-test",
     "state": "open"
   }
 ]
