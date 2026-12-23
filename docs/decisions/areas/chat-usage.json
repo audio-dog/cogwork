@@ -90,7 +90,7 @@
       },
       {
         "row": "HA-23",
-        "reason": "The fallback model of a new thread. PJ-17 and TH-01 list it."
+        "reason": "Not US-05: the fallback model of a new thread and its banner \"Use (default model)\". PJ-17 and TH-01 list it. US-05 shows limits and selects no model."
       },
       {
         "row": "HA-25",
@@ -143,6 +143,38 @@
       {
         "row": "WM-22",
         "reason": "The two classes of a Diagnostic of a Workflow. AU-01, AU-04 and AU-07a list it."
+      },
+      {
+        "row": "SP-HA-32",
+        "reason": "Not US-04: the usage line in the list of the page Harnesses. PS-01 lists it."
+      },
+      {
+        "row": "SP-HA-73",
+        "reason": "Not US-04: the row \"Usage\" of the account editor with one group of models. PS-01 lists it."
+      },
+      {
+        "row": "SP-HA-74",
+        "reason": "Not US-04: the row \"Usage\" of the account editor with more than one group of models. PS-01 lists it."
+      },
+      {
+        "row": "SP-HA-76",
+        "reason": "Not US-04: the form of the reset time in the usage line. The bars of US-04 have the form of t3code. PS-01 lists it."
+      },
+      {
+        "row": "SP-HA-248",
+        "reason": "Not US-04: the time at which the usage line of the page Harnesses goes. US-04 lists HA-19 and HA-20 for the state. PS-01 lists it."
+      },
+      {
+        "row": "SP-HA-249",
+        "reason": "Not US-04: the names of the model groups on the page Harnesses. The bars of US-04 have the labels of the windows. PS-01 lists it."
+      },
+      {
+        "row": "SP-HA-290",
+        "reason": "Not US-04: the catalog decision that adds the usage line and the row \"Usage\" to the page Harnesses. PS-01 lists it."
+      },
+      {
+        "row": "CM-14",
+        "reason": "Not US-01: the Run record, whose tokens are a sum of turn rows. AU-05 and AU-22 list it. SS-33 gives the page Usage its rule for the turns of a Run."
       }
     ],
     "toOthers": [
@@ -273,6 +305,14 @@
       {
         "row": "MA-207",
         "feature": "MO-10"
+      },
+      {
+        "row": "AS-6803",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "AS-6803",
+        "feature": "TC-14"
       }
     ]
   }
