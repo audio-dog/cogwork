@@ -76,11 +76,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread waits for the answer to a question. A person clicks \"Settle\" on its card, and the card stays in the open list.",
+    "words": "A thread waits for the answer to a question that blocks the turn. A person clicks \"Settle\" on its card, and the card stays in the open list.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-15",
-    "cites": ["WR-47", "WR-Q6"]
+    "cites": ["WR-47", "WR-Q6", "AS-6104"]
   },
   {
     "id": "TH-15.21",

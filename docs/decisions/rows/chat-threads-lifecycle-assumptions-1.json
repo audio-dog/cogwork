@@ -173,7 +173,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "The description of TH-11 has a notice after the discard of a draft, LP-91 names only the notices of Settle, Snooze, Unpin and Archive, and the sidebar of the prototype has no row for a draft. The spec assumes that the thread list has a row above the cards for each new thread with text that a person did not send, that the row has the button \"Discard draft\", and that a discard shows \"Discarded,\" and \"Undo\". The other choice: the thread list has no row for a draft, and no control discards one.",
+    "words": "The description of TH-11 has a notice after the discard of a draft, LP-91 names only the notices of Settle, Snooze, Unpin and Archive, and the sidebar of the prototype has no row for a draft. The spec assumes that the thread list has a row above the cards for each new thread with text or an attachment that a person did not send, that the row has the button \"Discard draft\", and that a discard shows \"Discarded,\" and \"Undo\". The other choice: the thread list has no row for a draft, and no control discards one.",
     "reason": "The descriptions of TH-11 and of CO-20, which are In. t3code has this row, this button and this notice.",
     "sources": [],
     "proof": "scenario",
