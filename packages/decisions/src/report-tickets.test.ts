@@ -5,19 +5,21 @@ import {
   emptyNameAssumption,
   labelItem,
   nameDecision,
+  pinFeature,
+  renameFeature,
   rowsWith,
 } from "./report-fixtures.ts";
-import { type Evidence, reportTickets, type Ticket } from "./report.ts";
+import { type Evidence, printedBodyOf, reportTickets } from "./report.ts";
 
 const complete = completeEvidence();
 
-const withChange = (evidence: Evidence, change: Partial<Evidence>): Evidence => ({ ...evidence, ...change });
+const withChange = (evidence: Evidence, change: Partial<Evidence>) => ({ ...evidence, ...change });
 
 describe("the cover of the tickets", () => {
-  const draft = (body: string): Ticket => ({
+  const draft = (body: string, open = true) => ({
     number: 1,
     draft: "docs/spec/chat/tickets/rename.md",
-    open: true,
+    open,
     body,
     mergedPullRequests: [],
   });
@@ -37,6 +39,30 @@ describe("the cover of the tickets", () => {
       "JO-01",
     ]);
     expect(subjectsOf(withDrafts("Serves: TH-27, AU-03, JO-01\n"), "ticket")).toEqual([]);
+  });
+
+  it("asks no ticket for a row with no proof that only a Later feature lists", () => {
+    const laterOnly = completeEvidence(
+      rowsWith(
+        { ...renameFeature, bears: renameFeature.bears.filter((id) => id !== labelItem.id) },
+        { ...pinFeature, bears: [labelItem.id] },
+      ),
+    );
+    const noTicket = withChange(laterOnly, { tickets: [draft("Serves: AU-03\n")] });
+
+    expect(subjectsOf(noTicket, "ticket")).not.toContain("LP-45");
+    expect(subjectsOf(noTicket, "ticket")).toContain("LP-44");
+  });
+
+  it("does not point to a ticket that was closed with no merged pull request", () => {
+    const dropped = { number: 20, open: false, body: "Serves: TH-27.1\n", mergedPullRequests: [] };
+    const live = { number: 21, open: true, body: "Serves: TH-27\n", mergedPullRequests: [] };
+    const printed = printedBodyOf(complete.index, [dropped, live])(live);
+
+    expect(printed).toContain("**TH-27.1** (acceptance line");
+    expect(printedBodyOf(complete.index, [{ ...dropped, open: true }, live])(live)).toContain(
+      "In #20: TH-27.1",
+    );
   });
 
   it("asks no ticket for a feature that is not In, a rule, a rejected assumption, or a row that a row replaced", () => {
@@ -67,24 +93,40 @@ describe("the cover of the tickets", () => {
   });
 
   const draftPath = "docs/spec/chat/tickets/rename.md";
+  const serves = "Serves: TH-27, AU-03, JO-01\n";
 
   it.each([
-    { name: "a blocker with no `Gives:` text", blockers: "- 04: The thread list", subjects: [draftPath] },
+    { name: "a blocker with no `Gives:` text", blockers: "**Blocked by:**\n\n- 04: The thread list" },
+    { name: "a heading in a different form", blockers: "## Blocked By:\n\n1. #12" },
+    { name: "blockers on the line of the label", blockers: "**Blocked by:** #12, #13" },
     {
-      name: "a heading and a blocker with no text",
-      blockers: "- #12",
-      heading: "## Blocked by",
-      subjects: [draftPath],
+      name: "a second blocker after an empty line",
+      blockers: "**Blocked by:**\n\n- 03: The list. Gives: the rows.\n\n- 04: The menu",
     },
-    {
-      name: "a blocker that says what it gives",
-      blockers: "- 04: The thread list. Gives: the rows of the list.",
-      subjects: [],
-    },
-    { name: "no blocker", blockers: "- None (can start immediately)", subjects: [] },
-  ])("shows $name", ({ blockers, heading = "**Blocked by:**", subjects }) => {
-    const body = `${heading}\n\n${blockers}\n\nServes: TH-27, AU-03, JO-01\n`;
+    { name: "a body with no list", blockers: "Build the rename." },
+    { name: "a list with no item", blockers: "**Blocked by:**\n" },
+  ])("shows $name", ({ blockers }) => {
+    expect(subjectsOf(withDrafts(`${blockers}\n\n${serves}`), "ticket-blocker")).toEqual([draftPath]);
+  });
 
-    expect(subjectsOf(withDrafts(body), "ticket-blocker")).toEqual(subjects);
+  it.each([
+    { name: "one line", blockers: "- 04: The thread list. Gives: the rows of the list." },
+    { name: "the text on the next line", blockers: "- 04: The thread list.\n  Gives: the rows of the list." },
+    {
+      name: "the text in a list below the blocker",
+      blockers: "- 04: The thread list.\n  - **Gives:** the rows.",
+    },
+    { name: "line ends of Windows", blockers: "- 04: The thread list.\r\n  Gives: the rows.\r\n- None" },
+    { name: "no blocker", blockers: "- none (can start immediately)" },
+  ])("accepts a blocker that says what it gives: $name", ({ blockers }) => {
+    const body = `**Blocked by:**\n\n${blockers}\n\n${serves}`;
+
+    expect(subjectsOf(withDrafts(body), "ticket-blocker")).toEqual([]);
+  });
+
+  it("does not ask a closed ticket for its blockers", () => {
+    const closed = withChange(complete, { tickets: [draft(serves, false)] });
+
+    expect(subjectsOf(closed, "ticket-blocker")).toEqual([]);
   });
 });

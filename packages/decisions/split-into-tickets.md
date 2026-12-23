@@ -24,7 +24,7 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   - the proof that the ticket owes, by kind, with the picture compares. Do not write a list of proof
     by hand;
   - "Also of <IDs>" after a row or a file that a feature of a different ticket has also, and the list
-    of those features. The builder builds from such a row only the part that is about its own feature;
+    of those features;
   - each rule that no feature lists. A rule for a part of the build (the patches, one package) is in
     the `bears` of the features that it is about, and `print` writes it only into their tickets.
 - **A blocker says what it gives.** The body has a list "Blocked by", also when the edges are native.
@@ -48,7 +48,7 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   names its ID in the `Serves:` line.
 - **A ticket fits in an issue.** The body with its printed part has 65,536 characters at most. Split a
   feature that is larger: one ticket names a part of its acceptance lines and the rows that they cite,
-  and the ticket that builds the last part names the feature. `print` writes into the last ticket only
+  and the last one names the feature (see "Each build ticket has a `Serves:` line"). `print` writes into the last ticket only
   what no other ticket names, and a line with the ticket for the rest.
 - **A ticket for a screen starts from a prototype component (DC-16).** The planning notes name the
   component under `apps/desktop/src/renderer/src/` that the ticket starts from, and the parts of
@@ -76,7 +76,8 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
    touch sets, the estimates and `check-tickets.mjs` are the skill's.
 2. **Check the cover of the drafts.** Run `pnpm decisions print --drafts <folder>`, then
    `pnpm decisions report --drafts <folder> --spec <spec>`, or
-   `pnpm decisions area <slug> --stage tickets --drafts <folder>` for one area. Done when the report
+   `pnpm decisions area <slug> --stage tickets --drafts <folder>` for one area.
+   `pnpm decisions areas --drafts <folder>` shows the stage at which each area stops. Done when the report
    shows no finding in these groups:
    - "In a spec, and in no build ticket";
    - "A build ticket names no ID, or an ID that no row has";
@@ -97,7 +98,7 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
    notes. Label each ticket `ready-for-agent`.
 6. **Run `pnpm decisions print`** after publishing, so each ticket body has its view. Then run
    `pnpm decisions report` (not `--spec`: that mode reads no ticket, and not the exit code: the exit
-   code is 0 only when the whole rework is built). It shows no finding in the five groups of step 2.
+   code is 0 only when the whole rework is built).
 
 Done when step 6 shows no finding in the five groups, each ticket is published as a sub-issue of the
 spec ticket, and each blocking edge is native.

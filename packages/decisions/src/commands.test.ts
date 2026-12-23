@@ -63,7 +63,11 @@ const rowFilePath = "docs/decisions/rows/threads.json";
 
 const areaFilePath = "docs/decisions/areas/threads.json";
 
-const makeCheckout = Effect.fn("makeCheckout")(function* (rowFile: string, areaFile = "[]") {
+const makeCheckout = Effect.fn("makeCheckout")(function* (
+  rowFile: string,
+  areaFile = "[]",
+  more: ReadonlyArray<{ readonly file: string; readonly text: string }> = [],
+) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-decisions-" });
@@ -72,6 +76,7 @@ const makeCheckout = Effect.fn("makeCheckout")(function* (rowFile: string, areaF
     { file: areaFilePath, text: areaFile },
     { file: chatSpecPath, text: chatSpecTemplate },
     { file: "docs/spec/workflows/automation.md", text: workflowsSpecTemplate },
+    ...more,
   ];
   yield* Effect.forEach(
     files,
@@ -134,6 +139,24 @@ describe("the commands", () => {
       assert.strictEqual(yield* read(chatSpecPath), printed);
       assert.deepStrictEqual(written, [10]);
       assert.include(tickets.find(({ number }) => number === 10)?.body, "**CM-12** (decision");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("print with a folder of drafts writes the drafts, and nothing on GitHub", () =>
+    Effect.gen(function* () {
+      const draft = {
+        file: "drafts/01-rename.md",
+        text: "**Blocked by:** None\n\nServes: TH-27, AU-03, JO-01\n",
+      };
+      const { root, read } = yield* makeCheckout(yield* encodeRowFile(rows), "[]", [draft]);
+      const state = yield* FakeGitHubState;
+      const drafts = Option.some("drafts");
+
+      yield* print(root, drafts);
+      yield* report(root, { ...chatScope, drafts });
+
+      assert.include(yield* read(draft.file), "**TH-27.1** (acceptance line");
+      assert.deepStrictEqual((yield* Ref.get(state)).written, []);
     }).pipe(Effect.provide(testLayer)),
   );
 

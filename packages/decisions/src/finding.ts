@@ -14,7 +14,7 @@ const groups = [
   },
   {
     group: "prototype-line",
-    title: "No acceptance line cites the row: a prototype row of behaviour or state, or a reference row",
+    title: "No acceptance line cites the row: a prototype row of behaviour or state",
   },
   {
     group: "prototype-picture",
@@ -26,7 +26,7 @@ const groups = [
     title: "Each feature of the journey is merged, and a Harness has no live run that passed",
   },
   { group: "view", title: "A printed view does not agree with its rows" },
-  { group: "plan", title: "The areas do not split the features, the rows, the IDs or the reference files" },
+  { group: "plan", title: "The areas do not split the features, the rows or the IDs" },
   { group: "area-row", title: "The area does not place a row that is its work" },
   {
     group: "feature-line",

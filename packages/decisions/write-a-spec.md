@@ -38,7 +38,7 @@ maintainer approves them there ([split-into-tickets.md](split-into-tickets.md)).
 ## Where a row goes
 
 - **The rows that a feature must list.** The `unlisted` flag reports each row of the kinds `decision`,
-  `inference`, `finding`, `prototype-item`, `reference-item` and `assumption` that no feature has in `bears`, whatever
+  `inference`, `finding`, `prototype-item` and `assumption` that no feature has in `bears`, whatever
   its state. So each such row is in the `bears` of each feature that it bears on. A row that bears on
   no feature goes into the `rows` part of the spec file of its area, and step 5 lists it for the
   maintainer. The flag does not report a row that a `rows` part names.
@@ -63,19 +63,18 @@ t3code. A feature has three things, and the script prints each one into its tick
 | What the feature is          | `does` of the feature row: the inventory sentence | It is in the data                                          |
 | Where t3code has the feature | `files` of the feature row                        | The area agent names the files, and does not describe them |
 
-Where no row decides a thing, the agent that builds reads the files and builds as t3code does (CD-07).
-[build-a-ticket.md](build-a-ticket.md) makes that agent say, for each file, what it took.
+[build-a-ticket.md](build-a-ticket.md) makes the agent that builds say, for each file, what it took.
 
 Each step closes a loss with a list that the script can test:
 
-| The list is closed when                                                                                     | The command                                  |
-| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Each row is in the spec.                                                                                    | `pnpm decisions report --spec <spec>`        |
-| Each feature has one area, and each row that no feature lists has one area.                                 | `pnpm decisions areas`                       |
-| The area placed each row of each source that it reads, and each row that names one of its features.         | `pnpm decisions area <slug> --stage link`    |
-| Each row that a feature lists and that a Scenario shows has a line of that feature. Each line has a source. | `pnpm decisions area <slug> --stage write`   |
-| An auditor that made its own list first read the text of each In feature as it is now, and found no loss.   | `pnpm decisions area <slug> --stage audit`   |
-| A ticket serves each row of the area. No ticket is too large for an issue.                                  | `pnpm decisions area <slug> --stage tickets` |
+| The list is closed when                                                                                     | The command                                                    |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Each row is in the spec.                                                                                    | `pnpm decisions report --spec <spec>`                          |
+| Each feature has one area, and each row that no feature lists has one area.                                 | `pnpm decisions areas`                                         |
+| The area placed each row of each source that it reads, and each row that names one of its features.         | `pnpm decisions area <slug> --stage link`                      |
+| Each row that a feature lists and that a Scenario shows has a line of that feature. Each line has a source. | `pnpm decisions area <slug> --stage write`                     |
+| An auditor that made its own list first read the text of each In feature as it is now, and found no loss.   | `pnpm decisions area <slug> --stage audit`                     |
+| A ticket serves each row of the area. No ticket is too large for an issue.                                  | `pnpm decisions area <slug> --stage tickets --drafts <folder>` |
 
 AGENTS.md, "An area", gives the data files of the areas and of the audits.
 

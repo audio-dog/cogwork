@@ -24,7 +24,7 @@ import {
 import { DecisionsError, GapsFound } from "./decisions-error.ts";
 import { renderFindings } from "./finding.ts";
 import { GitHub } from "./github.ts";
-import { printSpecFiles } from "./printed-view.ts";
+import { printSpecFiles, servedIds } from "./printed-view.ts";
 import {
   printedBodyOf,
   reportAll,
@@ -74,10 +74,12 @@ const oneSpec = (spec: SpecName) =>
 const onePullRequest = (pullRequest: number) =>
   Effect.fn("Decisions.onePullRequest")(function* (root: string) {
     const github = yield* GitHub;
-    const [local, proofNames, closed, tickets] = yield* Effect.all(
-      [readLocalEvidence(root), readProofNames(root), github.pullRequest(pullRequest), github.tickets],
+    const [local, proofNames, closed] = yield* Effect.all(
+      [readLocalEvidence(root), readProofNames(root), github.pullRequest(pullRequest)],
       { concurrency: "unbounded" },
     );
+    const closesABuildTicket = closed.closes.some(({ body }) => servedIds(body) !== undefined);
+    const tickets = closesABuildTicket ? yield* github.tickets : closed.closes;
     const evidence = { ...local, proofNames, tickets };
     return {
       title: `Pull request ${pullRequest}`,
@@ -113,11 +115,11 @@ export const report = Effect.fn("Decisions.report")(function* (root: string, sco
   if (Option.isSome(scope.pullRequest) && hasASecondScope) {
     return yield* new DecisionsError({ message: "Give --pull-request with no other scope." });
   }
-  const read = Option.map(scope.drafts, (folder) => draftTickets(folder, scope.spec)).pipe(
-    Option.orElse(() => Option.map(scope.spec, oneSpec)),
-    Option.orElse(() => Option.map(scope.pullRequest, onePullRequest)),
-    Option.getOrElse(() => allRows),
-  );
+  const read = Option.firstSomeOf([
+    Option.map(scope.drafts, (folder) => draftTickets(folder, scope.spec)),
+    Option.map(scope.spec, oneSpec),
+    Option.map(scope.pullRequest, onePullRequest),
+  ]).pipe(Option.getOrElse(() => allRows));
   const { title, evidence, findings } = yield* read(root);
   yield* writeOut(renderFindings(`${title}, ${evidence.index.rows.length} row(s)`, findings));
   if (findings.length > 0) return yield* new GapsFound();

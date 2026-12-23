@@ -52,28 +52,6 @@ const failedRun = liveRunOn("claude-code", false);
 
 const threeBearingRows = [RowId.make("LP-44"), RowId.make("LP-45"), RowId.make("AS-01")];
 
-describe("a reference row", () => {
-  const reference = {
-    kind: "reference-item" as const,
-    id: RowId.make("RF-TH-1"),
-    ticket: 1537,
-    system: "chat" as const,
-    words: "Enter saves the new name.",
-    sources: [],
-    proof: { none: "An acceptance line cites it." },
-  };
-  const listing = (proof: (typeof reference)["proof"] | "module-test") =>
-    completeEvidence([
-      ...rowsWith({ ...renameFeature, bears: [...renameFeature.bears, reference.id] }),
-      { ...reference, proof },
-    ]);
-
-  it("needs an acceptance line, but not when it names a proof of its own", () => {
-    expect(groupsFor(reportSpec(listing(reference.proof), "chat"), "RF-TH-1")).toEqual(["prototype-line"]);
-    expect(groupsFor(reportSpec(listing("module-test"), "chat"), "RF-TH-1")).toEqual([]);
-  });
-});
-
 describe("a `rows` part in a second file of a spec", () => {
   const withRowsFile = withChange(complete, {
     specFiles: [
@@ -196,16 +174,6 @@ describe("the report of all rows", () => {
       groups: ["prototype-line"],
     },
     {
-      name: "a reference row that no acceptance line cites",
-      evidence: completeEvidence(
-        rowsWith({ ...renameLine, cites: [] }).map((row) =>
-          row.id === editItem.id ? { ...row, kind: "reference-item" as const } : row,
-        ),
-      ),
-      subject: "LP-44",
-      groups: ["prototype-line"],
-    },
-    {
       name: "a prototype row of words whose picture compare does not agree",
       evidence: withChange(complete, { results: [...liveRuns, { ...pictureAgrees, agrees: false }] }),
       subject: "LP-45",
@@ -256,7 +224,10 @@ describe("the report of all rows", () => {
     },
     {
       name: "an open build ticket with no printed part",
-      evidence: withTicket(complete, 10, { open: true, body: "Serves: TH-27, CM-12\n" }),
+      evidence: withTicket(complete, 10, {
+        open: true,
+        body: "**Blocked by:** None\n\nServes: TH-27, CM-12\n",
+      }),
       subject: "#10",
       groups: ["view"],
     },
@@ -422,6 +393,17 @@ describe("the report of one pull request", () => {
         message: "its body does not say what the build took from docs/user/thread-sidebar.md of TH-27",
       },
     ]);
+  });
+
+  it("asks for the files of a feature when the ticket builds a part of the feature", () => {
+    const withFiles = completeEvidence(rowsWith({ ...renameFeature, files: ["apps/web/src/Sidebar.tsx"] }));
+    const part = [{ number: 10, open: false, body: "Serves: TH-27.1\n", mergedPullRequests: [] }];
+    const groupsOf = (body: string) =>
+      reportPullRequest(withFiles, closing(part, body)).map(({ group }) => group);
+
+    expect(groupsOf("")).toEqual(["reference"]);
+    expect(groupsOf("The snapshot apps/web/src/Sidebar.tsx.snap changed.")).toEqual(["reference"]);
+    expect(groupsOf("- `apps/web/src/Sidebar.tsx`: the edit, as it is.")).toEqual([]);
   });
 
   it.each([

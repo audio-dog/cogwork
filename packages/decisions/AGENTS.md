@@ -70,17 +70,17 @@ the spec files, and the body of each open issue that has a `Serves:` line.
 
 Each row has these keys:
 
-| Key        | Value                                                                                                                                  |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`       | One format: `TH-27`, `SC-11a`, `LP-D4`, `SP-KB-Q1`. An acceptance line can take the ID of its feature and `.n`: `TH-27.1`.             |
-| `ticket`   | The number of the ticket that the row came from.                                                                                       |
-| `kind`     | `feature`, `decision`, `rule`, `inference`, `finding`, `prototype-item`, `reference-item`, `acceptance-line`, `journey`, `assumption`. |
-| `system`   | `shared`, `chat`, or `afk`.                                                                                                            |
-| `words`    | The words of the decision.                                                                                                             |
-| `reason`   | Optional.                                                                                                                              |
-| `sources`  | The links to the source comments.                                                                                                      |
-| `proof`    | `scenario`, `harness-case`, `module-test`, `structure-check`, `document`, or `{ "none": "<the reason>" }`.                             |
-| `formerId` | Optional. The old ID, when the row got a new one.                                                                                      |
+| Key        | Value                                                                                                                      |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `id`       | One format: `TH-27`, `SC-11a`, `LP-D4`, `SP-KB-Q1`. An acceptance line can take the ID of its feature and `.n`: `TH-27.1`. |
+| `ticket`   | The number of the ticket that the row came from.                                                                           |
+| `kind`     | `feature`, `decision`, `rule`, `inference`, `finding`, `prototype-item`, `acceptance-line`, `journey`, `assumption`.       |
+| `system`   | `shared`, `chat`, or `afk`.                                                                                                |
+| `words`    | The words of the decision.                                                                                                 |
+| `reason`   | Optional.                                                                                                                  |
+| `sources`  | The links to the source comments.                                                                                          |
+| `proof`    | `scenario`, `harness-case`, `module-test`, `structure-check`, `document`, or `{ "none": "<the reason>" }`.                 |
+| `formerId` | Optional. The old ID, when the row got a new one.                                                                          |
 
 Some kinds have more keys:
 
@@ -97,17 +97,11 @@ A feature can also have `does`, what the feature does in t3code (from the featur
 
 A behaviour that no Scenario can reach has no acceptance line: a fault inside Cogwork, a state that
 lasts for an instant. An assumption whose proof is not `scenario` holds it, with its exact words, and
-names in `cites` the prototype rows and the reference rows that it covers. The report then asks no
+names in `cites` the prototype rows that it covers. The report then asks no
 acceptance line for those rows.
 
 A `rule` is a rule for each ticket: `print` writes it into each build ticket. A rule in the `bears` of
 a feature is only in the tickets of that feature.
-
-A `reference-item` is one behaviour of t3code that Cogwork takes and that no other row holds: a
-control, a state, an error, a key, or a thing that does not happen. Its `sources` are links to the
-t3code source or to the feature inventory. An acceptance line cites it, as for a prototype row of
-behaviour. A reference row that names a proof of its own needs no acceptance line: `module-test` for a
-behaviour that no Scenario can reach.
 
 The proof of an **In** feature is not `none`. The proof of each other feature is `none`. The proof of
 an acceptance line and of a journey is `scenario`.
@@ -258,17 +252,19 @@ For each row, the first broken link of this chain:
 3. **In a merged pull request** that closes that ticket.
 4. **A proof** of the kind that the row names.
 
-A row with a proof of `none` has no link 4. A row that no build makes is done at link 1: a feature
-that is not In, a rule, a rejected assumption, a row whose words start with "Replaced by".
+A row with a proof of `none` has no link 4. A row with a proof of `none` that no build makes is done
+at link 1: a feature that is not In, a rule, a rejected assumption, a row whose words start with
+"Replaced by", a row that only features that are not In list.
 `report --spec` stops each row at link 1.
 
 The report also shows these flags:
 
 - the data: a link to a row that does not exist, two rows with one ID, a proof that the kind does not permit;
 - a `Serves:` line with no ID, or with an ID that no row has;
-- a build ticket whose body, with its printed part, has more than 65,536 characters;
+- an open build ticket whose body, with its printed part, has more than 65,536 characters;
+- an open build ticket with no list "Blocked by", or with a blocker that has no `Gives:` text;
 - a row that no feature has in `bears`, that no `rows` part names, and that is not a `rule`;
-- a prototype row of behaviour or state, or a reference row, that no acceptance line cites;
+- a prototype row of behaviour or state that no acceptance line cites;
 - a prototype row of words or layout with no picture compare that agrees;
 - the two flags above do not report a row whose words start with "Replaced by";
 - an assumption that is open;
@@ -279,7 +275,7 @@ The report also shows these flags:
 
 `report --pull-request` shows less: the served rows with no proof, the two flags of a `Serves:` line
 and of a printed view, the flags of the data, and each file in `files` of a served feature that the
-body of the pull request does not name. A merged pull request counts only when its base is
+body of the pull request does not name in code marks. A merged pull request counts only when its base is
 `main`.
 
 ## The procedures

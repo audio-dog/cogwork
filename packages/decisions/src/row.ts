@@ -48,7 +48,6 @@ export const Row = Schema.Union([
     ...common,
     aspect: Schema.Literals(["behaviour", "state", "words", "layout"]),
   }),
-  Schema.Struct({ kind: Schema.Literal("reference-item"), ...common }),
   Schema.Struct({
     kind: Schema.Literal("acceptance-line"),
     ...common,
@@ -72,7 +71,7 @@ export const RowFile = Schema.fromJsonString(Schema.Array(Row));
 export const proofKindOf = (row: Row) => (Predicate.isString(row.proof) ? row.proof : "none");
 
 const isWordsOrLayout = (row: Row) =>
-  row.kind === "prototype-item" && row.aspect !== "behaviour" && row.aspect !== "state";
+  Row.guards["prototype-item"](row) && row.aspect !== "behaviour" && row.aspect !== "state";
 
 export const isReplaced = (row: Row) => row.words.startsWith("Replaced by ");
 

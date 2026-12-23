@@ -8,7 +8,6 @@ import { AreaFile, AuditFile } from "./area.ts";
 import { DecisionsError } from "./decisions-error.ts";
 import type { SpecFile } from "./printed-view.ts";
 import { namesInScenarioListing, namesInText, ScenarioListing, textProofPlaces } from "./proof-names.ts";
-import type { Ticket } from "./report.ts";
 import { indexRows, specFolders, specNames } from "./row-index.ts";
 import { ResultFile, RowFile } from "./row.ts";
 import { type RunCommand, runCommandWith } from "./subprocess.ts";
@@ -84,7 +83,7 @@ export const readAudits = (root: string) => readJsonFiles(root, auditsFolder, de
 
 export const readDrafts = (root: string, folder: string) =>
   Effect.map(readFiles(root, folder, ".md"), (files) =>
-    files.map(({ path, text }, position): Ticket => ({
+    files.map(({ path, text }, position) => ({
       number: position + 1,
       draft: path,
       open: true,

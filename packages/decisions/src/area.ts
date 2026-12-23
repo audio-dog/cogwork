@@ -65,7 +65,6 @@ export const isInRange =
 export const isNewRowIn = (areas: ReadonlyArray<Area>) => (id: string) =>
   areas.some((area) => isInRange(area.assumptionIds)(id));
 
-// A link to a line of a file is a link to the file. A link to a comment of an issue stays whole.
 export const sourceOf = (link: string) => link.replace(/#L\d+(?:-L\d+)?$/, "");
 
 export const rowsBySource = (rows: ReadonlyArray<Row>) => {
