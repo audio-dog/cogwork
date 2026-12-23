@@ -1,0 +1,330 @@
+[
+  {
+    "id": "SC-12.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs in the thread \"Repair the login test\" in the Project folder. A person clicks \"Local\" in the dialog \"Checkout pull request\". The dialog stays open with \"'Repair the login test' is still working in this checkout. Wait for it to finish, or use a worktree for a separate branch.\", and the Project folder stays on its branch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/git/sharedCheckoutGuard.ts#L48"
+    ],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["GC-18"]
+  },
+  {
+    "id": "SC-12.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is on the branch `fix/login` of pull request #12. A person clicks \"Worktree\" in the dialog \"Checkout pull request\". The dialog stays open with \"This PR branch is already checked out in the main repo. Use Local, or switch the main repo off that branch before creating a worktree thread.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/git/GitManager.ts#L4506"
+    ],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["AS-5002", "GC-06"]
+  },
+  {
+    "id": "SC-12.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in the worktree folder of the branch `fix/login`. A person clicks \"Worktree\" in the dialog \"Checkout pull request\" for pull request #12 of that branch, and sends a message from the home screen. The new thread works in the same worktree folder, and the Data folder has one worktree folder for `fix/login`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["GC-03"]
+  },
+  {
+    "id": "SC-12.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs in a thread in the worktree folder of the branch `fix/login`. A person clicks \"Worktree\" in the dialog \"Checkout pull request\" for pull request #12 of that branch, and sends a message from the home screen. The turn of the new thread starts while the other turn runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["GC-05"]
+  },
+  {
+    "id": "SC-12.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree folder of `fix/login` has an older commit than pull request #12. A person clicks \"Worktree\" in the dialog \"Checkout pull request\" for pull request #12. The worktree folder stays on the older commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["AS-5003", "GC-15"]
+  },
+  {
+    "id": "SC-12.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree folder of `fix/login` has an older commit than pull request #12. A person clicks \"Worktree\" in the dialog \"Checkout pull request\" for pull request #12. A toast shows \"Checked out, but not confirmed on the latest commit\" with \"This checkout could not be confirmed at the pull request's latest commit, so its code may differ. Local commits or uncommitted work keep a checkout where it is.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestCheckoutToast.ts#L11"
+    ],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["AS-5003"]
+  },
+  {
+    "id": "SC-12.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project action that writes a file has \"Run automatically on worktree creation\" on. A person clicks \"Worktree\" in the dialog \"Checkout pull request\" for a branch with no worktree folder. The file is in the new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["GC-17"]
+  },
+  {
+    "id": "SC-12.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file declares a create command for worktrees, and no person approved it. A person clicks \"Worktree\" in the dialog \"Checkout pull request\". The prompt \"Let this project run its worktree commands?\" opens with the text of the command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["PF-14", "SP-PR-173", "SP-PR-174", "GC-06"]
+  },
+  {
+    "id": "SC-12.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The prompt \"Let this project run its worktree commands?\" is open after a click on \"Worktree\" in the dialog \"Checkout pull request\". A person clicks \"Cancel\". The Data folder has no worktree folder for the branch of the pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["PF-11", "GC-06"]
+  },
+  {
+    "id": "SC-12.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repositories \"api\" and \"web\", each with a pull request #12, and the Repository picker shows \"web\". A person types \"#12\" in the text field of the dialog \"Checkout pull request\". The dialog shows the title of pull request #12 of \"web\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["AS-5004", "MA-905"]
+  },
+  {
+    "id": "SC-12.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repositories \"api\" and \"web\", and the Repository picker shows \"web\". A person types the URL of a pull request of \"api\" in the text field of the dialog \"Checkout pull request\". The dialog shows the title of the pull request of \"api\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["AS-5004"]
+  },
+  {
+    "id": "SC-12.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repositories \"api\" and \"web\", and the dialog \"Checkout pull request\" has a pull request of \"web\". A person clicks \"Worktree\". The new worktree folder has \"web\" on the branch of the pull request, and it has no folder \"api\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-12",
+    "cites": ["AS-5004", "GC-11"]
+  },
+  {
+    "id": "SC-13.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works on the branch `fix/login` in a worktree folder and has no linked pull request. A person opens the pull request #12 with the title \"Fix the login\" from that branch on GitHub. The details card of the thread shows a row with \"#12\", \"Fix the login\" and \"Open\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L44"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["LP-293", "GC-71"]
+  },
+  {
+    "id": "SC-13.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12, which is a draft. A person opens the thread. The row of the pull request in the details card shows \"#12\" and \"Draft\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "SC-13.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of the open thread shows the linked pull request #12 with \"Open\". The pull request merges on GitHub. The row shows \"#12\" and \"Merged\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestIcons.tsx#L52",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L44"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "SC-13.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of the open thread shows the linked pull request #12 with \"Open\". The pull request closes on GitHub with no merge. The row shows \"#12\" and \"Closed\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestIcons.tsx#L47"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "SC-13.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has no linked pull request, and its branch has no pull request on GitHub. A person opens the thread. The details card shows the branch and no row of a pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "SC-13.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of the open thread shows the linked pull request #12 with the title \"Fix the login\". A person puts the pointer on the row. A tooltip shows \"Fix the login\" and \"#12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "SC-13.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of the open thread shows the linked pull request #12. A person right-clicks the card and clicks \"Branch and pull request\", which has a check. The row of the branch and the row of the pull request go from the card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["LP-293", "SP-AP-40"]
+  },
+  {
+    "id": "SC-13.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 is linked to the open thread and has 3 checks. One check fails on GitHub, and two pass. The row of the pull request in the details card shows \"1 failed\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L44",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L632"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": []
+  },
+  {
+    "id": "SC-13.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 is linked to the open thread and has 3 checks. One check fails, and one runs. The row of the pull request in the details card shows \"1 failed\" and does not show \"1 running\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L632"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": []
+  },
+  {
+    "id": "SC-13.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 is linked to the open thread and has 3 checks. Two checks run, and one passed. The row of the pull request in the details card shows \"2 running\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L656"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": []
+  },
+  {
+    "id": "SC-13.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 is linked to the open thread and has a check that waits for an action of a person. No check failed. The row of the pull request in the details card shows \"1 awaiting action\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L644"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": []
+  },
+  {
+    "id": "SC-13.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 is linked to the open thread and has 3 checks. Each check passed. The row of the pull request in the details card shows a check icon with the name \"Open checks: All checks passed\" and no count.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestChecksPopover.tsx#L177",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L720"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": []
+  },
+  {
+    "id": "SC-13.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 is linked to the open thread and has no check on GitHub. A person looks at the details card. The row of the pull request has no icon and no text for checks.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L574"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": []
+  },
+  {
+    "id": "SC-13.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 is linked to the open thread, is a draft, and has a failed check. A person looks at the details card. The row of the pull request shows \"Draft\" and does not show \"1 failed\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L574"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": []
+  },
+  {
+    "id": "SC-13.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 is linked to the open thread, has a conflict with its base, and has a failed check. A person looks at the details card. The row of the pull request does not show \"1 failed\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L574"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": []
+  }
+]

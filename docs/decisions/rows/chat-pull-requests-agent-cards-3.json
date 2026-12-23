@@ -1,0 +1,336 @@
+[
+  {
+    "id": "SC-13.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Auto-settle merged threads\" is off, and the card of a thread in the open list shows a pull request icon and \"#12\". The pull request merges on GitHub. The accessible name of the pull request on the card starts with \"PR #12 - Merged\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L44",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadStatusIndicators.tsx#L459"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["SP-AP-82"]
+  },
+  {
+    "id": "SC-13.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread settled because its pull request #12 closed on GitHub with no merge, and a person clicks \"Un-settle\" on its row. The card of the thread is in the open list. The accessible name of the pull request on the card starts with \"PR #12 - Closed\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadStatusIndicators.tsx#L450"
+    ],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["SP-AP-82"]
+  },
+  {
+    "id": "SC-13.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of the open thread shows one row for the linked pull request #12. A person clicks the row. The pull request opens on GitHub in the system browser, and the right panel does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["AS-5001", "LP-293"]
+  },
+  {
+    "id": "SC-13.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card of a thread in the open list shows \"#12\", its one linked pull request. A person clicks \"#12\". The pull request opens on GitHub in the system browser.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["AS-5001"]
+  },
+  {
+    "id": "SC-13.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in the open list has the linked pull requests #12 and #14, and its card shows \"+2\" with a pull request icon. A person clicks \"+2\". The thread opens, and the right panel shows the tab \"Linked\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-13",
+    "cites": ["AS-5001", "CM-42"]
+  },
+  {
+    "id": "SC-18a.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the linked pull request #12, which gets a conflict with its base branch on GitHub. A person looks at the details card. The row of the pull request shows the button \"Resolve\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L429"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "SC-18a.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of pull request #12 in the details card shows \"Resolve\". A person puts the pointer on \"Resolve\". A tooltip shows \"Resolve the conflicts in this thread\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L437"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 of the branch `fix/login` has a conflict with `main`, and the composer is empty. A person clicks \"Resolve\" in the details card. The text of the composer starts with \"PR #12 (https://github.com/acme/example/pull/12) conflicts with its base branch `main`. Its branch is `fix/login`; switch to it or check it out first if this workspace is not on it.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L1245",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L1247"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of pull request #12 in the details card shows \"Resolve\". A person clicks \"Resolve\". A toast shows \"Added to the composer\" with \"The task is in the composer. Read it over, then send.\", and no turn starts.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L219"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 has a conflict with its base branch, and the thread works in a worktree folder on the branch of the pull request. A person clicks \"Resolve\" in the details card. The worktree folder has the same commit and no merge in progress.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": ["GC-15"]
+  },
+  {
+    "id": "SC-18a.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the linked pull request #12, which is a draft with no conflict. A person looks at the details card. The row of the pull request shows the button \"Ready\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L442"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of pull request #12 in the details card shows \"Ready\". A person puts the pointer on \"Ready\". A tooltip shows \"Mark this pull request as ready for review\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L447"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of pull request #12 in the details card shows \"Draft\" and \"Ready\". A person clicks \"Ready\". The fake GitHub has the pull request as open and not as a draft, and the row shows \"Open\" and no \"Ready\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "SC-18a.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the linked pull request #12, which is a draft and has a conflict with its base branch. A person looks at the details card. The row of the pull request shows \"Resolve\" and does not show \"Ready\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L382"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the linked pull request #12, and a check of the pull request fails on GitHub. A person looks at the details card. The row of the pull request shows the button \"Fix\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L387"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of pull request #12 in the details card shows \"Fix\". A person puts the pointer on \"Fix\". A tooltip shows \"Fix the failing checks in this thread\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L472"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 with the title \"Fix the login\" has the failed check \"test\", and the composer is empty. A person clicks \"Fix\" in the details card. The text of the composer starts with \"Fix the actionable findings on PR #12, titled `Fix the login`\" and it has the lines \"Failing checks:\" and \"> test\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L1133",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L1148"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 has a failed check, and the composer is empty. A person clicks \"Fix\" in the details card. The composer shows the context chip \"#12\" of the pull request with the button \"Remove #12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "SC-18a.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of pull request #12 in the details card shows \"Fix\". A person clicks \"Fix\". A toast shows \"Added to the composer\" with \"The task is in the composer. Read it over, then send.\", and no turn starts.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L219"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Look at the log first.\" and the details card shows \"Fix\". A person clicks \"Fix\". The composer has \"Look at the log first.\" and the text of the task below it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L1059"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the linked pull request #12, which has a failed check and a conflict with its base branch. A person looks at the details card. The row of the pull request shows \"Resolve\" and does not show \"Fix\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L382"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the linked pull request #12, and a check of the pull request runs with no failed check. A person looks at the details card. The row of the pull request shows no \"Resolve\", no \"Ready\" and no \"Fix\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L388"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the linked pull request #12, which has no conflict, and each check passed. A person looks at the details card. The row of the pull request shows no button \"Merge\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": ["SC-18b"]
+  },
+  {
+    "id": "SC-18a.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of pull request #12 in the details card shows \"Fix\". The pull request merges on GitHub. The row shows \"Merged\" and no \"Fix\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L381"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "SC-18a.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the linked pull request #12 with a conflict and the linked pull request #14 with a failed check. A person looks at the details card. The row of #12 shows \"Resolve\", and the row of #14 shows \"Fix\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": ["CM-42"]
+  },
+  {
+    "id": "SC-18a.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 has 3 checks: \"test\" failed, \"lint\" runs and \"build\" passed. A person clicks \"1 failed\" in its row of the details card. A popover shows \"Some checks were not successful\" and \"1 of 3 failing\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L293",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L678"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  }
+]
