@@ -84,13 +84,14 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The banner of a new Project shows that its clone failed. A person clicks \"Remove project\". The Projects menu of the sidebar has no row for the Project.",
+    "words": "The banner of the new Project \"example\" shows that its clone failed. A person clicks \"Remove project\". A dialog of the app opens with the title \"Remove project \"example\"?\", and the Projects menu of the sidebar still has the row \"example\".",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useRemoveClonedProject.ts#L20"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useRemoveClonedProject.ts#L20",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/projectRemoval.ts#L61"
     ],
     "proof": "scenario",
     "feature": "PJ-03",
-    "cites": []
+    "cites": ["PM-12", "SP-PR-241"]
   },
   {
     "id": "PJ-03.18",
@@ -188,7 +189,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The row \"GitHub repository\" of the Add Project browser has the button \"Setup Required\". A person clicks the button. The page Source control of Settings opens.",
+    "words": "The row \"GitHub repository\" of the Add Project browser has the button \"Setup Required\". A person clicks the button. The page \"Source control & issues\" of Settings opens.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1263"
     ],
@@ -201,7 +202,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off on the page Source control of Settings. A person opens the sources of the Add Project browser. The browser has no row \"GitHub repository\", and it has the row \"Git URL\".",
+    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off on the page \"Source control & issues\" of Settings. A person opens the sources of the Add Project browser. The browser has no row \"GitHub repository\", and it has the row \"Git URL\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-03",
@@ -212,7 +213,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off, and the app starts again. A person opens the page Source control of Settings. The switch is off.",
+    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off, and the app starts again. A person opens the page \"Source control & issues\" of Settings. The switch is off.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-03",
@@ -223,22 +224,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a thread with Full access calls the Tool `projects` to clone \"acme/example\". The Projects menu of the sidebar has the row \"example\", and its folder is a clone of \"acme/example\".",
+    "words": "The agent of a thread with Full access calls the Tool `projects` with the action `clone`, the repository `https://github.com/acme/example.git` and the folder `~/sites/example`. The Projects menu of the sidebar has the row \"example\", and the folder `~/sites/example` is a clone of \"acme/example\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-03",
-    "cites": ["PM-35", "FS-R2"]
+    "cites": ["PM-35", "FS-R2", "AS-7304"]
   },
   {
     "id": "PJ-03.29",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a thread below Full access calls the Tool `projects` to clone \"acme/example\". The agent gets a refusal, and the Projects menu of the sidebar has no row \"example\".",
+    "words": "The agent of a thread below Full access calls the Tool `projects` with the action `clone`, the repository `https://github.com/acme/example.git` and the folder `~/sites/example`. The agent gets a refusal, and the Projects menu of the sidebar has no row \"example\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-03",
-    "cites": ["PM-35"]
+    "cites": ["PM-35", "AS-7304"]
   },
   {
     "id": "PJ-03.30",
@@ -335,9 +336,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Publish repository\" shows the step \"Repository\". A person clicks \"Advanced\". The dialog shows the text field \"Remote\" with the text \"origin\", and the choice \"Protocol\" with \"SSH\" and \"HTTPS\".",
+    "words": "The dialog \"Publish repository\" shows the step \"Repository\". A person clicks \"Advanced\". The dialog shows the text field \"Remote\" with the text \"origin\", and the choice \"Protocol\" with \"SSH\" and \"HTTPS\", where \"SSH\" is selected.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L818"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L818",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L477"
     ],
     "proof": "scenario",
     "feature": "PJ-04",

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "AS-3717",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "Some states of the Repositories of a Project are inside Cogwork or last for an instant, and no Scenario can reach them. The spec assumes a test of the module for them. While the dialog \"Add folder\" reads a folder, its list shows \"Loading folders…\". When the read of the Repositories fails, the text of the error shows as an alert line below the rows. An add that fails inside Cogwork shows the toast \"Failed to add folder\", and a remove that fails shows \"Failed to remove folder\". The list then does not change. The other choice: no proof for these states.",
+    "reason": "The words are those of SP-PR-215 and SP-PR-216.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-PR-215", "SP-PR-216"]
+  },
+  {
+    "id": "AS-3718",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A change of the Project record that fails inside Cogwork, and the load of the image files, are states that no Scenario can reach. The spec assumes a test of the module for them. The toasts are \"Failed to pin project\", \"Failed to unpin project\", \"Failed to archive project\", \"Failed to unarchive project\" and \"Failed to update project icon\", and the row then shows the saved value. While the file dialog of the icon loads, its list shows \"Indexing project files…\", or \"Searching project files…\" when the search field has a text. The other choice: no proof for these states.",
+    "reason": "SP-PR-201 gives the toasts, and SP-PR-204 asks for the loading state. The words of the loading state are those of t3code (CD-08). AS-3812 has the toasts of the rename and of the remove.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-PR-201", "SP-PR-204"]
+  },
+  {
+    "id": "AS-3719",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AS-7304 gives the action `change` of the Tool `projects` the field `icon`, and no row gives the form of its value. The value is one of these. An icon: `{ \"kind\": \"icon\", \"name\": \"rocket\", \"color\": \"blue\" }`, with a name of the icon list and a colour of SP-PR-34. An emoji: `{ \"kind\": \"emoji\", \"emoji\": \"🧪\" }`. A monogram: `{ \"kind\": \"monogram\", \"text\": \"AB\", \"color\": \"violet\" }`, with the rule of SP-PR-42 for the text. An image: `{ \"kind\": \"file\", \"path\": \"assets/logo.png\" }`. The value `null` gives \"Automatic\". A value that is not valid is a Tool failure, and the icon does not change. The other choice: `icon` is one text, and Cogwork finds its kind.",
+    "reason": "FS-R2: the agent can do what the person can do, and the two dialogs give these four kinds and the reset. The form is that of the stored icon of t3code (`packages/contracts/src/project.ts`), with the image as one more kind.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3720",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-260 says that a row for a field of a record, such as the icon of a Project, has no reset button. SP-PR-14 gives the row \"Project icon\" a reset button with the tooltip \"Reset to default\". The spec assumes SP-PR-14: the row has the button when the person chose an icon. The other parts of SP-FR-260 stay: the row has no read-only state from a Settings file, no problem text and no key. The other choice: the row has no reset button, and a person cannot go back to \"Automatic\".",
+    "reason": "SP-PR-14 is the row of this one control, and t3code has the button. No other control gives \"Automatic\" again.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3721",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-269 says that no text tells a person that a setup action does not run when an agent below Full access makes the worktree, and that the build decides the place of the text. The text is in the action editor, below the switch \"Run automatically on worktree creation\": \"It does not run when an agent without Full access makes the worktree.\" The section \"Actions\" has no such text. The other choice: the text is in the section \"Actions\" of the page Projects.",
+    "reason": "The person reads the text at the switch that it is about. The rule is that of PF-13. t3code has no such text.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3722",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-260 says that the focus goes to a control that still exists after a delete of an action, and it does not name the control. The button \"Import scripts\" also goes away, after the import of its last item. In the two cases the focus is on the button \"Add action\" of the section. The other choice: the focus is on the edit button of the next row.",
+    "reason": "\"Add action\" is in the section in each state of the list, also when the list is empty.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

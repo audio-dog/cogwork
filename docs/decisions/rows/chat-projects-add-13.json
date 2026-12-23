@@ -63,18 +63,18 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-09",
-    "cites": ["PF-17"]
+    "cites": ["PF-17", "SP-FR-196"]
   },
   {
     "id": "PJ-09.49",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The list of the actions in the Project file has an action with no command. A person selects the Project on the page Projects of Settings. The row \"Actions\" shows a warning with `.cogwork/settings.jsonc` and the number of the action in the list, and the section has no button \"Import scripts\".",
+    "words": "The list of the actions in the Project file has the valid action \"Build\" and then an action with no command, and the person has none of the two. A person selects the Project on the page Projects of Settings. The row \"Actions\" shows \".cogwork/settings.jsonc Action 2 is not valid: the command is missing. Expected a list of up to 50 actions. The value is ignored.\", and the section has no button \"Import scripts\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-09",
-    "cites": ["AS-3714", "SP-PR-261"]
+    "cites": ["AS-3714", "SP-PR-261", "AS-3236"]
   },
   {
     "id": "PJ-09.50",

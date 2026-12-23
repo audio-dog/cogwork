@@ -11,127 +11,211 @@
         "words": "SP-PR-32: with a current monogram icon the dialog opens on the tab \"Monogram\". Lines PJ-07.3 to 07.6 cover icon, Automatic, image and emoji; no line has a monogram.",
         "source": "SP-PR-32",
         "verdict": "in-part",
-        "rows": ["PJ-07.3", "PJ-07.6", "SP-PR-32"]
+        "rows": ["PJ-07.3", "PJ-07.6", "SP-PR-32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.61"]
+        }
       },
       {
         "words": "SP-PR-40: the field \"Letters\" starts with the letters of the current monogram (for example \"AB\"), not with the letters of the Project name. PJ-07.15 starts only from \"Automatic\". A build that always fills the name letters passes.",
         "source": "SP-PR-40",
         "verdict": "not-covered",
-        "rows": ["PJ-07.15", "SP-PR-40"]
+        "rows": ["PJ-07.15", "SP-PR-40"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.62"]
+        }
       },
       {
         "words": "SP-PR-33 and SP-PR-28: with a current monogram, the colour of that monogram is selected when the dialog opens. PJ-07.3 has only an icon colour.",
         "source": "SP-PR-33",
         "verdict": "in-part",
-        "rows": ["PJ-07.3", "SP-PR-33", "SP-PR-28"]
+        "rows": ["PJ-07.3", "SP-PR-33", "SP-PR-28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.62"]
+        }
       },
       {
         "words": "PJ-07.40 cannot run as a Scenario: it chooses a file in the file dialog of the system. AS-2321 gives a Scenario only cogwork.chooseFolder for the folder dialog, and no row gives a way to choose a file. The ability is a row for verification-proof, or the line needs a module-test assumption.",
         "source": "SP-PR-56",
         "verdict": "wrong",
-        "rows": ["PJ-07.40", "SP-PR-56", "AS-2321"]
+        "rows": ["PJ-07.40", "SP-PR-56", "AS-2321"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.40"]
+        }
       },
       {
         "words": "PJ-07.22 checks \"no emoji of the grid was selected\" after \"Save icon\" closed the dialog, so no Scenario can check it. SP-PR-44: after the paste and before Save, no button of the grid has the selected mark.",
         "source": "SP-PR-44",
         "verdict": "wrong",
-        "rows": ["PJ-07.22", "SP-PR-44"]
+        "rows": ["PJ-07.22", "SP-PR-44"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.22", "PJ-07.63"]
+        }
       },
       {
         "words": "SP-PR-44: the FIRST emoji of the text becomes the selection. PJ-07.22 pastes a text with one emoji only, so a build that takes the last passes. Use a text with two emoji.",
         "source": "SP-PR-44",
         "verdict": "in-part",
-        "rows": ["PJ-07.22"]
+        "rows": ["PJ-07.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.22"]
+        }
       },
       {
         "words": "SP-PR-199: a change of the icon shows at once in each place that shows a Project. Lines cover the thread card (PJ-07.54) and Archive (PJ-07.55), and TH-39.58 the Projects button. No line has the mark of the row in the Projects menu, the Project picker of Settings or the Project menu of the home screen after a change.",
         "source": "SP-PR-199",
         "verdict": "in-part",
-        "rows": ["PJ-07.54", "PJ-07.55", "SP-PR-199"]
+        "rows": ["PJ-07.54", "PJ-07.55", "SP-PR-199"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.64", "PJ-07.65"]
+        }
       },
       {
         "words": "SP-PR-202 and PF-19: the icon path of the Project file wins over an icon that Cogwork finds. No line has both (PJ-07.48 has no path; PJ-07.45 has no file that Cogwork would find), so a wrong order passes.",
         "source": "SP-PR-202",
         "verdict": "in-part",
-        "rows": ["PJ-07.45", "PJ-07.48", "PF-19"]
+        "rows": ["PJ-07.45", "PJ-07.48", "PF-19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.66"]
+        }
       },
       {
         "words": "SP-PR-40: the saved monogram text is normalized NFKC. PJ-07.16 checks trim and capitals only. A full-width \"ａｂ\" saves as \"AB\".",
         "source": "SP-PR-40",
         "verdict": "in-part",
-        "rows": ["PJ-07.16"]
+        "rows": ["PJ-07.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.67"]
+        }
       },
       {
         "words": "SP-PR-42: a character that is not a letter or a digit (for example \"a!\") is not valid: field marked invalid and \"Save icon\" disabled. PJ-07.17 and 07.18 test only length and empty.",
         "source": "SP-PR-42",
         "verdict": "not-covered",
-        "rows": ["PJ-07.17", "PJ-07.18"]
+        "rows": ["PJ-07.17", "PJ-07.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.68"]
+        }
       },
       {
         "words": "SP-PR-46: after Save the row shows the reset button \"Reset project icon to default\". PJ-07.1, 07.16 and 07.22 check preview and description only; the reset lines start from a saved icon.",
         "source": "SP-PR-46",
         "verdict": "in-part",
-        "rows": ["PJ-07.1", "PJ-07.16", "PJ-07.29"]
+        "rows": ["PJ-07.1", "PJ-07.16", "PJ-07.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.69"]
+        }
       },
       {
         "words": "SP-PR-50: the file search keeps a file when its PATH contains the text. PJ-07.34 types \"FAVI\", which the file name also holds. Use a folder text such as \"public\".",
         "source": "SP-PR-50",
         "verdict": "in-part",
-        "rows": ["PJ-07.34"]
+        "rows": ["PJ-07.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.34"]
+        }
       },
       {
         "words": "SP-PR-204: an empty text shows when no file matches. With no search text and no image file in the Project folder, t3code shows \"No image files found.\" (CD-08). PJ-07.39 has only \"No matching image files.\" with a search text.",
         "source": "SP-PR-204",
         "verdict": "in-part",
-        "rows": ["PJ-07.39", "SP-PR-204"]
+        "rows": ["PJ-07.39", "SP-PR-204"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.70"]
+        }
       },
       {
         "words": "SP-PR-204: the file dialog has a loading state (t3code: \"Indexing project files…\", \"Searching project files…\"). No line and no module-test assumption holds it, and a Scenario cannot reach an instant state.",
         "source": "SP-PR-204",
         "verdict": "not-covered",
-        "rows": ["SP-PR-204"]
+        "rows": ["SP-PR-204"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3718"]
+        }
       },
       {
         "words": "AS-7304 bears on PJ-07: it gives the Tool \"projects\" the field \"icon\" of the action \"change\". The feature does not list it, and PJ-07.58 does not cite it. Neither AS-7304 nor another row gives the form of the value (icon with colour, emoji, monogram, image path, or reset to Automatic), so a builder cannot make the input. An assumption is needed (FS-R2).",
         "source": "AS-7304",
         "verdict": "not-covered",
-        "rows": ["AS-7304", "PJ-07.58", "FS-R2"]
+        "rows": ["AS-7304", "PJ-07.58", "FS-R2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.58", "PJ-07.76", "AS-3719", "AS-7304"]
+        }
       },
       {
         "words": "SP-PR-266 (not in bears): an icon path of the Project file has at most 512 characters; a longer one is a problem of the file. No line of PJ-07 or PJ-09 found for the icon path limit; PF-18 is listed but SP-PR-266, which gives the behaviour, is not.",
         "source": "SP-PR-266",
         "verdict": "not-covered",
-        "rows": ["SP-PR-266", "PF-18"]
+        "rows": ["SP-PR-266", "PF-18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.71", "SP-PR-266", "AS-3710"]
+        }
       },
       {
         "words": "SP-FR-260 (not in bears) says that the icon row, a field of a record, has no reset button, no read-only state and no key for the search. SP-PR-14 gives it a reset button. No assumption names the contradiction; the lines follow SP-PR-14.",
         "source": "SP-FR-260",
         "verdict": "not-covered",
-        "rows": ["SP-FR-260", "SP-PR-14", "PJ-07.31"]
+        "rows": ["SP-FR-260", "SP-PR-14", "PJ-07.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3720", "PJ-07.31", "PJ-07.57", "SP-FR-260"]
+        }
       },
       {
         "words": "SP-PR-34: each of the 18 colour buttons has its colour name as accessible name (\"gray\" to \"rose\") and aria-pressed on the selected one. A picture does not show a name. No line states the list or the count.",
         "source": "SP-PR-34",
         "verdict": "not-covered",
-        "rows": ["SP-PR-34"]
+        "rows": ["SP-PR-34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.72"]
+        }
       },
       {
         "words": "SP-PR-15 and SP-PR-16: accessible names \"Choose a project icon\" and \"Choose a project icon file\". No line states them.",
         "source": "SP-PR-15",
         "verdict": "not-covered",
-        "rows": ["PJ-07.2", "PJ-07.32", "SP-PR-15", "SP-PR-16"]
+        "rows": ["PJ-07.2", "PJ-07.32", "SP-PR-15", "SP-PR-16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.73"]
+        }
       },
       {
         "words": "SP-PR-31, SP-PR-33, SP-PR-44: accessible names \"Icon type\" (tabs), \"Icon color\" (colour group), \"Custom emoji\" (field). No line states them.",
         "source": "SP-PR-31",
         "verdict": "not-covered",
-        "rows": ["SP-PR-31", "SP-PR-33", "SP-PR-44"]
+        "rows": ["SP-PR-31", "SP-PR-33", "SP-PR-44"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.74", "PJ-07.75"]
+        }
       },
       {
         "words": "files: apps/server/src/assets/AssetAccess.ts (serves the icon image, converts .icns, external path), apps/desktop/src/ipc/methods/window.ts (pickProjectFavicon and its file type filter) and apps/server/src/workspace/WorkspaceSearchIndex.ts (the image-only file list) hold parts of the feature and are not listed.",
         "source": "PJ-07",
         "verdict": "wrong",
-        "rows": ["PJ-07"]
+        "rows": ["PJ-07"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07"]
+        }
       }
     ]
   }

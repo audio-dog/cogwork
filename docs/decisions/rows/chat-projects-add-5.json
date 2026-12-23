@@ -239,14 +239,14 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-05",
-    "cites": ["SP-PR-127", "SP-PR-217", "SP-Q225", "PF-08", "SF-01", "PM-20"]
+    "cites": ["SP-PR-127", "SP-PR-217", "SP-Q225", "PF-08", "SF-01", "PM-20", "SP-FR-193"]
   },
   {
     "id": "PJ-05.43",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project has the Repositories \"api\" and \"web\", and the switch \"Ignore web\" is on. A person selects \"New worktree\" for a new thread on the home screen and opens the list of the Repositories. The list has \"api\" and has no \"web\".",
+    "words": "The Project folder is not a Repository, and it holds the Repositories \"api\", \"docs\" and \"web\". The switch \"Ignore web\" is on. A person selects \"New worktree\" on the home screen and clicks the control \"All repositories\" below the composer. The menu has the items \"api\" and \"docs\" and no item \"web\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-05",
@@ -283,7 +283,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-05",
-    "cites": ["SP-PR-128", "SP-PR-237", "SP-PR-277", "SP-D19", "PF-08"]
+    "cites": ["SP-PR-128", "SP-PR-237", "SP-PR-277", "SP-D19", "PF-08", "SET-10"]
   },
   {
     "id": "PJ-05.47",

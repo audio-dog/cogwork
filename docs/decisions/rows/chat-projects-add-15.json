@@ -1,0 +1,367 @@
+[
+  {
+    "id": "PJ-05.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"~/\" in the field \"Folder path\" of the dialog \"Add folder\". The button \"Add folder\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-148"]
+  },
+  {
+    "id": "PJ-06.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of the Project \"docs\" in the Data folder does not parse. A person clicks \"Archive\" on the page Projects of Settings with \"docs\" selected. The button is \"Unarchive\", and the Projects menu of the sidebar has no row \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-250"]
+  },
+  {
+    "id": "PJ-06.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs\" exist, and \"docs\" is archived. A person opens the command palette and clicks \"New thread in...\". The group \"Projects\" has \"cogwork\" and no \"docs\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/projectGrouping.ts#L381"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-200"]
+  },
+  {
+    "id": "PJ-06.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Project order\" is \"Last user message\", the Project \"docs\" was used last before \"api\", and only \"docs\" is pinned. A person opens the command palette and clicks \"New thread in...\". \"docs\" is above \"api\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-200"]
+  },
+  {
+    "id": "PJ-06.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"alpha\" and \"docs\" exist, and only \"docs\" is pinned. A person opens the Project picker of Settings. \"docs\" is above \"alpha\", and a divider line is between the two.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["AS-3807", "SP-PR-200"]
+  },
+  {
+    "id": "PJ-07.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The icon of a Project is \"AB · violet\". A person opens the dialog \"Choose project icon\". The tab \"Monogram\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-32"]
+  },
+  {
+    "id": "PJ-07.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The icon of the Project \"cogwork\" is \"AB · violet\". A person opens the dialog \"Choose project icon\". The field \"Letters\" has the text \"AB\", and the colour \"violet\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-40", "SP-PR-33", "SP-PR-28"]
+  },
+  {
+    "id": "PJ-07.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Choose project icon\" shows the tab \"Emoji\", and the emoji \"🚀\" is selected in the grid. A person pastes \"🦊\", which is not in the grid, in the field \"Or paste any emoji\". No emoji of the grid is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-44"]
+  },
+  {
+    "id": "PJ-07.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changes the icon of the Project \"cogwork\" to a red leaf on the page Projects of Settings and clicks \"Back to app\". The person opens the Projects menu of the sidebar, and the row \"cogwork\" shows the red leaf.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-199"]
+  },
+  {
+    "id": "PJ-07.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changes the icon of the Project \"cogwork\" to a red leaf on the page Projects of Settings. The trigger of the Project picker of Settings shows the red leaf, and so does the option \"cogwork\" of its menu.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-199"]
+  },
+  {
+    "id": "PJ-07.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file gives the icon path \"assets/logo.png\", the Project folder also has the file `public/favicon.svg`, and the person chose no icon. A person selects the Project on the page Projects of Settings. The preview in the row \"Project icon\" shows the picture of `assets/logo.png`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-202", "PF-19"]
+  },
+  {
+    "id": "PJ-07.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Choose project icon\" shows the tab \"Monogram\". A person types the two full-width letters \"ａｂ\" in the field \"Letters\" and clicks \"Save icon\". The description of the row \"Project icon\" starts with \"AB · \".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-40"]
+  },
+  {
+    "id": "PJ-07.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Choose project icon\" shows the tab \"Monogram\". A person types \"a!\" in the field \"Letters\". The field is marked as not valid, and the button \"Save icon\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-42"]
+  },
+  {
+    "id": "PJ-07.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The icon of a Project is \"Automatic\". A person saves the icon \"rocket\" with the colour \"blue\" in the dialog \"Choose project icon\". The row \"Project icon\" shows the button \"Reset project icon to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-46", "SP-PR-14"]
+  },
+  {
+    "id": "PJ-07.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project folder has no image file. A person clicks \"Choose file\" in the row \"Project icon\". The list shows \"No image files found.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ProjectFaviconPickerDialog.tsx#L39"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-204"]
+  },
+  {
+    "id": "PJ-07.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file gives an icon path of 513 characters, and the Project folder has the file `public/favicon.svg`. A person selects the Project on the page Projects of Settings. The preview in the row \"Project icon\" shows the picture of `public/favicon.svg`, and the banner has a line with \"Expected a path of 512 characters or fewer. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-266", "PF-18", "AS-3710"]
+  },
+  {
+    "id": "PJ-07.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Choose project icon\" shows the tab \"Icons\". The part \"Color\" has 18 buttons with the accessible names \"gray\", \"red\", \"orange\", \"amber\", \"yellow\", \"lime\", \"green\", \"emerald\", \"teal\", \"cyan\", \"sky\", \"blue\", \"indigo\", \"violet\", \"purple\", \"fuchsia\", \"pink\" and \"rose\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-34"]
+  },
+  {
+    "id": "PJ-07.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects a Project on the page Projects of Settings. The row \"Project icon\" has two buttons with the accessible names \"Choose a project icon\" and \"Choose a project icon file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-15", "SP-PR-16"]
+  },
+  {
+    "id": "PJ-07.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Choose project icon\" shows the tab \"Icons\". The group of the tabs has the accessible name \"Icon type\", and the group of the colours has the accessible name \"Icon color\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-31", "SP-PR-33"]
+  },
+  {
+    "id": "PJ-07.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the tab \"Emoji\" in the dialog \"Choose project icon\". The field \"Or paste any emoji\" has the accessible name \"Custom emoji\" and the placeholder \"Paste an emoji\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-44"]
+  },
+  {
+    "id": "PJ-07.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The icon of the Project \"cogwork\" is \"rocket · blue\". The agent of a thread with Full access calls the Tool `projects` with the action `change` and the `icon` `null`. The row \"Project icon\" on the page Projects of Settings shows \"Automatic\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["AS-3719", "AS-7304", "PM-35"]
+  },
+  {
+    "id": "PJ-08.100",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action \"Install\" has \"Run automatically on worktree creation\" on. A person turns the same switch on for the action \"Bootstrap\" and saves it. The row \"Bootstrap\" shows the badge \"setup\", and the row \"Install\" does not.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/projectScripts.ts#L44"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["PF-10", "SP-PR-105", "SP-PR-68"]
+  },
+  {
+    "id": "PJ-08.101",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action \"Clean\" has \"Run in the thread's worktree when the thread settles\" on. A person turns the same switch on for the action \"Archive logs\" and saves it. The row \"Archive logs\" shows the badge \"on settle\", and the row \"Clean\" does not.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/projectScripts.ts#L44"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-107", "SP-PR-69"]
+  },
+  {
+    "id": "PJ-08.102",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the action \"Test\", and the Project \"docs\" has no list of its own. A person adds the action \"Lint\" with \"Add project script\" in the details card of a thread of \"docs\". The page Projects of Settings shows \"Test\" and \"Lint\" for \"docs\", and only \"Test\" with \"All projects\" selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useProjectScriptEditing.ts#L243"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-62", "AS-3709"]
+  },
+  {
+    "id": "PJ-08.103",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the setup action \"Install\" and then the action \"Test\", and no person ran an action. A person opens the details card of a thread of \"docs\". The first button of the group \"Project scripts\" is \"Test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectScriptsControl.tsx#L125"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709"]
+  },
+  {
+    "id": "PJ-08.104",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the actions \"Test\" and \"Lint\", and the first button of the group \"Project scripts\" is \"Test\". A person runs \"Lint\" from the menu \"Script actions\" of the details card. The first button of the group is \"Lint\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatTerminalActions.ts#L222"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709"]
+  },
+  {
+    "id": "PJ-08.105",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of a thread shows the button \"Test\" in the group \"Project scripts\". A person puts the pointer on the button. The tooltip \"Run Test\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectScriptsControl.tsx#L349"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709"]
+  },
+  {
+    "id": "PJ-08.106",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action \"Install\" runs on worktree creation, the action \"Clean\" runs when a thread settles, and the action \"Sync\" does the two. A person opens the menu \"Script actions\" in the details card of a thread. The menu has the items \"Install (setup)\", \"Clean (on settle)\" and \"Sync (setup, on settle)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/projectScriptsCopy.ts#L6"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709"]
+  },
+  {
+    "id": "PJ-08.107",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Script actions\" of the details card has the item \"Test\". A person clicks its button \"Edit Test\". The dialog \"Edit Action\" opens over the thread with the values of \"Test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectScriptsControl.tsx#L252"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709"]
+  },
+  {
+    "id": "PJ-08.108",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Edit Action\" of the action \"Test\" is open over a thread. A person clicks \"Delete\" and then \"Delete action\". The details card has no \"Test\", and a toast shows \"Deleted action \"Test\"\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useProjectScriptEditing.ts#L316"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709", "SP-PR-119"]
+  },
+  {
+    "id": "PJ-08.109",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" and the machine have no action. A person clicks \"Add project script\" in the details card of a thread of \"docs\". The dialog \"Add Action\" opens over the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectScriptsControl.tsx#L481"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709"]
+  }
+]

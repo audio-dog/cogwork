@@ -140,10 +140,6 @@
         "reason": "How long the fixture values of the prototype stay. The rows SP-PR-199, SP-PR-207 and SP-PR-214 hold the storage of the build."
       },
       {
-        "row": "SP-PR-3",
-        "reason": "The import of Projects and their threads (PJ-12). The lines of the area name the row only as a part of the page."
-      },
-      {
         "row": "SP-PR-4",
         "reason": "The import of Projects and their threads (PJ-12). The lines of the area name the row only as a part of the page."
       },
@@ -194,10 +190,6 @@
       {
         "row": "PM-11",
         "reason": "The rename of a Project (PJ-14). No feature of the area changes the name."
-      },
-      {
-        "row": "PM-12",
-        "reason": "The removal of a Project (PJ-13). No feature of the area removes a Project, but the banner of a failed clone uses that act."
       },
       {
         "row": "PM-14",
@@ -254,6 +246,50 @@
       {
         "row": "AS-2316",
         "reason": "The fake GitHub with many repositories for the lines of PJ-05: a part of the test tool. No builder of the feature needs it."
+      },
+      {
+        "row": "PM-38",
+        "reason": "Not PJ-01: how the stored Workspaces move, one time, with no migration code. IS-03a lists it. No builder of a feature of the area does it."
+      },
+      {
+        "row": "PM-22",
+        "reason": "Not PJ-05: the count of Issue trackers of a Project (IS-03a, IS-03b, IS-04). No feature of the area selects a tracker."
+      },
+      {
+        "row": "SP-PR-75",
+        "reason": "Not PJ-08: the actions of the machine at the start of the prototype, a fixture. SP-PR-61 gives the empty list of the build."
+      },
+      {
+        "row": "SP-PR-212",
+        "reason": "Not PJ-08: the import menu and the rows about the Project file. PJ-09 lists it."
+      },
+      {
+        "row": "SP-PR-228",
+        "reason": "Not PJ-08: the words of the import menu and of the row for a file that does not parse. PJ-09 lists it."
+      },
+      {
+        "row": "SP-PR-243",
+        "reason": "Not PJ-08: no text of the list or of the editor names the Project file. PJ-09 has the import menu, and PJ-07 has the icon."
+      },
+      {
+        "row": "SP-PR-267",
+        "reason": "Not PJ-08: an own action does not change after a pull. PJ-09.46, PJ-09.47 and PJ-09.55 show it for the Project file."
+      },
+      {
+        "row": "SP-PR-278",
+        "reason": "Not PJ-08: the last good values of the Project file, also its offered actions. PJ-09 lists it. AS-3713 has the Settings file of the Project."
+      },
+      {
+        "row": "SP-TH-7",
+        "reason": "Not PJ-02 and not PJ-03: the heading \"New projects\" on the page Threads of Settings (PJ-18). SP-TH-79 gives the effect of the setting."
+      },
+      {
+        "row": "SP-KB-71",
+        "reason": "Not PJ-08: replaced by SP-KB-Q1, which PJ-08 lists."
+      },
+      {
+        "row": "SP-KB-72",
+        "reason": "Not PJ-08: replaced by SP-KB-Q1, which PJ-08 lists."
       }
     ],
     "toOthers": [
@@ -448,198 +484,6 @@
       {
         "row": "SP-PR-5",
         "feature": "PJ-10"
-      },
-      {
-        "row": "SP-PR-6",
-        "feature": "PJ-10"
-      },
-      {
-        "row": "SP-PR-7",
-        "feature": "ST-01"
-      },
-      {
-        "row": "SP-PR-7",
-        "feature": "PJ-10"
-      },
-      {
-        "row": "SP-PR-7",
-        "feature": "PJ-12"
-      },
-      {
-        "row": "SP-PR-7",
-        "feature": "PJ-13"
-      },
-      {
-        "row": "SP-PR-7",
-        "feature": "PJ-14"
-      },
-      {
-        "row": "SP-PR-7",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-7",
-        "feature": "ST-32"
-      },
-      {
-        "row": "SP-PR-105",
-        "feature": "GI-07"
-      },
-      {
-        "row": "SP-PR-106",
-        "feature": "GI-07"
-      },
-      {
-        "row": "SP-PR-208",
-        "feature": "GI-07"
-      },
-      {
-        "row": "SP-A2",
-        "feature": "GI-07"
-      },
-      {
-        "row": "SP-PR-269",
-        "feature": "GI-07"
-      },
-      {
-        "row": "SP-PR-269",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-209",
-        "feature": "ST-03"
-      },
-      {
-        "row": "SP-KB-Q1",
-        "feature": "ST-03"
-      },
-      {
-        "row": "SP-KB-210",
-        "feature": "ST-03"
-      },
-      {
-        "row": "SP-KB-219",
-        "feature": "ST-03"
-      },
-      {
-        "row": "SP-KB-220",
-        "feature": "ST-03"
-      },
-      {
-        "row": "SP-KB-316",
-        "feature": "ST-03"
-      },
-      {
-        "row": "SP-KB-338",
-        "feature": "ST-03"
-      },
-      {
-        "row": "SP-PR-213",
-        "feature": "ST-31"
-      },
-      {
-        "row": "SP-PR-250",
-        "feature": "PJ-10"
-      },
-      {
-        "row": "SP-PR-250",
-        "feature": "GI-01"
-      },
-      {
-        "row": "SP-PR-250",
-        "feature": "MO-01"
-      },
-      {
-        "row": "SP-PR-251",
-        "feature": "PJ-10"
-      },
-      {
-        "row": "SP-PR-258",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-258",
-        "feature": "PJ-13"
-      },
-      {
-        "row": "SP-PR-259",
-        "feature": "PJ-14"
-      },
-      {
-        "row": "SP-PR-260",
-        "feature": "PJ-13"
-      },
-      {
-        "row": "SP-PR-262",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-263",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-264",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-266",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-263",
-        "feature": "ST-32"
-      },
-      {
-        "row": "SP-PR-267",
-        "feature": "GI-01"
-      },
-      {
-        "row": "SP-PR-267",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-268",
-        "feature": "PJ-10"
-      },
-      {
-        "row": "SP-PR-268",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-FR-268",
-        "feature": "PJ-10"
-      },
-      {
-        "row": "SP-FR-268",
-        "feature": "ST-32"
-      },
-      {
-        "row": "MA-Q6",
-        "feature": "PJ-18"
-      },
-      {
-        "row": "AS-3707",
-        "feature": "PJ-10"
-      },
-      {
-        "row": "AS-3707",
-        "feature": "PJ-13"
-      },
-      {
-        "row": "AS-3707",
-        "feature": "PJ-14"
-      },
-      {
-        "row": "AS-3709",
-        "feature": "TH-24"
-      },
-      {
-        "row": "MA-1113",
-        "feature": "ST-32"
-      },
-      {
-        "row": "AS-3705",
-        "feature": "TH-08"
       }
     ]
   }
