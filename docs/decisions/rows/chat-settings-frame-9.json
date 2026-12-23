@@ -8,18 +8,18 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-31",
-    "cites": ["AM-07", "SP-PR-213", "AS-3250"]
+    "cites": ["AM-07", "SP-PR-213", "AS-3250", "SP-PR-207"]
   },
   {
     "id": "ST-31.22",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project file of \"docs\" has a create command with the badge \"Needs approval\" on the page Projects, and the thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to turn the command on. The Tool call gives a failure, and the badge stays \"Needs approval\".",
+    "words": "The Project file of \"docs\" has a create command with the badge \"Needs approval\" on the page Projects, and the thread has the Permission mode \"Full access\". The agent calls the Tool `settings` with the action `set`, the key that the create command has in the Project file, the text of the command and the Project \"docs\". The Tool call gives a failure, and the badge stays \"Needs approval\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-31",
-    "cites": ["AM-07", "PF-13"]
+    "cites": ["AM-07", "PF-13", "AS-3250"]
   },
   {
     "id": "ST-32.1",
@@ -62,7 +62,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-FR-129", "SP-FR-211", "SET-15", "SP-GE-40", "SP-GE-32", "SP-FR-206"]
+    "cites": ["SP-FR-129", "SP-FR-211", "SET-15", "SP-GE-40", "SP-GE-32", "SP-FR-206", "SP-PR-247"]
   },
   {
     "id": "ST-32.4",
@@ -126,7 +126,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The machine has no editor that Cogwork knows. A person clicks \"Open\" in the row \"Settings file\". A toast shows \"Unable to open settings file\".",
+    "words": "The open command of the editor of the person fails. A person clicks \"Open\" in the row \"Settings file\" on the page General. A toast shows \"Unable to open settings file\", with the cause as its description.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
@@ -150,7 +150,12 @@
       "SP-Q14",
       "SP-FR-170",
       "SP-FR-171",
-      "SP-FR-255"
+      "SP-FR-255",
+      "SP-PR-182",
+      "SP-PR-183",
+      "SP-PR-187",
+      "SP-PR-242",
+      "SP-PR-247"
     ]
   },
   {
@@ -173,7 +178,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-FR-130", "SP-FR-174"]
+    "cites": ["SP-FR-130", "SP-FR-174", "SP-PR-184", "SP-PR-185", "SP-PR-223"]
   },
   {
     "id": "ST-32.13",
@@ -184,7 +189,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-FR-213"]
+    "cites": ["SP-FR-213", "SP-PR-188", "SP-PR-223"]
   },
   {
     "id": "ST-32.14",
@@ -206,7 +211,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-KB-12", "SP-KB-14", "SP-KB-203", "SET-12", "SP-Q512"]
+    "cites": ["SP-KB-12", "SP-KB-14", "SP-KB-203", "SET-12", "SP-Q512", "SP-KB-312"]
   },
   {
     "id": "ST-32.16",
@@ -224,13 +229,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The machine has no editor that Cogwork knows. A person clicks \"Open keybindings.jsonc\" on the page Keybindings. A toast shows \"Unable to open keybindings file\".",
+    "words": "The open command of the editor of the person fails. A person clicks \"Open keybindings.jsonc\" on the page Keybindings. A toast shows \"Unable to open keybindings file\", with the cause as its description.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/KeybindingsSettings.tsx#L1575"
     ],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-KB-12", "SP-KB-203", "SP-Q511"]
+    "cites": ["SP-KB-12", "SP-KB-203", "SP-Q511", "SP-KB-204", "SP-FR-212"]
   },
   {
     "id": "ST-32.18",
@@ -241,7 +246,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-KB-13", "SP-KB-12"]
+    "cites": ["SP-KB-13", "SP-KB-12", "SP-KB-312"]
   },
   {
     "id": "ST-32.19",
@@ -362,7 +367,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-FR-264"]
+    "cites": ["SP-FR-264", "SP-D19"]
   },
   {
     "id": "ST-32.30",

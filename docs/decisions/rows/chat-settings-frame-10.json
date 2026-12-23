@@ -96,7 +96,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-FR-116"]
+    "cites": ["SP-FR-116", "SP-FR-115"]
   },
   {
     "id": "ST-32.42",
@@ -114,11 +114,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project file of \"docs\" sets the workspace to \"worktree\", and then a person removes the last bracket of the file. The person selects \"docs\" on the page Threads. The row \"Workspace\" shows \"New worktree\", and the select opens with a click.",
+    "words": "The Project file of \"docs\" sets the workspace to \"worktree\", and then a person removes the last bracket of the file. The person selects \"docs\" on the page Threads. The row \"Workspace\" shows \"New worktree\" and the text \"Project file\" after its title, and the select opens with a click.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-FR-116", "SP-FR-251", "PF-16"]
+    "cites": ["SP-FR-116", "SP-FR-251", "PF-16", "SP-D19"]
   },
   {
     "id": "ST-32.44",
@@ -279,7 +279,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Settings file of \"docs\", its Project file and `settings.jsonc` each have one unknown key. A person selects \"docs\" on the page Threads. The banner has the title \"3 problems\" and the groups \"Project settings\", \"Project file\" and \"Settings file\", in this order.",
+    "words": "The Settings file of \"docs\", its Project file and `settings.jsonc` each have one unknown key. A person selects \"docs\" on the page Threads. The banner has the title \"3 problems\" and the groups \"Project settings\" with `projects/<ProjectId>/settings.jsonc`, \"Project file\" with `.cogwork/settings.jsonc` and \"Settings file\" with `settings.jsonc`, in this order.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",

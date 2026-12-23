@@ -52,7 +52,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-FR-199", "SET-20", "SP-FR-242"]
+    "cites": ["SP-FR-199", "SET-20", "SP-FR-242", "SP-D19"]
   },
   {
     "id": "ST-32.71",
@@ -114,11 +114,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `settings.jsonc` has a list of two Project actions, and one of them has no command. A person opens the page Projects. The list of actions is empty, and the banner has \"Value not valid\" with \"Expected a list of up to 50 actions.\"",
+    "words": "The file `settings.jsonc` has a list of two Project actions, and the second has no command. A person opens the page Projects. The list of actions is empty, and the banner has \"Value not valid\" with \"Action 2 is not valid: the command is missing. Expected a list of up to 50 actions. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-FR-268", "AS-3236", "AS-407"]
+    "cites": ["SP-FR-268", "AS-3236", "AS-407", "SP-PR-261"]
   },
   {
     "id": "ST-32.77",
@@ -169,11 +169,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `keybindings.jsonc` does not parse. A person records a new key for \"Sidebar: Toggle\" on the page Keybindings and saves it. The text of the file is the same as before.",
+    "words": "The file `keybindings.jsonc` does not parse. A person opens the page Keybindings and clicks the key button of \"Sidebar: Toggle\". The button is disabled, and the row does not wait for a key.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-32",
-    "cites": ["SP-KB-209"]
+    "cites": ["SP-KB-209", "AS-3235"]
   },
   {
     "id": "ST-33.1",
@@ -184,7 +184,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-33",
-    "cites": ["TS-33", "AS-3260", "MA-1306"]
+    "cites": ["TS-33", "AS-3260", "MA-1306", "SP-HA-209"]
   },
   {
     "id": "ST-33.2",
@@ -213,7 +213,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person turns \"Save the messages of each Harness process\" on, sends the message \"Hello\" in a new thread, and the turn ends. The folder `cache/harness-messages` has one file for the thread. The first line of the file has the Harness, the date and the version, and a line after it has \"Hello\".",
+    "words": "A person turns \"Save the messages of each Harness process\" on, sends the message \"Hello\" in a new thread, and the turn ends. The folder `cache/harness-messages/<thread id>` has one file with the name `<start time>.jsonl`. The first line of the file has the Harness, the thread id as the case, the date, the version and the origin `recorded`, and a line after it has \"Hello\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-33",
@@ -250,6 +250,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-33",
-    "cites": ["AS-3260"]
+    "cites": ["AS-3260", "SP-FR-115", "SP-HA-3"]
   }
 ]

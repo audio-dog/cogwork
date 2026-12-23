@@ -21,7 +21,6 @@
       "apps/web/src/components/settings/SettingsGroup.tsx",
       "apps/web/src/components/settings/AdvancedSettings.tsx",
       "apps/web/src/components/settings/SettingsPanels.tsx",
-      "apps/web/src/components/settings/IntervalSecondsField.tsx",
       "apps/web/src/components/settings/StorageSettings.tsx",
       "apps/web/src/components/settings/BranchNamingSettings.tsx",
       "apps/web/src/routes/_chat.settings.tsx",
@@ -276,7 +275,24 @@
       "AS-3219",
       "AS-3220",
       "AS-3223",
-      "AS-3224"
+      "AS-3224",
+      "SP-FR-116",
+      "SP-FR-261",
+      "SP-WT-12",
+      "SP-WT-13",
+      "SP-WT-14",
+      "SP-WT-31",
+      "SP-WT-50",
+      "SP-WT-52",
+      "SP-WT-53",
+      "SP-WT-69",
+      "SP-D18",
+      "UP-16",
+      "MA-328",
+      "AS-6402",
+      "AS-7402",
+      "AS-7403",
+      "AS-3225"
     ]
   },
   {
@@ -344,7 +360,14 @@
       "AS-3201",
       "AS-3202",
       "AS-3203",
-      "AS-3215"
+      "AS-3215",
+      "AS-5108",
+      "AS-6002",
+      "AS-7109",
+      "KB-71",
+      "KB-72",
+      "SP-PR-200",
+      "SP-KB-Q1"
     ]
   },
   {
@@ -376,7 +399,19 @@
       "apps/web/src/index.css",
       "packages/shared/src/keybindings.ts"
     ],
-    "bears": ["KB-86", "KB-87", "KB-88", "KB-89", "SP-Q507", "SP-Q509", "SP-KB-224", "SET-11", "AS-3204"]
+    "bears": [
+      "KB-86",
+      "KB-87",
+      "KB-88",
+      "KB-89",
+      "SP-Q507",
+      "SP-Q509",
+      "SP-KB-224",
+      "SET-11",
+      "AS-3204",
+      "SP-KB-334",
+      "AS-3205"
+    ]
   },
   {
     "id": "ST-10",

@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "settings-frame",
+    "spec": "chat",
+    "about": "the Settings window, its search, the command palette, the keyboard focus and the Settings files",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3201,
+      "to": 3299
+    },
+    "reads": [],
+    "notHere": [
+      {
+        "row": "AS-4003",
+        "reason": "Not ST-13: MO-14 lists it. It names ST-13 only to say that a managed policy is out."
+      },
+      {
+        "row": "AS-7401",
+        "reason": "Not ST-01: ST-33 lists it for the section Diagnostics, and RM-10a has Close to hide."
+      },
+      {
+        "row": "RD-917",
+        "reason": "Not ST-01: ST-33 lists it for the section Diagnostics, and RM-10a has Close to hide."
+      },
+      {
+        "row": "RD-308",
+        "reason": "Not ST-01: ST-32 lists it, because ST-32 makes the store of the settings."
+      },
+      {
+        "row": "RD-321",
+        "reason": "Not ST-01: ST-32 lists it, because ST-32 makes the store of the settings."
+      },
+      {
+        "row": "RD-322",
+        "reason": "Not ST-01: ST-32 lists it, because ST-32 makes the store of the settings."
+      },
+      {
+        "row": "RD-406",
+        "reason": "Not ST-01: ST-32 lists it, because ST-32 makes the store of the settings."
+      },
+      {
+        "row": "RD-503",
+        "reason": "Not ST-01: ST-32 lists it, because ST-32 makes the store of the settings."
+      },
+      {
+        "row": "SP-WT-69",
+        "reason": "Not ST-32: ST-01 lists it, and AS-3213 has the toast of a write that fails."
+      },
+      {
+        "row": "SP-Q9",
+        "reason": "Not ST-32: ST-01 lists it with the reset button of a row (ST-01.133)."
+      },
+      {
+        "row": "SP-HA-5",
+        "reason": "Not ST-01: the results of the page Harnesses. ST-01 has the rule of the index (SP-FR-54, SP-FR-55)."
+      },
+      {
+        "row": "SP-TO-7",
+        "reason": "Not ST-01: the result of one section of the page Tools. MS-07 lists it."
+      },
+      {
+        "row": "SP-KB-215",
+        "reason": "Not ST-01: the result of the page Keybindings. ST-03 lists it."
+      },
+      {
+        "row": "SP-PR-275",
+        "reason": "Not ST-01: the results of the Repositories. PJ-05 lists it with AS-3706."
+      },
+      {
+        "row": "SP-PR-7",
+        "reason": "Not ST-01 and not ST-32: the results of the page Projects. ST-32 has its two file rows from SP-PR-183 and SP-PR-187."
+      },
+      {
+        "row": "SP-PR-6",
+        "reason": "Not ST-01: an alert on the page Projects. PJ-05 and PJ-10 list it."
+      },
+      {
+        "row": "SP-FR-257",
+        "reason": "Not ST-01: the menu of the Project picker, which PJ-10 builds."
+      },
+      {
+        "row": "SP-PR-248",
+        "reason": "Not ST-01: the menu of the Project picker, which PJ-10 builds."
+      },
+      {
+        "row": "SP-FR-172",
+        "reason": "Not ST-01: the words of the tooltip, which ST-32.36 shows. ST-01 has the form of the control."
+      },
+      {
+        "row": "SP-FR-183",
+        "reason": "Not ST-01: a part of the Setting definition, which ST-32 makes (AS-3239). ST-01 has the row that shows it."
+      },
+      {
+        "row": "SP-FR-184",
+        "reason": "Not ST-01: a part of the Setting definition, which ST-32 makes (AS-3239). ST-01 has the row that shows it."
+      },
+      {
+        "row": "SP-FR-185",
+        "reason": "Not ST-01: a part of the Setting definition, which ST-32 makes (AS-3239). ST-01 has the row that shows it."
+      },
+      {
+        "row": "SP-FR-186",
+        "reason": "Not ST-01: a part of the Setting definition, which ST-32 makes (AS-3239). ST-01 has the row that shows it."
+      },
+      {
+        "row": "SP-FR-187",
+        "reason": "Not ST-01: a part of the Setting definition, which ST-32 makes (AS-3239). ST-01 has the row that shows it."
+      },
+      {
+        "row": "SP-FR-188",
+        "reason": "Not ST-01: a part of the Setting definition, which ST-32 makes (AS-3239). ST-01 has the row that shows it."
+      },
+      {
+        "row": "SP-FR-189",
+        "reason": "Not ST-01: a part of the Setting definition, which ST-32 makes (AS-3239). ST-01 has the row that shows it."
+      },
+      {
+        "row": "SP-HA-322",
+        "reason": "Not ST-32: the list row of an account is a part of the page Harnesses. PS-05 and PJ-11 have its problem text."
+      },
+      {
+        "row": "SP-FR-263",
+        "reason": "Not ST-32: the second writer is the Tool of ST-31, which lists it."
+      },
+      {
+        "row": "SP-PR-263",
+        "reason": "Not ST-32: a case of the read of the Project file, which PJ-09 has (PJ-09.29)."
+      },
+      {
+        "row": "PM-37",
+        "reason": "Not ST-32: a rename of two glossary terms. Its proof is a document."
+      },
+      {
+        "row": "PH-30",
+        "reason": "Not ST-32: the budget of a handoff. ST-32 lists AS-6402, which has the definition of the setting."
+      },
+      {
+        "row": "AS-3406",
+        "reason": "Not ST-32: AS-3235 decides the same and has the lower number."
+      },
+      {
+        "row": "AS-3407",
+        "reason": "Not ST-32: the problem of one rule on the page Keybindings. ST-03 has its lines (ST-03.237 to ST-03.249)."
+      },
+      {
+        "row": "SP-KB-221",
+        "reason": "Not ST-32: the problem of one rule on the page Keybindings. ST-03 has its lines (ST-03.237 to ST-03.249)."
+      },
+      {
+        "row": "MA-Q17",
+        "reason": "Not ST-31 and not ST-32: three more Setting definitions, for the limits of the Runs. AU-05 lists it."
+      },
+      {
+        "row": "AS-7007",
+        "reason": "Not ST-01 and not ST-31: the Setting definitions of the page Workflows. AU-05 builds the page."
+      },
+      {
+        "row": "AS-7008",
+        "reason": "Not ST-01: one row of the page Workflows. AU-05 builds the page."
+      },
+      {
+        "row": "SP-GE-38",
+        "reason": "Not ST-04: the control of the order is in the sidebar. ST-04 has the order from AS-416."
+      },
+      {
+        "row": "KB-17",
+        "reason": "Not ST-04: one App command. The palette lists each one from the list of App commands (SP-KB-232)."
+      },
+      {
+        "row": "KB-73",
+        "reason": "Not ST-04: one App command. The palette lists each one from the list of App commands (SP-KB-232)."
+      },
+      {
+        "row": "AS-3403",
+        "reason": "Not ST-04: AS-3215 decides the same point and has the lower number."
+      },
+      {
+        "row": "AS-3404",
+        "reason": "Not ST-04: AS-3203 decides the same four commands and has the lower number."
+      },
+      {
+        "row": "AS-7118",
+        "reason": "Not ST-04: AS-3203 decides the same four commands and has the lower number."
+      },
+      {
+        "row": "SP-KB-336",
+        "reason": "Not ST-05: the dispatch of Escape, which ST-03 lists. ST-01 has the Escape rules of Settings (SP-FR-14)."
+      }
+    ],
+    "toOthers": []
+  }
+]

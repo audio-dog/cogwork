@@ -53,7 +53,7 @@ with keys.
 ## The messages of a Harness process
 
 This is a diagnostic setting. A person turns it on to give the cause of a problem to the people who build
-Cogwork.
+Cogwork. The two diagnostic rows of the page General, which `main` has today, are here also.
 
 <!-- decisions:features ST-33 -->
 <!-- decisions:end -->

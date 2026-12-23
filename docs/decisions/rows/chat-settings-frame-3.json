@@ -294,7 +294,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-01",
-    "cites": ["SP-FR-63"]
+    "cites": ["SP-FR-63", "SP-FR-261"]
   },
   {
     "id": "ST-01.107",
@@ -393,7 +393,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-01",
-    "cites": ["SP-FR-104"]
+    "cites": ["SP-FR-104", "SP-WT-50"]
   },
   {
     "id": "ST-01.116",

@@ -37,7 +37,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens Settings. The entries of the sidebar are, from the top, \"General\", \"Appearance\", \"Chat\", \"Diffs & pull requests\" and \"Keybindings\"; below the heading \"Agents\", \"Harnesses\", \"Tools\", \"Threads\" and \"Workflows\"; below the heading \"Code\", \"Projects\", \"Source control & issues\" and \"Worktrees\"; and then \"About\" and \"Archive\".",
+    "words": "A person opens Settings. The entries of the sidebar are, from the top, \"General\", \"Appearance\", \"Chat\", \"Diffs & pull requests\" and \"Keybindings\"; below the heading \"Agents\", \"Harnesses\", \"Tools\", \"Threads\", \"Workflows\", \"Plugins\" and \"Connections\"; below the heading \"Code\", \"Projects\", \"Source control & issues\" and \"Worktrees\"; and then \"About\" and \"Archive\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-01",
@@ -50,7 +50,9 @@
       "SP-AB-1",
       "SP-SC-1",
       "SP-WT-1",
-      "SP-FR-38"
+      "SP-FR-38",
+      "AS-7402",
+      "AS-7403"
     ]
   },
   {
@@ -434,11 +436,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The search \"ignore\" of Settings has the highlight on its last result. A person deletes the folder of a Repository of \"docs\" on the disk, and the result of that Repository goes. The last result of the list has the highlight.",
+    "words": "The search \"acme\" of Settings has two results, the Harness accounts \"Acme one\" and \"Acme two\", and the second has the highlight. A person removes the account \"Acme two\" on the page Harnesses. The list has only the result \"Acme one\", and it has the highlight.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-01",
-    "cites": ["SP-FR-47", "SP-FR-266"]
+    "cites": ["SP-FR-47"]
   },
   {
     "id": "ST-01.79",

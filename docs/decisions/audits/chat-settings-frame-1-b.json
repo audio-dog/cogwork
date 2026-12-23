@@ -11,67 +11,111 @@
         "words": "SET-09: a search result shows \"Page › Section\". ST-04.59 expects \"Settings · Appearance\" (the t3code form), and SET-09 is in the bears of ST-04; the settings search of ST-01 and other areas uses \"Page › Section\". The row wins (CD-06): the palette result of \"Word wrap\" has \"Appearance › <section>\" below it.",
         "source": "SET-09",
         "verdict": "wrong",
-        "rows": ["ST-04.59", "SET-09"]
+        "rows": ["ST-04.59", "SET-09"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-04.59"]
+        }
       },
       {
         "words": "AS-3201 (each App command is one row with the label of the list): DI-06.29 has a person select \"Go to file\" in the palette, and ST-04.20 says that no row has the title \"Go to file\". DI-06.29 is the wrong line: the row is \"File Picker: Toggle\".",
         "source": "AS-3201",
         "verdict": "wrong",
-        "rows": ["ST-04.20", "AS-3201", "DI-06.29"]
+        "rows": ["ST-04.20", "AS-3201", "DI-06.29"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The item says it: DI-06.29 is the wrong line, and ST-04.20 agrees with AS-3201 and SP-KB-232. An entry for the area diffs-files gives the correction."
+        }
       },
       {
         "words": "AS-3201: US-01.5 has a person select \"Open usage\", the t3code title of the App command `usage.open`. The label of the list is \"Usage: Toggle\" (KB rows), so US-01.5 names a row that does not exist. It contradicts AS-3201 and the lines of ST-04.",
         "source": "AS-3201",
         "verdict": "wrong",
-        "rows": ["AS-3201", "US-01.5"]
+        "rows": ["AS-3201", "US-01.5"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The item says it: US-01.5 is the wrong line, and the lines of ST-04 agree with AS-3201 and SP-KB-232. The fixer of the area usage corrected US-01.5 to Usage: Toggle."
+        }
       },
       {
         "words": "AS-3203 puts \"Workflows: Toggle\" and the three \"Thread Filter:\" commands in the group \"Navigation\". SP-KB-18 and SP-KB-25 give the group by the prefix of the id: `workflows.` and `threadFilter.` are not prefixes of \"Navigation\", so they are in \"Other\". AS-3404 says \"Other\" for the same question. Correct AS-3203.",
         "source": "SP-KB-25",
         "verdict": "wrong",
-        "rows": ["AS-3203", "SP-KB-18", "SP-KB-25", "AS-3404"]
+        "rows": ["AS-3203", "SP-KB-18", "SP-KB-25", "AS-3404"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3203"]
+        }
       },
       {
         "words": "AS-3203: a filter command does the click on its chip, and a second time turns the filter off. ST-04.27 has only the first time. The second time is only in AU-06.176 of the Workflows spec.",
         "source": "AS-3203",
         "verdict": "in-part",
-        "rows": ["ST-04.27", "AS-3203"]
+        "rows": ["ST-04.27", "AS-3203"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-04.73"]
+        }
       },
       {
         "words": "AS-3201: an action of the t3code palette with no App command keeps its t3code title. Of the actions of the open thread, the lines have only \"Snooze\" and \"Archive thread\". No line has \"Delete\" (and its confirmation), \"Mark unread\", \"Wake thread\" or the \"Copy\" choices, which the t3code palette lists (CommandPaletteThreadActions.tsx, threadActionMenu.logic.ts). The surface has no prototype, so each control has a line (CD-04).",
         "source": "AS-3201",
         "verdict": "in-part",
-        "rows": ["ST-04.39", "ST-04.40", "AS-3201"]
+        "rows": ["ST-04.39", "ST-04.40", "AS-3201"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-04.74", "ST-04.75", "ST-04.76", "ST-04.77", "ST-04.78", "ST-04.79", "ST-04.80"]
+        }
       },
       {
         "words": "AS-3202: the palette lists a command when its thing was there as it opened, \"an open model picker\" included. ST-04.22 has only the closed picker. No line opens the palette over an open model picker and finds \"Model Picker: Jump: 1\".",
         "source": "AS-3202",
         "verdict": "not-covered",
-        "rows": ["ST-04.22", "AS-3202"]
+        "rows": ["ST-04.22", "AS-3202"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-04.81"]
+        }
       },
       {
         "words": "AS-3202 names \"a terminal with the focus\" and \"Terminal: Split\" as a case where the palette lists the command. KB-1 (`!terminalFocus`, ST-04.3) says that Mod+K does not open the palette from a focused terminal, so with the default keys the case cannot occur, and a terminal command is never in the palette. The assumption needs a rule that a builder can act on.",
         "source": "KB-1",
         "verdict": "wrong",
-        "rows": ["AS-3202", "KB-1", "ST-04.3"]
+        "rows": ["AS-3202", "KB-1", "ST-04.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-04.82", "AS-3202"]
+        }
       },
       {
         "words": "Main act \"searches themes\" (`does` of ST-04): no line types the name of a theme into the first view of the palette. ST-04.53 to ST-04.55 only open the lists. t3code shows the choice as a row of the group \"Suggestions\" (buildNestedSearchItems, CommandPalette.logic.ts); with the label of AS-3201 the form of that row is not stated either.",
         "source": "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
         "verdict": "not-covered",
-        "rows": ["ST-04.53", "ST-04.55"]
+        "rows": ["ST-04.53", "ST-04.55"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-04.83", "AS-3201"]
+        }
       },
       {
         "words": "AS-6002: while a Run is active, the palette has no \"Restart agent session\" in its thread. The row is not in the bears of ST-04, and ST-04.34 says only \"A thread is open\". The line is in TC-16.11.",
         "source": "AS-6002",
         "verdict": "not-covered",
-        "rows": ["ST-04.34", "AS-6002", "TC-16.11"]
+        "rows": ["ST-04.34", "AS-6002", "TC-16.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-04.84"]
+        }
       },
       {
         "words": "Exact words: ST-04.32 (\"the ways to add a Project\": the heading is \"Sources\" with \"Local folder\", PJ-01.2), ST-04.35 (\"the dialog to link a pull request\": \"Link pull request\"), ST-04.36 (\"the tab of the linked items\") and ST-04.57 (\"the search of the Project contents\") describe a text and do not quote it.",
         "source": "AS-3201",
         "verdict": "wrong",
-        "rows": ["ST-04.32", "ST-04.35", "ST-04.36", "ST-04.57"]
+        "rows": ["ST-04.32", "ST-04.35", "ST-04.36", "ST-04.57"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-04.32", "ST-04.35", "ST-04.36", "ST-04.57"]
+        }
       }
     ]
   },
@@ -87,13 +131,21 @@
         "words": "ST-05.16 does not say that the thread has no details card, no panel and no terminal. F6 from the composer goes to the next area in order (details card, panel, terminal) before it wraps to the conversation, as ST-05.3 and ST-05.4 state. The start of the line does not give its result; ST-05.7 has the complete start.",
         "source": "KB-86",
         "verdict": "wrong",
-        "rows": ["ST-05.16", "ST-05.7", "ST-05.3"]
+        "rows": ["ST-05.16", "ST-05.7", "ST-05.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-05.16"]
+        }
       },
       {
         "words": "Enter on the header of a shelf opens or closes it (\"Enter: Opens the focused thread or toggles a group\", docs/user/keyboard-focus.md of t3code). ST-05.26 has only Enter on a thread row; the shelf lines use the arrow keys.",
         "source": "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L15",
         "verdict": "in-part",
-        "rows": ["ST-05.26", "ST-05.27"]
+        "rows": ["ST-05.26", "ST-05.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-05.33"]
+        }
       }
     ]
   },
@@ -109,49 +161,81 @@
         "words": "ST-31.22 cannot be a Scenario step: it says that the agent calls `settings` to \"turn the command on\", and the input of AS-3250 (find, set, reset with `key` or `rule`) has no such call. The \"on\" state is not a setting (SP-FR-260, MA-1125), so there is no key. GI-10.38 has the same fault. State the call (for example `set` of the create command key) and what fails.",
         "source": "AS-3250",
         "verdict": "wrong",
-        "rows": ["ST-31.22", "AS-3250", "AM-07", "GI-10.38"]
+        "rows": ["ST-31.22", "AS-3250", "AM-07", "GI-10.38"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-31.22"]
+        }
       },
       {
         "words": "SP-FR-263: the agent can set and RESET a setting for one Project. ST-31.2 resets only for the machine, and ST-31.5 only sets for a Project. No line resets the value of \"docs\" and sees the inherited value.",
         "source": "SP-FR-263",
         "verdict": "not-covered",
-        "rows": ["ST-31.2", "ST-31.5", "SP-FR-263"]
+        "rows": ["ST-31.2", "ST-31.5", "SP-FR-263"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-31.23"]
+        }
       },
       {
         "words": "TO-11, SP-KB-222 and AS-3250 (`reset` has `key` or `rule`): the agent changes the Keybinding rules of the person, removal included. ST-31.15 only adds a rule. No line removes one.",
         "source": "SP-KB-222",
         "verdict": "not-covered",
-        "rows": ["ST-31.15", "SP-KB-222", "AS-3250"]
+        "rows": ["ST-31.15", "SP-KB-222", "AS-3250"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-31.24"]
+        }
       },
       {
         "words": "SP-KB-222: the Tool uses the same write rules as the page. No line gives the Tool a rule that is not valid (an unknown command id, a key text or a condition that does not parse) and sees a failure with `keybindings.jsonc` not changed.",
         "source": "SP-KB-222",
         "verdict": "not-covered",
-        "rows": ["ST-31.15", "SP-KB-222", "SP-KB-221"]
+        "rows": ["ST-31.15", "SP-KB-222", "SP-KB-221"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-31.25", "ST-31.26", "ST-31.27"]
+        }
       },
       {
         "words": "SET-21 and AM-03: the Tool cannot change the default Permission mode, \"for the machine or for one Project\". ST-31.11 and MO-06.18 try only the machine value. No line tries `threads.permissions` with a `project`.",
         "source": "SET-21",
         "verdict": "in-part",
-        "rows": ["ST-31.11", "SET-21", "AM-03"]
+        "rows": ["ST-31.11", "SET-21", "AM-03"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-31.28"]
+        }
       },
       {
         "words": "SET-13: an agent \"in Full access\" can also edit a Settings file. ST-31.19 gives no Permission mode for the thread.",
         "source": "SET-13",
         "verdict": "in-part",
-        "rows": ["ST-31.19", "SET-13"]
+        "rows": ["ST-31.19", "SET-13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-31.19"]
+        }
       },
       {
         "words": "SP-FR-263: a change by the agent shows at once in the value, the reset button and the banner. No line of ST-31 has the banner: an edit of the file by the agent with a bad value shows the problem in the open page.",
         "source": "SP-FR-263",
         "verdict": "not-covered",
-        "rows": ["ST-31.19", "SP-FR-263"]
+        "rows": ["ST-31.19", "SP-FR-263"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-31.29"]
+        }
       },
       {
         "words": "AS-6504 (the `settings` Tool does not only read, cannot destroy, does not reach an outside system) and AM-04 (what each Harness asks for such a Tool: Claude Code asks in plan mode, Codex by the annotations) are not in the bears of ST-31. The builder of the Tool gets the annotations wrong without them, and a Tool with none asks the person below Full access.",
         "source": "AS-6504",
         "verdict": "not-covered",
-        "rows": ["AS-6504", "AM-04", "TO-23"]
+        "rows": ["AS-6504", "AM-04", "TO-23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-6504", "AM-04"]
+        }
       }
     ]
   }

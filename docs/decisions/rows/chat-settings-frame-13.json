@@ -1,0 +1,330 @@
+[
+  {
+    "id": "ST-04.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A snoozed thread is open. A person opens the palette and clicks \"Wake thread\". The card of the thread is in the open list of the sidebar.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThreadActions.tsx#L78",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.77",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread that works on the branch `fix/login` in a worktree folder is open. A person opens the palette and clicks \"Copy\". The palette shows the group \"Copy\" with \"Path\", \"Branch\", \"Thread\" and \"Thread ID\", in this order.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThreadActions.tsx#L78",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.78",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread that works on the branch `fix/login` in a worktree folder is open. A person opens the palette and types \"new thread on\". The list has the row \"New thread on fix/login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThreadActions.tsx#L78",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.79",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of the Project \"docs\" is open, and the sidebar has no Project scope. A person opens the palette and types \"filter by\". The list has the row \"Filter by docs\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThreadActions.tsx#L78",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.80",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is open. A person opens the palette and types \"turn into\". The list has the row \"Turn into project\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThreadActions.tsx#L78",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.81",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the open thread is open. A person presses `Mod+K` and types \"model picker\". The list has the row \"Model Picker: Jump: 1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3202"]
+  },
+  {
+    "id": "ST-04.82",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer of the open thread has one terminal, and the cursor is in the composer. A person opens the palette and clicks \"Terminal: Split\". The drawer shows two terminals side by side.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3202"]
+  },
+  {
+    "id": "ST-04.83",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and types \"ocean\". The group \"Suggestions\" has the row \"Change theme: Ocean\". The person clicks it, and the app has the colors of \"Ocean\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L752"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.84",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of an active Run is open. A person opens the palette and types \"restart\". The list has no row \"Restart agent session\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-6002"]
+  },
+  {
+    "id": "ST-04.85",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person opens the palette and clicks \"Link issue to thread\". The dialog \"Link issue\" opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-5108"]
+  },
+  {
+    "id": "ST-04.86",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and clicks \"Open Work item\". The palette stays open with the placeholder \"URL, number or title\" in its field.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-7109"]
+  },
+  {
+    "id": "ST-04.87",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs\" exist, and only \"docs\" is pinned. A person opens the palette and clicks \"New thread in...\". \"docs\" is above \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["SP-PR-200"]
+  },
+  {
+    "id": "ST-04.88",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs\" exist, and \"docs\" is archived. A person opens the palette and clicks \"New thread in...\". The group \"Projects\" has no row \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["SP-PR-200"]
+  },
+  {
+    "id": "ST-04.89",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"docs\" and \"api\" each have an action with the id `test`, and a thread of \"docs\" is open. A person opens the palette and types \"run script\". The list has one row \"Run Script: Test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["SP-KB-Q1"]
+  },
+  {
+    "id": "ST-05.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the header of the closed shelf \"Working\". A person presses Enter. The shelf opens, and the focus stays on the header.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-31.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person set the workspace of the Project \"docs\" to \"worktree\", the machine has no value, and the thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to reset `threads.workspace` for \"docs\". The row \"Workspace\" on the page Threads with \"docs\" selected shows \"Current checkout\" and no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["TO-11", "SET-13", "SP-FR-263", "AS-3250"]
+  },
+  {
+    "id": "ST-31.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person has the rule with the key `Mod+Shift+Y` for `sidebar.toggle`, the page Keybindings is open, and the thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to reset that rule. No row of the page shows the key caps of `Mod+Shift+Y`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["TO-11", "SET-21", "SP-KB-222", "SP-FR-263", "AS-3250"]
+  },
+  {
+    "id": "ST-31.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to add a rule with the key `Mod+Shift+Y` for the command `nope.thing`, which does not exist. The Tool call gives a failure, and the file `keybindings.jsonc` does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SP-KB-222", "TO-40", "AS-3250"]
+  },
+  {
+    "id": "ST-31.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to add a rule with the key `Foo+K` for `sidebar.toggle`. The Tool call gives a failure, and the file `keybindings.jsonc` does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SP-KB-222", "TO-40", "AS-3250"]
+  },
+  {
+    "id": "ST-31.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to add a rule with the key `Mod+Shift+Y` for `sidebar.toggle` and the condition `terminalFocus &&`. The Tool call gives a failure, and the file `keybindings.jsonc` does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SP-KB-222", "TO-40", "AS-3250"]
+  },
+  {
+    "id": "ST-31.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to set `threads.permissions` to \"supervised\" for the Project \"docs\". The Tool call gives a failure, and the Settings file of \"docs\" does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SET-21", "AM-03", "SP-FR-220"]
+  },
+  {
+    "id": "ST-31.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\", and the page General is open. The agent sets `display.timestampFormat` to \"military\" in the file `settings.jsonc` with its own file tool. The page shows the banner \"1 problem\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SP-FR-263", "SET-13"]
+  },
+  {
+    "id": "ST-32.82",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the workspace \"New worktree\", and the Project \"docs\" has no value. A person selects \"docs\" on the page Threads, opens the select \"Workspace\" and clicks \"New worktree\". The Settings file of \"docs\" has the workspace, and the row shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-FR-202"]
+  },
+  {
+    "id": "ST-32.83",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" sets the workspace to \"worktree\", and a thread of \"docs\" has a worktree folder. A person sets the workspace to \"local\" in the copy of the Project file in the worktree folder. The row \"Workspace\" on the page Threads with \"docs\" selected still shows \"New worktree\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["PF-02"]
+  },
+  {
+    "id": "ST-32.84",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` sets `threads.handoffTokens`, a setting that is only in the file, to \"big\". A person opens the page General. The banner has the line of the key with \"Value not valid\", and the line has no link \"Show the setting\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-FR-265", "AS-6402"]
+  },
+  {
+    "id": "ST-32.85",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person has a rule for \"Sidebar: Toggle\", and its row on the page Keybindings has a new key that the person did not save. The person changes the key of the rule to `Mod+Shift+Y` in `keybindings.jsonc` with an editor. The row shows the key caps of `Mod+Shift+Y` and no \"Save\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-KB-208", "AS-3224"]
+  },
+  {
+    "id": "ST-32.86",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page General of Settings. The accessible name of the button \"Open\" in the row \"Settings file\" is \"Open settings.jsonc\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-FR-129", "SP-FR-173", "AS-3237"]
+  },
+  {
+    "id": "ST-32.87",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the Project \"docs\" on the page Projects of Settings. The accessible names of the two buttons \"Open\" are \"Open .cogwork/settings.jsonc\" and \"Open projects/<ProjectId>/settings.jsonc\", with the id of \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-FR-129", "SP-FR-173", "SP-PR-185", "SP-PR-188"]
+  }
+]

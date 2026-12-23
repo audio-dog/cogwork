@@ -1,0 +1,382 @@
+[
+  {
+    "id": "ST-01.156",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete inactive worktrees\" is on with 30. A person opens the page Worktrees of Settings. The accessible name of the number field in the row is \"Delete inactive worktrees in days\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-102", "SP-WT-31"]
+  },
+  {
+    "id": "ST-01.157",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Worktrees of Settings. The accessible name of the select in the row \"Worktree branch naming\" is \"Worktree branch naming\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-98", "SP-WT-13"]
+  },
+  {
+    "id": "ST-01.158",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Worktrees of Settings. The accessible name of the switch in the row \"Delete settled worktrees\" is \"Delete settled worktrees\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-104", "SP-WT-50"]
+  },
+  {
+    "id": "ST-01.159",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Worktrees of Settings. The accessible name of the text field in the row \"Branch prefix\" is \"Branch prefix\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-106"]
+  },
+  {
+    "id": "ST-01.160",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Worktrees of Settings. The text field in the row \"Branch prefix\" has the attributes `autocapitalize=\"none\"` and `spellcheck=\"false\"`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-106"]
+  },
+  {
+    "id": "ST-01.161",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens Settings. The navigation of the sidebar has the accessible name \"Settings sections\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-19"]
+  },
+  {
+    "id": "ST-01.162",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens Settings. The four groups of the sidebar have the accessible names \"Preferences\", \"Agents\", \"Code\" and \"More\", and only \"Agents\" and \"Code\" show as headings.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-20"]
+  },
+  {
+    "id": "ST-01.163",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"confirmation\" in the search field of Settings. The list of the results has the accessible name \"Settings search results\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-45"]
+  },
+  {
+    "id": "ST-01.164",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens Settings. The main view has the accessible name \"Settings\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-4"]
+  },
+  {
+    "id": "ST-01.165",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the icon button \"Settings\" in the footer of the sidebar. A tooltip shows \"Settings\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-3"]
+  },
+  {
+    "id": "ST-01.166",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the icon button \"Settings\" in the footer of the sidebar, and then \"Back to app\". The focus is on the icon button \"Settings\", with no focus ring.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-234", "AS-3223"]
+  },
+  {
+    "id": "ST-01.167",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens Settings with the item \"Project settings\" in the menu of a thread, and presses Escape. The menu does not show, and the keyboard focus is in the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-234", "AS-3223"]
+  },
+  {
+    "id": "ST-01.168",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of Settings has the text \"font\". A person clicks \"Back to app\" and opens Settings again. The search field is empty.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-39"]
+  },
+  {
+    "id": "ST-01.169",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search \"confirmation\" of Settings has four results, and the focus is in the search field. A person presses Tab. The focus is in the main view, and not on a result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-46"]
+  },
+  {
+    "id": "ST-01.170",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete inactive worktrees\" is on with 30, and a person types 12 in the field and does not leave it. A change by hand of `settings.jsonc` sets the number to 90. The field shows 90.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-208", "AS-3224"]
+  },
+  {
+    "id": "ST-01.171",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete inactive worktrees\" is on with 30, and a person types 12 in the field and does not leave it. A change by hand of `settings.jsonc` sets only the time format. The field still shows 12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-208", "AS-3224"]
+  },
+  {
+    "id": "ST-01.172",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete inactive worktrees\" is on with 30. A person types 0 in the field and presses Enter. The field shows 1, and the file `settings.jsonc` has 1.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-102", "SP-FR-226", "SP-WT-31", "AS-3211"]
+  },
+  {
+    "id": "ST-01.173",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete inactive worktrees\" is on with 30. A person types \"abc\" in the field and presses Enter. The field shows 30, and the text of the file `settings.jsonc` does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-102", "SP-WT-31"]
+  },
+  {
+    "id": "ST-01.174",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is selected in Settings. A person opens the page Harnesses. The switch of \"Harness update checks\" shows at 50% opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-115"]
+  },
+  {
+    "id": "ST-01.175",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person opens \"Advanced\" in the section \"Text generation\" of the page Threads, and puts the pointer on the text area below \"Thread title instructions\". No tooltip shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-118", "SP-FR-116"]
+  },
+  {
+    "id": "ST-01.176",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the entry \"General\" in the sidebar of Settings. A person presses `Ctrl+ArrowDown` and then `Cmd+End`. The focus stays on \"General\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-36"]
+  },
+  {
+    "id": "ST-01.177",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open, and the focus is on \"Back to app\". A person presses `Cmd+/`, `Ctrl+/` and `Alt+/`, one after the other. The focus stays on \"Back to app\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-42"]
+  },
+  {
+    "id": "ST-01.178",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search \"thread\" of Settings has more results than the list can show, and the last visible result shows only in part. A person moves the pointer to that result. The result has the highlight, and the list does not scroll.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-49", "SP-FR-45"]
+  },
+  {
+    "id": "ST-01.179",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch prefix on the page Worktrees is \"zebra\". A person types \"zebra\" in the search field of Settings. The sidebar shows \"No settings found\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-57"]
+  },
+  {
+    "id": "ST-01.180",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The description of the row \"Time format\" has the words \"clock preference\". A person types \"clock preference\" in the search field of Settings. The sidebar shows \"No settings found\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-57"]
+  },
+  {
+    "id": "ST-01.181",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"archive\" in the search field of Settings. The first result is \"Archive\" of the page Projects, and the second is \"Archive confirmation\" of the page General.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-53"]
+  },
+  {
+    "id": "ST-01.182",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"before delete\" in the search field of Settings. The result \"Terminal close confirmation\", whose hidden words have the full text, is above \"Delete confirmation\", which has the two words in two fields.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-53"]
+  },
+  {
+    "id": "ST-01.183",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the select \"Permissions\" on the page Threads of Settings. Each of the four options in the list shows an icon, its label and a description.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-D7", "SP-FR-101"]
+  },
+  {
+    "id": "ST-01.184",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" sets the workspace, and \"docs\" is selected on the page Threads. A person puts the pointer on the text \"Project file\" in the row \"Workspace\" and clicks it. No tooltip and no popover shows, and the text has no icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-256", "SP-D19"]
+  },
+  {
+    "id": "ST-01.185",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of the Project \"docs\" does not parse, and \"docs\" is selected on the page Projects. A person changes the name in the row \"Name\". The row shows the new name, and it shows no warning text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-260"]
+  },
+  {
+    "id": "ST-01.186",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Portable handoff size\" in the search field of Settings, which is the title of a setting that is only in the file. The sidebar shows \"No settings found\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-265", "AS-6402"]
+  },
+  {
+    "id": "ST-04.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The chip \"Runs\" of the sidebar is on. A person opens the palette and clicks \"Thread Filter: Runs\". The chip \"Runs\" is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["WR-Q11", "AS-3203"]
+  },
+  {
+    "id": "ST-04.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Old plan\" is open, and \"Delete confirmation\" is on. A person opens the palette and clicks \"Delete\". The dialog \"Delete thread \"Old plan\"?\" opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThreadActions.tsx#L78",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and its last turn ended. A person opens the palette and types \"mark\". The list has the row \"Mark unread\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThreadActions.tsx#L78",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  }
+]

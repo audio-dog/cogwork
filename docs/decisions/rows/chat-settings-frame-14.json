@@ -1,0 +1,222 @@
+[
+  {
+    "id": "ST-32.88",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open command of the editor of the person fails, and the Project \"docs\" has a Project file. A person selects \"docs\" on the page Projects and clicks \"Open\" in the row \"Project file\". A toast shows \"Unable to open project file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["AS-3230", "SP-FR-212", "SP-PR-223"]
+  },
+  {
+    "id": "ST-32.89",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page General is open, and no banner shows. A person removes the last bracket of `settings.jsonc` with an editor. The page shows the banner \"1 problem\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-FR-207", "SP-FR-131"]
+  },
+  {
+    "id": "ST-32.90",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Threads shows the Project \"docs\", whose Project file parses on the branch `main` and does not parse on the branch `broken`. A person checks out `broken` in the Project folder. The page shows the banner \"1 problem\" with the group \"Project file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-FR-264", "SP-FR-207"]
+  },
+  {
+    "id": "ST-32.91",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person opens the page General. The line of the problem in the banner has no link \"Show the setting\", and no row of the page shows a warning text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-FR-140", "SP-FR-146"]
+  },
+  {
+    "id": "ST-32.92",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has the key `sidebar.projectSort`, which no setting has. A person opens the page General. No row of the page shows a warning text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-FR-133", "SP-FR-146"]
+  },
+  {
+    "id": "ST-32.93",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"edit json\" in the search field of Settings. The results are \"Settings file\", \"Project file\" and \"Project settings\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-FR-126", "SP-PR-183", "SP-PR-187"]
+  },
+  {
+    "id": "ST-32.94",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is so narrow that the full path of `settings.jsonc` does not fit into its row. A person opens the page General. The description of the row \"Settings file\" starts with the start of the path, has \"…\" in the middle, and ends with \"settings.jsonc\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["AS-3237", "SP-GE-41"]
+  },
+  {
+    "id": "ST-32.95",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner of the page General has 40 problems. A person scrolls the list of the problems to its end. The list is 288 px high, and the title \"40 problems\" is in view above it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-FR-273", "AS-3234"]
+  },
+  {
+    "id": "ST-32.96",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` sets `display.timestampFormat` to \"military\". A person opens the page About. The banner \"1 problem\" shows between the heading of the page and the section \"App\", and no row of the page shows a warning text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-AB-32", "SP-FR-144"]
+  },
+  {
+    "id": "ST-32.97",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is selected on the page Projects. A person clicks \"Open\" in the row \"Project settings\". The editor gets the path, and the page shows no text \"Opened projects/<ProjectId>/settings.jsonc\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-PR-186", "SP-FR-65"]
+  },
+  {
+    "id": "ST-32.98",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" does not parse. A person selects \"docs\" on the page Projects and clicks \"Open\" in the row \"Project file\". The editor gets the path of the Project file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-32",
+    "cites": ["SP-PR-189"]
+  },
+  {
+    "id": "ST-33.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of a thread ended, and its Harness process runs. A person turns \"Save the messages of each Harness process\" on and sends a second message in the thread, and the turn ends. The folder `cache/harness-messages` has no file for the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-33",
+    "cites": ["AS-3261"]
+  },
+  {
+    "id": "ST-33.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Harnesses of Settings. The row \"Save the messages of each Harness process\" has the description \"Write the messages between Cogwork and each Harness to a file on this machine, to find the cause of a problem. The files have your prompts and the content of your files.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-33",
+    "cites": ["AS-3260", "TS-34"]
+  },
+  {
+    "id": "ST-33.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Save the messages of each Harness process\" is on. A person sends a message in a new thread, the turn ends, and the person quits the app. After its first line, the file has the line `start` with the arguments, the lines `out` and `in` with the time `at` of each message, and the line `exit` at its end.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-33",
+    "cites": ["TS-33", "TS-16", "RC-01"]
+  },
+  {
+    "id": "ST-33.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Save the messages of each Harness process\" is on, and a thread has one file. The app starts again, and a person sends a message in the same thread. The folder `cache/harness-messages/<thread id>` has two files.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-33",
+    "cites": ["AS-3261"]
+  },
+  {
+    "id": "ST-33.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Save the messages of each Harness process\" on. The file `settings.jsonc` has `\"harnesses.saveProcessMessages\": true`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-33",
+    "cites": ["AS-3260"]
+  },
+  {
+    "id": "ST-33.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page General of Settings on a new Data folder. The section \"Diagnostics\" is between \"Background activity\" and \"Files\", and its row \"Profiling\" has the description \"Record CPU and heap allocation profiles for the engine daemon.\" and a switch that is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-33",
+    "cites": ["AS-7401", "RD-917"]
+  },
+  {
+    "id": "ST-33.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Profiling\" is off. A person opens the page General of Settings. The row \"Process captures\" has the buttons \"Daemon heap\", \"Daemon CPU\", \"Main heap\" and \"Main CPU\", and each one is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-33",
+    "cites": ["AS-7401", "RD-917"]
+  },
+  {
+    "id": "ST-33.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Profiling\" on and clicks \"Main heap\" in the row \"Process captures\". The folder `cache/diagnostics` of the Data folder has a new file.",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/main/ipc.ts"],
+    "proof": "scenario",
+    "feature": "ST-33",
+    "cites": ["AS-7401", "DF-03"]
+  },
+  {
+    "id": "ST-01.187",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Harnesses is open, and the search \"acme\" of Settings has no result. A person adds the Harness account \"Acme\" on the page. The list of the results shows \"Acme\", with no restart and with no change of the search text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-266"]
+  }
+]

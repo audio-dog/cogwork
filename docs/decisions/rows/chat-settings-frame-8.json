@@ -186,11 +186,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "No person changed the time format. The agent calls the Tool `settings` with the action `find` and the text \"time format\". The Tool result has the key `display.timestampFormat`, the title \"Time format\", the value \"locale\" and the source \"default\".",
+    "words": "No person changed the time format. The agent calls the Tool `settings` with the action `find` and the text \"time format\". The Tool result has the key `display.timestampFormat`, the title \"Time format\", the description \"System default follows your browser or OS clock preference.\", the expected values \"locale\", \"12-hour\" and \"24-hour\", the value \"locale\" and the source \"default\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-31",
-    "cites": ["TO-11", "SET-13", "AS-3250"]
+    "cites": ["TO-11", "SET-13", "AS-3250", "SP-FR-183", "SP-FR-184", "SP-FR-187"]
   },
   {
     "id": "ST-31.4",
@@ -300,7 +300,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-31",
-    "cites": ["SET-13", "TO-40", "AS-3250"]
+    "cites": ["SET-13", "TO-40", "AS-3250", "SP-FR-187"]
   },
   {
     "id": "ST-31.14",
@@ -311,7 +311,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-31",
-    "cites": ["TO-40", "MA-1140", "AS-3250"]
+    "cites": ["TO-40", "MA-1140", "AS-3250", "SET-24"]
   },
   {
     "id": "ST-31.15",
@@ -362,7 +362,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The page General is open. The agent changes the time format to \"24-hour\" in the file `settings.jsonc` with its own file tool. The select \"Time format\" shows \"24-hour\".",
+    "words": "The thread has the Permission mode \"Full access\", and the page General is open. The agent changes the time format to \"24-hour\" in the file `settings.jsonc` with its own file tool. The select \"Time format\" shows \"24-hour\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-31",
