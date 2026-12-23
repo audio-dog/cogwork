@@ -1,0 +1,27 @@
+docs/decisions/areas/chat-deletion-packages.json
+  s_c8d82926218d7d::t_d013e4b6689346 393-398
+docs/decisions/audits/chat-deletion-packages-1-a.json
+  s_c8d82926218d7d::t_c46651842297e2 13-17,23-27,33-37,43-47,53-57
+docs/decisions/rows/chat-deletion-packages-assumptions-1.json
+  s_c8d82926218d7d::t_1b0001ed48bce9 7-8,12-44
+docs/spec/chat/deletion-packages-2.md
+  s_c8d82926218d7d::t_0215235e95de79 27,38,46,52-53
+docs/spec/chat/deletion-packages.md
+  s_c8d82926218d7d::t_1bb86afbc98645 7-8,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d0327b3476a5069dc2612c6fcd687a4d4d026395",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
