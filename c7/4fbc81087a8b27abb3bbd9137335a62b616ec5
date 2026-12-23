@@ -1,0 +1,33 @@
+docs/decisions/rows/1537-plan-mode-2.json
+  s_c8d82926218d7d::t_9f55c06d76a880 9-10,111-114,174,176-177,206-231
+docs/decisions/audits/chat-plan-mode-1.json
+  s_c8d82926218d7d::t_9f55c06d76a880 14-18,24-28,34-38,54-58,64-68,74-78,84-88,113-117,133-137,143-147,153-157,163-167,173-177
+docs/decisions/rows/1537-plan-mode-3.json
+  s_c8d82926218d7d::t_9f55c06d76a880 128,134,141,152,245-303
+docs/decisions/rows/1537-plan-mode-1.json
+  s_c8d82926218d7d::t_9f55c06d76a880 116-137,227-237
+docs/decisions/rows/1537-plan-mode-assumptions-1.json
+  s_c8d82926218d7d::t_9f55c06d76a880 7-8,18
+docs/spec/chat/plan-mode.md
+  s_c8d82926218d7d::t_9f55c06d76a880 3-6,13,20,27,34,41
+docs/decisions/rows/1523-features-approvals-plan-2.json
+  s_c8d82926218d7d::t_9f55c06d76a880 52-54,81-82,130-131,194-196
+docs/decisions/areas/chat-plan-mode.json
+  s_c8d82926218d7d::t_48107b981f4570 235-237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c74fbc81087a8b27abb3bbd9137335a62b616ec5",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
