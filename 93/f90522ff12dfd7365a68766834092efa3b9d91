@@ -1,0 +1,29 @@
+docs/decisions/areas/chat-turns-stop-resume.json
+  s_c8d82926218d7d::t_9870876e6c47aa 70-73
+docs/decisions/audits/chat-turns-stop-resume-1-a.json
+  s_c8d82926218d7d::t_caa4171c0b824d 204
+docs/decisions/rows/1523-features-turn-control-7.json
+  s_c8d82926218d7d::t_289b082724ddc4 118-119,222-223,303-305,374-377
+docs/decisions/rows/chat-turns-stop-resume-1.json
+  s_c8d82926218d7d::t_1039ce2b48d0de 253
+docs/decisions/rows/chat-turns-stop-resume-3.json
+  s_c8d82926218d7d::t_3e2a11fb52dc64 131,230
+docs/decisions/rows/chat-turns-stop-resume-4.json
+  s_c8d82926218d7d::t_4b2c40fa5ed34e 77,187
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "93f90522ff12dfd7365a68766834092efa3b9d91",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
