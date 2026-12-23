@@ -98,7 +98,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "\"Pause Runs\" is on in the page \"Workflows\" of Settings. The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. The time becomes 09:00. The timeline of the thread shows the message.",
+    "words": "The row \"Pause Runs\" on the page \"Workflows\" of Settings has \"Paused\". The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. The time becomes 09:00. The timeline of the thread shows the message.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-01",
@@ -250,5 +250,93 @@
     "proof": "scenario",
     "feature": "AU-07a",
     "cites": ["AS-7402", "DL-15"]
+  },
+  {
+    "id": "AU-07a.132",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Trigger \"A new issue\" of the Workflow \"Triage\" has the named person \"octocat\" for who can start a Run. \"hubot\" has write access and opened an issue. A person opens the page of the issue. The line of \"Triage\" shows \"Does not match: hubot is not a person who can start a Run\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7122", "SP-08", "NW-01", "NW-08"]
+  },
+  {
+    "id": "AU-07a.133",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Assignee allowlist of the Project has only \"octocat\". The Workflow \"Implement\" starts on the label \"ready-for-agent\", and an issue with no assignee has the label. A person opens the page of the issue. The line of \"Implement\" shows \"Does not match: the item has no assignee\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7122", "NW-23", "NW-01", "NW-08"]
+  },
+  {
+    "id": "AU-07a.134",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts on the label \"ready-for-agent\" with the filter \"The blockers have open pull requests\". An issue has the label, and the open issue #9, which has no pull request, blocks it. A person opens the page of the issue. The line of \"Implement\" shows \"Does not match: the blocker #9 has no open pull request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7122", "WM-32", "NW-01", "NW-08"]
+  },
+  {
+    "id": "AU-07a.135",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The one Trigger of the Workflow \"Follow-up\" is \"The checks of a pull request failed\". Each check of the open pull request of a person with write access passed. A person opens the page of the pull request. The line of \"Follow-up\" shows \"Does not match: no check failed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7122", "WM-32", "NW-01", "NW-08"]
+  },
+  {
+    "id": "AU-07a.136",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The one Trigger of the Workflow \"Follow-up\" is \"A pull request conflicts with the base\". The open pull request of a person with write access has no conflict. A person opens the page of the pull request. The line of \"Follow-up\" shows \"Does not match: the pull request has no conflict\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7122", "WM-32", "NW-01", "NW-08"]
+  },
+  {
+    "id": "AU-07a.137",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The one Trigger of the Workflow \"Follow-up\" is \"A pull request is behind a merged pull request\". The open pull request of a person with write access is in no stack. A person opens the page of the pull request. The line of \"Follow-up\" shows \"Does not match: the pull request is not behind a merged pull request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7122", "WM-32", "NW-01", "NW-08"]
+  },
+  {
+    "id": "AU-07a.138",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The one Trigger of the Workflow \"Answer\" is \"A person wrote a comment on an issue\", and an open issue has no comment. A person opens the page of the issue. The line of \"Answer\" shows \"Does not match: no new comment from a person\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7122", "WM-32", "NW-01", "NW-08"]
+  },
+  {
+    "id": "AU-07a.139",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"The checks of a pull request failed\" is on, and the open pull request #12 of a person with write access is linked to a chat thread. A check of #12 fails. The thread list shows the thread of a new Run for #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["CM-07"]
   }
 ]
