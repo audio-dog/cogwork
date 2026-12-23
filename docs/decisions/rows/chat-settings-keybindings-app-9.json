@@ -1,0 +1,394 @@
+[
+  {
+    "id": "ST-24.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The menu \"Edit\" has the items \"Undo\", \"Redo\", \"Cut\", \"Copy\", \"Paste\", \"Paste as Text\", \"Delete\" and \"Select All\", in this order.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L314"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person typed \"Fix the test\" in the composer, and chooses \"Undo\" in the menu \"Edit\". The composer does not have the text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L316"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chose \"Undo\" after a text in the composer, and chooses \"Redo\" in the menu \"Edit\". The composer has the text again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L317"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Fix the test\" and the focus, and a person chooses \"Select All\" in the menu \"Edit\". The full text of the composer is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L329"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text \"Fix the test\" is selected in the composer, and a person chooses \"Copy\" in the menu \"Edit\". The clipboard has \"Fix the test\", and the composer keeps the text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L320"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text \"Fix the test\" is selected in the composer, and a person chooses \"Cut\" in the menu \"Edit\". The clipboard has \"Fix the test\", and the composer is empty.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L319"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clipboard has \"Fix the test\", the composer has the focus, and a person chooses \"Paste\" in the menu \"Edit\". The composer has the text \"Fix the test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L321"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text \"Fix the test\" is selected in the composer, and a person chooses \"Delete\" in the menu \"Edit\". The composer is empty.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L327"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The item \"Paste as Text\" of the menu \"Edit\" has the key `CmdOrCtrl+Shift+V`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L323"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the focus, and the clipboard has a text so large that a usual paste makes a text file. A person chooses \"Paste as Text\" in the menu \"Edit\", and the composer has the text and no file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L323",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatComposer.tsx#L1358"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The menu \"View\" has the items \"Reload\", \"Force Reload\", \"Toggle Developer Tools\", \"Actual Size\", \"Zoom In\", \"Zoom Out\" and \"Toggle Full Screen\", in this order.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L345"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The menu \"View\" shows the key `CmdOrCtrl+R` for \"Reload\", `Shift+CmdOrCtrl+R` for \"Force Reload\", `CmdOrCtrl+0` for \"Actual Size\", `CmdOrCtrl+=` for \"Zoom In\" and `CmdOrCtrl+-` for \"Zoom Out\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L349",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L354",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L382",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L383",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L400"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and a person chooses \"Reload\" in the menu \"View\". The window loads its page again and shows the same thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L349"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and a person chooses \"Force Reload\" in the menu \"View\". The window loads its page again and shows the same thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L354"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The developer tools are closed, and a person chooses \"Toggle Developer Tools\" in the menu \"View\". The developer tools of the window open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L359"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The developer tools are open, and a person chooses \"Toggle Developer Tools\" in the menu \"View\". The developer tools close.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L359"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The zoom of the window is the actual size, and a person chooses \"Zoom In\" in the menu \"View\". The zoom level of the window goes up by 0.5.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L383",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L461"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The zoom of the window is the actual size, and a person chooses \"Zoom Out\" in the menu \"View\". The zoom level of the window goes down by 0.5.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L400",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L461"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person made the window larger with \"Zoom In\", and chooses \"Actual Size\" in the menu \"View\". The zoom level of the window is 0.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L382",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L461"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person holds Control and turns the mouse wheel up. The zoom level of the window goes up by 0.5.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L972"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses \"Toggle Full Screen\" in the menu \"View\". The window fills the full screen.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L421"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window fills the full screen, and a person chooses \"Toggle Full Screen\" in the menu \"View\". The window has its earlier size again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L421"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The menu \"Window\" has the items \"Minimize\" and \"Zoom\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L429",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L432"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses \"Minimize\" in the menu \"Window\". The window is minimized.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L429"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Text is selected in the composer, and a person right-clicks it. The menu has the items \"Cut\", \"Copy\", \"Paste\" and \"Select All\", in this order, and each one is enabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L767"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No text is selected in the composer, and a person right-clicks the composer. The items \"Cut\" and \"Copy\" of the menu are disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L767",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L772"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Text of a reply is selected, and a person right-clicks it. The item \"Copy\" of the menu is enabled, and the items \"Cut\" and \"Paste\" are disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L767",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L777"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the link `https://example.com/docs` in a reply. The first item of the menu is \"Copy Link\", and a click on it puts `https://example.com/docs` on the clipboard.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L727"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the link `mailto:ada@example.com` in a reply. The menu has the item \"Copy Email Address\", and a click on it puts `ada@example.com` on the clipboard.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L740"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  }
+]

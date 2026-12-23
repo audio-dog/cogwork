@@ -1,0 +1,372 @@
+[
+  {
+    "id": "ST-24.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks an image in a reply. The menu has the item \"Copy Image\", and a click on it puts the image on the clipboard.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L751"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-29.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"About\" of Settings. The section \"App\" has the rows \"Version\", \"cogwork command\" and \"Welcome page\", in this order, and no other row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-3", "SP-AB-31", "SP-AB-30", "SP-AB-4", "SP-AB-8", "SP-AB-13"]
+  },
+  {
+    "id": "ST-29.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page About. The page has no sentence \"Applying settings for\" and no Project picker.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-2"]
+  },
+  {
+    "id": "ST-29.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the Project \"docs-site\" on the page Worktrees, and opens the page About. The page shows the same rows and values as for \"All projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-2"]
+  },
+  {
+    "id": "ST-29.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page About. The row \"Version\" shows the version of the app that runs, and the description \"Current version of the application.\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-16", "SP-AB-5", "SP-AB-4", "SP-AB-29"]
+  },
+  {
+    "id": "ST-29.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page About. The row \"Version\" has no button at its right.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-29", "SP-AB-4"]
+  },
+  {
+    "id": "ST-29.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the version number in the row \"Version\". The clipboard has the version number.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-5"]
+  },
+  {
+    "id": "ST-29.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The version number has the focus, and a person presses Enter. The clipboard has the version number.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-5"]
+  },
+  {
+    "id": "ST-29.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The version number has the focus, and a person presses Space. The clipboard has the version number.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-5"]
+  },
+  {
+    "id": "ST-29.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the version number. The page shows no notice and no toast, and the version number stays the same.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-34", "SP-AB-5"]
+  },
+  {
+    "id": "ST-29.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The pointer is on the version number. The tooltip \"Copy version\" shows above it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-6"]
+  },
+  {
+    "id": "ST-29.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"release\" in the search field of the Settings sidebar and clicks the result \"Version\". The page About opens, and the row \"Version\" has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-7"]
+  },
+  {
+    "id": "ST-29.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"terminal\" in the search field of the Settings sidebar and clicks the result \"cogwork command\". The page About opens, and the row \"cogwork command\" has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-12"]
+  },
+  {
+    "id": "ST-29.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is built and is not a package, and a person opens the page About. The row \"cogwork command\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["AS-3417"]
+  },
+  {
+    "id": "ST-29.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts on a new Data folder, and a person opens the page About. The row \"cogwork command\" shows \"Run Cogwork's CLI as `cogwork` from any terminal.\" and the button \"Install\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-9", "SP-AB-27", "SP-AB-18", "AS-3416"]
+  },
+  {
+    "id": "ST-29.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts on a new Data folder. The home folder has no link `cogwork` before the person clicks \"Install\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["AS-3416"]
+  },
+  {
+    "id": "ST-29.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the link is on the PATH, and a person clicks \"Install\" in the row \"cogwork command\". The disk has the link `cogwork` in that folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L17"
+    ],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-9", "SP-AB-18"]
+  },
+  {
+    "id": "ST-29.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the link is on the PATH, and a person clicks \"Install\". The row shows \"Installed at ${path}. Open a new terminal to use it.\" with the path of the link, and the button \"Remove\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-10", "SP-AB-9"]
+  },
+  {
+    "id": "ST-29.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person installed the command, and runs `cogwork --help` in a terminal that has the folder of the link on its PATH. The CLI of Cogwork answers.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L17"
+    ],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-18", "CS-06"]
+  },
+  {
+    "id": "ST-29.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command is installed, and a person clicks \"Remove\". The link goes from the disk with no confirmation.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-10", "SP-AB-18"]
+  },
+  {
+    "id": "ST-29.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command is installed, and a person clicks \"Remove\". The row shows \"Run Cogwork's CLI as `cogwork` from any terminal.\" and the button \"Install\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-10", "SP-AB-9"]
+  },
+  {
+    "id": "ST-29.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command is installed, and a person restarts the app and opens the page About. The row shows \"Installed at ${path}. Open a new terminal to use it.\" and the button \"Remove\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-18", "SP-AB-10"]
+  },
+  {
+    "id": "ST-29.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command is installed. A person opens the page General, deletes the link with a terminal, and opens the page About again. The row shows the button \"Install\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-33", "SP-AB-18"]
+  },
+  {
+    "id": "ST-29.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A different program `cogwork` is first on the PATH, and Cogwork did not install its command. The row shows \"Another cogwork at ${path} runs first in a new terminal. Remove it to use Cogwork's.\" with the path of that program.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-20"]
+  },
+  {
+    "id": "ST-29.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A different program `cogwork` is first on the PATH, and Cogwork did not install its command. The button \"Install\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-20"]
+  },
+  {
+    "id": "ST-29.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cogwork installed its command, and a different program `cogwork` is before it on the PATH. The row shows \"Another cogwork at ${path} runs first in a new terminal. Remove it to use Cogwork's.\", and the button \"Remove\" is enabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-20"]
+  },
+  {
+    "id": "ST-29.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the link is not on the PATH, and Cogwork can add it for the shell of the person. A person clicks \"Install\", and the row shows \"Installed at ${path}, which is not on your PATH yet.\" with the buttons \"Add to PATH\" and \"Remove\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-22", "SP-AB-11"]
+  },
+  {
+    "id": "ST-29.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row shows \"Add to PATH\", and a person clicks it. The row shows \"Installed at ${path} and added to PATH in ${file}. Open a new terminal to use it.\", with no button \"Add to PATH\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-21"]
+  },
+  {
+    "id": "ST-29.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row shows \"Add to PATH\", and a person clicks it. The start file of the shell has a new line that adds the folder of the link to the PATH.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-21", "SP-AB-22"]
+  },
+  {
+    "id": "ST-29.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the link is not on the PATH, and Cogwork cannot add it for the shell of the person. A person clicks \"Install\", and the row shows \"Installed at ${path}, which is not on your PATH yet. Add its folder to your PATH to run `cogwork`.\" with only the button \"Remove\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-23"]
+  },
+  {
+    "id": "ST-29.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A different file has the name of the link in each folder where Cogwork can put it, and a person clicks \"Install\". A toast with the title \"Could not install cogwork\" and the text of the error shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-24"]
+  },
+  {
+    "id": "ST-29.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command is installed in a folder that is now read-only, and a person clicks \"Remove\". A toast with the title \"Could not remove cogwork\" and the text of the error shows, and the row keeps the button \"Remove\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-24"]
+  },
+  {
+    "id": "ST-29.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The start file of the shell is read-only, and a person clicks \"Add to PATH\". A toast with the title \"Could not add cogwork to PATH\" and the text of the error shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-24"]
+  }
+]
