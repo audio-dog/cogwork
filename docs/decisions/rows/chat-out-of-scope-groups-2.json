@@ -26,11 +26,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent works in a thread, and the person closes the window. The agent asks for an approval, and a desktop notification shows.",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the agent works in a thread. The person closes the window. The agent asks for an approval, and a desktop notification shows.",
     "sources": [],
     "proof": "scenario",
     "feature": "RM-10a",
-    "cites": ["SP-12", "SP-GE-60"]
+    "cites": ["SP-12", "SP-GE-15", "SP-GE-60", "AS-5209"]
   },
   {
     "id": "RM-10a.4",
@@ -81,11 +81,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The person quit the app while the agent worked in a thread. The person starts the app again. The turn continues with no act of the person, and the thread shows the rest of the reply.",
+    "words": "The person changed no setting, and quit the app while the agent worked in a thread. The person starts the app again. The turn continues with no act of the person, and the thread shows the rest of the reply.",
     "sources": [],
     "proof": "scenario",
     "feature": "RM-10a",
-    "cites": ["PO-A5"]
+    "cites": ["PO-A5", "HI-06"]
   },
   {
     "id": "RM-10a.9",
@@ -97,6 +97,17 @@
     "proof": "scenario",
     "feature": "RM-10a",
     "cites": ["AS-6901", "PO-A5"]
+  },
+  {
+    "id": "RM-10a.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread. A person opens the page \"General\" of Settings and turns off \"Close to hide\" in the section \"Background activity\". The person clicks the close button of the window. The app ends, and no question shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["AS-7401", "AS-6901", "PO-A5"]
   },
   {
     "id": "BR-12.1",
@@ -142,7 +153,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "BR-12",
-    "cites": ["LP-248"]
+    "cites": ["LP-248", "MA-624"]
   },
   {
     "id": "BR-12.5",

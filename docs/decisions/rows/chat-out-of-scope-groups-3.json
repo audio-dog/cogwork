@@ -45,7 +45,7 @@
     ],
     "proof": "scenario",
     "feature": "BR-10",
-    "cites": ["MA-628"]
+    "cites": ["AS-6904", "MA-628"]
   },
   {
     "id": "BR-10.5",
@@ -59,7 +59,7 @@
     ],
     "proof": "scenario",
     "feature": "BR-10",
-    "cites": ["TO-40"]
+    "cites": ["AS-6904"]
   },
   {
     "id": "BR-10.6",
@@ -180,5 +180,29 @@
     "proof": "scenario",
     "feature": "BR-10",
     "cites": ["SP-AP-33", "SP-AP-169"]
+  },
+  {
+    "id": "BR-10.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has Full access. The agent calls the Tool `show-html` with the title \"Layout sketch\" and the path of an `.html` file of the Project that has the text \"Two columns\". The timeline shows a frame with the text \"Two columns\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["AS-6904"]
+  },
+  {
+    "id": "BR-10.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has Full access. The agent calls the Tool `show-html` with the title \"Layout sketch\" and the path of a file that does not exist. The timeline shows \"Unable to load Layout sketch\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["AS-6904"]
   }
 ]
