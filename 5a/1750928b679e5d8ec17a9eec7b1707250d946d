@@ -1,0 +1,33 @@
+docs/decisions/areas/chat-notifications.json
+  s_c8d82926218d7d::t_977c51641b75d6 52-55
+docs/decisions/audits/chat-notifications-1-a.json
+  s_c8d82926218d7d::t_6f88d468374145 14-29,35-39,45-49,55-59,65-69,75-79,85-89,95-99,105-109,115-119,125-129,135-139,145-149,155-159,175-179,195-199,205-209,215-219,225-229
+docs/decisions/rows/1523-features-settings-general-1.json
+  s_c8d82926218d7d::t_9e502a65ba638e 363-366,464-467
+docs/decisions/rows/chat-notifications-1.json
+  s_c8d82926218d7d::t_ae8c8761738dcd 321,358
+docs/decisions/rows/chat-notifications-2.json
+  s_c8d82926218d7d::t_b7dfd94962cadb 110,128,132,150,154,187,194,198
+docs/decisions/rows/chat-notifications-3.json
+  s_c8d82926218d7d::t_a3577b9cf71adc 29,32-33,55,57-58,69,71-72,83,85-86,97,99-100,286,290,301
+docs/decisions/rows/chat-notifications-4.json
+  s_c8d82926218d7d::t_4bfacc5e218ff3 1-150
+docs/decisions/rows/chat-notifications-assumptions-1.json
+  s_c8d82926218d7d::t_7691de69761e0b 7-8,85,97,108,115,119-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5a1750928b679e5d8ec17a9eec7b1707250d946d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
