@@ -1,0 +1,368 @@
+[
+  {
+    "id": "US-08.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Cursor stops at a usage limit. The check after the stop reads a full allowance that resets at 9:00 AM on 21 December. The banner above the composer shows \"Resets 12/21 9:00 AM\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-19", "HA-20"]
+  },
+  {
+    "id": "US-08.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Cursor stops at a usage limit, and the check after the stop reads no reset time. The banner above the composer shows \"Usage limit reached\" and \"Reset time unavailable; retry manually\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/UsageLimitRecoveryBanner.tsx#L113"
+    ],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-20", "HA-21"]
+  },
+  {
+    "id": "US-08.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner above the composer shows \"Resets 3:00 PM\". The clock moves to 3:01 PM, and the thread has no new turn. The banner shows \"Reset 3:00 PM\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/UsageLimitRecoveryBanner.tsx#L111"
+    ],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-08.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Usage limit reached\" shows in a thread. A person sends a message after the reset, and the turn completes. The banner goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-20"]
+  },
+  {
+    "id": "US-08.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Usage limit reached\" shows in a thread. The app starts again before the reset. The banner shows in the thread with the same reset time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-08.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude Code gets a short rate limit, tries again by itself, and the turn completes. No banner \"Usage limit reached\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-19", "HT-1009"]
+  },
+  {
+    "id": "US-08.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude Code reports a rejected limit during a turn, extra usage pays, and the turn completes. No banner \"Usage limit reached\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-19", "HT-1307"]
+  },
+  {
+    "id": "US-08.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code ends with the status 429, with no event of a limit and no text about a usage limit. No banner \"Usage limit reached\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-19", "HT-1308"]
+  },
+  {
+    "id": "US-08.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn stops at a usage limit. The top of the timeline shows no error alert for this stop.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1276"
+    ],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-08.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question of the agent waits in the drawer above the composer, and the turn stops at a usage limit. The banner \"Usage limit reached\" shows together with the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["LP-267"]
+  },
+  {
+    "id": "US-08.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code stops at a usage limit, and the Harness gives the text \"You've hit your session limit · resets 3pm\". The timeline shows this text, and the banner above the composer shows \"Usage limit reached\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["AS-6807"]
+  },
+  {
+    "id": "US-08.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is off for the account \"Claude\". A turn on the account stops at a usage limit with a reset time at 3:00 PM. The banner above the composer shows \"Usage limit reached\" and \"Resets 3:00 PM\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["AS-6803"]
+  },
+  {
+    "id": "US-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page General of Settings. The section \"Display\" has the row \"Show usage consumed\" with the description \"Fill usage limit bars from 0% to 100% used instead of draining the remaining allowance.\", and its switch is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["SP-GE-25", "SP-GE-26"]
+  },
+  {
+    "id": "US-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" used 40% of its session window. A person turns \"Show usage consumed\" on and opens the view \"Limits\" of the page Usage. \"Session\" shows \"40%\" and \"used\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md"
+    ],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["SP-GE-26", "SP-GE-35", "HA-21"]
+  },
+  {
+    "id": "US-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The view \"Limits\" shows \"Session\" with \"40%\" and \"used\". A person turns \"Show usage consumed\" off. \"Session\" shows \"60%\" and \"left\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["SP-GE-35", "HA-21"]
+  },
+  {
+    "id": "US-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Show usage consumed\" is on, and the account \"Claude\" used 40% of its session window. The coloured part of the bar \"Session\" in the view \"Limits\" starts at the left and has 40% of the length of the bar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["SP-GE-26", "SP-GE-35"]
+  },
+  {
+    "id": "US-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Show usage consumed\" is on, half of the session window of the account \"Claude\" is over, and the account used 40% of it. A person moves the pointer to its bar in the view \"Limits\". The popover shows \"Used\" with \"40%\" and \"Even pace\" with \"50% used by now\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L223"
+    ],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Show usage consumed\" is on, and the account \"Claude\" used 40% of its session window. A person sends \"/usage-limits\" in a thread that uses \"Claude\". The banner \"Usage limits\" shows \"40% used\" for \"Session\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimits.tsx#L258"
+    ],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["HA-21", "SP-GE-35"]
+  },
+  {
+    "id": "US-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Show usage consumed\" is on, and the account \"Claude\" used 40% of its session window. The row \"Session\" of the details card shows \"40%\", and its tooltip shows \"Session: 40% used\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsUsage.tsx#L287"
+    ],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["HA-21", "SP-GE-35"]
+  },
+  {
+    "id": "US-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Show usage consumed\" is on, and the account \"Claude\" used 85% of its session window. The row \"Session\" of the details card shows \"85%\" and its bar in the warning colour.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsUsage.tsx#L277"
+    ],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Show usage consumed\" on, and the app starts again. The switch is on, and the view \"Limits\" of the page Usage shows \"used\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["SP-GE-26"]
+  },
+  {
+    "id": "US-11.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn completed 10 days ago and used 400,000 tokens, and no other turn ran. A person writes `\"usage.historyRetentionDays\": 7` into `settings.jsonc` in the Data folder and opens the view \"Tokens\" of the page Usage with the period \"30 days\". The large number shows \"0\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md"
+    ],
+    "proof": "scenario",
+    "feature": "US-11",
+    "cites": ["MA-401", "AS-6805"]
+  },
+  {
+    "id": "US-11.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`usage.historyRetentionDays` is 7, and the page Usage does not count a turn of 10 days ago. A person changes the value to `\"unlimited\"` in the file. The page Usage with the period \"30 days\" counts the turn again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/settings.ts#L1711"
+    ],
+    "proof": "scenario",
+    "feature": "US-11",
+    "cites": ["MA-401", "AS-6805"]
+  },
+  {
+    "id": "US-11.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has no key `usage.historyRetentionDays`. A turn completed 85 days ago. The page Usage with the period \"90 days\" counts the turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md"
+    ],
+    "proof": "scenario",
+    "feature": "US-11",
+    "cites": ["MA-401", "AS-6805"]
+  },
+  {
+    "id": "US-11.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn with the model `model-a` and a turn with the model `model-b` each used 100,000 tokens. A person writes `\"usage.modelFilter\": { \"include\": [{ \"model\": \"model-a\" }] }` into `settings.jsonc`. The section \"Breakdown\" of the page Usage has only the row \"model-a\", and the large number in the view \"Tokens\" shows \"100K\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/usage/usageAggregation.ts#L128"
+    ],
+    "proof": "scenario",
+    "feature": "US-11",
+    "cites": ["AS-6805"]
+  },
+  {
+    "id": "US-11.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn with the model `model-a` and a turn with the model `model-b` ran. A person writes `\"usage.modelFilter\": { \"exclude\": [{ \"model\": \"model-a\" }] }` into `settings.jsonc`. The section \"Breakdown\" of the page Usage has the row \"model-b\" and no row \"model-a\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/usage/usageAggregation.ts#L128"
+    ],
+    "proof": "scenario",
+    "feature": "US-11",
+    "cites": ["AS-6805"]
+  },
+  {
+    "id": "US-11.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code and a turn on Cursor ran with the same model ID `model-a`. A person writes `\"usage.modelFilter\": { \"exclude\": [{ \"provider\": \"cursor\", \"model\": \"model-a\" }] }` into `settings.jsonc`. The page Usage counts only the turn on Claude Code.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/usage/usageAggregation.ts#L133"
+    ],
+    "proof": "scenario",
+    "feature": "US-11",
+    "cites": ["AS-6805"]
+  },
+  {
+    "id": "US-11.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`model-a` is mapped to `model-b` in the dialog \"Custom model prices\", and each model had a turn. `usage.modelFilter` excludes `model-a`. The row \"model-b\" of the section \"Breakdown\" has only the tokens of the turn with `model-b`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/usage/usageAggregation.ts#L127"
+    ],
+    "proof": "scenario",
+    "feature": "US-11",
+    "cites": ["AS-6805"]
+  },
+  {
+    "id": "US-11.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person writes a value that is not valid for `usage.modelFilter` into `settings.jsonc`. The page Usage counts each turn.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/settings.ts#L1723"
+    ],
+    "proof": "scenario",
+    "feature": "US-11",
+    "cites": ["AS-6805"]
+  },
+  {
+    "id": "US-11.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"usage history retention\" in the search field of Settings. The search shows no result for the retention of the usage.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md"
+    ],
+    "proof": "scenario",
+    "feature": "US-11",
+    "cites": ["SET-17"]
+  }
+]
