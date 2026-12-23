@@ -1,0 +1,21 @@
+docs/decisions/rows/1523-features-automation-model-2.json
+  s_c8d82926218d7d::t_5c2e0556294dbf 112-113
+docs/decisions/rows/workflows-cli-commands-9.json
+  s_c8d82926218d7d::t_75ef8ff2a38d7c 112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ca6a8d95eecfa86397608af41c443bd11c4f92c",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
