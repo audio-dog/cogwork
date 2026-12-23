@@ -308,6 +308,19 @@
     "cites": ["MA-622", "LP-120"]
   },
   {
+    "id": "TL-1.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"Run the tests\", and the agent answered \"The tests pass\". The reply shows at the left of the timeline as text with no bubble: it has no fill and no border. The message of the person shows in a bubble at the right.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-messages.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": []
+  },
+  {
     "id": "TL-2.1",
     "ticket": 1537,
     "kind": "acceptance-line",

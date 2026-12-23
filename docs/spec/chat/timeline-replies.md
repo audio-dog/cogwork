@@ -49,3 +49,10 @@ A person reads the parts of a reply that are not plain text, and takes a table t
 
 <!-- decisions:features TL-6 -->
 <!-- decisions:end -->
+
+## Rows with no feature
+
+These two rows come from the first pass of the chat home prototype. Newer rows replace them.
+
+<!-- decisions:rows LP-130, LP-133 -->
+<!-- decisions:end -->

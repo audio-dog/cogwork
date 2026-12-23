@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "the timeline: completed turns, scroll, code blocks, links and callouts",
     "features": ["TL-1", "TL-2", "TL-3", "TL-4", "TL-5", "TL-6"],
-    "rows": [],
+    "rows": ["LP-130", "LP-133"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 5601,
@@ -89,15 +89,7 @@
         "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
       },
       {
-        "row": "LP-130",
-        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
-      },
-      {
         "row": "LP-131",
-        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
-      },
-      {
-        "row": "LP-133",
         "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
       },
       {
@@ -319,10 +311,6 @@
       {
         "row": "MA-625",
         "reason": "Not TL-2: it is about the version of Electron, and TL-3 lists it for the scroll component. TL-2 lists MA-626, the rule for each row of the timeline."
-      },
-      {
-        "row": "AS-5803",
-        "reason": "Not TL-1: AS-5602, which TL-1 lists, decides the same point and has the lower number. The row is for TC-03."
       }
     ],
     "toOthers": [
@@ -387,20 +375,8 @@
         "feature": "CO-12"
       },
       {
-        "row": "SP-AP-181",
-        "feature": "TL-8"
-      },
-      {
-        "row": "MA-614",
-        "feature": "CO-12"
-      },
-      {
         "row": "MA-614",
         "feature": "CO-06"
-      },
-      {
-        "row": "MA-614",
-        "feature": "CO-11"
       },
       {
         "row": "MA-614",
