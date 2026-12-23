@@ -1,0 +1,27 @@
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_b74c1d736c4d55 80-85,144-145,207-208,391-392
+docs/decisions/rows/workflows-automation-schedule-triggers-2.json
+  s_c8d82926218d7d::t_911771d67992e8 179,183
+docs/decisions/rows/workflows-automation-schedule-triggers-8.json
+  s_c8d82926218d7d::t_8bff8de293ca4e 1-326
+docs/decisions/rows/workflows-automation-schedule-triggers-assumptions-1.json
+  s_c8d82926218d7d::t_2684770d0b946a 106,117,184
+docs/decisions/rows/workflows-automation-schedule-triggers-assumptions-2.json
+  s_c8d82926218d7d::t_205d8fdb2d801b 1-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3a36d1076c03025e66a6f99242b11cb4e4362517",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
