@@ -411,7 +411,7 @@
     "answer": "In",
     "does": "The agent reads the worktree of its thread (`t3_worktree_status`) and lists branches and checkouts (`t3_worktree_list`).",
     "files": ["apps/server/src/mcp/toolkits/worktree/tools.ts", "apps/server/src/mcp/WorktreeMcpService.ts"],
-    "bears": ["FS-R2", "TO-01", "TO-03", "GC-23", "SP-17", "GC-01"]
+    "bears": ["FS-R2", "TO-01", "TO-03", "GC-23", "SP-17", "GC-01", "AS-2312"]
   },
   {
     "id": "GI-25",

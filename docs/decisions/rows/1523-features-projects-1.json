@@ -99,7 +99,18 @@
       "apps/server/src/project/ManagedProjectFolders.ts",
       "apps/server/src/sourceControl/SourceControlRepositoryService.ts"
     ],
-    "bears": ["PM-08", "FS-A3", "MA-Q6", "PM-05", "PM-06", "SP-SC-22", "SP-SC-86", "SP-Q302", "GC-70"]
+    "bears": [
+      "PM-08",
+      "FS-A3",
+      "MA-Q6",
+      "PM-05",
+      "PM-06",
+      "SP-SC-22",
+      "SP-SC-86",
+      "SP-Q302",
+      "GC-70",
+      "AS-2349"
+    ]
   },
   {
     "id": "PJ-03",
@@ -147,7 +158,9 @@
       "FS-R2",
       "PM-12",
       "SP-PR-241",
-      "AS-7304"
+      "AS-7304",
+      "AS-2348",
+      "AS-2349"
     ]
   },
   {
@@ -181,7 +194,8 @@
       "SP-SC-86",
       "SP-Q302",
       "MA-905",
-      "AS-3701"
+      "AS-3701",
+      "AS-2349"
     ]
   },
   {

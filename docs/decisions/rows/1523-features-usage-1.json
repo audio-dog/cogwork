@@ -69,7 +69,8 @@
       "SP-KB-232",
       "ES-13",
       "MA-430",
-      "AS-3420"
+      "AS-3420",
+      "AS-2353"
     ]
   },
   {
@@ -143,7 +144,7 @@
       "apps/server/src/usage/usageAggregation.ts",
       "apps/server/src/usage/UsageService.ts"
     ],
-    "bears": ["HA-05", "MA-438", "SS-31", "SET-21", "CD-04", "AS-6802", "AS-6804", "AS-6805"]
+    "bears": ["HA-05", "MA-438", "SS-31", "SET-21", "CD-04", "AS-6802", "AS-6804", "AS-6805", "AS-2353"]
   },
   {
     "id": "US-04",
@@ -412,6 +413,6 @@
       "apps/server/src/usage/usageAggregation.ts",
       "apps/server/src/usage/UsageService.ts"
     ],
-    "bears": ["SET-17", "SS-03", "MA-401", "AS-6805"]
+    "bears": ["SET-17", "SS-03", "MA-401", "AS-6805", "AS-2353"]
   }
 ]

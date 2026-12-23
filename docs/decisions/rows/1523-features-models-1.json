@@ -163,7 +163,8 @@
       "MA-101",
       "CU-01",
       "AS-3525",
-      "AS-210"
+      "AS-210",
+      "AS-2355"
     ]
   },
   {
@@ -302,7 +303,7 @@
       "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
       "apps/server/src/claudeModelOptions.ts"
     ],
-    "bears": ["HA-03", "SP-MP-42", "LO-55", "PH-34", "RD-719", "HI-01"]
+    "bears": ["HA-03", "SP-MP-42", "LO-55", "PH-34", "RD-719", "HI-01", "AS-2357"]
   },
   {
     "id": "MO-05",
