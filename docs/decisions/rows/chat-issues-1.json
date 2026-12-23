@@ -1,0 +1,380 @@
+[
+  {
+    "id": "IS-03a.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repository `acme/example`, and GitHub has the open issue #7 \"The login fails\" in it. The agent of a thread in the Project calls the Tool `work-items` with the URL of the issue. The agent gets the number, the title and the state of the issue.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L55"
+    ],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["PM-23"]
+  },
+  {
+    "id": "IS-03a.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repositories `acme/example` and `acme/docs`, and `acme/docs` has the open issue #3 \"Add the install page\". The agent of a thread in the Project calls the Tool `work-items` with `acme/docs#3`. The agent gets the title \"Add the install page\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["PM-23", "FS-A6"]
+  },
+  {
+    "id": "IS-03a.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repositories `acme/example` and `acme/docs`, and a person ignored `acme/docs`. The agent of a thread in the Project calls the Tool `work-items` with `acme/docs#3`. The agent gets a Tool failure, and no title.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["PM-23"]
+  },
+  {
+    "id": "IS-03a.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Source control & issues\" of Settings. The section \"Issue trackers\" has the row \"Linear\", and no row for GitHub Issues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["SP-Q305"]
+  },
+  {
+    "id": "IS-03a.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has one Repository, `acme/example` on GitHub, and no Linear team. The agent of a thread in the Project calls the Tool `work-items` with `#7`. The agent gets the issue #7 of `acme/example`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["PM-22", "AS-5101"]
+  },
+  {
+    "id": "IS-03a.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repository `acme/example` on GitHub, and a person selected the Linear team \"Engineering\" for it. The agent of a thread in the Project calls the Tool `work-items` with `#7`. The agent gets a Tool failure, because the Issue tracker of the Project is Linear.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["PM-22", "AS-5101"]
+  },
+  {
+    "id": "IS-03a.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repository `acme/example` on GitHub and the Linear team \"Engineering\". A person removes the team in the row of the Project, and the agent of a thread then calls the Tool `work-items` with `#7`. The agent gets the issue #7 of `acme/example`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["PM-22", "AS-5101"]
+  },
+  {
+    "id": "IS-03a.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has a folder with no Repository, and no Linear team. The agent of a thread in the Project calls the Tool `work-items` with `#7`. The agent gets a Tool failure, because the Project has no Issue tracker.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["PM-22", "AS-5101"]
+  },
+  {
+    "id": "IS-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is not connected. A person opens the page \"Source control & issues\" of Settings. The section \"Issue trackers\" has one row, \"Linear\", with a grey dot on its icon and the text \"Not connected. Add your personal API key to list its issues.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-43", "SP-SC-44", "SP-SC-45", "SP-SC-48"]
+  },
+  {
+    "id": "IS-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details of the row \"Linear\" are closed. A person clicks the arrow button \"Toggle Linear details\". The details open below the row, in the same card, with the row \"Personal API key\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-51", "SP-SC-52", "SP-SC-53"]
+  },
+  {
+    "id": "IS-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details of the row \"Linear\" are open. A person clicks the arrow button \"Toggle Linear details\". The details close.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-51"]
+  },
+  {
+    "id": "IS-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the details of the row \"Linear\" and then went to the page \"Worktrees\". The person opens the page \"Source control & issues\" again. The details of the row \"Linear\" are closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-51"]
+  },
+  {
+    "id": "IS-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is not connected, and the details of its row are open. A person looks at the details. The row \"Personal API key\" has the description \"Stored in the Credential store.\" and the link \"Create one\", and there is no row \"Projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-52", "SP-SC-53", "SP-SC-57", "SP-Q304"]
+  },
+  {
+    "id": "IS-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details of the row \"Linear\" are open. A person clicks the title \"Personal API key\". The keyboard focus is in the field for the key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-53"]
+  },
+  {
+    "id": "IS-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details of the row \"Linear\" are open. A person clicks \"Create one\". `https://linear.app/settings/account/security` opens in the browser.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-54"]
+  },
+  {
+    "id": "IS-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is not connected, and the details of its row are open. A person looks at the field for the key. The field is empty, shows \"Not set\", and hides the characters that a person types.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-55", "SP-D12"]
+  },
+  {
+    "id": "IS-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is not connected. A person types a key that Linear accepts into the field and clicks outside the field. The row \"Linear\" shows a green dot on its icon and \"Connected as Sam Rivera · no projects linked yet. Link one to a Linear team to list its issues.\", with the name of the Linear account.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L56"
+    ],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-45", "SP-SC-47", "SP-SC-55", "SP-SC-88"]
+  },
+  {
+    "id": "IS-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is not connected. A person types a key that Linear accepts into the field and presses Enter. The focus leaves the field, and the row \"Linear\" shows the green dot of a connected tracker.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-45", "SP-SC-55"]
+  },
+  {
+    "id": "IS-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a key of the Linear workspace \"Acme\" into the field and presses Enter. \"Acme\" shows after the label \"Linear\" in the row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-46", "SP-SC-88"]
+  },
+  {
+    "id": "IS-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is not connected. A person looks at the row \"Linear\". No name of a workspace shows after the label.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-46"]
+  },
+  {
+    "id": "IS-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person saved a key that Linear accepts. A person looks at the field for the key. The field is empty and shows \"Stored secret, enter a new value to replace\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-55"]
+  },
+  {
+    "id": "IS-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person saves a key that Linear accepts. The file `credentials.json` of the Data folder has the key, and no Settings file has it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-53", "SP-SC-88"]
+  },
+  {
+    "id": "IS-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected. A person puts the cursor into the empty field for the key and clicks outside the field. The row \"Linear\" keeps the green dot, the account and the workspace.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-55"]
+  },
+  {
+    "id": "IS-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is not connected. A person types a key that Linear rejects into the field and presses Enter. The row \"Linear\" shows the red badge \"Credential rejected\" after the label, a grey dot, and \"The saved credential was rejected.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-45", "SP-SC-49", "SP-SC-50", "SP-SC-55", "SP-SC-88"]
+  },
+  {
+    "id": "IS-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear rejected the saved key, and the details of the row are open. A person looks at the row and its details. The field shows \"Stored secret, enter a new value to replace\", no name of a workspace shows, and there is no row \"Projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-46", "SP-SC-55", "SP-SC-57"]
+  },
+  {
+    "id": "IS-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected, and then the person revokes the key in Linear. The person opens the page \"Source control & issues\" again. The row \"Linear\" shows the badge \"Credential rejected\" and \"The saved credential was rejected.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-49", "SP-SC-50"]
+  },
+  {
+    "id": "IS-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear rejected the saved key. A person types a key that Linear accepts into the field and presses Enter. The badge \"Credential rejected\" goes, and the row shows \"Connected as Sam Rivera\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-50", "SP-SC-55"]
+  },
+  {
+    "id": "IS-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected with a key of the workspace \"Acme\". A person types a key of the workspace \"Beta\" into the field and presses Enter. The row shows \"Beta\" in place of \"Acme\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-46", "SP-SC-55"]
+  },
+  {
+    "id": "IS-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is not connected, and Linear answers each request with a server error. A person types a key into the field and presses Enter. A red line with \"The request failed.\" shows below the row \"Personal API key\", and the row \"Linear\" has no badge \"Credential rejected\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-88"]
+  },
+  {
+    "id": "IS-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The cursor is in the field for the key, and a person typed a key that Linear accepts. The person presses Escape, and Settings closes. The person opens the page \"Source control & issues\" again, and the row \"Linear\" shows \"Connected as Sam Rivera\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-123"]
+  },
+  {
+    "id": "IS-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected. A person clicks \"Disconnect Linear\". The row \"Linear\" shows a grey dot and \"Not connected. Add your personal API key to list its issues.\", and no dialog asks for a confirmation.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-45", "SP-SC-56"]
+  },
+  {
+    "id": "IS-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected. A person clicks \"Disconnect Linear\". The button \"Disconnect Linear\" goes, and the keyboard focus is in the field for the key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-56", "SP-SC-126"]
+  },
+  {
+    "id": "IS-04.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected. A person clicks \"Disconnect Linear\". The file `credentials.json` of the Data folder does not have the key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-90"]
+  },
+  {
+    "id": "IS-04.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear rejected the saved key. A person clicks \"Disconnect Linear\". The badge \"Credential rejected\" goes, and the row shows \"Not connected. Add your personal API key to list its issues.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-50", "SP-SC-56"]
+  }
+]

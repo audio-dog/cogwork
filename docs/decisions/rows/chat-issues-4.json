@@ -1,0 +1,24 @@
+[
+  {
+    "id": "IS-07.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run in Full access works on the issue #7. The agent of that Run calls Start over for the issue #7 with the Tool `work-items`. The agent gets a Tool failure, and the Run continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["AS-5113"]
+  },
+  {
+    "id": "IS-07.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread has a link to the issue #7. An agent in Full access starts the issue over with the Tool `work-items`. The tab \"Linked\" of the chat thread still shows the issue #7.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["AS-5114"]
+  }
+]
