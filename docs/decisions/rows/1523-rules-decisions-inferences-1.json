@@ -73,7 +73,8 @@
     "proof": {
       "none": "a direction for the UI and the prototype tickets"
     },
-    "formerId": "R5"
+    "formerId": "R5",
+    "when": "feature"
   },
   {
     "id": "FS-R6",

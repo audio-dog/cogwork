@@ -63,7 +63,8 @@
     "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
     "proof": {
       "none": "a rule for how the spec is written"
-    }
+    },
+    "when": "feature"
   },
   {
     "id": "CD-07",
@@ -75,7 +76,8 @@
     "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
     "proof": {
       "none": "a rule for how the spec is written"
-    }
+    },
+    "when": "feature"
   },
   {
     "id": "CD-08",
@@ -87,6 +89,7 @@
     "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
     "proof": {
       "none": "a rule for how the spec is written"
-    }
+    },
+    "when": "feature"
   }
 ]
