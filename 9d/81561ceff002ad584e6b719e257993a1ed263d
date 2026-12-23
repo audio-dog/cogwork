@@ -1,0 +1,23 @@
+docs/decisions/rows/1523-map-check-1.json
+  s_c8d82926218d7d::t_872d7415bf85d8 30-31
+docs/decisions/rows/1523-rules-decisions-inferences-1.json
+  s_c8d82926218d7d::t_c31f6989532d54 76-77
+docs/decisions/rows/1537-chat-spec-decisions-1.json
+  s_c8d82926218d7d::t_9705b4c7cc3260 66-67,79-80,92-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9d81561ceff002ad584e6b719e257993a1ed263d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
