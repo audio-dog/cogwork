@@ -11,8 +11,21 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Markdown shows styled while the person types. Lists, quotes, and code blocks have keyboard rules. A setting turns it off.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/ComposerPromptEditorTiptap.tsx"],
-    "bears": ["SP-CH-1", "SP-CH-2"]
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/ComposerPromptEditorTiptap.tsx",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/chat/composerCommandKey.ts",
+      "apps/web/src/composer-rich-text-doc.ts",
+      "apps/web/src/composer-rich-text.ts",
+      "apps/web/src/composer-list-continuation.ts",
+      "apps/web/src/composer-code-block.ts",
+      "apps/web/src/components/chat/ComposerCodeBlockNodeView.tsx",
+      "apps/web/src/components/chat/ComposerCodeBlockLanguagePicker.tsx",
+      "apps/web/src/composer-undo-grouping.ts",
+      "apps/web/src/composerPlaceholder.ts"
+    ],
+    "bears": ["SP-CH-1", "SP-CH-2", "SP-CH-14", "LP-287", "LP-D11", "MA-622"]
   },
   {
     "id": "CO-02",
@@ -26,8 +39,17 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A message holds 120,000 characters. A paste of 32 KiB or more becomes a text-file attachment.",
-    "files": ["docs/user/composer.md", "apps/web/src/composer-logic.ts"],
-    "bears": ["PH-33"]
+    "files": [
+      "docs/user/composer.md",
+      "packages/client-runtime/src/textPaste.ts",
+      "apps/web/src/components/chat/useComposerAttachmentIntake.ts",
+      "apps/web/src/components/chat/composerSubmission.ts",
+      "apps/web/src/components/chat/ComposerPromptLengthValidation.tsx",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/lib/desktopPasteAsText.ts",
+      "apps/server/src/orchestration-v2/ProviderTurnStartService.ts"
+    ],
+    "bears": ["PH-33", "PH-62", "LP-232", "SS-21"]
   },
   {
     "id": "CO-03",
@@ -41,8 +63,38 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Drag, paste, or pick up to 100 files. Images show as thumbnails. Files upload to the machine of the thread.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/chat/useComposerAttachmentIntake.ts"],
-    "bears": ["SS-21", "LP-232", "LP-286"]
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/chat/useComposerAttachmentIntake.ts",
+      "apps/web/src/components/chat/ComposerAttachmentStrip.tsx",
+      "apps/web/src/components/chat/composerAttachmentFiles.ts",
+      "apps/web/src/components/chat/workspaceFileDrop.ts",
+      "apps/web/src/components/chat/ComposerImageThumbnail.tsx",
+      "apps/web/src/components/chat/preparingComposerImages.ts",
+      "apps/web/src/components/chat/ComposerHeldSendBanner.tsx",
+      "apps/web/src/lib/imageCompression.ts",
+      "apps/web/src/lib/attachmentUploadQueue.ts",
+      "apps/server/src/assets/AttachmentUpload.ts",
+      "packages/provider-core/src/server/attachmentPrompt.ts",
+      "apps/web/src/components/chat/ChatComposer.tsx"
+    ],
+    "bears": [
+      "SS-21",
+      "LP-232",
+      "LP-286",
+      "LP-280",
+      "MA-444",
+      "MA-624",
+      "MA-621",
+      "SS-51",
+      "HT-208",
+      "HI-A5",
+      "MA-1008",
+      "LP-270",
+      "AS-4101",
+      "AS-4102",
+      "AS-4103"
+    ]
   },
   {
     "id": "CO-04",
@@ -56,8 +108,15 @@
     "proof": "scenario",
     "answer": "In",
     "does": "On desktop, a dropped folder adds its path. Nothing uploads.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/chat/folderDrop.ts"],
-    "bears": []
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/chat/folderDrop.ts",
+      "apps/web/src/components/chat/workspaceFileDrop.ts",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "packages/shared/src/composerTrigger.ts",
+      "apps/desktop/src/preload.ts"
+    ],
+    "bears": ["LP-286", "AS-4101", "AS-4102", "AS-4103"]
   },
   {
     "id": "CO-05",
@@ -71,8 +130,21 @@
     "proof": "scenario",
     "answer": "In",
     "does": "`@` and part of a file name searches the workspace and inserts a file chip.",
-    "files": ["apps/web/src/components/chat/FileSearchResults.tsx", "packages/shared/src/composerTrigger.ts"],
-    "bears": ["LP-289"]
+    "files": [
+      "packages/shared/src/composerTrigger.ts",
+      "apps/web/src/composer-logic.ts",
+      "apps/web/src/components/chat/useComposerMenuItems.ts",
+      "apps/web/src/components/chat/ComposerCommandMenu.tsx",
+      "apps/web/src/components/chat/composerCommandKey.ts",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/chat/FileTagChip.tsx",
+      "apps/web/src/composer-editor-mentions.ts",
+      "apps/web/src/state/queries.ts",
+      "apps/server/src/workspace/WorkspaceEntries.ts",
+      "apps/server/src/workspace/WorkspaceSearchIndex.ts",
+      "apps/web/src/components/chat/UserMessageContextChips.tsx"
+    ],
+    "bears": ["LP-289", "SP-D10", "LP-233", "LP-290", "MA-434", "MA-614", "GC-01", "CM-41", "AS-4101"]
   },
   {
     "id": "CO-06",
@@ -86,8 +158,34 @@
     "proof": "scenario",
     "answer": "In",
     "does": "`@` and part of a title, a dragged thread, or a pasted link adds a thread chip. The agent reads the thread on demand.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/ThreadLinkPicker.tsx"],
-    "bears": ["PH-A5", "LP-252", "LP-291"]
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/chat/useComposerMenuItems.ts",
+      "packages/client-runtime/src/composerThreadItems.ts",
+      "apps/web/src/components/chat/threadContextDrag.ts",
+      "apps/web/src/components/chat/threadContextDrop.logic.ts",
+      "apps/web/src/components/chat/ThreadContextDragGhost.tsx",
+      "apps/web/src/components/Sidebar.tsx",
+      "apps/web/src/components/composerInlineTokenPaste.ts",
+      "packages/shared/src/threadLinks.ts",
+      "packages/shared/src/composerContextReferences.ts",
+      "apps/web/src/components/ThreadContextChip.tsx",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/chat/UserMessageContextChips.tsx"
+    ],
+    "bears": [
+      "PH-A5",
+      "LP-252",
+      "LP-291",
+      "LP-289",
+      "LP-233",
+      "LP-290",
+      "MA-434",
+      "TO-10",
+      "WR-D8",
+      "AS-4101",
+      "AS-4104"
+    ]
   },
   {
     "id": "CO-07",
@@ -101,8 +199,14 @@
     "proof": "scenario",
     "answer": "In",
     "does": "`@` and part of a project name inserts the project folder path.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/chat/useComposerMenuItems.ts"],
-    "bears": []
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/chat/useComposerMenuItems.ts",
+      "packages/client-runtime/src/composerThreadItems.ts",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "packages/shared/src/composerTrigger.ts"
+    ],
+    "bears": ["LP-289", "LP-290", "MA-434", "SP-PR-200", "SP-PR-17", "AS-4101"]
   },
   {
     "id": "CO-08",
@@ -133,8 +237,32 @@
     "proof": "scenario",
     "answer": "In",
     "does": "`#` lists recent pull requests. Digits match a number. A word searches.",
-    "files": ["docs/user/composer.md", "packages/contracts/src/composerContext.ts"],
-    "bears": []
+    "files": [
+      "docs/user/composer.md",
+      "packages/shared/src/composerTrigger.ts",
+      "apps/web/src/components/chat/useComposerMenuItems.ts",
+      "packages/shared/src/composerPullRequestMatches.ts",
+      "apps/web/src/components/pullRequest/pullRequestList.logic.ts",
+      "apps/web/src/components/chat/ComposerCommandMenu.tsx",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts",
+      "apps/web/src/lib/composerContextRecords.ts",
+      "apps/web/src/components/composerContextPresentation.tsx",
+      "apps/web/src/components/PullRequestContextDetails.tsx",
+      "apps/web/src/components/chat/UserMessageContextChips.tsx"
+    ],
+    "bears": [
+      "LP-289",
+      "LP-233",
+      "LP-290",
+      "MA-434",
+      "MA-905",
+      "PM-24",
+      "GC-70",
+      "GC-72",
+      "AS-4101",
+      "AS-4105"
+    ]
   },
   {
     "id": "CO-10",

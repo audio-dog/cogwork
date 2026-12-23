@@ -1,0 +1,377 @@
+[
+  {
+    "id": "CO-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drops the image \"screen.png\" and the file \"notes.md\" together on the composer. The composer shows the tile \"screen.png\" and the chip \"notes.md\", and the card shows no ring.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-286", "AS-4102"]
+  },
+  {
+    "id": "CO-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clipboard has an image. A person pastes it into the empty composer. An image tile with a visible picture shows above the text, and the text of the composer stays empty.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-286", "MA-624"]
+  },
+  {
+    "id": "CO-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has a pasted image and the text \"What is this?\". A person sends the message. The fake Harness gets \"What is this?\" with the image.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["MA-444", "LP-286"]
+  },
+  {
+    "id": "CO-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the attached file \"notes.md\" and the text \"Read it\". A person sends the message. The fake Harness gets \"Read it\" with the file \"notes.md\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": []
+  },
+  {
+    "id": "CO-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the image \"screen.png\". A person sends the message. The timeline shows the image above the bubble of the message, and the composer has no tile.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-232"]
+  },
+  {
+    "id": "CO-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message with the image \"screen.png\" and the file \"notes.md\", then deletes the two files from the disk and starts the app again. The message in the timeline shows the picture and the file \"notes.md\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["SS-21", "LP-232", "MA-621"]
+  },
+  {
+    "id": "CO-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has 100 attached files. A person attaches one more file. The composer keeps the 100 files, and the text \"You can attach up to 100 files per message.\" shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useComposerAttachmentIntake.ts#L212-L214"
+    ],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": []
+  },
+  {
+    "id": "CO-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project \"cogwork\". A person attaches the image \"screen.png\" and the file \"notes.md\" in the composer, types \"Compare them\" and presses Enter. The new thread shows the message with the image and the file, and the fake Harness gets the two.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-286", "LP-280"]
+  },
+  {
+    "id": "CO-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags the folder \"design-tokens\" from outside the app over the composer and does not release it. The card of the composer shows a ring.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-04",
+    "cites": ["LP-286"]
+  },
+  {
+    "id": "CO-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drops the folder \"design-tokens\" on the composer. The text of the composer has a chip \"design-tokens\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-04",
+    "cites": ["LP-286", "AS-4102", "AS-4101"]
+  },
+  {
+    "id": "CO-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder \"design-tokens\" is outside the Project folder and has one file. A person drops the folder on the composer, types \"Use these\" and sends the message. The fake Harness gets \"Use these\" with the full path of the folder, and it gets no attached file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-04",
+    "cites": []
+  },
+  {
+    "id": "CO-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Use\" and the chip \"design-tokens\" of a dropped folder. A person clicks \"Remove design-tokens\" on the chip and sends the message. The fake Harness gets \"Use\" and no path of a folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-04",
+    "cites": ["LP-286", "AS-4102"]
+  },
+  {
+    "id": "CO-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the paperclip \"Attach files\" in the composer. The file picker opens, and no menu with \"Folder…\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-04",
+    "cites": ["AS-4103", "LP-286"]
+  },
+  {
+    "id": "CO-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file \"README.md\" and the folder \"src\". A person types `@` in the composer. The menu above the composer has \"README.md\" and \"src\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the files \"src/composer.tsx\" and \"README.md\". A person types `@compo` in the composer. The menu has a row with the name \"composer.tsx\" and its folder \"src\", and it has no row \"README.md\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file \"src/composer.tsx\". A person types `@compo` in the composer and clicks the row \"composer.tsx\". The composer has a chip \"composer.tsx\" with a file icon in place of `@compo`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-289", "SP-D10"]
+  },
+  {
+    "id": "CO-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the files \"note-a.md\" and \"note-b.md\", and the menu of `@note-` shows the two with the first row highlighted. A person presses Arrow Down and then Enter. The composer has the chip of the second row, and the fake Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of `@note-` shows \"note-a.md\" and \"note-b.md\" with the first row highlighted. A person presses Tab. The composer has the chip of the first row, and the keyboard focus stays in the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No file, thread or Project has \"zzzz\" in its name. A person types `@zzzz` in the composer. The menu shows \"No matching files or folders.\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-menu.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text `@zzzz`, and the menu shows \"No matching files or folders.\". A person presses Enter. The text stays in the composer, and the fake Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file \"src/composer.tsx\". The composer has the text \"Read and explain\", and the cursor is after \"Read \". A person types `@compo` and presses Enter. The chip \"composer.tsx\" is between \"Read\" and \"and explain\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["AS-4101", "LP-289"]
+  },
+  {
+    "id": "CO-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the folder \"src/components\". A person types `@components` in the composer and clicks the row of the folder. The composer has a chip \"components\" with a folder icon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-menu.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-289", "SP-D10"]
+  },
+  {
+    "id": "CO-05.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read\" and the file chip \"composer.tsx\". A person clicks \"Remove composer.tsx\" on the chip. The composer has only the text \"Read\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-05.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file \"src/composer.tsx\". The composer has \"Read\" and the file chip \"composer.tsx\". A person sends the message. The fake Harness gets \"Read\" with the path \"src/composer.tsx\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": []
+  },
+  {
+    "id": "CO-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file \"src/composer.tsx\". A person sent a message with the file chip \"composer.tsx\". The bubble in the timeline shows the chip \"composer.tsx\" with a file icon. The person puts the pointer on the chip. The tooltip \"src/composer.tsx\" shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-messages-context-chips.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-233", "SP-D10"]
+  },
+  {
+    "id": "CO-05.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the file chip \"composer.tsx\", and the bubble shows the chip. The app starts again. The bubble shows the chip \"composer.tsx\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["MA-434", "LP-233"]
+  },
+  {
+    "id": "CO-05.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the file chip \"composer.tsx\". The chip in the bubble has a cyan colour, and not blue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["MA-614"]
+  },
+  {
+    "id": "CO-05.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the file chip \"composer.tsx\", and the right panel is closed. The person clicks the chip in the bubble. The right panel opens and shows the file in the tab \"Files\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-messages-context-chips.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": []
+  },
+  {
+    "id": "CO-05.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder. The worktree folder has the file \"only-here.md\", and the Project folder does not have it. A person types `@only-here` in the composer. The menu has the row \"only-here.md\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["GC-01"]
+  },
+  {
+    "id": "CO-05.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has no Project, and its Scratch folder has the file \"plan.md\". A person types `@plan` in the composer. The menu has the row \"plan.md\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["GC-01", "CM-41"]
+  },
+  {
+    "id": "CO-05.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has the file \"guide.md\", and the Project \"cogwork\" does not have it. A person opens the home screen, selects \"docs-site\" and types `@guide` in the composer. The menu has the row \"guide.md\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the threads \"Repair the login test\" and \"Update the docs\", and \"Update the docs\" is open. A person types `@` in the composer. The menu has a row \"Repair the login test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["LP-289"]
+  }
+]

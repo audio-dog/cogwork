@@ -1,0 +1,374 @@
+[
+  {
+    "id": "CO-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the thread \"Repair the login test\", and a different thread is open. A person types `@login` in the composer. The menu has a row with the title \"Repair the login test\" and the Project \"cogwork\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-menu.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Update the docs\" is open. A person types `@Update` in its composer. The menu has no row \"Update the docs\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-menu.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of `@login` has the thread \"Repair the login test\" highlighted. A person presses Enter. The composer has a thread chip \"Repair the login test\" in place of `@login`, and the fake Harness gets no message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Update the docs\" is open, and the sidebar has the thread \"Repair the login test\". A person drags the row \"Repair the login test\" to the composer and drops it. The composer has a thread chip \"Repair the login test\", and \"Update the docs\" stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["LP-291"]
+  },
+  {
+    "id": "CO-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person copies the link of the thread \"Repair the login test\" with \"Copy\" and \"Thread\" in the menu of its row, opens a different thread and pastes the link into the composer. The composer has a thread chip \"Repair the login test\", and it does not show the text of the link.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": []
+  },
+  {
+    "id": "CO-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read and explain\", and the cursor is after \"Read \". A person types `@login` and presses Enter. The thread chip \"Repair the login test\" is between \"Read\" and \"and explain\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["AS-4101"]
+  },
+  {
+    "id": "CO-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Compare\" and the thread chip \"Repair the login test\". A person clicks \"Remove Repair the login test\" on the chip. The composer has only the text \"Compare\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Repair the login test\" has the message \"The port is 9334\". A person sends \"Use this\" with a thread chip of that thread in a different thread. The fake Harness gets \"Use this\" with a reference to the thread \"Repair the login test\", and it does not get \"The port is 9334\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["PH-A5"]
+  },
+  {
+    "id": "CO-06.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the thread chip \"Repair the login test\". The agent calls the Tool `thread-read` for that thread. The timeline shows the Tool call, and the result has the messages of \"Repair the login test\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["PH-A5", "TO-10"]
+  },
+  {
+    "id": "CO-06.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the thread chip \"Repair the login test\". The bubble in the timeline shows the chip with a thread icon. The person puts the pointer on the chip. A tooltip with \"Repair the login test\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "CO-06.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the thread chip \"Repair the login test\", and the bubble shows the chip. The app starts again. The bubble shows the chip \"Repair the login test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["MA-434", "LP-233", "LP-252"]
+  },
+  {
+    "id": "CO-06.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A sent message has the thread chip \"Repair the login test\". A person clicks the chip in the bubble. The main view shows the thread \"Repair the login test\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-messages-context-chips.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": []
+  },
+  {
+    "id": "CO-06.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A sent message has the thread chip \"Repair the login test\". A person deletes that thread. The chip in the message says \"Thread no longer available\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["LP-252"]
+  },
+  {
+    "id": "CO-06.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run of a Workflow has the thread \"Implement issue 12\", and a chat thread is open. A person types `@Implement` in the composer. The menu has a row \"Implement issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["AS-4104"]
+  },
+  {
+    "id": "CO-06.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar has the thread \"Implement issue 12\" of a Run, and a chat thread is open. A person drags that row to the composer and drops it. The composer has a thread chip \"Implement issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["AS-4104", "LP-291", "WR-D8"]
+  },
+  {
+    "id": "CO-07.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and a thread of \"cogwork\" is open. A person types `@` in the composer. The menu has a row \"docs-site\" with a folder icon and the word \"Project\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-menu.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-07.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and a thread of \"cogwork\" is open. A person types `@docs` in the composer and clicks the row \"docs-site\". The composer has a chip \"docs-site\" in place of `@docs`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-07.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of `@docs` has the Project \"docs-site\" highlighted. A person presses Enter. The composer has the chip \"docs-site\", and the fake Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-07.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of a thread of \"cogwork\" has \"Look in\" and the chip of the Project \"docs-site\". A person sends the message. The fake Harness gets \"Look in\" with the full path of the Project folder of \"docs-site\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": []
+  },
+  {
+    "id": "CO-07.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read and explain\", and the cursor is after \"Read \". A person types `@docs` and presses Enter. The chip \"docs-site\" is between \"Read\" and \"and explain\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["AS-4101"]
+  },
+  {
+    "id": "CO-07.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Look in\" and the chip of the Project \"docs-site\". A person clicks \"Remove docs-site\" on the chip. The composer has only the text \"Look in\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-07.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" is archived, and no file, folder or thread has \"docs-site\" in its name. A person types `@docs-site` in the composer. The menu shows \"No matching files or folders.\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-menu.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["SP-PR-200"]
+  },
+  {
+    "id": "CO-07.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"docs-old\" and \"docs-site\" exist, and only \"docs-site\" is pinned. A person types `@docs` in the composer. In the menu, the Project \"docs-site\" is above the Project \"docs-old\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["SP-PR-200", "SP-PR-17"]
+  },
+  {
+    "id": "CO-07.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the chip of the Project \"docs-site\". The app starts again. The bubble of the message shows the chip \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "CO-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#` in the composer. The menu has a row \"#12\" with \"Add the login page\" and a row \"#15\" with \"Repair the port\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": []
+  },
+  {
+    "id": "CO-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#12` in the composer. The menu has the row \"#12\", and it has no row \"#15\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": []
+  },
+  {
+    "id": "CO-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#port` in the composer. The menu has the row \"#15\", and it has no row \"#12\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": []
+  },
+  {
+    "id": "CO-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#port` in the composer and clicks the row \"#15\". The composer has a chip \"#15\" in place of `#port`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of `#` has the rows \"#15\" and \"#12\" with the first row highlighted. A person presses Arrow Down and then Enter. The composer has the chip of the second row, and the fake Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of `#` has the rows \"#15\" and \"#12\" with the first row highlighted. A person presses Tab. The composer has the chip of the first row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository of the open thread has the pull request 15. The composer has the text \"Review and merge\", and the cursor is after \"Review \". A person types `#15` and presses Enter. The chip \"#15\" is between \"Review\" and \"and merge\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["AS-4101"]
+  }
+]

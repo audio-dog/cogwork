@@ -1,0 +1,382 @@
+[
+  {
+    "id": "CO-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the switch \"Rich text composer\" has its default value. A person types `**done**` and a space in the composer. The composer shows \"done\" in bold type.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["SP-CH-2", "SP-CH-14"]
+  },
+  {
+    "id": "CO-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer is empty. A person types \"- milk\", presses Shift+Enter and types \"bread\". The composer shows a list with the two items \"milk\" and \"bread\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/composer.md#L15-L16"
+    ],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": []
+  },
+  {
+    "id": "CO-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer is empty. A person types \"> first\", presses Shift+Enter and types \"second\". The composer shows one quote with the lines \"first\" and \"second\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/composer.md#L15-L16"
+    ],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": []
+  },
+  {
+    "id": "CO-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer is empty. A person types three backticks, presses Enter, types \"const a = 1\", presses Enter and types \"const b = 2\". The composer shows one code block with the two lines, and the fake Harness gets no message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/composer.md#L15-L17"
+    ],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": []
+  },
+  {
+    "id": "CO-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns off the switch \"Rich text composer\" in the section \"Composer\" on the page Chat of Settings, goes back to the thread and types `**done**` in the composer. The composer shows the text `**done**` with its asterisks and with no bold type.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["SP-CH-1", "SP-CH-2", "SP-CH-14"]
+  },
+  {
+    "id": "CO-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Rich text composer\" is off. A person types \"- milk\" in the composer and presses Shift+Enter. The second line of the composer is empty, with no list mark.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["SP-CH-14"]
+  },
+  {
+    "id": "CO-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, its agent does not work, and no request waits. The composer has no text. It shows the placeholder \"Ask anything. @ files, $ skills, / commands\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["LP-287", "LP-D11"]
+  },
+  {
+    "id": "CO-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the home screen. The composer shows the placeholder \"Ask anything. @ files, $ skills, / commands\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-home.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["LP-287"]
+  },
+  {
+    "id": "CO-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Codex, and its composer is empty. The agent asks for an approval. The placeholder of the composer changes to \"Send a message to decline and redirect the agent\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["LP-287", "LP-D11"]
+  },
+  {
+    "id": "CO-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code, and its composer is empty. The agent asks for an approval. The placeholder of the composer changes to \"Send feedback to decline this request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["LP-287", "LP-D11"]
+  },
+  {
+    "id": "CO-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer is empty. The agent asks a question that has only choices and permits no own answer. The placeholder of the composer changes to \"Choose an option above\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["LP-287", "LP-D11"]
+  },
+  {
+    "id": "CO-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer is empty. The agent asks a question that has no options. The placeholder of the composer changes to \"Type your answer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["LP-287", "LP-D11"]
+  },
+  {
+    "id": "CO-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer is empty. The agent asks a question that has options and permits an own answer. The placeholder of the composer changes to \"Type your own answer, or leave this blank to use the selected option\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["LP-287", "LP-D11"]
+  },
+  {
+    "id": "CO-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits, and the placeholder of the composer is \"Send a message to decline and redirect the agent\". A person approves the request, and the turn ends. The placeholder is \"Ask anything. @ files, $ skills, / commands\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["LP-287", "LP-D11"]
+  },
+  {
+    "id": "CO-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is in dark mode, and a thread is open. A person types \"Fix the test\" in the composer. The card of the composer has a dark background, and the text in it is light.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "CO-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide, and a thread is open. A person types a text of 300 characters with no line break in the composer. The text wraps inside the card, and the full card with its attach button and its send button is inside the window.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "CO-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer is empty, and the clipboard has a text of 32,768 bytes. A person pastes it into the composer. The composer shows a file chip, and it does not show the text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": []
+  },
+  {
+    "id": "CO-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer is empty, and the clipboard has a text of 32,767 bytes. A person pastes it into the composer. The composer shows the text and no file chip.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": []
+  },
+  {
+    "id": "CO-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts a text of exactly 120,000 characters into the composer, in parts that are each smaller than 32 KiB, and sends it. The timeline shows the message, and the fake Harness gets the 120,000 characters.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": []
+  },
+  {
+    "id": "CO-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts a text of 120,001 characters into the composer, in parts that are each smaller than 32 KiB, and presses Enter. The text stays in the composer. Below it, the text \"Prompt is 1 character over the 120,000-character limit. Shorten or split it before sending.\" shows, and the fake Harness gets no message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/composerSubmission.ts#L15-L37"
+    ],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": []
+  },
+  {
+    "id": "CO-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pastes a text of 40,000 bytes into the composer, types \"Read this\" and sends the message. The fake Harness gets \"Read this\" with the file, and the file has the full pasted text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": []
+  },
+  {
+    "id": "CO-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with a pasted text of 40,000 bytes. The message in the timeline shows a row \"Pasted text\". The person clicks the row. A preview shows the pasted text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": ["LP-232"]
+  },
+  {
+    "id": "CO-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a conversation with Claude Code. A person selects a Codex model whose context window has no room for the new message, types a message and sends it. The message stays in the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": ["PH-33", "PH-62"]
+  },
+  {
+    "id": "CO-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a conversation with Claude Code. A person selects a Codex model whose context window has no room for the new message, and sends a message. A row at the composer names two actions: make the message shorter, or select a model with a larger context window.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": ["PH-33", "PH-62"]
+  },
+  {
+    "id": "CO-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the paperclip button at the left of the footer of the composer. The tooltip \"Attach files\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-280", "LP-286"]
+  },
+  {
+    "id": "CO-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person clicks the paperclip \"Attach files\" in the composer. The file picker opens, and it permits more than one file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-286", "AS-4103"]
+  },
+  {
+    "id": "CO-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Attach files\" and picks \"notes.md\" and \"main.css\". The text of the composer has a chip \"notes.md\" and a chip \"main.css\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-286", "MA-621", "AS-4102", "AS-4101"]
+  },
+  {
+    "id": "CO-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Attach files\" and picks the image \"screen.png\". A tile of 64 by 64 px shows above the text of the composer, and the picture of \"screen.png\" is visible in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-286", "MA-624", "AS-4102"]
+  },
+  {
+    "id": "CO-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the image tiles \"screen.png\" and \"icon.png\". A person clicks \"Remove screen.png\" on the first tile. The composer shows only the tile \"icon.png\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-286"]
+  },
+  {
+    "id": "CO-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read\" and the file chips \"notes.md\" and \"main.css\". A person clicks \"Remove notes.md\" on the first chip. The composer has the text \"Read\" and only the chip \"main.css\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-286", "AS-4102"]
+  },
+  {
+    "id": "CO-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags a file from outside the app over the composer and does not release it. The card of the composer shows a ring.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-286"]
+  },
+  {
+    "id": "CO-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags a file over the composer, and the card shows a ring. The person drags the file out of the composer. The card shows no ring, and the composer has no attachment.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["LP-286"]
+  }
+]
