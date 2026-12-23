@@ -1,0 +1,360 @@
+[
+  {
+    "id": "AU-04.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Full access calls the Tool `workflows` to create the Workflow \"Morning summary\". The timeline shows a card with the label \"New Workflow\", the name \"Morning summary\", and \"Off\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L22"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-100", "WE-105", "WM-70"]
+  },
+  {
+    "id": "AU-04.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent creates a Workflow that sends the message \"List the open pull requests.\" to the thread \"Fix the layout\" each weekday at 09:00. The card shows \"Each weekday at 09:00\", \"Sends to Fix the layout\", and \"List the open pull requests.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-words.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-100", "WM-60"]
+  },
+  {
+    "id": "AU-04.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent creates a Workflow that starts a Run each day at 09:00 with Codex, in a worktree, for the Project \"cogwork\". The card shows \"Each day at 09:00\", the line \"Codex · In a worktree · cogwork\", and the first lines of the instructions.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-100"]
+  },
+  {
+    "id": "AU-04.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Full access creates the Workflow \"Morning summary\". No approval request shows in the thread, and the list of Workflows has the row \"Morning summary\" with \"Off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["TO-09", "WE-105", "WM-70"]
+  },
+  {
+    "id": "AU-04.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The timeline shows the card \"New Workflow\" of \"Morning summary\" with \"Off\". A person turns the Workflow on in the editor and opens the thread again. The card shows \"On\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-100"]
+  },
+  {
+    "id": "AU-04.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The timeline shows the card \"New Workflow\" of \"Morning summary\". A person clicks \"Document\". The whole text of the Workflow opens in the card, with its front matter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-101"]
+  },
+  {
+    "id": "AU-04.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The timeline shows the card \"New Workflow\" of \"Morning summary\". A person clicks \"Open in the editor\". The sidebar shows the list of Workflows, and the main view shows the editor with \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-101", "WR-79"]
+  },
+  {
+    "id": "AU-04.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" has the revision 1. The agent replaces its text and changes the time from 09:00 to 08:30. The timeline shows a card with the label \"Workflow changed\", the name \"Morning summary\", \"revision 1 → 2\", and the line of the time as removed and as added.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-102", "WM-70"]
+  },
+  {
+    "id": "AU-04.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent changed one line of the Workflow \"Morning summary\". The footer of the card \"Workflow changed\" shows \"+1\" and \"-1\", \"Undo\", and \"Open in the editor\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-102"]
+  },
+  {
+    "id": "AU-04.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The card \"Workflow changed\" of \"Morning summary\" shows \"revision 1 → 2\". A person clicks \"Undo\" and opens the Workflow. The editor shows the text of revision 1, and the header shows \"Revision 3\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-102", "WE-Q3", "WM-21"]
+  },
+  {
+    "id": "AU-04.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The card \"Workflow changed\" of \"Morning summary\" is in the timeline. A person clicks \"Open in the editor\". The main view shows the editor with \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-102", "WR-79"]
+  },
+  {
+    "id": "AU-04.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent creates a Workflow whose Trigger names the Workflow \"Review\", and no Workflow has that name. The footer of the card shows the warning \"Stopped. No Run starts.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-103", "WM-22"]
+  },
+  {
+    "id": "AU-04.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent calls the Tool `workflows` to turn on \"Morning summary\". The timeline shows the quiet line \"Turned on Morning summary\", and the switch of the Workflow has the word \"On\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-104", "WM-70"]
+  },
+  {
+    "id": "AU-04.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent calls the Tool `workflows` to turn off \"Morning summary\". The timeline shows the quiet line \"Turned off Morning summary\", and the switch of the Workflow has the word \"Off\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-quiet.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-104", "WM-70"]
+  },
+  {
+    "id": "AU-04.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent calls the Tool `workflows` to delete \"Morning summary\". The timeline shows the quiet line \"Deleted Morning summary\", and the list of Workflows has no row \"Morning summary\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L22",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-quiet.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-104", "WM-70"]
+  },
+  {
+    "id": "AU-04.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "In one turn, the agent lists the Workflows, reads \"Morning summary\" and turns it on. The turn ends, and its work folds. The line \"Turned on Morning summary\" is in view, and the lines of the list and of the read are not in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-104"]
+  },
+  {
+    "id": "AU-04.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens the folded work of a turn in which the agent listed the Workflows and read \"Morning summary\". The timeline shows one quiet line for the list and one quiet line for the read.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L22"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-104", "WM-70"]
+  },
+  {
+    "id": "AU-04.18",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Supervised calls the Tool `workflows` to create \"Morning summary\". The call fails, and the list of Workflows has no row \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["TO-09", "WM-A13", "WM-60", "SP-11", "TO-22"]
+  },
+  {
+    "id": "AU-04.19",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Full access is in plan mode, and it calls the Tool `workflows` to create \"Morning summary\". The call fails, and the list of Workflows has no row \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["TO-09", "WM-A13", "WM-60", "SP-11", "TO-22"]
+  },
+  {
+    "id": "AU-04.20",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" is off. The agent of a thread in Auto calls the Tool `workflows` to turn it on. The call fails, and the switch of the Workflow has the word \"Off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["TO-09", "TO-11"]
+  },
+  {
+    "id": "AU-04.21",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Auto calls the Tool `workflows` to replace the text of \"Morning summary\", which has the revision 1. The call fails, and the header of the Workflow shows \"Revision 1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["TO-09", "TO-11"]
+  },
+  {
+    "id": "AU-04.22",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Auto calls the Tool `workflows` to delete \"Morning summary\". The call fails, and the list of Workflows has the row \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["TO-11"]
+  },
+  {
+    "id": "AU-04.23",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Supervised calls the Tool `workflows` to list the Workflows and then to read \"Morning summary\". The agent gets the list, and then the text, \"on\" or \"off\", the revision and the Diagnostics of \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["TO-11", "WM-70"]
+  },
+  {
+    "id": "AU-04.24",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent read revision 1 of \"Morning summary\", and then a person saved revision 2. The agent calls the Tool `workflows` to replace the text from revision 1. The call fails, and the editor shows the text of the person with \"Revision 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WM-70", "WM-21"]
+  },
+  {
+    "id": "AU-04.25",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the name \"Morning summary\" exists. The agent calls the Tool `workflows` to create a Workflow with the same name. The list of Workflows has one row \"Morning summary\", and the editor shows the text of the agent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-Q12"]
+  },
+  {
+    "id": "AU-04.26",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent calls the Tool `workflows` to create a Workflow that has `sends-to` and `account`. The failure that the agent gets has the key `account` as its path, and the list of Workflows has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["MA-511", "MA-513", "WM-22"]
+  },
+  {
+    "id": "AU-04.27",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent calls the Tool `workflows` to create a Workflow with `sends-to: this-thread`. The details card of the thread shows the section \"Workflows\" with the new Workflow.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["AS-2911", "WM-60"]
+  },
+  {
+    "id": "AU-04.28",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends to the thread \"Fix the layout\". The agent of a different thread calls the Tool `runs` to start \"Morning summary\" now. The timeline of \"Fix the layout\" shows the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L22"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WM-35", "WM-70", "TO-11"]
+  },
+  {
+    "id": "AU-07a.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts on an issue with the label \"ready-for-agent\". A person opens it. Above the card, the section \"When\" has one row with the icon of an issue and \"An issue has the label ready-for-agent\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-30", "WM-30"]
+  },
+  {
+    "id": "AU-07a.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Data folder has the Workflow of the example document `follow-up-github.md`. A person opens it. The section \"When\" has four rows: \"The checks of a pull request failed\", \"A pull request conflicts with the base\", \"A person wrote a review comment\", and \"cursor[bot] reported a finding\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-508", "WE-30", "WM-30"]
+  },
+  {
+    "id": "AU-07a.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"An issue has the label ready-for-agent\". A person clicks \"ready-for-agent\", which has a dotted line below it, and types \"bug\" in the field \"Label\". The row shows \"An issue has the label bug\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-31", "WM-32"]
+  }
+]

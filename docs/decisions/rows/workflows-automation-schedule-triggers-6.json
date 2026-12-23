@@ -1,0 +1,217 @@
+[
+  {
+    "id": "AU-07a.64",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow has the Trigger \"A new issue\" and the Projects chip \"docs-site\". A person opens an issue in the Repository of the Project \"cogwork\". No Run starts for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["PM-27", "PM-25"]
+  },
+  {
+    "id": "AU-07a.65",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "An open issue has the label \"ready-for-agent\", and the Workflow for that label is off. A person clicks the switch of the Workflow, and it has the word \"On\". The thread list shows the thread of a Run for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-1132", "NW-31"]
+  },
+  {
+    "id": "AU-07a.66",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run for an issue works. A person writes a new comment on the issue, and the Trigger of the Workflow is \"A person wrote a comment on an issue\". With the filter \"Runs\" on, the group \"Queued\" has the issue with the reason \"a Run is active\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-37", "NW-33"]
+  },
+  {
+    "id": "AU-07a.67",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "An occurrence for an issue waits with the reason \"a Run is active\". The Run of the issue ends. A new Run starts for the issue, in a new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-37", "NW-33"]
+  },
+  {
+    "id": "AU-07a.68",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow has the Trigger \"Each hour\", and its Run of 11:00 works. The time becomes 12:00, and then the Run ends. The thread list has one thread of the Workflow.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-36", "NW-33"]
+  },
+  {
+    "id": "AU-07a.69",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow has the Trigger \"Each day at 09:00\". The app does not run from 16 December 10:00 to 18 December 10:00. The app starts. The thread list shows one new thread of the Workflow.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-36", "WM-A12", "NW-33"]
+  },
+  {
+    "id": "AU-07a.70",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow has the Trigger \"A new issue\" with no value for who can start a Run. A person with no write access opens an issue. No Run starts for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["SP-08", "WM-30", "MA-514"]
+  },
+  {
+    "id": "AU-07a.71",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person with no write access opened an issue, and no Run started. The agent of a chat thread calls the Tool `work-items` for the issue. The agent gets the state \"Does not match\" for the Workflow, with the rule for who can start a Run as the cause.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["SP-08", "NW-50", "NW-01"]
+  },
+  {
+    "id": "AU-07a.72",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Trigger \"A new issue\" has \"Each person\" for who can start a Run. A person with no write access opens an issue. The thread list shows the thread of a Run for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["SP-08", "WM-30"]
+  },
+  {
+    "id": "AU-07a.73",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Trigger \"A new issue\" has the named person \"octocat\" for who can start a Run. \"octocat\" and then \"hubot\" open an issue. A Run starts only for the issue of \"octocat\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["SP-08", "WM-30"]
+  },
+  {
+    "id": "AU-07a.74",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person with no write access wrote an issue. A person with write access adds the label \"ready-for-agent\" to it, and the Workflow for that label is on. The thread list shows the thread of a Run for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-514", "SP-08"]
+  },
+  {
+    "id": "AU-07a.75",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Review\" starts when a Run of \"Implement\" ended. A Run of \"Implement\" for an issue ends with a value. The thread list shows the thread of a Run of \"Review\" for the same issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-02", "WM-33"]
+  },
+  {
+    "id": "AU-07a.76",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Review\" starts when a Run of \"Implement\" ended. The agent of a Run of \"Implement\" gives a failed result. No Run of \"Review\" starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-33"]
+  },
+  {
+    "id": "AU-07a.77",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Retro\" starts when a Run of \"Implement\" failed. A Run of \"Implement\" ends with a value, and a second Run ends with a failed result. A Run of \"Retro\" starts only for the failed result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-33"]
+  },
+  {
+    "id": "AU-07a.78",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Correct the findings\" starts when a Run of \"Review\" ended with \"verdict\" equal to \"changes-requested\". Two Runs of \"Review\" end, one with \"approved\" and one with \"changes-requested\". A Run of \"Correct the findings\" starts only for the second.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-02", "WM-34"]
+  },
+  {
+    "id": "AU-07a.79",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow has the Trigger \"A person wrote a comment on an issue\". The agent of a Run writes a comment on the issue with the agent mark as its last line. No new Run starts for the issue.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-38", "TO-32"]
+  },
+  {
+    "id": "AU-07a.80",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow has the Trigger \"A person wrote a comment on an issue\". The person writes a comment with no agent mark from the same GitHub account that the agent uses. A new Run starts for the issue.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-38", "TO-32"]
+  },
+  {
+    "id": "AU-07a.81",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Assignee allowlist of the Project has only \"octocat\". An issue with the assignee \"hubot\" gets the label \"ready-for-agent\", and no Run starts. An issue with the assignees \"hubot\" and \"octocat\" gets the label, and a Run starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2913", "NW-23"]
+  },
+  {
+    "id": "AU-07a.82",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Assignee allowlist of the Project has only \"octocat\". A person opens the menu of the filters of an issue Trigger. The menu has the three switches \"Not blocked\", \"The blockers have open pull requests\" and \"Has no open pull request\", and no switch for the allowlist.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2913"]
+  }
+]

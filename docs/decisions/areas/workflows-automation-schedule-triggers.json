@@ -20,7 +20,777 @@
       "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7786208055",
       "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7746841556"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "MA-501",
+        "reason": "A template: AU-05 ships it."
+      },
+      {
+        "row": "MA-502",
+        "reason": "A template: AU-05 ships it."
+      },
+      {
+        "row": "MA-503",
+        "reason": "A template: AU-05 ships it."
+      },
+      {
+        "row": "MA-504",
+        "reason": "A template: AU-05 ships it."
+      },
+      {
+        "row": "MA-505",
+        "reason": "A template: AU-05 ships it."
+      },
+      {
+        "row": "MA-507",
+        "reason": "A template: AU-05 ships it."
+      },
+      {
+        "row": "MA-506",
+        "reason": "An example Workflow in the spec: AU-05."
+      },
+      {
+        "row": "MA-512",
+        "reason": "The check of the `result` schema, not of a match."
+      },
+      {
+        "row": "MA-509",
+        "reason": "Plan mode of a Run: AU-05."
+      },
+      {
+        "row": "WM-06",
+        "reason": "Plan mode of a Run: AU-05."
+      },
+      {
+        "row": "SL-16",
+        "reason": "Plan mode of a Run: AU-05."
+      },
+      {
+        "row": "AM-10",
+        "reason": "A Run waits for a person: AU-06."
+      },
+      {
+        "row": "CM-04",
+        "reason": "How an active Run continues or tries again: AU-05."
+      },
+      {
+        "row": "WM-42",
+        "reason": "How an active Run continues or tries again: AU-05."
+      },
+      {
+        "row": "WM-43",
+        "reason": "How an active Run continues or tries again: AU-05."
+      },
+      {
+        "row": "WM-49",
+        "reason": "How an active Run continues or tries again: AU-05."
+      },
+      {
+        "row": "WM-A5",
+        "reason": "How an active Run continues or tries again: AU-05."
+      },
+      {
+        "row": "WM-A6",
+        "reason": "How an active Run continues or tries again: AU-05."
+      },
+      {
+        "row": "SL-30",
+        "reason": "How an active Run continues or tries again: AU-05."
+      },
+      {
+        "row": "SL-34",
+        "reason": "How an active Run continues or tries again: AU-05."
+      },
+      {
+        "row": "TO-41",
+        "reason": "How an active Run continues or tries again: AU-05."
+      },
+      {
+        "row": "CM-14",
+        "reason": "The Run record or the end of a Run: AU-05."
+      },
+      {
+        "row": "CM-15",
+        "reason": "The Run record or the end of a Run: AU-05."
+      },
+      {
+        "row": "WM-41",
+        "reason": "The Run record or the end of a Run: AU-05."
+      },
+      {
+        "row": "WM-48",
+        "reason": "The Run record or the end of a Run: AU-05."
+      },
+      {
+        "row": "WM-52",
+        "reason": "The Run record or the end of a Run: AU-05."
+      },
+      {
+        "row": "SL-13",
+        "reason": "The Run record or the end of a Run: AU-05."
+      },
+      {
+        "row": "SL-26",
+        "reason": "The Run record or the end of a Run: AU-05."
+      },
+      {
+        "row": "SL-28",
+        "reason": "The Run record or the end of a Run: AU-05."
+      },
+      {
+        "row": "NW-03",
+        "reason": "The Run record or the end of a Run: AU-05."
+      },
+      {
+        "row": "CM-32",
+        "reason": "A name in the documents: no control or Trigger uses it."
+      },
+      {
+        "row": "CM-50",
+        "reason": "A name in the documents: no control or Trigger uses it."
+      },
+      {
+        "row": "CM-51",
+        "reason": "A name in the documents: no control or Trigger uses it."
+      },
+      {
+        "row": "WM-55",
+        "reason": "A name in the documents: no control or Trigger uses it."
+      },
+      {
+        "row": "WM-A16",
+        "reason": "A name in the documents: no control or Trigger uses it."
+      },
+      {
+        "row": "NW-A1",
+        "reason": "A name in the documents: no control or Trigger uses it."
+      },
+      {
+        "row": "SL-01",
+        "reason": "The first message of a Run and the text for its agent: AU-05."
+      },
+      {
+        "row": "WM-10",
+        "reason": "The first message of a Run and the text for its agent: AU-05."
+      },
+      {
+        "row": "WM-23",
+        "reason": "The first message of a Run and the text for its agent: AU-05."
+      },
+      {
+        "row": "WM-24",
+        "reason": "The first message of a Run and the text for its agent: AU-05."
+      },
+      {
+        "row": "WM-40",
+        "reason": "The first message of a Run and the text for its agent: AU-05."
+      },
+      {
+        "row": "WM-A2",
+        "reason": "The first message of a Run and the text for its agent: AU-05."
+      },
+      {
+        "row": "SL-25",
+        "reason": "The time limit of a Run: AU-05."
+      },
+      {
+        "row": "WM-44",
+        "reason": "The time limit of a Run: AU-05."
+      },
+      {
+        "row": "WM-A4",
+        "reason": "The time limit of a Run: AU-05."
+      },
+      {
+        "row": "NW-02",
+        "reason": "The time limit of a Run: AU-05."
+      },
+      {
+        "row": "WM-28",
+        "reason": "The limits and the settings of a Run: AU-05."
+      },
+      {
+        "row": "WM-45",
+        "reason": "The limits and the settings of a Run: AU-05."
+      },
+      {
+        "row": "WM-50",
+        "reason": "The limits and the settings of a Run: AU-05."
+      },
+      {
+        "row": "WM-54",
+        "reason": "The limits and the settings of a Run: AU-05."
+      },
+      {
+        "row": "WM-A7",
+        "reason": "The limits and the settings of a Run: AU-05."
+      },
+      {
+        "row": "SL-37",
+        "reason": "Notifications: AU-06."
+      },
+      {
+        "row": "WM-51",
+        "reason": "Notifications: AU-06."
+      },
+      {
+        "row": "WM-A10",
+        "reason": "Notifications: AU-06."
+      },
+      {
+        "row": "SL-39",
+        "reason": "A Diagnostic for a capability of the Harness: AU-05."
+      },
+      {
+        "row": "TO-50",
+        "reason": "The Tool `result`: AU-17."
+      },
+      {
+        "row": "MA-525",
+        "reason": "The Tool `result`: AU-17."
+      },
+      {
+        "row": "WM-01",
+        "reason": "The form of a Workflow, with no rule on a Trigger: AU-05."
+      },
+      {
+        "row": "WM-03",
+        "reason": "The form of a Workflow, with no rule on a Trigger: AU-05."
+      },
+      {
+        "row": "WM-05",
+        "reason": "The form of a Workflow, with no rule on a Trigger: AU-05."
+      },
+      {
+        "row": "WM-09",
+        "reason": "The form of a Workflow, with no rule on a Trigger: AU-05."
+      },
+      {
+        "row": "WM-25",
+        "reason": "The form of a Workflow, with no rule on a Trigger: AU-05."
+      },
+      {
+        "row": "WM-46",
+        "reason": "A Park in \"Needs you\": AU-06."
+      },
+      {
+        "row": "WM-A8",
+        "reason": "A Park in \"Needs you\": AU-06."
+      },
+      {
+        "row": "WM-A9",
+        "reason": "A Park in \"Needs you\": AU-06."
+      },
+      {
+        "row": "NW-05",
+        "reason": "A Park in \"Needs you\": AU-06."
+      },
+      {
+        "row": "WM-53",
+        "reason": "A shared problem or a worktree holds a Run: AU-05."
+      },
+      {
+        "row": "WM-A14",
+        "reason": "A shared problem or a worktree holds a Run: AU-05."
+      },
+      {
+        "row": "NW-06",
+        "reason": "A shared problem or a worktree holds a Run: AU-05."
+      },
+      {
+        "row": "WM-A1",
+        "reason": "The save control of the editor: AU-05."
+      },
+      {
+        "row": "WM-A11",
+        "reason": "\"Run now\" is WM-35 here. The case of an item that does not match: AU-05."
+      },
+      {
+        "row": "WM-A3",
+        "reason": "Where a Run with a Work item works: AU-05."
+      },
+      {
+        "row": "PM-29",
+        "reason": "Where a Run with a Work item works: AU-05."
+      },
+      {
+        "row": "PM-30",
+        "reason": "Where a Run with a Work item works: AU-05."
+      },
+      {
+        "row": "MA-524",
+        "reason": "Who acts next on a Work item: AU-06."
+      },
+      {
+        "row": "MA-517",
+        "reason": "Start over of a Work item: AU-06."
+      },
+      {
+        "row": "AS-303",
+        "reason": "Not AU-03: it is the menu that hides the section, and TH-24 has it."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "MA-501",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-502",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-503",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-504",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-505",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-506",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-507",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-508",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-509",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-511",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-512",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-513",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-537",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-06",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-16",
+        "feature": "AU-05"
+      },
+      {
+        "row": "CM-04",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-42",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-43",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-49",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-A5",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-A6",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-30",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-34",
+        "feature": "AU-05"
+      },
+      {
+        "row": "TO-41",
+        "feature": "AU-05"
+      },
+      {
+        "row": "CM-14",
+        "feature": "AU-05"
+      },
+      {
+        "row": "CM-15",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-41",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-48",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-52",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-13",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-26",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-28",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-03",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-31",
+        "feature": "AU-05"
+      },
+      {
+        "row": "TO-51",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-01",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-10",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-23",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-24",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-40",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-A2",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-25",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-44",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-A4",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-02",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-28",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-45",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-50",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-54",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-A7",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-39",
+        "feature": "AU-05"
+      },
+      {
+        "row": "TO-50",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-05",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-07",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-08",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-09",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-20",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-21",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-22",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-25",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-26",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-47",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-53",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-A14",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-06",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-A1",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-A3",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-A11",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-35",
+        "feature": "AU-05"
+      },
+      {
+        "row": "PM-29",
+        "feature": "AU-05"
+      },
+      {
+        "row": "PM-30",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-03",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-38",
+        "feature": "AU-05"
+      },
+      {
+        "row": "AS-2904",
+        "feature": "AU-05"
+      },
+      {
+        "row": "AM-10",
+        "feature": "AU-06"
+      },
+      {
+        "row": "SL-37",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WM-46",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WM-A8",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-05",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-06",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WM-A10",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WM-52",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WM-06",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WM-45",
+        "feature": "AU-06"
+      },
+      {
+        "row": "MA-524",
+        "feature": "AU-06"
+      },
+      {
+        "row": "MA-517",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-01",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-50",
+        "feature": "AU-06"
+      },
+      {
+        "row": "CM-15",
+        "feature": "AU-06"
+      },
+      {
+        "row": "SL-13",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WE-4",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WE-5",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WE-6",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WE-11",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WE-12",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WE-16",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WE-19",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WE-97",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-79",
+        "feature": "AU-06"
+      },
+      {
+        "row": "AS-2905",
+        "feature": "AU-06"
+      },
+      {
+        "row": "AS-2906",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WM-05",
+        "feature": "AU-08"
+      },
+      {
+        "row": "WM-35",
+        "feature": "AU-08"
+      },
+      {
+        "row": "WM-01",
+        "feature": "AU-12"
+      },
+      {
+        "row": "WM-70",
+        "feature": "AU-14"
+      },
+      {
+        "row": "WM-22",
+        "feature": "AU-14"
+      },
+      {
+        "row": "MA-512",
+        "feature": "AU-17"
+      },
+      {
+        "row": "TO-51",
+        "feature": "AU-17"
+      },
+      {
+        "row": "MA-525",
+        "feature": "AU-17"
+      },
+      {
+        "row": "CM-14",
+        "feature": "AU-22"
+      },
+      {
+        "row": "WM-52",
+        "feature": "AU-22"
+      },
+      {
+        "row": "MA-517",
+        "feature": "TH-07"
+      },
+      {
+        "row": "WM-60",
+        "feature": "TC-13"
+      },
+      {
+        "row": "SL-33",
+        "feature": "TC-09"
+      },
+      {
+        "row": "MA-509",
+        "feature": "PL-05"
+      }
+    ]
   }
 ]

@@ -1,0 +1,357 @@
+[
+  {
+    "id": "AU-01.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflows are open in the sidebar. A person clicks \"New\" in the heading of the list. A menu opens with the items \"Start a Run\" and \"Send a message to a thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-4", "WM-04"]
+  },
+  {
+    "id": "AU-01.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Send a message to a thread\". The editor shows a new Workflow with one Trigger, \"Each weekday at 09:00\", and the switch has the word \"Off\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-data.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-4", "WE-97"]
+  },
+  {
+    "id": "AU-01.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Send a message to a thread\". The card shows an empty text field with the placeholder \"Write the message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-72", "WE-97"]
+  },
+  {
+    "id": "AU-01.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Start a Run\". The editor shows a new Workflow with one Trigger, \"An issue has the label ready-for-agent\", empty instructions, and the switch with the word \"Off\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-data.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-4", "WE-97"]
+  },
+  {
+    "id": "AU-01.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Send a message to a thread\". The first chip of the footer shows \"Sends to a thread\", and a click on \"Save\" shows the red line \"The save refused this text.\" with the reason.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2910"]
+  },
+  {
+    "id": "AU-01.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows a Workflow that sends a message to the thread \"Fix the layout\". The footer of the card has two chips: \"Sends to Fix the layout\" and \"New session\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-73", "WM-60"]
+  },
+  {
+    "id": "AU-01.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The thread \"Fix the layout\" is in the Project \"cogwork\", and the thread \"Fix the parser\" is in the Project \"docs-site\". A person clicks the chip \"Sends to Fix the layout\". A list opens with each chat thread, and the row of each one shows its title and its Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-73"]
+  },
+  {
+    "id": "AU-01.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The list of the chip \"Sends to Fix the layout\" is open. A person clicks \"Fix the parser\". The chip shows \"Sends to Fix the parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-73"]
+  },
+  {
+    "id": "AU-01.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows a Workflow that sends a message. A person clicks the chip \"New session\" and opens the view \"Text\". The front matter has the line \"new-session: true\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-73", "WM-20"]
+  },
+  {
+    "id": "AU-01.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows a Workflow that sends a message. A person types \"@\" in the text field. No menu opens, and the text has the character \"@\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-72", "WE-Q8"]
+  },
+  {
+    "id": "AU-01.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows a Workflow that sends a message. A person types the name of an MCP server between two backticks. The text shows no chip, and the card has no row \"Uses\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-72", "WE-Q8"]
+  },
+  {
+    "id": "AU-01.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows a Workflow that sends a message. A person clicks \"+ Trigger\". The menu has only the entries \"An interval\", \"A time of day\" and \"One time\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-74", "WM-04"]
+  },
+  {
+    "id": "AU-01.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows a Workflow that sends a message. A person opens the menu \"…\" of the header. The menu has only the items \"Run now\", \"Export\" and \"Delete\", and no item changes the form of the Workflow.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-74", "WE-16"]
+  },
+  {
+    "id": "AU-01.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person made a new Workflow and did not save it. A person puts the pointer on the switch. The switch is disabled, and its tooltip is \"Save the Workflow first.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-Q9"]
+  },
+  {
+    "id": "AU-01.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The header of the Workflow \"Morning summary\" shows \"Off\" and \"Revision 1\". A person clicks the switch. The header shows \"On\", and it still shows \"Revision 1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-11", "WM-20", "WM-21"]
+  },
+  {
+    "id": "AU-01.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. The time becomes Thursday 17 December 2026, 09:00. The timeline of the thread shows the message, and the agent starts a turn with it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-04", "WM-60", "WM-32"]
+  },
+  {
+    "id": "AU-01.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. The thread has the model \"Sonnet 5.5\" and the Permission mode \"Supervised\", and the default model is a different one. After the message of 09:00, the composer of the thread shows the same model and \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-04"]
+  },
+  {
+    "id": "AU-01.18",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. The thread got the message of 09:00. A person clicks the filter \"Runs\" in the sidebar. The list does not show the thread \"Fix the layout\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-04", "CM-08"]
+  },
+  {
+    "id": "AU-01.19",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A turn works in the thread at 09:00. The message shows in the queue of the thread, and the turn continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["HI-26", "SL-10", "WM-60"]
+  },
+  {
+    "id": "AU-01.20",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A message of \"Morning summary\" waits in the queue of the thread, and the queue is not held. The turn that works ends. The timeline shows the message, and a turn starts with it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["HI-26", "HI-25", "WM-60"]
+  },
+  {
+    "id": "AU-01.21",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. The person pressed Stop, and the queue of the thread is held with one message. The time becomes 09:00. The queue shows two messages, it is still held, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["HI-26", "WM-60"]
+  },
+  {
+    "id": "AU-01.22",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. \"New session\" is on. The time becomes 09:00. The timeline shows the line \"New session\" and the message below it, and the earlier messages stay above the line.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-60", "WE-73", "HI-55"]
+  },
+  {
+    "id": "AU-01.23",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. \"New session\" is on, and the thread has an earlier turn. The time becomes 09:00. The Harness gets the message in a new Session, with no text of the earlier turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-60", "WE-73", "HI-55"]
+  },
+  {
+    "id": "AU-01.24",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. \"New session\" is on, and a command runs in the background of the thread at 09:00. The message shows in the queue. The command ends, and the message starts a new Session.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2902", "PO-04", "WM-60"]
+  },
+  {
+    "id": "AU-01.25",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A message of \"Morning summary\" started no turn when the app stopped. The app starts again on the same Data folder. The message starts a turn, and no person clicks a control.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2903", "SL-33"]
+  },
+  {
+    "id": "AU-01.26",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. The app does not run from Wednesday 16 December 10:00 to Friday 18 December 10:00. The app starts. The thread gets the message one time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2901", "WM-36"]
+  },
+  {
+    "id": "AU-01.27",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A person archives the thread. The row of \"Morning summary\" in the list of Workflows shows the warning mark.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-60", "WE-6", "WM-22"]
+  },
+  {
+    "id": "AU-01.28",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A person archives the thread and opens the Workflow. The top of the editor view shows the red banner \"This Workflow does not run: That thread is archived. Unarchive it or pick another destination.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/scheduledTasks/ScheduledTaskService.ts#L1671-L1679"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-60", "WE-19", "WM-22"]
+  },
+  {
+    "id": "AU-01.29",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A person deletes the thread and opens the Workflow. The top of the editor view shows the red banner \"This Workflow does not run: That thread no longer exists.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/scheduledTasks/ScheduledTaskService.ts#L1671-L1679"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-60", "WE-19", "WM-22"]
+  },
+  {
+    "id": "AU-01.30",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. The thread is archived when the time becomes 09:00. At 10:00 a person unarchives the thread and opens it. The timeline has no message of that day from \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-60", "WM-22"]
+  },
+  {
+    "id": "AU-01.31",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Diagnostic stops the Workflow \"Morning summary\", because its thread is archived. A person unarchives the thread. The row of the Workflow in the list has no warning mark, and the thread gets the message at the next schedule time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-60", "WE-6", "WM-22"]
+  }
+]
