@@ -187,10 +187,6 @@
         "feature": "PS-05"
       },
       {
-        "row": "HA-12",
-        "feature": "AU-14"
-      },
-      {
         "row": "HA-31",
         "feature": "SA-02"
       },
@@ -267,10 +263,6 @@
         "feature": "PJ-17"
       },
       {
-        "row": "MA-228",
-        "feature": "PJ-17"
-      },
-      {
         "row": "MA-227",
         "feature": "TC-14"
       },
@@ -289,18 +281,6 @@
       {
         "row": "MA-313",
         "feature": "PJ-17"
-      },
-      {
-        "row": "MA-224",
-        "feature": "PJ-17"
-      },
-      {
-        "row": "MA-401",
-        "feature": "AU-22"
-      },
-      {
-        "row": "SP-HA-302",
-        "feature": "PS-02"
       },
       {
         "row": "MA-207",
