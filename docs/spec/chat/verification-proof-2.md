@@ -6,8 +6,8 @@ The [first file](verification-proof.md) of the area lists the files.
 
 A Recording holds the messages between Cogwork and one Harness in a live run of a case. The Fake Harness
 CLI replays it. The rows below are the ones that a Scenario needs, and the facts of the first Recordings.
-The cases themselves are the Harness test set, which is not in this file. [File 8](verification-proof-8.md)
-has the package that holds the Recordings.
+The cases themselves are the Harness test set, which is not in this area. [File 8](verification-proof-8.md)
+has the package that holds the Recordings, and [file 9](verification-proof-9.md) has the format and the replay.
 
 <!-- decisions:rows SN-10, TS-17, TS-20, TS-21, TS-22, TS-23, TS-24, FG-06, MV-05, MV-06, MV-07, MV-08, MA-131 -->
 <!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->

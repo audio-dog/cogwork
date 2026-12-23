@@ -1,0 +1,244 @@
+[
+  {
+    "area": "verification-proof",
+    "round": 2,
+    "read": "38d44e3a",
+    "listed": 223,
+    "covered": 151,
+    "items": [
+      {
+        "words": "No part: a Cursor replay needs no sign-in or network.",
+        "source": "CR-07",
+        "verdict": "not-covered",
+        "rows": ["CR-07"],
+        "resolution": { "kind": "fixed", "rows": ["CR-07"] }
+      },
+      {
+        "words": "No part: what the Cursor replay order checks.",
+        "source": "CR-08",
+        "verdict": "not-covered",
+        "rows": ["CR-08"],
+        "resolution": { "kind": "fixed", "rows": ["CR-08"] }
+      },
+      {
+        "words": "No part: the Cursor program awaits each call, or the replay fails.",
+        "source": "CR-09",
+        "verdict": "not-covered",
+        "rows": ["CR-09"],
+        "resolution": { "kind": "fixed", "rows": ["CR-09"] }
+      },
+      {
+        "words": "No part: the setup of a Cursor live run.",
+        "source": "CR-11",
+        "verdict": "not-covered",
+        "rows": ["CR-11"],
+        "resolution": { "kind": "fixed", "rows": ["CR-11"] }
+      },
+      {
+        "words": "No part: Cursor has no `light` model level.",
+        "source": "CR-13",
+        "verdict": "not-covered",
+        "rows": ["CR-13"],
+        "resolution": { "kind": "fixed", "rows": ["CR-13"] }
+      },
+      {
+        "words": "No part: a Recording not played to its end fails the case.",
+        "source": "CR-14",
+        "verdict": "not-covered",
+        "rows": ["CR-14"],
+        "resolution": { "kind": "fixed", "rows": ["CR-14"] }
+      },
+      {
+        "words": "No part: a `call` entry and its place in the Recording.",
+        "source": "EP-01",
+        "verdict": "not-covered",
+        "rows": ["EP-01"],
+        "resolution": { "kind": "fixed", "rows": ["EP-01"] }
+      },
+      {
+        "words": "No part: only `tools/call` is recorded; the fake opens its own MCP session.",
+        "source": "EP-02",
+        "verdict": "not-covered",
+        "rows": ["EP-02"],
+        "resolution": { "kind": "fixed", "rows": ["EP-02"] }
+      },
+      {
+        "words": "No part: the fake reads address and token from the adapter entry.",
+        "source": "EP-03",
+        "verdict": "not-covered",
+        "rows": ["EP-03"],
+        "resolution": { "kind": "fixed", "rows": ["EP-03"] }
+      },
+      {
+        "words": "No part: recorder replaces the token and the address. Also for ST-33.",
+        "source": "EP-04",
+        "verdict": "not-covered",
+        "rows": ["EP-04"],
+        "resolution": { "kind": "fixed", "rows": ["EP-04"] }
+      },
+      {
+        "words": "No part: a case does not check the client or protocol of a replayed Tool call.",
+        "source": "EP-05",
+        "verdict": "not-covered",
+        "rows": ["EP-05"],
+        "resolution": { "kind": "fixed", "rows": ["EP-05"] }
+      },
+      {
+        "words": "No part: recorder replaces the work folder in the Codex `_meta`.",
+        "source": "EP-06",
+        "verdict": "not-covered",
+        "rows": ["EP-06"],
+        "resolution": { "kind": "fixed", "rows": ["EP-06"] }
+      },
+      {
+        "words": "No part: one Tool recorder serves the direct driver and the module.",
+        "source": "EP-09",
+        "verdict": "not-covered",
+        "rows": ["EP-09"],
+        "resolution": { "kind": "fixed", "rows": ["EP-09"] }
+      },
+      {
+        "words": "No part: only a live run proves that the agent chooses the Tool.",
+        "source": "EP-10",
+        "verdict": "not-covered",
+        "rows": ["EP-10"],
+        "resolution": { "kind": "fixed", "rows": ["EP-10"] }
+      },
+      {
+        "words": "No part: how a prototype state is reached for its picture.",
+        "source": "UP-06",
+        "verdict": "not-covered",
+        "rows": ["UP-06"],
+        "resolution": { "kind": "fixed", "rows": ["UP-06"] }
+      },
+      {
+        "words": "No part: 102 states have no prototype picture, so DC-15 has none to compare.",
+        "source": "UP-08",
+        "verdict": "not-covered",
+        "rows": ["UP-08"],
+        "resolution": { "kind": "fixed", "rows": ["UP-08"] }
+      },
+      {
+        "words": "No part: a state address is a place; other acts stay in `reach`.",
+        "source": "UP-12",
+        "verdict": "not-covered",
+        "rows": ["UP-12"],
+        "resolution": { "kind": "fixed", "rows": ["UP-12"] }
+      },
+      {
+        "words": "No part: prototype Scenarios replace the three of the branches.",
+        "source": "UP-17",
+        "verdict": "not-covered",
+        "rows": ["UP-17"],
+        "resolution": { "kind": "fixed", "rows": ["UP-17"] }
+      },
+      {
+        "words": "Each ticket with a live run needs it: no paid API key in a live run. It is not a rule; make it a rule with `when` harness-case, as MA-102.",
+        "source": "MA-124",
+        "verdict": "not-covered",
+        "rows": ["MA-124"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-124 is a decision of the maintainer: no API key that is paid for each token in a live run. The keys of a row that existed before this work do not change here, but for `bears` and `files`, so its kind stays. File 8 names it, and the draft ticket of the command that records serves it. The report of this fix asks for the kind `rule` with `when: harness-case`, as MA-102 has it."
+        }
+      },
+      {
+        "words": "Each ticket with a live run needs it: an agent shell can lack the sign-in: report \"not run\". It is not a rule; make it a rule with `when` harness-case, as MA-102.",
+        "source": "MA-114",
+        "verdict": "not-covered",
+        "rows": ["MA-114"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-114 is a finding: an agent that gets \"Not logged in\" reports the live run as not run, and starts no sign-in. The keys of a row that existed before this work do not change here, but for `bears` and `files`, so its kind stays. File 8 names it, and the draft ticket of the command that records serves it. The report of this fix asks for the kind `rule` with `when: harness-case`, as MA-102 has it."
+        }
+      },
+      {
+        "words": "Each ticket with a live run needs it: scrub `CLAUDE_*` and `ANTHROPIC_*` before a live run. It is not a rule; make it a rule with `when` harness-case, as MA-102.",
+        "source": "MA-1025",
+        "verdict": "not-covered",
+        "rows": ["MA-1025"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-1025 says that the script for a live run removes the variables `CLAUDE_*` and `ANTHROPIC_*` first. The command that records is that script (TS-14), so its ticket needs the row, and a ticket that only runs the command does not. The keys of a row that existed before this work do not change here, but for `bears` and `files`, so its kind stays. File 8 names it."
+        }
+      },
+      {
+        "words": "AS-2322 takes UP-14 and leaves out its fixed clock (2026-12-16 10:00 UTC) and scroll bar place; AS-2305 gives `startTime` no default. A picture compare (DC-15) needs the same ones.",
+        "source": "UP-14",
+        "verdict": "wrong",
+        "rows": ["AS-2322", "AS-2305"],
+        "resolution": { "kind": "fixed", "rows": ["AS-2305", "AS-2322"] }
+      },
+      {
+        "words": "AS-2323 says the data of AS-2301 to AS-2303 works as in CI and a journey moves no clock. AS-2302 makes an age by moving the clock, and the `turns` of AS-2301 are fake turns, which do nothing live.",
+        "source": "DC-10",
+        "verdict": "wrong",
+        "rows": ["AS-2323", "AS-2302", "AS-2301"],
+        "resolution": { "kind": "fixed", "rows": ["AS-2323"] }
+      },
+      {
+        "words": "AS-2330: a `packages/scenarios` test starts an instance. CI runs it in job `test`, which has no desktop build, no display and no sandbox permit (read in source). The row does not say what changes.",
+        "source": "DC-12",
+        "verdict": "wrong",
+        "rows": ["AS-2330"],
+        "resolution": { "kind": "fixed", "rows": ["AS-2330"] }
+      },
+      {
+        "words": "AS-2309 and AS-2326: two threads can hold, and `releaseTurn()` takes no argument, so a builder cannot say which hold ends.",
+        "source": "TS-20",
+        "verdict": "wrong",
+        "rows": ["AS-2309", "AS-2326"],
+        "resolution": { "kind": "fixed", "rows": ["AS-2309", "AS-2326"] }
+      },
+      {
+        "words": "AS-2314: `harnessState` is for a Harness, not an account. No ability gives two accounts of one Harness their own sign-in or usage (PS-05, US-04).",
+        "source": "PS-05",
+        "verdict": "not-covered",
+        "rows": ["AS-2314"],
+        "resolution": { "kind": "fixed", "rows": ["AS-2314"] }
+      },
+      {
+        "words": "AS-2301 reason: \"`print` writes SN-12 into each ticket\". SN-12 is a finding, not a rule, so `print` does not.",
+        "source": "SN-12",
+        "verdict": "wrong",
+        "rows": ["AS-2301", "SN-12"],
+        "resolution": { "kind": "fixed", "rows": ["AS-2301"] }
+      },
+      {
+        "words": "No ability or assumption: the fake sign-in, installer and update acts of a Harness CLI (PS-02, PS-03, PS-07, ST-14a). MA-1313 and AS-2314 give only states; the proxy refuses the hosts.",
+        "source": "PS-03",
+        "verdict": "not-covered",
+        "rows": ["MA-1313", "AS-2314"],
+        "resolution": { "kind": "fixed", "rows": ["AS-2331"] }
+      },
+      {
+        "words": "No ability or assumption: a fake MCP server with OAuth for MS-07 and AQ-09. FG-02 refuses each host with no fake.",
+        "source": "AQ-09",
+        "verdict": "not-covered",
+        "rows": ["FG-02", "AS-2317"],
+        "resolution": { "kind": "fixed", "rows": ["AS-2332"] }
+      },
+      {
+        "words": "AS-2321 lists the system calls and leaves out the app icon badge (NO-02) and keep awake (AU-16), so no line can check them.",
+        "source": "NO-02",
+        "verdict": "not-covered",
+        "rows": ["AS-2321"],
+        "resolution": { "kind": "fixed", "rows": ["AS-2321"] }
+      },
+      {
+        "words": "No ability or assumption: the native menu bar and app zoom (ST-24). A Scenario drives only the window.",
+        "source": "ST-24",
+        "verdict": "not-covered",
+        "rows": ["AS-2321"],
+        "resolution": { "kind": "fixed", "rows": ["AS-2333"] }
+      },
+      {
+        "words": "Prose of `verification-proof.md` names SN-12 as a rule that `print` writes into each ticket, not in a part. SN-12 is a finding and is in a part of file 3.",
+        "source": "SN-12",
+        "verdict": "wrong",
+        "rows": ["SN-12"],
+        "resolution": { "kind": "fixed", "rows": ["SN-12"] }
+      }
+    ]
+  }
+]

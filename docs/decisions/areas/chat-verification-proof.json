@@ -135,7 +135,64 @@
       "FK-03",
       "FK-20",
       "CR-01",
-      "SN-12"
+      "TS-06",
+      "TS-13",
+      "TS-14",
+      "TS-16",
+      "TS-18",
+      "TS-19",
+      "TS-25",
+      "TS-26",
+      "TS-27",
+      "TS-28",
+      "TS-29",
+      "TS-30",
+      "TS-31",
+      "TS-36",
+      "TS-37",
+      "TS-39",
+      "FK-01",
+      "FK-04",
+      "FK-05",
+      "FK-06",
+      "FK-07",
+      "FK-14",
+      "FK-15",
+      "FK-18",
+      "FK-19",
+      "FK-21",
+      "FK-22",
+      "FK-23",
+      "FK-24",
+      "MA-125",
+      "MA-1303",
+      "CR-02",
+      "CR-03",
+      "CR-04",
+      "CR-05",
+      "CR-06",
+      "CR-07",
+      "CR-08",
+      "CR-09",
+      "CR-11",
+      "CR-13",
+      "CR-14",
+      "EP-01",
+      "EP-02",
+      "EP-03",
+      "EP-04",
+      "EP-05",
+      "EP-06",
+      "EP-09",
+      "EP-10",
+      "UP-06",
+      "UP-08",
+      "UP-12",
+      "UP-17",
+      "TS-15",
+      "EP-07",
+      "EP-08",
+      "CR-12"
     ],
     "assumptionIds": {
       "prefix": "AS",
@@ -171,6 +228,10 @@
       {
         "row": "HT-102",
         "reason": "The case of one message and one reply is work of the Harness test set and of TC-01. This area only uses its Recording as the default turn of a Scenario."
+      },
+      {
+        "row": "SN-12",
+        "reason": "SN-12 is a fact of the fixture at the time of ticket 1514: a Scenario cannot seed data yet. AS-2301 replaces it, and the ticket of AS-2301 makes the data, so no ticket builds SN-12. A `rows` part of the spec has it beside AS-2301."
       }
     ],
     "toOthers": [
@@ -241,6 +302,42 @@
       {
         "row": "MA-113",
         "feature": "US-08"
+      },
+      {
+        "row": "FK-10",
+        "feature": "TC-03"
+      },
+      {
+        "row": "MA-130",
+        "feature": "TC-03"
+      },
+      {
+        "row": "MA-122",
+        "feature": "SA-06"
+      },
+      {
+        "row": "FK-25",
+        "feature": "SA-06"
+      },
+      {
+        "row": "TS-16",
+        "feature": "ST-33"
+      },
+      {
+        "row": "TS-18",
+        "feature": "ST-33"
+      },
+      {
+        "row": "FK-21",
+        "feature": "ST-33"
+      },
+      {
+        "row": "CR-04",
+        "feature": "ST-33"
+      },
+      {
+        "row": "EP-04",
+        "feature": "ST-33"
       }
     ]
   }
