@@ -274,7 +274,10 @@ const second = admissionAt(2);
 const itemOf = (admission: TriggerAdmission) => Option.some(keyOf(admission.event.key));
 
 describe("Scheduler dispatch on change", () => {
-  it.effect("starts the next ready item when a Run ends, without waiting for a tick", () =>
+  it.effect.each([
+    { limit: "global limit", limits: { ...config, globalLimit: 1 } },
+    { limit: "Workspace limit", limits: { ...config, perWorkspaceLimit: 1 } },
+  ])("starts the next ready item when a Run at the $limit ends, without waiting for a tick", ({ limits }) =>
     Effect.gen(function* () {
       yield* dispatchOnChange();
       assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(first));
@@ -283,11 +286,7 @@ describe("Scheduler dispatch on change", () => {
       yield* releaseJobs();
 
       assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(second));
-    }).pipe(
-      Effect.provide(
-        dispatchLayer({ ...config, globalLimit: 1 }, [first, second], Effect.succeed("completed")),
-      ),
-    ),
+    }).pipe(Effect.provide(dispatchLayer(limits, [first, second], Effect.succeed("completed")))),
   );
 
   it.effect.each([
