@@ -23,7 +23,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-01",
-    "cites": ["SP-KB-224"]
+    "cites": ["SP-KB-224", "KB-13", "KB-14", "KB-15"]
   },
   {
     "id": "TH-01.36",
@@ -58,7 +58,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-02",
-    "cites": ["SP-KB-224"]
+    "cites": ["SP-KB-224", "KB-16"]
   },
   {
     "id": "TH-02.21",
@@ -134,7 +134,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-09",
-    "cites": ["SP-FR-10", "SP-FR-259", "AS-106"]
+    "cites": ["SP-FR-10", "SP-FR-259", "AS-106", "KB-11", "MA-622"]
   },
   {
     "id": "TH-09.29",

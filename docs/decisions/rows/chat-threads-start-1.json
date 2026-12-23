@@ -54,7 +54,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-01",
-    "cites": ["SP-KB-224", "LP-16"]
+    "cites": ["SP-KB-224", "LP-16", "KB-13"]
   },
   {
     "id": "TH-01.6",
@@ -67,7 +67,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-01",
-    "cites": ["SP-KB-224", "LP-16"]
+    "cites": ["SP-KB-224", "LP-16", "KB-14"]
   },
   {
     "id": "TH-01.7",
@@ -81,7 +81,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-01",
-    "cites": ["SP-KB-224", "LP-116"]
+    "cites": ["SP-KB-224", "LP-116", "KB-15"]
   },
   {
     "id": "TH-01.8",

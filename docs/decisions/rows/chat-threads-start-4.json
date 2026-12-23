@@ -232,7 +232,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",
-    "cites": ["LP-9", "LP-10", "LP-164"]
+    "cites": ["LP-9", "LP-10", "LP-164", "MA-617"]
   },
   {
     "id": "TH-08.26",
@@ -320,7 +320,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",
-    "cites": ["SL-35"]
+    "cites": ["SL-35", "CM-06"]
   },
   {
     "id": "TH-08.34",
