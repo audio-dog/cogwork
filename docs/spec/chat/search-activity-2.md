@@ -15,7 +15,7 @@ The rows of the second database file: what it holds, and how long it keeps it.
 
 The rows about the facts of a turn, of a Run and of a thread, and the place of each one.
 
-<!-- decisions:rows SS-31, SS-32, SS-33, SS-40, SS-41, SS-42, SS-43, SS-45, SS-46, CM-10, CM-14, CM-20, CM-21, CM-31, SL-41 -->
+<!-- decisions:rows SS-31, SS-32, SS-33, SS-40, SS-41, SS-42, SS-43, SS-45, SS-46, SL-41 -->
 <!-- decisions:end -->
 
 ## The stream and the fold
