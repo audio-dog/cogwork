@@ -1,0 +1,39 @@
+docs/decisions/areas/chat-usage.json
+  s_c8d82926218d7d::t_75a2c3125cf806 26-277
+docs/decisions/rows/1523-features-usage-1.json
+  s_c8d82926218d7d::t_98808e9362e6d0 16-68,83-93,103-111,128-141,157-215,230-256,274,307-349,366,368-370,372,388-396
+docs/decisions/rows/chat-usage-1.json
+  s_c8d82926218d7d::t_4c488392f20f76 1-429
+docs/decisions/rows/chat-usage-2.json
+  s_c8d82926218d7d::t_5d125153f1252e 1-384
+docs/decisions/rows/chat-usage-3.json
+  s_c8d82926218d7d::t_3baf521e1d3f3f 1-402
+docs/decisions/rows/chat-usage-4.json
+  s_c8d82926218d7d::t_19b9bf824a1257 1-368
+docs/decisions/rows/chat-usage-5.json
+  s_c8d82926218d7d::t_2ed4da690476f7 1-384
+docs/decisions/rows/chat-usage-6.json
+  s_c8d82926218d7d::t_0bddd572f53c51 1-384
+docs/decisions/rows/chat-usage-7.json
+  s_c8d82926218d7d::t_5f6c1a49eff560 1-368
+docs/decisions/rows/chat-usage-assumptions-1.json
+  s_c8d82926218d7d::t_82b418509803be 1-79
+docs/spec/chat/usage.md
+  s_c8d82926218d7d::t_9eb6742e68c93a 1-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd802148e899f676a44a5a367b221b3c2c6e6418",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
