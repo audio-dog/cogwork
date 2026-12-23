@@ -404,7 +404,7 @@ describe("the audit stage of an area", () => {
 
   it("asks for a new round after a round with a fix, and not after a round whose items the area rejected", () => {
     expect(messages([{ ...withMiss, items: [fixed] }])).toEqual([
-      "TH-27: round 1 had 1 item(s) to fix: a new auditor reads the feature again",
+      "TH-27: round 1 had 1 item(s) to fix: a new auditor reads it again",
     ]);
     expect(messages([{ ...withMiss, items: [rejected] }])).toEqual([]);
     expect(
@@ -425,7 +425,7 @@ describe("the audit stage of an area", () => {
     ];
 
     expect(messages([cleanAudit], moreWords)).toEqual([
-      `TH-27: round 1 read the text ${cleanAudit.read}, and the text is now ${textRead(moreWords)}: a new auditor reads the feature again`,
+      `TH-27: round 1 read the text ${cleanAudit.read}, and the text is now ${textRead(moreWords)}: a new auditor reads it again`,
     ]);
     expect(changes.map((change) => messages([cleanAudit], withRow(change)).length)).toEqual([1, 1, 1, 1]);
   });

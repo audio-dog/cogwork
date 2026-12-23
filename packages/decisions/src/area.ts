@@ -57,7 +57,7 @@ export const Resolution = Schema.Union([
 export const Audit = Schema.Struct({
   area: Slug,
   round: Schema.Int,
-  feature: RowId,
+  feature: Schema.optionalKey(RowId),
   read: Schema.NonEmptyString,
   listed: Schema.Int,
   covered: Schema.Int,

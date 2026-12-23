@@ -8,7 +8,15 @@ import * as Path from "effect/Path";
 import * as Stdio from "effect/Stdio";
 import * as Stream from "effect/Stream";
 
-import { areaCheckOf, inFeaturesOf, type Stage, stages, stopOf, textReadOf } from "./area-check.ts";
+import {
+  areaCheckOf,
+  inFeaturesOf,
+  rowsTextReadOf,
+  type Stage,
+  stages,
+  stopOf,
+  textReadOf,
+} from "./area-check.ts";
 import { planFindings } from "./area-plan.ts";
 import {
   readAreas,
@@ -198,6 +206,9 @@ export const area = Effect.fn("Decisions.area")(function* (
       "",
       "The digest of the text of each In feature, for the key `read` of an audit record:",
       ...inFeaturesOf(index, named).map((feature) => `  ${feature.id}  ${textRead(feature)}`),
+      ...(inFeaturesOf(index, named).length === 0
+        ? [`  the rows of the area  ${rowsTextReadOf(index, named)}`]
+        : []),
     ].join("\n"),
   );
   if (findings.length > 0) return yield* new GapsFound();
