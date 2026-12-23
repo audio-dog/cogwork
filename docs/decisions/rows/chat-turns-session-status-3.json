@@ -37,7 +37,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent works in the open thread. The last row of the timeline shows \"Working for\" and a time in seconds.",
+    "words": "The agent works in the open thread. The last row of the timeline shows \"Working for\" and a time in seconds, with no shimmer.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
     ],
@@ -83,7 +83,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent ran a command, and now a read of a file is open. The live row above \"Working for\" names the read of the file.",
+    "words": "The agent ran the command `pnpm test`, and now a read of the file `src/app.ts` is open. The live row above \"Working for\" shows \"Read src/app.ts\" with a shimmer.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
     ],
@@ -96,7 +96,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A compaction starts during a turn, and it did not end. The last row of the timeline shows \"Compacting for\" and a time, and it does not show \"Working for\".",
+    "words": "A compaction starts during a turn, and it did not end. The last row of the timeline shows \"Compacting for\" and a time with a shimmer, and it does not show \"Working for\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-15",
@@ -107,7 +107,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The last row of the timeline shows \"Compacting for\" and a time. The compaction ends, and the turn continues. The last row shows \"Working for\" and a time.",
+    "words": "The last row of the timeline shows \"Compacting for\" and a time. The compaction ends, and the turn continues. The last row shows \"Working for\" and a time, with no shimmer.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-15",
@@ -118,7 +118,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sends the first message of a thread with a new worktree, and the setup command of the worktree did not end. The last row of the timeline shows \"Setting up worktree…\", and it does not show \"Working for\".",
+    "words": "A person sends the first message of a thread with a new worktree, and the setup command of the worktree did not end. The last row of the timeline shows \"Setting up worktree…\" with a shimmer, and it does not show \"Working for\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineWorkGroupRows.tsx#L346-L363"
     ],
@@ -264,7 +264,7 @@
     ],
     "proof": "scenario",
     "feature": "TC-16",
-    "cites": ["HI-55", "HI-53"]
+    "cites": ["HI-55", "HI-53", "HT-701"]
   },
   {
     "id": "TC-16.6",
@@ -282,13 +282,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has a live Harness process. A person adds the MCP server \"docs\" on the page of the MCP servers in Settings, chooses \"Restart agent session\" in the thread and sends a message. The new Harness process starts with the MCP server \"docs\".",
+    "words": "A command runs in the background of an idle thread. A person adds the MCP server \"docs\" on the page of the MCP servers in Settings, chooses \"Restart agent session\" in the thread and sends a message. A new Harness process starts with the MCP server \"docs\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
     ],
     "proof": "scenario",
     "feature": "TC-16",
-    "cites": ["PO-A3"]
+    "cites": ["PO-A3", "PO-04"]
   },
   {
     "id": "TC-16.8",
@@ -310,7 +310,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-16",
-    "cites": ["HI-06", "HI-55"]
+    "cites": ["HI-06", "HI-55", "PO-41"]
   },
   {
     "id": "TC-16.10",

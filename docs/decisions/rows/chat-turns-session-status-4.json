@@ -26,7 +26,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A second thread works and has the queued message \"First\". The agent calls the Tool `thread-queue` with that thread, the action `steer` and the message. The message goes from the queue into the turn that runs, and shows in the timeline with the mark \"Steer\".",
+    "words": "A command of the agent of a second thread runs, and the thread has the queued message \"First\". The agent calls the Tool `thread-queue` with that thread, the action `steer` and the message. The message goes from the queue into the turn that runs, and shows in the timeline with the mark \"Steer · waiting to be read\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-17",
@@ -130,5 +130,87 @@
     "proof": "scenario",
     "feature": "TC-17",
     "cites": ["TO-40", "AS-6005"]
+  },
+  {
+    "id": "TC-14.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"Sonnet 5.5\" of the first account of Claude Code. A turn of \"Opus 5\" on the same account stops at a usage limit that applies only to the Opus models, and a command of the thread runs in the background. The banner has the button \"Continue on Sonnet 5.5 (Claude)\", and the button is not disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "HM-28", "HA-18", "AS-3906", "AS-3810"]
+  },
+  {
+    "id": "TC-14.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of a thread on \"Opus 5\" runs in the background, and the banner has the button \"Continue on Sonnet 5.5 (Claude)\". The person clicks it. A turn of \"Sonnet 5.5\" starts, and the command continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "AS-3906"]
+  },
+  {
+    "id": "TC-14.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn stops at a usage limit. The banner \"Usage limit reached\" shows above the composer, and the timeline has no error row with the button \"Resume\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["AS-5901", "LP-268"]
+  },
+  {
+    "id": "TC-14.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"GPT-5.6\", and a turn of the first account of Cursor stopped at a usage limit with no reset time. The person clicks \"Continue on GPT-5.6 (Codex)\". The timeline shows the line \"Changed to GPT-5.6 on Codex. Cursor has no usage left.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["AS-5707", "HA-32", "HA-25"]
+  },
+  {
+    "id": "TC-16.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person opens the command palette and types each of the words \"reset\", \"reload\", \"agent\", \"session\", \"skills\", \"plugins\" and \"mcp\", one after the other. The list has the action \"Restart agent session\" for each word.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1767"
+    ],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": []
+  },
+  {
+    "id": "TC-16.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Cursor has a live Harness process. A person adds the file `.agents/skills/deploy/SKILL.md` to the Project folder, chooses \"Restart agent session\" in the thread, sends a message, and then types \"$\" in the composer. The menu shows the Skill \"deploy\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/composer.md#L174"
+    ],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": []
+  },
+  {
+    "id": "TC-17.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent changed the queued message \"First\" of a second thread to a steer, and the mark above it is \"Steer · waiting to be read\". The command of the second thread ends, and its agent reads the message. The mark is \"Steer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "LP-229"]
   }
 ]
