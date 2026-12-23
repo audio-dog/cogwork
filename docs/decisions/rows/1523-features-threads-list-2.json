@@ -299,7 +299,11 @@
       "SP-AR-49",
       "SP-AR-52",
       "AS-206",
-      "SP-AR-55"
+      "SP-AR-55",
+      "WR-47",
+      "WM-46",
+      "WM-60",
+      "AS-221"
     ]
   },
   {
@@ -363,7 +367,13 @@
       "SP-TH-103",
       "AS-210",
       "SP-FR-132",
-      "SP-FR-146"
+      "SP-FR-146",
+      "WM-46",
+      "WR-47",
+      "SP-PR-208",
+      "SP-PR-107",
+      "SP-PR-108",
+      "AS-222"
     ]
   },
   {
@@ -406,6 +416,6 @@
       "apps/web/src/hooks/useThreadActionMenu.ts",
       "apps/web/src/components/Sidebar.tsx"
     ],
-    "bears": ["CM-40", "LP-53", "LP-64", "LP-81", "SL-37", "LP-67", "LP-88", "AS-216", "WR-Q12"]
+    "bears": ["CM-40", "LP-53", "LP-64", "LP-81", "SL-37", "LP-67", "LP-88", "AS-216", "WR-Q12", "WR-47"]
   }
 ]

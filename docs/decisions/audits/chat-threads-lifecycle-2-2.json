@@ -1,0 +1,150 @@
+[
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-15",
+    "read": "3b08f049",
+    "listed": 55,
+    "covered": 55,
+    "items": []
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-16",
+    "read": "0ccff60f",
+    "listed": 58,
+    "covered": 58,
+    "items": []
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-17",
+    "read": "fff72521",
+    "listed": 51,
+    "covered": 50,
+    "items": [
+      {
+        "words": "SP-AR-51 asks for the place of the focus after a row of the page Archive goes, and AS-207 answers with three cases. The lines have the first case only: a row takes the place of the row that went. No line has the second case: the person unarchives the last of two rows, and the focus is on \"Unarchive\" of the row that is now last. No line has the third case: the person unarchives the only row, and the focus is on the row \"No archived threads\".",
+        "source": "SP-AR-51",
+        "verdict": "in-part",
+        "rows": ["AS-207", "TH-17.29", "TH-17.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-17.37", "TH-17.38"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-18",
+    "read": "29763d69",
+    "listed": 48,
+    "covered": 46,
+    "items": [
+      {
+        "words": "WR-47 says that the context menu works on the thread of a Run as on a chat thread, and \"Delete\" is an item of that menu. WR-47 is not in the bears of TH-18, and no line deletes the thread of a Run. TH-10, TH-12, TH-15, TH-16 and TH-17 have such a line. No row and no assumption says what a delete does to the Run: if a Run that works ends as cancelled when its thread is deleted (PO-03 stops the process), and if a Park goes from \"Needs you\" when its thread is deleted (WM-46 names only Settle and Archive as the dismiss). Link WR-47 and WM-46, write an assumption for the two points, and write a line for the delete of the thread of a Run that ended as failed.",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-221", "TH-18.31", "TH-18.32", "TH-18.33"]
+        }
+      },
+      {
+        "words": "WM-60: \"When the thread is archived or deleted, the Workflow stops with a Diagnostic.\" The row is in the bears of TH-17 for the archive, and it is not in the bears of TH-18 for the delete. The agent that builds the delete does not get the rule. Its proof is module-test, so it needs the link and no line.",
+        "source": "WM-60",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-18"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-19",
+    "read": "3e2d49f8",
+    "listed": 46,
+    "covered": 41,
+    "items": [
+      {
+        "words": "WM-46: \"Settle, or Archive, of the thread of the Run is the dismiss.\" WR-Q12 applies the automatic settlement to the thread of a Run that ended as failed, and TH-19.42 puts that thread into \"Settled\" after 8 days. No row and no assumption says if an automatic settle is also the dismiss of the Park. If it is, a Run that needs the person goes from \"Needs you\" after 7 days with no act of a person. If it is not, a settled thread is in \"Needs you\". WM-46 is not in the bears of TH-19. Link it, write an assumption for the choice, and say in a line what the filter \"Needs you\" shows after the automatic settle.",
+        "source": "WM-46",
+        "verdict": "not-covered",
+        "rows": ["TH-19.42"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-222", "TH-19.54", "TH-19.55"]
+        }
+      },
+      {
+        "words": "WR-47: Cogwork refuses Settle while the thread works or has an open approval, question or plan. The row is not in the bears of TH-19, and no line has the case for the automatic settlement. A thread that waits for an approval, an answer or a plan for 8 days stays in the open list, and a thread that works when its pull request merges is not settled while it works. TH-15.18 to TH-15.21 have only the settle of a person.",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.45", "TH-19.46", "TH-19.47", "TH-19.48"]
+        }
+      },
+      {
+        "words": "SP-PR-208, SP-PR-107 and SP-PR-108: the actions with \"Run in the thread's worktree when the thread settles\" run when the thread settles, and an action with \"Stop this action when the thread settles\" stops then. The rows do not limit this to the settle of a person, and t3code runs the settle scripts from ThreadSettlementService also. The rows are only in the bears of TH-15, and TH-15.25 and TH-15.26 have only the settle of a person. No line of TH-19 has an action that runs after an automatic settle.",
+        "source": "SP-PR-208",
+        "verdict": "not-covered",
+        "rows": ["TH-15.25", "TH-15.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.49", "TH-19.50"]
+        }
+      },
+      {
+        "words": "SP-TH-100: a number input shows the stored value again after the save. Its reason gives the defect to prevent: the input keeps the typed text when the limited value is the same as the stored value. TH-19.24 types 120 and gives no stored value, so it passes with the default 7 and does not find the defect. The case is: the number of days is 90, a person types 120 and presses Enter, and the field shows 90. SP-TH-64 also limits the value to 1 at the low end, and no line has it: a person types 0, and the field shows 1.",
+        "source": "SP-TH-100",
+        "verdict": "in-part",
+        "rows": ["TH-19.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.51", "TH-19.52"]
+        }
+      },
+      {
+        "words": "The reason of SP-TH-65 gives \"Keep threads with a PR\" the scope machine+Project, so a Project can override it. TH-19.44 and TH-19.30 have the override of the two other settings. No line has it for this one: a person selects a Project, turns \"Keep threads with a PR\" on, and after 8 days only the thread with a pull request of that Project is in the open list.",
+        "source": "SP-TH-65",
+        "verdict": "in-part",
+        "rows": ["TH-19.7", "TH-19.30", "TH-19.44"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.53"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-21",
+    "read": "39db6892",
+    "listed": 13,
+    "covered": 12,
+    "items": [
+      {
+        "words": "WR-47 says that the context menu works on the thread of a Run as on a chat thread, and \"Mark unread\" is an item of that menu. WR-47 is not in the bears of TH-21, and no line marks the thread of a Run unread. The line that is missing: a person read the thread of a Run that ended as failed, right-clicks its card and chooses \"Mark unread\", and the thread is unread (its title has medium weight).",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": ["TH-21.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-21.18"]
+        }
+      }
+    ]
+  }
+]

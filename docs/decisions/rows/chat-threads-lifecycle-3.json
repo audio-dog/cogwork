@@ -52,7 +52,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-13",
-    "cites": ["SP-GE-19"]
+    "cites": ["SP-GE-19", "SP-GE-35"]
   },
   {
     "id": "TH-13.12",
@@ -129,7 +129,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-14",
-    "cites": ["LP-38", "SP-GE-48"]
+    "cites": ["LP-38"]
   },
   {
     "id": "TH-14.6",

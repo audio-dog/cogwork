@@ -389,7 +389,6 @@
       "apps/web/src/components/sidebar/SidebarListMarkers.tsx",
       "apps/web/src/components/threadActionMenu.logic.ts",
       "apps/web/src/hooks/useThreadActions.ts",
-      "packages/client-runtime/src/state/threadOrder.ts",
       "packages/client-runtime/src/state/threadSort.ts",
       "packages/shared/src/pinOrderKey.ts",
       "apps/server/src/orchestration-v2/Orchestrator.ts",
@@ -413,7 +412,8 @@
       "LP-33",
       "WR-Q12",
       "SP-GE-35",
-      "SP-KB-224"
+      "SP-KB-224",
+      "LP-D5"
     ]
   },
   {
@@ -526,7 +526,8 @@
       "SP-FR-132",
       "SP-FR-146",
       "LP-89",
-      "LP-169"
+      "LP-169",
+      "SP-TH-4"
     ]
   },
   {
@@ -564,7 +565,8 @@
       "HI-11",
       "CM-23",
       "LP-38",
-      "AS-415"
+      "AS-415",
+      "SP-GE-35"
     ]
   }
 ]

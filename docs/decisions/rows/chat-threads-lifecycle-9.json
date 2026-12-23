@@ -133,11 +133,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person changed only the effort of \"Text generation model\". The row shows its reset button, and a click on it puts the default effort back.",
+    "words": "A person changed only the effort of \"Text generation model\". The row shows its reset button, and after a click on it the effort button shows \"Low\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-101", "AS-213"]
+    "cites": ["SP-TH-101", "AS-213", "SP-TH-121"]
   },
   {
     "id": "TH-12.42",
