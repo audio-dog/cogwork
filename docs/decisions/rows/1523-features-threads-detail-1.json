@@ -114,7 +114,12 @@
       "AS-301",
       "AS-217",
       "AS-403",
-      "AS-104"
+      "AS-104",
+      "WR-65",
+      "WR-54",
+      "WR-A3",
+      "AS-308",
+      "AS-309"
     ]
   },
   {
@@ -176,7 +181,9 @@
       "SP-Q104",
       "SP-Q106",
       "AS-303",
-      "WR-79"
+      "WR-79",
+      "SET-02",
+      "WE-107"
     ]
   },
   {
@@ -238,7 +245,8 @@
       "AS-304",
       "AS-306",
       "AS-307",
-      "GC-41"
+      "GC-41",
+      "AS-310"
     ]
   },
   {
@@ -296,7 +304,9 @@
       "apps/server/src/orchestration-v2/ThreadForkService.ts",
       "apps/server/src/orchestration-v2/ContextHandoffService.ts",
       "apps/server/src/orchestration-v2/ProviderTurnStartService.ts",
-      "apps/server/src/orchestration-v2/Orchestrator.ts"
+      "apps/server/src/orchestration-v2/Orchestrator.ts",
+      "apps/web/src/hooks/useSideThreadTrigger.ts",
+      "apps/web/src/lib/sideChatPane.ts"
     ],
     "bears": [
       "CM-30",

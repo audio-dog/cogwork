@@ -325,7 +325,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person turned on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that edits 3 files ends in the open thread, and the thread gets a link to a pull request in that turn. The right panel opens on the tab \"Linked\".",
+    "words": "A person turned on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. The open thread has a linked pull request from an earlier turn, and no Subagent works. A turn that edits 3 files ends in the open thread. The right panel opens on the tab \"Linked\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-25",

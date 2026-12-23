@@ -382,11 +382,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Workflow with the name \"Morning summary\" sends a message to the open thread each weekday at 09:00. The details card shows the section \"Workflows\" with \"Morning summary\" and the sentence of its schedule.",
+    "words": "A Workflow with the name \"Morning summary\" sends a message to the open thread each weekday at 09:00. The details card shows the section \"Workflows\" with \"Morning summary\" and \"Each weekday at 09:00\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-24",
-    "cites": ["WE-106", "AS-303"]
+    "cites": ["WE-106", "WE-107", "AS-303"]
   },
   {
     "id": "TH-24.22",

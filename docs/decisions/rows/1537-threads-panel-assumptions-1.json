@@ -4,8 +4,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-12 gives \"Needs approval\" as the text of a thread with an approval request, and LP-61, WR-46 and WR-Q2 give \"Approval\" for each list row. The spec assumes that the row shows the short word \"Approval\", and that the title of the window shows the long word \"Needs approval\" while the thread is open. The other choice: the row shows \"Needs approval\".",
-    "reason": "WR-Q2 is newer than SP-12: one table of words with two lengths, the short word on a row and the long word in the window title.",
+    "words": "SP-12 gives \"Needs approval\" as the text of a thread with an approval request, and LP-61, WR-46 and WR-Q2 give \"Approval\" for each list row. The spec assumes that the row shows the short word \"Approval\", and that the long word \"Needs approval\" shows only in the banner of the thread of a Run (WR-62). The title of the window shows no status of the thread. The other choice: the row shows \"Needs approval\".",
+    "reason": "WR-Q2 is newer than SP-12: one table of words with two lengths, the short word on each list row and the long word in the banner. The status in the title of the window is ST-20, whose answer is Later.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -61,6 +61,39 @@
     "system": "chat",
     "words": "The setting \"Open subagents, pull requests, and changes panels proactively\" (SP-DI-10, SP-DI-11) opens the panel of a linked pull request, and Cogwork has no tab for one pull request (SC-04 is out of scope). The spec assumes that the setting opens the tab \"Linked\". The other choice: the setting does nothing for a pull request, and its words do not name pull requests.",
     "reason": "LP-152 puts the linked pull requests in the tab \"Linked\", and t3code opens its panel of linked items when it has no pull request panel.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-308",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PL-03 and HI-52 give \"Plan Ready\" as the status of a thread whose plan waits for the person, and WR-46 and WR-Q2 give each list row the short word \"Plan\". LP-59 to LP-66 name \"Plan\" only for the thread of a Run. The spec assumes that the row of a chat thread also shows \"Plan\" in the warning colour, under the conditions of HI-52. The other choice: the row of a chat thread shows \"Plan Ready\".",
+    "reason": "WR-Q2 is newer than PL-03 and HI-52: each list row uses the short word, and one status then has one word on each row.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-309",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-99 says that the hover card of a thread row does not have the worktree path, the pull requests, the host pressure and \"Usage limit reached\", and that the build decides these four. The spec assumes that the card shows the name of the worktree folder, the linked pull requests and \"Usage limit reached\", as in t3code, and that it does not show the host pressure. The other choice: the card shows none of the four.",
+    "reason": "LP-99 leaves the four open, and t3code shows each one (CD-07). The host pressure belongs to TH-31, whose answer is Later.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-310",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WR-60 puts the control \"Toggle terminal drawer\" into the top bar. In the prototype, a click opens the right panel on the tab \"Terminal\", and a second click closes the panel. CD-04 and TE-01 give Cogwork the terminal drawer of t3code. The spec assumes that the control opens and closes the terminal drawer, and that the right panel does not change. The other choice: the control opens the tab \"Terminal\" of the right panel, as in the prototype.",
+    "reason": "CD-04 is the newest of these sources, and it names the terminal drawer as a surface that Cogwork builds from the UI of t3code. The name of the control names the drawer.",
     "sources": [],
     "proof": "scenario",
     "state": "open"

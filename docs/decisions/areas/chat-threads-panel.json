@@ -470,6 +470,34 @@
       {
         "row": "WR-79",
         "feature": "AU-03"
+      },
+      {
+        "row": "WR-65",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-A3",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-60",
+        "feature": "TE-01"
+      },
+      {
+        "row": "AS-310",
+        "feature": "TE-01"
+      },
+      {
+        "row": "WR-46",
+        "feature": "PL-03"
+      },
+      {
+        "row": "WR-Q2",
+        "feature": "PL-03"
+      },
+      {
+        "row": "AS-308",
+        "feature": "PL-03"
       }
     ]
   }
