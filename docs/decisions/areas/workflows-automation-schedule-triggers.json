@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "automation-schedule-triggers",
+    "spec": "workflows",
+    "about": "scheduled tasks, the tasks that an agent schedules, and the Triggers of a Workflow",
+    "features": ["AU-01", "AU-03", "AU-04", "AU-07a", "AU-02", "AU-07b"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 2901,
+      "to": 2949
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/check.mjs",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7745841168",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7786209624",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7786208055",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7746841556"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]
