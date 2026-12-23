@@ -1,0 +1,27 @@
+apps/cli/src/process-profile-ipc.test.ts
+  s_c8d82926218d7d::t_7c5b260d499c13 1-9,11-20,22-33,35-59,61,63-64
+configs/lint/tests/node-builtin-edges.test.mjs
+  s_c8d82926218d7d::t_5fc8a22c18d4fe 9
+docs/adr/0041-node-built-ins-that-effect-requires-live-in-one-edge-module.md
+  s_c8d82926218d7d::t_d976ca78dea141 17,35,41-44,60
+apps/cli/src/fixtures/profiled-process.ts
+  s_c8d82926218d7d::t_49ab64e92f7e96 1-9
+apps/cli/src/process-profile-ipc.ts
+  s_c8d82926218d7d::t_7a4404ec25ada8 1-2,10,20-28,101-106,133-139,149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "05f144512b8195ac35540e9b03854cdc96a0eb77",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
