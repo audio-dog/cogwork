@@ -1,0 +1,33 @@
+docs/spec/chat/verification-proof-2.md
+  s_c8d82926218d7d::t_a3b036243b3a62 14,28,35,47
+docs/spec/chat/verification-proof-3.md
+  s_c8d82926218d7d::t_ff7f4131d56b00 16,22,29,31,38,43
+docs/spec/chat/verification-proof-4.md
+  s_c8d82926218d7d::t_30ab114fabd0c2 11,18,25,27,37,42,51,57
+docs/spec/chat/verification-proof-5.md
+  s_c8d82926218d7d::t_71b69c2785da72 11,21,28-30,33,42,45,55-61,63,72,75
+docs/spec/chat/verification-proof-6.md
+  s_c8d82926218d7d::t_c54cc21398e698 12,18,25,36,43,55
+docs/spec/chat/verification-proof-7.md
+  s_c8d82926218d7d::t_536f2b2beb271c 10,19,26,32
+docs/spec/chat/verification-proof-8.md
+  s_c8d82926218d7d::t_a7bb23b2d9ef49 11,18,25,33,40-41,46
+docs/spec/chat/verification-proof.md
+  s_c8d82926218d7d::t_5f3e7fd9d89e33 29,39,47,56,65,73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "802675176daa9034a42a137a5b1ecfab2920b352",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
