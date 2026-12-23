@@ -11,13 +11,21 @@
         "words": "TH-01.31 states that with no Project a click on the picker \"No project\" opens the Add Project browser. No row decides this: LP-119 gives only the picker and its text, and the line comes from t3code. LP-117 and AS-109 give the picker a menu with the Projects and \"No project\", with no \"Add project\", and name no exception for an app with no Project. Name the zero case in an assumption, or remove the line.",
         "source": "LP-117",
         "verdict": "wrong",
-        "rows": ["TH-01.31", "AS-109", "LP-119"]
+        "rows": ["TH-01.31", "AS-109", "LP-119"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.31", "AS-109"]
+        }
       },
       {
         "words": "AS-108: \"When no thread is open, the home screen keeps its Project.\" No line has it. A case that a Scenario can do: on the home screen a person chooses \"docs-site\" in the headline, which is not the Project of the newest activity, and clicks \"New thread\"; the headline still names \"docs-site\".",
         "source": "AS-108",
         "verdict": "in-part",
-        "rows": ["TH-01.48", "TH-01.50", "AS-108"]
+        "rows": ["TH-01.48", "TH-01.50", "AS-108"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.52"]
+        }
       }
     ]
   },
@@ -33,13 +41,21 @@
         "words": "LP-128: the breadcrumb of an open thread with no Project shows \"No project\". The row is not in the bears of TH-02 (TH-01 and TH-42 list it). TH-01.40 has only the home screen, and the lines of TH-42 that cite LP-128 have only a fork in a Project.",
         "source": "LP-128",
         "verdict": "not-covered",
-        "rows": ["TH-01.40"]
+        "rows": ["TH-01.40"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-02.24"]
+        }
       },
       {
         "words": "AS-108: \"New thread\" gives \"No project\" when the open thread has no Project. TH-02.23 uses an app with no Project, so it passes also when \"New thread\" ignores the open thread. The line needs a Project that exists and a Project on the last home screen, and then an open thread with no Project.",
         "source": "AS-108",
         "verdict": "in-part",
-        "rows": ["TH-02.23", "AS-108"]
+        "rows": ["TH-02.23", "AS-108"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-02.25"]
+        }
       }
     ]
   },
@@ -55,7 +71,11 @@
         "words": "SP-CH-8 is in the bears of TH-04 and TH-04.13 cites it. The row is the description of the setting \"Follow-up behavior\", which is about a message to a thread that works. It decides nothing about a send from a new thread. SP-CH-3 and SP-KB-217 carry the line.",
         "source": "SP-CH-8",
         "verdict": "wrong",
-        "rows": ["TH-04.13", "SP-CH-8"]
+        "rows": ["TH-04.13", "SP-CH-8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-04.13"]
+        }
       }
     ]
   },
@@ -71,31 +91,51 @@
         "words": "TH-08.56 states that a thread in a Project folder that is not a Repository shows no branch icon and no branch. LP-49 gives the third line a branch icon and the branch, with \"main\" with no worktree, and a row wins over t3code (CD-06). AS-104 makes the exception only for a thread with no Project. Widen AS-104 to this case, or change the line.",
         "source": "LP-49",
         "verdict": "wrong",
-        "rows": ["TH-08.56", "AS-104", "LP-49"]
+        "rows": ["TH-08.56", "AS-104", "LP-49"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-08.56", "AS-104"]
+        }
       },
       {
         "words": "WR-70 is not in the bears of TH-08: the footer has three icon buttons with a tooltip above each, 4 px apart, and \"Settings\" leaves the screen. TH-08 builds the footer from LP-9, and only TH-11 lists WR-70.",
         "source": "WR-70",
         "verdict": "not-covered",
-        "rows": ["TH-08.25", "TH-08.55"]
+        "rows": ["TH-08.25", "TH-08.55"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-08.25", "TH-08.55"]
+        }
       },
       {
         "words": "LP-104 is not in the bears of TH-08: a row that stays in the list slides to its new place when a row above it comes or goes. TH-08 lists the motion rows LP-106, LP-107 and LP-109, and only TH-15 lists this one.",
         "source": "LP-104",
         "verdict": "not-covered",
-        "rows": ["TH-08.45"]
+        "rows": ["TH-08.45"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-08.58"]
+        }
       },
       {
         "words": "LP-105 is not in the bears of TH-08: a row that comes into the list, or goes out of it, fades in its place. Only TH-15 lists it.",
         "source": "LP-105",
         "verdict": "not-covered",
-        "rows": ["TH-08.45"]
+        "rows": ["TH-08.45"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-08.59"]
+        }
       },
       {
         "words": "LP-112 is not in the bears of TH-08: with \"reduce motion\", no row moves, and a row that comes or goes fades. It also applies to a move between sections that no act of TH-15 starts. Only TH-15 lists it.",
         "source": "LP-112",
         "verdict": "not-covered",
-        "rows": ["TH-08.45", "TH-08.14"]
+        "rows": ["TH-08.45", "TH-08.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-08.60"]
+        }
       }
     ]
   },
@@ -111,7 +151,11 @@
         "words": "SP-FR-10: the resize handle is a strip 8 px wide, as high as the window, centred on the right edge, and only a drag with the primary button changes the width. TH-09.15 and TH-09.9 say only \"its right edge\". No line has the hit width, the full height or the other button.",
         "source": "SP-FR-10",
         "verdict": "in-part",
-        "rows": ["TH-09.9", "TH-09.15"]
+        "rows": ["TH-09.9", "TH-09.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.35", "TH-09.36", "TH-09.37", "TH-09.38"]
+        }
       }
     ]
   }

@@ -27,8 +27,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "LP-49 gives the third line of each card a branch icon and the branch, with \"main\" for a thread with no worktree. A thread with no Project works in a Scratch folder, which is not a Repository (GC-41), so it has no branch. The third line of its card shows only the icon of the Harness at the right, with no branch icon and no branch. The other choice: the line shows a branch icon and \"main\".",
-    "reason": "The feature TH-02 hides the Git controls of such a thread, and t3code shows the branch of a card only when the thread has one. The prototype has no open card of a thread with no Project.",
+    "words": "LP-49 gives the third line of each card a branch icon and the branch, with \"main\" for a thread with no worktree. A thread with no Project works in a Scratch folder, which is not a Repository (GC-41), and a thread of a Project with no Repository works in the Project folder (PM-21). Such a thread has no branch. The third line of its card shows only the icon of the Harness at the right, with no branch icon and no branch. The other choice: the line shows a branch icon and \"main\".",
+    "reason": "The feature TH-02 hides the Git controls of such a thread, and t3code shows the branch of a card only when the thread has one. The prototype has no open card of a thread with no Project, or of a Project with no Repository.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -85,8 +85,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "LP-117 says that the menu of the Project name lists the Projects and \"No project\", and the prototype has a menu with only these items. The menu of t3code has a search field, a pin button for each Project and the item \"Add project\", and MA-620 says that a thing that the prototype does not have is not a decision to leave it out. The menu has only the Projects and \"No project\", with no search field, no pin button and no \"Add project\". The other choice: the menu also has the search field, the pin button and \"Add project\" of t3code.",
-    "reason": "LP-117 gives the content of the menu. The Projects menu of the sidebar has the search field, the pin button and \"Add project\" (LP-19, LP-20, LP-25).",
+    "words": "LP-117 says that the menu of the Project name lists the Projects and \"No project\", and the prototype has a menu with only these items. The menu of t3code has a search field, a pin button for each Project and the item \"Add project\", and MA-620 says that a thing that the prototype does not have is not a decision to leave it out. The menu has only the Projects and \"No project\", with no search field, no pin button and no \"Add project\". When the app has no Project, the menu has nothing to choose, so a click on the picker \"No project\" of LP-119 opens the Add Project browser in place of the menu, as in t3code. The other choice: the menu also has the search field, the pin button and \"Add project\" of t3code, and it opens also when the app has no Project.",
+    "reason": "LP-117 gives the content of the menu. The Projects menu of the sidebar has the search field, the pin button and \"Add project\" (LP-19, LP-20, LP-25). t3code opens the Add Project browser when the app has no Project to choose (`apps/web/src/components/chat/DraftHeroHeadline.tsx`).",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/DraftHeroHeadline.tsx#L284"
     ],

@@ -449,7 +449,10 @@
       { "row": "MA-517", "feature": "GI-01" },
       { "row": "MA-Q6", "feature": "PJ-02" },
       { "row": "CM-06", "feature": "AU-06" },
-      { "row": "MA-1101", "feature": "TH-25" }
+      { "row": "MA-1101", "feature": "TH-25" },
+      { "row": "WR-70", "feature": "ST-04" },
+      { "row": "WR-70", "feature": "US-01" },
+      { "row": "WR-70", "feature": "AU-06" }
     ]
   }
 ]

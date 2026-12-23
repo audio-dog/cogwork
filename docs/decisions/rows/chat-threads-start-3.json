@@ -91,7 +91,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-07",
-    "cites": []
+    "cites": ["SP-TH-79"]
   },
   {
     "id": "TH-07.9",

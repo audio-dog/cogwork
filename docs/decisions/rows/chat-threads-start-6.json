@@ -10,7 +10,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-01",
-    "cites": ["LP-119"]
+    "cites": ["LP-119", "AS-109"]
   },
   {
     "id": "TH-01.32",
@@ -192,5 +192,139 @@
     "proof": "scenario",
     "feature": "TH-08",
     "cites": ["AS-219"]
+  },
+  {
+    "id": "TH-01.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, the last message of the person is in a thread of \"cogwork\", and the Projects menu has no Project selected. No thread is open. A person chooses \"docs-site\" in the menu of the Project name on the home screen, and then clicks the icon button \"New thread\" in the header of the thread list. The headline is \"What should we build in docs-site?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["AS-108", "LP-117"]
+  },
+  {
+    "id": "TH-01.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Permissions\" on the page Threads of Settings has \"Supervised\" for all Projects. A person opens the home screen and selects a model of Cursor in the model picker of the composer. The controls of the home composer show \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-83"]
+  },
+  {
+    "id": "TH-02.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is open, and its title is \"Plan the release notes\". A person looks at the top row of the chat column. It shows the breadcrumb \"No project / Plan the release notes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["LP-128"]
+  },
+  {
+    "id": "TH-02.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" exists, and the home screen shows the headline \"What should we build in cogwork?\". A person opens a thread with no Project, and then clicks the icon button \"New thread\" in the header of the thread list. The home screen shows the headline \"What should we work on?\" and the Project picker \"No project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["AS-108", "LP-119"]
+  },
+  {
+    "id": "TH-07.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has the value \"~/sites\", and the warning \"Workspace folder missing\" is at the end of the timeline. A person clicks \"Change project folder\". The text field of the folder picker has the text \"~/sites/\", and the list below it shows the folders of `~/sites`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L481-L490"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["SP-TH-79"]
+  },
+  {
+    "id": "TH-08.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two active threads are in the open list. The app starts, and the main view shows the home screen. No card in the open list has the page background and a border.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-56", "LP-55"]
+  },
+  {
+    "id": "TH-08.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has three cards, and a fourth thread works in the closed shelf \"Working\". The agent of the thread of the first card starts to work. The two other cards are each one place higher in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-104", "LP-33"]
+  },
+  {
+    "id": "TH-08.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two cards are in the open list, and a third thread works in the closed shelf \"Working\". The turn of the third thread ends. The open list has the card of the third thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-105", "LP-33"]
+  },
+  {
+    "id": "TH-08.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The system asks for reduced motion. The open list has three cards, and a fourth thread works in the closed shelf \"Working\". The agent of the thread of the first card starts to work. The two other cards are each one place higher in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-112"]
+  },
+  {
+    "id": "TH-08.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has more cards than the sidebar can show, and it is scrolled to the middle. The agent of a thread of the open list starts to work. No card shows over the header or the footer of the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-110"]
+  },
+  {
+    "id": "TH-08.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of a card in the open list is open. The agent of a different thread of the open list starts to work. The menu stays open, and it shows above the cards.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-111"]
+  },
+  {
+    "id": "TH-08.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open in the main view. The agent of a different thread of the open list starts to work. The main view shows the same thread, and the timeline is at the same place.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-113"]
   }
 ]

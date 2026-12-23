@@ -292,5 +292,49 @@
     "proof": "scenario",
     "feature": "TH-09",
     "cites": ["SP-FR-9", "SP-FR-10"]
+  },
+  {
+    "id": "TH-09.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person presses the primary button 3 px to the right of the right edge of the sidebar and 10 px above the bottom of the window, moves the pointer 64 px to the right, and releases the button. The sidebar is 320 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
+  },
+  {
+    "id": "TH-09.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person presses the primary button 3 px to the left of the right edge of the sidebar and 10 px below the top of the window, moves the pointer 64 px to the right, and releases the button. The sidebar is 320 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
+  },
+  {
+    "id": "TH-09.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person presses the primary button 6 px to the right of the right edge of the sidebar, moves the pointer 64 px to the right, and releases the button. The sidebar is 256 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
+  },
+  {
+    "id": "TH-09.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person presses the secondary button on the right edge of the sidebar, moves the pointer 64 px to the right, and releases the button. The sidebar is 256 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
   }
 ]
