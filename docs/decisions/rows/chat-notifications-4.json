@@ -1,0 +1,150 @@
+[
+  {
+    "id": "NO-01.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of the thread \"Triage issue 12\" of an active Run calls the Tool `request-secret`. A system notification shows with the title \"Input needed\" and the text \"Triage issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["AM-10", "AS-5201"]
+  },
+  {
+    "id": "NO-01.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The thread \"Triage issue 12\" of an active Run is in \"Supervised\", and its Repository has the hook `.husky/pre-push`. The agent calls the Tool `publish-pull-request`, and the question about the push hooks waits. A system notification shows with the title \"Approval needed\" and the text \"Triage issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["AM-10", "AS-5201"]
+  },
+  {
+    "id": "NO-01.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of the thread \"Fix the login\" started the Subagent \"Check the tests\" with the Tool `thread-start`, and its own turn runs. The Subagent ends its turn. No system notification shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L309"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": []
+  },
+  {
+    "id": "NO-01.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of the thread \"Fix the login\" started the Subagent \"Check the tests\" with the Tool `thread-start`, and its own turn runs. The turn of the Subagent fails. No system notification shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L309"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": []
+  },
+  {
+    "id": "NO-01.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of the thread \"Fix the login\" started the Subagent \"Check the tests\" with the Tool `thread-start`, and its own turn runs. The Subagent is in plan mode, and it gives its plan. No system notification shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L309"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["WM-06"]
+  },
+  {
+    "id": "NO-01.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\". A person snoozes a thread that works for 1 hour, and closes the window. The agent finishes its turn. No system notification shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L372"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": []
+  },
+  {
+    "id": "NO-04.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Off\", and \"In-app notifications\" is on. The page \"General\" of Settings is open, and a toast shows for the thread \"Fix the login\". A person clicks the switch \"In-app notifications\". The toast is gone.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L427"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": []
+  },
+  {
+    "id": "NO-04.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. A person snoozed a thread for 1 hour while it worked, and a different thread is open. The agent of the snoozed thread finishes its turn. No toast shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L372"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": []
+  },
+  {
+    "id": "NO-04.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The agent of the thread \"Fix the login\" started the Subagent \"Check the tests\" with the Tool `thread-start`, and its own turn runs. A different thread is open. The Subagent ends its turn. No toast shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L309"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": []
+  },
+  {
+    "id": "NO-04.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the last turn of a thread failed. A person quits the app and starts it again on the same Data folder. The window has the focus, and the thread is not open. No toast shows for that thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.logic.ts#L100"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["AS-5209"]
+  },
+  {
+    "id": "NO-04.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. One Workflow that is on selects the account \"Claude · Work\". The CLI of the account is not installed. A toast shows with the title \"Cogwork needs you\", the text \"Claude · Work is not installed. 1 Workflow waits for it.\" and the button \"Set up\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["HA-15", "AS-3518", "AS-5212"]
+  },
+  {
+    "id": "NO-04.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. A Workflow that is on selects the Cursor account \"Cursor\", and its sign-in expires in 8 days. The clock moves 1 day forward. A toast shows with the title \"Cogwork needs you\", the text \"The sign-in of Cursor expires on {day} {month}.\" with the date of the end of the sign-in, and the button \"Sign in again\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["HA-14", "AS-3518", "AS-5212"]
+  }
+]

@@ -318,7 +318,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Thread notifications\" is \"Notifications only\", and the last turn of a thread failed. A person quits the app and starts it again on the same Data folder. No system notification shows for that thread.",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the last turn of a thread failed. A person quits the app and starts it again on the same Data folder. A different app gets the focus before the window of Cogwork shows, and keeps it. No system notification shows for that thread.",
     "sources": [],
     "proof": "scenario",
     "feature": "NO-01",
@@ -355,7 +355,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "NO-01",
-    "cites": ["WM-06", "WM-51", "AS-5201"]
+    "cites": ["WM-06", "WM-51", "MA-325", "AS-5201"]
   },
   {
     "id": "NO-01.32",

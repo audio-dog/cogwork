@@ -26,10 +26,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Thread notifications\" is \"Off\", \"In-app notifications\" is on, and the window has the focus. The main view shows a different thread. The agent finishes its turn in the thread \"Fix the login\". A toast shows with the title \"Thread completed\", the text \"Fix the login\" and the button \"Open thread\".",
+    "words": "\"Thread notifications\" is \"Off\", \"In-app notifications\" is on, and the window has the focus. The main view shows a different thread. The agent finishes its turn in the thread \"Fix the login\". A toast shows with the title \"Thread completed\", the text \"Fix the login\" and the button \"Open thread\". The icon of the toast is a check circle in the success colour.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L20",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L245"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L245",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L233"
     ],
     "proof": "scenario",
     "feature": "NO-04",
@@ -51,9 +52,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"In-app notifications\" is on, and the window has the focus. The agent of the thread \"Fix the login\", which is not open, asks for an approval. A toast shows with the title \"Approval needed\" and the text \"Fix the login\".",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The agent of the thread \"Fix the login\", which is not open, asks for an approval. A toast shows with the title \"Approval needed\" and the text \"Fix the login\". The icon of the toast is a shield with a question mark in the warning colour.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L198"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L198",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L235"
     ],
     "proof": "scenario",
     "feature": "NO-04",
@@ -64,9 +66,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"In-app notifications\" is on, and the window has the focus. The agent of the thread \"Fix the login\", which is not open, asks a question. A toast shows with the title \"Input needed\" and the text \"Fix the login\".",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The agent of the thread \"Fix the login\", which is not open, asks a question. A toast shows with the title \"Input needed\" and the text \"Fix the login\". The icon of the toast is a message bubble with a question mark in the info colour.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L205"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L205",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L241"
     ],
     "proof": "scenario",
     "feature": "NO-04",
@@ -77,9 +80,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"In-app notifications\" is on, and the window has the focus. The turn of the thread \"Fix the login\", which is not open, fails. A toast shows with the title \"Thread failed\" and the text \"Fix the login\".",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The turn of the thread \"Fix the login\", which is not open, fails. A toast shows with the title \"Thread failed\" and the text \"Fix the login\". The icon of the toast is an alert circle in the destructive colour.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L202"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L202",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L239"
     ],
     "proof": "scenario",
     "feature": "NO-04",
@@ -90,9 +94,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"In-app notifications\" is on, and the window has the focus. The turn of the thread \"Fix the login\", which is not open, stops at a usage limit. A toast shows with the title \"Usage limit reached\" and the text \"Fix the login\".",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The turn of the thread \"Fix the login\", which is not open, stops at a usage limit. A toast shows with the title \"Usage limit reached\" and the text \"Fix the login\". The icon of the toast is an alert circle in the warning colour.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L200"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L200",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L237"
     ],
     "proof": "scenario",
     "feature": "NO-04",
@@ -278,11 +283,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"In-app notifications\" is on, and the window has the focus. Three Workflows that are on select the account \"Claude · Work\". The account is signed out. A toast shows with the title \"Claude · Work is signed out\", the text \"3 Workflows wait for it.\" and the button \"Sign in\".",
+    "words": "\"In-app notifications\" is on, and the window has the focus. Three Workflows that are on select the account \"Claude · Work\". The account is signed out. A toast shows with the title \"Cogwork needs you\", the text \"Claude · Work is signed out. 3 Workflows wait for it.\" and the button \"Sign in\".",
     "sources": [],
     "proof": "scenario",
     "feature": "NO-04",
-    "cites": ["HA-15", "NW-07", "AS-5204", "AS-5211"]
+    "cites": ["HA-15", "NW-07", "AS-5204", "AS-5212"]
   },
   {
     "id": "NO-04.29",
@@ -293,6 +298,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "NO-04",
-    "cites": ["SP-HA-246", "AS-5211"]
+    "cites": ["SP-HA-246", "AS-5212"]
   }
 ]
