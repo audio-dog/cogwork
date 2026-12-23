@@ -18,8 +18,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "shared",
-    "words": "TS-32 says that a message or a field that an adapter does not know becomes one diagnostic event, and no row says what that event is. The spec assumes a warning in the log of the daemon. It holds the Harness, its version, the thread id, and the name of the message or of the field. It does not hold the value, because the value can be a text of the person. One live Session writes one warning for each name. The timeline shows nothing. A tool call with a name that the timeline does not know is a different case, and it has a card (MA-429). The other choice: an event in the log of the thread.",
-    "reason": "TS-32 asks for a sign of a thing that fails silently, and TS-34 keeps the content of the person out of what leaves the machine. An event in the log of the thread stays while the thread exists (SS-06), and no feature reads it.",
+    "words": "TS-32 says that a message or a field that an adapter does not know becomes one diagnostic event, and no row says what that event holds and who reads it. The spec assumes one event of the thread stream: a `CUSTOM` event with the name `cogwork.diagnostic` (ES-18). It holds the Harness, its version, and the name of the message or of the field. It does not hold the value, because the value can be a text of the person. One live Session writes one event for each name. The timeline shows nothing. A test reads the event from the stream of the thread, and it reads that the turn continues. A tool call with a name that the timeline does not know is a different case, and it has a card (MA-429). The other choice: a warning in the log of the daemon, and no event.",
+    "reason": "TS-32 says \"event\", and a check reads an event, a process, a file or a call (TS-07). ES-18 and HE-02 give the form of a fact of an adapter, and the prototype showed none. The log of the thread keeps each record while the thread exists (SS-06), and TS-34 protects the content of the person: so the event has the name and not the value.",
     "sources": [],
     "proof": "module-test",
     "state": "open"
