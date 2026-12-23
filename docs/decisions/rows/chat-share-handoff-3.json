@@ -41,8 +41,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person copied the link of a thread and then deleted the thread. The person pastes the link into the composer of a second thread and sends it. The chip in the sent message says \"Thread no longer available\".",
-    "sources": [],
+    "words": "A person copied the link of a thread and then deleted the thread. The person pastes the link into the composer of a second thread, sends it, and puts the pointer on the chip in the sent message. The tooltip is \"Thread no longer available\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-markdown-chips.tsx"
+    ],
     "proof": "scenario",
     "feature": "SH-10",
     "cites": ["LP-252"]
