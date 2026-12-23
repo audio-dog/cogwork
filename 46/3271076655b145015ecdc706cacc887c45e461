@@ -1,0 +1,21 @@
+apps/desktop/src/main/engine-command.test.ts
+  s_d1324ddd8eb897::t_a9262cb93cc5f0 20,30-31
+apps/desktop/src/main/engine-command.ts
+  s_d1324ddd8eb897::t_605e7b63e2e49c 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "463271076655b145015ecdc706cacc887c45e461",
+  "prompts": {},
+  "sessions": {
+    "s_d1324ddd8eb897": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5016127a-ee01-4533-a305-22bd44dd42d3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
