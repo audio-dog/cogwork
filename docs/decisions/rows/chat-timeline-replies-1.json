@@ -37,7 +37,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person puts the pointer on the line \"Worked for 2m 10s\". The time of the turn shows on the line.",
+    "words": "\"Time format\" is \"24-hour\". A turn with a Tool call started and ended at 16:30, and it is 17:00. A person puts the pointer on the line \"Worked for {time}\". \"16:30\" shows on the line.",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-1",
@@ -103,7 +103,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An agent on Codex made a Tool call and asked a question that does not block the turn. The turn ended, and nobody answered the question. The line \"Worked for {time}\" is closed, and the question continues to show.",
+    "words": "An agent on Codex made a Tool call and asked a question that does not block the turn. The turn ended, and nobody answered the question. The line \"Worked for {time}\" is closed, and the drawer above the composer continues to show the question.",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-1",
@@ -323,7 +323,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has ten turns, and the timeline shows the last 4. A person clicks \"Load earlier turns\". The timeline shows the last 8 turns, and \"Load earlier turns\" continues to show above them.",
+    "words": "A thread has ten short turns, and the window is higher than eight of them. The timeline shows the last 4 turns, with \"Load earlier turns\" above them. A person clicks \"Load earlier turns\". The timeline shows the last 8 turns, and \"Load earlier turns\" continues to show above them.",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-2",
@@ -334,7 +334,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has six turns, and the timeline shows the last 4. A person clicks \"Load earlier turns\". The timeline shows the six turns, and \"Load earlier turns\" goes.",
+    "words": "A thread has six short turns, and the window is higher than the six. The timeline shows the last 4 turns, with \"Load earlier turns\" above them. A person clicks \"Load earlier turns\". The timeline shows the six turns, and \"Load earlier turns\" goes.",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-2",
@@ -356,7 +356,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has ten turns. A person scrolls to the top of the timeline and clicks \"Load earlier turns\". The turn that was first in view stays at its place in the window, and the earlier turns are above it.",
+    "words": "A thread has ten turns, each higher than the window, and the bar \"Find in thread\" is open. A person scrolls to the top of the timeline and clicks \"Load earlier turns\". The turn that was first in view stays at its place in the window, and the earlier turns are above it.",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-2",
@@ -381,7 +381,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The timeline shows \"Load skipped turns\" between two turns. A person clicks it. More of the skipped turns show at that place.",
+    "words": "The bar \"Find in thread\" is open, and the timeline shows \"Load skipped turns\" between two turns. A person clicks it. More of the skipped turns show at that place.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/MessagesTimeline.tsx#L1850"
@@ -389,5 +389,18 @@
     "proof": "scenario",
     "feature": "TL-2",
     "cites": []
+  },
+  {
+    "id": "TL-2.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has 20 turns, each higher than the window, and the timeline shows the last 4. A person scrolls up until the first of the 4 turns is at the top edge of the timeline, and clicks nothing. That turn stays at its place in the window, and the turns before it are above it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadHistoryAutoLoad.ts#L139"
+    ],
+    "proof": "scenario",
+    "feature": "TL-2",
+    "cites": ["LP-205", "MA-630"]
   }
 ]

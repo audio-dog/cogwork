@@ -330,6 +330,50 @@
     "cites": ["LP-245"]
   },
   {
+    "id": "TL-4.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The reply has a code block with no title and the language `ts`. The header of the block shows only the icon of a TypeScript file, with the accessible name \"Language: ts\", and no text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-4",
+    "cites": ["LP-245"]
+  },
+  {
+    "id": "TL-4.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The header of a code block shows only the icon of the language `ts`. A person puts the pointer on the icon. The tooltip is \"ts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-4",
+    "cites": ["LP-245"]
+  },
+  {
+    "id": "TL-4.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The reply has a `ts` code block with a string and a number. The string has the colour of `--success-foreground`, and the number has the colour of `--warning-foreground`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-4",
+    "cites": ["MA-609"]
+  },
+  {
+    "id": "TL-4.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The reply has a `diff` code block with an inserted line. The text of the inserted line has the colour of `--success-foreground`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-4",
+    "cites": ["MA-609"]
+  },
+  {
     "id": "TL-5.1",
     "ticket": 1537,
     "kind": "acceptance-line",
