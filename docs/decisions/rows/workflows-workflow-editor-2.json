@@ -85,7 +85,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["HA-11", "AS-7013", "WE-25", "WE-19"]
+    "cites": ["HA-11", "AS-7013", "WE-25", "WE-19", "SP-HA-254"]
   },
   {
     "id": "AU-05.43",
@@ -201,7 +201,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["AS-7016", "WM-47"]
+    "cites": ["AS-7016", "WM-47", "WR-63"]
   },
   {
     "id": "AU-05.53",

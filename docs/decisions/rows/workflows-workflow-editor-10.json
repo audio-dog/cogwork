@@ -4,18 +4,18 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person turns on \"Pause Runs\" on the page \"Workflows\" of Settings. A Run that works continues. A person with write access adds the label to an issue, and its row in the group \"Queued\" shows \"Runs are paused\".",
+    "words": "A Run works. A person clicks \"Scheduling live\" in the row \"Pause Runs\" on the page \"Workflows\" of Settings, and the Run continues. A person with write access adds the label to an issue, and its row in the group \"Queued\" shows \"Runs are paused\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["AS-7008", "AS-7010"]
+    "cites": ["AS-7008", "AS-7010", "MA-611"]
   },
   {
     "id": "AU-05.310",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "\"Pause Runs\" is on. A person opens the Workflows. The top of the main view shows the banner \"Scheduling is paused. No new Runs start. Runs in flight finish.\" A person turns \"Pause Runs\" off, and the banner goes.",
+    "words": "The row \"Pause Runs\" in Settings has \"Paused\". A person opens the Workflows. The top of the main view shows the banner \"Scheduling is paused. No new Runs start. Runs in flight finish.\" A person clicks \"Paused\" in Settings, and the banner goes.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
@@ -26,7 +26,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Run works. A person clicks its row in the thread list. The main view shows the top bar with the Project and the title of the thread, the Run banner, the timeline and the composer.",
+    "words": "A Run works. A person clicks its row in the thread list. The main view shows the top bar with the Project, the title of the thread and the three panel controls (details, terminal, right panel), the Run banner, the timeline and the composer.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
@@ -92,11 +92,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The base branch of the remote has a commit that the Project folder does not have. The Workflow \"Implement\" starts a Run with a new worktree folder. The folder has that commit.",
+    "words": "\"Start from remote\" is on, and the base branch of the remote has a commit that the Project folder does not have. The Workflow \"Implement\" starts a Run with a new worktree folder. The folder has that commit.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["GC-13", "WM-26"]
+    "cites": ["GC-13", "WM-26", "SP-WT-94"]
   },
   {
     "id": "AU-05.318",
@@ -147,7 +147,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The agent of a Run calls the Tool `tell-person` with the text \"The tests need a decision\". A notification shows the text, and the Run banner still shows \"Working\".",
+    "words": "The agent of a Run calls the Tool `tell-person` with the text \"The tests need a decision\". The Run continues, and the Run banner still shows \"Working\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",

@@ -97,6 +97,38 @@
       {
         "row": "MA-327",
         "reason": "The entries of two deleted packages in the pnpm settings: the build ticket of DL-02 removes them."
+      },
+      {
+        "row": "SP-PR-279",
+        "reason": "Not AU-05: the row is about the confirmation of \"Remove project\", which PJ-13 builds."
+      },
+      {
+        "row": "AS-3204",
+        "reason": "Not AU-05: the row is about the command that moves the focus between the areas of the window, which ST-05 builds. ST-05.19 is the line for the Workflows."
+      },
+      {
+        "row": "AS-6004",
+        "reason": "Not AU-05: the row is about the banner of a usage limit in the thread of a Run, which TC-14 builds. AS-7011 has the cause of the end."
+      },
+      {
+        "row": "SS-02",
+        "reason": "Not AU-05: the row is about the removal of the conversation of a Run after 30 days, which AU-22 builds."
+      },
+      {
+        "row": "AS-7501",
+        "reason": "Not AU-05: AS-7020 has the lower number, decides the same point, and is in the feature."
+      },
+      {
+        "row": "WR-83",
+        "reason": "Not AU-05: the row is about the heading of the list at a narrow width and the open row of the list. AU-06 builds the two, with AU-06.163 and AU-06.168."
+      },
+      {
+        "row": "WR-G11",
+        "reason": "Not AU-05: the row is about the heading of the list at a narrow width, which AU-06 builds with AU-06.168."
+      },
+      {
+        "row": "FS-A8",
+        "reason": "Not AU-05: the row is about the tabs that go from the main view of the Workflows, which AU-06 proves with AU-06.170."
       }
     ],
     "toOthers": [
@@ -108,15 +140,9 @@
       { "row": "LP-Q2", "feature": "AU-06" },
       { "row": "WE-3", "feature": "AU-06" },
       { "row": "WE-D8", "feature": "AU-06" },
-      { "row": "WE-Q9", "feature": "AU-06" },
       { "row": "WR-Q3", "feature": "AU-06" },
-      { "row": "WE-61", "feature": "MO-01" },
       { "row": "WE-G3", "feature": "MO-01" },
       { "row": "WE-D6", "feature": "MO-01" },
-      { "row": "WE-61", "feature": "MO-03" },
-      { "row": "WE-63", "feature": "MO-05" },
-      { "row": "WE-64", "feature": "MO-05" },
-      { "row": "MA-539", "feature": "CO-01" },
       { "row": "CM-02", "feature": "AU-06" },
       { "row": "CM-03", "feature": "AU-06" },
       { "row": "SP-12", "feature": "AU-06" },
@@ -138,7 +164,6 @@
       { "row": "SL-36", "feature": "AU-06" },
       { "row": "WM-07", "feature": "AU-06" },
       { "row": "MA-613", "feature": "AU-06" },
-      { "row": "MA-Q2", "feature": "AU-06" },
       { "row": "WM-41", "feature": "AU-14" },
       { "row": "WM-52", "feature": "AU-08" },
       { "row": "WM-08", "feature": "AU-08" },
@@ -147,8 +172,6 @@
       { "row": "TO-A2", "feature": "AU-17" },
       { "row": "MA-515", "feature": "AU-17" },
       { "row": "WM-A14", "feature": "GI-10" },
-      { "row": "SL-39", "feature": "PL-01" },
-      { "row": "WM-26", "feature": "GI-07" },
       { "row": "NW-07", "feature": "AU-06" },
       { "row": "DL-06", "feature": "IS-07" },
       { "row": "DL-06", "feature": "AU-08" },
@@ -158,7 +181,6 @@
       { "row": "NW-09", "feature": "AU-16" },
       { "row": "NW-09", "feature": "AU-06" },
       { "row": "WR-64", "feature": "AU-06" },
-      { "row": "AS-7001", "feature": "AU-08" },
       { "row": "AS-7002", "feature": "AU-08" },
       { "row": "AS-7003", "feature": "AU-08" },
       { "row": "AS-7007", "feature": "ST-01" },
@@ -172,18 +194,16 @@
       { "row": "AS-7010", "feature": "IS-07" },
       { "row": "AS-7011", "feature": "AU-06" },
       { "row": "AS-7011", "feature": "AU-14" },
-      { "row": "AS-7013", "feature": "PS-05" },
       { "row": "AS-7014", "feature": "AU-17" },
       { "row": "AS-7014", "feature": "MS-06" },
-      { "row": "AS-7015", "feature": "PJ-13" },
       { "row": "AS-7015", "feature": "PJ-14" },
       { "row": "AS-7015", "feature": "AU-04" },
       { "row": "AS-7016", "feature": "AU-06" },
       { "row": "AS-7023", "feature": "AU-06" },
       { "row": "AS-7023", "feature": "AU-07a" },
-      { "row": "AS-7004", "feature": "MS-07" },
       { "row": "AS-7005", "feature": "AU-06" },
-      { "row": "AS-7005", "feature": "SH-01" }
+      { "row": "AS-7005", "feature": "SH-01" },
+      { "row": "AS-7024", "feature": "SC-11a" }
     ]
   }
 ]

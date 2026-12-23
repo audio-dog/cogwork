@@ -81,7 +81,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "\"Runs use the fallback model\" is on, and a Run stops at a usage limit with a reset time of 14:05. The agent continues in the same thread on the fallback model. The timeline has one line that starts with \"Changed to\" and has \"has no usage left until 14:05.\"",
+    "words": "\"Runs use the fallback model\" is on, the fallback model is \"GPT-5.2\" on Codex, and a Run on the account \"Claude · Work\" stops at a usage limit with a reset time of 14:05. The agent continues in the same thread. The timeline has the line \"Changed to GPT-5.2 on Codex. Claude · Work has no usage left until 14:05.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
@@ -312,11 +312,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person removes the Project \"docs-site\", and it is the only Project of the Workflow. A person opens the Workflow. The Projects chip shows \"No Project\", and the red banner shows \"This Workflow does not run: It lists no Project\".",
+    "words": "A person removes the Project \"docs-site\", and it is the only Project of the Workflow. A person opens the Workflow. The Projects chip shows \"No Project\", and the red banner shows \"This Workflow does not run: It has no project. Choose a project.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["AS-7015", "PM-A2"]
+    "cites": ["AS-7015", "PM-A2", "AS-3804"]
   },
   {
     "id": "AU-05.302",

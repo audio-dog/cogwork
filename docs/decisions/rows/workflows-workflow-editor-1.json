@@ -21,7 +21,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["WE-3", "WR-D6", "WE-D8"]
+    "cites": ["WE-3", "WR-D6", "WE-D8", "WR-79"]
   },
   {
     "id": "AU-05.3",
@@ -195,7 +195,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Implement\" has a change that is not saved. A person looks at the header and opens its menu \"…\". The two have \"Save\", and no \"Publish\".",
+    "words": "The Workflow \"Implement\" has a change that is not saved. A person looks at the header and opens its menu \"…\". The header has \"Save\", and \"Publish\" is not in the header and not in the menu.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
@@ -359,7 +359,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["WE-17", "WE-D2"]
+    "cites": ["WE-17", "WE-D2", "WR-79"]
   },
   {
     "id": "AU-05.33",
