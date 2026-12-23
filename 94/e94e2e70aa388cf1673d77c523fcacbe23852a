@@ -1,0 +1,67 @@
+docs/decisions/rows/1531-import-harness-test-set-8.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-214
+docs/decisions/rows/1713-import-timeline-events-2.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-115
+docs/decisions/rows/1739-import-keybindings-2.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-296
+docs/decisions/rows/1728-import-stream-events-1.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-254
+docs/decisions/rows/1739-import-keybindings-5.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-58
+docs/decisions/rows/1531-import-capabilities-1.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-317
+docs/decisions/rows/1531-import-harness-test-set-2.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-174
+docs/decisions/rows/1531-import-harness-test-set-4.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-202
+docs/decisions/rows/1531-import-module-tests-2.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-118
+docs/decisions/rows/1531-import-harness-test-set-7.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-203
+docs/decisions/rows/1713-import-timeline-facts-1.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-32
+docs/decisions/rows/1739-import-keybindings-1.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-310
+docs/decisions/rows/1739-import-keybindings-3.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-296
+docs/decisions/rows/1739-import-left-out-3.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-17
+docs/decisions/rows/1531-import-harness-test-set-3.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-222
+docs/decisions/rows/1739-import-keybindings-4.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-296
+docs/decisions/rows/1739-import-left-out-1.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-366
+docs/decisions/rows/1531-import-harness-test-set-6.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-203
+docs/decisions/rows/1531-import-harness-test-set-5.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-203
+docs/decisions/rows/1531-import-module-tests-1.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-313
+docs/decisions/rows/1531-import-harness-test-set-1.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-218
+docs/decisions/rows/1531-import-harness-test-set-9.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-149
+docs/decisions/rows/1713-import-timeline-events-1.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-185
+docs/decisions/rows/1739-import-left-out-2.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-339
+docs/decisions/rows/1531-import-capabilities-2.json
+  s_c8d82926218d7d::t_0a656c6a264bd3 1-122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "94e94e2e70aa388cf1673d77c523fcacbe23852a",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
