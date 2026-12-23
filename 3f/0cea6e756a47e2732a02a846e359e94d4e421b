@@ -1,0 +1,31 @@
+docs/decisions/areas/chat-secrets.json
+  s_c8d82926218d7d::t_a24232db94788b 7,18-227
+docs/decisions/rows/1523-features-tools-skills-secrets-2.json
+  s_c8d82926218d7d::t_2fe8a6f19edf34 34-78,135-144,155-168,184-229
+docs/decisions/rows/chat-secrets-1.json
+  s_c8d82926218d7d::t_1b4a00219c7277 1-376
+docs/decisions/rows/chat-secrets-2.json
+  s_c8d82926218d7d::t_7ccbff57ddadd3 1-382
+docs/decisions/rows/chat-secrets-3.json
+  s_c8d82926218d7d::t_6077b0e25b53bc 1-134
+docs/decisions/rows/chat-secrets-assumptions-1.json
+  s_c8d82926218d7d::t_ef5e7736be0615 1-46
+docs/spec/chat/secrets.md
+  s_c8d82926218d7d::t_59267a47a73f14 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f0cea6e756a47e2732a02a846e359e94d4e421b",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
