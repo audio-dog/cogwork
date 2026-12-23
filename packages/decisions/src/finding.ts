@@ -7,10 +7,6 @@ const groups = [
   { group: "ticket-ids", title: "A build ticket names no ID, or an ID that no row has" },
   { group: "ticket-size", title: "The body of a build ticket is too large for an issue" },
   { group: "ticket-blocker", title: "A build ticket does not say what a blocker gives" },
-  {
-    group: "ticket-screen",
-    title: "A build ticket with no screen serves a row that needs a picture compare",
-  },
   { group: "reference", title: "The pull request does not say what it took from a file of t3code" },
   {
     group: "unlisted",

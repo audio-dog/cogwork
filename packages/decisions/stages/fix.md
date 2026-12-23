@@ -30,7 +30,7 @@ pnpm decisions area <slug> --stage write
 pnpm decisions area <slug> --stage audit
 ```
 
-The stage `write` exits with 0. The stage `audit` shows no item with no resolution. It shows each feature with a fixed item, and each feature whose text you changed: a new auditor reads that feature again in the next round. Commit: `docs(spec): the corrections of audit round <n> of the <slug> area`.
+The stage `write` exits with 0. The stage `audit` exits with 0: no item is without a resolution. Commit: `docs(spec): the corrections of audit round <n> of the <slug> area`.
 
 ## Report
 
@@ -38,4 +38,3 @@ The stage `write` exits with 0. The stage `audit` shows no item with no resoluti
 2. Each item that you rejected, with what the row says.
 3. The output of the two checks.
 4. The counts of the area now: acceptance lines, assumptions.
-5. The features that need a next round.

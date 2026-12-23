@@ -402,32 +402,12 @@ describe("the audit stage of an area", () => {
     ]);
   });
 
-  it("asks for a new round after a round with a fix, and not after a round whose items the area rejected", () => {
-    expect(messages([{ ...withMiss, items: [fixed] }])).toEqual([
-      "TH-27: round 1 had 1 item(s) to fix: a new auditor reads it again",
-    ]);
-    expect(messages([{ ...withMiss, items: [rejected] }])).toEqual([]);
-    expect(
-      messages([
-        { ...cleanAudit, round: 2 },
-        { ...withMiss, items: [fixed] },
-      ]),
-    ).toEqual([]);
-  });
-
-  it("asks for a new round when the text of the feature changed after its last round", () => {
+  it("is done after one round when each item has a resolution, fixed or rejected", () => {
     const moreWords = withRow({ ...renameLine, words: `${renameLine.words} The focus is in the composer.` });
-    const changes: ReadonlyArray<Row> = [
-      { ...renameLine, sources: [`${catalog}#L41`] },
-      { ...emptyNameAssumption, state: "rejected" },
-      { ...nameDecision, words: "A thread loses its name when the Harness changes." },
-      { ...renameFeature, does: "F2 renames a thread." },
-    ];
 
-    expect(messages([cleanAudit], moreWords)).toEqual([
-      `TH-27: round 1 read the text ${cleanAudit.read}, and the text is now ${textRead(moreWords)}: a new auditor reads it again`,
-    ]);
-    expect(changes.map((change) => messages([cleanAudit], withRow(change)).length)).toEqual([1, 1, 1, 1]);
+    expect(messages([{ ...withMiss, items: [fixed] }])).toEqual([]);
+    expect(messages([{ ...withMiss, items: [rejected] }])).toEqual([]);
+    expect(messages([{ ...withMiss, items: [fixed] }], moreWords)).toEqual([]);
   });
 
   it("reports a record whose counts cannot be true, two records of one round, and a record of no In feature", () => {

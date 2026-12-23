@@ -1,4 +1,4 @@
-import { type Area, type Audit, digestOf, isInRange, isNewRowIn, Resolution, rowsBySource } from "./area.ts";
+import { type Area, type Audit, digestOf, isInRange, isNewRowIn, rowsBySource } from "./area.ts";
 import { type Finding, finding, type FindingGroup } from "./finding.ts";
 import { servedIds } from "./printed-view.ts";
 import {
@@ -215,25 +215,10 @@ const roundFaults = (rounds: ReadonlyArray<Audit>) => [
   ),
 ];
 
-const subjectFindings = (rounds: ReadonlyArray<Audit>, subject: string, text: string) => {
-  const newest = rounds.toSorted((first, second) => second.round - first.round).at(0);
-  if (newest === undefined) return [finding("audit", subject, "no audit round has it")];
-  const fixed = newest.items.filter(
-    ({ resolution }) => resolution !== undefined && Resolution.guards.fixed(resolution),
-  ).length;
-  const isStale = fixed === 0 && newest.read !== text;
-  return [
-    ...roundFaults(rounds),
-    ...(fixed === 0
-      ? []
-      : [`round ${newest.round} had ${fixed} item(s) to fix: a new auditor reads it again`]),
-    ...(isStale
-      ? [
-          `round ${newest.round} read the text ${newest.read}, and the text is now ${text}: a new auditor reads it again`,
-        ]
-      : []),
-  ].map((message) => finding("audit", subject, message));
-};
+const subjectFindings = (rounds: ReadonlyArray<Audit>, subject: string) =>
+  (rounds.length === 0 ? ["no audit round has it"] : roundFaults(rounds)).map((message) =>
+    finding("audit", subject, message),
+  );
 
 export const rowsTextReadOf = (index: RowIndex, area: Area) => {
   const assumed = index.rows.filter(({ id }) => isInRange(area.assumptionIds)(id));
@@ -249,21 +234,18 @@ const auditFindings = ({ evidence: { index }, audits }: AreaEvidence, area: Area
   const rounds = audits.filter((audit) => audit.area === area.slug);
   const inFeatures = inFeaturesOf(index, area);
   const audited = new Set<string>(inFeatures.map(({ id }) => id));
-  const textRead = textReadOf(index);
   const isOfTheArea = (feature: string | undefined) => feature === undefined || audited.has(feature);
   return [
     ...inFeatures.flatMap((feature) =>
       subjectFindings(
         rounds.filter((round) => round.feature === feature.id),
         feature.id,
-        textRead(feature),
       ),
     ),
     ...(inFeatures.length === 0
       ? subjectFindings(
           rounds.filter(({ feature }) => feature === undefined),
           area.slug,
-          rowsTextReadOf(index, area),
         )
       : []),
     ...rounds.flatMap(({ feature, round }) =>

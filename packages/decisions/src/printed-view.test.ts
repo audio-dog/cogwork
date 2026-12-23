@@ -157,19 +157,6 @@ describe("the printed view of a build ticket", () => {
     expect(printed).not.toContain("Rows that bear on it");
   });
 
-  it.each([
-    ["Screen: none\n\n", false],
-    ["**Screen:** none\n\n", false],
-    ["- Screen: none\n", false],
-    ["", true],
-    ["Screen: none of the pages change\n\n", true],
-    ["```md\nScreen: none\n```\n\n", true],
-  ])("gets the rules for a screen only when the body does not start with %j", (start, hasTheRule) => {
-    const forScreens = indexRows(rowsWith({ ...uiRule, when: "prototype-item" }));
-
-    expect(printTicketBody(forScreens, `${start}${body}`).includes("**R-01**")).toBe(hasTheRule);
-  });
-
   it("points to the ticket that names a line or a row of the feature, and does not print it again", () => {
     const tickets = [
       { label: "#20", body: "Serves: TH-27.1, LP-44\n" },

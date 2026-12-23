@@ -108,8 +108,9 @@ session.
 | Fix   | The model of the writer.                                     | It reads the row of each item before it changes a line.                                    |
 | Join  | The strongest model.                                         | It decides between the rows of two areas.                                                  |
 
-One audit round does not find each loss. So the rounds of step 4 continue until a round finds nothing
-to fix.
+One audit round does not find each loss, and a next round does not find the rest: four rounds on the
+same 36 features found 143, 69, 104 and 90 items. A new reader finds about 5 items for each 100 that
+it lists. So step 4 has one round, and the area resolves each item of it.
 
 ## Steps
 
@@ -200,9 +201,8 @@ feature needs it: then the row gets a ticket of its own, and the ticket of the f
 it. Its auditor follows [stages/audit.md](stages/audit.md), "An area with no feature", and writes one
 record for the area.
 
-`pnpm decisions area <slug> --stage audit` then names each feature that needs a next round: a feature
-with a fixed item, and a feature whose text changed after its last round. Run the next round for those
-features only. Read each rejection: a fixer that rejects each item closes a round too.
+`pnpm decisions area <slug> --stage audit` then names each feature with no round, and each item with no
+resolution. Read each rejection: a fixer that rejects each item closes the round too.
 
 Done, for each area, when `pnpm decisions area <slug> --stage audit` exits with 0.
 
@@ -211,8 +211,7 @@ Done, for each area, when `pnpm decisions area <slug> --stage audit` exits with 
 Merge the branch of each area into the spec branch. A merge conflict in a data file is two changes of
 `bears`: keep the two. Start one agent ([stages/join.md](stages/join.md)) for each group of areas that
 share a surface. It links the rows that one area left for a different area, and makes one assumption
-for one question and one line for one behaviour. Then run rounds of step 4 for the features whose text
-it changed.
+for one question and one line for one behaviour.
 
 Then write the spec-wide files of the table above. For the journeys, write rows of the kind `journey`
 into `docs/decisions/rows/<spec>-journeys.json`. A journey is a path of a person through many features
@@ -236,8 +235,8 @@ Open the pull request of the spec. Its body holds three lists:
 
 For each answer, set the `state` of an assumption to `accepted`, or to `rejected` with the proof
 `{ "none": "rejected by the maintainer" }`, so that no ticket builds it. Remove the prose of a rejected
-assumption. Change or remove an acceptance line, and change the journeys. An answer that changes a line
-changes the text of its feature: run a round of step 4 for it. Then run `pnpm decisions print`.
+assumption. Change or remove an acceptance line, and change the journeys. Then run
+`pnpm decisions print`.
 
 Done when `pnpm decisions report --spec <spec>` exits 0, and the maintainer answered each item of the
 three lists. [split-into-tickets.md](split-into-tickets.md) is the next procedure.
