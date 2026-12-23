@@ -95,6 +95,10 @@
       {
         "row": "MA-409",
         "reason": "Not SH-15: the row is about the reference of one timeline item, which SH-09 gives in a handoff and reads with `thread-read`, and `thread-list` gives only threads."
+      },
+      {
+        "row": "MA-101",
+        "reason": "Not SH-15: the row lists the Harness cases that have a doubt, and the only one about a thread Tool is HT-8-25 (`thread-start` and `thread-read`), which is for SA-02."
       }
     ],
     "toOthers": [
@@ -125,10 +129,6 @@
       {
         "row": "MA-1027",
         "feature": "MO-10"
-      },
-      {
-        "row": "MA-1027",
-        "feature": "MO-08"
       },
       {
         "row": "MA-929",
@@ -211,16 +211,8 @@
         "feature": "IS-06"
       },
       {
-        "row": "KB-17",
-        "feature": "ST-03"
-      },
-      {
         "row": "LO-54",
         "feature": "ST-03"
-      },
-      {
-        "row": "KB-17",
-        "feature": "ST-04"
       },
       {
         "row": "LP-236",
@@ -229,14 +221,6 @@
       {
         "row": "LP-267",
         "feature": "MO-02"
-      },
-      {
-        "row": "PH-60",
-        "feature": "MO-01"
-      },
-      {
-        "row": "PH-30",
-        "feature": "ST-32"
       },
       {
         "row": "AS-6402",
