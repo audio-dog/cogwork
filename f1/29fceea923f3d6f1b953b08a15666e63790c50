@@ -1,0 +1,41 @@
+docs/decisions/areas/workflows-app-control.json
+  s_c8d82926218d7d::t_2d3854f995bac8 32-67
+docs/decisions/audits/workflows-app-control-1-a.json
+  s_c8d82926218d7d::t_9166ed1af03d57 14-27,33-37,43-47,53-57,63-67,73-77,83-87,93-97,103-107,113-117,123-127,133-137,143-147,153-157,173-177,183-187,193-197,203-207,223-227,233-237,243-247,253-257,273-277,283-287,293-297,303-307,313-317,323-327,333-337,343-347,353-357,363-367,373-377
+docs/decisions/audits/workflows-app-control-1-b.json
+  s_c8d82926218d7d::t_805c616c2f0983 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158
+docs/decisions/rows/1523-features-automation-model-2.json
+  s_c8d82926218d7d::t_d58126c9a3bd2c 167-176,205-217,268-270,326-341,417-425
+docs/decisions/rows/workflows-app-control-1.json
+  s_c8d82926218d7d::t_12d47ffc391737 54-56,88,92,99,125,224
+docs/decisions/rows/workflows-app-control-2.json
+  s_c8d82926218d7d::t_e7d8000e39cea9 101,108,112,119,123,156,163,167,189,223,225,236,348
+docs/decisions/rows/workflows-app-control-3.json
+  s_c8d82926218d7d::t_324d0e97bcefb6 196,200,207,211,218,222,233,319,323,330,356,378
+docs/decisions/rows/workflows-app-control-4.json
+  s_c8d82926218d7d::t_b6e82606c5540c 11,84,88,95,99,110,139,143,150,293,304,308,337,341,348,352,359
+docs/decisions/rows/workflows-app-control-5.json
+  s_c8d82926218d7d::t_78faef7e7e439a 1-213
+docs/decisions/rows/workflows-app-control-6.json
+  s_c8d82926218d7d::t_24f4306d165287 1-277
+docs/decisions/rows/workflows-app-control-assumptions-1.json
+  s_c8d82926218d7d::t_59fcc69ca9fae7 7,40,62,128,139
+docs/decisions/rows/workflows-app-control-assumptions-2.json
+  s_c8d82926218d7d::t_896b40c2498deb 7-8,23-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f129fceea923f3d6f1b953b08a15666e63790c50",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
