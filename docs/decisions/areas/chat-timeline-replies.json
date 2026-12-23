@@ -303,6 +303,26 @@
       {
         "row": "MA-442",
         "reason": "It is about a fork, and TH-28 lists it. TL-2 works the same in a thread that is not a fork."
+      },
+      {
+        "row": "IN-05",
+        "reason": "Not TL-2: it is a measurement of the time to open a thread with no snapshot, and it asks for no change. It bears on no feature, and the area process-rules places it."
+      },
+      {
+        "row": "AS-7903",
+        "reason": "Not TL-2: it says that the build adds nothing. Its second half is about the removal of a conversation, which is TH-18 and AU-22."
+      },
+      {
+        "row": "MA-628",
+        "reason": "Not TL-5: it is about an image with an `https:` URL in a reply, which is CO-19. A web link shows only the GitHub icon or a globe (LP-250), and no image from the network."
+      },
+      {
+        "row": "MA-625",
+        "reason": "Not TL-2: it is about the version of Electron, and TL-3 lists it for the scroll component. TL-2 lists MA-626, the rule for each row of the timeline."
+      },
+      {
+        "row": "AS-5803",
+        "reason": "Not TL-1: AS-5602, which TL-1 lists, decides the same point and has the lower number. The row is for TC-03."
       }
     ],
     "toOthers": [
