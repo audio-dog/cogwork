@@ -1,0 +1,65 @@
+[
+  {
+    "id": "DI-16.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Find in PDF\" is open, and the focus is in its field. A person presses Escape. The focus is in the area of the pages.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L315"
+    ],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-16.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Find in PDF\" is open. A person clicks \"Close find\". The bar closes, and the focus is in the area of the pages.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L315"
+    ],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-16.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens \"Find in file\" and types nothing. The bar shows no count, and \"Previous match\" and \"Next match\" are disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L530"
+    ],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-16.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Find in PDF\" has the text \"invoice\", and the focus is in the area of the pages. A person presses `Mod+F`. The focus is in the field, and the text \"invoice\" is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L585"
+    ],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["GC-A1", "AS-4503"]
+  },
+  {
+    "id": "DI-16.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Preview & diff\" has only the row \"Diff: Toggle\", and no row of the page has the name \"Preview: Find on Page\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["SP-Q505", "AS-4503"]
+  }
+]

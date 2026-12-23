@@ -1,16 +1,5 @@
 [
   {
-    "id": "DI-09.32",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person rewound a thread of three turns to its second sent message, and sends \"Try a different way\". The timeline shows the first turn, \"Try a different way\" and its reply.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "DI-09",
-    "cites": ["GC-52", "HT-704"]
-  },
-  {
     "id": "DI-09.33",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -70,33 +59,33 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Run works in its thread. A person opens the thread and points at the first message, which the Trigger sent. \"Edit from here\" is disabled.",
+    "words": "A Run works in its thread. A person opens the thread, and opens the folded message that the Trigger sent. \"Edit from here\" under the message is disabled.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-09",
-    "cites": ["GC-51", "GC-A6"]
+    "cites": ["GC-51", "GC-A6", "LP-234"]
   },
   {
     "id": "DI-09.39",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Run works in its thread, and a person presses Stop in the thread. The row of the Run in Runs shows \"Stopped\", and \"Edit from here\" under the first message is enabled.",
+    "words": "A Run works in its thread. A person clicks \"Stop run\" in the Run banner of the thread, and opens the folded message that the Trigger sent. The row of the Run in Runs shows \"Stopped\", and \"Edit from here\" under the message is enabled.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-09",
-    "cites": ["GC-51", "WR-50"]
+    "cites": ["GC-51", "WR-50", "LP-234"]
   },
   {
     "id": "DI-09.40",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Run ended as done. A person opens its thread, clicks \"Edit from here\" under the first message, which the Trigger sent, and then \"Revert and keep changes\". The timeline shows no message, and the composer has the text of the first message.",
+    "words": "A Run ended as done. A person opens its thread and opens the folded message that the Trigger sent. The person clicks \"Edit from here\" under it, and then \"Revert and keep changes\". The timeline shows no message, and the composer has the text of the first message.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-09",
-    "cites": ["GC-51"]
+    "cites": ["GC-51", "LP-234"]
   },
   {
     "id": "DI-09.41",
@@ -110,89 +99,137 @@
     "cites": ["GC-51"]
   },
   {
+    "id": "DI-09.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread asked a question that does not block the turn, and the turn ended. The question continues to show above the composer. A person points at \"Edit from here\" under the sent message. The button is disabled, and its tooltip shows \"Answer the open request first\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["HM-26", "AS-4502"]
+  },
+  {
+    "id": "DI-09.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread on Cursor ended, and a dev server of the agent runs in the background. A person points at \"Edit from here\" under the sent message. The button is disabled, and its tooltip shows \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5303"
+    ],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["PO-04", "AS-4507"]
+  },
+  {
+    "id": "DI-09.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Local mode has a turn that ended. A person clicks \"Edit from here\" under its sent message. \"Revert files too\" is disabled, and the dialog shows \"Rewind chat to before this message. Your prompt and attachments return to the composer. “Revert files too” also undoes your own edits. Staged changes do not stay staged. Commits and pushes after this message stay. You cannot undo this.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["AS-4501", "GC-50", "GC-53"]
+  },
+  {
+    "id": "DI-09.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn has the sent message \"Add a test\" and the steer \"Use Vitest\", and it ended. A person points at \"Use Vitest\" in the timeline. The time and \"Copy message\" show under the message, and \"Edit from here\" does not show.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/session-logic.ts#L1200"
+    ],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["MA-Q7", "LP-230"]
+  },
+  {
     "id": "DI-10.1",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The last turn of a thread in a worktree folder changed one file in the Repository `api` and one file in the Repository `web`. A person clicks \"Edit from here\" under the last sent message, and then \"Revert files too\". The two files have their text from before that message.",
+    "words": "A Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The last turn of a thread in a worktree folder changed one file in `api` and one file in `web`. A person clicks \"Edit from here\" under the last sent message, and then \"Revert repositories too\". The two files have their text from before that message.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L44"
     ],
     "proof": "scenario",
     "feature": "DI-10",
-    "cites": ["GC-54", "MA-905", "LP-230"]
+    "cites": ["GC-54", "MA-905", "LP-230", "AS-4501"]
   },
   {
     "id": "DI-10.2",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The last turn of a thread changed a file in `api` and a file in `web`, and the Repository picker of the tab \"Diff\" shows `api`. A person clicks \"Edit from here\" under the last sent message, and then \"Revert files too\". The file in `web` has its text from before that message.",
+    "words": "A Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The last turn of a thread in a worktree folder changed a file in `api` and a file in `web`, and the Repository picker of the tab \"Diff\" shows `api`. A person clicks \"Edit from here\" under the last sent message, and then \"Revert repositories too\". The file in `web` has its text from before that message.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-10",
-    "cites": ["MA-905", "GC-54"]
+    "cites": ["MA-905", "GC-54", "AS-4501"]
   },
   {
     "id": "DI-10.3",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "In the second turn, the agent calls the Tool `thread-add-repository` with `web`, and the turn changes a file in `web`. A person clicks \"Edit from here\" under the second sent message, and then \"Revert files too\". A toast shows \"Some repositories were not rewound\" and \"web had no snapshot from before these turns, so it keeps the changes. Check the uncommitted changes there.\"",
+    "words": "A Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. A thread works in a worktree folder with only `api`. In the second turn, the agent calls the Tool `thread-add-repository` with `web`, and the turn changes a file in `web`. A person clicks \"Edit from here\" under the second sent message, and then \"Revert repositories too\". A toast shows \"Some repositories were not rewound\" and \"web had no snapshot from before these turns, so it keeps the changes. Check the uncommitted changes there.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/chatViewSend.ts#L253"
     ],
     "proof": "scenario",
     "feature": "DI-10",
-    "cites": ["GC-54", "GC-41"]
+    "cites": ["GC-54", "GC-41", "AS-4501"]
   },
   {
     "id": "DI-10.4",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "In the second turn, the agent calls the Tool `thread-add-repository` with `web`, and the turn changes a file in `api` and a file in `web`. A person clicks \"Edit from here\" under the second sent message, and then \"Revert files too\". The file in `api` has its text from before that message, and the file in `web` keeps the change.",
+    "words": "A Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. A thread works in a worktree folder with only `api`. In the second turn, the agent calls the Tool `thread-add-repository` with `web`, and the turn changes a file in `api` and a file in `web`. A person clicks \"Edit from here\" under the second sent message, and then \"Revert repositories too\". The file in `api` has its text from before that message, and the file in `web` keeps the change.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-10",
-    "cites": ["GC-54", "GC-41"]
+    "cites": ["GC-54", "GC-41", "AS-4501"]
   },
   {
     "id": "DI-10.5",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "In the second turn, the agent adds the Repositories `web` and `docs` to the thread. A person clicks \"Edit from here\" under the second sent message, and then \"Revert files too\". The toast \"Some repositories were not rewound\" shows \"web, docs had no snapshot from before these turns, so they keep the changes. Check the uncommitted changes there.\"",
+    "words": "A Project folder holds the Repositories `api`, `web` and `docs`, and it is not a Repository itself. A thread works in a worktree folder with only `api`. In the second turn, the agent adds `web` and `docs` with the Tool `thread-add-repository`. A person clicks \"Edit from here\" under the second sent message, and then \"Revert repositories too\". The toast \"Some repositories were not rewound\" shows \"web, docs had no snapshot from before these turns, so they keep the changes. Check the uncommitted changes there.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/chatViewSend.ts#L253"
     ],
     "proof": "scenario",
     "feature": "DI-10",
-    "cites": ["GC-54"]
+    "cites": ["GC-54", "AS-4501"]
   },
   {
     "id": "DI-10.6",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The last turn of a thread changed a file in `api` and a file in `web`. The Git index of the worktree of `web` is locked by a file `index.lock` in its Git directory. A person clicks \"Edit from here\" under the last sent message, and then \"Revert files too\". The file in `api` and the file in `web` keep the changes of the last turn.",
+    "words": "A Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The last turn of a thread in a worktree folder changed a file in `api` and a file in `web`. The Git index of the worktree of `web` is locked by a file `index.lock` in its Git directory. A person clicks \"Edit from here\" under the last sent message, and then \"Revert repositories too\". The file in `api` and the file in `web` keep the changes of the last turn.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-10",
-    "cites": ["GC-54"]
+    "cites": ["GC-54", "AS-4501"]
   },
   {
     "id": "DI-10.7",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Git index of the worktree of `web` is locked by a file `index.lock` in its Git directory. A person clicks \"Edit from here\" under the last sent message, which changed a file in `web`, and then \"Revert files too\". The alert at the top of the timeline shows \"Git's index is locked. Wait for other Git operations to finish, then try again.\"",
+    "words": "A Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The last turn of a thread in a worktree folder changed a file in `web`. The Git index of the worktree of `web` is locked by a file `index.lock` in its Git directory. A person clicks \"Edit from here\" under the last sent message, and then \"Revert repositories too\". The alert at the top of the timeline shows \"Git's index is locked. Wait for other Git operations to finish, then try again.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/vcs/VcsProcess.ts#L81"
     ],
     "proof": "scenario",
     "feature": "DI-10",
-    "cites": ["GC-54", "LP-265"]
+    "cites": ["GC-54", "LP-265", "AS-4501"]
   },
   {
     "id": "DI-10.8",
@@ -232,111 +269,29 @@
     "cites": ["MA-Q10"]
   },
   {
-    "id": "DI-11.1",
+    "id": "DI-10.11",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A turn changed `a.ts` with the edit tool of the Harness, and the right panel is closed. A person opens the row of the edit in the activity log and clicks \"Open diff\". The right panel opens on the tab \"Diff\", with the diff of `a.ts`.",
+    "words": "A Project folder is the Repository `shop`, and it holds the Repository `web`. The last turn of a thread in a worktree folder changed one file of `shop` and one file in `web`. A person clicks \"Edit from here\" under the last sent message, and then \"Revert files too\". The two files have their text from before that message.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L45"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadRepositories.ts#L112"
     ],
     "proof": "scenario",
-    "feature": "DI-11",
-    "cites": ["LP-214", "GC-A1"]
+    "feature": "DI-10",
+    "cites": ["GC-54", "MA-905", "AS-4501"]
   },
   {
-    "id": "DI-11.2",
+    "id": "DI-10.12",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The right panel shows the tab \"Files\". A person clicks \"Open diff\" in the row of an edit. The right panel shows the tab \"Diff\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "DI-11",
-    "cites": ["LP-214"]
-  },
-  {
-    "id": "DI-11.3",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A turn changed `a.ts` with one edit and `b.ts` with a second edit. A person clicks \"Open diff\" in the row of the first edit. The tab \"Diff\" shows the change of `a.ts`, and it does not show `b.ts`.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "DI-11",
-    "cites": ["EF-1", "LP-214"]
-  },
-  {
-    "id": "DI-11.4",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person clicks \"Open diff\" in the row of an edit. The source picker of the tab \"Diff\" shows \"Tool call\".",
+    "words": "The Repository of a thread in a worktree folder has the submodule `lib`. The disk refused each write to the Git directory of `lib` before and during the first turn, which changed `lib/a.ts`. The disk permits the writes again. A person clicks \"Edit from here\" under the sent message, and then \"Revert files too\". `lib/a.ts` keeps the change.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L700"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/vcs/GitVcsDriver.ts#L2635"
     ],
     "proof": "scenario",
-    "feature": "DI-11",
-    "cites": ["LP-214", "GC-A1"]
-  },
-  {
-    "id": "DI-11.5",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A turn changed the file `notes.txt` with the shell command `printf 'x' >> notes.txt` and with no edit tool. A person opens the row of the command in the activity log. The row shows the command and its output, and it has no button \"Open diff\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "DI-11",
-    "cites": ["MA-410"]
-  },
-  {
-    "id": "DI-11.6",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "On Cursor, a turn wrote the file `new.txt` with the write tool, which gives the text of the file and no diff. A person clicks \"Open diff\" in the row of the write. The tab \"Diff\" shows \"The provider recorded file content without a diff.\" and the text of the file.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1910"
-    ],
-    "proof": "scenario",
-    "feature": "DI-11",
-    "cites": ["EF-1"]
-  },
-  {
-    "id": "DI-11.7",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A thread with no Project has a turn that changed a file with the edit tool. A person opens the row of the edit in the activity log. The row shows the path of the file and the counts of lines, and it has no button \"Open diff\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "DI-11",
-    "cites": ["AS-4504", "AS-304", "GC-41"]
-  },
-  {
-    "id": "DI-12.1",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A turn added 12 lines to `a.ts` and removed 3 lines from it with one edit. A person opens the row of the edit in the activity log. The row shows \"+12\" and \"-3\", and the counts have the accessible name \"12 additions, 3 deletions\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "DI-12",
-    "cites": ["LP-214"]
-  },
-  {
-    "id": "DI-12.2",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A turn added 12 lines and removed 3 lines in two files. A person opens the tab \"Diff\" and selects the source \"Latest turn\". The toolbar shows \"+12\" and \"-3\".",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L46",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1713"
-    ],
-    "proof": "scenario",
-    "feature": "DI-12",
-    "cites": ["GC-43"]
+    "feature": "DI-10",
+    "cites": ["MA-Q10"]
   }
 ]
