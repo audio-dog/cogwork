@@ -1,0 +1,358 @@
+[
+  {
+    "id": "MO-11a.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.cogwork/settings.jsonc` of the Project \"docs-site\" has the key `sourceControl.writerModel`. A person selects \"docs-site\" on the page Source control & issues and opens \"Advanced\". The row \"Source control writer model\" shows \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-115", "SP-SC-72"]
+  },
+  {
+    "id": "MO-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No model of the account \"Claude\" is a favourite. A person clicks \"Add Sonnet 5.5 to favorites\" on the page Harnesses. The row \"Sonnet 5.5\" is the first of the list, below the group label \"Favorites\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-157", "SP-HA-153", "SP-HA-152"]
+  },
+  {
+    "id": "MO-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the star of a model that is not a favourite, on the page Harnesses. The star is an outline, and the tooltip is \"Add to favorites\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-157"]
+  },
+  {
+    "id": "MO-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Sonnet 5.5\" is a favourite. A person moves the pointer to its star on the page Harnesses. The star is filled and has the warning colour, its accessible name is \"Remove Sonnet 5.5 from favorites\", and the tooltip is \"Remove from favorites\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-158"]
+  },
+  {
+    "id": "MO-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Sonnet 5.5\" is the only favourite of the account \"Claude\". A person clicks \"Remove Sonnet 5.5 from favorites\". The row goes back below \"Opus 5\", and the list has no label \"Favorites\" and no label \"All\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-158", "SP-HA-153"]
+  },
+  {
+    "id": "MO-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has 3 models, and one is a favourite. The count line shows \"3 models · 1 favorite\". A person makes a second model a favourite, and the count line shows \"3 models · 2 favorites\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-149"]
+  },
+  {
+    "id": "MO-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Haiku 5\" is the only favourite of the account \"Claude\", which has 3 models. A person hides \"Haiku 5\". The row is in the group \"Hidden from picker\", and the count line shows \"3 models · 1 hidden\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-149", "SP-HA-152"]
+  },
+  {
+    "id": "MO-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Haiku 5\" is hidden and is not a favourite. A person clicks \"Add Haiku 5 to favorites\". The star is filled, and the row stays in the group \"Hidden from picker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-152", "SP-HA-157"]
+  },
+  {
+    "id": "MO-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" has the custom model \"my-model\". A person clicks \"Add my-model to favorites\". The row \"my-model\" is in the group \"Favorites\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-312"]
+  },
+  {
+    "id": "MO-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Haiku 5\" of the account \"Claude\" is a favourite. A person opens the model picker of the composer and the tab \"Claude\". \"Haiku 5\" is the first model of the list, and \"Opus 5\" and \"Sonnet 5.5\" are below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-263"]
+  },
+  {
+    "id": "MO-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes \"GPT-5.6\" a favourite and then \"Opus 5\". The person clicks \"Favorites\" in the rail of the model picker of the composer. The list shows \"Opus 5\" and then \"GPT-5.6\", and no other model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-12", "SP-MP-19", "LP-284"]
+  },
+  {
+    "id": "MO-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the model picker has the text \"gpt\". A person clicks \"Favorites\" in the rail. The search field is empty, and the list shows the favourite models.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-12"]
+  },
+  {
+    "id": "MO-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No model is a favourite. A person clicks \"Favorites\" in the rail of the model picker. The list shows \"No favorites yet\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-21"]
+  },
+  {
+    "id": "MO-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread uses \"Opus 5\", and \"Sonnet 5.5\" is not a favourite. A person opens the model picker and moves the pointer to the row \"Sonnet 5.5\". An outline star shows in the row with the tooltip \"Add to favorites\", and the rows with no pointer and no highlight that are not favourites show no star.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-20"]
+  },
+  {
+    "id": "MO-12.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread uses \"Opus 5\". A person clicks the star \"Add to favorites\" in the row \"Sonnet 5.5\" of the model picker. The star is filled and is in view with no pointer on the row, the picker stays open, and the model of the thread is \"Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-20", "SP-MP-56"]
+  },
+  {
+    "id": "MO-12.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Opus 5\" and \"GPT-5.6\" are favourites, and the tab \"Favorites\" of the model picker is open. A person clicks \"Remove from favorites\" in the row \"Opus 5\". The row leaves the list at once, and the picker stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-56"]
+  },
+  {
+    "id": "MO-12.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Opus 5\" is the only favourite, and the tab \"Favorites\" of the model picker is open. A person clicks \"Remove from favorites\" in its row. The list shows \"No favorites yet\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-56"]
+  },
+  {
+    "id": "MO-12.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes \"Sonnet 5.5\" a favourite in the model picker of the composer, and opens the account \"Claude\" on the page Harnesses. The row \"Sonnet 5.5\" is in the group \"Favorites\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-300", "SP-MP-34"]
+  },
+  {
+    "id": "MO-12.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes \"Sonnet 5.5\" a favourite in the model picker of the composer, and opens the model picker of the row \"Model\" on the page Threads. The tab \"Favorites\" has \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-34"]
+  },
+  {
+    "id": "MO-12.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hid the favourite \"Haiku 5\". The person clicks \"Favorites\" in the rail of the model picker of the composer. The list does not have \"Haiku 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-263"]
+  },
+  {
+    "id": "MO-12.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have the model \"Opus 5\". A person makes it a favourite in the account \"Claude · Work\". In the account \"Claude\", the star of \"Opus 5\" is an outline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-320"]
+  },
+  {
+    "id": "MO-12.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes \"Sonnet 5.5\" of the account \"Claude · Work\" a favourite. The machine Settings file holds the favourite with the id of the account and the model, and the file of no Project holds it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-320", "SP-HA-300"]
+  },
+  {
+    "id": "MO-12.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes \"Sonnet 5.5\" a favourite and starts the app again. The tab \"Favorites\" of the model picker has \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-300"]
+  },
+  {
+    "id": "MO-12.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Sonnet 5.5\" of the account \"Claude\" is a favourite. A person clicks \"Reset Claude account settings to default\" and then \"Reset\". \"Sonnet 5.5\" is in the group \"Favorites\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-60"]
+  },
+  {
+    "id": "MO-12.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Opus 5\" of the account \"Claude · Work\" is the only favourite, and a person deletes the account. The tab \"Favorites\" of the model picker shows \"No favorites yet\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["AS-4008"]
+  },
+  {
+    "id": "MO-14.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the auto mode of Claude off, and the open thread of the Project uses Claude. A person opens the Permissions of the composer and moves the pointer to \"Auto\". \"Auto\" is disabled, and a tooltip shows \"This project's Claude settings turn auto mode off.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["SP-15", "HI-01", "LP-126", "LP-285"]
+  },
+  {
+    "id": "MO-14.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the auto mode of Claude off, and the open thread of the Project uses Claude. A person opens the Permissions of the composer. \"Supervised\", \"Auto-accept edits\" and \"Full access\" are not disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["SP-15"]
+  },
+  {
+    "id": "MO-14.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the auto mode of Claude off, and the open thread of the Project uses Claude in \"Supervised\". A person clicks \"Auto\" in the Permissions of the composer. The mode of the thread is \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["HI-01", "SP-15"]
+  },
+  {
+    "id": "MO-14.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the bypass mode of Claude off, and the open thread of the Project uses Claude. A person opens the Permissions of the composer and moves the pointer to \"Full access\". \"Full access\" is disabled, and a tooltip shows \"This project's Claude settings turn Full access off.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["SP-15", "AS-4003"]
+  },
+  {
+    "id": "MO-14.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the bypass mode of Claude off, and the default of the row \"Permissions\" is \"Full access\". A person selects the Project and a model of Claude on the home screen. Before the person sends a message, the composer shows the Permission mode \"Auto\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["HI-01", "SP-TH-83", "AS-4003"]
+  },
+  {
+    "id": "MO-14.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the bypass mode of Claude off, and the default of the row \"Permissions\" is \"Full access\". A person sends the first message of a thread of the Project, and Claude asks to run a command. The turn starts with the Claude mode `auto`, and an approval request shows in the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["SP-15", "SP-TH-83", "HI-01"]
+  },
+  {
+    "id": "MO-14.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the bypass mode of Claude off, and a thread of the Project in \"Full access\" runs a turn on Claude. The timeline shows the notice \"Running with approval checks: this project's Claude settings turn Full access off. Switch this thread to Supervised or Auto-accept edits, or change the setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["SP-15", "SP-TH-83", "AS-4003"]
+  }
+]

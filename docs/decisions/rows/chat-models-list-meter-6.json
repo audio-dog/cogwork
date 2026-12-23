@@ -1,0 +1,48 @@
+[
+  {
+    "id": "MO-16.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types the name of an older model in the search field of the model picker. The list shows the model, and it has no row \"Show more\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L741"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": []
+  },
+  {
+    "id": "MO-16.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hid an older model on the page Harnesses. The person clicks \"Show more\" in the model picker. The list does not have the model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["SP-MP-62"]
+  },
+  {
+    "id": "MO-16.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness gives a model that the Harness catalog marks as older. A person opens the model picker of the row \"Model\" on the page Threads of Settings and the tab of the Harness. The last row of the list is \"Show more\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["SP-MP-40"]
+  },
+  {
+    "id": "MO-16.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person added a custom model. A person opens the model picker and the tab of its Harness. The row of the custom model shows above \"Show more\", and it has no badge \"New\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["AS-4001"]
+  }
+]
