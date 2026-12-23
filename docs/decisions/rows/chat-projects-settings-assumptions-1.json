@@ -188,16 +188,5 @@
     "proof": "module-test",
     "state": "open",
     "cites": ["SP-TH-9"]
-  },
-  {
-    "id": "AS-3818",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "SP-HA-324 says that a thread whose model is of an account that is off shows the state of SP-MP-32, and no row says where the thread shows it or what a send does. A banner above the composer shows \"{account} is turned off.\" The model button keeps its model, and the button \"Submit message\" is disabled until the person selects a model of an account that is on, or turns the account on. A turn that works continues to its end. For an account that is off for one Project, this applies only to the threads of that Project. The other choice: the person can send, and the thread shows an error with no turn, as in t3code.",
-    "reason": "HI-01: a send never fails for a thing that the Harness cannot do now, and the composer shows it before the send. PS-04 has the same form for an account that was removed. The words are those of SP-TH-91.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
   }
 ]

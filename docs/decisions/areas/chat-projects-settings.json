@@ -43,10 +43,6 @@
         "reason": "PJ-06 has it: the button \"Archive\" of a Project."
       },
       {
-        "row": "SP-PR-27",
-        "reason": "It is a control of the prototype and not a part of the product."
-      },
-      {
         "row": "SP-KB-2",
         "reason": "Not PJ-10: it is the sentence of SP-FR-67 on the page Keybindings, which ST-03 builds."
       },
@@ -93,6 +89,22 @@
       {
         "row": "AS-7015",
         "reason": "Not PJ-13: AS-3804 decides what a Workflow shows when its list of Projects is empty."
+      },
+      {
+        "row": "SP-FR-185",
+        "reason": "Not PJ-10: it is a part of the Setting definition, which ST-32 makes and lists."
+      },
+      {
+        "row": "SP-FR-186",
+        "reason": "Not PJ-10: it is a part of the Setting definition, which ST-32 makes and lists."
+      },
+      {
+        "row": "SP-FR-188",
+        "reason": "Not PJ-10: it is a part of the Setting definition, which ST-32 makes and lists."
+      },
+      {
+        "row": "SP-PR-212",
+        "reason": "Not PJ-10: it is about the import menu and the rows of the Project file, which PJ-09 builds and lists."
       }
     ],
     "toOthers": [
@@ -134,10 +146,6 @@
       },
       {
         "row": "SP-FR-187",
-        "feature": "ST-01"
-      },
-      {
-        "row": "SP-FR-187",
         "feature": "ST-31"
       },
       {
@@ -154,10 +162,6 @@
       },
       {
         "row": "SP-FR-168",
-        "feature": "ST-01"
-      },
-      {
-        "row": "SP-FR-172",
         "feature": "ST-01"
       },
       {
@@ -218,35 +222,11 @@
       },
       {
         "row": "SP-FR-183",
-        "feature": "ST-01"
-      },
-      {
-        "row": "SP-FR-183",
         "feature": "ST-31"
       },
       {
         "row": "SP-FR-184",
-        "feature": "ST-01"
-      },
-      {
-        "row": "SP-FR-184",
         "feature": "ST-31"
-      },
-      {
-        "row": "SP-FR-185",
-        "feature": "ST-01"
-      },
-      {
-        "row": "SP-FR-186",
-        "feature": "ST-01"
-      },
-      {
-        "row": "SP-FR-188",
-        "feature": "ST-01"
-      },
-      {
-        "row": "SP-FR-189",
-        "feature": "ST-01"
       },
       {
         "row": "SP-FR-190",
@@ -310,10 +290,6 @@
       },
       {
         "row": "SP-PR-267",
-        "feature": "PJ-08"
-      },
-      {
-        "row": "SP-PR-267",
         "feature": "PJ-09"
       },
       {
@@ -330,10 +306,6 @@
       },
       {
         "row": "SP-PR-269",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-270",
         "feature": "GI-10"
       },
       {
@@ -370,10 +342,6 @@
       },
       {
         "row": "SP-PR-275",
-        "feature": "ST-01"
-      },
-      {
-        "row": "SP-PR-275",
         "feature": "PJ-05"
       },
       {
@@ -395,14 +363,6 @@
       {
         "row": "SP-PR-278",
         "feature": "PJ-07"
-      },
-      {
-        "row": "SP-PR-278",
-        "feature": "PJ-08"
-      },
-      {
-        "row": "SP-PR-278",
-        "feature": "PJ-09"
       },
       {
         "row": "SP-PR-278",
@@ -467,14 +427,6 @@
       {
         "row": "SP-PR-211",
         "feature": "PJ-08"
-      },
-      {
-        "row": "SP-PR-212",
-        "feature": "PJ-08"
-      },
-      {
-        "row": "SP-PR-212",
-        "feature": "PJ-09"
       },
       {
         "row": "SP-PR-213",
@@ -610,10 +562,6 @@
       },
       {
         "row": "LO-34",
-        "feature": "PJ-08"
-      },
-      {
-        "row": "SP-PR-228",
         "feature": "PJ-08"
       }
     ]

@@ -206,7 +206,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-10",
-    "cites": ["AS-3216", "AS-3707"]
+    "cites": ["AS-3216"]
   },
   {
     "id": "PJ-10.104",
@@ -257,32 +257,32 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread of \"docs-site\" uses a model of Codex, and \"Enable Codex\" is off for \"docs-site\" only. A person opens the thread. A banner above the composer shows \"Codex is turned off.\"",
+    "words": "A thread of \"docs-site\" uses a model of Codex, and \"Enable Codex\" is off for \"docs-site\" only. A person opens the thread. A banner shows \"Codex is turned off\", \"Pick a model to continue.\" and the button \"Pick a model\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-11",
-    "cites": ["SP-HA-324", "AS-3818"]
+    "cites": ["SP-HA-324", "AS-3525"]
   },
   {
     "id": "PJ-11.25",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The banner \"Codex is turned off.\" shows in a thread of \"docs-site\". A person types a message. The button \"Submit message\" is disabled.",
+    "words": "The banner \"Codex is turned off\" shows in a thread of \"docs-site\". A person types a message. The send button is disabled.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-11",
-    "cites": ["AS-3818"]
+    "cites": ["AS-3525"]
   },
   {
     "id": "PJ-11.26",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The banner \"Codex is turned off.\" shows in a thread of \"docs-site\". A person selects a model of Claude in the model picker of the composer and sends a message. The banner goes, and Claude gets the message.",
+    "words": "The banner \"Codex is turned off\" shows in a thread of \"docs-site\". A person clicks \"Pick a model\", selects a model of Claude in the model picker of the composer and sends a message. The banner goes, and Claude gets the message.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-11",
-    "cites": ["AS-3818"]
+    "cites": ["AS-3525"]
   }
 ]
