@@ -1,0 +1,13 @@
+[
+  {
+    "id": "AS-7601",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "CS-02, MA-304 and MV-09 delete the old package of a Harness (`claude-code`, `codex-cli`, `cursor-acp`) in the build ticket of its new adapter, and the Runs of `main` are the only user of the old packages today. No row says how a Run starts that Harness after that ticket and before the build of the Runs on the new Harness layer (AU-05). The same ticket makes the Runs of `main` start that Harness through the new adapter, so a Run on each Harness works after each merge. The other choice: the old package, its patches and its fake stay until the build of AU-05 removes their last user, and one Harness has two packages until then.",
+    "reason": "CS-32: the build ticket that replaces a system deletes all that goes with it in the same change. CS-02: the old package goes when its Harness moves, and a Harness moved when no code starts it through the old package. Read in source: only `apps/cli/src/rpc.ts` imports the three packages, for the list `harnessRunners` of the Runs.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  }
+]
