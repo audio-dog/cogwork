@@ -17,7 +17,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The update of Codex from 0.178.0 to 0.180.0 works, and the page \"Harnesses\" is open. The status line of the row \"Codex\" in the list starts with \"Updating · \".",
+    "words": "The page \"Harnesses\" is open, and Codex has a newer version, 0.180.0. A person clicks \"Install v0.180.0\" in the popover of the row \"Codex\", and the update works. The status line of the row \"Codex\" in the list starts with \"Updating · \".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-07",
@@ -28,7 +28,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The update of Codex from 0.178.0 to 0.180.0 works, and the popover of the row \"Codex\" is open. The update ends. The row \"Codex\" shows \"v0.180.0\", and it has no version icon and no popover.",
+    "words": "A person clicked \"Install v0.180.0\" in the popover of the row \"Codex\", and the popover is open. The update ends with no failure. The row \"Codex\" shows \"v0.180.0\", and it has no version icon and no popover.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-07",
@@ -39,7 +39,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The account \"Codex\" is selected on the page \"Harnesses\", and its update from 0.178.0 to 0.180.0 works. The update ends. The heading of the editor shows \"v0.180.0\" with no version icon, and the row \"Status\" has no update button.",
+    "words": "The account \"Codex\" is selected on the page \"Harnesses\", and a person clicked \"Install v0.180.0\" in the row \"Status\" of its editor. The update ends with no failure. The heading of the editor shows \"v0.180.0\" with no version icon, and the row \"Status\" has no update button.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-07",
@@ -208,7 +208,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-07",
-    "cites": ["SP-HA-14", "SP-HA-286"]
+    "cites": ["SP-HA-14", "SP-HA-286", "SP-Q414"]
   },
   {
     "id": "PS-07.20",

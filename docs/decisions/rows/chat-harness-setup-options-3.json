@@ -37,7 +37,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selected \"Claude\" in the dialog \"Add account\" and opens the step \"Config\". The step shows the rows \"Binary path\", \"Auto-compact after\", \"Compact idle threads\" and \"Launch arguments\".",
+    "words": "A person selected \"Claude\" in the dialog \"Add account\" and opens the step \"Config\". The step shows the rows \"Binary path\", \"Auto-compact after\", \"Compact idle threads\" and \"Launch arguments\", and it has no row \"CLAUDE_CONFIG_DIR path\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-10a",
@@ -158,7 +158,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person types \"tokens\" in the search of Settings. The result \"Compact idle threads\" shows with the path \"Harnesses › Advanced\".",
+    "words": "A person types \"cache\" in the search of Settings. The result \"Compact idle threads\" shows with the path \"Harnesses › Advanced\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-10a",
@@ -180,21 +180,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `~/.cursor/mcp.json` of the instance has the MCP server \"docs\". The agent of a Cursor thread in Full access calls the tool \"search\" of this server. The timeline shows the call with the name \"docs\" and its result.",
+    "words": "The file `~/.cursor/mcp.json` of the instance has the MCP server \"docs\". The agent of a Cursor thread in Full access calls the tool \"search\" of this server. The setting sources that the fake Harness gets have `user` and `plugins`, and the timeline shows the call with the name \"docs\" and its result.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
     ],
-    "proof": "scenario",
-    "feature": "PS-12",
-    "cites": ["SP-05", "SP-TO-127"]
-  },
-  {
-    "id": "PS-12.2",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The file `~/.cursor/mcp.json` of the instance has the MCP server \"docs\". A person sends a message in a Cursor thread in Full access. The setting sources that the fake Harness gets have `user` and `plugins`.",
-    "sources": [],
     "proof": "scenario",
     "feature": "PS-12",
     "cites": ["SP-05", "SP-TO-127"]
@@ -294,21 +283,21 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The home screen is open. A person opens the model picker of the composer. The button \"Add account\" with a plus icon shows at the end of the column of the Harnesses, below the last Harness.",
+    "words": "The machine has the accounts \"Claude\", \"Claude · Work\", \"Codex\" and \"Cursor\", and the home screen is open. A person opens the model picker of the composer. The button \"Add account\" with a plus icon shows at the end of the rail, below the button \"Cursor\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerSidebar.tsx#L250-L281"
     ],
     "proof": "scenario",
     "feature": "PS-13",
-    "cites": ["HA-01", "LP-284"]
+    "cites": ["HA-01", "LP-284", "AS-3901"]
   },
   {
     "id": "PS-13.2",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The model picker of the composer is open. A person moves the pointer to the plus button below the Harnesses. A tooltip shows \"Add account\".",
+    "words": "The model picker of the composer is open. A person moves the pointer to the plus button at the end of the rail. A tooltip shows \"Add account\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerSidebar.tsx#L250-L281"
     ],
@@ -321,7 +310,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The model picker of the composer on the home screen is open. A person clicks \"Add account\" below the Harnesses. The model picker closes, and the dialog \"Add account\" opens over the home screen.",
+    "words": "The model picker of the composer on the home screen is open. A person clicks \"Add account\" at the end of the rail. The model picker closes, and the dialog \"Add account\" opens over the home screen.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ProviderModelPicker.tsx#L328-L334"
@@ -335,7 +324,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A chat thread is open, and the model picker of its composer is open. A person clicks \"Add account\" below the Harnesses. The model picker closes, and the dialog \"Add account\" opens over the thread.",
+    "words": "A chat thread is open, and the model picker of its composer is open. A person clicks \"Add account\" at the end of the rail. The model picker closes, and the dialog \"Add account\" opens over the thread.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ProviderModelPicker.tsx#L328-L334"

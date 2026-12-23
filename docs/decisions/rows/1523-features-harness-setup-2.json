@@ -54,11 +54,10 @@
       "packages/client-runtime/src/state/contextWindow.ts",
       "packages/shared/src/claudeCompaction.ts",
       "apps/web/src/components/ChatView.tsx",
-      "apps/web/src/components/chat/ComposerPrimaryActions.tsx"
+      "apps/web/src/components/chat/ComposerPrimaryActions.tsx",
+      "apps/web/src/components/chat/useComposerSend.ts"
     ],
     "bears": [
-      "HI-55",
-      "HE-14",
       "SP-HA-199",
       "SP-HA-209",
       "SP-HA-210",
@@ -82,7 +81,8 @@
       "LP-288",
       "SL-14",
       "PO-23",
-      "AS-3606"
+      "AS-3606",
+      "AS-5904"
     ]
   },
   {
@@ -137,7 +137,23 @@
       "packages/provider-cursor/src/server/workspaceMcpServers.ts",
       "packages/provider-cursor/src/server/CursorAgentSdk.ts"
     ],
-    "bears": ["DA-09", "SP-05", "AM-14", "CD-02", "SK-09", "SK-10", "CP-03", "PO-52", "MA-1134", "SP-TO-127"]
+    "bears": [
+      "DA-09",
+      "SP-05",
+      "AM-14",
+      "CD-02",
+      "SK-09",
+      "SK-10",
+      "CP-03",
+      "PO-52",
+      "MA-1134",
+      "SP-TO-127",
+      "AS-6505",
+      "CU-04",
+      "MA-1005",
+      "MA-1006",
+      "LP-255"
+    ]
   },
   {
     "id": "PS-13",
@@ -160,7 +176,7 @@
       "apps/web/src/components/chat/ChatComposer.tsx",
       "apps/web/src/components/settings/AddProviderInstanceDialog.tsx"
     ],
-    "bears": ["HA-01", "SP-HA-12", "SP-HA-271", "LP-284"]
+    "bears": ["HA-01", "SP-HA-12", "SP-HA-271", "LP-284", "AS-3901", "SP-HA-183"]
   },
   {
     "id": "PS-14",
@@ -207,7 +223,8 @@
       "AS-3602",
       "AS-3605",
       "MA-748",
-      "SP-HA-44"
+      "SP-HA-44",
+      "SP-Q414"
     ]
   },
   {
