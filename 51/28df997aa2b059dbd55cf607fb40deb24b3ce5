@@ -1,0 +1,53 @@
+docs/decisions/areas/chat-settings-keybindings-app.json
+  s_c8d82926218d7d::t_040f1185f69ca7 87-99,227-231
+docs/decisions/audits/chat-settings-keybindings-app-1-a.json
+  s_c8d82926218d7d::t_0867ebe269bbbc 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258,264-268,274-278,284-288,294-298
+docs/decisions/audits/chat-settings-keybindings-app-1-b.json
+  s_c8d82926218d7d::t_6a9d9995bbf6c3 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,264-268,274-278,284-288,294-298,304-308,314-318
+docs/decisions/rows/1523-features-keybindings-1.json
+  s_c8d82926218d7d::t_e0b8e3b6b73e8f 24-25,262-281
+docs/decisions/rows/1523-features-settings-frame-1.json
+  s_c8d82926218d7d::t_489ad16972d855 434,488,506
+docs/decisions/rows/1523-features-settings-frame-2.json
+  s_c8d82926218d7d::t_4824b7588dff96 53-57,118-119
+docs/decisions/rows/1523-features-settings-general-1.json
+  s_c8d82926218d7d::t_fa27497b9323eb 171-179
+docs/decisions/rows/chat-settings-keybindings-app-1.json
+  s_c8d82926218d7d::t_747f150587a0ad 231
+docs/decisions/rows/chat-settings-keybindings-app-10.json
+  s_c8d82926218d7d::t_878203f059d5b0 357-422
+docs/decisions/rows/chat-settings-keybindings-app-11.json
+  s_c8d82926218d7d::t_ba3fb3fea61ed5 1-332
+docs/decisions/rows/chat-settings-keybindings-app-2.json
+  s_c8d82926218d7d::t_a5dc166c758ff6 29,33,260
+docs/decisions/rows/chat-settings-keybindings-app-5.json
+  s_c8d82926218d7d::t_b500ff74952413 249,253,348,359
+docs/decisions/rows/chat-settings-keybindings-app-6.json
+  s_c8d82926218d7d::t_a8f28886cdd0e9 143,264,275,297,304,308,315
+docs/decisions/rows/chat-settings-keybindings-app-7.json
+  s_c8d82926218d7d::t_9795eeef051727 396,407,418,429,440
+docs/decisions/rows/chat-settings-keybindings-app-8.json
+  s_c8d82926218d7d::t_4a80ba0fa4fb9c 11,141,145,167,178,244,275,279,297,301,347,353,366,386,390
+docs/decisions/rows/chat-settings-keybindings-app-9.json
+  s_c8d82926218d7d::t_c1fb3bce3ec9b9 124,168,181
+docs/decisions/rows/chat-settings-keybindings-app-assumptions-1.json
+  s_c8d82926218d7d::t_3c37a5bbcff40f 51,106-107,111,130-131,134-135,142-143,147
+docs/decisions/rows/chat-settings-keybindings-app-assumptions-2.json
+  s_c8d82926218d7d::t_7f613223860ae0 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5128df997aa2b059dbd55cf607fb40deb24b3ce5",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
