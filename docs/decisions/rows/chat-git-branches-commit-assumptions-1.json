@@ -15,8 +15,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "PF-18 says that a command gets the environment variables of t3code with the prefix `COGWORK_`. The fixture of SP-PR-172 uses `COGWORK_WORKTREE_PATH`, `COGWORK_BRANCH` and `COGWORK_BASE_REF`, and t3code has no variable with such a name. The names are those of t3code with the prefix: `COGWORK_PROJECT_ROOT`, `COGWORK_WORKTREE_ROOT`, `COGWORK_WORKTREE_PROJECT_PATH`, `COGWORK_WORKTREE_BRANCH`, `COGWORK_WORKTREE_BASE` and `COGWORK_WORKTREE_REPOSITORIES`. The commands of the fixture are only an example. The other choice: the three names of the fixture, with new names for the other values.",
-    "reason": "PF-18 is the rule, and SP-PR-172 is a fixture that names PF-18 as its source. `docs/user/multi-repo-projects.md` of t3code has the six variables.",
+    "words": "PF-18 says that a command gets the environment variables of t3code with the prefix `COGWORK_`. The fixture of SP-PR-172 uses `COGWORK_WORKTREE_PATH`, `COGWORK_BRANCH` and `COGWORK_BASE_REF` in the custom worktree commands, and t3code gives no variable with such a name to these commands. A custom worktree command gets the names of t3code with the prefix: `COGWORK_PROJECT_ROOT`, `COGWORK_WORKTREE_ROOT`, `COGWORK_WORKTREE_PROJECT_PATH`, `COGWORK_WORKTREE_BRANCH`, `COGWORK_WORKTREE_BASE` and `COGWORK_WORKTREE_REPOSITORIES`. It does not get `COGWORK_WORKTREE_PATH`. An action gets `COGWORK_PROJECT_ROOT`, and in a worktree folder also `COGWORK_WORKTREE_PATH`, as in t3code. The commands of the fixture are only an example. The other choice: the three names of the fixture, with new names for the other values.",
+    "reason": "PF-18 is the rule, and SP-PR-172 is a fixture that names PF-18 as its source. `docs/user/multi-repo-projects.md` of t3code has the six variables of a custom worktree command, and `packages/shared/src/projectScripts.ts` has the two variables of an action.",
     "sources": [],
     "proof": "scenario",
     "state": "open"

@@ -47,7 +47,8 @@
       "SP-07",
       "SP-PR-217",
       "GC-A4",
-      "SP-PR-272"
+      "SP-PR-272",
+      "AS-5004"
     ]
   },
   {
@@ -228,7 +229,7 @@
       "apps/server/src/git/GitManager.ts",
       "apps/server/src/vcs/GitVcsDriverCore.ts"
     ],
-    "bears": ["GC-60", "GC-A1", "GC-18", "AS-4801", "GC-02", "AS-4603", "MA-905", "AS-4605"]
+    "bears": ["GC-60", "GC-A1", "GC-18", "AS-4801", "GC-02", "AS-4603", "MA-905", "AS-4605", "AS-5004"]
   },
   {
     "id": "GI-18",

@@ -329,7 +329,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The approved create command writes its environment to a file. A person starts a thread in \"New worktree\". The file has `COGWORK_PROJECT_ROOT`, `COGWORK_WORKTREE_ROOT`, `COGWORK_WORKTREE_PROJECT_PATH`, `COGWORK_WORKTREE_BRANCH`, `COGWORK_WORKTREE_BASE` and `COGWORK_WORKTREE_REPOSITORIES`.",
+    "words": "The approved create command writes its environment to a file. A person starts a thread in \"New worktree\". The file has `COGWORK_PROJECT_ROOT`, `COGWORK_WORKTREE_ROOT`, `COGWORK_WORKTREE_PROJECT_PATH`, `COGWORK_WORKTREE_BRANCH`, `COGWORK_WORKTREE_BASE` and `COGWORK_WORKTREE_REPOSITORIES`, and it does not have `COGWORK_WORKTREE_PATH`.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-10",
