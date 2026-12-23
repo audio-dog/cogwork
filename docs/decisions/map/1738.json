@@ -1,0 +1,119 @@
+[
+  {
+    "ticket": 1738,
+    "read": "172923ec",
+    "statements": 32,
+    "items": [
+      {
+        "words": "The value has the type of its definition, with no cast.",
+        "rows": [
+          "MA-1116"
+        ]
+      },
+      {
+        "words": "The watch of the prototype writes a debug log when `fs.watch` fails, and then it is silent. The buil",
+        "rows": [
+          "MA-1117"
+        ]
+      },
+      {
+        "words": "`jsonc-parser` has a UMD entry as its default. A bundle for Node needs the `module` entry.",
+        "rows": [
+          "MA-1118"
+        ]
+      },
+      {
+        "words": "The family and the field of a key with an identity have no dot. A table check fails when one has a d",
+        "rows": [
+          "MA-1119"
+        ]
+      },
+      {
+        "words": "The daemon writes the schemas to `cache/schemas/`. A new Settings file gets a `$schema` key with a p",
+        "rows": [
+          "MA-1120"
+        ]
+      },
+      {
+        "words": "A symbolic link. A person can keep `settings.jsonc` in another folder and put a link in its place. T",
+        "rows": [
+          "MA-1121"
+        ]
+      },
+      {
+        "words": "A file that does not exist is not a fault: the defaults apply, and the daemon removes the copy. A fi",
+        "rows": [
+          "MA-1122",
+          "MA-1123"
+        ]
+      },
+      {
+        "words": "`resolveSetting` gives `{ value, source, offered, problems }`. A write has one error type, `Settings",
+        "rows": [
+          "MA-1124",
+          "MA-1125"
+        ]
+      },
+      {
+        "words": "A debounce of 100 ms joins the events of one save. The number is a choice, not a measurement.",
+        "rows": [
+          "MA-1126"
+        ]
+      },
+      {
+        "words": "The family and the field of a key with an identity have no dot (against `harnesses.accounts.<id>.ena",
+        "rows": [
+          "MA-Q12"
+        ]
+      },
+      {
+        "words": "RD-410: `settings.json` (SET-02). `keybindings.json` (SET-12).",
+        "rows": [
+          "RD-410"
+        ]
+      },
+      {
+        "words": "`jsonc-parser` has three defects at an insert and at a removal, not one.",
+        "rows": [
+          "MA-1137"
+        ]
+      },
+      {
+        "words": "`Jsonc.parse` returns a part of the value when the text has a fault",
+        "rows": [
+          "MA-1138"
+        ]
+      },
+      {
+        "words": "The daemon reads the file after the watch is in place.",
+        "rows": [
+          "MA-1139"
+        ]
+      },
+      {
+        "words": "A refused write puts the fault into the state first.",
+        "rows": [
+          "MA-1140"
+        ]
+      },
+      {
+        "words": "The place of the copy: `cache/settings/machine.json`, `cache/settings/keybindings.json`, …",
+        "rows": [
+          "MA-1141"
+        ]
+      },
+      {
+        "words": "`allowComments` and `allowTrailingCommas` are not JSON Schema.",
+        "rows": [
+          "MA-1142"
+        ]
+      },
+      {
+        "words": "Windows, the VS Code app, other editors, a network drive and many Projects did not run.",
+        "rows": [
+          "MA-1143"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "ticket": 1536,
+    "read": "f3d83c84",
+    "statements": 157,
+    "items": [
+      {
+        "words": "Not checked: ... the completion of values in the text view",
+        "rows": [
+          "MA-518"
+        ]
+      },
+      {
+        "words": "Each setting is a chip, and each Trigger is a sentence above the card. It has no form and shows no Y",
+        "rows": [
+          "MA-519"
+        ]
+      },
+      {
+        "words": "The header is above the two views. It is the same for the two forms.",
+        "rows": [
+          "MA-520"
+        ]
+      },
+      {
+        "words": "Not checked: the dark theme, a narrow window, undo after a choice in the `@` menu, ... and an import",
+        "rows": [
+          "MA-539"
+        ]
+      },
+      {
+        "words": "Rejected: The inspector of variant B: a form column beside the text. The reading view of variant C: th",
+        "rows": [
+          "MA-540"
+        ]
+      },
+      {
+        "words": "[WE-62] A choice of a model writes `harness` and `model`.",
+        "rows": [
+          "WE-62"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,131 @@
+[
+  {
+    "ticket": 1713,
+    "read": "ec3cefab",
+    "statements": 54,
+    "items": [
+      {
+        "words": "\"Each message id must be unique in the thread. StreamProcessor joins two messages that have one id,",
+        "rows": [
+          "MA-405"
+        ]
+      },
+      {
+        "words": "\"A request must carry its kind. An approval request and an agent question are both harness.question\"",
+        "rows": [
+          "MA-406"
+        ]
+      },
+      {
+        "words": "\"The end of a request must carry the answer. harness.question.answered has only the id\" [ran]",
+        "rows": [
+          "MA-407"
+        ]
+      },
+      {
+        "words": "\"The names on the feed are in docs/harness/protocol.md of the package. Four more are on the feed and",
+        "rows": [
+          "MA-408"
+        ]
+      },
+      {
+        "words": "PH-93: \"Report which id is stable for each kind of item: a user message, an assistant message, a too",
+        "rows": [
+          "MA-409"
+        ]
+      },
+      {
+        "words": "Open decision HE-06: \"Live command output on Claude: the private file of the CLI (as t3code), get_ta",
+        "rows": [
+          "MA-Q5"
+        ]
+      },
+      {
+        "words": "\"A file that a shell command changes gives no file event.\"",
+        "rows": [
+          "MA-410"
+        ]
+      },
+      {
+        "words": "Fact 4: the working folder, exit code and duration of a command. Claude: init.cwd, \"no exit code fie",
+        "rows": [
+          "MA-411"
+        ]
+      },
+      {
+        "words": "Fact 7: the task list as a full copy (TodoWrite, turn/plan/updated, updateTodos); Claude needs CLAUD",
+        "rows": [
+          "MA-412"
+        ]
+      },
+      {
+        "words": "Fact 12: the kind of an error, code on RUN_ERROR (terminal_reason, assistant.error, codexErrorInfo,",
+        "rows": [
+          "MA-413"
+        ]
+      },
+      {
+        "words": "Fact 13: a retry notice of the Harness (api_retry; error with willRetry: true; onConnectionStateChan",
+        "rows": [
+          "MA-414"
+        ]
+      },
+      {
+        "words": "Fact 14: a compaction: start, end, cause, token counts (status, compact_boundary, contextCompaction,",
+        "rows": [
+          "MA-415"
+        ]
+      },
+      {
+        "words": "Fact 16: the model in use, when it changes (init.model, thread/settings/updated, model/rerouted, Run",
+        "rows": [
+          "MA-416"
+        ]
+      },
+      {
+        "words": "Options each adapter must set: \"forwardSubagentText: true\" for the text of a Subagent; \"autoCompactW",
+        "rows": [
+          "MA-417",
+          "MA-418"
+        ]
+      },
+      {
+        "words": "Carrier of facts 3 and 7: \"a CUSTOM chunk, JSON in the tool result, or ACTIVITY_SNAPSHOT. A technica",
+        "rows": [
+          "MA-419"
+        ]
+      },
+      {
+        "words": "\"What only a real run can prove\": compact_boundary, rate_limit_event, background_tasks_changed, the",
+        "rows": [
+          "MA-420",
+          "MA-421",
+          "MA-422"
+        ]
+      },
+      {
+        "words": "\"Write the chat spec: the table, and the list of the 17 facts.\"",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-events-for-timeline:docs/research/harness-events-for-timeline-table.md"
+      },
+      {
+        "words": "A thread event has no time of its own. The time is the `timestamp` of the AG-UI chunk, when the emit",
+        "rows": [
+          "MA-439"
+        ]
+      },
+      {
+        "words": "HE-12: Reasoning text (SH-06) is not sure on any Harness. Codex: no reasoning notification in 88 log",
+        "rows": [
+          "HE-12"
+        ]
+      },
+      {
+        "words": "HE-11 against HA-28: a turn can wait at a limit",
+        "rows": [
+          "HE-11"
+        ]
+      }
+    ]
+  }
+]

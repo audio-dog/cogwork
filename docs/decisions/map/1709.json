@@ -1,0 +1,20 @@
+[
+  {
+    "ticket": 1709,
+    "read": "ef5936a0",
+    "statements": 50,
+    "items": [
+      {
+        "words": "The folder for new and cloned Projects (PJ-18). ... In Cogwork, `~/.cogwork/projects/<ProjectId>/` i",
+        "rows": [
+          "MA-Q6"
+        ]
+      },
+      {
+        "words": "Export and import of the settings. The files make it possible. It has no row in the feature decision",
+        "rows": [],
+        "none": "no-statement: ST-32, SET-02 and SF-02: the settings are files that a person can copy. No row and no feature has an export of the settings."
+      }
+    ]
+  }
+]

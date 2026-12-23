@@ -1,0 +1,33 @@
+[
+  {
+    "ticket": 1767,
+    "read": "dbd85f6c",
+    "statements": 59,
+    "items": [
+      {
+        "words": "Status table, order 3: The Run ended as not done: the agent gave a failed result (WM-41). Needs you",
+        "rows": [
+          "MA-324"
+        ]
+      },
+      {
+        "words": "Status table, order 6: A plan waits for the person (WM-06) | Needs you | Plan | Plan ready | `RiFile",
+        "rows": [
+          "MA-325"
+        ]
+      },
+      {
+        "words": "The first rule that matches gives the status.",
+        "rows": [
+          "MA-323"
+        ]
+      },
+      {
+        "words": "WM-A9 asks for one group for the Parks with the same cause, and the list of WR-35 is flat. [WR-Q13:",
+        "rows": [
+          "MA-Q1"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "ticket": 1708,
+    "read": "23ef766f",
+    "statements": 68,
+    "items": [
+      {
+        "words": "The move: the build renames the tables (boot backs up the Control store and makes a new one); the ma",
+        "rows": [
+          "PM-38"
+        ]
+      },
+      {
+        "words": "Terms that change: Workspace to Project (also Workspace registry, Workspaces page, the `workspace` C",
+        "rows": [
+          "PM-39"
+        ]
+      },
+      {
+        "words": "New terms: Project, Repository, Project folder, External folder, Scratch folder.",
+        "rows": [],
+        "none": "duplicate: The item \"Terms that change: Workspace to Project …\". The new words of PM-39 have the five new terms."
+      },
+      {
+        "words": "One conflict: ADR 0049 says \"code host\", and the glossary says to avoid that term. ADR 0060 uses Sou",
+        "rows": [
+          "FS-A6"
+        ]
+      },
+      {
+        "words": "Each entry has a dated note in the pull request. The entries continue to describe the code on `main`",
+        "rows": [],
+        "none": "built: The dated notes are on `main`, each with the words \"describes the code on `main` and changes with the build\": `packages/contracts/GLOSSARY-work.md`, `packages/contracts/GLOSSARY-configuration.md`, `packages/contracts/GLOSSARY-workflows.md`, `packages/engine/GLOSSARY-coordination.md`, `apps/cl"
+      }
+    ]
+  }
+]

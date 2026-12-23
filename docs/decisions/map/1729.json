@@ -1,0 +1,26 @@
+[
+  {
+    "ticket": 1729,
+    "read": "3c4bac7a",
+    "statements": 17,
+    "items": [
+      {
+        "words": "No call of the store blocks the event loop for more than 50 ms.",
+        "rows": [
+          "MA-1204"
+        ]
+      },
+      {
+        "words": "The log holds an input three times. It holds a tool result one time when the Harness runs the tool,",
+        "rows": [],
+        "none": "no-statement: The points are in the comments of #1696, which opens that pull request. The size that follows for Cogwork is in IN-08. SS-31 has \"no public call lists the turns of a thread\". No build ticket depends on the count of copies."
+      },
+      {
+        "words": "Not measured: the projector of SS-30 in the transaction of the `append`",
+        "rows": [
+          "MA-1207"
+        ]
+      }
+    ]
+  }
+]

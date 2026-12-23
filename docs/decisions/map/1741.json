@@ -1,0 +1,56 @@
+[
+  {
+    "ticket": 1741,
+    "read": "c742f88f",
+    "statements": 34,
+    "items": [
+      {
+        "words": "The event names the removed turns, and the fold removes those turns. The unit of a rewind is the tur",
+        "rows": [],
+        "none": "duplicate: The item of #1530 with the quote \"The event names the removed turns, and the fold removes those turns. The unit of\". It has the class `question`."
+      },
+      {
+        "words": "Cogwork records the request for a rewind before it changes anything. A request that did not end runs",
+        "rows": [],
+        "none": "duplicate: The item of #1530 with the quote \"Cogwork records the request for a rewind before it changes anything. A request t\". It has the class `question`."
+      },
+      {
+        "words": "The order is: the native conversation, then the files, then the event in the log.",
+        "rows": [],
+        "none": "duplicate: The item of #1530 with the quote \"The order is: the native conversation, then the files, then the event in the log\". It has the class `question`."
+      },
+      {
+        "words": "The rewind is one write to the log, if Cogwork does not need replaceTranscript. If it does, the even",
+        "rows": [],
+        "none": "duplicate: The item of #1530 with the quote \"The rewind is one write to the log, if Cogwork does not need replaceTranscript. \". It has the class `row`."
+      },
+      {
+        "words": "The rewind of the native conversation must be safe to do again. Codex: a second thread/revert for a",
+        "rows": [],
+        "none": "duplicate: The item of #1530 with the quote \"The rewind of the native conversation must be safe to do again. Codex: a second \". It has the class `row`."
+      },
+      {
+        "words": "A submodule (GC-41). The capture of a Repository does not hold the files of a submodule. The proposa",
+        "rows": [],
+        "none": "duplicate: The item of #1530 with the quote \"A submodule (GC-41). The capture of a Repository does not hold the files of a su\". It has the class `question`."
+      },
+      {
+        "words": "git push --mirror sends the checkpoints. git push --all does not, and a clone does not get them.",
+        "rows": [],
+        "none": "duplicate: The item of #1530 with the quote \"git push --mirror sends the checkpoints [R]. git push --all does not, and a clon\". It has the class `row`."
+      },
+      {
+        "words": "Not verified, a build ticket must know: where Cogwork keeps the rewind point of Claude Code across a",
+        "rows": [
+          "MA-928"
+        ]
+      },
+      {
+        "words": "The event of the portable handoff (PH-50) needs the cause 'rewind', the two Sessions, the covered pa",
+        "rows": [
+          "MA-929"
+        ]
+      }
+    ]
+  }
+]

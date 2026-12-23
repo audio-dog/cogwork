@@ -1,0 +1,191 @@
+[
+  {
+    "ticket": 1768,
+    "read": "f9825396",
+    "statements": 41,
+    "items": [
+      {
+        "words": "DS-01 to DS-22: the technical choices of the script (data format, ID format, proof forms, `Serves:`",
+        "rows": [],
+        "none": "duplicate: The 22 extra entries DS-01 to DS-22 of this file."
+      },
+      {
+        "words": "The schema of a row ... A row has: its ID; the ticket that it came from; its kind ...; its system ma",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"The data files\"; the schema is packages/decisions/src/row.ts."
+      },
+      {
+        "words": "A check of the data: each ID is unique and has the one format, each link between rows points at a ro",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"What the report shows\", the flags of the data. DC-07 and DC-17 hold the decisions."
+      },
+      {
+        "words": "A Later, Never or Out (map) feature is in the Out of scope part. An In row of the automation area (A",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"A spec file\"."
+      },
+      {
+        "words": "A build ticket names its rows in one line: `Serves: TH-27, TH-37`. The script reads that line from t",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"A build ticket\"."
+      },
+      {
+        "words": "The flags. ... a build ticket that names no ID or an ID that does not exist; a row that no feature l",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"What the report shows\", the list of the flags."
+      },
+      {
+        "words": "`pnpm decisions report --spec chat` (or `workflows`) is the completion test of a spec ticket. ... Ex",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, the block of commands and the table of the exit codes."
+      },
+      {
+        "words": "A pull request that closes no build ticket passes.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"A build ticket\": \"A pull request that closes no build ticket passes the CI job.\""
+      },
+      {
+        "words": "A Scenario: a tag `@TH-27` ... and `cogwork.step(\"TH-27.1\", ...)` ... A test: `[CM-12]` in its title",
+        "rows": [],
+        "none": "duplicate: The entries DS-11 and DS-12 of this file."
+      },
+      {
+        "words": "The script decides nothing that needs judgement ... It does not compare the meaning of two texts.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"The code\", the last line."
+      },
+      {
+        "words": "The deletion list of each spec must name `packages/decisions`, the job `decisions`, and the parts of",
+        "rows": [],
+        "none": "duplicate: The entry DS-22 of this file."
+      },
+      {
+        "words": "A pull request body that gets \"Closes #N\" after its last push does not start the job again. The run",
+        "rows": [
+          "MA-802"
+        ]
+      },
+      {
+        "words": "The pictures of a proof are in the artifact `scenario-proofs` of the CI run; the map point \"how the",
+        "rows": [],
+        "none": "duplicate: The item of ticket 1770 \"The pictures of a proof: the CI job `decisions` uploads the proofs as `scenario-proofs`…\"."
+      },
+      {
+        "words": "DS-01: The rows are JSON arrays in `docs/decisions/rows/*.json`.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"The data files\"."
+      },
+      {
+        "words": "DS-02: The schema refuses a key that it does not have.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"The data files\": \"A key that the schema does not have is an error.\""
+      },
+      {
+        "words": "DS-03: One ID format",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, the key `id`; packages/decisions/src/row.ts."
+      },
+      {
+        "words": "DS-04: `proof` is the kind as a string, or `{ \"none\": \"<reason>\" }`.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"The data files\", the key `proof` and the paragraph on an In feature."
+      },
+      {
+        "words": "DS-05: The script is a package, `packages/decisions`, in Effect, with the command `pnpm decisions`.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, the title and the block of commands."
+      },
+      {
+        "words": "DS-06: The chain and the flags are functions of data (`report.ts`).",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"The code\"."
+      },
+      {
+        "words": "DS-07: A build ticket is an issue with a line that starts with `Serves:`.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"A build ticket\"; packages/decisions/split-into-tickets.md."
+      },
+      {
+        "words": "DS-08: A ticket serves the IDs of its `Serves:` line, the acceptance lines and the `bears` rows of a",
+        "rows": [
+          "MA-811"
+        ]
+      },
+      {
+        "words": "DS-09: The script reads all issues with one GraphQL query",
+        "rows": [],
+        "none": "process: packages/decisions/src/github.ts on `main`. No build ticket uses it."
+      },
+      {
+        "words": "DS-10: A proof names its row; the row names only the kind of its proof.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"How a proof names its row\": \"The row names the kind of its proof. The proof names the row.\""
+      },
+      {
+        "words": "DS-11: A Scenario names a row with a tag or with a declared step.",
+        "rows": [
+          "MA-812"
+        ]
+      },
+      {
+        "words": "DS-12: A test names a row as `[CM-12]` in its title. A document names it in a line `Proves: SP-01`.",
+        "rows": [
+          "MA-813"
+        ]
+      },
+      {
+        "words": "DS-13: \"Passes on `main`\" means: the proof is in the checkout, and the jobs `test` and `scenarios` r",
+        "rows": [],
+        "none": "duplicate: The item of ticket 1776 \"Make the CI job scenarios a required check of main…\"."
+      },
+      {
+        "words": "DS-14: The marks are HTML comments",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"A spec file\" and \"A build ticket\"."
+      },
+      {
+        "words": "DS-15: `print` writes only the body of an open ticket",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"The words\", the paragraph after the exit codes, and \"A build ticket\"."
+      },
+      {
+        "words": "DS-16: `report --spec` stops each row at \"in a spec\".",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"What the report shows\"."
+      },
+      {
+        "words": "DS-17: The results of a live run and of a picture compare are JSON in `docs/decisions/results/*.json",
+        "rows": [],
+        "none": "duplicate: The row LJ-11, and the entry LR-03 of this file."
+      },
+      {
+        "words": "DS-18: The CI job uses `HEAD^1` as the base, with `fetch-depth: 2`.",
+        "rows": [],
+        "none": "built: .github/workflows/pull-request.yml, the job `decisions`: `fetch-depth: 2`, `git diff … HEAD^1 HEAD`, `--base HEAD^1`."
+      },
+      {
+        "words": "DS-19: Exit 0, 1, 2.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, the table of the exit codes."
+      },
+      {
+        "words": "DS-20: A merged pull request counts only when its base is `main`.",
+        "rows": [
+          "MA-814"
+        ]
+      },
+      {
+        "words": "DS-21: The script stops with an error when GitHub has more links than the query asks for",
+        "rows": [],
+        "none": "process: packages/decisions/src/github.ts on `main` (`linkLimit`)."
+      },
+      {
+        "words": "DS-22: The script is temporary.",
+        "rows": [
+          "MA-815",
+          "MA-816"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "ticket": 1730,
+    "read": "cd559f4c",
+    "statements": 42,
+    "items": [
+      {
+        "words": "TE-18 now: in plan mode on Claude Code \"An agent call gives an approval request,\" with the rule mcp_",
+        "rows": [
+          "AM-04"
+        ]
+      },
+      {
+        "words": "In plan mode a Claude thread asks before each Cogwork Tool that does not only read. \"The chat spec d",
+        "rows": [],
+        "none": "duplicate: The item of #1527 'In plan mode, Claude Code sends an approval request for each Tool with readOnlyHint: false', class `question`."
+      },
+      {
+        "words": "Codex entry gives the token in http_headers, not bearer_token_env_var: with it a shell command of th",
+        "rows": [
+          "MA-1021"
+        ]
+      },
+      {
+        "words": "Cursor: the program gets the environment of the adapter, and the agent read it with a shell command.",
+        "rows": [
+          "MA-1022"
+        ]
+      },
+      {
+        "words": "For the test set: the cases CT-01 to CT-62 (e.g. CT-27: no number in the Tool list has a string form",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/cogwork-tool-endpoint:docs/research/cogwork-tool-endpoint-test-set.md"
+      },
+      {
+        "words": "TE-12: a call of a Tool that the thread does not list gets a Tool failure and does not run.",
+        "rows": [
+          "MA-1023"
+        ]
+      },
+      {
+        "words": "TE-23: when a Harness ends a call the Tool host forgets the call id. A Tool that must not stop in th",
+        "rows": [
+          "MA-1024"
+        ]
+      },
+      {
+        "words": "TE-16: each agent corrects wrong input in the same turn, and reads the reason and the retry time of",
+        "rows": [],
+        "none": "no-statement: TO-40 decides that wrong input and each Tool failure is data, with the path of each issue and the retry time. EN-15 has the shape of the wrong input. TE-16 says that the agents used that data. The cases CT-21 and CT-22 are in the import."
+      },
+      {
+        "words": "No case needs a patch.",
+        "rows": [],
+        "none": "no-statement: CA-17 and PT-05 have the rule (a patch is the last choice). CX-08, CP-02, CU-05 and DL-02 name each patch that stays or goes, and none is for a Cogwork Tool. EN-02, TO-21 and the rows MA-1021 and MA-1033 have the route of each Harness with published options only."
+      },
+      {
+        "words": "Cursor: on a long Tool call the SDK sent tool-call-started a second time with the same callId after",
+        "rows": [
+          "MA-915"
+        ]
+      },
+      {
+        "words": "The time limits: Claude Code 60 seconds with no `timeout` key in the entry",
+        "rows": [
+          "MA-1033"
+        ]
+      },
+      {
+        "words": "TE-17: Codex asks by the annotations, as this ticket says, and in Full access also.",
+        "rows": [
+          "EN-17"
+        ]
+      },
+      {
+        "words": "EN-18: who answers the approval request of Claude Code in plan mode for a Cogwork Tool",
+        "rows": [
+          "MA-Q3"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "ticket": 1532,
+    "read": "fc11a68b",
+    "statements": 151,
+    "items": [
+      {
+        "words": "Order: do not move code that the deletion list removes; new code goes into the target structure from",
+        "rows": [
+          "MA-301"
+        ]
+      },
+      {
+        "words": "Accepted cost: A Harness process holds the token of the person for an MCP server. A token that expir",
+        "rows": [
+          "MA-302"
+        ]
+      },
+      {
+        "words": "Not verified: No adapter ran with an MCP server of a vendor and no Tool gate.",
+        "rows": [
+          "MA-303"
+        ]
+      },
+      {
+        "words": "Passed to the chat spec and the Workflows spec: the module and the package of each build ticket.",
+        "rows": [],
+        "none": "process: The sentence gives work to the two spec tickets (#1537, #1538): each build ticket names its module and its package. It says how a ticket is written. CS-11 (the table of modules), CS-01, CS-02 and CS-07 hold the places themselves."
+      },
+      {
+        "words": "The two patches that stay need a new proof (in harness-claude). Passed to the build ticket of the Cl",
+        "rows": [
+          "MA-304"
+        ]
+      },
+      {
+        "words": "The Activity session of the renderer goes, and 12 files that stay import it. The build writes the Bo",
+        "rows": [
+          "MA-305"
+        ]
+      },
+      {
+        "words": "Things that stay: the instruction text for GitHub access and for a push from the shell (sentences th",
+        "rows": [
+          "MA-306"
+        ]
+      },
+      {
+        "words": "Documents: ADR 0025 is replaced; six ADRs are amended; the glossary terms that go.",
+        "rows": [
+          "MA-307",
+          "MA-308"
+        ]
+      },
+      {
+        "words": "Open issues that the build ticket for a layer closes.",
+        "rows": [
+          "MA-309"
+        ]
+      },
+      {
+        "words": "usageState, and the types of its input: in harness, as a pure function.",
+        "rows": [
+          "MA-227"
+        ]
+      },
+      {
+        "words": "'Read the limits of an account': one call of the adapter contract. The limit stop, as one event of a",
+        "rows": [
+          "MA-311",
+          "MA-312"
+        ]
+      },
+      {
+        "words": "The Harness catalog needs the model family of each model. This adds one field to the catalog.",
+        "rows": [
+          "MA-313"
+        ]
+      },
+      {
+        "words": "The Cursor read is an HTTP call of harness-cursor, with no process. The engine gives it the key expl",
+        "rows": [
+          "MA-314"
+        ]
+      },
+      {
+        "words": "An adapter gives two things for the selection: the path of a changed file relative to the working fo",
+        "rows": [
+          "MA-315"
+        ]
+      },
+      {
+        "words": "The map from a Harness error to 'lost' is one function in each adapter, next to its resume call.",
+        "rows": [
+          "MA-316"
+        ]
+      },
+      {
+        "words": "git does not know a thread: the caller gives the ref.",
+        "rows": [
+          "MA-317"
+        ]
+      },
+      {
+        "words": "t3code also handles a sparse checkout, Git LFS, a submodule and Windows. The build adds what Cogwork",
+        "rows": [
+          "MA-318"
+        ]
+      },
+      {
+        "words": "The folder function is one generic function with a layout as data. It goes in the engine module harn",
+        "rows": [
+          "MA-319"
+        ]
+      },
+      {
+        "words": "The layout of each Harness is data of the adapter package. The adapter contract gets one optional me",
+        "rows": [
+          "MA-320"
+        ]
+      },
+      {
+        "words": "The sign-in is one call of the adapter contract. It takes the folder of the account, gives a link an",
+        "rows": [
+          "MA-321"
+        ]
+      },
+      {
+        "words": "A rule in `.agents/rules/` reaches an agent only through a file that its Harness reads (DL-08).",
+        "rows": [
+          "MA-330"
+        ]
+      },
+      {
+        "words": "A module has no private file: each file of a module is open to the modules that can import it (CS-10",
+        "rows": [
+          "MA-331"
+        ]
+      },
+      {
+        "words": "The hold of a Run, and the continuation at the reset | The AFK modules of the engine",
+        "rows": [
+          "MA-332"
+        ]
+      },
+      {
+        "words": "When a check runs, the last read, the last limit stop | The engine module `harness-accounts`",
+        "rows": [
+          "MA-333"
+        ]
+      },
+      {
+        "words": "`revert-rule.ts` | 53 | The rule of GC-50 as one pure function of thread facts | `threads`",
+        "rows": [
+          "MA-334"
+        ]
+      },
+      {
+        "words": "The process options of an account are in the adapter, from the account record: `CLAUDE_CONFIG_DIR`,",
+        "rows": [
+          "MA-335"
+        ]
+      },
+      {
+        "words": "PF-07 against RD-1423: \"the link paths stay\"",
+        "rows": [
+          "RD-1423"
+        ]
+      },
+      {
+        "words": "RD-409: \"Ticket #1710 decides where `setup` and `linkPaths` are.\"",
+        "rows": [
+          "RD-409"
+        ]
+      },
+      {
+        "words": "RD-1849: the proof `structure-check` against ticket 1769",
+        "rows": [
+          "RD-1849"
+        ]
+      }
+    ]
+  }
+]

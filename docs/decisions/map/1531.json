@@ -1,0 +1,204 @@
+[
+  {
+    "ticket": 1531,
+    "read": "c52092e9",
+    "statements": 106,
+    "items": [
+      {
+        "words": "One list of 149 cases is the Harness test set. Each case has one definition and two ways to run.",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set.md"
+      },
+      {
+        "words": "29 cases have a `?` on one cell. Most of them are a Subagent form for which no source says if the Ha",
+        "rows": [
+          "MA-101"
+        ]
+      },
+      {
+        "words": "A feature on a Harness is not done until its case has a recording. The build ticket of a feature mak",
+        "rows": [
+          "MA-102"
+        ]
+      },
+      {
+        "words": "Appendix A: 31 tests of a module, not in the set",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-module-tests-and-measurements.md"
+      },
+      {
+        "words": "Appendix D: Capabilities an adapter declares (36), with the form of each Harness and its cases",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-capabilities.md"
+      },
+      {
+        "words": "A loose replay, which does not check what the adapter sends: a second mode is a second thing to keep",
+        "rows": [
+          "MA-123"
+        ]
+      },
+      {
+        "words": "Live runs on a key that is paid for each token: rejected by the maintainer",
+        "rows": [
+          "MA-124"
+        ]
+      },
+      {
+        "words": "On a recording the fake must make the file changes (note of HT-9-01)",
+        "rows": [
+          "MA-125"
+        ]
+      },
+      {
+        "words": "Two cases of Claude Code have no Codex form: \"the CLI removes the steer\", and a denial with a reason",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set.md"
+      },
+      {
+        "words": "after a turn that leaves held background work, the activity stays working until the report, then a w",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-background-work.md"
+      },
+      {
+        "words": "Chat-only cases: the queue, the rule for a capability that a Harness does not have (HI-01), and Stop",
+        "rows": [
+          "HI-01",
+          "HI-02",
+          "TS-11"
+        ]
+      },
+      {
+        "words": "Cases that the test set needs, for each Harness: changeable inputs (PO-22), the stop order (PO-34),",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set.md"
+      },
+      {
+        "words": "The test set needs a case for each Harness: the agent posts a comment with `gh`, and the comment has",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-checkpoint-account-skills.md"
+      },
+      {
+        "words": "A Run in plan mode (WM-06)... The test set needs this case for each Harness that has plan mode.",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-plan-mode-and-one-harness.md"
+      },
+      {
+        "words": "The `result` Tool with a schema (WM-34). The agent gives a value that does not fit, gets the path of",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-cogwork-tools-call.md"
+      },
+      {
+        "words": "The rewind of the conversation is a capability that an adapter declares (GC-52)... After a rewind, t",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-session.md"
+      },
+      {
+        "words": "A change of the working folder needs a new Harness process that resumes the Session (GC-21, PO-23):",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-checkpoint-account-skills.md"
+      },
+      {
+        "words": "An adapter declares four capabilities (PH-02), and each one needs a case: a native resume; a native",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-session.md"
+      },
+      {
+        "words": "A case for a lost native conversation (PH-03)... The adapter must tell \"the native conversation is l",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-session.md"
+      },
+      {
+        "words": "The test set needs cases for: a second account (HA-07, HA-08, HA-10); the limit read and the limit s",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-checkpoint-account-skills.md"
+      },
+      {
+        "words": "the cases of background work, for the Harness test set (BW-01 to BW-70, with what ran on each Harnes",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set.md"
+      },
+      {
+        "words": "Cases 1-12 for the limit read: check sends no prompt, deadline gives \"not known\", API key/gateway to",
+        "rows": [
+          "MA-103",
+          "MA-104"
+        ]
+      },
+      {
+        "words": "\"Lost\" has no error code on Claude Code and Codex. The adapter tells it from the text of the error,",
+        "rows": [
+          "MA-105",
+          "MA-106",
+          "MA-107"
+        ]
+      },
+      {
+        "words": "The cases that each Harness passed in the prototype, as a list for the test set (20 cases).",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set.md"
+      },
+      {
+        "words": "the adapter of Claude Code refuses a rewind point that is a `tool_use` entry.",
+        "rows": [
+          "MA-108"
+        ]
+      },
+      {
+        "words": "The log of Cogwork (checks 27 to 34)... the fold from cursor 0, and the fold of a client that contin",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-module-tests-and-measurements.md"
+      },
+      {
+        "words": "The turn diff, for each Harness (checks 1 to 6)... The check must not use the file events of the Har",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-checkpoint-account-skills.md"
+      },
+      {
+        "words": "the cases CT-01 to CT-62, in six groups: reach and identity, the call, the Permission mode, the call",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set.md"
+      },
+      {
+        "words": "A scripted MCP client ran 19 checks with no Harness... They need no account and no model, so they ca",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-module-tests-and-measurements.md"
+      },
+      {
+        "words": "Cases for the test set: the agent loads a Skill with no line in the instructions; a person selects a",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-checkpoint-account-skills.md"
+      },
+      {
+        "words": "The adapter writes no file in the working folder, and it changes no file that the person wrote (SK-0",
+        "rows": [
+          "MA-109"
+        ]
+      },
+      {
+        "words": "3. An entry of the sign-in that is a link stops the start with an error.",
+        "rows": [
+          "MA-110"
+        ]
+      },
+      {
+        "words": "Case 6 on Claude Code did not run to a reply of the model in the prototype. It is the first case to",
+        "rows": [
+          "MA-111"
+        ]
+      },
+      {
+        "words": "Three files are the output for cases 13, 14, 18 and 22. The Claude Code file is a record of the real",
+        "rows": [
+          "MA-112",
+          "MA-113"
+        ]
+      },
+      {
+        "words": "A runner note: Claude Code must start where its login is reachable. From a sandboxed agent shell it",
+        "rows": [
+          "MA-114"
+        ]
+      }
+    ]
+  }
+]

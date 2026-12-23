@@ -1,0 +1,84 @@
+[
+  {
+    "ticket": 1711,
+    "read": "c539e374",
+    "statements": 88,
+    "items": [
+      {
+        "words": "Claude Code: the account folder holds more than the sign-in. It holds the sign-in, its own `.claude.",
+        "rows": [
+          "PH-01"
+        ]
+      },
+      {
+        "words": "This answers the \"Not verified\" point: Claude Code does not hold a turn at a limit. The turn fails i",
+        "rows": [
+          "HE-11"
+        ]
+      },
+      {
+        "words": "A limit at 100 % with no reset time... The other answer is a fourth value of the usage state: \"no us",
+        "rows": [
+          "HA-18",
+          "HA-19",
+          "HA-20"
+        ]
+      },
+      {
+        "words": "Not verified: the numbers of a plan window of Claude Code; the read with a token of `claude setup-to",
+        "rows": [
+          "MA-201",
+          "MA-202",
+          "MA-203",
+          "MA-204"
+        ]
+      },
+      {
+        "words": "a sign-in of Codex has a time limit, so \"Sign in\" can end with \"The sign-in timed out. Start it agai",
+        "rows": [
+          "MA-205"
+        ]
+      },
+      {
+        "words": "Not run. The reply of the model after a resume on Claude Code (the account of the maintainer was at",
+        "rows": [],
+        "none": "no-statement: #1763, comment 7848705668: the reply of the resumed turn on the second account was the word of the first turn (ran, with the gateway token), and 'HA-10 holds with no change'. The run with two different claude.ai accounts did not run, and the design does not need it because the adapter "
+      },
+      {
+        "words": "HA-07 for Claude Code... If the shared folder fails, Claude Code gets a separate folder as in t3code",
+        "rows": [],
+        "none": "no-statement: The condition did not occur. #1747 (2026-12-18) ran the shared folder on Claude Code, and HA-07 has the changed layout. The Claude Code note of #1747 says about the separate folder: 'The run above shows that this is not necessary.'"
+      },
+      {
+        "words": "Claude: the frame `rate_limit_event`... The translator of TanStack AI drops the frame.",
+        "rows": [
+          "MA-206"
+        ]
+      },
+      {
+        "words": "`harness.usage` of `@tanstack/ai-harness` has token counts and cost. It has no usage limit and no si",
+        "rows": [
+          "MA-207"
+        ]
+      },
+      {
+        "words": "SP-HA-32: \"No usage left\" when no reset time is known",
+        "rows": [
+          "SP-HA-32"
+        ]
+      },
+      {
+        "words": "SP-HA-73: \"No usage left\" (no reset time is known)",
+        "rows": [
+          "SP-HA-73"
+        ]
+      },
+      {
+        "words": "HA-14: loginExpiresAt of Claude Code and apiKeyExpiresAtMs of Cursor",
+        "rows": [
+          "MA-243"
+        ]
+      }
+    ]
+  }
+]

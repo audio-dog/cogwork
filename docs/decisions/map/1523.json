@@ -1,0 +1,70 @@
+[
+  {
+    "ticket": 1523,
+    "read": "ffe1a0d6",
+    "statements": 479,
+    "items": [
+      {
+        "words": "CO-10 Slash commands: `/model`, `/side`, `/btw`, `/clear`, and Harness commands. D6: plan mode has n",
+        "rows": [
+          "CO-10",
+          "LP-289",
+          "FS-D6"
+        ]
+      },
+      {
+        "words": "`merge_back` in the old row GI-12 is not a worktree operation. It is TH-43 (Later).",
+        "rows": [
+          "MA-601"
+        ]
+      },
+      {
+        "words": "TH-14 Group threads in folders for each Project: Later (Labs. #1535 can try it).",
+        "rows": [],
+        "none": "no-statement: TH-14 is In with the reason \"A choice of the person, not a Labs setting (#1535 LP-165)\". LP-17, LP-38 and LP-165 hold the later decision. #1769 lists TH-14 as an applied change: \"TH-14 (In, scenario)\"."
+      },
+      {
+        "words": "MS-08 \"Found in your agents\": In.",
+        "rows": [],
+        "none": "no-statement: MS-08 has the answer Later with the dated reason. The source is https://github.com/audio-dog/cogwork/issues/1769#issuecomment-7927530043."
+      },
+      {
+        "words": "nine agents compared the 282 rows with `61ee644f16f3` (2026-12-10)",
+        "rows": [
+          "MA-602"
+        ]
+      },
+      {
+        "words": "Later: Cogwork wants it. It is not in the spec, and no design may block it.",
+        "rows": [
+          "MA-603"
+        ]
+      },
+      {
+        "words": "A spec is complete when ... each Later and Never row is in its Out of scope section",
+        "rows": [],
+        "none": "process: `packages/decisions/AGENTS.md` (\"A spec file\" and \"What the report shows\") has the parts `features` and `out-of-scope` and the check `pnpm decisions report --spec`."
+      },
+      {
+        "words": "Background wait: Claude and Cursor declare it. Codex does not.",
+        "rows": [],
+        "none": "no-statement: HI-03 says that the mark Tool for Codex is more than t3code has, HI-62 gives the id for Codex, and BG-12 says that the mark Tool works on each Harness, with the id for each one. The build needs nothing more from this fact."
+      },
+      {
+        "words": "t3code has no Git stash, no manual fetch, and no revert of one file.",
+        "rows": [],
+        "none": "no-statement: GC-60 gives the full list of the Git actions of a person and says \"no force push, no stash and no discard\". A manual fetch is not in the list. GI-25 has the background fetch."
+      },
+      {
+        "words": "t3code has no control that starts a thread from an issue.",
+        "rows": [],
+        "none": "no-statement: IS-06 has the link of a Work item to a thread. The Issues page (IS-01, IS-02) is Later. No In feature has such a control."
+      },
+      {
+        "words": "t3code has no export of a thread.",
+        "rows": [],
+        "none": "no-statement: No feature row has an export of a thread. SH-07 (copy a message, export a table) and SH-10 (copy a reference) are the features that are In."
+      }
+    ]
+  }
+]

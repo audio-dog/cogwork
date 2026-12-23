@@ -1,0 +1,21 @@
+[
+  {
+    "ticket": 1649,
+    "read": "1ac7199c",
+    "statements": 22,
+    "items": [
+      {
+        "words": "Rules 1 to 5 and 7 of ADR 0047 do not change (rule 4: \"The ticket's body names the item that it came",
+        "rows": [
+          "MA-521"
+        ]
+      },
+      {
+        "words": "A filing Tool files a Remaining-work ticket during the Run, with `needs-triage` (ADR 0047; the Tool",
+        "rows": [
+          "MA-522"
+        ]
+      }
+    ]
+  }
+]

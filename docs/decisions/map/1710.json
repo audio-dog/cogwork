@@ -1,0 +1,44 @@
+[
+  {
+    "ticket": 1710,
+    "read": "397b9827",
+    "statements": 37,
+    "items": [
+      {
+        "words": "PF-07: \"The linked paths go.\" Deletion list: \"The fields linkPaths and setup of the Workspace record",
+        "rows": [
+          "RD-1423"
+        ]
+      },
+      {
+        "words": "Deletion list: \"The fields linkPaths and setup of the Workspace record, with the columns worktree_li",
+        "rows": [
+          "MA-1112"
+        ]
+      },
+      {
+        "words": "Not decided here: \"The published address of the JSON Schema for the $schema key. It waits for a rele",
+        "rows": [
+          "MA-1113"
+        ]
+      },
+      {
+        "words": "For the Assumptions section of the spec: \"PF-13, PF-18 and PF-19. Each one copies t3code, and the ma",
+        "rows": [],
+        "none": "process: It says in which section of the spec PF-13, PF-18 and PF-19 go. The rows PF-13, PF-18 and PF-19 hold the decisions in full."
+      },
+      {
+        "words": "RD-409: Ticket #1710 decides where `setup` and `linkPaths` are.",
+        "rows": [
+          "RD-409"
+        ]
+      },
+      {
+        "words": "The exact key names. The table of Setting definitions fixes them.",
+        "rows": [
+          "MA-1136"
+        ]
+      }
+    ]
+  }
+]

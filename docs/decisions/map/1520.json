@@ -1,0 +1,119 @@
+[
+  {
+    "ticket": 1520,
+    "read": "ee11f0ba",
+    "statements": 55,
+    "items": [
+      {
+        "words": "Steer with no tool call in progress: Codex drops its partial answer and writes a new one in the same",
+        "rows": [
+          "MA-708"
+        ]
+      },
+      {
+        "words": "One JSON object on each line, with no `jsonrpc` field.",
+        "rows": [
+          "MA-709"
+        ]
+      },
+      {
+        "words": "Start: initialize (with capabilities.experimentalApi), initialized, thread/start, turn/start. The re",
+        "rows": [
+          "MA-710"
+        ]
+      },
+      {
+        "words": "Steer: turn/steer with threadId, expectedTurnId, input. With no active turn the server answers the e",
+        "rows": [
+          "MA-711"
+        ]
+      },
+      {
+        "words": "Approval: item/commandExecution/requestApproval, answer {decision: accept|decline|cancel}. Question:",
+        "rows": [
+          "MA-712",
+          "MA-713"
+        ]
+      },
+      {
+        "words": "What the contract does not carry: ... option descriptions of a question, and image parts of a steer.",
+        "rows": [
+          "MA-714",
+          "MA-1008"
+        ]
+      },
+      {
+        "words": "t3code starts the server with -c thread_unload_delay_secs=0 ... A later turn on the same thread uses",
+        "rows": [
+          "MA-716",
+          "MA-717"
+        ]
+      },
+      {
+        "words": "Structured output ... Each passed: ... outputSchema of turn/start.",
+        "rows": [
+          "MA-718"
+        ]
+      },
+      {
+        "words": "The CLI range. The schema of Codex 0.149.0, 0.156.0 and 0.159.0 has each method and field that the p",
+        "rows": [
+          "MA-719"
+        ]
+      },
+      {
+        "words": "The response of `initialize` has the CLI version.",
+        "rows": [
+          "MA-720"
+        ]
+      },
+      {
+        "words": "Not verified: a turn with the ChatGPT sign-in; a CLI older than 0.175.0; an approval of a file chang",
+        "rows": [
+          "MA-721",
+          "MA-722",
+          "MA-723",
+          "MA-724",
+          "MA-725",
+          "MA-726"
+        ]
+      },
+      {
+        "words": "\"accept for session\" ... `availableDecisions` did not have `acceptForSession` or `decline`, and Code",
+        "rows": [
+          "MA-751"
+        ]
+      },
+      {
+        "words": "Use a thread that is not `ephemeral` when a later process must resume it.",
+        "rows": [
+          "MA-752"
+        ]
+      },
+      {
+        "words": "the HTTP bridge ... as one `mcp_servers` entry in the `config` of the thread",
+        "rows": [
+          "MA-753"
+        ]
+      },
+      {
+        "words": "An approval of a bridged Tool ... `mcpServer/elicitation/request` before the bridged Tool",
+        "rows": [
+          "MA-754"
+        ]
+      },
+      {
+        "words": "**Keep** (exports): `translateThreadEvents` of `@tanstack/ai-codex` with a map of about 130 lines",
+        "rows": [
+          "CX-09"
+        ]
+      },
+      {
+        "words": "CX-09 against HE-04: keep the translator",
+        "rows": [
+          "CX-09"
+        ]
+      }
+    ]
+  }
+]
