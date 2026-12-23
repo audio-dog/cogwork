@@ -65,8 +65,12 @@
       "SP-AP-204",
       "SET-07",
       "AS-5402",
-      "AS-5406",
-      "AS-5409"
+      "AS-5409",
+      "AS-4610",
+      "AS-3313",
+      "AS-3405",
+      "CD-04",
+      "CM-41"
     ]
   },
   {
@@ -167,7 +171,7 @@
       "apps/web/src/components/ChatView.logic.ts",
       "packages/shared/src/composerContextReferences.ts"
     ],
-    "bears": ["LP-233", "LP-290", "MA-434", "HI-46"]
+    "bears": ["LP-233", "LP-290", "MA-434", "HI-46", "AS-4202"]
   },
   {
     "id": "TE-05",
@@ -215,7 +219,8 @@
       "apps/server/src/preview/PortScanner.ts",
       "apps/server/src/terminal/Manager.ts",
       "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
-      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts"
+      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
+      "apps/server/src/orchestration-v2/ProviderSessionManager.ts"
     ],
     "bears": [
       "FS-A2",

@@ -167,11 +167,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The app runs on macOS. The drawer has \"Terminal 1\", \"Terminal 2\" and \"Terminal 3\", and the focus is in \"Terminal 1\". A person presses `Mod+}`. The focus is in \"Terminal 2\".",
+    "words": "The app runs on macOS. The drawer has \"Terminal 1\", \"Terminal 2\" and \"Terminal 3\", and the focus is in \"Terminal 1\". A person presses `Mod+}`. The focus is in \"Terminal 2\", and the main view shows the same thread.",
     "sources": [],
     "proof": "scenario",
     "feature": "TE-01",
-    "cites": ["KB-64", "SP-KB-311"]
+    "cites": ["KB-64", "SP-KB-311", "AS-3405"]
   },
   {
     "id": "TE-01.49",
@@ -191,11 +191,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The app runs on macOS. The drawer has \"Terminal 1\", \"Terminal 2\" and \"Terminal 3\", and the focus is in \"Terminal 2\". A person presses `Mod+{`. The focus is in \"Terminal 1\".",
+    "words": "The app runs on macOS. The drawer has \"Terminal 1\", \"Terminal 2\" and \"Terminal 3\", and the focus is in \"Terminal 2\". A person presses `Mod+{`. The focus is in \"Terminal 1\", and the main view shows the same thread.",
     "sources": [],
     "proof": "scenario",
     "feature": "TE-01",
-    "cites": ["KB-66", "SP-KB-311"]
+    "cites": ["KB-66", "SP-KB-311", "AS-3405"]
   },
   {
     "id": "TE-01.51",

@@ -11,43 +11,71 @@
         "words": "TE-06 says \"Stop ends it\" for a server of the terminals or of the agent. TE-06.8, TE-06.9, TE-06.10 and TE-06.14 use only a server of a terminal. No line stops a server with the label \"Agent\": the row goes, the port does not answer, and the Harness process and its turn continue. In t3code the stop signals the process group of the server, and it refuses a group that holds the agent CLI, a shell or the app (PortScanner.ts, stopServer and stoppableProcessGroup).",
         "source": "TE-06",
         "verdict": "not-covered",
-        "rows": ["TE-06.8", "TE-06.9"]
+        "rows": ["TE-06.8", "TE-06.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-06.16", "TE-06.17"]
+        }
       },
       {
         "words": "TE-06.2 needs a command of the agent that opens a real port while the turn works. The Fake Harness CLI replays a Recording (AS-2306, AS-2307) and runs no command, and no row of verification-proof gives a Scenario a process of the agent with the variable of the thread. A Scenario cannot do the line as the abilities are. Add the ability as a row of verification-proof, or move the proof to a harness case (inference).",
         "source": "AS-5404",
         "verdict": "wrong",
-        "rows": ["TE-06.2", "AS-5404"]
+        "rows": ["TE-06.2", "AS-5404"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-06.2", "AS-5404"]
+        }
       },
       {
         "words": "TE-06.8 and TE-06.9 say that a person clicks the button \"Stop server\". In t3code, \"Stop server\" is the tooltip, and the name of the button is \"Stop localhost:{port}\" (ThreadServersPanel.tsx line 302). Say: the button \"Stop localhost:4173\".",
         "source": "CD-08",
         "verdict": "wrong",
-        "rows": ["TE-06.8", "TE-06.9"]
+        "rows": ["TE-06.8", "TE-06.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-06.8", "TE-06.9"]
+        }
       },
       {
         "words": "No line gives the name of the stop button, \"Stop localhost:4173\". TE-06.7 gives only the tooltip \"Stop server\".",
         "source": "CD-08",
         "verdict": "not-covered",
-        "rows": ["TE-06.7"]
+        "rows": ["TE-06.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-06.7", "TE-06.15"]
+        }
       },
       {
         "words": "The list shows 4 more rows for each click: the button is \"Show {n} more\" with n the smaller of the hidden count and 4, and \"Show less\" shows only when no row is hidden. TE-06.11 and TE-06.12 use 5 servers, so a build that shows each hidden row at one click passes. A case with 9 servers shows \"Show 4 more\", then 8 rows and \"Show 1 more\".",
         "source": "TE-06",
         "verdict": "in-part",
-        "rows": ["TE-06.11", "TE-06.12"]
+        "rows": ["TE-06.11", "TE-06.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-06.18", "TE-06.19"]
+        }
       },
       {
         "words": "When a stop fails, t3code shows an error toast with the title \"Could not stop server\" and the text of the error, for example for a server that shares its process group with a shell. No line and no assumption has this state of a surface with no prototype.",
         "source": "CD-08",
         "verdict": "not-covered",
-        "rows": ["TE-06.8"]
+        "rows": ["TE-06.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-06.20"]
+        }
       },
       {
         "words": "files of TE-06 does not have apps/server/src/orchestration-v2/ProviderSessionManager.ts. It holds two parts of the servers of the agent: it tells the port scan that an agent runs (trackAgent), and it keeps the Harness session alive while a server of the agent listens (hasListeningAgentServerFor), so the server stays in the list after the turn ends (PO-31).",
         "source": "PO-31",
         "verdict": "not-covered",
-        "rows": ["TE-06", "PO-31"]
+        "rows": ["TE-06", "PO-31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-06"]
+        }
       }
     ]
   },
@@ -63,7 +91,11 @@
         "words": "TE-07.1, TE-07.2 and TE-07.3 start the app with a given COGWORK_TERMINAL_SHELL (or none) and a given SHELL. \"What a Scenario can do\" has no start with an environment variable, and no row of verification-proof gives it: SN-02 gives PATH and HOME, and AS-2324 sets one different variable. Add the ability as a row of verification-proof.",
         "source": "AS-5408",
         "verdict": "wrong",
-        "rows": ["TE-07.1", "TE-07.2", "TE-07.3"]
+        "rows": ["TE-07.1", "TE-07.2", "TE-07.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-07.1", "TE-07.2", "TE-07.3"]
+        }
       }
     ]
   }
