@@ -1,0 +1,37 @@
+docs/decisions/audits/workflows-automation-schedule-triggers-1-2.json
+  s_c8d82926218d7d::t_fe25a279096df2 1-126
+docs/decisions/audits/chat-threads-lifecycle-3-2.json
+  s_c8d82926218d7d::t_dc3f1e821a0fe3 1-159
+docs/decisions/audits/chat-threads-sidebar-tools-3.json
+  s_c8d82926218d7d::t_433827c6d5f4b8 1-177
+docs/decisions/audits/chat-threads-lifecycle-3.json
+  s_c8d82926218d7d::t_76f851033296fa 31-44,124-135
+  s_c8d82926218d7d::t_0f4bd01660a187 1-30,45-123,136-139
+docs/decisions/audits/chat-threads-start-3.json
+  s_c8d82926218d7d::t_3786ebb36293df 1-123
+docs/decisions/audits/chat-threads-sidebar-tools-3-2.json
+  s_c8d82926218d7d::t_d0276df4beb2cf 1-126
+docs/decisions/audits/workflows-automation-schedule-triggers-1.json
+  s_c8d82926218d7d::t_4ba2ef86a11047 1-97
+docs/decisions/audits/chat-threads-panel-3-2.json
+  s_c8d82926218d7d::t_9678ad60341b47 1-120
+docs/decisions/audits/chat-threads-panel-3.json
+  s_c8d82926218d7d::t_14e944dc089439 1-35,37-138
+  s_c8d82926218d7d::t_ca4ddc1248d0c1 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b8c16df841a86a93b0a56d8ea0169031d66ba445",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
