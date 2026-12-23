@@ -76,6 +76,14 @@ export const Audit = Schema.Struct({
 });
 export type Audit = typeof Audit.Type;
 
+const headOfAudit = ({ area, round, feature, read, listed, covered }: Audit) =>
+  [area, round, feature, read, listed, covered].join(" ");
+
+export const joinAuditRecords = (records: ReadonlyArray<Audit>) =>
+  [...Map.groupBy(records, headOfAudit).values()].flatMap(([first, ...more]) =>
+    first === undefined ? [] : [{ ...first, items: [first, ...more].flatMap(({ items }) => items) }],
+  );
+
 export const AuditFile = Schema.fromJsonString(Schema.Array(Audit));
 
 export const isInRange =
