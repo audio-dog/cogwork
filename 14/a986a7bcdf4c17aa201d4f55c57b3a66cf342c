@@ -1,0 +1,23 @@
+docs/decisions/areas/chat-share-handoff.json
+  s_c8d82926218d7d::t_066660d895e46f 98-101
+docs/decisions/rows/1523-features-search-handoff-1.json
+  s_c8d82926218d7d::t_a0125d488ca879 260-262
+docs/decisions/rows/chat-share-handoff-3.json
+  s_c8d82926218d7d::t_6fcdafa4896f24 44-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "14a986a7bcdf4c17aa201d4f55c57b3a66cf342c",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
