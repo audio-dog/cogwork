@@ -4,6 +4,7 @@ import { namedInOtherTickets, printTicketBody, servedIds } from "./printed-view.
 import {
   chatSpecPath,
   chatSpecTemplate,
+  labelItem,
   nameDecision,
   pinFeature,
   printChatSpec,
@@ -196,6 +197,14 @@ describe("the printed view of a build ticket", () => {
     expect(printed).toContain("- A Scenario has the row as a tag or as a step: TH-27, TH-27.1\n");
     expect(printed).toContain("- A test of a module names the row: CM-12\n");
     expect(printed).toContain("- A picture compare of the built screen and the prototype agrees: LP-45\n");
+  });
+
+  it("says for a picture compare of a row of two features that the last ticket writes the result", () => {
+    const shared = indexRows(rowsWith({ ...pinFeature, bears: [labelItem.id] }));
+    const printed = printTicketBody(shared, body);
+
+    expect(printed).toContain("the ticket that builds the last part writes the result: LP-45\n");
+    expect(printed).not.toContain("the prototype agrees: LP-45");
   });
 
   it("does not list the proof of a row that a different ticket names", () => {

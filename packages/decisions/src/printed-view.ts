@@ -181,8 +181,22 @@ const owedProofs: ReadonlyArray<{ readonly applies: (row: Row) => boolean; reado
   { applies: hasProof("module-test"), title: "A test of a module names the row" },
   { applies: hasProof("structure-check"), title: "A structure check names the row" },
   { applies: hasProof("document"), title: "A document has the row in a `Proves:` line" },
-  { applies: needsPicture, title: "A picture compare of the built screen and the prototype agrees" },
 ];
+
+const pictureProofs = (view: View): typeof owedProofs => {
+  const isShared = ({ id }: Row) => otherFeatures(view, view.index.listedBy(id)).length > 0;
+  return [
+    {
+      applies: (row) => needsPicture(row) && !isShared(row),
+      title: "A picture compare of the built screen and the prototype agrees",
+    },
+    {
+      applies: (row) => needsPicture(row) && isShared(row),
+      title:
+        "A picture compare agrees for the part of the row that this ticket builds. The row is also of a feature of a different ticket: the ticket that builds the last part writes the result",
+    },
+  ];
+};
 
 const idsWith = (rows: ReadonlyArray<Row>, applies: (row: Row) => boolean) =>
   rows.flatMap((row) => (applies(row) ? [row.id] : []));
@@ -192,8 +206,8 @@ const renderProof = (rows: ReadonlyArray<Row>) => (proof: (typeof owedProofs)[nu
   return ids.length === 0 ? [] : [`- ${proof.title}: ${ids.join(", ")}`];
 };
 
-const renderProofs = (rows: ReadonlyArray<Row>) => {
-  const owed = owedProofs.flatMap(renderProof(rows));
+const renderProofs = (view: View, rows: ReadonlyArray<Row>) => {
+  const owed = [...owedProofs, ...pictureProofs(view)].flatMap(renderProof(rows));
   if (owed.length === 0) return [];
   return [
     "Proof that this ticket owes. A proof that exists stays green. A proof that does not exist is this ticket's to add.",
@@ -257,7 +271,7 @@ const renderServes = (base: View, ids: ReadonlyArray<string>) => {
   const rows = printedRowsOf(view, ids);
   const cited = citedIdsOf(view.index, ids);
   return [
-    ...renderProofs(rows),
+    ...renderProofs(view, rows),
     ...renderFeaturesOfLines(view, ids),
     ...ids.flatMap((id) => renderWithChildren(view, id)),
     ...renderCited(view, cited),
