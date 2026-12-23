@@ -252,7 +252,7 @@
     "system": "chat",
     "words": "The sidebar has a second thread that the person started. The agent calls the Tool `thread-update` with that thread and the title \"Repair the login test\". The row of that thread in the sidebar shows \"Repair the login test\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md#L104"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L91"
     ],
     "proof": "scenario",
     "feature": "TH-34a",
@@ -276,7 +276,7 @@
     "system": "chat",
     "words": "The sidebar has a second thread that is not pinned. The agent calls the Tool `thread-update` with that thread and `pinned: true`. The row of that thread shows the pin icon.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md#L104"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L104"
     ],
     "proof": "scenario",
     "feature": "TH-34a",
@@ -300,7 +300,7 @@
     "system": "chat",
     "words": "The sidebar has a second thread that is idle. The agent calls the Tool `thread-update` with that thread and a `snoozedUntil` that is 3 hours from now. The row leaves the open list, and the shelf \"Snoozed\" has the count 1.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md#L104"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L104"
     ],
     "proof": "scenario",
     "feature": "TH-34a",
@@ -324,7 +324,7 @@
     "system": "chat",
     "words": "The sidebar has a second thread that is idle. The agent calls the Tool `thread-update` with that thread and `settled: true`. The row leaves the open list, and the shelf \"Settled\" has the count 1.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md#L104"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L104"
     ],
     "proof": "scenario",
     "feature": "TH-34a",
@@ -348,7 +348,7 @@
     "system": "chat",
     "words": "The sidebar has a second thread that is idle. The agent calls the Tool `thread-update` with that thread and `archived: true`. The row leaves the sidebar, and the Archive page of Settings lists the thread.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md#L104"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L104"
     ],
     "proof": "scenario",
     "feature": "TH-34a",
@@ -372,11 +372,11 @@
     "system": "chat",
     "words": "The person read the last reply of a second thread. The agent calls the Tool `thread-update` with that thread and `unread: true`. The row of that thread shows \"Done\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md#L104"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L104"
     ],
     "proof": "scenario",
     "feature": "TH-34a",
-    "cites": ["FS-R2", "AS-401"]
+    "cites": ["FS-R2", "AS-401", "LP-64", "LP-81"]
   },
   {
     "id": "TH-34a.12",

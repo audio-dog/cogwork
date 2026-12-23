@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-34a",
-    "cites": ["WR-47", "WR-Q6", "TO-40"]
+    "cites": ["WR-47", "WR-Q6", "TO-40", "LP-61"]
   },
   {
     "id": "TH-34a.17",

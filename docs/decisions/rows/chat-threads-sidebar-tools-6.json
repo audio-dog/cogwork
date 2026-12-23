@@ -118,7 +118,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["SP-AP-55", "AS-406"]
+    "cites": ["SP-AP-55", "SP-AP-195", "SP-AP-236"]
   },
   {
     "id": "TH-40.76",
@@ -129,7 +129,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["SP-AP-55", "AS-406"]
+    "cites": ["SP-AP-55", "SP-AP-195", "SP-AP-236"]
   },
   {
     "id": "TH-40.77",
@@ -140,7 +140,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["SP-AP-55", "AS-406"]
+    "cites": ["SP-AP-55", "SP-AP-195", "SP-AP-236"]
   },
   {
     "id": "TH-40.78",
@@ -151,7 +151,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["AS-406", "SP-AP-236", "SP-GE-45"]
+    "cites": ["SP-AP-236", "SP-GE-45", "SP-AP-195"]
   },
   {
     "id": "TH-40.79",

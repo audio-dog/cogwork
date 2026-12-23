@@ -73,7 +73,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-44",
-    "cites": ["SP-GE-23", "SP-GE-35", "LP-87"]
+    "cites": ["SP-GE-23", "SP-GE-35", "LP-87", "GC-30"]
   },
   {
     "id": "TH-44.19",
@@ -379,11 +379,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The list \"Snooze options\" has the line \"Tomorrow\" at 09:00. The person types 14:30 in the field \"Time\". The preview of the line shows \"Tomorrow\" and 14:30.",
+    "words": "\"Time format\" is \"24-hour\", and the list \"Snooze options\" has the line \"Tomorrow\" at 09:00. The person types 14:30 in the field \"Time\". The preview of the line shows \"Tomorrow\" and \"14:30\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-46",
-    "cites": ["SP-TH-46", "SP-TH-47", "SP-TH-133"]
+    "cites": ["SP-TH-46", "SP-TH-47", "SP-TH-133", "SP-TH-97"]
   },
   {
     "id": "TH-46.28",
