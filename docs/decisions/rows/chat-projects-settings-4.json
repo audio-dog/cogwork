@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-11",
-    "cites": ["SP-HA-322"]
+    "cites": ["SP-HA-322", "SP-FR-132", "SP-FR-146"]
   },
   {
     "id": "PJ-11.18",
@@ -19,7 +19,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-11",
-    "cites": ["SP-HA-323"]
+    "cites": ["SP-HA-323", "SP-FR-133"]
   },
   {
     "id": "PJ-11.19",

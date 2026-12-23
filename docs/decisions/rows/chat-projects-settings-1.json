@@ -19,7 +19,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-10",
-    "cites": ["SP-FR-68", "SP-FR-69", "SP-Q4", "SP-SC-2", "SP-WT-2", "SP-TO-2"]
+    "cites": ["SP-FR-68", "SP-FR-69", "SP-Q4", "SP-SC-2", "SP-WT-2", "SP-TO-2", "SP-HA-3", "SP-D2"]
   },
   {
     "id": "PJ-10.3",
@@ -114,11 +114,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The menu of the Project picker in Settings is open, and \"docs-site\" is not pinned. A person clicks the pin button of the row \"docs-site\". \"docs-site\" is the first Project of the menu, and its pin icon stays visible.",
+    "words": "The menu of the Project picker in Settings is open, and \"docs-site\" is not pinned. A person clicks the button \"Pin docs-site\" of the row \"docs-site\". \"docs-site\" is the first Project of the menu, and its pin icon stays visible.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-10",
-    "cites": ["SP-FR-257", "LO-53", "SP-PR-200", "AS-3807"]
+    "cites": ["SP-FR-257", "LO-53", "SP-PR-200", "AS-3807", "LP-25"]
   },
   {
     "id": "PJ-10.12",
@@ -367,7 +367,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"docs-site\" has its own value for \"Workspace\". The accessible name of the reset button of the row is \"Reset Workspace to default\".",
+    "words": "\"docs-site\" has its own value for \"Workspace\". A person selects \"docs-site\" on the page Threads. The accessible name of the reset button of the row \"Workspace\" is \"Reset Workspace to default\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-10",

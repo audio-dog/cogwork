@@ -11,61 +11,101 @@
         "words": "PJ-12.31 says \"the open thread list has the thread\", and PJ-12.30 says \"The thread list has 4 threads\" and names no shelf. t3code imports each thread as settled (AgentSessionImporter.ts: settledOverride \"settled\", settledAt = the last update), so an imported thread is in the Settled shelf and not in the open list. No row changes this (CD-07). Correct the two lines: name the Settled shelf, closed or open.",
         "source": "CD-04",
         "verdict": "wrong",
-        "rows": ["PJ-12.30", "PJ-12.31"]
+        "rows": ["PJ-12.30", "PJ-12.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-12.30", "PJ-12.31", "PJ-12.39", "PJ-12.40"]
+        }
       },
       {
         "words": "No line has the notice that a truncated imported thread shows: \"{n} earlier messages were not imported. This thread keeps the first user message and the most recent history. The original session transcript is unchanged.\" (\"1 earlier message was not imported.\" for one), before the first message (AgentSessionImporter.ts).",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PJ-12.34"]
+        "rows": ["PJ-12.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-12.41", "PJ-12.42"]
+        }
       },
       {
         "words": "No line says which title an imported thread has: the custom title of the Harness, else the title of the session, else a title from the first prompt, else \"Imported thread\"; an empty title is \"Untitled thread\" (AgentSessionScanner.ts, AgentSessionImporter.ts).",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": []
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-12.43", "PJ-12.44", "PJ-12.45", "AS-3813"]
+        }
       },
       {
         "words": "No line has the state after a scan that finds nothing: the section \"Projects\" does not show at all (WelcomePage.tsx ProjectsSection returns nothing).",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": []
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-12.46"]
+        }
       },
       {
         "words": "No line has the summary checkbox of the found folders in its two other states: it shows the indeterminate state when the selection is neither all nor the default set; a check selects the default set (the recent new folders, else all new folders, else all folders), not each folder.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PJ-12.13"]
+        "rows": ["PJ-12.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-12.47", "PJ-12.48", "PJ-12.49", "PJ-12.50", "PJ-12.51"]
+        }
       },
       {
         "words": "No line clicks a group checkbox. The checkbox of a Repository group and the checkbox of \"Other folders\" check or clear each folder of the group; the second also has the indeterminate state.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PJ-12.24", "PJ-12.22"]
+        "rows": ["PJ-12.24", "PJ-12.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-12.52", "PJ-12.53", "PJ-12.54", "PJ-12.55"]
+        }
       },
       {
         "words": "No line says what a row shows besides the icon, count and age of one folder: a Repository with one folder shows the name of the Repository (owner/name) and the path; a group header shows the source icons, the sum of the threads and the newest age; a nested row shows no source icon; Repositories are in the order of the newest activity, then of the name.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PJ-12.23", "PJ-12.25"]
+        "rows": ["PJ-12.23", "PJ-12.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-12.56", "PJ-12.57", "PJ-12.58", "PJ-12.59", "PJ-12.60"]
+        }
       },
       {
         "words": "No line has the kept selection: after a person changes the selection and leaves the page or starts the app again, the Welcome page shows the found folders at once, with no \"Find my projects\", and with the same folders checked; a finished import clears it (WelcomePage.tsx, welcomeImportSelectionKey).",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": []
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-12.61", "PJ-12.62", "PJ-12.63"]
+        }
       },
       {
         "words": "The toast \"Could not save usage access\", which shows after \"Find my projects\" when the usage answer cannot be saved, is in no line and not in the module-test list of AS-3813.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["AS-3813"]
+        "rows": ["AS-3813"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3813"]
+        }
       },
       {
         "words": "PJ-12.38 says \"A person cleared the checkbox of a folder ... and then clicks \\\"Start\\\"\". The button is \"Start\" only when no folder is checked, and the line does not say that this was the only checked folder. State that start.",
         "source": "CD-04",
         "verdict": "wrong",
-        "rows": ["PJ-12.38"]
+        "rows": ["PJ-12.38"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-12.38"]
+        }
       }
     ]
   },
@@ -81,61 +121,101 @@
         "words": "PJ-13.20 and PJ-13.21 do not say that the Workflow line is below the line \"Path: …\" (AS-3803).",
         "source": "AS-3803",
         "verdict": "in-part",
-        "rows": ["PJ-13.20", "PJ-13.21"]
+        "rows": ["PJ-13.20", "PJ-13.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-13.20", "PJ-13.21"]
+        }
       },
       {
         "words": "SP-PR-224 names two toasts, \"Failed to remove project\" and \"Failed to remove \\\"{title}\\\"\". AS-3812 has only the second, and no line has the first.",
         "source": "SP-PR-224",
         "verdict": "in-part",
-        "rows": ["AS-3812"]
+        "rows": ["AS-3812"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3812"]
+        }
       },
       {
         "words": "AS-3806: \"A cleanup rule that is on, such as \\\"Delete worktrees with deleted threads\\\", applies to these folders at its next run.\" PJ-13.31 has only the rule off.",
         "source": "AS-3806",
         "verdict": "not-covered",
-        "rows": ["PJ-13.31"]
+        "rows": ["PJ-13.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-13.37"]
+        }
       },
       {
         "words": "No line has the dialog for a Project with no thread. SP-PR-194 gives the count of all threads, and the prototype (settings-prototype-page-projects.tsx:227) then shows \"Remove project \\\"{name}\\\" and delete its 0 threads?\"; t3code shows \"Remove project \\\"{name}\\\"?\" (projectRemoval.ts). State the one that wins.",
         "source": "SP-PR-194",
         "verdict": "not-covered",
-        "rows": ["PJ-13.3", "PJ-13.4"]
+        "rows": ["PJ-13.3", "PJ-13.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-13.36"]
+        }
       },
       {
         "words": "AS-7304 bears on PJ-13 and PJ-13 does not list it: the Tool `projects` removes a Project that has threads only with `force: true` (AU-14.37, AU-14.38).",
         "source": "AS-7304",
         "verdict": "not-covered",
-        "rows": ["PJ-13.32", "PJ-13.33"]
+        "rows": ["PJ-13.32", "PJ-13.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-13.32", "PJ-13.33"]
+        }
       },
       {
         "words": "SP-AR-54 (a selected Project that is removed while the page Archive is open) is not in the bears of PJ-13. TH-17.42 has the line.",
         "source": "SP-AR-54",
         "verdict": "not-covered",
-        "rows": ["TH-17.42"]
+        "rows": ["TH-17.42"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "TH-17.42 states SP-AR-54, and AS-3801, which PJ-13 lists, gives the builder of the remove the rule for each other page of Settings: the machine level at once."
+        }
       },
       {
         "words": "PJ-13.24 gives the banner \"This Workflow does not run: It has no project. Choose a project.\" (AS-3804). AU-05.301 gives for the same event the banner \"This Workflow does not run: It lists no Project\" and the chip \"No Project\" (AS-7015). The two lines and the two assumptions contradict.",
         "source": "AS-3804",
         "verdict": "wrong",
-        "rows": ["PJ-13.24", "AS-3804", "AU-05.301", "AS-7015"]
+        "rows": ["PJ-13.24", "AS-3804", "AU-05.301", "AS-7015"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-3804 and AS-7015 decide the same point in different ways, and AS-3804 has the lower number, so PJ-13.24 stays. The fault is in AS-7015 and AU-05.301."
+        }
       },
       {
         "words": "PJ-13.33 does not say that \"docs-site\" has no thread or that the call has `force: true`. With a thread and no force the call fails in each Permission mode (AS-7304), so the line passes also when \"Auto-accept edits\" may remove a Project.",
         "source": "PM-35",
         "verdict": "wrong",
-        "rows": ["PJ-13.33", "AS-7304"]
+        "rows": ["PJ-13.33", "AS-7304"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-13.33"]
+        }
       },
       {
         "words": "PJ-13.32 does not say that \"docs-site\" has no thread or that the call has `force: true`. With a thread and no force the call fails (AS-7304), and the page does not change.",
         "source": "AS-7304",
         "verdict": "wrong",
-        "rows": ["PJ-13.32"]
+        "rows": ["PJ-13.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-13.32"]
+        }
       },
       {
         "words": "SP-AR-36 is in the bears of PJ-13. It is about the delete confirmation of an archived thread and its worktree checkbox, not about \"Remove project\".",
         "source": "SP-AR-36",
         "verdict": "wrong",
-        "rows": ["SP-AR-36"]
+        "rows": ["SP-AR-36"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
       }
     ]
   },
@@ -151,13 +231,21 @@
         "words": "SP-AR-31 (the heading of the page Archive shows the current name of the Project, also after a rename) is not in the bears of PJ-14. PJ-14.9 states the behaviour and does not cite it.",
         "source": "SP-AR-31",
         "verdict": "not-covered",
-        "rows": ["PJ-14.9"]
+        "rows": ["PJ-14.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-14.9"]
+        }
       },
       {
         "words": "AS-7304 (the Tool `projects` renames with action `change`, `project` as id or name, and `name`) bears on PJ-14, and PJ-14 does not list it.",
         "source": "AS-7304",
         "verdict": "not-covered",
-        "rows": ["PJ-14.18", "PJ-14.19", "PJ-14.20"]
+        "rows": ["PJ-14.18", "PJ-14.19", "PJ-14.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-14.18"]
+        }
       }
     ]
   },
@@ -173,37 +261,61 @@
         "words": "AS-416: \"A pinned Project stays before each Project that is not pinned.\" No line has it for \"Manual\": a drag of a Project above a pinned one, or a pinned Project in the manual order. PJ-16.10 has only \"Last user message\".",
         "source": "AS-416",
         "verdict": "not-covered",
-        "rows": ["PJ-16.10"]
+        "rows": ["PJ-16.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-16.15", "PJ-16.16"]
+        }
       },
       {
         "words": "AS-418 (the Project headings of the Worktree view have the order of the Projects menu: pinned first, then \"Project order\", \"No project\" last) is not in the bears of PJ-16. TH-47 lists it.",
         "source": "AS-418",
         "verdict": "not-covered",
-        "rows": ["AS-418"]
+        "rows": ["AS-418"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-16.17"]
+        }
       },
       {
         "words": "PJ-16.5 passes also when \"Created at\" does nothing: the two Projects have no thread, and with the default \"Last user message\" the Project added later is already first (t3code getProjectSortTimestamp falls back to updatedAt, then createdAt). Use a case in which the two orders differ before the select.",
         "source": "SP-GE-18",
         "verdict": "wrong",
-        "rows": ["PJ-16.5"]
+        "rows": ["PJ-16.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-16.5"]
+        }
       },
       {
         "words": "PJ-16.7 says \"opens the command palette and looks at its Projects\" and names no list. The list is the one of \"New thread in...\" (ST-04.51).",
         "source": "SP-GE-18",
         "verdict": "wrong",
-        "rows": ["PJ-16.7", "ST-04.51"]
+        "rows": ["PJ-16.7", "ST-04.51"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-16.7"]
+        }
       },
       {
         "words": "PJ-16.8 says \"looks at its Projects\" and names no list of the command palette. The list is the one of \"New thread in...\" (ST-04.52).",
         "source": "SP-GE-18",
         "verdict": "wrong",
-        "rows": ["PJ-16.8", "ST-04.52"]
+        "rows": ["PJ-16.8", "ST-04.52"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-16.8"]
+        }
       },
       {
         "words": "The `files` of PJ-16 do not list `packages/client-runtime/src/state/threadSort.ts`, which holds the sort time of each order: only a message that the person wrote counts for \"Last user message\", and \"Created at\" uses the newest thread of the Project.",
         "source": "SP-GE-18",
         "verdict": "wrong",
-        "rows": ["PJ-16"]
+        "rows": ["PJ-16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-16"]
+        }
       }
     ]
   }

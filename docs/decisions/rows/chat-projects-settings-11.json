@@ -1,0 +1,332 @@
+[
+  {
+    "id": "PJ-11.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of \"cogwork\" uses a model of Codex, and \"Enable Codex\" is off for \"docs-site\" only. A person opens the thread. No banner shows \"Codex is turned off.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-11",
+    "cites": ["SP-HA-324"]
+  },
+  {
+    "id": "PJ-11.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread of \"docs-site\" on a model of Codex. A person turns \"Enable Codex\" off for \"docs-site\". The turn continues to its end, and the timeline shows the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-11",
+    "cites": ["AS-3818"]
+  },
+  {
+    "id": "PJ-11.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of \"docs-site\" in the Data folder does not parse. A person selects \"docs-site\" on the page Harnesses and moves the pointer to the switch \"Enable Claude\". The switch does not react, and the tooltip shows \"projects/<ProjectId>/settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-11",
+    "cites": ["SP-HA-39"]
+  },
+  {
+    "id": "PJ-11.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"docs-site\" is selected on the page Harnesses and has its own value for \"Enable Claude\". A person changes its Settings file in the Data folder with an editor, and the file then does not parse. The row \"Claude\" shows no button \"Reset Claude enablement to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-11",
+    "cites": ["SP-HA-39"]
+  },
+  {
+    "id": "PJ-12.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history has 4 conversations in the folder `~/sites/app`. A person imports the folder on the Welcome page and opens the shelf \"Settled\" of the thread list. The shelf has a row for each of the 4 threads.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionImporter.ts#L370"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history has 4 conversations in the folder `~/sites/app`. A person imports the folder on the Welcome page. The open list has no card for the 4 threads.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionImporter.ts#L370"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A conversation of the history has 300 messages. A person imports its folder and opens the thread. The timeline shows, before the first prompt, \"100 earlier messages were not imported. This thread keeps the first user message and the most recent history. The original session transcript is unchanged.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionImporter.ts#L139"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A conversation of the history has 201 messages. A person imports its folder and opens the thread. The timeline shows, before the first prompt, \"1 earlier message was not imported. This thread keeps the first user message and the most recent history. The original session transcript is unchanged.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionImporter.ts#L139"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A conversation of Claude Code has the title \"Login tests\" from Claude Code and the name \"Fix the login\" from the person. A person imports its folder. The title of the thread is \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionScanner.ts#L834"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A conversation of Claude Code has the title \"Login tests\" from Claude Code and no name from the person. A person imports its folder. The title of the thread is \"Login tests\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionScanner.ts#L834"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A conversation of the history has no title, and its first prompt has the lines \"Fix the flaky test\" and \"It fails on CI\". A person imports its folder. The title of the thread is \"Fix the flaky test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionScanner.ts#L532"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history of Claude Code and of Codex has no conversation. A person clicks \"Find my projects\" on the Welcome page. The page shows no section \"Projects\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1053"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Welcome page found 5 folders and checked 2 of them by itself. A person clears the checkbox of one of the two folders in the list. The checkbox of \"Import 1 project and its threads\" shows the state between checked and not checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1069"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Welcome page found 5 folders and checked 2 of them by itself. The checkbox of \"Import 2 projects and their threads\" is checked, and it does not show the state between checked and not checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1069"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Welcome page found 5 folders and checked 2 of them by itself, and a person cleared the checkbox of \"Import 2 projects and their threads\". The person checks it again. The text is \"Import 2 projects and their threads\", and the same 2 folders are checked in the list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1066"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Welcome page found 4 folders with no conversation of the last 30 days, and one of them is a Project already. A person checks the checkbox of \"Import projects and their threads\". The text is \"Import 3 projects and their threads\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1066"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Welcome page found 2 folders, and the two are Projects already. A person checks the checkbox of \"Import projects and their threads\". The text is \"Import 2 projects and their threads\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1066"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The group \"acme/example\" of the list on the Welcome page has two folders, and none is checked. A person clicks the checkbox of the group. The two folders are checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1994"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The group \"acme/example\" of the list on the Welcome page has two folders, and the two are checked. A person clicks the checkbox of the group. The two folders are not checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1994"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The group \"Other folders\" of the list on the Welcome page has 3 folders, and none is checked. A person clicks the checkbox of the group. The 3 folders are checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1924"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The group \"Other folders\" of the list on the Welcome page has 3 folders. A person opens the group and checks one of them. The checkbox of the group shows the state between checked and not checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1922"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history has one folder of the Repository `acme/example`. A person opens the list of the found folders. The row of the folder shows \"acme/example\" and then the path of the folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1981"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history has two clones of the Repository `acme/example`: one with 4 conversations of Claude Code, the last one 5 days old, and one with 3 conversations of Codex, the last one 2 days old. A person opens the list of the found folders. The header of the group \"acme/example\" shows the icons with the names \"Claude Code\" and \"Codex\", \"7\" and \"2d\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1999"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history has two clones of the Repository `acme/example`. A person opens the list of the found folders. The row of each clone shows its count and its age, and no icon of a Harness.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L2075"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last conversation in the Repository `acme/one` is 5 days old, and the last one in `acme/two` is 2 days old. A person opens the list of the found folders. \"acme/two\" is above \"acme/one\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/projectImport.logic.ts#L80"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last conversations in the Repositories `acme/beta` and `acme/alpha` have the same time. A person opens the list of the found folders. \"acme/alpha\" is above \"acme/beta\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/projectImport.logic.ts#L81"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  }
+]
