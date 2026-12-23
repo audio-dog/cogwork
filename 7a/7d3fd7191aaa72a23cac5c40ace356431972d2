@@ -1,0 +1,43 @@
+docs/decisions/areas/workflows-workflows-page.json
+  s_c8d82926218d7d::t_a1165b7e053127 7,24-363
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_0ebae1d4fa594d 261-513
+docs/decisions/rows/1523-features-automation-model-3.json
+  s_c8d82926218d7d::t_28986313081bfe 1-36
+docs/decisions/rows/workflows-workflows-page-1.json
+  s_c8d82926218d7d::t_096fbfb5fb3cde 1-424
+docs/decisions/rows/workflows-workflows-page-2.json
+  s_c8d82926218d7d::t_323ba1bb7abab8 1-431
+docs/decisions/rows/workflows-workflows-page-3.json
+  s_c8d82926218d7d::t_776c596e5576f9 1-409
+docs/decisions/rows/workflows-workflows-page-4.json
+  s_c8d82926218d7d::t_4cda52b5a11a64 1-420
+docs/decisions/rows/workflows-workflows-page-5.json
+  s_c8d82926218d7d::t_c0f6fa443cdedf 1-442
+docs/decisions/rows/workflows-workflows-page-6.json
+  s_c8d82926218d7d::t_aeeb0ccebef09c 1-387
+docs/decisions/rows/workflows-workflows-page-7.json
+  s_c8d82926218d7d::t_eee36209e969f2 1-123
+docs/decisions/rows/workflows-workflows-page-assumptions-1.json
+  s_c8d82926218d7d::t_d8c294c9871066 1-173
+docs/decisions/rows/workflows-workflows-page-assumptions-2.json
+  s_c8d82926218d7d::t_80fd4ef080704d 1-84
+docs/spec/workflows/workflows-page.md
+  s_c8d82926218d7d::t_0b652289d4dd86 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7a7d3fd7191aaa72a23cac5c40ace356431972d2",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
