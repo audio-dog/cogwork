@@ -127,7 +127,8 @@
     "words": "A fourth reviewer in the Run, with a clean context, gets the acceptance lines, the Scenario and one picture for each line. For each line it says if the check and the picture show the line.",
     "reason": "`prove` shows that a Scenario depends on the change. It does not show that the Scenario tests the line.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
-    "proof": "document"
+    "proof": "document",
+    "when": "scenario"
   },
   {
     "id": "DC-14",

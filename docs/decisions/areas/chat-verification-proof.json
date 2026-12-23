@@ -134,7 +134,8 @@
       "FK-02",
       "FK-03",
       "FK-20",
-      "CR-01"
+      "CR-01",
+      "SN-12"
     ],
     "assumptionIds": {
       "prefix": "AS",
