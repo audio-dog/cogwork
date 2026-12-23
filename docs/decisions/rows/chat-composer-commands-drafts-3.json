@@ -63,14 +63,14 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person attaches the file `notes.md` in the composer and clicks its name. A dialog shows \"Draft\", \"notes.md\", the size of the file and the content of the file.",
+    "words": "A person attaches the file `notes.md` in the composer and clicks the chip \"notes.md\" in the text. A dialog shows \"Draft\", \"notes.md\", the size of the file and the content of the file.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L33",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerAttachmentStrip.tsx#L504"
     ],
     "proof": "scenario",
     "feature": "CO-18",
-    "cites": ["MA-621"]
+    "cites": ["MA-621", "AS-4102"]
   },
   {
     "id": "CO-18.2",
@@ -214,7 +214,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "CO-18",
-    "cites": ["SP-AP-57"]
+    "cites": ["SP-AP-57", "SP-AP-169"]
   },
   {
     "id": "CO-18.14",
@@ -225,7 +225,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "CO-18",
-    "cites": ["SP-AP-136", "SP-AP-141"]
+    "cites": ["SP-AP-136", "SP-AP-141", "SP-AP-180"]
   },
   {
     "id": "CO-18.15",
@@ -258,26 +258,26 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the preview of the file `notes.md` that is attached in the composer, and clicks \"Remove from draft\". The dialog closes, and the composer has no attachment `notes.md`.",
+    "words": "A person opens the preview of the file `notes.md` that is attached in the composer, and clicks \"Remove from draft\". The dialog closes, and the composer has no chip \"notes.md\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L610"
     ],
     "proof": "scenario",
     "feature": "CO-18",
-    "cites": []
+    "cites": ["AS-4102"]
   },
   {
     "id": "CO-18.18",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the preview of the file `notes.md` that is attached in the composer, and clicks \"Close\". The dialog closes, and the composer continues to have the attachment `notes.md`.",
+    "words": "A person opens the preview of the file `notes.md` that is attached in the composer, and clicks \"Close\". The dialog closes, and the composer continues to have the chip \"notes.md\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L616"
     ],
     "proof": "scenario",
     "feature": "CO-18",
-    "cites": []
+    "cites": ["AS-4102"]
   },
   {
     "id": "CO-18.19",

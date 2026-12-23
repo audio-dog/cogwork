@@ -11,67 +11,111 @@
         "words": "CO-18.14 checks only the code font size. The code font family of SP-AP-136, SP-AP-141 and SP-AP-180 in a file preview has no line, and SP-AP-180 is not in the bears of CO-18.",
         "source": "SP-AP-180",
         "verdict": "in-part",
-        "rows": ["CO-18.14"]
+        "rows": ["CO-18.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-AP-180", "CO-18.22", "CO-18.14"]
+        }
       },
       {
         "words": "The toggle back, \"Show rendered markdown\", has no line (t3code renderedToggleLabel).",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-18.5"]
+        "rows": ["CO-18.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-18.23"]
+        }
       },
       {
         "words": "The toggle back, \"Show rendered page\", has no line.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-18.6"]
+        "rows": ["CO-18.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-18.24"]
+        }
       },
       {
         "words": "The toggle back, \"Show table\", has no line.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-18.7"]
+        "rows": ["CO-18.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-18.25"]
+        }
       },
       {
         "words": "An audio file shows \"No preview for this file\" with \"Save file\" (AS-4204). No line has an audio file. t3code plays audio, in the preview (AudioPreview) and in the bubble (InlineAudioPreview, TimelineUserMessageRow.tsx in the files of CO-18), so a builder who copies it builds a player that AS-4204 puts later.",
         "source": "AS-4204",
         "verdict": "in-part",
-        "rows": ["CO-18.20", "AS-4204"]
+        "rows": ["CO-18.20", "AS-4204"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-18.26", "CO-18.27"]
+        }
       },
       {
         "words": "AS-4204 and AS-4404 contradict. AS-4204: each other kind of DI-07b (which includes notebooks) shows \"No preview for this file\". AS-4404: a notebook is a text file and shows its source. Both features use one preview part (AttachmentFilePreview), so one of the two assumptions needs a change.",
         "source": "AS-4204",
         "verdict": "wrong",
-        "rows": ["AS-4204", "AS-4404"]
+        "rows": ["AS-4204", "AS-4404"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-4204 has the lower number, so it stays: a notebook is a kind of DI-07b, which is Later, and it shows \"No preview for this file\". AS-4404 (area diffs-files) needs the change: join/for-other-areas has the entry."
+        }
       },
       {
         "words": "For a truncated file the copy button has the name \"Copy preview\", not \"Copy contents\". No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-18.19"]
+        "rows": ["CO-18.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-18.28"]
+        }
       },
       {
         "words": "A file of a sent message has a button \"Download {name}\" beside its preview button, with the tooltip \"Download {name}\" (TimelineUserMessageRow.tsx). No line of any feature has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-18.2", "CO-18.3"]
+        "rows": ["CO-18.2", "CO-18.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-18.29", "CO-18.30"]
+        }
       },
       {
         "words": "The right panel tab of a sent attachment has the action \"Add to chat\" in its header (FilePreviewPanel.tsx passes onAttachFile). No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-18.3"]
+        "rows": ["CO-18.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-18.31"]
+        }
       },
       {
         "words": "A preview that cannot read the file shows \"The attachment is unavailable.\" (or the error) and \"Try again\". A Scenario can reach it by deleting the stored file of a sent attachment in the Data folder. No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-18.3"]
+        "rows": ["CO-18.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-18.32", "CO-18.33"]
+        }
       },
       {
         "words": "Find with `Mod+F` in the preview of an attached Markdown or PDF file (t3code wraps it in RenderedMarkdownFind; PdfViewer has \"Find in PDF\"). The DI-16 lines name only the file viewer, AS-4503 too, and CO-18 lists neither row. RenderedMarkdownFind.tsx is not in the files of CO-18.",
         "source": "DI-16",
         "verdict": "not-covered",
-        "rows": ["AS-4503"]
+        "rows": ["AS-4503"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4503", "CO-18.34", "CO-18.35"]
+        }
       }
     ]
   },
@@ -87,61 +131,101 @@
         "words": "With two or more images the text below the image is \"{name} (i/n)\", for example \"chart (1/3)\" (ExpandedImageDialog of the prototype, layout-prototype-markdown-media.tsx). No line has the count.",
         "source": "LP-249",
         "verdict": "not-covered",
-        "rows": ["CO-19.3", "CO-19.4"]
+        "rows": ["CO-19.3", "CO-19.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-19.20"]
+        }
       },
       {
         "words": "No line closes the image preview. The prototype and t3code have the button \"Close image preview\".",
         "source": "LP-249",
         "verdict": "not-covered",
-        "rows": ["CO-19.2"]
+        "rows": ["CO-19.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-19.21"]
+        }
       },
       {
         "words": "CO-19.12 says that an attached video is a tile \"Play clip.mp4\". AS-4102 says that only an attached image is a tile above the text, and each different attached file is a chip in the text with \"Remove {name}\". The line or the assumption needs a change (t3code has a video tile: AS-4102 then names video with image).",
         "source": "AS-4102",
         "verdict": "wrong",
-        "rows": ["CO-19.12", "AS-4102"]
+        "rows": ["CO-19.12", "AS-4102"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-19.12", "AS-4102"]
+        }
       },
       {
         "words": "CO-19.13 says \"clicks the video in the bubble\" and does not quote the button. In t3code it is the button \"Play clip.mp4\" on the video in the bubble (MediaVideoPlayer.tsx).",
         "source": "CD-04",
         "verdict": "in-part",
-        "rows": ["CO-19.13"]
+        "rows": ["CO-19.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-19.13"]
+        }
       },
       {
         "words": "The menu of media from a web address has the item \"Copy URL\" (MediaActions.tsx). No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-19.14", "CO-19.18"]
+        "rows": ["CO-19.14", "CO-19.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-19.23"]
+        }
       },
       {
         "words": "The menu of media from a file of the working folder has the item \"Open in file viewer\" when the file can open there (MediaActions.tsx). No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-19.16"]
+        "rows": ["CO-19.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-19.24"]
+        }
       },
       {
         "words": "A pointer on media that has a path or an address shows a tooltip with that path or address (MediaActions.tsx). No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-19.16"]
+        "rows": ["CO-19.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-19.25", "CO-19.26"]
+        }
       },
       {
         "words": "A video in a reply of the agent shows a player in the timeline (ChatMarkdownMedia.tsx, ChatMarkdownVideo). All reply lines of CO-19 are about images; no line has a video that the agent shows.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-19.1", "CO-19.13"]
+        "rows": ["CO-19.1", "CO-19.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-19.27"]
+        }
       },
       {
         "words": "A video that cannot load shows \"Video unavailable · {name}\" with \"Retry video\" and a link (\"Open original\", \"Open in browser\" or \"Download video\"). No line has it. A reply with a video file that is not on the disk reaches it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-19.6"]
+        "rows": ["CO-19.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-19.28", "CO-19.29", "CO-19.30"]
+        }
       },
       {
         "words": "A video preview that opens from the timeline has the button \"Add to chat\" (ExpandedImageDialog.tsx, onAttachFile when the preview comes from the timeline). No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["CO-19.13"]
+        "rows": ["CO-19.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-19.31"]
+        }
       }
     ]
   }

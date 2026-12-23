@@ -63,7 +63,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "CO-11",
-    "cites": ["SP-AP-181"]
+    "cites": ["SP-AP-181", "LP-233"]
   },
   {
     "id": "CO-12.1",
@@ -74,7 +74,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "CO-12",
-    "cites": ["LP-290", "SP-AP-181"]
+    "cites": ["LP-290", "SP-AP-181", "SP-AP-135"]
   },
   {
     "id": "CO-12.2",
@@ -96,7 +96,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "CO-12",
-    "cites": ["AS-4202", "LP-D10"]
+    "cites": ["AS-4202", "LP-D10", "AS-4101"]
   },
   {
     "id": "CO-12.4",
@@ -171,11 +171,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A message has the chip of the Skill `deploy`. A person points at the chip in the bubble. A tooltip shows.",
+    "words": "A message has the chip of the Skill `deploy`, whose description is \"Deploy the app\". A person points at the chip in the bubble. A tooltip shows \"Deploy the app\".",
     "sources": [],
     "proof": "scenario",
     "feature": "CO-12",
-    "cites": ["LP-233"]
+    "cites": ["LP-233", "AS-4206"]
   },
   {
     "id": "CO-12.11",
@@ -219,7 +219,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "CO-12",
-    "cites": ["SP-AP-181", "SP-D10"]
+    "cites": ["SP-AP-181", "SP-D10", "SP-AP-135"]
   },
   {
     "id": "CO-12.15",
@@ -388,7 +388,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sent \"First\" and then \"Second\" in the open thread, and pressed the up arrow key two times in the empty composer. The person presses the down arrow key one time and then one more time. The composer shows \"Second\", and then it is empty.",
+    "words": "A person sent \"First\" and then \"Second\" in the open thread, and pressed the up arrow key two times in the empty composer, so the composer shows \"First\". The person puts the cursor at the end of the text and presses the down arrow key one time, and then one more time. The composer shows \"Second\", and then it is empty.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/composer.md#L84"
     ],

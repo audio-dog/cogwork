@@ -308,7 +308,15 @@
       "PO-04",
       "FS-D6",
       "HA-21",
-      "AS-4201"
+      "AS-4201",
+      "AS-313",
+      "AS-6002",
+      "AS-5903",
+      "AS-5902",
+      "SP-CH-14",
+      "MA-1127",
+      "SP-TO-154",
+      "DL-08"
     ]
   },
   {
@@ -371,7 +379,13 @@
       "SP-TO-154",
       "SP-D10",
       "SP-AP-181",
-      "AS-4203"
+      "AS-4203",
+      "AS-4101",
+      "AS-4202",
+      "LP-233",
+      "LP-290",
+      "MA-434",
+      "AS-6505"
     ]
   },
   {
@@ -401,7 +415,24 @@
       "packages/shared/src/composerContextClipboard.ts",
       "packages/contracts/src/composerContext.ts"
     ],
-    "bears": ["LP-233", "LP-290", "SP-D10", "MA-434", "SP-AP-181", "MA-614", "LP-D10", "AS-4202"]
+    "bears": [
+      "LP-233",
+      "LP-290",
+      "SP-D10",
+      "MA-434",
+      "SP-AP-181",
+      "MA-614",
+      "LP-D10",
+      "AS-4202",
+      "AS-4101",
+      "AS-4102",
+      "AS-4206",
+      "SP-AP-133",
+      "SP-AP-134",
+      "SP-AP-135",
+      "RD-2102",
+      "MA-328"
+    ]
   },
   {
     "id": "CO-13",
@@ -429,121 +460,6 @@
       "apps/web/src/components/ComposerPromptEditorTiptap.tsx",
       "packages/shared/src/assistantCitations.ts"
     ],
-    "bears": ["LP-239", "LP-290", "MA-434", "LP-240", "AS-4202"]
-  },
-  {
-    "id": "CO-14",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Recall sent prompts",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "`ArrowUp` in an empty composer brings back earlier prompts.",
-    "files": [
-      "docs/user/composer.md",
-      "apps/web/src/components/chat/composerPromptHistory.ts",
-      "apps/web/src/components/chat/composerCommandKey.ts",
-      "apps/web/src/components/chat/ChatComposer.tsx",
-      "apps/web/src/components/ChatView.tsx"
-    ],
-    "bears": ["LP-289", "LP-205", "CM-11"]
-  },
-  {
-    "id": "CO-15",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Suggested next prompt",
-    "reason": "Labs",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": {
-      "none": "the answer is Later"
-    },
-    "answer": "Later",
-    "does": "After a turn, a predicted next message shows. `Tab` accepts it.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/chat/usePromptSuggestion.ts"],
-    "bears": []
-  },
-  {
-    "id": "CO-16",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Prompt stash",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": {
-      "none": "the answer is Later"
-    },
-    "answer": "Later",
-    "does": "`mod+S` puts the draft and its attachments in a stash. The same shortcut brings it back.",
-    "files": ["docs/user/composer.md", "apps/web/src/promptStashStore.ts"],
-    "bears": []
-  },
-  {
-    "id": "CO-17",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Dictation",
-    "reason": "Voice",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": {
-      "none": "the answer is Later"
-    },
-    "answer": "Later",
-    "does": "A microphone button or `mod+shift+d` dictates into the draft. Audio goes on-device, to a machine, or to a cloud provider that the person selects.",
-    "files": ["docs/user/voice-input.md", "apps/web/src/components/chat/ComposerSpeechButton.tsx"],
-    "bears": []
-  },
-  {
-    "id": "CO-18",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Preview of an attached file",
-    "reason": "File kinds as DI-07a",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "A file chip opens a preview: code, Markdown, CSV, PDF, ZIP, audio. A password prompt unlocks protected files.",
-    "files": [
-      "docs/user/composer.md",
-      "apps/web/src/components/files/AttachmentFilePreview.tsx",
-      "apps/web/src/components/chat/ComposerAttachmentStrip.tsx",
-      "apps/web/src/components/chat/TimelineUserMessageRow.tsx",
-      "apps/web/src/rightPanelStore.ts",
-      "apps/web/src/components/files/FilePreviewPanel.tsx",
-      "apps/web/src/components/files/fileSurfaceChrome.tsx",
-      "apps/web/src/components/files/ReadOnlySourcePreview.tsx",
-      "apps/web/src/components/files/LargeTextViewer.tsx",
-      "apps/web/src/components/files/DelimitedTablePreview.tsx",
-      "apps/web/src/components/files/BrowserDocumentFrame.tsx",
-      "apps/web/src/components/files/PdfViewer.tsx",
-      "apps/web/src/components/files/FilePasswordPrompt.tsx",
-      "packages/shared/src/filePreview.ts"
-    ],
-    "bears": [
-      "MA-621",
-      "LP-232",
-      "SP-AP-57",
-      "SP-AP-136",
-      "SP-AP-141",
-      "SP-AP-152",
-      "SS-21",
-      "SS-51",
-      "AS-4204"
-    ]
+    "bears": ["LP-239", "LP-290", "MA-434", "LP-240", "AS-4202", "AS-4101", "RD-2102", "MA-328"]
   }
 ]
