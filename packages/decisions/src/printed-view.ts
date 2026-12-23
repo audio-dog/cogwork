@@ -1,7 +1,7 @@
 import * as Predicate from "effect/Predicate";
 
-import type { RowIndex, SpecName } from "./row-index.ts";
-import { Row } from "./row.ts";
+import { type RowIndex, rowsOf, type SpecName } from "./row-index.ts";
+import { type Feature, needsPicture, type ProofKind, proofKindOf, Row } from "./row.ts";
 
 export interface SpecFile {
   readonly spec: SpecName;
@@ -79,28 +79,44 @@ const childGroups = (index: RowIndex, row: Row) =>
     () => [],
   );
 
-const renderId = (index: RowIndex, id: string) => {
-  const row = index.byId.get(id);
-  return row === undefined ? `**${id}** No row has this ID.` : renderRow(row);
+type Places = ReadonlyMap<string, string>;
+
+const noPlaces: Places = new Map();
+
+interface View {
+  readonly index: RowIndex;
+  readonly places: Places;
+  readonly own?: ReadonlySet<string>;
+}
+
+const otherFeatures = ({ own }: View, features: ReadonlyArray<Feature>) =>
+  own === undefined ? [] : features.filter(({ id }) => !own.has(id));
+
+const alsoOf = (view: View, features: ReadonlyArray<Feature>) => {
+  const others = otherFeatures(view, features).map(({ id }) => id);
+  return others.length === 0 ? "" : ` · Also of ${others.join(", ")}`;
 };
 
-type RowsFiles = ReadonlyMap<string, string>;
+const renderId = (view: View, id: string) => {
+  const row = view.index.byId.get(id);
+  return row === undefined
+    ? `**${id}** No row has this ID.`
+    : `${renderRow(row)}${alsoOf(view, view.index.listedBy(id))}`;
+};
 
-const noRowsFiles: RowsFiles = new Map();
-
-const renderChildren = (index: RowIndex, rowsFiles: RowsFiles, ids: ReadonlyArray<string>) => [
+const renderChildren = (view: View, ids: ReadonlyArray<string>) => [
   ...ids
     .values()
-    .filter((id) => !rowsFiles.has(id))
-    .map((id) => `    - ${renderId(index, id)}`),
-  ...[...new Set(ids.flatMap((id) => rowsFiles.get(id) ?? []))].map(
-    (place) => `    - In ${place}: ${ids.filter((id) => rowsFiles.get(id) === place).join(", ")}`,
+    .filter((id) => !view.places.has(id))
+    .map((id) => `    - ${renderId(view, id)}`),
+  ...[...new Set(ids.flatMap((id) => view.places.get(id) ?? []))].map(
+    (place) => `    - In ${place}: ${ids.filter((id) => view.places.get(id) === place).join(", ")}`,
   ),
 ];
 
-export const referenceFolder = ".repos/t3code";
+const referenceFolder = ".repos/t3code";
 
-const renderReference = (row: Row | undefined) => {
+const renderReference = (view: View, row: Row | undefined) => {
   if (row === undefined || !Row.guards.feature(row)) return [];
   const files = row.files ?? [];
   return [
@@ -109,18 +125,20 @@ const renderReference = (row: Row | undefined) => {
       ? []
       : [
           "  - Files of t3code to read before the build",
-          ...files.map((file) => `    - \`${referenceFolder}/${file}\``),
+          ...files.map(
+            (file) => `    - \`${referenceFolder}/${file}\`${alsoOf(view, view.index.readersOf(file))}`,
+          ),
         ]),
   ];
 };
 
-const renderWithChildren = (index: RowIndex, rowsFiles: RowsFiles, id: string) => {
-  const row = index.byId.get(id);
-  const groups = row === undefined ? [] : childGroups(index, row).filter(({ ids }) => ids.length > 0);
+const renderWithChildren = (view: View, id: string) => {
+  const row = view.index.byId.get(id);
+  const groups = row === undefined ? [] : childGroups(view.index, row).filter(({ ids }) => ids.length > 0);
   return [
-    `- ${renderId(index, id)}`,
-    ...renderReference(row),
-    ...groups.flatMap(({ title, ids }) => [`  - ${title}`, ...renderChildren(index, rowsFiles, ids)]),
+    `- ${renderId(view, id)}`,
+    ...renderReference(view, row),
+    ...groups.flatMap(({ title, ids }) => [`  - ${title}`, ...renderChildren(view, ids)]),
   ];
 };
 
@@ -129,34 +147,109 @@ const featureOfLine = (index: RowIndex) => (id: string) => {
   return row !== undefined && Row.guards["acceptance-line"](row) ? [row.feature] : [];
 };
 
-// A ticket that names lines and not their feature builds a part of the feature.
-const renderFeaturesOfLines = (index: RowIndex, ids: ReadonlyArray<string>) =>
-  [...new Set(ids.flatMap(featureOfLine(index)))]
-    .filter((feature) => !ids.includes(feature))
-    .flatMap((feature) => [
-      `- A part of ${renderId(index, feature)}`,
-      ...renderReference(index.byId.get(feature)),
-    ]);
+const partFeaturesOf = (index: RowIndex, ids: ReadonlyArray<string>) =>
+  [...new Set(ids.flatMap(featureOfLine(index)))].filter((feature) => !ids.includes(feature));
 
-const renderRules = (index: RowIndex) => {
-  const rules = index.rows.filter(Row.guards.rule);
-  if (rules.length === 0) return [];
-  return ["", "Rules for each ticket:", "", ...rules.map((rule) => `- ${renderRow(rule)}`)];
+const renderFeaturesOfLines = (view: View, ids: ReadonlyArray<string>) =>
+  partFeaturesOf(view.index, ids).flatMap((feature) => [
+    `- A part of ${renderId(view, feature)}`,
+    ...renderReference(view, view.index.byId.get(feature)),
+  ]);
+
+export const ownFeaturesOf = (index: RowIndex, ids: ReadonlyArray<string>) =>
+  rowsOf(index, [...ids, ...partFeaturesOf(index, ids)]).filter(Row.guards.feature);
+
+const printedRowsOf = ({ index, places }: View, ids: ReadonlyArray<string>) => {
+  const children = rowsOf(index, ids)
+    .filter(Row.guards.feature)
+    .flatMap((feature) => childGroups(index, feature).flatMap((group) => group.ids))
+    .filter((id) => !places.has(id));
+  return rowsOf(index, [...new Set([...ids, ...children])]);
 };
 
-const renderBlock = (
-  index: RowIndex,
-  part: string,
-  mark: string,
-  ids: ReadonlyArray<string>,
-  rowsFiles = noRowsFiles,
-) =>
+const hasProof = (kind: ProofKind) => (row: Row) => proofKindOf(row) === kind;
+
+const owedProofs: ReadonlyArray<{ readonly applies: (row: Row) => boolean; readonly title: string }> = [
+  { applies: hasProof("scenario"), title: "A Scenario has the row as a tag or as a step" },
+  { applies: hasProof("harness-case"), title: "A case of the Harness test set names the row" },
+  { applies: hasProof("module-test"), title: "A test of a module names the row" },
+  { applies: hasProof("structure-check"), title: "A structure check names the row" },
+  { applies: hasProof("document"), title: "A document has the row in a `Proves:` line" },
+  { applies: needsPicture, title: "A picture compare of the built screen and the prototype agrees" },
+];
+
+const idsWith = (rows: ReadonlyArray<Row>, applies: (row: Row) => boolean) =>
+  rows.flatMap((row) => (applies(row) ? [row.id] : []));
+
+const renderProof = (rows: ReadonlyArray<Row>) => (proof: (typeof owedProofs)[number]) => {
+  const ids = idsWith(rows, proof.applies);
+  return ids.length === 0 ? [] : [`- ${proof.title}: ${ids.join(", ")}`];
+};
+
+const renderProofs = (rows: ReadonlyArray<Row>) => {
+  const owed = owedProofs.flatMap(renderProof(rows));
+  if (owed.length === 0) return [];
+  return [
+    "Proof that this ticket owes. A proof that exists stays green. A proof that does not exist is this ticket's to add.",
+    "",
+    ...owed,
+    "",
+  ];
+};
+
+const renderOtherFeatures = (view: View, own: ReadonlyArray<Feature>, rows: ReadonlyArray<Row>) => {
+  const named = [
+    ...rows.flatMap(({ id }) => view.index.listedBy(id)),
+    ...own.flatMap((feature) => (feature.files ?? []).flatMap(view.index.readersOf)),
+  ];
+  const others = [...new Map(otherFeatures(view, named).map((feature) => [feature.id, feature])).values()];
+  if (others.length === 0) return [];
+  return [
+    "",
+    'Features that this ticket does not build. A row or a file above that has "Also of" is of one of them also. Build from it only what the lines and the rows of this ticket need.',
+    "",
+    ...others.map(({ id, answer, words }) => `- **${id}** (${answer}) ${oneLine(words)}`),
+  ];
+};
+
+const renderRules = (index: RowIndex, ids: ReadonlyArray<string>) => {
+  const ofParts = rowsOf(index, partFeaturesOf(index, ids))
+    .filter(Row.guards.feature)
+    .flatMap(({ bears }) => rowsOf(index, bears));
+  const forEachTicket = index.rows.filter(({ id }) => index.listedBy(id).length === 0);
+  const rules = [...new Set([...forEachTicket, ...ofParts])].filter(Row.guards.rule);
+  if (rules.length === 0) return [];
+  return ["", "Rules for this ticket:", "", ...rules.map((rule) => `- ${renderRow(rule)}`)];
+};
+
+const renderCited = (view: View, ids: ReadonlyArray<string>) => {
+  const cited = rowsOf(view.index, ids)
+    .filter(Row.guards["acceptance-line"])
+    .flatMap(({ cites }) => cites);
+  const unnamed = [...new Set<string>(cited)].filter((id) => !ids.includes(id));
+  if (unnamed.length === 0) return [];
+  return ["- Rows that the lines of this ticket cite", ...unnamed.map((id) => `  - ${renderId(view, id)}`)];
+};
+
+const renderServes = (base: View, ids: ReadonlyArray<string>) => {
+  const own = ownFeaturesOf(base.index, ids);
+  const view = { ...base, own: new Set(own.map(({ id }) => id)) };
+  const rows = printedRowsOf(view, ids);
+  return [
+    ...renderProofs(rows),
+    ...renderFeaturesOfLines(view, ids),
+    ...ids.flatMap((id) => renderWithChildren(view, id)),
+    ...renderCited(view, ids),
+    ...renderOtherFeatures(view, own, rows),
+    ...renderRules(view.index, ids),
+  ];
+};
+
+const renderBlock = (view: View, part: string, mark: string, ids: ReadonlyArray<string>) =>
   [
     `<!-- decisions:${part}${mark}-->`,
     notice,
-    ...(part === "serves" ? renderFeaturesOfLines(index, ids) : []),
-    ...ids.flatMap((id) => renderWithChildren(index, rowsFiles, id)),
-    ...(part === "serves" ? renderRules(index) : []),
+    ...(part === "serves" ? renderServes(view, ids) : ids.flatMap((id) => renderWithChildren(view, id))),
     "<!-- decisions:end -->",
   ].join("\n");
 
@@ -174,7 +267,7 @@ const rowsPartFiles = (specFiles: ReadonlyArray<SpecFile>) =>
   );
 
 export const printSpecFiles = (index: RowIndex, specFiles: ReadonlyArray<SpecFile>) => {
-  const rowsFilesOf = new Map(
+  const placesOf = new Map(
     Map.groupBy(specFiles, ({ spec }) => spec)
       .entries()
       .map(([spec, files]) => [spec, rowsPartFiles(files)] as const),
@@ -182,30 +275,30 @@ export const printSpecFiles = (index: RowIndex, specFiles: ReadonlyArray<SpecFil
   return specFiles.map((file) => ({
     ...file,
     printed: file.text.replaceAll(blockPattern, (_block, part: string, mark: string) =>
-      renderBlock(index, part, mark, idsIn(mark), rowsFilesOf.get(file.spec)),
+      renderBlock({ index, places: placesOf.get(file.spec) ?? noPlaces }, part, mark, idsIn(mark)),
     ),
   }));
 };
 
-export interface NamedTicket {
+interface NamedTicket {
   readonly label: string;
   readonly body: string;
 }
 
-// A row that a different ticket names in its `Serves:` line has its words there.
 export const namedInOtherTickets = (tickets: ReadonlyArray<NamedTicket>) => {
   const named = tickets.flatMap(({ label, body }) =>
     (servedIds(body) ?? []).map((id) => [id, label] as const),
   );
-  return (label: string): RowsFiles => new Map(named.filter(([, other]) => other !== label));
+  return (label: string) => new Map(named.filter(([, other]) => other !== label));
 };
 
-export const printTicketBody = (index: RowIndex, body: string, elsewhere: RowsFiles = noRowsFiles) => {
+export const printTicketBody = (index: RowIndex, body: string, elsewhere: Places = noPlaces) => {
   const ids = servedIds(body);
   if (ids === undefined) return body;
   const hasPart = blocksOf(body).some(({ part }) => part === "serves");
-  if (!hasPart) return `${body.trimEnd()}\n\n${renderBlock(index, "serves", " ", ids, elsewhere)}\n`;
+  const view = { index, places: elsewhere };
+  if (!hasPart) return `${body.trimEnd()}\n\n${renderBlock(view, "serves", " ", ids)}\n`;
   return body.replaceAll(blockPattern, (block, part: string, mark: string) =>
-    part === "serves" ? renderBlock(index, part, mark, ids, elsewhere) : block,
+    part === "serves" ? renderBlock(view, part, mark, ids) : block,
   );
 };

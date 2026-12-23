@@ -38,7 +38,7 @@ maintainer approves them there ([split-into-tickets.md](split-into-tickets.md)).
 ## Where a row goes
 
 - **The rows that a feature must list.** The `unlisted` flag reports each row of the kinds `decision`,
-  `inference`, `finding`, `prototype-item`, `reference-item` and `assumption` that no feature has in `bears`, whatever
+  `inference`, `finding`, `prototype-item` and `assumption` that no feature has in `bears`, whatever
   its state. So each such row is in the `bears` of each feature that it bears on. A row that bears on
   no feature goes into the `rows` part of the spec file of its area, and step 5 lists it for the
   maintainer. The flag does not report a row that a `rows` part names.
@@ -63,19 +63,18 @@ t3code. A feature has three things, and the script prints each one into its tick
 | What the feature is          | `does` of the feature row: the inventory sentence | It is in the data                                          |
 | Where t3code has the feature | `files` of the feature row                        | The area agent names the files, and does not describe them |
 
-Where no row decides a thing, the agent that builds reads the files and builds as t3code does (CD-07).
-[build-a-ticket.md](build-a-ticket.md) makes that agent say, for each file, what it took.
+[build-a-ticket.md](build-a-ticket.md) makes the agent that builds say, for each file, what it took.
 
 Each step closes a loss with a list that the script can test:
 
-| The list is closed when                                                                                     | The command                                  |
-| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Each row is in the spec.                                                                                    | `pnpm decisions report --spec <spec>`        |
-| Each feature has one area, and each row that no feature lists has one area.                                 | `pnpm decisions areas`                       |
-| The area placed each row of each source that it reads, and each row that names one of its features.         | `pnpm decisions area <slug> --stage link`    |
-| Each row that a feature lists and that a Scenario shows has a line of that feature. Each line has a source. | `pnpm decisions area <slug> --stage write`   |
-| An auditor that made its own list first read the text of each In feature as it is now, and found no loss.   | `pnpm decisions area <slug> --stage audit`   |
-| A ticket serves each row of the area. No ticket is too large for an issue.                                  | `pnpm decisions area <slug> --stage tickets` |
+| The list is closed when                                                                                     | The command                                                    |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Each row is in the spec.                                                                                    | `pnpm decisions report --spec <spec>`                          |
+| Each feature has one area, and each row that no feature lists has one area.                                 | `pnpm decisions areas`                                         |
+| The area placed each row of each source that it reads, and each row that names one of its features.         | `pnpm decisions area <slug> --stage link`                      |
+| Each row that a feature lists and that a Scenario shows has a line of that feature. Each line has a source. | `pnpm decisions area <slug> --stage write`                     |
+| An auditor that made its own list first read the text of each In feature as it is now, and found no loss.   | `pnpm decisions area <slug> --stage audit`                     |
+| A ticket serves each row of the area. No ticket is too large for an issue.                                  | `pnpm decisions area <slug> --stage tickets --drafts <folder>` |
 
 AGENTS.md, "An area", gives the data files of the areas and of the audits.
 
@@ -119,12 +118,40 @@ to fix.
 The data files of [Build the data files of the decisions](https://github.com/audio-dog/cogwork/issues/1769)
 are on `main`. Each feature row that the feature inventory has holds `does` and `files`.
 
-Each statement of the input comments on the spec ticket is a row. Compare each bullet of each "Input
-from …" comment with the rows. A statement that no row holds becomes a row before step 2: a `finding`
-for a fact, an `assumption` for an open choice.
+**Each statement of each closed ticket of the map is a row.** The rows came from the tables of the
+tickets. A decision in the prose of a ticket, in a later comment, in a document that a ticket points
+to, or in a column that the import left out is in no row, and then no ticket builds it. One check
+covers the two specs, and it runs again for a ticket that changed:
 
-Done when `pnpm decisions report --spec <chat | workflows>` lists the rows of the spec, and has no
-section "The data of a row is wrong".
+1. **Get the text** of each ticket that `pnpm decisions map <number of the map>` shows, with its
+   comments, as one file for each ticket.
+2. **List the statements.** One agent for each group of tickets of about 100,000 bytes
+   ([stages/map-check.md](stages/map-check.md)). It lists each statement that the build or the spec
+   has to respect, and marks each one that no row holds.
+3. **Decide each statement that no row holds.** A second agent for each group, on a stronger model
+   ([stages/map-triage.md](stages/map-triage.md)): a new row, a correction of a row, a question for the
+   maintainer, a list to import, or the reason why no row is necessary. It also lists a statement that
+   the first agent did not list. Give each agent a range of IDs of one new prefix.
+4. **Compare the tables.** A script compares each cell of each table that has an ID column, in the
+   documents that the rows cite, with the row of that ID. A column that no row has is a loss of the
+   import: restore it by script. A second agent decides each other cell that differs.
+5. **Join.** One agent on the strongest model makes one row for one statement, one correction for one
+   row, and one question for one choice. A question becomes a row of the kind `assumption` with the
+   state `open`: its words are the recommended answer, and its reason is the question.
+6. **Import each list** that the agents named, one row for one entry, by script.
+7. **Write one record for each ticket** into `docs/decisions/map/<ticket>.json`: `ticket`, `read` (the
+   digest of the text, which `pnpm decisions map` shows), `statements` (how many the first agent
+   listed), and `items`: each statement that no row held, with its `words`, and `rows` (the rows that
+   hold it now) or `none` (the reason why no row is necessary).
+
+In the first run of this check, 75 tickets had 4,069 statements. 495 were in no row, and the second
+agents found 178 more. They became 404 new rows, 15 open questions and 132 corrections. About 400 rows
+came from seven lists that only documents held. The column with the key, the default and the scope of
+each setting was absent from 1,118 rows.
+
+Done when `pnpm decisions map <number of the map>` exits with 0, and
+`pnpm decisions report --spec <chat | workflows>` lists the rows of the spec and has no section "The
+data of a row is wrong".
 
 ### 2. Plan the areas
 

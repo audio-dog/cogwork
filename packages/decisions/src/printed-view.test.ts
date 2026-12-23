@@ -11,6 +11,7 @@ import {
   renameFeature,
   rows,
   rowsWith,
+  uiRule,
 } from "./report-fixtures.ts";
 import { indexRows } from "./row-index.ts";
 
@@ -166,6 +167,67 @@ describe("the printed view of a build ticket", () => {
     expect(printed).toContain("**LP-45** (prototype item");
     expect(printTicketBody(index, tickets[0]?.body ?? "", namedInOtherTickets(tickets)("#20"))).toContain(
       "**TH-27.1** (acceptance line",
+    );
+  });
+
+  it("names the other features of a shared file and of a shared row, and does not name its own", () => {
+    const shared = indexRows(
+      rowsWith(
+        { ...renameFeature, files: ["apps/web/src/Sidebar.tsx", "apps/web/src/rename.ts"] },
+        { ...pinFeature, bears: [nameDecision.id], files: ["apps/web/src/Sidebar.tsx"] },
+      ),
+    );
+    const printed = printTicketBody(shared, body);
+
+    expect(printed).toContain("    - `.repos/t3code/apps/web/src/Sidebar.tsx` · Also of TH-30");
+    expect(printed).toContain("    - `.repos/t3code/apps/web/src/rename.ts`\n");
+    expect(printed).toContain(
+      "Sources: [1](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697) · Also of TH-30\n",
+    );
+    expect(printed).toContain("- **TH-30** (Later) A person pins a thread.");
+    expect(printTicketBody(shared, "Serves: TH-27.1, CM-12\n")).toContain("- **TH-30** (Later)");
+    expect(printTicketBody(index, body)).not.toContain("Also of");
+    expect(printChatSpec(shared, chatSpecTemplate)).not.toContain("Also of");
+  });
+
+  it("lists the proof that the ticket owes by its kind, with the picture compares", () => {
+    const printed = printTicketBody(index, body);
+
+    expect(printed).toContain("- A Scenario has the row as a tag or as a step: TH-27, TH-27.1\n");
+    expect(printed).toContain("- A test of a module names the row: CM-12\n");
+    expect(printed).toContain("- A picture compare of the built screen and the prototype agrees: LP-45\n");
+  });
+
+  it("does not list the proof of a row that a different ticket names", () => {
+    const tickets = [
+      { label: "#20", body: "Serves: TH-27.1, LP-45\n" },
+      { label: "#21", body },
+    ];
+    const printed = printTicketBody(index, body, namedInOtherTickets(tickets)("#21"));
+
+    expect(printed).toContain("- A Scenario has the row as a tag or as a step: TH-27\n");
+    expect(printed).not.toContain("A picture compare of the built screen");
+  });
+
+  it("prints a rule that a feature lists only in the tickets of that feature", () => {
+    const listed = indexRows(rowsWith({ ...pinFeature, bears: [uiRule.id] }));
+
+    expect(printTicketBody(listed, body)).not.toContain("**R-01** (rule,");
+    expect(printTicketBody(listed, "Serves: TH-30\n")).toContain("    - **R-01** (rule,");
+  });
+
+  it("prints into a ticket for a part of a feature the rules of the feature and the rows that its lines cite", () => {
+    const listed = indexRows(rowsWith({ ...renameFeature, bears: [...renameFeature.bears, uiRule.id] }));
+    const printed = printTicketBody(listed, "Serves: TH-27.1\n");
+
+    expect(printed).toContain("- **R-01** (rule,");
+    expect(printed).toContain("- Rows that the lines of this ticket cite\n  - **LP-44** (prototype item");
+    expect(printTicketBody(listed, "Serves: TH-27.1, LP-44\n")).not.toContain("Rows that the lines");
+  });
+
+  it("does not give a ticket for a journey the proof of the features of the journey", () => {
+    expect(printTicketBody(index, "Serves: JO-01\n")).toContain(
+      "- A Scenario has the row as a tag or as a step: JO-01\n",
     );
   });
 

@@ -149,8 +149,8 @@ export const rows: ReadonlyArray<Row> = [
   renameJourney,
 ];
 
-export const rowsWith = (replacement: Row) =>
-  rows.map((row) => (row.id === replacement.id ? replacement : row));
+export const rowsWith = (...replacements: ReadonlyArray<Row>) =>
+  rows.map((row) => replacements.find(({ id }) => id === row.id) ?? row);
 
 export const rowsWithout = (removed: Row) => rows.filter((row) => row.id !== removed.id);
 

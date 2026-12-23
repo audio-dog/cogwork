@@ -14,7 +14,7 @@ import {
   rows,
 } from "./report-fixtures.ts";
 import type { Evidence, Ticket } from "./report.ts";
-import { type Row, RowId } from "./row.ts";
+import { Row, RowId } from "./row.ts";
 
 const id = (text: string) => RowId.make(text);
 
@@ -74,11 +74,11 @@ const missedItem = {
 
 const withMiss = { ...cleanAudit, covered: 11 };
 
-const draft = (body: string): Ticket => ({
+const draft = (serves: string) => ({
   number: 1,
   draft: "docs/spec/chat/tickets/rename.md",
   open: true,
-  body,
+  body: `**Blocked by:** None\n\n${serves}`,
   mergedPullRequests: [],
 });
 
@@ -188,7 +188,7 @@ describe("the plan of the areas", () => {
 describe("the link stage of an area", () => {
   const listedBy = (feature: string, row: Row) =>
     [...areaRows, row].map((each) =>
-      each.id === feature && each.kind === "feature" ? { ...each, bears: [...each.bears, row.id] } : each,
+      each.id === feature && Row.guards.feature(each) ? { ...each, bears: [...each.bears, row.id] } : each,
     );
 
   it("has no finding when a feature of the area lists each row of each source that the area reads", () => {
@@ -215,6 +215,12 @@ describe("the link stage of an area", () => {
     expect(check(evidenceOf(listedBy("AU-03", naming), withThreads({ notHere })), "link")).toEqual([]);
     expect(check(evidenceOf(listedBy("TH-27", naming)), "link")).toEqual([]);
     expect(
+      checkMessages(
+        evidenceOf(listedBy("AU-03", { ...naming, words: "The branch keeps its name, as in TH-27." })),
+        "link",
+      ),
+    ).toEqual(["GC-7: names TH-27, and TH-27 does not list it"]);
+    expect(
       check(
         evidenceOf(listedBy("AU-03", { ...naming, words: "TH-271 and TH-27.1 are not TH-270." })),
         "link",
@@ -238,7 +244,7 @@ describe("a row that an area gives to a feature of a different area", () => {
   it("is the work of that area, until its feature lists the row", () => {
     const given = evidenceOf(unlisted, withThreads({ rows: [forTheRuns.id], toOthers }));
     const listed = unlisted.map((row) =>
-      row.id === "AU-03" && row.kind === "feature" ? { ...row, bears: [forTheRuns.id] } : row,
+      row.id === "AU-03" && Row.guards.feature(row) ? { ...row, bears: [forTheRuns.id] } : row,
     );
 
     expect(check(evidenceOf(unlisted, withThreads({ rows: [forTheRuns.id] })), "write")).toEqual([
@@ -267,6 +273,20 @@ describe("a row that an area gives to a feature of a different area", () => {
       "WR-12: threads says that it bears on AU-03, and AU-03 does not list it",
     ]);
     expect(answeredBy("Not AU-03: a Trigger gives a Run no name.")).toEqual([]);
+    expect(answeredBy("It does not bear on AU-03.")).toEqual([]);
+  });
+
+  it("goes back to the area that gave it when the other area does not take it", () => {
+    const refused = evidenceOf(unlisted, {
+      areas: [
+        { ...threads, rows: [forTheRuns.id], toOthers },
+        { ...automation, notHere: [{ row: forTheRuns.id, reason: "It does not bear on AU-03." }] },
+      ],
+    });
+
+    expect(checkMessages(refused, "link")).toEqual([
+      "WR-12: automation does not take it for AU-03: place it in threads",
+    ]);
   });
 
   it("names a feature of a different area", () => {

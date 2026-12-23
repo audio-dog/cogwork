@@ -6,6 +6,7 @@ const groups = [
   { group: "proof", title: "No proof of the kind that the row names" },
   { group: "ticket-ids", title: "A build ticket names no ID, or an ID that no row has" },
   { group: "ticket-size", title: "The body of a build ticket is too large for an issue" },
+  { group: "ticket-blocker", title: "A build ticket does not say what a blocker gives" },
   { group: "reference", title: "The pull request does not say what it took from a file of t3code" },
   {
     group: "unlisted",
@@ -13,7 +14,7 @@ const groups = [
   },
   {
     group: "prototype-line",
-    title: "No acceptance line cites the row: a prototype row of behaviour or state, or a reference row",
+    title: "No acceptance line cites the row: a prototype row of behaviour or state",
   },
   {
     group: "prototype-picture",
@@ -25,7 +26,8 @@ const groups = [
     title: "Each feature of the journey is merged, and a Harness has no live run that passed",
   },
   { group: "view", title: "A printed view does not agree with its rows" },
-  { group: "plan", title: "The areas do not split the features, the rows, the IDs or the reference files" },
+  { group: "map", title: "A closed ticket of the map is not compared with the rows as it is now" },
+  { group: "plan", title: "The areas do not split the features, the rows or the IDs" },
   { group: "area-row", title: "The area does not place a row that is its work" },
   {
     group: "feature-line",

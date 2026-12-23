@@ -2,7 +2,16 @@ import * as Hash from "effect/Hash";
 
 import { type Area, type Audit, isInRange, isNewRowIn, Resolution, rowsBySource } from "./area.ts";
 import { type Finding, finding, type FindingGroup } from "./finding.ts";
-import { type Evidence, needsLine, needsListing, printIsStale, reportSpec, reportTickets } from "./report.ts";
+import { servedIds } from "./printed-view.ts";
+import {
+  type Evidence,
+  needsLine,
+  needsListing,
+  printIsStale,
+  reportSpec,
+  reportTickets,
+  ticketName,
+} from "./report.ts";
 import { citedOutsideAScenario, type RowIndex, rowsOf, specFolders } from "./row-index.ts";
 import { type AcceptanceLine, type Feature, proofKindOf, Row } from "./row.ts";
 
@@ -53,24 +62,24 @@ const isOpenAt =
     openGroups[stage].includes(group) || message === printIsStale;
 
 const namesOf = (id: string) =>
-  new RegExp(`(^|[^A-Za-z0-9-])${id.replaceAll(".", String.raw`\.`)}(?![0-9a-z.]|-)`);
+  new RegExp(`(^|[^A-Za-z0-9-])${id.replaceAll(".", String.raw`\.`)}(?![0-9a-z-]|\\.\\d)`);
 
 const linkFindings = (
   { evidence: { index }, areas }: AreaEvidence,
   area: Area,
   scope: ReturnType<typeof scopeOf>,
 ) => {
-  const isNotHere = new Set<string>(area.notHere.map(({ row }) => row));
+  const reasonOf = new Map<string, string>(area.notHere.map(({ row, reason }) => [row, reason]));
   const isNewAnywhere = isNewRowIn(areas);
   const rowsFrom = rowsBySource(index.rows);
   const isLeftOut = (row: Row) =>
-    needsListing(row) && !isNewAnywhere(row.id) && !scope.lists(row.id) && !isNotHere.has(row.id);
+    needsListing(row) && !isNewAnywhere(row.id) && !scope.lists(row.id) && !reasonOf.has(row.id);
   const fromSources = [...new Set(area.reads)].flatMap((source) =>
     rowsFrom(source)
       .filter(isLeftOut)
       .map(({ id }) => finding("area-row", id, `comes from ${source}, which ${area.slug} reads`)),
   );
-  const candidates = index.rows.filter((row) => needsListing(row) && !isNotHere.has(row.id));
+  const candidates = index.rows.filter((row) => needsListing(row) && !reasonOf.has(row.id));
   const namersOf = (feature: Feature) => {
     const names = namesOf(feature.id);
     const isAnUnlistedNamer = (row: Row) =>
@@ -82,7 +91,6 @@ const linkFindings = (
       .toArray();
   };
   const byName = featuresOf(index, area).flatMap(namersOf);
-  const reasonOf = new Map<string, string>(area.notHere.map(({ row, reason }) => [row, reason]));
   const isLeftToThisArea = ({ row, feature }: Area["toOthers"][number]) =>
     area.features.includes(feature) &&
     !namesOf(feature).test(reasonOf.get(row) ?? "") &&
@@ -96,7 +104,22 @@ const linkFindings = (
       )
       .toArray(),
   );
-  return [...fromSources, ...byName, ...fromOthers];
+  const refusedBy = ({ row, feature }: Area["toOthers"][number]) =>
+    areas.filter(
+      ({ features, notHere }) =>
+        features.includes(feature) &&
+        notHere.some((entry) => entry.row === row && namesOf(feature).test(entry.reason)),
+    );
+  const refused = area.toOthers.flatMap((entry) =>
+    refusedBy(entry).map(({ slug }) =>
+      finding(
+        "area-row",
+        entry.row,
+        `${slug} does not take it for ${entry.feature}: place it in ${area.slug}`,
+      ),
+    ),
+  );
+  return [...fromSources, ...byName, ...fromOthers, ...refused];
 };
 
 const isShownInAScenario = (row: Row) =>
@@ -231,14 +254,15 @@ const auditFindings = ({ evidence: { index }, audits }: AreaEvidence, area: Area
   ];
 };
 
-const ticketGroups: ReadonlyArray<FindingGroup> = ["ticket-ids", "ticket-size"];
+const ticketGroups: ReadonlyArray<FindingGroup> = ["ticket-ids", "ticket-size", "ticket-blocker"];
 
 export const areaCheckOf = (areaEvidence: AreaEvidence) => {
   const { evidence } = areaEvidence;
   const inATicket = reportTickets(evidence).filter(
     ({ group }) => group === "ticket" || ticketGroups.includes(group),
   );
-  const ofTickets = () => inATicket;
+  const namesOfTicketsFor = (scope: ReturnType<typeof scopeOf>) =>
+    new Set(evidence.tickets.filter(({ body }) => (servedIds(body) ?? []).some(scope.has)).map(ticketName));
   const ofSpec = { chat: reportSpec(evidence, "chat"), workflows: reportSpec(evidence, "workflows") };
   const stageFindings: Record<
     Stage,
@@ -247,8 +271,12 @@ export const areaCheckOf = (areaEvidence: AreaEvidence) => {
     link: (area, scope) => linkFindings(areaEvidence, area, scope),
     write: (area) => writeFindings(areaEvidence, area),
     audit: (area) => auditFindings(areaEvidence, area),
-    tickets: (_area, scope) =>
-      ofTickets().filter(({ group, subject }) => ticketGroups.includes(group) || scope.has(subject)),
+    tickets: (_area, scope) => {
+      const ofArea = namesOfTicketsFor(scope);
+      return inATicket.filter(({ group, subject }) =>
+        ticketGroups.includes(group) ? ofArea.has(subject) : scope.has(subject),
+      );
+    },
   };
   return (area: Area, stage: Stage) => {
     const scope = scopeOf(evidence.index, area);

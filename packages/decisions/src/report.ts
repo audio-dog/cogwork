@@ -6,16 +6,20 @@ import {
   fileNameOf,
   marksWithNoEnd,
   namedInOtherTickets,
+  ownFeaturesOf,
   printSpecFiles,
   printTicketBody,
   servedIds,
   type SpecFile,
+  withoutFences,
 } from "./printed-view.ts";
 import { checkRows, type RowIndex, rowsOf, type SpecName, specOfFeature, specsOf } from "./row-index.ts";
 import {
   type AcceptanceLine,
   type Feature,
   harnesses,
+  isReplaced,
+  needsPicture,
   type ProofKind,
   proofKindOf,
   Result,
@@ -93,6 +97,7 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
     tickets.flatMap((ticket) => servedRowIds(index, ticket).map((id) => ({ id, ticket }))),
     ({ id }) => id,
   );
+  const chainLengthOf = chainLengthIn(index);
   const servingTickets = (row: Row) => (ticketsByRow.get(row.id) ?? []).map(({ ticket }) => ticket);
   const proofs = new Set(proofNames.map(({ kind, id }) => `${kind} ${id}`));
   const steps = new Set(proofNames.flatMap(({ step, id }) => (step ? [id] : [])));
@@ -182,36 +187,25 @@ const flag = (group: FindingGroup, applies: (row: Row) => boolean, message: stri
 const isBehaviourOrState = (row: Row) =>
   Row.guards["prototype-item"](row) && (row.aspect === "behaviour" || row.aspect === "state");
 
-const isWordsOrLayout = (row: Row) => Row.guards["prototype-item"](row) && !isBehaviourOrState(row);
+export const needsLine = (row: Row) => isBehaviourOrState(row) && !isReplaced(row);
 
-const isReplaced = (row: Row) => row.words.startsWith("Replaced by ");
-
-const isReferenceThatALineProves = (row: Row) =>
-  Row.guards["reference-item"](row) && proofKindOf(row) === "none";
-
-export const needsLine = (row: Row) =>
-  (isBehaviourOrState(row) || isReferenceThatALineProves(row)) && !isReplaced(row);
-
-export const needsListing = Row.isAnyOf([
-  "decision",
-  "inference",
-  "finding",
-  "prototype-item",
-  "reference-item",
-  "assumption",
-]);
+export const needsListing = Row.isAnyOf(["decision", "inference", "finding", "prototype-item", "assumption"]);
 
 const isRejected = (row: Row) => Row.guards.assumption(row) && row.state === "rejected";
 
-const isBuilt = (row: Row) => needsListing(row) && !isReplaced(row) && !isRejected(row);
+const isBuiltIn = (index: RowIndex) => (row: Row) => {
+  const listings = index.listedBy(row.id);
+  const isOfABuiltFeature = listings.length === 0 || listings.some(({ answer }) => answer === "In");
+  return needsListing(row) && !isReplaced(row) && !isRejected(row) && isOfABuiltFeature;
+};
 
-const chainLengths: ReadonlyArray<{ readonly applies: (row: Row) => boolean; readonly links: number }> = [
-  { applies: (row) => proofKindOf(row) !== "none", links: 4 },
-  { applies: isBuilt, links: 3 },
-];
-
-// A row with no proof of its own is done when the pull request of a ticket that serves it is merged.
-const chainLengthOf = (row: Row) => chainLengths.find(({ applies }) => applies(row))?.links ?? 1;
+const chainLengthIn = (index: RowIndex) => {
+  const lengths: ReadonlyArray<{ readonly applies: (row: Row) => boolean; readonly links: number }> = [
+    { applies: (row) => proofKindOf(row) !== "none", links: 4 },
+    { applies: isBuiltIn(index), links: 3 },
+  ];
+  return (row: Row) => lengths.find(({ applies }) => applies(row))?.links ?? 1;
+};
 
 export const isUnlistedIn = ({ index, specFiles }: Pick<Evidence, "index" | "specFiles">) => {
   const placements = placementsOf(specFiles);
@@ -237,7 +231,7 @@ const pictureFlag = (results: ReadonlyArray<Result>) => {
   );
   return flag(
     "prototype-picture",
-    (row) => isWordsOrLayout(row) && !isReplaced(row) && !agreed.has(row.id),
+    (row) => needsPicture(row) && !agreed.has(row.id),
     "no result of a picture compare says that the built screen agrees",
   );
 };
@@ -295,11 +289,17 @@ const ticketIdFindings = (index: RowIndex, ticket: Ticket) => {
   return messages.flatMap((message) => found("ticket-ids", ticketName(ticket), message));
 };
 
-const ticketLabel = ({ number, draft }: Ticket) => (draft === undefined ? `#${number}` : fileNameOf(draft));
+const ticketLabel = (ticket: Ticket) => fileNameOf(ticketName(ticket));
+
+const isLive = ({ open, mergedPullRequests }: Ticket) => open || mergedPullRequests.length > 0;
 
 export const printedBodyOf = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
   const elsewhere = namedInOtherTickets(
-    tickets.map((ticket) => ({ label: ticketLabel(ticket), body: ticket.body })),
+    tickets
+      .values()
+      .filter(isLive)
+      .map((ticket) => ({ label: ticketLabel(ticket), body: ticket.body }))
+      .toArray(),
   );
   return (ticket: Ticket) => printTicketBody(index, ticket.body, elsewhere(ticketLabel(ticket)));
 };
@@ -317,6 +317,42 @@ const ticketSizeFindings = (printedBody: PrintedBody, ticket: Ticket) => {
   );
 };
 
+const blockedByPattern = /^(?:\*\*blocked by:?\*\*:?|#+[ \t]*blocked by:?)[ \t]*(.*)$/im;
+const sectionEndPattern = /^(?:#+ |\*\*[^*\n]+\*\*|serves[ \t]*:|<details|<!--)/im;
+const itemStartSource = String.raw`(?:[-*+]|\d+[.)])[ \t]+`;
+const itemBreakPattern = new RegExp(`\\n(?=${itemStartSource})`);
+const itemStartPattern = new RegExp(`^${itemStartSource}`);
+
+const blockedBySectionOf = (body: string) => {
+  const text = withoutFences(body).replaceAll("\r\n", "\n");
+  const start = blockedByPattern.exec(text);
+  if (start === null) return undefined;
+  const after = text.slice(start.index + start[0].length);
+  return `${start[1] ?? ""}\n${after.slice(0, sectionEndPattern.exec(after)?.index ?? after.length)}`;
+};
+
+const blockersOf = (section: string) =>
+  section
+    .split(itemBreakPattern)
+    .map((item) => item.trim().replace(itemStartPattern, "").replaceAll(/[*_]/g, "").replaceAll(/\s+/g, " "))
+    .filter((item) => item !== "");
+
+const givesNothing = (blocker: string) => !/\bgives:\s*\S/i.test(blocker) && !/^none\b/i.test(blocker);
+
+const blockerMessagesOf = (body: string) => {
+  const section = blockedBySectionOf(body);
+  if (section === undefined) return ["the body has no list `Blocked by`"];
+  const blockers = blockersOf(section);
+  if (blockers.length === 0)
+    return ["the list `Blocked by` is empty: write `None` for a ticket with no blocker"];
+  return blockers
+    .filter(givesNothing)
+    .map((blocker) => `the blocker "${blocker.slice(0, 80)}" has no \`Gives:\` text`);
+};
+
+const ticketBlockerFindings = (ticket: Ticket) =>
+  blockerMessagesOf(ticket.body).flatMap((message) => found("ticket-blocker", ticketName(ticket), message));
+
 export const printIsStale = "run `pnpm decisions print`";
 
 const ticketViewFindings = (printedBody: PrintedBody, ticket: Ticket) => {
@@ -326,11 +362,13 @@ const ticketViewFindings = (printedBody: PrintedBody, ticket: Ticket) => {
 
 const ticketFindings = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
   const printedBody = printedBodyOf(index, tickets);
-  return (ticket: Ticket) => [
-    ...ticketIdFindings(index, ticket),
-    ...ticketSizeFindings(printedBody, ticket),
-    ...ticketViewFindings(printedBody, ticket),
-  ];
+  return (ticket: Ticket) => [...ticketIdFindings(index, ticket), ...ticketViewFindings(printedBody, ticket)];
+};
+
+const openTicketFindings = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
+  const printedBody = printedBodyOf(index, tickets);
+  return (ticket: Ticket) =>
+    ticket.open ? [...ticketSizeFindings(printedBody, ticket), ...ticketBlockerFindings(ticket)] : [];
 };
 
 const unknownIdsIn = (index: RowIndex, text: string) =>
@@ -363,6 +401,7 @@ export const reportAll = (evidence: Evidence, liveRunEvidence: LiveRunEvidence) 
     ...checkRows(index),
     ...index.rows.flatMap((row) => finders.flatMap((find) => find(row))),
     ...buildTickets(evidence.tickets).flatMap(ticketFindings(index, evidence.tickets)),
+    ...buildTickets(evidence.tickets).flatMap(openTicketFindings(index, evidence.tickets)),
     ...specFileFindings(index, specFiles),
   ];
 };
@@ -386,6 +425,7 @@ export const reportTickets = (evidence: Evidence, rows: ReadonlyArray<Row> = evi
   ...checkRows(evidence.index),
   ...rows.flatMap(makeChain(evidence).gapToTicket),
   ...buildTickets(evidence.tickets).flatMap(ticketFindings(evidence.index, evidence.tickets)),
+  ...buildTickets(evidence.tickets).flatMap(openTicketFindings(evidence.index, evidence.tickets)),
 ];
 
 export interface PullRequest {
@@ -395,11 +435,10 @@ export interface PullRequest {
 }
 
 const unreadFiles = (index: RowIndex, tickets: ReadonlyArray<Ticket>, { number, body }: PullRequest) =>
-  rowsOf(index, [...new Set(tickets.flatMap((ticket) => servedIds(ticket.body) ?? []))])
-    .filter(Row.guards.feature)
+  ownFeaturesOf(index, [...new Set(tickets.flatMap((ticket) => servedIds(ticket.body) ?? []))])
     .flatMap((feature) =>
       (feature.files ?? [])
-        .filter((file) => !body.includes(file))
+        .filter((file) => !body.includes(`\`${file}\``))
         .map((file) => `its body does not say what the build took from ${file} of ${feature.id}`),
     )
     .flatMap((message) => found("reference", `#${number}`, message));
