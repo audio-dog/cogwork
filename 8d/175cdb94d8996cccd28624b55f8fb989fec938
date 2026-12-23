@@ -1,0 +1,37 @@
+docs/decisions/areas/chat-composer-input-mentions.json
+  s_c8d82926218d7d::t_adcbd915de159f 14-19
+docs/decisions/audits/chat-composer-input-mentions-1-a.json
+  s_c8d82926218d7d::t_c8805318426987 14-18,24-28,34-38,44-48,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,154-158,164-168,174-178,184-188,194-198,204-208,224-228,234-238,244-248,254-258,274-278
+docs/decisions/audits/chat-composer-input-mentions-1-b.json
+  s_c8d82926218d7d::t_fcf67d6d239f6c 14-18,24-28,34-38,44-48,54-58,74-78,84-88,94-98,104-108,114-118,124-128,144-148,154-158
+docs/decisions/rows/1523-features-composer-1.json
+  s_c8d82926218d7d::t_2a0df0a9cf9303 26-27,29-43,65-73,100-103,120-126,147-148,150,176-177,181,185-187,189-190
+docs/decisions/rows/1523-features-composer-input-mentions-1.json
+  s_c8d82926218d7d::t_f8a69e019acb76 1-132
+docs/decisions/rows/chat-composer-input-mentions-1.json
+  s_c8d82926218d7d::t_80790f573ed097 198,200-201,205,238,276,280,287-290,293
+docs/decisions/rows/chat-composer-input-mentions-3.json
+  s_c8d82926218d7d::t_e5c3c259363b3a 64,154-157,182,278
+docs/decisions/rows/chat-composer-input-mentions-4.json
+  s_c8d82926218d7d::t_b74a51dac4e2d9 55,59
+docs/decisions/rows/chat-composer-input-mentions-5.json
+  s_c8d82926218d7d::t_0c5585ccbf2171 1-301
+docs/decisions/rows/chat-composer-input-mentions-assumptions-1.json
+  s_c8d82926218d7d::t_ea66b716ff5ce4 57,62-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8d175cdb94d8996cccd28624b55f8fb989fec938",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
