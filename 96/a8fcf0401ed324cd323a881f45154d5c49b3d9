@@ -1,0 +1,23 @@
+docs/decisions/areas/chat-plan-mode.json
+  s_c8d82926218d7d::t_a012af0e7f1e20 172-176
+docs/decisions/rows/1523-features-approvals-plan-2.json
+  s_c8d82926218d7d::t_bc2f7fcdcb497b 54-55,99-101,136-137,235-236
+docs/decisions/rows/1537-plan-mode-3.json
+  s_c8d82926218d7d::t_82854ccfe073cc 128,134,141,145,284,297,303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "96a8fcf0401ed324cd323a881f45154d5c49b3d9",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
