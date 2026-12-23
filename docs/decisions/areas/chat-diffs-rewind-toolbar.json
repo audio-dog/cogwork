@@ -59,8 +59,7 @@
       { "row": "KB-12", "feature": "DI-02" },
       { "row": "AS-4503", "feature": "DI-02" },
       { "row": "AS-4505", "feature": "DI-07a" },
-      { "row": "SP-AP-152", "feature": "DI-05" },
-      { "row": "AS-4504", "feature": "SH-04" }
+      { "row": "SP-AP-152", "feature": "DI-05" }
     ]
   }
 ]
