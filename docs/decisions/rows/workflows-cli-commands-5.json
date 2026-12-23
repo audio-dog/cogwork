@@ -1,0 +1,327 @@
+[
+  {
+    "id": "AU-12.50",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run waits for the answer to a question. A person runs `cogwork thread send <thread> \"Yes\"` with the thread of the Run. The turn continues, and the Run banner shows \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["CM-03", "HI-46"]
+  },
+  {
+    "id": "AU-12.51",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Run of a thread ended as done. A person runs `cogwork thread send <thread> \"What did you change?\"`. The timeline shows the reply of the agent, and the Run banner still shows \"Done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["CM-02"]
+  },
+  {
+    "id": "AU-12.52",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Subagent that the Harness started has a thread. A person runs `cogwork thread send` with the ID of that thread. The command ends with exit code 1 and prints \"This subagent is run by its provider and cannot take messages. Message the parent thread instead.\" The timeline of the Subagent has no new message.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L327"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["TO-10", "CM-30"]
+  },
+  {
+    "id": "AU-12.53",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No thread has the ID \"missing\". A person runs `cogwork thread send missing \"Hello\"`. The command ends with exit code 1 and prints \"Thread missing was not found.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/OrchestratorMcpService.ts#L1629"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.54",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The thread is idle. A person runs `cogwork thread send <thread> \"Now fix it\" --wait`, and the turn ends with the reply \"Fixed.\" The command prints \"Fixed.\" and ends with exit code 0.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1145"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.55",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A turn runs. A person runs `cogwork thread send <thread> \"Then test\" --wait`. The running turn ends with the reply \"One\", and the turn of the message ends with the reply \"Two\". The command prints only \"Two\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L687"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.56",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The thread \"Fix the login\" has 12 messages. A person runs `cogwork thread show <thread>`. The command prints the title, a line with the ID, the status and the account with the model, and then the 10 latest messages, the oldest first. Each message has \"[user]\" or \"[assistant]\" on the line above it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1245",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1208",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.57",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread show <thread> --messages 1`. The command prints only the latest message below the lines of the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1208"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.58",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A thread has one open question. A person runs `cogwork thread show <thread>`. The command prints \"Waiting for 1 answer(s).\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1255"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.59",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The latest turn of a thread failed. A person runs `cogwork thread show <thread>`. The command prints a line that starts with \"Error: \" and has the error of the turn.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1258"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.60",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread show <thread> --json`. The command prints one JSON object with the keys `thread`, `messages` and `error`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1243"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.61",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"cogwork\" has two threads. A person runs `cogwork thread list` in the folder of the Project. The command prints one line for each thread, the newest first, with the ID, the status and the title.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L999",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.62",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread list --project <project>` in a folder outside each Project. The command prints the threads of the Project that `--project` names.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L969"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.63",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "Three threads of the Project are idle, work, and wait for the answer to a question. A person runs `cogwork thread list`. The statuses are \"Idle\", \"Working\" and \"Input\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L998"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7204", "WR-Q2"]
+  },
+  {
+    "id": "AU-12.64",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A thread has a Subagent. A person runs `cogwork thread list`. The command prints the thread, and it prints no line for the Subagent.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L990"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["CM-30"]
+  },
+  {
+    "id": "AU-12.65",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread list --json`. The command prints one JSON array with each thread of the Project.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L995"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.66",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app is closed and no daemon runs. A person runs `cogwork thread list`. The command ends with exit code 1 and prints \"No running Cogwork server uses <Data folder>. Start Cogwork, then retry.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L67"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-13.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork --help` in a terminal. The help lists `app`, `daemon`, `doctor`, `project`, `runs`, `status`, `thread` and `workflow`. It does not list `workspace`, `contribution-settings`, `operation-settings`, `hand-back`, `replay`, `run-events`, `limits`, `serve` or `update`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["RD-102", "PM-39", "DL-14", "MA-Q17", "AS-7207", "AS-7208"]
+  },
+  {
+    "id": "AU-13.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app is closed. A person runs `cogwork` with no command. The command prints the help, and `cogwork status` then shows that no daemon runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["AS-7207"]
+  },
+  {
+    "id": "AU-13.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app is closed. A person runs `cogwork daemon` in one terminal and `cogwork status` in a second terminal. The first line of the status starts with \"daemon: running\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["CS-06", "AS-7207"]
+  },
+  {
+    "id": "AU-13.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app is open. A person runs `cogwork daemon` in a terminal. The command ends, its error starts with \"A Cogwork server already owns <Data folder>.\", and a person can send a message in the window.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/serverOwnership.ts#L51"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["AS-7207"]
+  },
+  {
+    "id": "AU-13.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "`cogwork daemon` runs, and a turn is on hold. A person presses Ctrl+C in the terminal one time. The command ends, and it does not wait for the end of the turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PO-42", "RD-107"]
+  },
+  {
+    "id": "AU-13.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app is open. A person runs `COGWORK_HOME=<a new empty folder> cogwork status`. The command shows that no daemon runs. With the Data folder of the app in `COGWORK_HOME`, the status shows \"daemon: running\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["DA-01", "DA-02"]
+  },
+  {
+    "id": "AU-13.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `COGWORK_HOME=data cogwork status`. The command ends with an error that starts with \"COGWORK_HOME must be an absolute path\", and the working folder has no new folder `data`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["DA-06", "DA-01"]
+  },
+  {
+    "id": "AU-13.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app has the Project \"cogwork\". A person runs `cogwork status`. Below \"projects:\", the command prints a line with the name, the ID and the folder of the Project, and no line has the word \"workspace\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-39", "RD-142"]
+  },
+  {
+    "id": "AU-13.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app is closed and no daemon runs. A person runs `cogwork status`. The command prints \"daemon: needs a daemon\" and ends with exit code 0.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["RD-141"]
+  }
+]

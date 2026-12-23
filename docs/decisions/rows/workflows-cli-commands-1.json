@@ -1,0 +1,320 @@
+[
+  {
+    "id": "AU-08.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow --help` in a terminal. The help lists `list`, `get`, `create`, `replace`, `switch`, `delete`, `export`, `import`, `validate`, `templates`, `create-template` and `catalog`. It does not list `edit`, `publish`, `resume`, `questions`, `signal`, `withdraw`, `hooks` or `store`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201", "AS-7202", "WM-70", "RD-149"]
+  },
+  {
+    "id": "AU-08.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "Cogwork has the Workflow \"Implement\", which is on, and the Workflow \"Triage\", which is off. A person runs `cogwork workflow list`. The command prints one line for each Workflow, with its name, \"on\" or \"off\", and its revision.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "AS-7201", "AS-2911"]
+  },
+  {
+    "id": "AU-08.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow list --json`. The command prints one JSON array that has the name, the on or off state and the revision of each Workflow.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L924"
+    ],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201"]
+  },
+  {
+    "id": "AU-08.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Fix the findings\" is on, and a Diagnostic stops it. A person runs `cogwork workflow get \"Fix the findings\"`. The command prints the text of the document, \"on\", the revision and the message of the Diagnostic.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "WM-22"]
+  },
+  {
+    "id": "AU-08.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The file `triage.md` has the document of the Workflow \"Triage\" as Markdown with front matter. A person runs `cogwork workflow create triage.md`. The command prints the name and the revision, and the list of Workflows in the window has the row \"Triage\" with \"Off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "WM-05", "AS-7201", "AS-2914", "RD-149"]
+  },
+  {
+    "id": "AU-08.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person sends the document of the Workflow \"Triage\" to the standard input of `cogwork workflow create -`. The list of Workflows in the window has the row \"Triage\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L305"
+    ],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201"]
+  },
+  {
+    "id": "AU-08.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A file has a document with `sends-to` and `account`. A person runs `cogwork workflow create` with the file. The command ends with exit code 1, its error has the key `account` as the path, and the list of Workflows has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-22", "MA-511", "MA-513"]
+  },
+  {
+    "id": "AU-08.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" has the revision 1, and it is on. A person runs `cogwork workflow create` with a file that has a new text and the same name. The list of Workflows has one row \"Triage\", and the editor shows the new text, \"Revision 2\" and \"On\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-2916", "WM-70"]
+  },
+  {
+    "id": "AU-08.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" has the revision 1. A person runs `cogwork workflow replace Triage triage.md --revision 1` with a new text in the file. The editor shows the new text and \"Revision 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "WM-21", "AS-7201"]
+  },
+  {
+    "id": "AU-08.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" has the revision 2. A person runs `cogwork workflow replace Triage triage.md --revision 1`. The command ends with exit code 1, and the editor shows the text of the revision 2 with \"Revision 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "WM-21"]
+  },
+  {
+    "id": "AU-08.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" is off. A person runs `cogwork workflow switch Triage on`. The switch of the Workflow in the window has the word \"On\", and the header shows the same revision as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "WM-21", "AS-7201"]
+  },
+  {
+    "id": "AU-08.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" is on. A person runs `cogwork workflow switch Triage off`. The switch of the Workflow in the window has the word \"Off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "AS-7201"]
+  },
+  {
+    "id": "AU-08.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow delete Triage`. The list of Workflows in the window has no row \"Triage\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "AS-7201"]
+  },
+  {
+    "id": "AU-08.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No Workflow has the name \"Missing\". A person runs `cogwork workflow get Missing`. The command ends with exit code 1, and its error names \"Missing\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201"]
+  },
+  {
+    "id": "AU-08.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow export Triage > triage.md`. The file has the same Markdown text with front matter as the view \"Text\" of the editor.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "WM-05"]
+  },
+  {
+    "id": "AU-08.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person exports the Workflow \"Triage\", deletes it, and runs `cogwork workflow import triage.md`. The list of Workflows has the row \"Triage\", and its switch has the word \"Off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "WM-05", "AS-7203", "WE-119"]
+  },
+  {
+    "id": "AU-08.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" exists. A person runs `cogwork workflow import triage.md`. The command ends with exit code 1 and prints \"A Workflow with the name Triage exists. Pass --name <new name> to import a copy, or --replace to replace it.\" The Workflow \"Triage\" keeps its revision.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7203", "WE-112"]
+  },
+  {
+    "id": "AU-08.18",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" exists. A person runs `cogwork workflow import triage.md --name \"Triage 2\"`. The list of Workflows has the rows \"Triage\" and \"Triage 2\", and \"Triage 2\" is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7203", "WE-112"]
+  },
+  {
+    "id": "AU-08.19",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" has the revision 1, and it is on. A person runs `cogwork workflow import triage.md --replace` with a different text in the file. The editor shows the text of the file, \"Revision 2\" and \"On\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7203", "WE-112", "WE-Q13"]
+  },
+  {
+    "id": "AU-08.20",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A file has a Workflow whose `projects` names \"docs-site\", and the machine has no such Project. A person runs `cogwork workflow import` with the file. The command prints \"This machine has no Project docs-site.\", and the list of Workflows has the new Workflow.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7203", "WE-115", "WE-Q14"]
+  },
+  {
+    "id": "AU-08.21",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A file does not decode as a Workflow document. A person runs `cogwork workflow import` with the file. The command ends with exit code 1 and prints \"This text does not decode\" with the reason, and the list of Workflows has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WE-118", "WM-22"]
+  },
+  {
+    "id": "AU-08.22",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The chain Trigger of a correct document in a file has the name \"Missing\", and no Workflow has this name. A person runs `cogwork workflow validate` with the file. The command prints the Diagnostic that stops the Workflow, and the list of Workflows has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-22", "RD-149"]
+  },
+  {
+    "id": "AU-08.23",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow templates`. The command prints Triage, Implement, Follow-up, Stacked implement, Stacked follow-up, and Granola to Issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-08", "AS-7201"]
+  },
+  {
+    "id": "AU-08.24",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow create-template` with the template Triage in its GitHub form. The list of Workflows in the window has the new Workflow with \"Off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-08", "AS-7201", "WM-21"]
+  },
+  {
+    "id": "AU-08.25",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow catalog`. The command prints each entry of the Trigger catalog, with `schedule.daily` and `github.issue-has-label` among them.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-32", "AS-7201"]
+  },
+  {
+    "id": "AU-08.26",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" is on, and the issue #13 of the Project \"cogwork\" matches its Trigger, but no poll ran yet. A person runs `cogwork runs start Implement --project <project> --item \"#13\"`. The command prints the ID of the Run, and the thread list shows a thread for the Run with \"Implement\" and \"#13\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-35", "WM-70", "AS-7201"]
+  },
+  {
+    "id": "AU-08.27",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Trigger of \"Implement\" is an issue with the label `ready-for-agent`, and the issue #14 does not have the label. A person runs `cogwork runs start Implement --project <project> --item \"#14\"`. The thread list shows a thread for the Run of #14.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-35", "WM-A11"]
+  },
+  {
+    "id": "AU-08.28",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Triggers of \"Implement\" are for issues, and #20 is a pull request. A person runs `cogwork runs start Implement --project <project> --item \"#20\"`. The command ends with exit code 1, and the thread list has no new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-35"]
+  }
+]

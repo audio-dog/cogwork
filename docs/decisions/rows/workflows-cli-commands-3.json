@@ -1,0 +1,329 @@
+[
+  {
+    "id": "AU-08.59",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "Three Runs for the issue #13 ended as not done, and the issue still matches the Trigger. A person runs `cogwork start-over` for #13 and answers yes, and the clock moves to the next poll. The thread list shows a new thread for a Run of #13, and its first message lists no earlier Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["DL-06"]
+  },
+  {
+    "id": "AU-08.60",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app is closed and no daemon runs. A person runs `cogwork workflow list`. The command ends with exit code 1 and prints \"No running Cogwork server uses <Data folder>. Start Cogwork, then retry.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L67"
+    ],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": []
+  },
+  {
+    "id": "AU-12.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The working folder of a terminal is the folder of the Project \"cogwork\". A person runs `cogwork thread start . \"Find why the tests are slow\"`. The command prints only the ID of the new thread and ends with exit code 0.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1087"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Find why the tests are slow\"`, and the turn is on hold. The thread list has a card of the Project \"cogwork\" with the title \"Find why the tests are slow\" and \"Working\", and the timeline shows the message as a message of the person.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7205", "CM-11"]
+  },
+  {
+    "id": "AU-12.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A turn of the thread \"Fix the login\" runs, and `cogwork thread start . \"Check the docs\"` runs in the working folder of that thread, as in a script of its agent. The thread list has the row \"Check the docs\", and the section \"Lineage\" of \"Fix the login\" does not show it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7205", "WM-01", "CM-12"]
+  },
+  {
+    "id": "AU-12.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start ~/sites/cogwork/apps \"Hello\"`, and `~/sites/cogwork` is the folder of the Project \"cogwork\". The new thread is in the Project \"cogwork\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L361"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person adds `~/sites` and `~/sites/cogwork` as two Projects, and runs `cogwork thread start ~/sites/cogwork/apps \"Hello\"`. The new thread is in the Project of `~/sites/cogwork`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L361"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["PM-07"]
+  },
+  {
+    "id": "AU-12.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The working folder of a terminal is the worktree folder of a thread of the Project \"cogwork\". A person runs `cogwork thread start . \"Hello\"`. The new thread is in the Project \"cogwork\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L361"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start <project> \"Hello\"` with the ID of the Project \"cogwork\". The new thread is in the Project \"cogwork\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1009"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["PM-04"]
+  },
+  {
+    "id": "AU-12.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No Project has the folder `/tmp/other`. A person runs `cogwork thread start /tmp/other \"Hello\"`. The command ends with exit code 1 and prints \"No Cogwork project matches '/tmp/other'. Pass a project id or a path inside a project.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L118"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person sends a text of three lines to the standard input of `cogwork thread start . -`. The timeline of the new thread shows a message with the three lines.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L305"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \" \"`. The command ends with exit code 1 and prints \"The message is empty.\", and the thread list has no new thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L311"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start .` with a message whose first line has 120 characters. The title of the new thread is the start of that line with \"…\" at the end, and it has at most 80 characters.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L835"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Look at this\" --title \"Slow tests\"`. The card of the new thread has the title \"Slow tests\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1012"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Look at this\" --generate-title`, and the Harness gives the title \"Slow test suite\". The card of the new thread changes its title from \"Look at this\" to \"Slow test suite\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1016"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The default model of the Project is a model of Claude. A person runs `cogwork thread start . \"Hello\" --account codex --model <a model of Codex>` and opens the thread. The model picker of the composer shows the model of Codex.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1022"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["HA-03", "HA-02", "AS-7206"]
+  },
+  {
+    "id": "AU-12.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --model <a model of Codex>` with no `--account`. The command ends with exit code 1 and prints \"--account and --model go together.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L896"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7206"]
+  },
+  {
+    "id": "AU-12.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --account claude --model <a model of Claude> --option effort=high` and opens the thread. The composer shows the effort \"High\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1030"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7206", "HA-03"]
+  },
+  {
+    "id": "AU-12.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --option effort=high` with no account and no model. The command ends with exit code 1 and prints \"--option needs --account and --model.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L900"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7206"]
+  },
+  {
+    "id": "AU-12.18",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --account claude --model <a model of Claude> --option high`. The command ends with exit code 1 and prints \"--option 'high' is not id=value.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L910"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7206"]
+  },
+  {
+    "id": "AU-12.19",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project has the default model of the machine. A person runs `cogwork thread start . \"Hello\"` with no model and opens the thread. The model picker of the composer shows the default model.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1026"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.20",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The default model has no usage left, and a fallback model is set. A person runs `cogwork thread start . \"Hello\"` with no model and opens the thread. The model picker of the composer shows the fallback model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["HA-23", "HA-22"]
+  },
+  {
+    "id": "AU-12.21",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No setting has a value for \"Permissions\". A person runs `cogwork thread start . \"Hello\"` and opens the thread. The Permission mode of the composer is \"Full access\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["SP-03"]
+  },
+  {
+    "id": "AU-12.22",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project has the value \"Supervised\" for \"Permissions\". A person runs `cogwork thread start . \"Hello\"` and opens the thread. The Permission mode of the composer is \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["SP-03", "SET-20"]
+  },
+  {
+    "id": "AU-12.23",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The setting \"Workspace\" is \"Current checkout\". A person runs `cogwork thread start . \"Hello\"`. The fake Harness starts in the folder of the Project, and the disk has no new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["PM-28", "GC-01"]
+  },
+  {
+    "id": "AU-12.24",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The setting \"Workspace\" of the Project is \"New worktree\". A person runs `cogwork thread start . \"Hello\"` with no `--worktree`. The fake Harness starts in a new worktree folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/toolkits/project/handlers.ts#L418"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["PM-28", "PF-05"]
+  }
+]
