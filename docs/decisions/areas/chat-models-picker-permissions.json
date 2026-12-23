@@ -21,7 +21,345 @@
       "https://github.com/audio-dog/cogwork/issues/1659",
       "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "SP-08",
+        "reason": "The row is about who can start a Run by a GitHub Trigger, and AU-07a lists it."
+      },
+      {
+        "row": "SP-A3",
+        "reason": "The row is about the terminal of the person, and TE-01, TE-08 and TL-4 list it."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "SP-09",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SP-10",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SP-13",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SP-A6",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-1010",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-1011",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-1012",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-1032",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-306",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-1016",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WM-54",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WE-D6",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SP-12",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SP-12",
+        "feature": "AU-06"
+      },
+      {
+        "row": "SP-13",
+        "feature": "AU-06"
+      },
+      {
+        "row": "SP-09",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "SP-A2",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "SP-11",
+        "feature": "AU-14"
+      },
+      {
+        "row": "SP-12",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-1006",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-1007",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-1007",
+        "feature": "AQ-11"
+      },
+      {
+        "row": "MA-1016",
+        "feature": "SA-06"
+      },
+      {
+        "row": "SP-19",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "SP-20",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "SP-20",
+        "feature": "GI-05"
+      },
+      {
+        "row": "SP-20",
+        "feature": "GI-20"
+      },
+      {
+        "row": "SP-20",
+        "feature": "AQ-07"
+      },
+      {
+        "row": "SP-A2",
+        "feature": "GI-07"
+      },
+      {
+        "row": "SP-07",
+        "feature": "GI-12"
+      },
+      {
+        "row": "SP-17",
+        "feature": "SC-01a"
+      },
+      {
+        "row": "MA-705",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-724",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-1017",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-1022",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-1022",
+        "feature": "TC-08"
+      },
+      {
+        "row": "SP-A8",
+        "feature": "MS-04"
+      },
+      {
+        "row": "WI-06",
+        "feature": "MS-04"
+      },
+      {
+        "row": "MA-705",
+        "feature": "MS-05"
+      },
+      {
+        "row": "SP-MP-8",
+        "feature": "MO-12"
+      },
+      {
+        "row": "SP-MP-12",
+        "feature": "MO-12"
+      },
+      {
+        "row": "SP-MP-19",
+        "feature": "MO-12"
+      },
+      {
+        "row": "SP-MP-20",
+        "feature": "MO-12"
+      },
+      {
+        "row": "SP-MP-21",
+        "feature": "MO-12"
+      },
+      {
+        "row": "SP-MP-34",
+        "feature": "MO-12"
+      },
+      {
+        "row": "SP-MP-49",
+        "feature": "MO-12"
+      },
+      {
+        "row": "SP-MP-56",
+        "feature": "MO-12"
+      },
+      {
+        "row": "SP-HA-263",
+        "feature": "MO-12"
+      },
+      {
+        "row": "SP-HA-320",
+        "feature": "MO-12"
+      },
+      {
+        "row": "SP-HA-263",
+        "feature": "MO-09"
+      },
+      {
+        "row": "AS-3901",
+        "feature": "MO-09"
+      },
+      {
+        "row": "LP-126",
+        "feature": "MO-14"
+      },
+      {
+        "row": "LP-285",
+        "feature": "MO-14"
+      },
+      {
+        "row": "AS-3907",
+        "feature": "MO-14"
+      },
+      {
+        "row": "SP-MP-50",
+        "feature": "MO-15"
+      },
+      {
+        "row": "SP-MP-23",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-MP-24",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-MP-64",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-MP-70",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-MP-71",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "LO-30",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "MA-1145",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-HA-320",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-HA-324",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-MP-10",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "SP-MP-23",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "SP-MP-24",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "SP-MP-51",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "SP-MP-48",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "SP-HA-320",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "SP-HA-324",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "AS-3903",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "AS-3908",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "SP-HA-324",
+        "feature": "PJ-11"
+      },
+      {
+        "row": "SP-MP-52",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-HA-246",
+        "feature": "PS-01"
+      },
+      {
+        "row": "SP-HA-254",
+        "feature": "PS-04"
+      },
+      {
+        "row": "SP-HA-324",
+        "feature": "PS-04"
+      },
+      {
+        "row": "SP-HA-265",
+        "feature": "PS-05"
+      },
+      {
+        "row": "AS-3901",
+        "feature": "PS-05"
+      },
+      {
+        "row": "SP-PR-268",
+        "feature": "PJ-09"
+      },
+      {
+        "row": "AS-3905",
+        "feature": "TL-7"
+      }
+    ]
   }
 ]

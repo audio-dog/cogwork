@@ -1,0 +1,102 @@
+[
+  {
+    "id": "AS-3901",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-MP-14 gives the rail of the model picker one button for each Harness, and HA-03 and SP-HA-320 say that a Model selection names a Harness account, so the same model of two accounts is two selections. The rail has one button for each Harness account, in the order Claude, Codex, Cursor, with the first account of a Harness before its other accounts. The label and the tooltip of a button are the label of the account, for example \"Claude\" and \"Claude · Work\". The tab of a button lists the models of that account. The other choice: one button for each Harness, and a choice of the account in each row.",
+    "reason": "HA-03 is a decision of the map, and the prototype lists Harnesses because its fixture has one account of each (SP-HA-320). t3code has one button for each provider instance.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3902",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-MP-32 asks what the model picker shows for a model whose Harness is turned off, is not ready or is not installed, and the rail of the prototype has no such state (SP-MP-57). An account that is off has no rail button, and the search does not find its models. An account that is on, and that is not installed or is signed out, has a rail button. Its tab lists no model, and it shows the status text of the account and the button \"Open provider setup\", which opens the page Harnesses with that account selected. The other choice: each model of the account stays in the list, disabled, with the cause in a tooltip.",
+    "reason": "SP-HA-324 says that the models of an account that is off are not selectable. t3code has these states, and SP-MP-57 is marked as shown only.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3903",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AS-211, AS-212, AS-213 and AS-227 give the rules for the row \"Text generation model\": a model that the machine does not have, a stored effort that the model does not have, the reset of the effort, and the problem text of the effort. SP-TH-129, SP-TH-130, SP-MP-36, SP-MP-37 and SP-MP-69 ask the same questions for each model setting. The four rules apply also to the rows \"Model\" and \"Fallback model\" of Settings, and the rule of AS-212 applies to the composer. For the row \"Model\", the value in place of a model that the machine does not have is \"Automatic\". The effort of a level applies to the model that is in effect there, also when that model comes from a different source, and the reset button of the row also shows when the file of the level has only the effort. The other choice: a rule of its own for each row.",
+    "reason": "The rows use one control (SP-MP-48), so one rule for each question is sufficient. It replaces the reset of SP-MP-30, which removes only the model, and the button \"Effort\" of SP-MP-23 and SP-MP-54, which the prototype cannot show.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3904",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MO-07 says that a new thread uses the last account, model and options, and SP-TH-81 asks for the rule that selects the model when the row \"Model\" of Settings shows \"Automatic\". With \"Automatic\", a new thread gets the account, the model, the effort and the other options that the person selected last in the composer of any thread or of the home screen. The memory is one for the machine, and it stays after a restart. A model in the row \"Model\", of the machine or of the Project, has priority over the memory. The other choice: \"Automatic\" always gives the default model of the first account that is ready.",
+    "reason": "The sentence of MO-07 gives the memory, and the text \"selected automatically\" of SP-TH-13 is the value with no model. AS-107 uses the same rule for the next draft.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3905",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-222 gives a change of the Harness the line \"Continued on Claude · Portable handoff from Codex\", and PH-61 gives it the line \"Context handoff\" with the two models and no counts. The timeline shows the line of PH-61, and it does not show the line of LP-222 for a change of the Harness. The line of LP-222 for a change of the model inside one Harness stays. The other choice: the words of LP-222.",
+    "reason": "The maintainer selected the line of t3code in PH-61, and that is the newer source.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3906",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PH-05 says that the control for the Harness is disabled and shows its cause while background work runs, and the model picker is one control for the Harness and for the model. The model button and the picker stay usable. In the lists, each model whose selection needs a new process is disabled, with the cause in its tooltip: each model of a different account, and on Cursor each other model. A model of the same account of Claude Code or Codex stays selectable. The other choice: the complete model button is disabled.",
+    "reason": "PO-04 refuses only a change that needs a new process, and PO-22 says that Claude Code and Codex change the model in the live process and that Cursor changes nothing there.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3907",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WM-54 says that the Permission mode of the thread of a Run does not change, and CM-02 says that a person can continue the thread after the Run ended. No row says what the Permission control of that thread shows. While the Run is active, the control is disabled with the tooltip \"A Run keeps the Permission mode that it started with.\" After the Run ended, a person can change the mode, and the next turn uses it. The other choice: the person can change the mode at each time, as in a chat thread.",
+    "reason": "WM-54 is a rule of the Run, and after its end the thread works as a chat thread. HI-01 gives a control that is not available now the disabled form with its cause.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3908",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The model control of Settings and the model picker have states that no Scenario can reach. While the accounts did not give their models yet, the model trigger shows the stored model and does not react. When the save of a model or of its effort fails, the trigger and the effort button show the values of the file again, and a toast shows the cause as its description. The title of the toast is \"Default model not saved\" for the row \"Model\" and \"Fallback model not saved\" for the row \"Fallback model\". The other choice: the picker opens with an empty list while the accounts load.",
+    "reason": "SP-MP-38 and SP-TH-93 give the titles, SP-MP-67 gives the values after a failed write, and t3code disables its trigger while the catalog loads.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-MP-38", "SP-MP-67", "SP-TH-93"]
+  },
+  {
+    "id": "AS-3909",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-14 and SP-HA-245 put the end date of a sign-in with \"Sign in again\" into the model picker, and no row gives the place there. From 7 days before the end, the tab of the account shows the text \"Sign-in expires on {day} {month}\" and the button \"Sign in again\" below the list. The button opens the page Harnesses of Settings with that account selected (SP-HA-246), where the person signs in. The model trigger shows nothing. The other choice: a warning mark on the rail button of the account, with the text in its tooltip.",
+    "reason": "The words are those of SP-HA-31. t3code shows each notice of a provider below the list of its tab.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

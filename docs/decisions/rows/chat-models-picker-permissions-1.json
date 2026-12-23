@@ -1,0 +1,441 @@
+[
+  {
+    "id": "MO-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses the model \"Opus 5\". A person clicks the model button of the composer. The model picker opens above the button with the rail, the search field and a list of models.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["LP-280", "LP-284"]
+  },
+  {
+    "id": "MO-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses the model \"Opus 5\" and has one turn. A person selects \"Sonnet 5.5\" in the model picker of the composer and sends a message. The fake Harness gets the turn with the model \"Sonnet 5.5\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": []
+  },
+  {
+    "id": "MO-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses the model \"Opus 5\". A person selects \"Sonnet 5.5\" in the model picker of the composer. The model button of the composer shows the icon of Claude and \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["LP-280"]
+  },
+  {
+    "id": "MO-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of the open thread works on the model \"Opus 5\". A person selects \"Sonnet 5.5\" in the model picker of the composer, and the turn ends. The message that the person sends next goes to the fake Harness with the model \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["PH-05"]
+  },
+  {
+    "id": "MO-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has one turn on \"Sonnet 5.5\". A person selects \"Opus 5\" in the composer and sends a message. The timeline has a line with \"Switched to Opus 5 · From Sonnet 5.5\" before the new turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["LP-222"]
+  },
+  {
+    "id": "MO-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the composer is open on the tab \"Claude\", and the thread uses \"Opus 5\". A person clicks the row \"Sonnet 5.5\". The picker stays open, and the header of the column \"Effort\" shows \"Sonnet 5.5\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-model.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-50"]
+  },
+  {
+    "id": "MO-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has one account of Claude, one of Codex and one of Cursor. A person opens the model picker of the row \"Model\" on the page Threads of Settings. The rail has the buttons \"Favorites\", \"Claude\", \"Codex\" and \"Cursor\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-14", "SP-MP-11"]
+  },
+  {
+    "id": "MO-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker is open on the tab \"Claude\". A person clicks the rail button \"Codex\". The list shows the models of Codex and no other model, and the rail button \"Codex\" is the pressed one.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-14", "SP-MP-15"]
+  },
+  {
+    "id": "MO-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the model picker has the text \"opus\". A person clicks the rail button \"Codex\". The search field is empty, and the list shows the models of Codex.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-14"]
+  },
+  {
+    "id": "MO-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker is open. A person puts the pointer on the rail button \"Codex\". The tooltip \"Codex\" shows at the left of the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-14", "SP-MP-60"]
+  },
+  {
+    "id": "MO-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the accounts \"Claude\" and \"Claude · Work\". A person opens the model picker of the composer. The rail has the button \"Claude\" and then the button \"Claude · Work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["AS-3901", "SP-MP-31", "SP-HA-320"]
+  },
+  {
+    "id": "MO-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the accounts \"Claude\" and \"Claude · Work\", and each one has the model \"Opus 5\". A person selects \"Opus 5\" in the tab \"Claude · Work\" of the composer and sends a message. The fake Harness gets the turn with the folder of the account \"Claude · Work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["AS-3901", "SP-HA-320", "HA-03"]
+  },
+  {
+    "id": "MO-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude · Work\" has an accent colour. A person opens the model picker of the composer. The rail button \"Claude · Work\" has a mark in that colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-HA-263", "AS-3901"]
+  },
+  {
+    "id": "MO-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account of Claude reports the models \"Opus 5\" and \"Haiku 5\". A person opens the model picker and clicks the rail button \"Claude\". The list has the rows \"Opus 5\" and \"Haiku 5\" and no other row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-22", "SP-MP-31"]
+  },
+  {
+    "id": "MO-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" is turned off on the page Harnesses of Settings. A person opens the model picker of the composer. The rail has no button \"Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["AS-3902", "SP-MP-32", "SP-MP-57", "SP-HA-324"]
+  },
+  {
+    "id": "MO-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" is turned off on the page Harnesses of Settings, and it has the model \"GPT-5.6\". A person types \"GPT\" in the search field of the model picker. The list has no row, and \"No models found\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["AS-3902", "SP-MP-32", "SP-HA-324", "SP-MP-21"]
+  },
+  {
+    "id": "MO-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" is off for the Project \"docs-site\" and on for all Projects. A person selects \"docs-site\" on the page Threads of Settings and opens the model picker of the row \"Model\". The rail has no button \"Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-31", "SP-HA-324", "AS-3902"]
+  },
+  {
+    "id": "MO-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The CLI of Codex is not on the machine. A person opens the model picker of the composer and clicks the rail button \"Codex\". The tab shows no model, and it shows the button \"Open provider setup\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L244"
+    ],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["AS-3902", "SP-MP-32", "SP-MP-57"]
+  },
+  {
+    "id": "MO-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The CLI of Codex is not on the machine, and the tab \"Codex\" of the model picker is open. A person clicks \"Open provider setup\". The page Harnesses of Settings opens with the account \"Codex\" selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L244"
+    ],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["AS-3902", "SP-HA-246"]
+  },
+  {
+    "id": "MO-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of the account \"Claude\" expires in 7 days, on 22 December. A person opens the model picker and clicks the rail button \"Claude\". The text \"Sign-in expires on 22 Dec\" and the button \"Sign in again\" show below the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["HA-14", "SP-HA-245", "AS-3909"]
+  },
+  {
+    "id": "MO-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of the account \"Claude\" expires in 8 days. A person opens the model picker and clicks the rail button \"Claude\". No text about the sign-in and no button \"Sign in again\" show below the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["HA-14", "SP-HA-245"]
+  },
+  {
+    "id": "MO-01.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Claude\" of the model picker shows \"Sign in again\". A person clicks \"Sign in again\". The page Harnesses of Settings opens with the account \"Claude\" selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-HA-246", "AS-3909"]
+  },
+  {
+    "id": "MO-01.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has a model of Codex. A person clicks its model trigger. The model picker opens with the tab \"Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-8", "SP-TH-14"]
+  },
+  {
+    "id": "MO-01.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings shows \"Automatic\". A person clicks its model trigger. The model picker opens with the tab \"Favorites\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-8", "SP-TH-14"]
+  },
+  {
+    "id": "MO-01.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the model picker. The keyboard focus is in the search field, and the field shows \"Search models...\" as its placeholder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-16"]
+  },
+  {
+    "id": "MO-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker is open on the tab \"Claude\". A person types \"  gpt  \" in the search field. The list shows \"GPT-5.6\" and \"GPT-5.6 mini\", and it shows no model of Claude.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-17", "SP-MP-55"]
+  },
+  {
+    "id": "MO-01.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker is open on the tab \"Claude\". A person types \"gpt\" in the search field. The rail button \"Claude\" stays the pressed one.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-55"]
+  },
+  {
+    "id": "MO-01.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the model picker of the composer has the text \"gpt\". A person clicks the row \"GPT-5.6\". The search field still shows \"gpt\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-55"]
+  },
+  {
+    "id": "MO-01.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker is open. A person types \"zzz\" in the search field. The list area shows \"No models found\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-21"]
+  },
+  {
+    "id": "MO-01.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker is open on the tab \"Claude\", whose first row is \"Opus 5\". A person looks at the list. The row \"Opus 5\" is highlighted.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-18"]
+  },
+  {
+    "id": "MO-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the row \"Model\" is open on the tab \"Claude\" with the rows \"Opus 5\" and \"Sonnet 5.5\". A person presses the down arrow and then Enter. The trigger of the row shows \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-18", "SP-MP-9"]
+  },
+  {
+    "id": "MO-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread uses \"Sonnet 5.5\". A person opens the model picker of the composer. The row \"Sonnet 5.5\" is the selected row of the list, and its accessible name is \"Sonnet 5.5, Claude\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-18"]
+  },
+  {
+    "id": "MO-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the row \"Model\" on the page Threads of Settings is open. A person clicks the row \"GPT-5.6\". The picker closes, and the trigger shows \"GPT-5.6\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-9", "SP-MP-3"]
+  },
+  {
+    "id": "MO-01.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the row \"Model\" is open. A person clicks outside the picker. The picker closes, and the trigger shows the same model as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-9"]
+  },
+  {
+    "id": "MO-01.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the row \"Model\" is open. A person presses Escape. The picker closes, and the trigger shows the same model as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-9"]
+  },
+  {
+    "id": "MO-01.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" has \"Opus 5\", and its model picker is open. A person clicks the rail button \"Codex\". The picker stays open, and the trigger shows \"Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-9"]
+  },
+  {
+    "id": "MO-01.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" has \"Opus 5\". A person opens its model picker, clicks the rail button \"Codex\", types \"mini\", presses Escape and opens the picker again. The tab \"Claude\" is open, and the search field is empty.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-9", "SP-MP-35"]
+  },
+  {
+    "id": "MO-01.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the model picker of the row \"Model\", types \"mini\", and then clicks the model trigger of the row \"Fallback model\". The search field of the picker that opens is empty.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-35"]
+  },
+  {
+    "id": "MO-01.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the row \"Model\" is open. A person presses Escape. The keyboard focus is on the model trigger of the row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["SP-MP-39"]
+  }
+]

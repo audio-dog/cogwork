@@ -1,0 +1,285 @@
+[
+  {
+    "id": "MO-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has two turns on the model \"Opus 5\" of Claude Code. A person selects \"GPT-5.6\" in the model picker of the composer and sends a message. The fake Codex gets the message, and its reply shows in the same thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": []
+  },
+  {
+    "id": "MO-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has one turn on \"Opus 5\", in which the person wrote \"The code word is heron\". A person selects \"GPT-5.6\" and sends \"What is the code word?\". The first prompt that the fake Codex gets has \"The code word is heron\" before the new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-01", "FS-D3", "PH-10", "HT-712"]
+  },
+  {
+    "id": "MO-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has one turn on \"Opus 5\". A person selects \"GPT-5.6\" in the model picker of the composer. No dialog opens, and a row above the composer shows \"Context handoff pending\" with \"Opus 5\" and \"GPT-5.6\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-60"]
+  },
+  {
+    "id": "MO-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Context handoff pending\" shows above the composer with \"Opus 5\" and \"GPT-5.6\". A person selects \"Opus 5\" in the model picker. The row is gone.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-60"]
+  },
+  {
+    "id": "MO-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Context handoff pending\" shows above the composer. A person sends a message. The row is gone from its place above the composer when the turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-60"]
+  },
+  {
+    "id": "MO-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has one turn on \"Opus 5\". A person selects \"Sonnet 5.5\" in the model picker of the composer. No row \"Context handoff pending\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-60", "PH-01"]
+  },
+  {
+    "id": "MO-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A new thread on the home screen has no message and the model \"Opus 5\". A person selects \"GPT-5.6\" in the model picker. No row \"Context handoff pending\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-60"]
+  },
+  {
+    "id": "MO-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has one turn on \"Opus 5\", and a person sent `/clear`. The person selects \"GPT-5.6\" in the model picker of the composer. No row \"Context handoff pending\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-60"]
+  },
+  {
+    "id": "MO-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has one turn on \"Opus 5\". A person selects \"GPT-5.6\" and sends a message. A line \"Context handoff\" at the start of the new turn shows \"Opus 5\" and \"GPT-5.6\", and it shows no count.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-61", "AS-3905"]
+  },
+  {
+    "id": "MO-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has a second account \"Claude · Work\" that Cogwork made a folder for, and an open thread has one turn on \"Opus 5\" of the account \"Claude\". A person selects \"Opus 5\" of \"Claude · Work\". No row \"Context handoff pending\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-01", "HA-10", "PH-60"]
+  },
+  {
+    "id": "MO-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has a second account \"Claude · Work\" that Cogwork made a folder for, and an open thread has one turn on the account \"Claude\". A person selects \"Opus 5\" of \"Claude · Work\" and sends a message. The fake Claude Code gets a resume of the same native conversation, and the timeline has no line \"Context handoff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-01", "HA-10"]
+  },
+  {
+    "id": "MO-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude · Private\" uses a folder of the person's own, and an open thread has one turn on the account \"Claude\". A person selects \"Opus 5\" of \"Claude · Private\". The row \"Context handoff pending\" shows above the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-01", "PH-60"]
+  },
+  {
+    "id": "MO-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has one turn on \"Opus 5\" and then one turn on \"GPT-5.6\". A person selects \"Opus 5\" and sends a message. The fake Claude Code gets a resume of the first native conversation, and its prompt has the turn of \"GPT-5.6\" and not the first turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-11", "PH-10"]
+  },
+  {
+    "id": "MO-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of the open thread works on \"Opus 5\". A person selects \"GPT-5.6\" in the model picker of the composer. The turn continues on Claude Code to its end, and the next message goes to Codex.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-05"]
+  },
+  {
+    "id": "MO-02.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of the open thread works on \"Opus 5\", and the message \"Write the tests\" waits in the queue. A person selects \"GPT-5.6\" in the model picker, and the turn ends. The fake Codex gets \"Write the tests\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-05"]
+  },
+  {
+    "id": "MO-02.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent works in the background of an open thread on \"Opus 5\", and no turn works. A person opens the model picker of the composer, clicks the rail button \"Codex\" and puts the pointer on \"GPT-5.6\". The row is disabled, and the tooltip is \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5303"
+    ],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PO-04", "PH-05", "AS-3906"]
+  },
+  {
+    "id": "MO-02.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent works in the background of an open thread on \"Opus 5\", and no turn works. A person opens the model picker of the composer and clicks \"Sonnet 5.5\". The model button shows \"Sonnet 5.5\", and the command continues to work.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["AS-3906", "PO-22"]
+  },
+  {
+    "id": "MO-02.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent works in the background of an open thread on Cursor, and no turn works. A person opens the model picker of the composer and puts the pointer on a different model of Cursor. The row is disabled, and the tooltip is \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["AS-3906", "PO-22"]
+  },
+  {
+    "id": "MO-02.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent works in the background of an open thread on \"Opus 5\", and the models of Codex are disabled in the model picker. The command ends. A person clicks \"GPT-5.6\" in the model picker, and the model button of the composer shows \"GPT-5.6\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PO-04", "PH-05"]
+  },
+  {
+    "id": "MO-02.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread on \"Opus 5\" has the Permission mode \"Supervised\", and the default is \"Full access\". A person selects \"GPT-5.6\" and sends a message. The composer still shows \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": ["PH-70"]
+  },
+  {
+    "id": "MO-02.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has one turn on \"Opus 5\". A person selects \"GPT-5.6\", sends a message, and starts the app again. The model button of the composer of the thread shows \"GPT-5.6\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-02",
+    "cites": []
+  },
+  {
+    "id": "MO-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Opus 5\" with the effort \"Medium\". A person opens the model picker of the composer, clicks \"High\" in the column \"Effort\" and sends a message. The fake Harness gets the turn with the effort `high`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["MA-725"]
+  },
+  {
+    "id": "MO-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Opus 5\" with the effort \"Medium\". A person looks at the footer of the composer. The model button shows the icon of Claude, \"Opus 5\" and \"Medium\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["LP-280"]
+  },
+  {
+    "id": "MO-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Opus 5\". A person opens the model picker of the composer. The header of the effort column shows \"Effort\" and \"Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["LP-284", "SP-MP-50"]
+  },
+  {
+    "id": "MO-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Opus 5\". A person opens the model picker of the composer. The column \"Effort\" has the lines \"Low\", \"Medium\", \"High\" and \"Max\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["SP-MP-27", "SP-MP-50"]
+  }
+]
