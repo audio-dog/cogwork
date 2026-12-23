@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "State \"unsupported\"\n\"Unsupported\", with a dot in the warning colour (8 px) before it. Tooltip: \"Uses SSE, which Cogwork doesn't support.\"\n12 px, muted, in place of the button. It takes the keyboard focus, so the tooltip shows on hover and on focus. The row is dimmed, and its address cell is \"SSE transport\". A person cannot add the server.",
+    "words": "State \"unsupported\"\n\"Unsupported\", with a dot in the warning colour (8 px) before it. Tooltip: \"Uses SSE, which Cogwork doesn't support.\"\n12 px, muted, in place of the button. It takes the keyboard focus, so the tooltip shows on hover and on focus. The row is dimmed, and its address cell is \"SSE transport\". A person cannot add the server.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:983-995` (`tools-agents.tsx` `UnsupportedState`)\nW (one fixture)\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"From\" cell\nOne logo (14 px) for each agent that has the server, then a text. The text has one entry for each source, joined with \", \": \"${agent}\" for a server of the person, \"${agent} · ${name of the project folder}\" for a server of one project folder. Such as \"Claude, Codex\" and \"Claude · cogwork\".\n12 px, muted, one line, cut with \"…\". The same entry shows one time. The logos are at 60 % opacity when the state is \"Added\" or \"Unsupported\". The logos are hidden from a screen reader. The cell takes the keyboard focus for its tooltip.",
+    "words": "\"From\" cell\nOne logo (14 px) for each agent that has the server, then a text. The text has one entry for each source, joined with \", \": \"${agent}\" for a server of the person, \"${agent} · ${name of the project folder}\" for a server of one project folder. Such as \"Claude, Codex\" and \"Claude · cogwork\".\n12 px, muted, one line, cut with \"…\". The same entry shows one time. The logos are at 60 % opacity when the state is \"Added\" or \"Unsupported\". The logos are hidden from a screen reader. The cell takes the keyboard focus for its tooltip.\nSetting: not a setting",
     "reason": "`settings/toolsSettings.logic.ts:229-243`; `settings/ToolsSettingsPanel.tsx:967-968` (`tools-model.ts` `formatAgentSourcesCompact`, `tools-agents.tsx`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tooltip of the \"From\" cell\nOne line for each source: \"${agent} (${file})\", or \"${agent} · ${path of the project folder} (${file})\". Such as \"Claude · ~/sites/cogwork (~/.claude.json)\".\nShows above the cell on hover and on focus. Each source is on its own line. A path in the home folder starts with `~`.",
+    "words": "Tooltip of the \"From\" cell\nOne line for each source: \"${agent} (${file})\", or \"${agent} · ${path of the project folder} (${file})\". Such as \"Claude · ~/sites/cogwork (~/.claude.json)\".\nShows above the cell on hover and on focus. Each source is on its own line. A path in the home folder starts with `~`.\nSetting: not a setting",
     "reason": "`settings/toolsSettings.logic.ts:246-260` (`tools-model.ts` `formatAgentSourcesDetail`)\nW\nMS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Empty state of the section\nTitle: \"No MCP servers found\". Description: \"None of Claude, Codex or Cursor names one in its config.\"\nShows in the card in place of the table when no config has a server. The filter does not show then. The fixtures do not reach this state.",
+    "words": "Empty state of the section\nTitle: \"No MCP servers found\". Description: \"None of Claude, Codex or Cursor names one in its config.\"\nShows in the card in place of the table when no config has a server. The filter does not show then. The fixtures do not reach this state.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:859-864` (`tools-agents.tsx`)\nS (no fixture)\nMS-08, R4",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"

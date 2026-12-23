@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch at the right of the row\nAria label: \"Offer GitHub when adding or publishing a project\". Tooltip (above): \"Offer when adding or publishing a project\".\nDefault: on. A click turns it on or off. In the prototype it changes no other thing. The build must make it hide GitHub from the dialogs that add or publish a Project when it is off, and it must keep the value.",
+    "words": "Switch at the right of the row\nAria label: \"Offer GitHub when adding or publishing a project\". Tooltip (above): \"Offer when adding or publishing a project\".\nDefault: on. A click turns it on or off. In the prototype it changes no other thing. The build must make it hide GitHub from the dialogs that add or publish a Project when it is off, and it must keep the value.\nSetting: In t3code: `offeredSourceControlProviders` (a record of host kind to on or off, default empty, machine). The prototype has no key: it is page state.",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-hosts.tsx`)\nS\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Arrow button before the switch\nAria label: \"Toggle GitHub details\"\nA small ghost button with a down arrow. A click opens or closes the details (SP-SC-24). The arrow turns 180° when open. `aria-expanded` follows the state. Closed by default.",
+    "words": "Arrow button before the switch\nAria label: \"Toggle GitHub details\"\nA small ghost button with a down arrow. A click opens or closes the details (SP-SC-24). The arrow turns 180° when open. `aria-expanded` follows the state. Closed by default.\nSetting: not a setting: view state, not kept",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-row.tsx`)\nW\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Details of the row\nA panel below the row, inside the same card. It has the token block (SP-SC-25 to SP-SC-31) and then the accounts block (SP-SC-32 to SP-SC-39), with a gap of 24 px between them. It opens and closes with the collapsible part of `@cogwork/ui`.",
+    "words": "Details of the row\nA panel below the row, inside the same card. It has the token block (SP-SC-25 to SP-SC-31) and then the accounts block (SP-SC-32 to SP-SC-39), with a gap of 24 px between them. It opens and closes with the collapsible part of `@cogwork/ui`.\nSetting: not a setting",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-hosts.tsx`)\nW\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search entry for the row\nTitle: \"GitHub\". Hidden words: \"github gh token host account login pull requests credentials\".\nA click on the result scrolls to the row, gives it the focus, and opens the details.",
+    "words": "Search entry for the row\nTitle: \"GitHub\". Hidden words: \"github gh token host account login pull requests credentials\".\nA click on the result scrolls to the row, gives it the focus, and opens the details.\nSetting: not a setting",
     "reason": "Cogwork (`source-control-data.ts`, `source-control-row.tsx`)\nW\nServes: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text at the top of the block\n\"A token saved here is used before `GH_TOKEN` and the `gh` login, so GitHub works without the GitHub CLI. Give it read and write access to pull requests and contents.\"\n12 px, muted, maximum width 42rem. `GH_TOKEN` and `gh` show as inline code (10 px, muted background, round corners).",
+    "words": "Text at the top of the block\n\"A token saved here is used before `GH_TOKEN` and the `gh` login, so GitHub works without the GitHub CLI. Give it read and write access to pull requests and contents.\"\n12 px, muted, maximum width 42rem. `GH_TOKEN` and `gh` show as inline code (10 px, muted background, round corners).\nSetting: not a setting",
     "reason": "`settings/SourceControlTokenSettings.tsx` (`source-control-hosts.tsx` `TokenSettings`)\nW\nServes: SC-01a, GC-70",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Link at the end of the text\n\"Create a token\"\nOpens `https://${host}/settings/personal-access-tokens/new` in the browser, in a new window. `${host}` is the text of the field \"Host\" (trimmed, lower case), or `github.com` when the field is empty. The link is underlined, with an external-link icon of 12 px.",
+    "words": "Link at the end of the text\n\"Create a token\"\nOpens `https://${host}/settings/personal-access-tokens/new` in the browser, in a new window. `${host}` is the text of the field \"Host\" (trimmed, lower case), or `github.com` when the field is empty. The link is underlined, with an external-link icon of 12 px.\nSetting: not a setting",
     "reason": "`settings/SourceControlTokenSettings.tsx` (`source-control-row.tsx` `ExternalInlineLink`)\nW\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Field \"Host\"\nLabel: \"Host\". Placeholder: \"github.com\".\nA text input, height 28 px, in a column of 12rem. Default text: \"github.com\". No autocomplete. The text decides which host the token is for. Cogwork compares hosts in lower case, without spaces at the ends.",
+    "words": "Field \"Host\"\nLabel: \"Host\". Placeholder: \"github.com\".\nA text input, height 28 px, in a column of 12rem. Default text: \"github.com\". No autocomplete. The text decides which host the token is for. Cogwork compares hosts in lower case, without spaces at the ends.\nSetting: not a setting: a part of a credential",
     "reason": "`settings/SourceControlTokenSettings.tsx` (`source-control-hosts.tsx`)\nW\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Field \"Token\"\nLabel: \"Token\". Aria label: \"GitHub token\". Placeholder: \"Not set\" when the host in \"Host\" has no saved token; \"Stored secret, enter a new value to replace\" when it has one.\nA password input, height 28 px. It takes the rest of the line beside \"Host\"; below 640 px it goes below \"Host\". No autocomplete. The field never shows a saved token. It becomes empty after a save.",
+    "words": "Field \"Token\"\nLabel: \"Token\". Aria label: \"GitHub token\". Placeholder: \"Not set\" when the host in \"Host\" has no saved token; \"Stored secret, enter a new value to replace\" when it has one.\nA password input, height 28 px. It takes the rest of the line beside \"Host\"; below 640 px it goes below \"Host\". No autocomplete. The field never shows a saved token. It becomes empty after a save.\nSetting: not a setting: a secret in the Credential store",
     "reason": "`settings/SourceControlTokenSettings.tsx`, `settings/SecretInput.tsx` (`source-control-hosts.tsx`)\nW (the prototype does not keep the token)\nServes: SC-01a, GC-70, SE-05, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Status line below the fields, at the left\n\"No token saved; Cogwork uses GH_TOKEN or the gh login.\" when no host has a token. \"Saved for ${hosts}.\" when one or more has; the hosts are joined with \", \" in the order of the saves.\n12 px, muted.",
+    "words": "Status line below the fields, at the left\n\"No token saved; Cogwork uses GH_TOKEN or the gh login.\" when no host has a token. \"Saved for ${hosts}.\" when one or more has; the hosts are joined with \", \" in the order of the saves.\n12 px, muted.\nSetting: not a setting",
     "reason": "`settings/SourceControlTokenSettings.tsx` (`source-control-hosts.tsx`)\nW\nServes: SC-01a, GC-70",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Save\", at the right of the status line\n\"Save\"\nA small primary button. It is the submit button of the block, so Enter in \"Host\" or \"Token\" also saves. Disabled when \"Host\" or \"Token\" is empty or has only spaces. A change of \"Host\" keeps the text of \"Token\". A save records the host as saved, and makes \"Token\" empty. A second save for the same host replaces the token.",
+    "words": "Button \"Save\", at the right of the status line\n\"Save\"\nA small primary button. It is the submit button of the block, so Enter in \"Host\" or \"Token\" also saves. Disabled when \"Host\" or \"Token\" is empty or has only spaces. A change of \"Host\" keeps the text of \"Token\". A save records the host as saved, and makes \"Token\" empty. A second save for the same host replaces the token.\nSetting: not a setting",
     "reason": "`settings/SourceControlTokenSettings.tsx` (`source-control-hosts.tsx`)\nW (fake: only the host name is kept)\nServes: SC-01a, GC-70",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Remove\", before \"Save\"\n\"Remove\"\nA small outline button. Shows only when the host in \"Host\" has a saved token. A click removes the token of that host with no confirmation.",
+    "words": "Button \"Remove\", before \"Save\"\n\"Remove\"\nA small outline button. Shows only when the host in \"Host\" has a saved token. A click removes the token of that host with no confirmation.\nSetting: not a setting",
     "reason": "`settings/SourceControlTokenSettings.tsx` (`source-control-hosts.tsx`)\nW (fake)\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text at the top of the block\n\"Choose which `gh` login each GitHub host uses, or turn a host off.\"\n12 px, muted. `gh` is inline code. The block has no eye button and no hidden names (SP-D12).",
+    "words": "Text at the top of the block\n\"Choose which `gh` login each GitHub host uses, or turn a host off.\"\n12 px, muted. `gh` is inline code. The block has no eye button and no hidden names (SP-D12).\nSetting: not a setting",
     "reason": "`settings/SourceControlAccountSettings.tsx` (`source-control-hosts.tsx` `AccountSettings`)\nW\nServes: SC-01a, GC-70, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Host entry, one for each host where `gh` has a login\nThe host name. Fixture: \"github.com\" (logins \"octocat\" and \"octo-work\", active \"octocat\") and \"github.acme.dev\" (login \"sam-rivera\").\nThe host name is 12 px, medium. The entries have a gap of 16 px. The list comes from the scan of `gh`.",
+    "words": "Host entry, one for each host where `gh` has a login\nThe host name. Fixture: \"github.com\" (logins \"octocat\" and \"octo-work\", active \"octocat\") and \"github.acme.dev\" (login \"sam-rivera\").\nThe host name is 12 px, medium. The entries have a gap of 16 px. The list comes from the scan of `gh`.\nSetting: not a setting: a scan result",
     "reason": "`settings/SourceControlAccountSettings.tsx` (`source-control-hosts.tsx` `HostAccounts`)\nS: the build must list the real hosts.\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Line below the host name, for a host with one login\n\"Signed in as ${account}\"\nShows only when the host has exactly one login. 12 px, muted. The account is plain text in a code font (SP-D12). Such a host has no select.",
+    "words": "Line below the host name, for a host with one login\n\"Signed in as ${account}\"\nShows only when the host has exactly one login. 12 px, muted. The account is plain text in a code font (SP-D12). Such a host has no select.\nSetting: not a setting",
     "reason": "`settings/SourceControlAccountSettings.tsx` (`source-control-hosts.tsx`)\nW\nServes: SC-01a, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch at the right of the host name\nAria label: \"Use GitHub on ${host}\"\nDefault: on. Off means that Cogwork does not use a `gh` login on this host. A change updates the dot, the summary and the badge of the row (SP-SC-19 to SP-SC-21) at once.",
+    "words": "Switch at the right of the host name\nAria label: \"Use GitHub on ${host}\"\nDefault: on. Off means that Cogwork does not use a `gh` login on this host. A change updates the dot, the summary and the badge of the row (SP-SC-19 to SP-SC-21) at once.\nSetting: not a setting: a credential choice for the machine. The prototype keeps it in page state.",
     "reason": "`settings/SourceControlAccountSettings.tsx` (`source-control-hosts.tsx`)\nW (not kept)\nServes: SC-01a, GC-70",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Line \"Account\" with a select, for a host with two logins or more\nLabel: \"Account\". Aria label of the select: \"GitHub account for ${host}\".\nShows only when the host has two logins or more. The label is at the left, 12 px, muted. The select is at the right, small size, in a box of 16rem. The select is disabled when the host is off. Default: the active login.",
+    "words": "Line \"Account\" with a select, for a host with two logins or more\nLabel: \"Account\". Aria label of the select: \"GitHub account for ${host}\".\nShows only when the host has two logins or more. The label is at the left, 12 px, muted. The select is at the right, small size, in a box of 16rem. The select is disabled when the host is off. Default: the active login.\nSetting: not a setting: a credential choice for the machine",
     "reason": "`settings/SourceControlAccountSettings.tsx` (`source-control-hosts.tsx`)\nW (not kept)\nServes: SC-01a, GC-70",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "First option of the select\n\"Active gh account (${account})\"\n`${account}` is the active login of the host. This option means: follow the active login of `gh`, also when it changes later. The button of the select shows the same words when it is picked.",
+    "words": "First option of the select\n\"Active gh account (${account})\"\n`${account}` is the active login of the host. This option means: follow the active login of `gh`, also when it changes later. The button of the select shows the same words when it is picked.\nSetting: the same choice (no login picked)",
     "reason": "`settings/SourceControlAccountSettings.tsx` (`source-control-hosts.tsx` `ActiveAccountLabel`)\nW\nServes: SC-01a, GC-70",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One option for each login of the host\nThe login name, such as \"octocat\", \"octo-work\"\nPicks that login for the host. The name is plain text in a code font, 10 px (SP-D12). A pick updates the summary of the row when this host is the first host that is on.",
+    "words": "One option for each login of the host\nThe login name, such as \"octocat\", \"octo-work\"\nPicks that login for the host. The name is plain text in a code font, 10 px (SP-D12). A pick updates the summary of the row when this host is the first host that is on.\nSetting: the same choice (the login name)",
     "reason": "`settings/SourceControlAccountSettings.tsx` (`source-control-hosts.tsx`)\nW\nServes: SC-01a, GC-70, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Menu of the select\nIt opens below the button, aligned to its right edge. It is as wide as the button or wider. The options are in one `SelectGroup` (SP-D5), so each has the standard inner padding (SP-FR-99). The picked option has a check.",
+    "words": "Menu of the select\nIt opens below the button, aligned to its right edge. It is as wide as the button or wider. The options are in one `SelectGroup` (SP-D5), so each has the standard inner padding (SP-FR-99). The picked option has a check.\nSetting: not a setting",
     "reason": "`@cogwork/ui` select (`source-control-hosts.tsx`)\nW\nServes: SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Account name, in each place of this section\nThe login or account name\nAlways plain text: a code font, 10 px, one line, cut with \"…\". No blur, no \"show\" button, no \"Account 1\" in place of the name (SP-D12). A token stays a password field.",
+    "words": "Account name, in each place of this section\nThe login or account name\nAlways plain text: a code font, 10 px, one line, cut with \"…\". No blur, no \"show\" button, no \"Account 1\" in place of the name (SP-D12). A token stays a password field.\nSetting: not a setting",
     "reason": "Cogwork (`source-control-row.tsx` `AccountName`)\nW\nServes: SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Inline code style\n`GH_TOKEN`, `gh`\n10 px, muted background, round corners, 4 px padding at the sides. Used in SP-SC-26 and SP-SC-33.",
+    "words": "Inline code style\n`GH_TOKEN`, `gh`\n10 px, muted background, round corners, 4 px padding at the sides. Used in SP-SC-26 and SP-SC-33.\nSetting: not a setting",
     "reason": "`settings/SourceControlTokenSettings.tsx` (`source-control-row.tsx` `InlineCode`)\nW\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Issue trackers\"\nSection id `issue-trackers`. One row: Linear. GitHub Issues has no row. The settings search has an entry for the section: title \"Issue trackers\", hidden words \"linear issues tracker team api key connect bind project\". The result scrolls to the section heading. It does not open the details of the row.",
+    "words": "Section heading\n\"Issue trackers\"\nSection id `issue-trackers`. One row: Linear. GitHub Issues has no row. The settings search has an entry for the section: title \"Issue trackers\", hidden words \"linear issues tracker team api key connect bind project\". The result scrolls to the section heading. It does not open the details of the row.\nSetting: not a setting",
     "reason": "`settings/IssueTrackerSettings.tsx` (`source-control.tsx`, `source-control-data.ts`)\nW\nServes: IS-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-issue-trackers-sp-sc-43-to-sp-sc-54.md"

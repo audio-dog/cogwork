@@ -335,7 +335,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fixture emails\n\"taylor@example.com\" (Codex, Claude); \"taylor@work.example.com\" (Claude · Work)\nThe row \"Status\" and the row \"Account\" show them. Cursor has none. After a sign-in completes in the prototype, an account with no email gets \"taylor@example.com\".",
+    "words": "Fixture emails\n\"taylor@example.com\" (Codex, Claude); \"taylor@work.example.com\" (Claude · Work)\nThe row \"Status\" and the row \"Account\" show them. Cursor has none. After a sign-in completes in the prototype, an account with no email gets \"taylor@example.com\".\nSetting: Live",
     "reason": "Cogwork (accounts, state)\nS: fixture text. The build shows the email that the Harness reports, or none.\nServes: PS-01, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
@@ -350,7 +350,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fixture sign-in addresses\nCodex: \"https://auth.openai.com/oauth/authorize?client_id=codex\". Claude: \"https://claude.ai/oauth/authorize?code=true\". Cursor: \"https://cursor.com/loginDeepControl?mode=login\"\n\"Copy sign-in link\" (SP-HA-108) copies this text.",
+    "words": "Fixture sign-in addresses\nCodex: \"https://auth.openai.com/oauth/authorize?client_id=codex\". Claude: \"https://claude.ai/oauth/authorize?code=true\". Cursor: \"https://cursor.com/loginDeepControl?mode=login\"\n\"Copy sign-in link\" (SP-HA-108) copies this text.\nSetting: Live",
     "reason": "Cogwork (data)\nS: made-up addresses. The build uses the address that the CLI or the SDK gives.\nServes: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"

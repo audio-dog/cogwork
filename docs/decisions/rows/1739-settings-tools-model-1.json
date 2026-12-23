@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry in the settings sidebar, and the page heading (h1)\n\"Tools\"\nThe entry is in the sidebar group \"Agents\", after \"Harnesses\" and before \"Threads\". Its icon is a plug. The page always shows: it does not depend on a different setting. Two sections in this order: \"MCP servers\", \"Found in your agents\". Shared rows: SP-FR-27 (the entry), SP-FR-64 (the heading).",
+    "words": "Page entry in the settings sidebar, and the page heading (h1)\n\"Tools\"\nThe entry is in the sidebar group \"Agents\", after \"Harnesses\" and before \"Threads\". Its icon is a plug. The page always shows: it does not depend on a different setting. Two sections in this order: \"MCP servers\", \"Found in your agents\". Shared rows: SP-FR-27 (the entry), SP-FR-64 (the heading).\nSetting: not a setting: a page",
     "reason": "`settings/ToolsSettingsPanel.tsx`, `settings/settingsSearch.ts` (`settings-prototype-pages.ts`, `tools.tsx`)\nW\nMS-07, ST-01, SP-D8",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Project picker sentence below the heading\n\"Applying settings for\", then a button with \"All projects\" or the name of a Project\nThe page shows the sentence. With a Project selected: the list shows the same servers; each switch shows and changes the value for that Project (SP-TO-31); each control that adds, edits or removes a server is disabled (SP-TO-5, SP-TO-37, SP-TO-102); a notice shows above the list (SP-TO-6).",
+    "words": "Project picker sentence below the heading\n\"Applying settings for\", then a button with \"All projects\" or the name of a Project\nThe page shows the sentence. With a Project selected: the list shows the same servers; each switch shows and changes the value for that Project (SP-TO-31); each control that adds, edits or removes a server is disabled (SP-TO-5, SP-TO-37, SP-TO-102); a notice shows above the list (SP-TO-6).\nSetting: not a setting: the selected level",
     "reason": "`settings/SettingsScopeSentence.tsx` (`settings-prototype-project-selector.tsx`, `tools.tsx`)\nW\nPJ-10, SET-18, MS-02, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"MCP servers\"\nAn h2, 16 px, semibold. Section id `mcp-servers`. No description. The list is in one card with a border.",
+    "words": "Section heading\n\"MCP servers\"\nAn h2, 16 px, semibold. Section id `mcp-servers`. No description. The list is in one card with a border.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:130-155` (`tools.tsx`, `tools-data.ts`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button at the right of the section heading\n\"Add server\"\nA small outline button with a plus icon. A click opens the dialog in add mode (SP-TO-46).",
+    "words": "Button at the right of the section heading\n\"Add server\"\nA small outline button with a plus icon. A click opens the dialog in add mode (SP-TO-46).\nSetting: not a setting: an action",
     "reason": "`settings/ToolsSettingsPanel.tsx:136-139` (`tools.tsx`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Disabled state of \"Add server\" for a Project\nTooltip and aria label: \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\"\nWith a Project selected the button is disabled. It is inside a part that takes the keyboard focus, so the tooltip shows on hover and on focus (above the button). The part has the role \"group\" and `aria-disabled`.",
+    "words": "Disabled state of \"Add server\" for a Project\nTooltip and aria label: \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\"\nWith a Project selected the button is disabled. It is inside a part that takes the keyboard focus, so the tooltip shows on hover and on focus (above the button). The part has the role \"group\" and `aria-disabled`.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:745-776` (`tools-parts.tsx` `EditControl`)\nW\nMS-07, MS-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Notice line, the first line of the card, for a Project\n\"MCP servers apply to all projects. Select All projects to add, edit or remove them.\"\nShows only with a Project selected, above the column headings (and above the empty state). 12 px, muted, 16 px of space at the sides.",
+    "words": "Notice line, the first line of the card, for a Project\n\"MCP servers apply to all projects. Select All projects to add, edit or remove them.\"\nShows only with a Project selected, above the column headings (and above the empty state). 12 px, muted, 16 px of space at the sides.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:114-120` (`tools-servers.tsx` `McpServerRows`)\nW\nMS-07, MS-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search entry of the section\nTitle: \"MCP servers\". Hidden words: \"tools mcp server add edit remove turn on off oauth connector token project\".\nThe result opens the page and scrolls to the section heading. No server row is a search result.",
+    "words": "Search entry of the section\nTitle: \"MCP servers\". Hidden words: \"tools mcp server add edit remove turn on off oauth connector token project\".\nThe result opens the page and scrolls to the section heading. No server row is a search result.\nSetting: not a setting",
     "reason": "`settings/settingsSearch.ts:1225-1236` (`tools-data.ts`)\nW\nSET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Table layout of the list\nWhen the card is 42rem wide or wider, the list is a table of four columns: 13rem (the server), the free space (the address or command), the width of the widest status note, the width of the widest action group. Each row uses the same columns, with a gap of 16 px. When the card is narrower, a row has two lines: the name and the note, then the address; the actions are at the right over the two lines.",
+    "words": "Table layout of the list\nWhen the card is 42rem wide or wider, the list is a table of four columns: 13rem (the server), the free space (the address or command), the width of the widest status note, the width of the widest action group. Each row uses the same columns, with a gap of 16 px. When the card is narrower, a row has two lines: the name and the note, then the address; the actions are at the right over the two lines.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:264-280` (`tools-parts.tsx` `toolsGridActions`, `subgridRow`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Column headings\n\"Server\", \"Address or command\". The third and fourth columns have no heading.\nShow only when the card is 42rem wide or wider. 12 px, muted (75 %), with a line below. Hidden from a screen reader.",
+    "words": "Column headings\n\"Server\", \"Address or command\". The third and fourth columns have no heading.\nShow only when the card is 42rem wide or wider. 12 px, muted (75 %), with a line below. Hidden from a screen reader.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:264-280` (`tools-servers.tsx`, `tools-parts.tsx` `tableHeadingRow`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Group heading\n\"Needs sign-in\"\nAn h3 across the table, 12 px, medium, muted. The group holds each server that is on at the selected level, is a URL server, and has a sign-in that is not done. It is the first group.",
+    "words": "Group heading\n\"Needs sign-in\"\nAn h3 across the table, 12 px, medium, muted. The group holds each server that is on at the selected level, is a URL server, and has a sign-in that is not done. It is the first group.\nSetting: not a setting",
     "reason": "`settings/toolsSettings.logic.ts` (`tools-model.ts` `mcpServerGroupOf`, `mcpServerGroupLabels`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Group heading\n\"Other servers\"\nThe same look, with a line above when it is the second group. The group holds each other server. A server that is off is always here, also when it needs a sign-in.",
+    "words": "Group heading\n\"Other servers\"\nThe same look, with a line above when it is the second group. The group holds each other server. A server that is off is always here, also when it needs a sign-in.\nSetting: not a setting",
     "reason": "the same\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Rule for the group headings\nThe headings show when the list has two groups, or when the only group is \"Needs sign-in\". When each server is in \"Other servers\", no heading shows. A group with no server does not show.",
+    "words": "Rule for the group headings\nThe headings show when the list has two groups, or when the only group is \"Needs sign-in\". When each server is in \"Other servers\", no heading shows. A group with no server does not show.\nSetting: not a setting",
     "reason": "`settings/toolsSettings.logic.ts:142-143` (`tools-model.ts` `groupMcpServers`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Order of the rows in a group\nFirst each server with the note \"Unreachable\", then each other server, then each server with the note \"Turned off\". In each of these parts the order is by name (A to Z). A turn of a switch moves the row at once.",
+    "words": "Order of the rows in a group\nFirst each server with the note \"Unreachable\", then each other server, then each server with the note \"Turned off\". In each of these parts the order is by name (A to Z). A turn of a switch moves the row at once.\nSetting: not a setting",
     "reason": "`settings/toolsSettings.logic.ts:100-115` (`tools-model.ts` `sortRank`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Server row\nOne row for each server. Minimum height 42 px. A line is above each row but the first of its group. The row background changes on hover. The last row has the round corners of the card. Parts, from left to right: the icon and name (SP-TO-15, SP-TO-16), the reset button (SP-TO-32), the address (SP-TO-17), the status note (SP-TO-18), the actions (SP-TO-25 and up).",
+    "words": "Server row\nOne row for each server. Minimum height 42 px. A line is above each row but the first of its group. The row background changes on hover. The last row has the round corners of the card. Parts, from left to right: the icon and name (SP-TO-15, SP-TO-16), the reset button (SP-TO-32), the address (SP-TO-17), the status note (SP-TO-18), the actions (SP-TO-25 and up).\nSetting: not a setting: a record of the machine (the server list)",
     "reason": "`settings/ToolsSettingsPanel.tsx:545-605` (`tools-servers.tsx` `McpServerRow`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Icon of a server\n16 px, muted. A terminal icon for a command server. A globe icon for a URL server. At 55 % opacity when the server is off at the selected level. Hidden from a screen reader.",
+    "words": "Icon of a server\n16 px, muted. A terminal icon for a command server. A globe icon for a URL server. At 55 % opacity when the server is off at the selected level. Hidden from a screen reader.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:1019-1037` (`tools-parts.tsx` `McpServerTitle`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Name of a server\nThe name, such as \"linear\". Tooltip: the full name.\n14 px, medium, one line, cut with \"…\". Muted colour when the server is off at the selected level. The tooltip shows above on hover.",
+    "words": "Name of a server\nThe name, such as \"linear\". Tooltip: the full name.\n14 px, medium, one line, cut with \"…\". Muted colour when the server is off at the selected level. The tooltip shows above on hover.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:1038-1051` (`tools-parts.tsx`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Address or command of a server\nFor a URL server: the URL. For a command server: the command and its arguments with one space between. Tooltip: the full text.\nA code font, 12 px, muted, one line, cut with \"…\". It never shows a variable, a header or a secret. When the row has no status note, the text also takes the column of the note.",
+    "words": "Address or command of a server\nFor a URL server: the URL. For a command server: the command and its arguments with one space between. Tooltip: the full text.\nA code font, 12 px, muted, one line, cut with \"…\". It never shows a variable, a header or a secret. When the row has no status note, the text also takes the column of the note.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:731-742`; `packages/contracts/src/agentTools.ts:177-182` (`tools-parts.tsx` `ServerAddressText`, `tools-model.ts` `transportSummary`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Status note of a row\nA dot and one label of SP-TO-19 to SP-TO-23. The tooltip is the detail text.\n12 px, muted, with a dot of 8 px before the label. It takes the keyboard focus, so the tooltip shows on hover and on focus (above). In a wide card it is in the third column. In a narrow card it is after the name. A row has one note or none. The first rule that is true gives the note, in this order: SP-TO-19, SP-TO-20, SP-TO-21, SP-TO-24, SP-TO-22, SP-TO-23.",
+    "words": "Status note of a row\nA dot and one label of SP-TO-19 to SP-TO-23. The tooltip is the detail text.\n12 px, muted, with a dot of 8 px before the label. It takes the keyboard focus, so the tooltip shows on hover and on focus (above). In a wide card it is in the third column. In a narrow card it is after the name. A row has one note or none. The first rule that is true gives the note, in this order: SP-TO-19, SP-TO-20, SP-TO-21, SP-TO-24, SP-TO-22, SP-TO-23.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:675-729`, `settings/toolsSettings.logic.ts:59-98` (`tools-servers.tsx` `McpServerNoteBadge`, `tools-model.ts` `noteRules`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Note \"Turned off\"\nLabel: \"Turned off\". Tooltip: \"Turned off in settings.\"\nThe server is off at the selected level (SP-TO-29). Dot: muted, 30 %.",
+    "words": "Note \"Turned off\"\nLabel: \"Turned off\". Tooltip: \"Turned off in settings.\"\nThe server is off at the selected level (SP-TO-29). Dot: muted, 30 %.\nSetting: not a setting",
     "reason": "`settings/toolsSettings.logic.ts` (`tools-model.ts`)\nW\nMS-07, MS-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Note \"Local\"\nLabel: \"Local\". Tooltip: \"Runs on this machine; agents start it themselves.\"\nThe server is on and is a command server. Dot: muted, 45 %.",
+    "words": "Note \"Local\"\nLabel: \"Local\". Tooltip: \"Runs on this machine; agents start it themselves.\"\nThe server is on and is a command server. Dot: muted, 45 %.\nSetting: not a setting",
     "reason": "the same\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Note \"Unreachable\"\nLabel: \"Unreachable\". Tooltip: \"Couldn't reach it to check for a sign-in.\"\nThe server is on, is a URL server, and did not answer. Dot: red (destructive colour). The row has the button \"Check again\" (SP-TO-26).",
+    "words": "Note \"Unreachable\"\nLabel: \"Unreachable\". Tooltip: \"Couldn't reach it to check for a sign-in.\"\nThe server is on, is a URL server, and did not answer. Dot: red (destructive colour). The row has the button \"Check again\" (SP-TO-26).\nSetting: not a setting",
     "reason": "the same\nW (fixture state)\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Note \"Uses headers\"\nLabel: \"Uses headers\". Tooltip: \"Uses the headers set here. Every agent gets it.\"\nThe server is on, is a URL server with no sign-in, and has one header or more. Dot: muted, 45 %.",
+    "words": "Note \"Uses headers\"\nLabel: \"Uses headers\". Tooltip: \"Uses the headers set here. Every agent gets it.\"\nThe server is on, is a URL server with no sign-in, and has one header or more. Dot: muted, 45 %.\nSetting: not a setting",
     "reason": "the same\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md"
@@ -334,7 +334,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Note \"No sign-in\"\nLabel: \"No sign-in\". Tooltip: \"Needs no sign-in. Every agent gets it.\"\nThe server is on, is a URL server with no sign-in, and has no header. Dot: muted, 45 %.",
+    "words": "Note \"No sign-in\"\nLabel: \"No sign-in\". Tooltip: \"Needs no sign-in. Every agent gets it.\"\nThe server is on, is a URL server with no sign-in, and has no header. Dot: muted, 45 %.\nSetting: not a setting",
     "reason": "the same\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md"
@@ -349,7 +349,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "No \"Sign in\" button. The row stays in the group \"Needs sign-in\" with the text \"Sign in from a thread when an agent uses this server.\"",
+    "words": "No \"Sign in\" button. The row stays in the group \"Needs sign-in\" with the text \"Sign in from a thread when an agent uses this server.\"\nSetting: not a setting",
     "reason": "the same\nW\nMS-07 Change (2026-12-18): The sign-in is in the thread (AQ-09). The sign-in of t3code on this page needs the MCP gateway, which is Later.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md",
@@ -366,7 +366,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Replaced by SP-D20.",
+    "words": "Replaced by SP-D20.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:488-497` (`tools-servers.tsx` `DisabledSignIn`)\nS\nMS-07, MS-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md",
@@ -375,36 +375,6 @@
     ],
     "proof": {
       "none": "replaced by SP-D20"
-    },
-    "aspect": "state"
-  },
-  {
-    "id": "SP-TO-26",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "Button \"Check again\"\n\"Check again\". Aria label: \"Check ${server} again\".\nA small outline button. Shows on a row with the note \"Unreachable\" (not when the server is off). A click reads the state of the server again. In the prototype the click always gives \"needs a sign-in\": the row moves to the group \"Needs sign-in\" and gets the button \"Sign in\". The button works with a Project selected.",
-    "reason": "`settings/ToolsSettingsPanel.tsx:498-508` (`tools-servers.tsx` `CheckAgain`, `tools.tsx` `recheck`)\nS: the build must read the real state.\nMS-07",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
-    ],
-    "proof": {
-      "none": "an acceptance line must cite it (DC-15)"
-    },
-    "aspect": "behaviour"
-  },
-  {
-    "id": "SP-TO-27",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "No state button\nA row with the note \"Turned off\", \"Local\", \"Uses headers\" or \"No sign-in\" has no state button. The switch and the \"More\" button keep their place at the right.",
-    "reason": "`settings/ToolsSettingsPanel.tsx:509` (`tools-servers.tsx`)\nW\nMS-07",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
-    ],
-    "proof": {
-      "none": "an acceptance line must cite it (DC-15)"
     },
     "aspect": "state"
   }

@@ -4,12 +4,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch of a server row\nAria label: \"Use ${server}\"\nOn each row, at each level. Default: on. A click saves the value at the selected level. When the server goes off: the name and the icon dim, the note is \"Turned off\", the state button goes, and the row moves to the end of \"Other servers\". When it goes on, the row gets the note and the group of its state again.",
+    "words": "Switch of a server row\nAria label: \"Use ${server}\"\nOn each row, at each level. Default: on. A click saves the value at the selected level. When the server goes off: the name and the icon dim, the note is \"Turned off\", the state button goes, and the row moves to the end of \"Other servers\". When it goes on, the row gets the note and the group of its state again.\nSetting: The on and off value of one server. Key: not named in the prototype (ADR 0062: a key with the identity of the server). Default `true`. Scope: machine+Project+Project file.",
     "reason": "Cogwork; t3code stores `mcpServers.<name>.enabled` and has no switch (`tools-enabled.tsx` `McpEnabledSwitch`)\nW (page state)\nMS-07, MS-02, SET-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -17,12 +19,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Meaning of the value\nOff at the machine level: no agent gets the server, in each Project that has no value of its own. Off for a Project: the agents of the threads of that Project do not get it. On for a Project while the machine is off: the agents of that Project get it. The server stays in the list, and a person can edit and remove it while it is off.",
+    "words": "Meaning of the value\nOff at the machine level: no agent gets the server, in each Project that has no value of its own. Off for a Project: the agents of the threads of that Project do not get it. On for a Project while the machine is off: the agents of that Project get it. The server stays in the list, and a person can edit and remove it while it is off.\nSetting: the same value",
     "reason": "Cogwork (`tools-enabled.tsx` `resolveMcpEnabled`)\nS: the build must give the agents the right servers.\nMS-02, SET-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -30,12 +34,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The switch at the machine level\nIt shows and changes the machine value. Fixture: postgres is off. A change does not touch a value that a Project has: a Project with its own value keeps it.",
+    "words": "The switch at the machine level\nIt shows and changes the machine value. Fixture: postgres is off. A change does not touch a value that a Project has: a Project with its own value keeps it.\nSetting: the same value, machine",
     "reason": "Cogwork (`tools-enabled.tsx`)\nW\nMS-07, SET-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -43,12 +49,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The switch for a Project\nWith a Project selected, each switch shows the value that applies to the Project (the order above), and a click saves a value for that Project only. The switch is the only control of the list that works for a Project. Fixture: for \"docs-site\" playwright is off; for \"billing-api\" postgres is on though the machine has it off; for \"cogwork\" sentry is off because of the Project file.",
+    "words": "The switch for a Project\nWith a Project selected, each switch shows the value that applies to the Project (the order above), and a click saves a value for that Project only. The switch is the only control of the list that works for a Project. Fixture: for \"docs-site\" playwright is off; for \"billing-api\" postgres is on though the machine has it off; for \"cogwork\" sentry is off because of the Project file.\nSetting: the same value, Project",
     "reason": "Cogwork (`tools-enabled.tsx` `useMcpEnabled`)\nW\nMS-02, SET-06, SET-20",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -56,12 +64,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset button of a server row\nTooltip: \"Reset to default\" (machine), \"Reset to inherited value\" (Project). Aria label: \"Reset Use ${server} to default\".\nA small back-arrow button (20 px) after the name. Shows only when the selected level has its own value for this server: the machine value at the machine level, the value of the Project for a Project. A click removes that value, and the switch then shows the value of the next source. A value that is the same as the default still shows the button. The button is the shared reset button (SP-FR-109 to SP-FR-113).",
+    "words": "Reset button of a server row\nTooltip: \"Reset to default\" (machine), \"Reset to inherited value\" (Project). Aria label: \"Reset Use ${server} to default\".\nA small back-arrow button (20 px) after the name. Shows only when the selected level has its own value for this server: the machine value at the machine level, the value of the Project for a Project. A click removes that value, and the switch then shows the value of the next source. A value that is the same as the default still shows the button. The button is the shared reset button (SP-FR-109 to SP-FR-113).\nSetting: the same value",
     "reason": "`settings/settingsLayout.tsx` (`SettingResetButton`) (`tools-enabled.tsx` `McpEnabledReset`)\nW\nSET-10, SET-06, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -69,14 +79,16 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A value from the Project file\nThe page cannot change the Project file. When the Project file turns a server off, the row for that Project shows the switch off, the note \"Turned off\", and no reset button. A click on the switch saves a value for the Project in the app, which has priority; the reset button then shows, and a reset gives the Project file value again.\n**One exception (SP-D19):** with a Project selected, a row whose value comes from the Project file shows the small text \"Project file\" after its title. It is plain text, with no icon and no popover.",
+    "words": "A value from the Project file\nThe page cannot change the Project file. When the Project file turns a server off, the row for that Project shows the switch off, the note \"Turned off\", and no reset button. A click on the switch saves a value for the Project in the app, which has priority; the reset button then shows, and a reset gives the Project file value again.\n**One exception (SP-D19):** with a Project selected, a row whose value comes from the Project file shows the small text \"Project file\" after its title. It is plain text, with no icon and no popover.\nSetting: the same value, Project file",
     "reason": "Cogwork (`tools-enabled.tsx` `projectFileValues`)\nW (one fixture)\nMS-02, SET-20, PF-16 Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
       "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849499087"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -84,14 +96,16 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "No mark for the source of the value\nThe row has no source icon, no tooltip that names a source, and no popover with the chain of sources or the list of Projects that override (SP-D1). What stays: the switch, the reset button (SP-TO-32), the note \"Turned off\" and the dimmed name. A person sees that a Project has its own value only by the reset button.\n**One exception (SP-D19):** with a Project selected, a row whose value comes from the Project file shows the small text \"Project file\" after its title. It is plain text, with no icon and no popover.",
+    "words": "No mark for the source of the value\nThe row has no source icon, no tooltip that names a source, and no popover with the chain of sources or the list of Projects that override (SP-D1). What stays: the switch, the reset button (SP-TO-32), the note \"Turned off\" and the dimmed name. A person sees that a Project has its own value only by the reset button.\n**One exception (SP-D19):** with a Project selected, a row whose value comes from the Project file shows the small text \"Project file\" after its title. It is plain text, with no icon and no popover.\nSetting: not a setting",
     "reason": "Cogwork (`tools-enabled.tsx`, `tools-servers.tsx`)\nW\nSP-D1 Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
       "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849499087"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -99,12 +113,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"More\"\nAria label: \"More for ${server}\"\nA small ghost icon button with three dots, the last control of the row. A click opens the menu SP-TO-36.",
+    "words": "Button \"More\"\nAria label: \"More for ${server}\"\nA small ghost icon button with three dots, the last control of the row. A click opens the menu SP-TO-36.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:517-540` (`tools-servers.tsx`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -112,12 +128,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Menu of the \"More\" button\nTwo items: \"Edit\", \"Remove\"\nThe menu opens below the button, aligned to its right edge. The items are in one `DropdownMenuGroup` (SP-D5). Arrow keys move, Enter picks, Escape closes.",
+    "words": "Menu of the \"More\" button\nTwo items: \"Edit\", \"Remove\"\nThe menu opens below the button, aligned to its right edge. The items are in one `DropdownMenuGroup` (SP-D5). Arrow keys move, Enter picks, Escape closes.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:533-538` (`tools-servers.tsx`)\nW\nMS-07, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -125,12 +143,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Disabled state of \"More\" for a Project\nTooltip and aria label: \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\"\nWith a Project selected the button is disabled and the menu does not open. The tooltip shows on hover and on keyboard focus, as for SP-TO-5.",
+    "words": "Disabled state of \"More\" for a Project\nTooltip and aria label: \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\"\nWith a Project selected the button is disabled and the menu does not open. The tooltip shows on hover and on keyboard focus, as for SP-TO-5.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:518-526` (`tools-parts.tsx` `EditControl`)\nW\nMS-07, MS-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -138,12 +158,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Menu item\n\"Edit\"\nOpens the dialog in edit mode for this server (SP-TO-46).",
+    "words": "Menu item\n\"Edit\"\nOpens the dialog in edit mode for this server (SP-TO-46).\nSetting: not a setting: an action",
     "reason": "`settings/ToolsSettingsPanel.tsx:533-535` (`tools-servers.tsx`, `tools.tsx`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -151,12 +173,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Menu item\n\"Remove\"\nIn the destructive (red) style. Opens the confirmation SP-TO-40. It removes nothing by itself.",
+    "words": "Menu item\n\"Remove\"\nIn the destructive (red) style. Opens the confirmation SP-TO-40. It removes nothing by itself.\nSetting: not a setting: an action",
     "reason": "`settings/ToolsSettingsPanel.tsx:536-538` (`tools-servers.tsx`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -164,12 +188,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Confirmation dialog for a remove\nTitle SP-TO-41, description SP-TO-42, buttons SP-TO-43 and SP-TO-44\nAn alert dialog (the `AlertDialog` of `@cogwork/ui`) in the middle of the window, over the page. Escape or \"Cancel\" closes it with no change.",
+    "words": "Confirmation dialog for a remove\nTitle SP-TO-41, description SP-TO-42, buttons SP-TO-43 and SP-TO-44\nAn alert dialog (the `AlertDialog` of `@cogwork/ui`) in the middle of the window, over the page. Escape or \"Cancel\" closes it with no change.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:607-641` (`tools-servers.tsx` `RemoveMcpServerDialog`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-40-to-sp-to-45.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -177,12 +203,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Title of the confirmation\n\"Remove ${server}?\"\n`${server}` is the name of the server.",
+    "words": "Title of the confirmation\n\"Remove ${server}?\"\n`${server}` is the name of the server.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:615`\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-40-to-sp-to-45.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -190,12 +218,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description of the confirmation\n\"Agents stop getting it from Cogwork.\"\nOne form. (t3code has a second form for a signed-in server; it is Later.)",
+    "words": "Description of the confirmation\n\"Agents stop getting it from Cogwork.\"\nOne form. (t3code has a second form for a signed-in server; it is Later.)\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:620`\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-40-to-sp-to-45.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -203,12 +233,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button of the confirmation\n\"Cancel\"\nCloses the dialog. The server stays.",
+    "words": "Button of the confirmation\n\"Cancel\"\nCloses the dialog. The server stays.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:624-639`\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-40-to-sp-to-45.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -216,12 +248,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button of the confirmation\n\"Remove\"\nA destructive (red) button. Removes the server from the list and closes the dialog. The row goes at once. In \"Found in your agents\", a row that was \"Added\" because of this server shows \"Add\" again. In the prototype the on and off values of the removed server stay in memory.",
+    "words": "Button of the confirmation\n\"Remove\"\nA destructive (red) button. Removes the server from the list and closes the dialog. The row goes at once. In \"Found in your agents\", a row that was \"Added\" because of this server shows \"Add\" again. In the prototype the on and off values of the removed server stay in memory.\nSetting: The server list (in t3code: `mcpServers.<name>` set to nothing), machine",
     "reason": "`settings/ToolsSettingsPanel.tsx:439-461` (`tools.tsx` `remove`)\nW (page state)\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-40-to-sp-to-45.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -229,12 +263,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Empty state of the list\nTitle: \"No MCP servers\". Description: \"Add one here, or from the servers your agents use below.\"\nShows in the card in place of the table when the list has no server. It is a row with no control. With a Project selected, the notice SP-TO-6 shows above it and the words do not change.",
+    "words": "Empty state of the list\nTitle: \"No MCP servers\". Description: \"Add one here, or from the servers your agents use below.\"\nShows in the card in place of the table when the list has no server. It is a row with no control. With a Project selected, the notice SP-TO-6 shows above it and the words do not change.\nSetting: not a setting",
     "reason": "`settings/ToolsSettingsPanel.tsx:237-241` (`tools-servers.tsx`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-40-to-sp-to-45.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -242,12 +278,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Dialog\nTitle SP-TO-47, description SP-TO-48, the form, the footer with SP-TO-73 and SP-TO-74\nA dialog in the middle of the window, maximum width 36rem. It has no X button. Escape, a click outside, or \"Cancel\" closes it with no save. The form is in a box that is 60 % of the window height at most and scrolls when the content is longer; the title and the footer stay in place. Each open starts with a new form: a draft is not kept after a close. Enter in a one-line field submits the form.",
+    "words": "Dialog\nTitle SP-TO-47, description SP-TO-48, the form, the footer with SP-TO-73 and SP-TO-74\nA dialog in the middle of the window, maximum width 36rem. It has no X button. Escape, a click outside, or \"Cancel\" closes it with no save. The form is in a box that is 60 % of the window height at most and scrolls when the content is longer; the title and the footer stay in place. Each open starts with a new form: a draft is not kept after a close. Enter in a one-line field submits the form.\nSetting: not a setting",
     "reason": "`settings/McpServerDialog.tsx` (`tools-dialog.tsx` `McpServerDialog`)\nW\nMS-07, MS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -255,12 +293,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Title\nAdd: \"Add an MCP server\". Edit: \"Edit ${server}\". Import: \"Add ${server} to Cogwork\".\nIn edit mode `${server}` is the name of the server. In import mode it is the suggested name (SP-TO-51), not the name in the config of the agent.",
+    "words": "Title\nAdd: \"Add an MCP server\". Edit: \"Edit ${server}\". Import: \"Add ${server} to Cogwork\".\nIn edit mode `${server}` is the name of the server. In import mode it is the suggested name (SP-TO-51), not the name in the config of the agent.\nSetting: not a setting",
     "reason": "`settings/McpServerDialog.tsx:170-183` (`tools-dialog.tsx` `modeWords`)\nW\nMS-07, MS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -268,12 +308,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description below the title\nAdd and edit: \"Every agent gets it.\" Import: \"Every agent gets it from Cogwork. The agent's own config stays as it is.\"",
+    "words": "Description below the title\nAdd and edit: \"Every agent gets it.\" Import: \"Every agent gets it from Cogwork. The agent's own config stays as it is.\"\nSetting: not a setting",
     "reason": "the same\nW\nMS-07, MS-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -281,12 +323,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Field \"Name\"\nLabel: \"Name\". No placeholder.\nA text field. No autocomplete, no spell check. Empty in add mode. The label is above the field, 14 px, medium; a click on the label puts the cursor in the field (the same for each field of the form). Rules for the name: SP-TO-76 and SP-TO-77. Spaces at the ends are ignored.",
+    "words": "Field \"Name\"\nLabel: \"Name\". No placeholder.\nA text field. No autocomplete, no spell check. Empty in add mode. The label is above the field, 14 px, medium; a click on the label puts the cursor in the field (the same for each field of the form). Rules for the name: SP-TO-76 and SP-TO-77. Spaces at the ends are ignored.\nSetting: The name is the identity of the server in the server list.",
     "reason": "`settings/McpServerDialog.tsx:195-204` (`tools-dialog.tsx`)\nW\nMS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -299,33 +343,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
-  },
-  {
-    "id": "SP-TO-51",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "\"Name\" in import mode\nA suggested name\nThe field starts with a name made from the name in the config of the agent: lower case; each run of characters other than a to z, 0 to 9, \"-\" and \"_\" becomes one \"-\"; characters before the first letter go; \"-\" at the end goes; 48 characters at most; \"server\" when nothing stays. When Cogwork has that name, or the name is reserved, the suggestion gets \"-2\", then \"-3\" and so on. Fixture: \"Figma Dev Mode\" gives \"figma-dev-mode\". A person can change it.",
-    "reason": "`settings/ToolsSettingsPanel.tsx:1003`; `packages/contracts/src/agentTools.ts:271-292` (`tools-model.ts` `suggestMcpServerName`)\nW\nMS-08",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
-    ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
-    "aspect": "behaviour"
-  },
-  {
-    "id": "SP-TO-52",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "Toggle of two buttons below \"Name\"\nAria label: \"How Cogwork reaches it\". Buttons: \"Command\", \"URL\".\nShows only in add mode. Outline style, small, the two buttons joined. Default: \"Command\". A click on the other button changes the fields below (SP-TO-54, or SP-TO-55 and SP-TO-56), the words of the variables list, and shows or hides \"Client registration\". A click on the picked button changes nothing. The texts and the variables that a person typed stay when the kind changes.",
-    "reason": "`settings/McpServerDialog.tsx:205-221` (`tools-dialog.tsx`)\nW\nMS-07",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
-    ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
-    "aspect": "behaviour"
   }
 ]

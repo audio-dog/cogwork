@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SP-FR-29",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Page entry \"Projects\"\n\"Projects\"\nGroup Code, place 1. Icon: masonry layout (`RiLayoutMasonryLine`).\nSetting: not a setting",
+    "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-30",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Page entry \"Source control & issues\"\n\"Source control & issues\"\nGroup Code, place 2. Icon: git branch (`RiGitBranchLine`).\nSetting: not a setting",
+    "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

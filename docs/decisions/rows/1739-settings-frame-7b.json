@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "What a reset writes\nThe key goes out of the writable file of the level. The other keys stay. Nothing is written when the file does not parse.",
+    "words": "What a reset writes\nThe key goes out of the writable file of the level. The other keys stay. Nothing is written when the file does not parse.\nSetting: (the key)",
     "reason": "Cogwork (resolve: `removeSetting`) | W in memory | Serves: SET-10, SET-24",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "What the page action of General writes\nEach key of a definition of General goes out of the machine file, in one step.",
+    "words": "What the page action of General writes\nEach key of a definition of General goes out of the machine file, in one step.\nSetting: (the keys of General)",
     "reason": "Cogwork (provider: `restorePageDefaults`) | W in memory | Serves: SET-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Life of the values in the prototype\nThe three files are in memory, in an atom. A reload gives the fixture values again. The atom has no keep-alive mark, so the values can also go back when Settings closes (not run).",
+    "words": "Life of the values in the prototype\nThe three files are in memory, in an atom. A reload gives the fixture values again. The atom has no keep-alive mark, so the values can also go back when Settings closes (not run).\nSetting: fixtures",
     "reason": "Cogwork (`store/settings-prototype.ts`) | S: the build must read and write the real files through the daemon, and watch them. | Serves: none",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"

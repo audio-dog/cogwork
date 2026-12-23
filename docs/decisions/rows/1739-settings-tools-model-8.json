@@ -4,12 +4,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Badge \"Default\" in the menu\n\"Default\"\nAn outline badge after the label of the level that is the default of the Harness (\"Medium\" for Claude and for Codex). It does not follow the default of the setting: for \"Text generation model\" the default of the setting is \"Low\", and the badge is on \"Medium\".",
+    "words": "Badge \"Default\" in the menu\n\"Default\"\nAn outline badge after the label of the level that is the default of the Harness (\"Medium\" for Claude and for Codex). It does not follow the default of the setting: for \"Text generation model\" the default of the setting is \"Low\", and the badge is on \"Medium\".\nSetting: not a setting",
     "reason": "`chat/TraitsPicker.tsx:111-116` (model-picker)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -17,12 +19,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The effort value when the model changes\nThe stored level stays. A change from Claude to Codex with `max` shows \"Extra High\". A change to Cursor hides the button and keeps the stored level.",
+    "words": "The effort value when the model changes\nThe stored level stays. A change from Claude to Codex with `max` shows \"Extra High\". A change to Cursor hides the button and keeps the stored level.\nSetting: the effort setting",
     "reason": "Cogwork (model-picker)\nW\nMO-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -30,12 +34,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The reset button of the row and the effort\nThe reset button of the row shows when the file of the level holds the model key. It removes the model key only. The effort has no reset button of its own.",
+    "words": "The reset button of the row and the effort\nThe reset button of the row shows when the file of the level holds the model key. It removes the model key only. The effort has no reset button of its own.\nSetting: the effort setting",
     "reason": "Cogwork (`settings-prototype-row.tsx`)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -48,7 +54,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -61,7 +69,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -74,7 +84,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -87,7 +99,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -100,7 +114,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -113,7 +129,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -126,7 +144,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -139,7 +159,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -152,7 +174,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -165,7 +189,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -178,7 +204,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
   },
   {
     "id": "SP-MP-42",
@@ -190,7 +218,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
   },
   {
     "id": "SP-MP-43",
@@ -202,7 +232,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
   },
   {
     "id": "SP-MP-44",
@@ -214,7 +246,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
   },
   {
     "id": "SP-MP-45",
@@ -226,7 +260,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
     ],
-    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
   },
   {
     "id": "SP-Q204",
@@ -239,7 +275,9 @@
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md",
       "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
     ],
-    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
   },
   {
     "id": "SP-Q207",
@@ -253,7 +291,9 @@
       "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7847277070",
       "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
     ],
-    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
   },
   {
     "id": "SP-MP-47",
@@ -266,20 +306,24 @@
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-47.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
     ],
-    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
   },
   {
     "id": "SP-MP-48",
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The two forms of the control\nForm 1, the model trigger and the effort button: \"Model\" on Threads and on Projects (the same two keys, `threads.defaultModel` and `threads.defaultModelEffort`), \"Fallback model\", \"Text generation model\". Does the writer model of Source control & issues get an effort control? Yes. It shows beside the model picker while the separate writer model is on.",
+    "words": "The two forms of the control\nForm 1, the model trigger and the effort button: \"Model\" on Threads and on Projects (the same two keys, `threads.defaultModel` and `threads.defaultModelEffort`), \"Fallback model\", \"Text generation model\". Does the writer model of Source control & issues get an effort control? Yes. It shows beside the model picker while the separate writer model is on.\nSetting: see the page rows",
     "reason": "Cogwork (model-picker: `SettingsModelControl`, `SettingsModelPicker`)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -287,12 +331,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The parts of the composer picker that Settings uses\nSettings uses three things of `composer-model`: the rail (`PickerRail`, SP-MP-11 to SP-MP-15), the list with the search, the model rows and the stars (`ModelList`, SP-MP-16 to SP-MP-21), and the table of the Harnesses with their models and effort levels (`harnessModels`). The favourite list, the open tab and the search text come from the state of the composer (`useComposerUi`).",
+    "words": "The parts of the composer picker that Settings uses\nSettings uses three things of `composer-model`: the rail (`PickerRail`, SP-MP-11 to SP-MP-15), the list with the search, the model rows and the stars (`ModelList`, SP-MP-16 to SP-MP-21), and the table of the Harnesses with their models and effort levels (`harnessModels`). The favourite list, the open tab and the search text come from the state of the composer (`useComposerUi`).\nSetting: not a setting",
     "reason": "Cogwork (model-picker, composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -300,12 +346,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The parts of the composer picker that Settings does not show\nThese texts are in `composer-model` and are NOT in Settings: the effort column (header \"Effort\" with the model name, one line for each level, the text \"Default\", a check mark, the empty text \"No effort levels\"); the Permissions button of the footer (aria label \"Permissions: {mode}\"); the Permissions popover and chip (title \"Permissions\"; \"Supervised\" / \"Ask before commands and file changes.\"; \"Auto-accept edits\" / \"Auto-approve edits, ask before other actions.\"; \"Auto\" / \"Supported providers approve routine actions; others still ask.\"; \"Full access\" / \"Allow commands and edits without prompts.\"; the disabled reason \"Cursor doesn't support approvals yet.\"; the chip tooltip \"Permissions: {mode}. {description}\")\nThey belong to the chat composer (#1535, #1536) and to its catalog. A build of Settings does not make them. The \"Permissions\" select of the Threads page is a different control (the Threads catalog, SP-D7). The context of the picker gets fixed values for the effort (\"medium\") and the Permission mode (\"supervised\") from Settings, and nothing shows them.",
+    "words": "The parts of the composer picker that Settings does not show\nThese texts are in `composer-model` and are NOT in Settings: the effort column (header \"Effort\" with the model name, one line for each level, the text \"Default\", a check mark, the empty text \"No effort levels\"); the Permissions button of the footer (aria label \"Permissions: {mode}\"); the Permissions popover and chip (title \"Permissions\"; \"Supervised\" / \"Ask before commands and file changes.\"; \"Auto-accept edits\" / \"Auto-approve edits, ask before other actions.\"; \"Auto\" / \"Supported providers approve routine actions; others still ask.\"; \"Full access\" / \"Allow commands and edits without prompts.\"; the disabled reason \"Cursor doesn't support approvals yet.\"; the chip tooltip \"Permissions: {mode}. {description}\")\nThey belong to the chat composer (#1535, #1536) and to its catalog. A build of Settings does not make them. The \"Permissions\" select of the Threads page is a different control (the Threads catalog, SP-D7). The context of the picker gets fixed values for the effort (\"medium\") and the Permission mode (\"supervised\") from Settings, and nothing shows them.\nSetting: not a setting",
     "reason": "Cogwork (composer-model)\nnot in Settings\nSP-D6, SP-D7",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -313,12 +361,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Read-only state: the shared rows\nThe tooltip is one of: \"Saved on this machine. Select All projects to change it.\" (SP-FR-168, set A), or \"&lt;path&gt; does not parse. Repair the file to change this setting.\" (SP-FR-172)\nSP-MP-2 is the read-only form of SP-FR-117: the wrapper is in the tab order and shows the tooltip on hover and on focus. The causes are SP-FR-115 (a setting that a Project cannot override, for example \"Fallback model\" while a Project is selected) and SP-FR-116 (the file of the level does not parse). The model and the effort are read-only together.",
+    "words": "Read-only state: the shared rows\nThe tooltip is one of: \"Saved on this machine. Select All projects to change it.\" (SP-FR-168, set A), or \"&lt;path&gt; does not parse. Repair the file to change this setting.\" (SP-FR-172)\nSP-MP-2 is the read-only form of SP-FR-117: the wrapper is in the tab order and shows the tooltip on hover and on focus. The causes are SP-FR-115 (a setting that a Project cannot override, for example \"Fallback model\" while a Project is selected) and SP-FR-116 (the file of the level does not parse). The model and the effort are read-only together.\nSetting: not a setting",
     "reason": "Cogwork (layout: `SettingsInertControl`)\nW\nSET-19, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -331,7 +381,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -344,7 +396,9 @@
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -352,12 +406,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The effort menu when the stored level is not a level of the Harness\nButton: \"Effort\"\nNo item of the menu is checked. In the prototype this state cannot occur: Claude and Codex each have the four values.",
+    "words": "The effort menu when the stored level is not a level of the Harness\nButton: \"Effort\"\nNo item of the menu is checked. In the prototype this state cannot occur: Claude and Codex each have the four values.\nSetting: the effort setting",
     "reason": "Cogwork (model-picker)\nW (no fixture)\nMO-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   }
 ]

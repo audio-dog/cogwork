@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The control group, at the right side of a setting row\nThe model trigger first, then the effort button. The two are in one line with a gap of 1.5. They align to the end and wrap when the row is narrow.",
+    "words": "The control group, at the right side of a setting row\nThe model trigger first, then the effort button. The two are in one line with a gap of 1.5. They align to the end and wrap when the row is narrow.\nSetting: not a setting: layout",
     "reason": "`settings/ProjectDefaultsSettings.tsx:139-221` (model-picker)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The control group when the row is read-only\nThe tooltip of the row (see the page rows)\nThe full group does not react (inert), has 50% opacity, and one tooltip gives the reason. The popover and the menu cannot open.",
+    "words": "The control group when the row is read-only\nThe tooltip of the row (see the page rows)\nThe full group does not react (inert), has 50% opacity, and one tooltip gives the reason. The popover and the menu cannot open.\nSetting: not a setting",
     "reason": "Cogwork (`settings-prototype-row.tsx`)\nW\nADR 0062",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Trigger button of the picker\nThe short name of the model: \"Opus 5\", \"Sonnet 5.5\", \"Haiku 5\", \"GPT-5.6\", \"GPT-5.6 mini\", \"Composer 2.5\". For a value that is not a model of the picker, the label of the value: \"Automatic\", \"None\", \"OpenCode · big-pickle\".\nA small outline button. The name truncates at a width of 56. A click opens the popover.",
+    "words": "Trigger button of the picker\nThe short name of the model: \"Opus 5\", \"Sonnet 5.5\", \"Haiku 5\", \"GPT-5.6\", \"GPT-5.6 mini\", \"Composer 2.5\". For a value that is not a model of the picker, the label of the value: \"Automatic\", \"None\", \"OpenCode · big-pickle\".\nA small outline button. The name truncates at a width of 56. A click opens the popover.\nSetting: The model setting of the row. The stored value is `<harness>:<model>`, for example `claude:opus`.",
     "reason": "`chat/ProviderModelPicker.tsx` (model-picker)\nW\nMO-01, SP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Harness icon at the start of the trigger\nThe glyph of the Harness of the model. It does not show for \"Automatic\", \"None\" and a model that the picker does not have.",
+    "words": "Harness icon at the start of the trigger\nThe glyph of the Harness of the model. It does not show for \"Automatic\", \"None\" and a model that the picker does not have.\nSetting: not a setting",
     "reason": "`chat/ProviderModelPicker.tsx` (model-picker)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Chevron-down icon at the end of the trigger\nAlways shows. The trigger of the chat composer has no chevron and has the effort label in it: the Settings trigger does not.",
+    "words": "Chevron-down icon at the end of the trigger\nAlways shows. The trigger of the chat composer has no chevron and has the effort label in it: the Settings trigger does not.\nSetting: not a setting",
     "reason": "Cogwork (model-picker)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Aria label of the trigger\n\"{title of the setting}: {shown name}\", for example \"Model: Automatic\", \"Fallback model: None\", \"Text generation model: GPT-5.6 mini\"\nIt changes with the value.",
+    "words": "Aria label of the trigger\n\"{title of the setting}: {shown name}\", for example \"Model: Automatic\", \"Fallback model: None\", \"Text generation model: GPT-5.6 mini\"\nIt changes with the value.\nSetting: not a setting",
     "reason": "Cogwork (model-picker)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Popover of the picker\nIt opens below the trigger, aligned to the end of the trigger. No padding. Height 86.5 (21.625rem). Two columns: the Harness rail (width 11) and the model list (width 79). It has no effort column and no Permissions footer: those are parts of the composer picker only.",
+    "words": "Popover of the picker\nIt opens below the trigger, aligned to the end of the trigger. No padding. Height 86.5 (21.625rem). Two columns: the Harness rail (width 11) and the model list (width 79). It has no effort column and no Permissions footer: those are parts of the composer picker only.\nSetting: not a setting",
     "reason": "`chat/ProviderModelPicker.tsx` (model-picker, composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The tab that shows when the popover opens\nThe tab of the Harness of the current model. For \"Automatic\", \"None\" or a model that the picker does not have: the tab \"Favorites\".",
+    "words": "The tab that shows when the popover opens\nThe tab of the Harness of the current model. For \"Automatic\", \"None\" or a model that the picker does not have: the tab \"Favorites\".\nSetting: not a setting: window state",
     "reason": "`chat/ProviderModelPicker.logic.ts` (model-picker)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "What closes the popover\n(1) A click on a model row, or Enter on the highlighted row: the value is saved and the popover closes. (2) A click outside. (3) Escape. A click on a star does not close it. A click on a rail button does not close it. On each close, the tab goes back to the tab of the current model and the search text is cleared.",
+    "words": "What closes the popover\n(1) A click on a model row, or Enter on the highlighted row: the value is saved and the popover closes. (2) A click outside. (3) Escape. A click on a star does not close it. A click on a rail button does not close it. On each close, the tab goes back to the tab of the current model and the search text is cleared.\nSetting: not a setting",
     "reason": "`chat/ProviderModelPicker.tsx` (model-picker)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "No item for \"Automatic\" or \"None\" in the list\nThe list has only real models. A person goes back to \"Automatic\" (Model) or \"None\" (Fallback model) with the reset button of the row.",
+    "words": "No item for \"Automatic\" or \"None\" in the list\nThe list has only real models. A person goes back to \"Automatic\" (Model) or \"None\" (Fallback model) with the reset button of the row.\nSetting: not a setting",
     "reason": "Cogwork (model-picker)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Rail, the left column of the popover\nAria label of the navigation: \"Providers\"\nA column of square icon buttons with a gap of 1 and padding of 1, on a light muted background.",
+    "words": "Rail, the left column of the popover\nAria label of the navigation: \"Providers\"\nA column of square icon buttons with a gap of 1 and padding of 1, on a light muted background.\nSetting: not a setting",
     "reason": "`chat/ModelPickerSidebar.tsx` (composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Rail button \"Favorites\"\nAria label and tooltip: \"Favorites\"\nA filled star icon. First in the rail. A click shows the favourite models and clears the search text. `aria-pressed` is true when it is the open tab. The tooltip shows at the left of the button, 8px away.",
+    "words": "Rail button \"Favorites\"\nAria label and tooltip: \"Favorites\"\nA filled star icon. First in the rail. A click shows the favourite models and clears the search text. `aria-pressed` is true when it is the open tab. The tooltip shows at the left of the button, 8px away.\nSetting: not a setting",
     "reason": "`chat/ModelPickerSidebar.tsx` (composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Separator line in the rail\nA thin line below \"Favorites\".",
+    "words": "Separator line in the rail\nA thin line below \"Favorites\".\nSetting: not a setting",
     "reason": "`chat/ModelPickerSidebar.tsx` (composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"

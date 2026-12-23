@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry in the settings sidebar, and the page heading (h1)\n\"Source control & issues\"\nThe entry is in the sidebar group \"Code\", after \"Projects\" and before \"Worktrees\". Its icon is a git branch. The heading is the first line of the page (SP-D8). The page has five sections in this order: \"Repositories\", \"Version Control\", \"Source control providers\", \"Issue trackers\", \"Commits & pull requests\". Shared rows: SP-FR-30 (the entry), SP-FR-64 (the heading).",
+    "words": "Page entry in the settings sidebar, and the page heading (h1)\n\"Source control & issues\"\nThe entry is in the sidebar group \"Code\", after \"Projects\" and before \"Worktrees\". Its icon is a git branch. The heading is the first line of the page (SP-D8). The page has five sections in this order: \"Repositories\", \"Version Control\", \"Source control providers\", \"Issue trackers\", \"Commits & pull requests\". Shared rows: SP-FR-30 (the entry), SP-FR-64 (the heading).\nSetting: not a setting: a page",
     "reason": "`settings/SourceControlSettings.tsx` (`settings-prototype-pages.ts`, `source-control.tsx`)\nW\nServes: ST-01, SP-D8",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Project picker sentence below the heading\n\"Applying settings for\", then a button with \"All projects\" or the name of a Project\nThe page shows the sentence. A Project selection changes only the rows that are settings: SP-SC-4, SP-SC-6 to SP-SC-11 and the section \"Commits & pull requests\". The sections \"Version Control\", \"Source control providers\" and \"Issue trackers\" show the same content and stay active at each level. Shared rows: SP-FR-67 to SP-FR-75.",
+    "words": "Project picker sentence below the heading\n\"Applying settings for\", then a button with \"All projects\" or the name of a Project\nThe page shows the sentence. A Project selection changes only the rows that are settings: SP-SC-4, SP-SC-6 to SP-SC-11 and the section \"Commits & pull requests\". The sections \"Version Control\", \"Source control providers\" and \"Issue trackers\" show the same content and stay active at each level. Shared rows: SP-FR-67 to SP-FR-75.\nSetting: not a setting: the selected level (a search parameter `project`)",
     "reason": "`settings/SettingsScopeSentence.tsx` (`settings-prototype-project-selector.tsx`)\nW\nServes: PJ-10, SET-18, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Repositories\"\nAn h2, 16 px, semibold. The rows are in one card with a border and a line between rows. Section id `source-control-repositories`.",
+    "words": "Section heading\n\"Repositories\"\nAn h2, 16 px, semibold. The rows are in one card with a border and a line between rows. Section id `source-control-repositories`.\nSetting: not a setting",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-data.ts`)\nW\nServes: GI-13, GI-25",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a switch\nTitle: \"Automatically pull\". Description: \"Keeps the default branch current when the checkout has no local changes or commits.\" Aria label of the switch: \"Default automatic pull\".\nDefault: off. A click changes the value at the selected level. The description is the same at the machine level and for a Project. For a Project the switch shows the value that applies to the Project. Reset button as in \"Facts for each setting row\". Hidden search words: \"automatic pull default branch current fetch update checkout\".",
+    "words": "Row with a switch\nTitle: \"Automatically pull\". Description: \"Keeps the default branch current when the checkout has no local changes or commits.\" Aria label of the switch: \"Default automatic pull\".\nDefault: off. A click changes the value at the selected level. The description is the same at the machine level and for a Project. For a Project the switch shows the value that applies to the Project. Reset button as in \"Facts for each setting row\". Hidden search words: \"automatic pull default branch current fetch update checkout\".\nSetting: `sourceControl.autoPull`, default `false`, machine+Project+Project file (the Project file part is open: SP-SC-115)",
     "reason": "`settings/ProjectDefaultsSettings.tsx` (`source-control-data.ts`)\nW for the value. S for the effect: the build must make the pull real.\nServes: GI-13, GC-A1, SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row\nTitle: \"Git fetch interval\". Description: \"Refresh remote branch status in the background.\"\nThe second row of \"Repositories\". The control has three parts when the value is on (SP-SC-6, SP-SC-7, SP-SC-9) and two parts when it is off (SP-SC-8, SP-SC-9), in one line with a gap of 12 px. Hidden search words: \"automatic remote branch refresh background credentials security keys seconds off\".",
+    "words": "Row\nTitle: \"Git fetch interval\". Description: \"Refresh remote branch status in the background.\"\nThe second row of \"Repositories\". The control has three parts when the value is on (SP-SC-6, SP-SC-7, SP-SC-9) and two parts when it is off (SP-SC-8, SP-SC-9), in one line with a gap of 12 px. Hidden search words: \"automatic remote branch refresh background credentials security keys seconds off\".\nSetting: `sourceControl.gitFetchIntervalSeconds`, default `30`, machine. The value is a whole number from 5 to 3600, or `null` for off.",
     "reason": "`settings/BackgroundActivitySettings.tsx` (`source-control-data.ts`, `settings-prototype-row.tsx` `NumberControl`)\nW for the value. S for the effect: the build must make the fetch timer real.\nServes: GI-25, GC-44, GC-A1, SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Number field in the row \"Git fetch interval\"\nAria label: \"Git fetch interval in seconds\"\nShows only when the value is a number. Height 28 px, width 5rem, text at the right. Minimum 5, maximum 3600, step 1. The value saves when the cursor leaves the field. Enter moves the cursor out of the field, which saves. A value below 5 becomes 5. A value above 3600 becomes 3600. A fraction rounds to the nearest whole number. An empty field becomes 5. A text that is not a number changes nothing. The shared control: SP-FR-102 to SP-FR-105.",
+    "words": "Number field in the row \"Git fetch interval\"\nAria label: \"Git fetch interval in seconds\"\nShows only when the value is a number. Height 28 px, width 5rem, text at the right. Minimum 5, maximum 3600, step 1. The value saves when the cursor leaves the field. Enter moves the cursor out of the field, which saves. A value below 5 becomes 5. A value above 3600 becomes 3600. A fraction rounds to the nearest whole number. An empty field becomes 5. A text that is not a number changes nothing. The shared control: SP-FR-102 to SP-FR-105.\nSetting: the same key",
     "reason": "`settings/BackgroundActivitySettings.tsx` (`settings-prototype-row.tsx`)\nW\nServes: GI-25",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Unit text after the number field\n\"seconds\"\n12 px. It is hidden from a screen reader, because the aria label of the field has the unit.",
+    "words": "Unit text after the number field\n\"seconds\"\n12 px. It is hidden from a screen reader, because the aria label of the field has the unit.\nSetting: not a setting",
     "reason": "Cogwork (`settings-prototype-row.tsx`)\nW\nServes: GI-25",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text in place of the number field\n\"Off\"\nShows when the value is `null`. 12 px, muted.",
+    "words": "Text in place of the number field\n\"Off\"\nShows when the value is `null`. 12 px, muted.\nSetting: not a setting",
     "reason": "`settings/StorageSettings.tsx` (`RetentionControl`) (`settings-prototype-row.tsx`)\nW\nServes: GI-25",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch in the row \"Git fetch interval\"\nAria label: \"Git fetch interval\"\nOn when the value is a number. A turn off writes `null`. A turn on writes 30.",
+    "words": "Switch in the row \"Git fetch interval\"\nAria label: \"Git fetch interval\"\nOn when the value is a number. A turn off writes `null`. A turn on writes 30.\nSetting: the same key",
     "reason": "Cogwork (`settings-prototype-row.tsx`)\nW\nServes: GI-25",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Read-only state of the row \"Git fetch interval\" for a Project\nTooltip: \"Saved on this machine. Select All projects to change it.\"\nWith a Project selected, the number field, the unit and the switch show the machine value at 50 % opacity and do not react. The row stays visible. It has no reset button. Shared rows: SP-FR-115, SP-FR-117, SP-FR-168.",
+    "words": "Read-only state of the row \"Git fetch interval\" for a Project\nTooltip: \"Saved on this machine. Select All projects to change it.\"\nWith a Project selected, the number field, the unit and the switch show the machine value at 50 % opacity and do not react. The row stays visible. It has no reset button. Shared rows: SP-FR-115, SP-FR-117, SP-FR-168.\nSetting: the same key",
     "reason": "`settings/settingsLayout.tsx` (`settings-prototype-row.tsx`, `settings-prototype-layout.tsx`)\nW\nServes: SET-19, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset button on the two rows\nTooltip: \"Reset to default\" (machine), \"Reset to inherited value\" (Project). Aria label: \"Reset Automatically pull to default\", \"Reset Git fetch interval to default\".\nShows only when the file of the selected level has the key. \"Git fetch interval\" can have it only at the machine level. Shared rows: SP-FR-109 to SP-FR-112.",
+    "words": "Reset button on the two rows\nTooltip: \"Reset to default\" (machine), \"Reset to inherited value\" (Project). Aria label: \"Reset Automatically pull to default\", \"Reset Git fetch interval to default\".\nShows only when the file of the selected level has the key. \"Git fetch interval\" can have it only at the machine level. Shared rows: SP-FR-109 to SP-FR-112.\nSetting: the key of the row",
     "reason": "`settings/settingsLayout.tsx` (`settings-prototype-row.tsx`)\nW\nServes: SET-10, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-11-to-sp-sc-16.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Version Control\"\nSection id `source-control`. The settings search has an entry for the section with the title \"Source control\" and the hidden words \"version control git github hosting integrations credentials scan\".",
+    "words": "Section heading\n\"Version Control\"\nSection id `source-control`. The settings search has an entry for the section with the title \"Source control\" and the hidden words \"version control git github hosting integrations credentials scan\".\nSetting: not a setting",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control.tsx`, `source-control-data.ts`)\nW\nServes: GI-05, GI-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-11-to-sp-sc-16.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Icon button at the right of the section heading\nAria label and tooltip (above the button): \"Rescan Git and hosting integrations\"\nA small ghost button with a refresh icon. In the prototype a click does nothing. The build must make it scan Git and `gh` again, and update the rows \"Git\" and \"GitHub\".",
+    "words": "Icon button at the right of the section heading\nAria label and tooltip (above the button): \"Rescan Git and hosting integrations\"\nA small ghost button with a refresh icon. In the prototype a click does nothing. The build must make it scan Git and `gh` again, and update the rows \"Git\" and \"GitHub\".\nSetting: not a setting: an action",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-hosts.tsx` `RescanButton`)\nS\nServes: GI-05, GI-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-11-to-sp-sc-16.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Git\"\nLabel: \"Git\". Version text: \"2.47.1\" (fixture). Summary: \"Available\".\nThe row has a git branch icon (18 px), the label (14 px, medium), the version in a code font (12 px, muted), and the summary line below (12 px, muted). The row has no arrow button, because it has no details. The row background changes on hover. The version and the summary come from the scan.",
+    "words": "Row \"Git\"\nLabel: \"Git\". Version text: \"2.47.1\" (fixture). Summary: \"Available\".\nThe row has a git branch icon (18 px), the label (14 px, medium), the version in a code font (12 px, muted), and the summary line below (12 px, muted). The row has no arrow button, because it has no details. The row background changes on hover. The version and the summary come from the scan.\nSetting: not a setting: a scan result",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-hosts.tsx` `GitRow`, `source-control-row.tsx` `DiscoveryRow`)\nS: the build must show the real version and state.\nServes: GI-05, GI-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-11-to-sp-sc-16.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Status dot on the Git icon\nA dot of 8 px at the top left of the icon, with a ring in the background colour. Green (success colour) when Git is available. It is hidden from a screen reader.",
+    "words": "Status dot on the Git icon\nA dot of 8 px at the top left of the icon, with a ring in the background colour. Green (success colour) when Git is available. It is hidden from a screen reader.\nSetting: not a setting",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-row.tsx`)\nS\nServes: GI-05",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-11-to-sp-sc-16.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch at the right of the row \"Git\"\nAria label: \"Git availability\"\nAlways on and always disabled. A person cannot change it. It shows that Git is found.",
+    "words": "Switch at the right of the row \"Git\"\nAria label: \"Git availability\"\nAlways on and always disabled. A person cannot change it. It shows that Git is found.\nSetting: not a setting",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-hosts.tsx`)\nS\nServes: GI-05",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-11-to-sp-sc-16.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Source control providers\"\nSection id `source-control-providers`. One row: GitHub.",
+    "words": "Section heading\n\"Source control providers\"\nSection id `source-control-providers`. One row: GitHub.\nSetting: not a setting",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control.tsx`)\nW\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"GitHub\"\nLabel: \"GitHub\". Version text: \"2.63.2\" (fixture, the version of `gh`).\nThe row has the GitHub icon (18 px), the label (14 px, medium, cut with \"…\" when too long), the version in a code font (12 px, muted), a badge (SP-SC-21), a summary line (SP-SC-20), and at the right an arrow button (SP-SC-23) and a switch (SP-SC-22). Below 640 px the controls go below the text. The row background changes on hover. The switch has an effect only for the dialogs that add or publish a Project, and GitHub is the only host of the first build (A3 of the survey), so the switch has little use there.",
+    "words": "Row \"GitHub\"\nLabel: \"GitHub\". Version text: \"2.63.2\" (fixture, the version of `gh`).\nThe row has the GitHub icon (18 px), the label (14 px, medium, cut with \"…\" when too long), the version in a code font (12 px, muted), a badge (SP-SC-21), a summary line (SP-SC-20), and at the right an arrow button (SP-SC-23) and a switch (SP-SC-22). Below 640 px the controls go below the text. The row background changes on hover. The switch has an effect only for the dialogs that add or publish a Project, and GitHub is the only host of the first build (A3 of the survey), so the switch has little use there.\nSetting: not a setting: a scan result",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-hosts.tsx` `GithubRow`, `source-control-row.tsx`)\nS for the version.\nServes: SC-01a, GC-70",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Status dot on the GitHub icon\n8 px, top left of the icon. Green when GitHub is authenticated. Grey (muted, 35 %) when it is not. \"Authenticated\" means: one host or more is on, or one token or more is saved.",
+    "words": "Status dot on the GitHub icon\n8 px, top left of the icon. Green when GitHub is authenticated. Grey (muted, 35 %) when it is not. \"Authenticated\" means: one host or more is on, or one token or more is saved.\nSetting: not a setting",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-hosts.tsx`)\nW\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Summary line of the row\nThree forms: \"Authenticated as ${account}\"; \"Authenticated\"; \"Every GitHub host is turned off.\"\n\"Authenticated as ${account}\" shows when a host is on. The account is the login picked for the first host that is on, or its active login. \"Authenticated\" shows when each host is off and a token is saved. \"Every GitHub host is turned off.\" shows when each host is off and no token is saved. The account name is plain text in a code font, 10 px, cut with \"…\" when too long (SP-D12: no blur, no click to show).",
+    "words": "Summary line of the row\nThree forms: \"Authenticated as ${account}\"; \"Authenticated\"; \"Every GitHub host is turned off.\"\n\"Authenticated as ${account}\" shows when a host is on. The account is the login picked for the first host that is on, or its active login. \"Authenticated\" shows when each host is off and a token is saved. \"Every GitHub host is turned off.\" shows when each host is off and no token is saved. The account name is plain text in a code font, 10 px, cut with \"…\" when too long (SP-D12: no blur, no click to show).\nSetting: not a setting",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-hosts.tsx` `GithubSummary`)\nW\nServes: SC-01a, GC-70, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Badge after the version\n\"Not authenticated\"\nA secondary badge. Shows only when GitHub is not authenticated (the third form of SP-SC-20).",
+    "words": "Badge after the version\n\"Not authenticated\"\nA secondary badge. Shows only when GitHub is not authenticated (the third form of SP-SC-20).\nSetting: not a setting",
     "reason": "`settings/SourceControlSettings.tsx` (`source-control-hosts.tsx`)\nW\nServes: SC-01a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md"

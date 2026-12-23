@@ -4,12 +4,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"Worktrees\"\n\"Worktrees\"\nGroup Code, place 3. Icon: node tree (`RiNodeTree`).",
+    "words": "Page entry \"Worktrees\"\n\"Worktrees\"\nGroup Code, place 3. Icon: node tree (`RiNodeTree`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -17,12 +19,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"About\"\n\"About\"\nGroup More, place 1. Icon: information (`RiInformationLine`).",
+    "words": "Page entry \"About\"\n\"About\"\nGroup More, place 1. Icon: information (`RiInformationLine`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -30,12 +34,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"Archive\"\n\"Archive\"\nGroup More, place 2. Icon: archive (`RiArchiveLine`).",
+    "words": "Page entry \"Archive\"\n\"Archive\"\nGroup More, place 2. Icon: archive (`RiArchiveLine`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -43,12 +49,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Form of a page entry (sidebar menu button)\nThe icon, then the label. A label that is too long for the width is cut with \"…\". A click opens the page and removes a pending jump. The page starts at its top.",
+    "words": "Form of a page entry (sidebar menu button)\nThe icon, then the label. A label that is too long for the width is cut with \"…\". A click opens the page and removes a pending jump. The page starts at its top.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar: `PageNavGroup`) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -56,12 +64,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Active state of a page entry\nThe entry of the open page has the active background of a sidebar button and `aria-current=\"page\"`.",
+    "words": "Active state of a page entry\nThe entry of the open page has the active background of a sidebar button and `aria-current=\"page\"`.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -69,12 +79,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Keyboard movement between page entries\nWith the focus on a page entry: Down goes to the next entry, Up to the one before, Home to the first, End to the last. The movement crosses the groups. It stops at the ends: it does not go round. It does nothing with Alt, Ctrl or Cmd held. The entry that gets the focus scrolls into view. The keys only move the focus: Enter or Space opens the page.",
+    "words": "Keyboard movement between page entries\nWith the focus on a page entry: Down goes to the next entry, Up to the one before, Home to the first, End to the last. The movement crosses the groups. It stops at the ends: it does not go round. It does nothing with Alt, Ctrl or Cmd held. The entry that gets the focus scrolls into view. The keys only move the focus: Enter or Space opens the page.\nSetting: not a setting",
     "reason": "`S/settingsSectionNavigation.ts` (sidebar: `handleSettingsSectionKeyDown`) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-36-to-sp-fr-38.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -82,12 +94,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page \"Secrets\" (no entry)\n\"Secrets\"\nThe table of pages has \"Secrets\" with a key icon (`RiKey2Line`), with the Project picker, and with no section. No nav group has it, so no person can open it: `?page=secrets` opens General.",
+    "words": "Page \"Secrets\" (no entry)\n\"Secrets\"\nThe table of pages has \"Secrets\" with a key icon (`RiKey2Line`), with the Project picker, and with no section. No nav group has it, so no person can open it: `?page=secrets` opens General.\nSetting: not a setting",
     "reason": "`S/SecretsSettings.tsx` (pages) | S: the build must decide the page (see the notes file). | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-36-to-sp-fr-38.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -95,12 +109,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Foot of the sidebar\nThe sidebar has no foot: nothing is below the nav. The foot was a part of problem display B, which is rejected.",
+    "words": "Foot of the sidebar\nThe sidebar has no foot: nothing is below the nav. The foot was a part of problem display B, which is rejected.\nSetting: not a setting",
     "reason": "Cogwork (sidebar) | W | Serves: SP-D16",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-36-to-sp-fr-38.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -108,12 +124,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search field (the `InputGroup` of `@cogwork/ui`, below \"Back to app\")\nPlaceholder: \"Search\". Aria label: \"Search settings\"\nA text field with a magnifier icon at its start. It is a combobox for the result list (`role=\"combobox\"`, `aria-autocomplete=\"list\"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`). Each key press searches: there is no delay and no submit. A change of the text puts the highlight on the first result.",
+    "words": "Search field (the `InputGroup` of `@cogwork/ui`, below \"Back to app\")\nPlaceholder: \"Search\". Aria label: \"Search settings\"\nA text field with a magnifier icon at its start. It is a combobox for the result list (`role=\"combobox\"`, `aria-autocomplete=\"list\"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`). Each key press searches: there is no delay and no submit. A change of the text puts the highlight on the first result.\nSetting: not a setting: the text is not kept when Settings closes",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01, SET-09, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -121,12 +139,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Key hint in the field\n\"/\"\nA `Kbd` at the end of the field. It shows while the field has no text.",
+    "words": "Key hint in the field\n\"/\"\nA `Kbd` at the end of the field. It shows while the field has no text.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -134,12 +154,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Clear button in the field (icon button, X)\nAria label: \"Clear settings search\"\nIt replaces the key hint while the field has text that is not only spaces. A click removes the text and puts the cursor in the field.",
+    "words": "Clear button in the field (icon button, X)\nAria label: \"Clear settings search\"\nIt replaces the key hint while the field has text that is not only spaces. A click removes the text and puts the cursor in the field.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -147,12 +169,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Shortcut \"/\"\nThe \"/\" key (with no Cmd, Ctrl or Alt) puts the cursor in the search field and selects its text. It does not act while the focus is in an input, a text area or an editable element: there it types \"/\".",
+    "words": "Shortcut \"/\"\nThe \"/\" key (with no Cmd, Ctrl or Alt) puts the cursor in the search field and selects its text. It does not act while the focus is in an input, a text area or an editable element: there it types \"/\".\nSetting: not a setting in the prototype (see the Keybindings catalog for the App commands)",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar: `isSearchShortcut`) | W | Serves: ST-01, SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -160,12 +184,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Shortcut Cmd+F (Ctrl+F)\nCmd+F or Ctrl+F (with no Alt and no Shift) puts the cursor in the search field and selects its text. It also acts from a text field.",
+    "words": "Shortcut Cmd+F (Ctrl+F)\nCmd+F or Ctrl+F (with no Alt and no Shift) puts the cursor in the search field and selects its text. It also acts from a text field.\nSetting: not a setting in the prototype",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar: `isSearchShortcut`) | W | Serves: ST-01, SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -173,12 +199,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Guard of the two shortcuts\nA shortcut does not act when the event comes from inside a dialog, a menu or a listbox, when a control already used the key, or while an input method composes a character.",
+    "words": "Guard of the two shortcuts\nA shortcut does not act when the event comes from inside a dialog, a menu or a listbox, when a control already used the key, or while an input method composes a character.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -186,12 +214,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Result list\nAria label: \"Settings search results\"\nWhile the field has text, the list replaces the nav groups in the sidebar. It is a listbox. It has no limit on the count of results, and it scrolls. A text of only spaces is the same as no text: the nav stays.",
+    "words": "Result list\nAria label: \"Settings search results\"\nWhile the field has text, the list replaces the nav groups in the sidebar. It is a listbox. It has no limit on the count of results, and it scrolls. A text of only spaces is the same as no text: the nav stays.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01, SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -199,12 +229,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One result (large sidebar menu button, `role=\"option\"`)\nLine 1: the title of the setting. Line 2: \"&lt;Page&gt; › &lt;Section&gt;\", for example \"Worktrees › Cleanup\"\nThe icon of the page, then two lines. Line 1 has medium weight. Line 2 is small and muted. Each line is cut with \"…\" when it is too long. The matched text has no highlight. A click opens the result (SP-FR-58). A result is not in the tab order: the keys of SP-FR-48 and the pointer choose it.",
+    "words": "One result (large sidebar menu button, `role=\"option\"`)\nLine 1: the title of the setting. Line 2: \"&lt;Page&gt; › &lt;Section&gt;\", for example \"Worktrees › Cleanup\"\nThe icon of the page, then two lines. Line 1 has medium weight. Line 2 is small and muted. Each line is cut with \"…\" when it is too long. The matched text has no highlight. A click opens the result (SP-FR-58). A result is not in the tab order: the keys of SP-FR-48 and the pointer choose it.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx`; \"Page › Section\" is from ADR 0062 (sidebar, search: `searchResultBreadcrumb`) | W | Serves: ST-01, SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -212,12 +244,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Highlight of a result\nOne result has the highlight (the active background, `aria-selected`). It starts on the first result. When the list gets shorter than the place of the highlight, the highlight goes to the last result.",
+    "words": "Highlight of a result\nOne result has the highlight (the active background, `aria-selected`). It starts on the first result. When the list gets shorter than the place of the highlight, the highlight goes to the last result.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -225,12 +259,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Keyboard movement in the results\nThe focus stays in the field. Down moves the highlight to the next result, Up to the one before. The movement goes round at the two ends. The highlighted result scrolls into view. Enter opens the highlighted result. The keys do nothing with no result, or while an input method composes.",
+    "words": "Keyboard movement in the results\nThe focus stays in the field. Down moves the highlight to the next result, Up to the one before. The movement goes round at the two ends. The highlighted result scrolls into view. Enter opens the highlighted result. The keys do nothing with no result, or while an input method composes.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar: `searchKeys`) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -238,12 +274,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Pointer movement in the results\nA move of the pointer on a result gives it the highlight. The list does not scroll for this.",
+    "words": "Pointer movement in the results\nA move of the pointer on a result gives it the highlight. The list does not scroll for this.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -251,12 +289,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Escape in the field\nWith text in the field, Escape removes the text, and the nav groups come back. The key does not close Settings then.",
+    "words": "Escape in the field\nWith text in the field, Escape removes the text, and the nav groups come back. The key does not close Settings then.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -264,12 +304,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Empty text\n\"No settings found\"\nIt shows in the place of the list when the text has no match. Small, muted, centred, with 24 px above and below. It is a status for a screen reader (`role=\"status\"`).",
+    "words": "Empty text\n\"No settings found\"\nIt shows in the place of the list when the text has no match. Small, muted, centred, with 24 px above and below. It is a status for a screen reader (`role=\"status\"`).\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -277,12 +319,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Match rule\nThe text and each field are made lower case, with spaces at the ends removed and each run of spaces made one. The text is divided into words at the spaces. A row matches when each word is in one of its fields or more. The fields: the title, the label of the page, the title of the section, the key of the setting, and the hidden search words of the row.",
+    "words": "Match rule\nThe text and each field are made lower case, with spaces at the ends removed and each run of spaces made one. The text is divided into words at the spaces. A row matches when each word is in one of its fields or more. The fields: the title, the label of the page, the title of the section, the key of the setting, and the hidden search words of the row.\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (`searchSettings`) (search) | W | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -290,12 +334,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Order of the results\nRank 5: the title is equal to the text. Rank 4: the title starts with the text. Rank 3: the title contains the text. Rank 2: the title contains each word. Rank 1: one field contains the full text. Rank 0: the other matches. A higher rank comes first. In one rank the order is the order of the index: the pages in the order of the sidebar, the sections in the order of the page, then the Setting definitions of the section in the order of the table, then the other rows of the section.",
+    "words": "Order of the results\nRank 5: the title is equal to the text. Rank 4: the title starts with the text. Rank 3: the title contains the text. Rank 2: the title contains each word. Rank 1: one field contains the full text. Rank 0: the other matches. A higher rank comes first. In one rank the order is the order of the index: the pages in the order of the sidebar, the sections in the order of the page, then the Setting definitions of the section in the order of the table, then the other rows of the section.\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (search: `titleRanks`) | W | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -303,12 +349,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Index from the Setting definitions\nFor each page and each section of the page layout, each Setting definition with that page and section gives one result: the title of the definition, the key, and the hidden search words of the definition (`searchTerms`). No list is written by hand. A definition can name a different row as its target (`searchTargetId`): for example the size of a font jumps to the row of its font.",
+    "words": "Index from the Setting definitions\nFor each page and each section of the page layout, each Setting definition with that page and section gives one result: the title of the definition, the key, and the hidden search words of the definition (`searchTerms`). No list is written by hand. A definition can name a different row as its target (`searchTargetId`): for example the size of a font jumps to the row of its font.\nSetting: not a setting",
     "reason": "Cogwork; t3code has a list written by hand (`S/settingsSearch.ts`) (search: `definitionItems`) | W | Serves: SET-09, SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -316,12 +364,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Index from the page layout\nA section of the page layout can list more rows that have no Setting definition (`customTargets`: an id, a title, hidden search words). Each one gives one result. Examples: \"Settings file\" on General, each App command on Keybindings, the parts of Projects. The catalog of each page gives its list.",
+    "words": "Index from the page layout\nA section of the page layout can list more rows that have no Setting definition (`customTargets`: an id, a title, hidden search words). Each one gives one result. Examples: \"Settings file\" on General, each App command on Keybindings, the parts of Projects. The catalog of each page gives its list.\nSetting: not a setting",
     "reason": "Cogwork (pages: `SettingsSectionLayout`; search) | W | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -329,38 +379,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Check: each definition has a place\n\"No place on a page: &lt;keys&gt;\" (in the notes of the prototype bar, in the error colour)\nA definition whose section is not in the layout of its page gets no result. The prototype lists these keys in the notes of the prototype bar. Today the list is empty.",
+    "words": "Check: each definition has a place\n\"No place on a page: &lt;keys&gt;\" (in the notes of the prototype bar, in the error colour)\nA definition whose section is not in the layout of its page gets no result. The prototype lists these keys in the notes of the prototype bar. Today the list is empty.\nSetting: not a setting",
     "reason": "Cogwork (search: `settingKeysWithNoPlace`; bar) | S: ADR 0062 requires a check that fails. The build must make it a test. | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
-    "aspect": "behaviour"
-  },
-  {
-    "id": "SP-FR-57",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "Search and the level\nThe search gives the same results for the machine and for each Project. It does not search the values, the descriptions or the option labels.",
-    "reason": "Cogwork (search) | W | Serves: SET-09",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
-    ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
-    "aspect": "behaviour"
-  },
-  {
-    "id": "SP-FR-58",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "To open a result (the jump)\nThe text of the field is removed and the nav groups come back. The page of the result opens, with the id of the target row in the `jump` param. The selected Project does not change.",
-    "reason": "`S/SettingsSidebarNav.tsx`, `S/settingsLayout.tsx` (sidebar: `openResult`; provider: `jumpTo`) | W | Serves: SET-09",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
-    ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   }
 ]

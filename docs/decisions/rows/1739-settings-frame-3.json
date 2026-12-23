@@ -4,12 +4,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Jump: scroll\nWhen the target shows, the page scrolls so that the target is in the middle of the scroll area. The scroll is smooth. It is instant when the system asks for less motion. For a section the target of the scroll is its heading.",
+    "words": "Jump: scroll\nWhen the target shows, the page scrolls so that the target is in the middle of the scroll area. The scroll is smooth. It is instant when the system asks for less motion. For a section the target of the scroll is its heading.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout: `scrollAndFocusSettingsTarget`) | W | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -17,12 +19,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Jump: focus\nThe target (a row or a section) gets the focus, with no second scroll. Each row can get the focus from code (`tabIndex -1`), but it is not in the tab order. Then the `jump` param is removed.",
+    "words": "Jump: focus\nThe target (a row or a section) gets the focus, with no second scroll. Each row can get the focus from code (`tabIndex -1`), but it is not in the tab order. Then the `jump` param is removed.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout: `useSettingsSearchTarget`) | W | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -30,12 +34,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Jump: pulse\nA ring shows inside the edge of the target two times: 2 px, the primary colour at 70 %, 650 ms each time, ease-in-out, corner radius 12 px. For a section the ring is on its heading. The focus outline is off during the pulse. The mark for the pulse goes when the target loses the focus. No pulse shows when the system asks for less motion.",
+    "words": "Jump: pulse\nA ring shows inside the edge of the target two times: 2 px, the primary colour at 70 %, 650 ms each time, ease-in-out, corner radius 12 px. For a section the ring is on its heading. The focus outline is off during the pulse. The mark for the pulse goes when the target loses the focus. No pulse shows when the system asks for less motion.\nSetting: not a setting",
     "reason": "`apps/web/src/index.css` (`settings-search-target-pulse`) (`settings-prototype.css`, layout) | W | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -43,12 +49,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Jump: opening an \"Advanced\" fold\nWhen the target is a row in a closed \"Advanced\" fold, the fold opens first, then the row gets the scroll, the focus and the pulse. The fold stays open.",
+    "words": "Jump: opening an \"Advanced\" fold\nWhen the target is a row in a closed \"Advanced\" fold, the fold opens first, then the row gets the scroll, the focus and the pulse. The fold stays open.\nSetting: not a setting",
     "reason": "`S/AdvancedSettings.tsx` (layout: `AdvancedSettings`) | W | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -56,12 +64,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Jump from other places\nThe link \"Show the setting\" of a problem (SP-FR-142) uses the same jump. A page can also open a part of its own for a jump (a closed row, an editor): the catalog of that page says so.",
+    "words": "Jump from other places\nThe link \"Show the setting\" of a problem (SP-FR-142) uses the same jump. A page can also open a part of its own for a jump (a closed row, an editor): the catalog of that page says so.\nSetting: not a setting",
     "reason": "Cogwork (problems, layout) | W | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -69,12 +79,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page title (heading level 1)\nThe label of the page: \"General\", \"Appearance\", \"Chat\", \"Diffs & pull requests\", \"Keybindings\", \"Harnesses\", \"Tools\", \"Threads\", \"Projects\", \"Source control & issues\", \"Worktrees\", \"About\", \"Archive\"\nThe first thing of each page. 24 px, semibold, tight tracking. Cut with \"…\" when too long. The header row is at least 36 px high and wraps.",
+    "words": "Page title (heading level 1)\nThe label of the page: \"General\", \"Appearance\", \"Chat\", \"Diffs & pull requests\", \"Keybindings\", \"Harnesses\", \"Tools\", \"Threads\", \"Projects\", \"Source control & issues\", \"Worktrees\", \"About\", \"Archive\"\nThe first thing of each page. 24 px, semibold, tight tracking. Cut with \"…\" when too long. The header row is at least 36 px high and wraps.\nSetting: not a setting",
     "reason": "Cogwork: the ChatGPT desktop app; t3code has a breadcrumb (`S/SettingsBreadcrumb.tsx`) (layout: `PageHeader`) | W | Serves: ST-01, SP-D8",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -82,12 +94,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Notice line (an `output` element after the title)\n\"Opened &lt;path&gt;\": \"Opened settings.jsonc\", \"Opened .cogwork/settings.jsonc\", \"Opened projects/&lt;ProjectId&gt;/settings.jsonc\"\nIt shows after \"Open\" of a file (SP-FR-129, SP-FR-143). Small, muted, one line, cut with \"…\". It fades in (200 ms) and goes after 4 seconds. A new notice replaces the old one and starts the 4 seconds again.",
+    "words": "Notice line (an `output` element after the title)\n\"Opened &lt;path&gt;\": \"Opened settings.jsonc\", \"Opened .cogwork/settings.jsonc\", \"Opened projects/&lt;ProjectId&gt;/settings.jsonc\"\nIt shows after \"Open\" of a file (SP-FR-129, SP-FR-143). Small, muted, one line, cut with \"…\". It fades in (200 ms) and goes after 4 seconds. A new notice replaces the old one and starts the 4 seconds again.\nSetting: not a setting",
     "reason": "Cogwork (layout: `Notice`; `store/settings-prototype.ts`) | S: a stand-in. The build opens the file and shows no notice, or a toast on a failure. | Serves: ST-32, SET-15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -95,12 +109,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page action of General (button, outline, small, with a reset icon; at the right end of the header)\n\"Restore machine defaults\"\nOnly on General. One click removes from the machine Settings file each key whose Setting definition is on General. No confirmation and no undo. Disabled when the file has none of these keys, and when the file does not parse. No other page has a page action in the header.",
+    "words": "Page action of General (button, outline, small, with a reset icon; at the right end of the header)\n\"Restore machine defaults\"\nOnly on General. One click removes from the machine Settings file each key whose Setting definition is on General. No confirmation and no undo. Disabled when the file has none of these keys, and when the file does not parse. No other page has a page action in the header.\nSetting: writes the machine file: each key of General",
     "reason": "`routes/_chat.settings.tsx` (\"Restore device defaults\") (layout: `RestoreDefaultsButton`) | W | Serves: ST-01, SET-10, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -108,12 +124,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Sentence \"Applying settings for\" (below the title)\n\"Applying settings for\"\nMuted text, 14 px, then the Project picker on the same line. The line wraps when it is narrow.",
+    "words": "Sentence \"Applying settings for\" (below the title)\n\"Applying settings for\"\nMuted text, 14 px, then the Project picker on the same line. The line wraps when it is narrow.\nSetting: not a setting",
     "reason": "`S/SettingsScopeSentence.tsx` (project-selector) | W | Serves: PJ-10, SET-18, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -121,12 +139,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Pages with the sentence\nKeybindings, Harnesses, Tools, Threads, Projects, Source control & issues, Worktrees, Archive. On Keybindings the selection changes nothing: the keybindings are for the machine.",
+    "words": "Pages with the sentence\nKeybindings, Harnesses, Tools, Threads, Projects, Source control & issues, Worktrees, Archive. On Keybindings the selection changes nothing: the keybindings are for the machine.\nSetting: not a setting",
     "reason": "`S/SettingsScopeSentence.tsx` (pages: `hasProjectSelector`) | W | Serves: PJ-10, SP-D2",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -134,12 +154,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Pages without the sentence\nGeneral, Appearance, Chat, Diffs & pull requests, About. These pages always show and change the machine level, also while a Project is selected. The selection is kept, and it shows again on a page with the sentence.",
+    "words": "Pages without the sentence\nGeneral, Appearance, Chat, Diffs & pull requests, About. These pages always show and change the machine level, also while a Project is selected. The selection is kept, and it shows again on a page with the sentence.\nSetting: not a setting",
     "reason": "`S/SettingsScopeSentence.tsx` (`SETTINGS_DEVICE_ONLY_PATHS`) (provider: `levelProjectId`) | W | Serves: PJ-10, SET-19",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -147,12 +169,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Project picker (menu button, outline, small)\nThe label: \"All projects\", or the name of the Project. Aria label: \"Project scope: &lt;label&gt;\", for example \"Project scope: All projects\" and \"Project scope: docs-site\"\nState machine: the label only, then a down arrow. State Project: a folder icon, the name, the down arrow. The button is at most 288 px wide (and at most the line), and a long name is cut with \"…\". A click opens the menu.",
+    "words": "Project picker (menu button, outline, small)\nThe label: \"All projects\", or the name of the Project. Aria label: \"Project scope: &lt;label&gt;\", for example \"Project scope: All projects\" and \"Project scope: docs-site\"\nState machine: the label only, then a down arrow. State Project: a folder icon, the name, the down arrow. The button is at most 288 px wide (and at most the line), and a long name is cut with \"…\". A click opens the menu.\nSetting: not a setting: the place in the app (`project` param)",
     "reason": "`S/SettingsScopeSentence.tsx` (project-selector: `ProjectMenu`) | W | Serves: PJ-10, SET-18, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -160,12 +184,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Menu of the picker\n288 px wide, aligned with the start of the button. One radio group: a check mark shows the selection. Escape or a click outside closes it.",
+    "words": "Menu of the picker\n288 px wide, aligned with the start of the button. One radio group: a check mark shows the selection. Escape or a click outside closes it.\nSetting: not a setting",
     "reason": "`S/SettingsScopeSentence.tsx` (project-selector) | W | Serves: PJ-10, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -173,12 +199,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Menu item for the machine\n\"All projects\"\nThe first item, with no icon. It selects the machine level. Below it is a divider line.",
+    "words": "Menu item for the machine\n\"All projects\"\nThe first item, with no icon. It selects the machine level. Below it is a divider line.\nSetting: not a setting",
     "reason": "`S/SettingsScopeSentence.tsx` (project-selector) | W | Serves: PJ-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-72-to-sp-fr-75.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -186,12 +214,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Menu item for a Project\nThe name of the Project. The prototype has \"cogwork\", \"docs-site\", \"billing-api\" (SP-FR-262)\nOne item for each Project, with a folder icon, in the order of the list. A long name is cut with \"…\". It selects the Project.",
+    "words": "Menu item for a Project\nThe name of the Project. The prototype has \"cogwork\", \"docs-site\", \"billing-api\" (SP-FR-262)\nOne item for each Project, with a folder icon, in the order of the list. A long name is cut with \"…\". It selects the Project.\nSetting: not a setting: a Project record",
     "reason": "`S/SettingsScopeSentence.tsx` (project-selector; data: `prototypeProjects`) | W | Serves: PJ-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-72-to-sp-fr-75.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -199,12 +229,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Effect of a selection\nThe `project` param gets the id of the Project, or goes for the machine. A pending jump is removed. The route keeps the scroll position (`resetScroll: false`), but the page content starts new (SP-FR-17), so the scroll area can go back to the top (not run). Each row then shows the value for that level, a set and a reset write the file of that level, and the settings that a Project cannot override are read-only (SP-FR-115).",
+    "words": "Effect of a selection\nThe `project` param gets the id of the Project, or goes for the machine. A pending jump is removed. The route keeps the scroll position (`resetScroll: false`), but the page content starts new (SP-FR-17), so the scroll area can go back to the top (not run). Each row then shows the value for that level, a set and a reset write the file of that level, and the settings that a Project cannot override are read-only (SP-FR-115).\nSetting: not a setting",
     "reason": "`S/settingsScopeNavigation.ts` (provider: `selectProject`) | W | Serves: PJ-10, SET-18, SET-19",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-72-to-sp-fr-75.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -212,12 +244,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The selection stays across pages\nThe selection is in the route, so it is the same on each page with the picker. It is not kept when Settings closes: \"Back to app\" drops it. A `project` param with an id that no Project has gives the machine level.",
+    "words": "The selection stays across pages\nThe selection is in the route, so it is the same on each page with the picker. It is not kept when Settings closes: \"Back to app\" drops it. A `project` param with an id that no Project has gives the machine level.\nSetting: not a setting",
     "reason": "`S/settingsScopeNavigation.ts` (provider) | W | Serves: PJ-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-72-to-sp-fr-75.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -225,12 +259,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section (prop `title`)\nThe title of the section, from the page layout\nA heading of level 2 (16 px, semibold), then the box of rows, 10 px below. The heading line is at least 28 px high, with the same side padding as a row.",
+    "words": "Section (prop `title`)\nThe title of the section, from the page layout\nA heading of level 2 (16 px, semibold), then the box of rows, 10 px below. The heading line is at least 28 px high, with the same side padding as a row.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (`SettingsSection`) (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -238,12 +274,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Box of rows (`SettingsGroup`)\nOne box for the rows of a section: corner radius 12 px, a border at 60 % of the border colour, the card colour at 40 %, a light shadow. A line (the border colour at 50 %) divides each row from the row above. The rows in the box have no round corners. A page also uses the box alone, with no section heading.",
+    "words": "Box of rows (`SettingsGroup`)\nOne box for the rows of a section: corner radius 12 px, a border at 60 % of the border colour, the card colour at 40 %, a light shadow. A line (the border colour at 50 %) divides each row from the row above. The rows in the box have no round corners. A page also uses the box alone, with no section heading.\nSetting: not a setting",
     "reason": "`S/SettingsGroup.tsx` (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -251,12 +289,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section prop `titleAction`\nA small control directly after the title, on the same line. Harnesses uses it for \"Add account\".",
+    "words": "Section prop `titleAction`\nA small control directly after the title, on the same line. Harnesses uses it for \"Add account\".\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -264,12 +304,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section prop `headerAction`\nA control at the right end of the heading line, at least 28 px wide and high. Harnesses, Tools and Source control & issues use it. On a narrow width it wraps below the title.",
+    "words": "Section prop `headerAction`\nA control at the right end of the heading line, at least 28 px wide and high. Harnesses, Tools and Source control & issues use it. On a narrow width it wraps below the title.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -277,12 +319,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section prop `description`\nA line of small muted text below the title, as wide as the section. No page of the prototype uses it.",
+    "words": "Section prop `description`\nA line of small muted text below the title, as wide as the section. No page of the prototype uses it.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -290,12 +334,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section prop `id`\nA section with an id can be the target of a jump: it gets the focus, and its heading gets the scroll and the pulse.",
+    "words": "Section prop `id`\nA section with an id can be the target of a jump: it gets the focus, and its heading gets the scroll and the pulse.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -303,12 +349,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section from the page layout (`SettingsLayoutSection`)\nThe title from the layout\nA page names a section by its id. The frame takes the title from the layout and makes one definition row for each Setting definition of that page and section, in the order of the table. A page can give its own rows in the place of these. A section id that the layout does not have is an error.",
+    "words": "Section from the page layout (`SettingsLayoutSection`)\nThe title from the layout\nA page names a section by its id. The frame takes the title from the layout and makes one definition row for each Setting definition of that page and section, in the order of the table. A page can give its own rows in the place of these. A section id that the layout does not have is an error.\nSetting: not a setting",
     "reason": "Cogwork (row) | W | Serves: SET-01, SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -316,12 +364,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page from the definitions only (`DefinitionsPage`)\nA page with no page file shows each section of its layout with its definition rows. Only \"Secrets\" has no page file, and no person can open it.",
+    "words": "Page from the definitions only (`DefinitionsPage`)\nA page with no page file shows each section of its layout with its definition rows. Only \"Secrets\" has no page file, and no person can open it.\nSetting: not a setting",
     "reason": "Cogwork (row, page-registry) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -329,25 +379,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row (prop `title`)\nThe title of the setting\nA heading of level 3: 14 px, medium weight. The title line is at least 20 px high. The row has 12 px of padding at each side (16 px from the `sm` width) and 12 px above and below.",
+    "words": "Row (prop `title`)\nThe title of the setting\nA heading of level 3: 14 px, medium weight. The title line is at least 20 px high. The row has 12 px of padding at each side (16 px from the `sm` width) and 12 px above and below.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (`SettingsRow`) (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
-    "aspect": "layout"
-  },
-  {
-    "id": "SP-FR-85",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "Row prop `description`\nThe description of the setting\nSmall muted text below the title, 4 px below. At most 672 px wide (`max-w-2xl`), with balanced line ends (`text-pretty`).",
-    "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: ST-01",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
-    ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   }
 ]

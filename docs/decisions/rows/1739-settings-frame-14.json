@@ -1,0 +1,17 @@
+[
+  {
+    "id": "SP-FR-114",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset of a row with more than one key\nA page can put the same button on a row of its own, with its own rule and aria label: for example a font row removes the key of the font and the key of the size. The catalog of each page has these rows.\nSetting: (the keys of the row)",
+    "reason": "`S/TypographySettings.tsx` (layout: `SettingResetButton`) | W | Serves: SET-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

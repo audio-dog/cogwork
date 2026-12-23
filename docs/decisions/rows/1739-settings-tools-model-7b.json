@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One rail button for each Harness\nAria label and tooltip: \"Claude\", \"Codex\", \"Cursor\"\nThe glyph of the Harness. Order: Claude, Codex, Cursor. A click shows the models of that Harness and clears the search text. `aria-pressed` and the tooltip are as in SP-MP-12.",
+    "words": "One rail button for each Harness\nAria label and tooltip: \"Claude\", \"Codex\", \"Cursor\"\nThe glyph of the Harness. Order: Claude, Codex, Cursor. A click shows the models of that Harness and clears the search text. `aria-pressed` and the tooltip are as in SP-MP-12.\nSetting: not a setting: the list comes from the Harness accounts",
     "reason": "`chat/ModelPickerSidebar.tsx` (composer-model)\nW\nSP-D6, MO-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Mark of the open tab\nA small vertical bar in the primary colour at the right edge of the selected rail button (height 5, width 3px, rounded).",
+    "words": "Mark of the open tab\nA small vertical bar in the primary colour at the right edge of the selected rail button (height 5, width 3px, rounded).\nSetting: not a setting",
     "reason": "`chat/ModelPickerSidebar.tsx` (composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search field at the top of the list\nPlaceholder: \"Search models...\" Aria label: \"Search models\"\nAn input with no box, only a line below it. No chevron button. It has the focus when the popover opens (the list is a combobox).",
+    "words": "Search field at the top of the list\nPlaceholder: \"Search models...\" Aria label: \"Search models\"\nAn input with no box, only a line below it. No chevron button. It has the focus when the popover opens (the list is a combobox).\nSetting: not a setting: window state",
     "reason": "`chat/ModelPickerContent.tsx` (composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search behaviour\nThe text is trimmed and compared without case. With text: the list shows each model of each Harness whose name contains the text. The open tab is ignored. With no text: the list shows the models of the open tab.",
+    "words": "Search behaviour\nThe text is trimmed and compared without case. With text: the list shows each model of each Harness whose name contains the text. The open tab is ignored. With no text: the list shows the models of the open tab.\nSetting: not a setting",
     "reason": "`chat/ModelPickerContent.tsx` (composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Model row\nThe model name. For a screen reader: \", {Harness name}\" after it.\nThe Harness glyph, the name (truncates), and the star. Minimum height 8. The pointer is a hand. The first row is highlighted when the list shows. The arrow keys move the highlight, and Enter picks the row. The row of the current model is the selected item of the combobox.",
+    "words": "Model row\nThe model name. For a screen reader: \", {Harness name}\" after it.\nThe Harness glyph, the name (truncates), and the star. Minimum height 8. The pointer is a hand. The first row is highlighted when the list shows. The arrow keys move the highlight, and Enter picks the row. The row of the current model is the selected item of the combobox.\nSetting: not a setting",
     "reason": "`chat/ModelListRow.tsx` (composer-model)\nW\nSP-D6, MO-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The list of the tab \"Favorites\"\nThe favourite models, in the order Claude, Codex, Cursor and then the order of the Harness list. Not in the order in which the person added them.",
+    "words": "The list of the tab \"Favorites\"\nThe favourite models, in the order Claude, Codex, Cursor and then the order of the Harness list. Not in the order in which the person added them.\nSetting: not a setting",
     "reason": "`chat/ModelPickerContent.tsx` (composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Star button on a model row\nAria label and tooltip: \"Add to favorites\" or \"Remove from favorites\"\nA very small ghost icon button. A favourite: a filled star in the warning colour, always visible. Not a favourite: an outline star that shows only when the pointer is on the row or the row is highlighted. A click changes the state and does not pick the model.",
+    "words": "Star button on a model row\nAria label and tooltip: \"Add to favorites\" or \"Remove from favorites\"\nA very small ghost icon button. A favourite: a filled star in the warning colour, always visible. Not a favourite: an outline star that shows only when the pointer is on the row or the row is highlighted. A click changes the state and does not pick the model.\nSetting: not a setting in the prototype: a list in app state, shared with the chat composer. First value: \"Opus 5\", \"GPT-5.6\".",
     "reason": "`chat/ModelListRow.tsx` (composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Empty text of the list\n\"No favorites yet\" (tab \"Favorites\", no search text). \"No models found\" (each other case).\nCentred, small, muted, below the list area.",
+    "words": "Empty text of the list\n\"No favorites yet\" (tab \"Favorites\", no search text). \"No models found\" (each other case).\nCentred, small, muted, below the list area.\nSetting: not a setting",
     "reason": "`chat/ModelPickerContent.tsx` (composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The models of the prototype (a fixture)\nClaude: \"Opus 5\", \"Sonnet 5.5\", \"Haiku 5\". Codex: \"GPT-5.6\", \"GPT-5.6 mini\". Cursor: \"Composer 2.5\".\nA fixed list. The build reads the models from the Harness accounts. The value \"OpenCode · big-pickle\" is valid in the file but is not in the picker: it shows the case of a Harness that is turned off.",
+    "words": "The models of the prototype (a fixture)\nClaude: \"Opus 5\", \"Sonnet 5.5\", \"Haiku 5\". Codex: \"GPT-5.6\", \"GPT-5.6 mini\". Cursor: \"Composer 2.5\".\nA fixed list. The build reads the models from the Harness accounts. The value \"OpenCode · big-pickle\" is valid in the file but is not in the picker: it shows the case of a Harness that is turned off.\nSetting: not a setting: fixture",
     "reason": "Cogwork (`settings-prototype-page-model-picker-data.ts`)\nS\nMO-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Effort button, after the model trigger\nThe label of the current level: \"Low\", \"Medium\", \"High\", \"Max\" (Claude) or \"Extra High\" (Codex, for the value `max`). \"Effort\" when the stored level is not a level of the Harness.\nA small outline button with a gauge icon at the start. A click opens the menu.",
+    "words": "Effort button, after the model trigger\nThe label of the current level: \"Low\", \"Medium\", \"High\", \"Max\" (Claude) or \"Extra High\" (Codex, for the value `max`). \"Effort\" when the stored level is not a level of the Harness.\nA small outline button with a gauge icon at the start. A click opens the menu.\nSetting: The effort setting of the row: `threads.defaultModelEffort` (default `medium`), `threads.fallbackModelEffort` (default `medium`), `threads.textGenerationEffort` (default `low`). Values: `low`, `medium`, `high`, `max`. The scope is the scope of its model setting.",
     "reason": "`chat/TraitsPicker.tsx` (model-picker)\nW\nMO-07, SP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "When the effort button hides\nIt does not show when the model value has no Harness in the picker (\"Automatic\", \"None\", \"OpenCode · big-pickle\"), and when the Harness has no effort levels (Cursor).",
+    "words": "When the effort button hides\nIt does not show when the model value has no Harness in the picker (\"Automatic\", \"None\", \"OpenCode · big-pickle\"), and when the Harness has no effort levels (Cursor).\nSetting: not a setting",
     "reason": "`chat/TraitsPicker.tsx:220` (model-picker)\nW\nMO-07, SP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Aria label of the effort button\n\"{title of the effort setting}: {label}\": \"Model effort: Medium\", \"Fallback model effort: Medium\", \"Text generation model effort: Low\"\nIt changes with the value.",
+    "words": "Aria label of the effort button\n\"{title of the effort setting}: {label}\": \"Model effort: Medium\", \"Fallback model effort: Medium\", \"Text generation model effort: Low\"\nIt changes with the value.\nSetting: not a setting",
     "reason": "Cogwork (model-picker)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Effort menu\nLabel at the top: \"Effort\"\nA dropdown menu aligned to the end of the button. Minimum width 40. One radio group.",
+    "words": "Effort menu\nLabel at the top: \"Effort\"\nA dropdown menu aligned to the end of the button. Minimum width 40. One radio group.\nSetting: not a setting",
     "reason": "`chat/TraitsPicker.tsx` (model-picker)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One radio item for each level of the Harness\nClaude: \"Low\", \"Medium\", \"High\", \"Max\". Codex: \"Low\", \"Medium\", \"High\", \"Extra High\".\nThe current level is the checked item. A click saves the level.",
+    "words": "One radio item for each level of the Harness\nClaude: \"Low\", \"Medium\", \"High\", \"Max\". Codex: \"Low\", \"Medium\", \"High\", \"Extra High\".\nThe current level is the checked item. A click saves the level.\nSetting: the effort setting",
     "reason": "`chat/TraitsPicker.tsx:459` (model-picker)\nW\nMO-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md"

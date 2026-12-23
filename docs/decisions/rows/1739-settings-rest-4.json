@@ -163,7 +163,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Composer\"\nNo description. No action.",
+    "words": "Section heading\n\"Composer\"\nNo description. No action.\nSetting: not a setting",
     "reason": "`SP:1302` (`P:page-chat-data.ts`) | W | Serves: CO-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -178,7 +178,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a switch\nTitle: \"Rich text composer\". Description: \"Show formatted Markdown as you type.\"\nDefault on. Search words: \"composer rich text tiptap bold italic markdown styled wysiwyg\".",
+    "words": "Row with a switch\nTitle: \"Rich text composer\". Description: \"Show formatted Markdown as you type.\"\nDefault on. Search words: \"composer rich text tiptap bold italic markdown styled wysiwyg\".\nSetting: `composer.richText`: boolean. Default `true`. machine",
     "reason": "`SP:1303` | W | Serves: CO-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -193,7 +193,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a select\nTitle: \"Send shortcut\". Description: \"Choose when Enter sends a prompt or inserts a new line\" (no full stop). Options: \"Enter\", \"{mod} + Enter for multiline prompts\", \"{mod} + Enter always\"\nDefault \"Enter\". The trigger is as wide as its text, and not wider than the row. A change also changes the description of \"Follow-up behavior\" (SP-CH-8). Search words: \"enter return command ctrl multiline prompt new line composer\".",
+    "words": "Row with a select\nTitle: \"Send shortcut\". Description: \"Choose when Enter sends a prompt or inserts a new line\" (no full stop). Options: \"Enter\", \"{mod} + Enter for multiline prompts\", \"{mod} + Enter always\"\nDefault \"Enter\". The trigger is as wide as its text, and not wider than the row. A change also changes the description of \"Follow-up behavior\" (SP-CH-8). Search words: \"enter return command ctrl multiline prompt new line composer\".\nSetting: `composer.sendShortcut`: `enter` | `mod-enter-multiline` | `mod-enter`. Default `enter`. machine",
     "reason": "`SP:1329` | W | Serves: CO-22",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -208,7 +208,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Advanced\" fold of the section\n\"Advanced\"\nSP-FR-120 to SP-FR-123. It holds one row, SP-CH-5. It is the last line of the box \"Composer\", after \"Send shortcut\". A search jump to that row opens it.",
+    "words": "\"Advanced\" fold of the section\n\"Advanced\"\nSP-FR-120 to SP-FR-123. It holds one row, SP-CH-5. It is the last line of the box \"Composer\", after \"Send shortcut\". A search jump to that row opens it.\nSetting: not a setting",
     "reason": "`SP:1375` (`P:page-chat.tsx`) | W | Serves: ST-11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -223,7 +223,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Advanced › row with a switch\nTitle: \"Show skills in slash menu\". Description: \"Also include skills in the / command menu. Skills always appear when you type $.\"\nDefault on. Search words: \"command menu dollar $ slash /\".",
+    "words": "Advanced › row with a switch\nTitle: \"Show skills in slash menu\". Description: \"Also include skills in the / command menu. Skills always appear when you type $.\"\nDefault on. Search words: \"command menu dollar $ slash /\".\nSetting: `composer.showSkillsInSlashMenu`: boolean. Default `true`. machine",
     "reason": "`SP:1376` | W | Serves: MS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -238,7 +238,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Follow-ups\"\nNo description. No action. The section has one row.",
+    "words": "Section heading\n\"Follow-ups\"\nNo description. No action. The section has one row.\nSetting: not a setting",
     "reason": "`SP:1404` | W | Serves: TC-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -253,7 +253,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a select\nTitle: \"Follow-up behavior\". Options: \"Queue\", \"Steer\"\nDefault \"Steer\". The trigger is as wide as its text. The page makes this row by hand, because its description follows a different setting. Its reset button has the tooltip \"Reset to default\" and the aria label \"Reset Follow-up behavior to default\", and shows when the file holds the key. Search words: \"queue steer running turn send default behavior composer\".",
+    "words": "Row with a select\nTitle: \"Follow-up behavior\". Options: \"Queue\", \"Steer\"\nDefault \"Steer\". The trigger is as wide as its text. The page makes this row by hand, because its description follows a different setting. Its reset button has the tooltip \"Reset to default\" and the aria label \"Reset Follow-up behavior to default\", and shows when the file holds the key. Search words: \"queue steer running turn send default behavior composer\".\nSetting: `followUps.behavior`: `queue` | `steer`. Default `steer`. machine",
     "reason": "`SP:1405` (`P:page-chat.tsx` `FollowUpBehaviorRow`) | W | Serves: TC-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -268,7 +268,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description of \"Follow-up behavior\": three forms\n\"Send shortcut\" = \"Enter\": \"Queue follow-ups while the agent runs or steer the current run. Press {mod} + Enter to do the opposite for one message.\" \"Send shortcut\" = \"{mod} + Enter for multiline prompts\": \"Queue follow-ups while the agent runs or steer the current run. Press {mod} + Enter for single-line prompts or {mod} + Shift + Enter for multiline prompts to do the opposite for one message.\" \"Send shortcut\" = \"{mod} + Enter always\": \"Queue follow-ups while the agent runs or steer the current run. Press {mod} + Shift + Enter to do the opposite for one message.\"\nThe text changes at once when the person changes \"Send shortcut\". It does not change with the value of the row. When \"Send shortcut\" has no form in this list, the form for \"Enter\" shows.",
+    "words": "Description of \"Follow-up behavior\": three forms\n\"Send shortcut\" = \"Enter\": \"Queue follow-ups while the agent runs or steer the current run. Press {mod} + Enter to do the opposite for one message.\" \"Send shortcut\" = \"{mod} + Enter for multiline prompts\": \"Queue follow-ups while the agent runs or steer the current run. Press {mod} + Enter for single-line prompts or {mod} + Shift + Enter for multiline prompts to do the opposite for one message.\" \"Send shortcut\" = \"{mod} + Enter always\": \"Queue follow-ups while the agent runs or steer the current run. Press {mod} + Shift + Enter to do the opposite for one message.\"\nThe text changes at once when the person changes \"Send shortcut\". It does not change with the value of the row. When \"Send shortcut\" has no form in this list, the form for \"Enter\" shows.\nSetting: not a setting",
     "reason": "`SP:1407-1413` (`P:page-chat-data.ts` `followUpDescriptionBySendShortcut`) | W | Serves: TC-04, CO-22",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -283,7 +283,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Subagents and side chats\"\nNo description. No action. The section has one row.",
+    "words": "Section heading\n\"Subagents and side chats\"\nNo description. No action. The section has one row.\nSetting: not a setting",
     "reason": "`SP:1457` | W | Serves: ST-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -298,7 +298,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a select\nTitle: \"Open subagents and side chats in\". Options: \"Side panel\", \"Main view\"\nDefault \"Side panel\". The trigger is as wide as its text. Search words: \"subagent side chat click right panel side panel main view command ctrl middle click\".",
+    "words": "Row with a select\nTitle: \"Open subagents and side chats in\". Options: \"Side panel\", \"Main view\"\nDefault \"Side panel\". The trigger is as wide as its text. Search words: \"subagent side chat click right panel side panel main view command ctrl middle click\".\nSetting: `sideThreads.openTarget`: `panel` | `main`. Default `panel`. machine",
     "reason": "`SP:1458` | W | Serves: ST-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -313,7 +313,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description of the row: two forms\nValue \"Side panel\": \"Where a click opens a subagent or a side chat. {mod}-click or middle-click opens it in the main view instead.\" Value \"Main view\": \"Where a click opens a subagent or a side chat. {mod}-click or middle-click opens it in the side panel instead.\"\nThe text changes at once with the value of the row.",
+    "words": "Description of the row: two forms\nValue \"Side panel\": \"Where a click opens a subagent or a side chat. {mod}-click or middle-click opens it in the main view instead.\" Value \"Main view\": \"Where a click opens a subagent or a side chat. {mod}-click or middle-click opens it in the side panel instead.\"\nThe text changes at once with the value of the row.\nSetting: not a setting",
     "reason": "`SP:1461-1463` | W | Serves: ST-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -328,7 +328,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Activity\"\nNo description. No action. The section has one row.",
+    "words": "Section heading\n\"Activity\"\nNo description. No action. The section has one row.\nSetting: not a setting",
     "reason": "`SP:1508` | W | Serves: SH-05",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -343,7 +343,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a select\nTitle: \"Tool calls in chat\". Description: \"Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.\" Options: \"Show all\", \"Hide successful\", \"Hide all\", \"Zen\"\nDefault \"Show all\". Trigger width 10rem (full width on a narrow window). Search words: \"hide tool calls commands edits searches work log activity quiet chat zen final answers only\".",
+    "words": "Row with a select\nTitle: \"Tool calls in chat\". Description: \"Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.\" Options: \"Show all\", \"Hide successful\", \"Hide all\", \"Zen\"\nDefault \"Show all\". Trigger width 10rem (full width on a narrow window). Search words: \"hide tool calls commands edits searches work log activity quiet chat zen final answers only\".\nSetting: `activity.toolCallVisibility`: `showAll` | `hideSuccessful` | `hideAll` | `zen`. Default `showAll`. machine",
     "reason": "`SP:1536` | W | Serves: SH-05",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -358,7 +358,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Diffs\"\nNo description. No action.",
+    "words": "Section heading\n\"Diffs\"\nNo description. No action.\nSetting: not a setting",
     "reason": "`SP:1736` (`P:page-diffs-data.ts`) | W | Serves: DI-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
@@ -373,7 +373,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a select\nTitle: \"Diff layout\". Description: \"Show diffs stacked or side by side. The toggle in the diff toolbar changes this too.\" Options: \"Stacked\", \"Split\"\nDefault \"Stacked\". Trigger width 10rem (full width on a narrow window). Search words: \"stacked split side by side unified inline view\".",
+    "words": "Row with a select\nTitle: \"Diff layout\". Description: \"Show diffs stacked or side by side. The toggle in the diff toolbar changes this too.\" Options: \"Stacked\", \"Split\"\nDefault \"Stacked\". Trigger width 10rem (full width on a narrow window). Search words: \"stacked split side by side unified inline view\".\nSetting: `diffs.layout`: `stacked` | `split`. Default `stacked`. machine",
     "reason": "`SP:1737` | W | Serves: DI-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
@@ -388,7 +388,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a switch\nTitle: \"Hide whitespace changes\". Description: \"Set whether the diff panel ignores whitespace-only edits by default.\" Aria label of the switch: \"Hide whitespace changes by default\"\nDefault on. Search words: \"diff ignore spaces edits default\".",
+    "words": "Row with a switch\nTitle: \"Hide whitespace changes\". Description: \"Set whether the diff panel ignores whitespace-only edits by default.\" Aria label of the switch: \"Hide whitespace changes by default\"\nDefault on. Search words: \"diff ignore spaces edits default\".\nSetting: `diffs.ignoreWhitespace`: boolean. Default `true`. machine",
     "reason": "`SP:1771` | W | Serves: DI-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"

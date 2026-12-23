@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A sign-in that waits is a state of the account\nThe waiting state does not belong to the editor or to the dialog. It stays when a person selects a different account and comes back. It stays when the dialog \"Add account\" closes with the close button, Escape or a click outside during the sign-in step: the editor then shows the same waiting row. Only \"Open browser\", \"Continue\" or \"Cancel\" ends it. The text of the paste form is state of the row, and it is lost on each of these moves.",
+    "words": "A sign-in that waits is a state of the account\nThe waiting state does not belong to the editor or to the dialog. It stays when a person selects a different account and comes back. It stays when the dialog \"Add account\" closes with the close button, Escape or a click outside during the sign-in step: the editor then shows the same waiting row. Only \"Open browser\", \"Continue\" or \"Cancel\" ends it. The text of the paste form is state of the row, and it is lost on each of these moves.\nSetting: Live",
     "reason": "Cogwork (accounts, sign-in, add-dialog)\nW\nServes: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Sign in again\" (SP-HA-71) and \"Sign in\" (SP-HA-103): when each is disabled\n\"Sign in\", \"Retry sign-in\" and \"Change account\" are disabled when the account is off or the CLI is not installed. \"Sign in again\" is disabled when the account is off or a sign-in waits; it is not disabled for a CLI that is not installed. The build gives the two buttons one rule.",
+    "words": "\"Sign in again\" (SP-HA-71) and \"Sign in\" (SP-HA-103): when each is disabled\n\"Sign in\", \"Retry sign-in\" and \"Change account\" are disabled when the account is off or the CLI is not installed. \"Sign in again\" is disabled when the account is off or a sign-in waits; it is not disabled for a CLI that is not installed. The build gives the two buttons one rule.\nSetting: Live",
     "reason": "Cogwork (additions, sign-in)\nW\nServes: PS-03, HA-14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "What a sign-out changes on the page\nAfter the confirm (SP-HA-64): the list status is \"Signed out\" with the yellow dot; the row \"Status\" shows \"Signed out\" and no email; the expiry line and \"Sign in again\" go; the row \"Usage\" shows \"Not known\" and the usage line of the list goes; the description of the row \"Account\" is \"Sign in.\"; \"Sign out\" hides; the start button is \"Sign in\" (or \"Retry sign-in\" when a sign-in was cancelled before). The switch, the record and the model choices do not change.",
+    "words": "What a sign-out changes on the page\nAfter the confirm (SP-HA-64): the list status is \"Signed out\" with the yellow dot; the row \"Status\" shows \"Signed out\" and no email; the expiry line and \"Sign in again\" go; the row \"Usage\" shows \"Not known\" and the usage line of the list goes; the description of the row \"Account\" is \"Sign in.\"; \"Sign out\" hides; the start button is \"Sign in\" (or \"Retry sign-in\" when a sign-in was cancelled before). The switch, the record and the model choices do not change.\nSetting: Live",
     "reason": "Cogwork (accounts, sign-in)\nW\nServes: PS-03, HA-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Lock button on a plain variable that has a saved value\n(the words of SP-HA-140)\nA click makes the variable sensitive at once. The value field becomes a password field, empty, with the placeholder \"Saved\". The lock button is then disabled. To make the variable plain again, a person types a new value. The footer text changes to the long form (SP-HA-142). No confirm shows.",
+    "words": "Lock button on a plain variable that has a saved value\n(the words of SP-HA-140)\nA click makes the variable sensitive at once. The value field becomes a password field, empty, with the placeholder \"Saved\". The lock button is then disabled. To make the variable plain again, a person types a new value. The footer text changes to the long form (SP-HA-142). No confirm shows.\nSetting: Record",
     "reason": "`PIC` (runtime)\nW\nServes: SE-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Dialog \"Add account\": the default label follows the Harness\n\"Account {n}\"\nUntil the person types in the field \"Label\", the label is the default of the selected Harness, and it changes when the person selects a different Harness card. After the first key press in the field, the text of the person stays, also when it is empty.",
+    "words": "Dialog \"Add account\": the default label follows the Harness\n\"Account {n}\"\nUntil the person types in the field \"Label\", the label is the default of the selected Harness, and it changes when the person selects a different Harness card. After the first key press in the field, the text of the person stays, also when it is empty.\nSetting: Record: label",
     "reason": "Cogwork (add-dialog)\nW\nServes: PS-05",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Dialog \"Add account\", step \"Config\": the keys of a field\nA text field saves to the draft when it loses focus, so a click on \"Add account\" takes the text that the person typed last. Enter in a text field only makes it lose focus: it does not add the account and does not change the step. Enter in the Cursor key field does nothing. A value of \"Auto-compact after\" that is not valid shows the error text and is not in the draft: \"Add account\" then makes the account without it, with no stop.",
+    "words": "Dialog \"Add account\", step \"Config\": the keys of a field\nA text field saves to the draft when it loses focus, so a click on \"Add account\" takes the text that the person typed last. Enter in a text field only makes it lose focus: it does not add the account and does not change the step. Enter in the Cursor key field does nothing. A value of \"Auto-compact after\" that is not valid shows the error text and is not in the draft: \"Add account\" then makes the account without it, with no stop.\nSetting: Record",
     "reason": "`APD` (add-dialog, runtime)\nW\nServes: PS-05, PS-10a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"

@@ -4,12 +4,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Route of Settings\nSettings is a route, `/settings-prototype`. It takes the full window: it is not a dialog on top of the chat. The route holds its place in three search params: `page`, `project`, `jump`. A param with a value that is not valid is ignored. Each change of a param replaces the history entry: a page change adds no step for \"back\".",
+    "words": "Route of Settings\nSettings is a route, `/settings-prototype`. It takes the full window: it is not a dialog on top of the chat. The route holds its place in three search params: `page`, `project`, `jump`. A param with a value that is not valid is ignored. Each change of a param replaces the history entry: a page change adds no step for \"back\".\nSetting: not a setting: the place in the app",
     "reason": "Cogwork; t3code has a dialog (`../AppRouteModal.tsx`). (`routes/settings-prototype.tsx`, provider) | W | Serves: ST-01, SP-D8",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -17,12 +19,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page param\n`page` is the id of a page: `general`, `appearance`, `chat`, `diffs`, `keybindings`, `harnesses`, `tools`, `threads`, `projects`, `source-control`, `worktrees`, `about`, `archive`. No value, or a value that is not in the sidebar, opens General.",
+    "words": "Page param\n`page` is the id of a page: `general`, `appearance`, `chat`, `diffs`, `keybindings`, `harnesses`, `tools`, `threads`, `projects`, `source-control`, `worktrees`, `about`, `archive`. No value, or a value that is not in the sidebar, opens General.\nSetting: not a setting: the place in the app",
     "reason": "Cogwork (pages, provider) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -30,12 +34,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Entry to Settings\nTooltip and aria label: \"Settings\"\nThe gear icon button of the chat sidebar (ghost, icon size) opens the route.",
+    "words": "Entry to Settings\nTooltip and aria label: \"Settings\"\nThe gear icon button of the chat sidebar (ghost, icon size) opens the route.\nSetting: not a setting",
     "reason": "Cogwork (`layout-prototype-shell.tsx`) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -43,12 +49,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Layout of the window\nAria label of the main view: \"Settings\"\nTwo columns. The left column is the settings sidebar, in the place of the thread sidebar. The right column is the main view with the page. The main view is as high as the window (`h-svh`) and only the page inside it scrolls. The main view has no header bar, no breadcrumb and no close button.",
+    "words": "Layout of the window\nAria label of the main view: \"Settings\"\nTwo columns. The left column is the settings sidebar, in the place of the thread sidebar. The right column is the main view with the page. The main view is as high as the window (`h-svh`) and only the page inside it scrolls. The main view has no header bar, no breadcrumb and no close button.\nSetting: not a setting",
     "reason": "Cogwork: the model is the settings layout of the ChatGPT desktop app (shell) | W | Serves: ST-01, SP-D8",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -56,12 +64,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Drag region of the sidebar\nAn empty strip, 52 px high (`h-13`), at the top of the sidebar. A drag on it moves the window (`-webkit-app-region: drag`). The window controls of macOS are on it.",
+    "words": "Drag region of the sidebar\nAn empty strip, 52 px high (`h-13`), at the top of the sidebar. A drag on it moves the window (`-webkit-app-region: drag`). The window controls of macOS are on it.\nSetting: not a setting",
     "reason": "Cogwork (sidebar) | W | Serves: ST-01, SP-D8",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -69,12 +79,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Drag region of the main view\nAn empty strip, 52 px high, at the top of the main view. A drag on it moves the window. The page starts below it.",
+    "words": "Drag region of the main view\nAn empty strip, 52 px high, at the top of the main view. A drag on it moves the window. The page starts below it.\nSetting: not a setting",
     "reason": "Cogwork (shell) | W | Serves: ST-01, SP-D8",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -82,12 +94,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Sidebar always open\nThe settings sidebar is always open. It has no toggle button. The shortcut that closes the chat sidebar (Cmd+B or Ctrl+B) has no effect here. A window less than 768 px wide is the exception (SP-FR-259). The open state of the chat sidebar does not change.",
+    "words": "Sidebar always open\nThe settings sidebar is always open. It has no toggle button. The shortcut that closes the chat sidebar (Cmd+B or Ctrl+B) has no effect here. A window less than 768 px wide is the exception (SP-FR-259). The open state of the chat sidebar does not change.\nSetting: not a setting",
     "reason": "Cogwork (shell: `SidebarProvider open` with an `onOpenChange` that does nothing) | W | Serves: SP-D14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -95,12 +109,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "No right panel\nThe right panel of the chat is not in Settings. No button and no shortcut opens it.",
+    "words": "No right panel\nThe right panel of the chat is not in Settings. No button and no shortcut opens it.\nSetting: not a setting",
     "reason": "Cogwork (shell) | W | Serves: SP-D14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -108,12 +124,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Width of the sidebar\nThe width is the same value as the width of the chat sidebar: a change in Settings shows in the chat, and the reverse. Default 256 px. Minimum 208 px. Maximum: the window width minus 480 px for the main view. When the window gets narrower the width is clamped again.",
+    "words": "Width of the sidebar\nThe width is the same value as the width of the chat sidebar: a change in Settings shows in the chat, and the reverse. Default 256 px. Minimum 208 px. Maximum: the window width minus 480 px for the main view. When the window gets narrower the width is clamped again.\nSetting: not a setting: window state, in local storage with the key `cf.sidebarWidth`",
     "reason": "Cogwork (`sidebar-resize.tsx`: `useSidebarWidth`) | W | Serves: SP-D9",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -121,12 +139,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Resize handle on the sidebar edge (button, not in the tab order)\nAria label: \"Resize sidebar\". Native title: \"Drag to resize · double-click to reset\"\nA strip 8 px wide, as high as the window, centred on the right edge of the sidebar. The pointer is `col-resize`. On hover a line 1 px wide shows on the edge, in the border colour of the sidebar. A drag with the primary button changes the width 1:1 with the pointer, inside the limits of SP-FR-9. During the drag the width transition is off, the pointer stays `col-resize` in the full window, and no text can be selected. The release (or a cancelled pointer) saves the width. The handle does not show in the narrow form of the sidebar (SP-FR-259). No key changes the width (SP-FR-272).",
+    "words": "Resize handle on the sidebar edge (button, not in the tab order)\nAria label: \"Resize sidebar\". Native title: \"Drag to resize · double-click to reset\"\nA strip 8 px wide, as high as the window, centred on the right edge of the sidebar. The pointer is `col-resize`. On hover a line 1 px wide shows on the edge, in the border colour of the sidebar. A drag with the primary button changes the width 1:1 with the pointer, inside the limits of SP-FR-9. During the drag the width transition is off, the pointer stays `col-resize` in the full window, and no text can be selected. The release (or a cancelled pointer) saves the width. The handle does not show in the narrow form of the sidebar (SP-FR-259). No key changes the width (SP-FR-272).\nSetting: not a setting: window state",
     "reason": "Cogwork (`sidebar-resize.tsx`: `SidebarResizeHandle`) | W | Serves: SP-D9",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -134,12 +154,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset of the width\nA double-click on the handle removes the saved width. The width goes back to 256 px.",
+    "words": "Reset of the width\nA double-click on the handle removes the saved width. The width goes back to 256 px.\nSetting: not a setting: window state",
     "reason": "Cogwork (`sidebar-resize.tsx`) | W | Serves: SP-D9",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -147,12 +169,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Back to app\" (first row of the sidebar, a link in the form of a sidebar menu button)\n\"Back to app\"\nA left arrow icon and the text. It goes to the chat (`/layout-prototype` in the prototype). It is the only visible control that closes Settings.",
+    "words": "\"Back to app\" (first row of the sidebar, a link in the form of a sidebar menu button)\n\"Back to app\"\nA left arrow icon and the text. It goes to the chat (`/layout-prototype` in the prototype). It is the only visible control that closes Settings.\nSetting: not a setting",
     "reason": "Cogwork: the ChatGPT desktop app (sidebar) | W | Serves: ST-01, SP-D8",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -160,12 +184,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Escape closes Settings\nThe Escape key goes to the chat, the same as SP-FR-12. First it removes the focus from the focused element.",
+    "words": "Escape closes Settings\nThe Escape key goes to the chat, the same as SP-FR-12. First it removes the focus from the focused element.\nSetting: not a setting",
     "reason": "`../AppRouteModal.tsx` (shell: `CloseOnEscape`) | W | Serves: ST-01, SP-D8",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -173,12 +199,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Guard of Escape\nEscape does not close Settings: (1) while a dialog, a menu or a listbox is open (the open select, the Project picker, a page dialog): the key closes that thing only; (2) when a control already used the key (`defaultPrevented`); (3) on a key repeat (a held key); (4) while the search field has text: the key removes the text (SP-FR-50). With the focus in the empty search field, Escape closes Settings.",
+    "words": "Guard of Escape\nEscape does not close Settings: (1) while a dialog, a menu or a listbox is open (the open select, the Project picker, a page dialog): the key closes that thing only; (2) when a control already used the key (`defaultPrevented`); (3) on a key repeat (a held key); (4) while the search field has text: the key removes the text (SP-FR-50). With the focus in the empty search field, Escape closes Settings.\nSetting: not a setting",
     "reason": "`../AppRouteModal.tsx` (shell: `closesSettings`) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -186,12 +214,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tooltip timing\nEach tooltip of Settings opens after 600 ms. It closes after 100 ms. After one tooltip closes, the next one opens with no delay for 400 ms.",
+    "words": "Tooltip timing\nEach tooltip of Settings opens after 600 ms. It closes after 100 ms. After one tooltip closes, the next one opens with no delay for 400 ms.\nSetting: not a setting",
     "reason": "Cogwork (shell: `TooltipProvider`) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -199,12 +229,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page scroll area\nThe page scrolls in the main view, below the drag region. The scrollbar gutter is reserved on the two sides (`scrollbar-gutter: stable both-edges`), so the page does not move sideways when the scrollbar shows. The content is centred, at most 896 px wide (`max-w-4xl`). Padding: 20 px at the sides (24 px from the `sm` width), 8 px at the top, 48 px at the bottom. The gap between the header, the banner and each section is 32 px.",
+    "words": "Page scroll area\nThe page scrolls in the main view, below the drag region. The scrollbar gutter is reserved on the two sides (`scrollbar-gutter: stable both-edges`), so the page does not move sideways when the scrollbar shows. The content is centred, at most 896 px wide (`max-w-4xl`). Padding: 20 px at the sides (24 px from the `sm` width), 8 px at the top, 48 px at the bottom. The gap between the header, the banner and each section is 32 px.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (`SettingsPageContainer`) (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -212,12 +244,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A page starts new for each page and each level\nThe page content is made new when the page changes or the level changes. All state that a page holds locally (an open \"Advanced\" fold, an open editor, a text of a filter, a draft) goes back to its start.",
+    "words": "A page starts new for each page and each level\nThe page content is made new when the page changes or the level changes. All state that a page holds locally (an open \"Advanced\" fold, an open editor, a text of a filter, a draft) goes back to its start.\nSetting: not a setting",
     "reason": "Cogwork (page-registry: `key`) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -225,12 +259,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Place kept across a reload (window URL hash)\nThe router has a memory history. The prototype writes each place to the hash of the window URL (`#/settings-prototype?page=…`), and a reload opens the same page and Project. A person or a test can write a place to the hash, and the app goes there.",
+    "words": "Place kept across a reload (window URL hash)\nThe router has a memory history. The prototype writes each place to the hash of the window URL (`#/settings-prototype?page=…`), and a reload opens the same page and Project. A person or a test can write a place to the hash, and the app goes there.\nSetting: not a setting",
     "reason": "Cogwork (`store/workflow-editor-prototype-location.ts`, `router.tsx`) | S: a tool of the prototypes. The build must decide if a reload keeps the Settings page. | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -238,12 +274,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Nav landmark\nAria label: \"Settings sections\"\nA `nav` element holds the groups. It scrolls by itself when the list is higher than the window.",
+    "words": "Nav landmark\nAria label: \"Settings sections\"\nA `nav` element holds the groups. It scrolls by itself when the list is higher than the window.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -251,12 +289,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Nav groups\nVisible headings: \"Agents\", \"Code\". Hidden headings (aria label only): \"Preferences\", \"More\"\nFour groups in this order: Preferences, Agents, Code, More. The first and the last group show no heading. Each group has `role=\"group\"` and its heading as its name.",
+    "words": "Nav groups\nVisible headings: \"Agents\", \"Code\". Hidden headings (aria label only): \"Preferences\", \"More\"\nFour groups in this order: Preferences, Agents, Code, More. The first and the last group show no heading. Each group has `role=\"group\"` and its heading as its name.\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (`ALL_SETTINGS_NAV_GROUPS`); the groups are those of Cogwork (pages: `settingsNavGroups`) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -264,12 +304,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"General\"\n\"General\"\nGroup Preferences, place 1. Icon: equalizer (`RiEqualizer2Line`).",
+    "words": "Page entry \"General\"\n\"General\"\nGroup Preferences, place 1. Icon: equalizer (`RiEqualizer2Line`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -277,12 +319,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"Appearance\"\n\"Appearance\"\nGroup Preferences, place 2. Icon: palette (`RiPaletteLine`).",
+    "words": "Page entry \"Appearance\"\n\"Appearance\"\nGroup Preferences, place 2. Icon: palette (`RiPaletteLine`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -290,12 +334,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"Chat\"\n\"Chat\"\nGroup Preferences, place 3. Icon: message (`RiMessage2Line`).",
+    "words": "Page entry \"Chat\"\n\"Chat\"\nGroup Preferences, place 3. Icon: message (`RiMessage2Line`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -303,12 +349,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"Diffs & pull requests\"\n\"Diffs & pull requests\"\nGroup Preferences, place 4. Icon: file edit (`RiFileEditLine`).",
+    "words": "Page entry \"Diffs & pull requests\"\n\"Diffs & pull requests\"\nGroup Preferences, place 4. Icon: file edit (`RiFileEditLine`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -316,12 +364,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"Keybindings\"\n\"Keybindings\"\nGroup Preferences, place 5. Icon: keyboard (`RiKeyboardLine`).",
+    "words": "Page entry \"Keybindings\"\n\"Keybindings\"\nGroup Preferences, place 5. Icon: keyboard (`RiKeyboardLine`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -329,12 +379,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"Harnesses\"\n\"Harnesses\"\nGroup Agents, place 1. Icon: robot (`RiRobot2Line`).",
+    "words": "Page entry \"Harnesses\"\n\"Harnesses\"\nGroup Agents, place 1. Icon: robot (`RiRobot2Line`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (\"Providers\") (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -342,12 +394,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"Tools\"\n\"Tools\"\nGroup Agents, place 2. Icon: plug (`RiPlugLine`).",
+    "words": "Page entry \"Tools\"\n\"Tools\"\nGroup Agents, place 2. Icon: plug (`RiPlugLine`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -355,38 +409,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Page entry \"Threads\"\n\"Threads\"\nGroup Agents, place 3. Icon: question and answer (`RiQuestionAnswerLine`).",
+    "words": "Page entry \"Threads\"\n\"Threads\"\nGroup Agents, place 3. Icon: question and answer (`RiQuestionAnswerLine`).\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
-    "aspect": "words"
-  },
-  {
-    "id": "SP-FR-29",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "Page entry \"Projects\"\n\"Projects\"\nGroup Code, place 1. Icon: masonry layout (`RiLayoutMasonryLine`).",
-    "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
-    ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
-    "aspect": "words"
-  },
-  {
-    "id": "SP-FR-30",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "Page entry \"Source control & issues\"\n\"Source control & issues\"\nGroup Code, place 2. Icon: git branch (`RiGitBranchLine`).",
-    "reason": "`S/settingsSearch.ts` (pages) | W | Serves: ST-01",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-15-to-sp-fr-35.md"
-    ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   }
 ]

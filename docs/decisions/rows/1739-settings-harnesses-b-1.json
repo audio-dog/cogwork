@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Update all\", right side of the header\n\"Update all\"\nA small ghost text button. It shows only when one or more accounts have an update. A click updates each of them, and the button goes.",
+    "words": "Button \"Update all\", right side of the header\n\"Update all\"\nA small ghost text button. It shows only when one or more accounts have an update. A click updates each of them, and the button goes.\nSetting: Live",
     "reason": "`ProviderUpdatesAction.tsx` (page) | S: the version changes at once. The build must run the update of each Harness CLI, show progress, and show a failure. | Serves: PS-07, ST-14a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tooltip of \"Update all\"\nThe labels of the Harnesses that have an update, each one time, with \", \" between. Fixture: \"Codex\"\nAbove the button.",
+    "words": "Tooltip of \"Update all\"\nThe labels of the Harnesses that have an update, each one time, with \", \" between. Fixture: \"Codex\"\nAbove the button.\nSetting: Live",
     "reason": "`ProviderUpdatesAction.tsx` (page) | W | Serves: PS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Refresh button, right of \"Update all\"\nIcon; text \"Checked 2m ago\", then \"Checked just now\" after a click; text for screen readers \"Refresh account status\"\nA small ghost button with a refresh icon. The time is in a monospace font with fixed-width digits. The text \"Checked …\" hides below a window width of 40rem, and the icon stays. A click starts a check of each account.",
+    "words": "Refresh button, right of \"Update all\"\nIcon; text \"Checked 2m ago\", then \"Checked just now\" after a click; text for screen readers \"Refresh account status\"\nA small ghost button with a refresh icon. The time is in a monospace font with fixed-width digits. The text \"Checked …\" hides below a window width of 40rem, and the icon stays. A click starts a check of each account.\nSetting: Live: the time of the last check",
     "reason": "`PSP` (page, state) | S: only the text changes, and it does not age. The build must run the check of HA-13, show that it runs, and show a time that stays correct. | Serves: PS-01, HA-13",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row title and description\n\"Runtime\" / \"Install and manage {Harness label}.\" Example: \"Install and manage Codex.\"\nCursor has no such row: Cogwork uses the Cursor SDK, not a CLI.",
+    "words": "Row title and description\n\"Runtime\" / \"Install and manage {Harness label}.\" Example: \"Install and manage Codex.\"\nCursor has no such row: Cogwork uses the Cursor SDK, not a CLI.\nSetting: Live",
     "reason": "`PSS` (runtime) | W | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Install status, at the right\n\"Installed.\" or \"Not installed.\"\n0.75rem, muted, `role=\"status\"`. The right block is 14rem wide and its text is at the right when the row is 32rem wide or more.",
+    "words": "Install status, at the right\n\"Installed.\" or \"Not installed.\"\n0.75rem, muted, `role=\"status\"`. The right block is 14rem wide and its text is at the right when the row is 32rem wide or more.\nSetting: Live",
     "reason": "`PSS` (runtime) | S: each fixture account is installed. | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Install {Harness label}\"\n\"Install Codex\", \"Install Claude\"\nOutline, small, below the status. It shows only when the CLI is not installed and the account has no custom binary path. A click installs the CLI.",
+    "words": "Button \"Install {Harness label}\"\n\"Install Codex\", \"Install Claude\"\nOutline, small, below the status. It shows only when the CLI is not installed and the account has no custom binary path. A click installs the CLI.\nSetting: Live",
     "reason": "`PSS` (runtime) | S: the state changes at once. The build must run the install, show progress, and show a failure. | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Note for a custom binary path\n\"Uses the custom binary path below. Installation keeps that path.\"\nShows below the description when the field \"Binary path\" of the account is not empty.",
+    "words": "Note for a custom binary path\n\"Uses the custom binary path below. Installation keeps that path.\"\nShows below the description when the field \"Binary path\" of the account is not empty.\nSetting: Record: binary path",
     "reason": "`PSS` (runtime) | W | Serves: PS-03, PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row title\n\"Account\"\nThe controls are at the right, in one line that can wrap, with 0.375rem between them.",
+    "words": "Row title\n\"Account\"\nThe controls are at the right, in one line that can wrap, with 0.375rem between them.\nSetting: Live",
     "reason": "`PAS` (sign-in) | W | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -334,7 +334,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description: signed out\n\"Sign in.\"\n`role=\"status\"`. Also shows after \"Cancel\" when the account is signed out.",
+    "words": "Description: signed out\n\"Sign in.\"\n`role=\"status\"`. Also shows after \"Cancel\" when the account is signed out.\nSetting: Live",
     "reason": "`PAS` (\"Sign in on {environment}.\") (sign-in) | W | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -349,7 +349,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description: signed in, with an email\n\"Signed in as {email}\"\nThe email is plain text (SP-D12).",
+    "words": "Description: signed in, with an email\n\"Signed in as {email}\"\nThe email is plain text (SP-D12).\nSetting: Live",
     "reason": "`PAS` (sign-in) | W | Serves: PS-03, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -364,7 +364,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description: signed in, no email known\n\"Signed in.\"\n`role=\"status\"`.",
+    "words": "Description: signed in, no email known\n\"Signed in.\"\n`role=\"status\"`.\nSetting: Live",
     "reason": "`PAS` (sign-in) | S: no fixture has this state. | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -379,7 +379,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description: a sign-in waits\n\"Finish signing in in your browser.\"\n`role=\"status\"`. It has priority over the other three descriptions.",
+    "words": "Description: a sign-in waits\n\"Finish signing in in your browser.\"\n`role=\"status\"`. It has priority over the other three descriptions.\nSetting: Live",
     "reason": "`PAS` (sign-in) | W | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"

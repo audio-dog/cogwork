@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Start button: signed out\n\"Sign in\"\nOutline, small. A click starts the sign-in, and the row shows the waiting state. Disabled when the account is off or the CLI is not installed.",
+    "words": "Start button: signed out\n\"Sign in\"\nOutline, small. A click starts the sign-in, and the row shows the waiting state. Disabled when the account is off or the CLI is not installed.\nSetting: Live",
     "reason": "`PAS` (sign-in) | S: no CLI sign-in starts. | Serves: PS-03, HA-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Start button: after a cancel, signed out\n\"Retry sign-in\"\nSame button and action. It shows after \"Cancel\" until the next sign-in.",
+    "words": "Start button: after a cancel, signed out\n\"Retry sign-in\"\nSame button and action. It shows after \"Cancel\" until the next sign-in.\nSetting: Live",
     "reason": "`PAS` (sign-in) | S | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Start button: signed in\n\"Change account\"\nSame button and action. It has priority over \"Retry sign-in\".",
+    "words": "Start button: signed in\n\"Change account\"\nSame button and action. It has priority over \"Retry sign-in\".\nSetting: Live",
     "reason": "`PAS` (sign-in) | S | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Sign out\"\n\"Sign out\"\nGhost, small. Shows only when the account is signed in and no sign-in waits. It is not disabled for an account that is off. A click opens the confirm dialog of the sign-out (see the editor file).",
+    "words": "Button \"Sign out\"\n\"Sign out\"\nGhost, small. Shows only when the account is signed in and no sign-in waits. It is not disabled for an account that is off. A click opens the confirm dialog of the sign-out (see the editor file).\nSetting: Live",
     "reason": "`PAS` (sign-in) | S | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Waiting: button \"Open browser\"\n\"Open browser\"\nOutline, small. It replaces the select and the start button while a sign-in waits.",
+    "words": "Waiting: button \"Open browser\"\n\"Open browser\"\nOutline, small. It replaces the select and the start button while a sign-in waits.\nSetting: Live",
     "reason": "`PAS` (sign-in) | S: a click completes the sign-in. The build must open the sign-in address in the browser and wait for the CLI. | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Waiting: copy button\naria-label \"Copy sign-in link\"; tooltip \"Copy sign-in link\"\nA ghost icon button (small) with a copy icon. It copies the sign-in address to the clipboard. No confirmation shows.",
+    "words": "Waiting: copy button\naria-label \"Copy sign-in link\"; tooltip \"Copy sign-in link\"\nA ghost icon button (small) with a copy icon. It copies the sign-in address to the clipboard. No confirmation shows.\nSetting: Live",
     "reason": "`PAS` (sign-in) | W; the address is fixture text. | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Waiting: button \"Cancel\"\n\"Cancel\"; aria-label \"Cancel sign-in\"\nGhost, small, muted. It stops the sign-in. The start button then says \"Retry sign-in\" (or \"Change account\" when the account is signed in).",
+    "words": "Waiting: button \"Cancel\"\n\"Cancel\"; aria-label \"Cancel sign-in\"\nGhost, small, muted. It stops the sign-in. The start button then says \"Retry sign-in\" (or \"Change account\" when the account is signed in).\nSetting: Live",
     "reason": "`PAS` (sign-in) | S | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Paste form of Claude, below the row while a sign-in waits\nLabel \"Paste the code\"\nA password field, height 1.75rem, full width, no autocomplete, at most 16,384 characters.",
+    "words": "Paste form of Claude, below the row while a sign-in waits\nLabel \"Paste the code\"\nA password field, height 1.75rem, full width, no autocomplete, at most 16,384 characters.\nSetting: Live",
     "reason": "`PAS` (sign-in, data) | S | Serves: PS-03, HA-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Paste form of Codex, below the row while a sign-in waits\nLabel \"If the final localhost page does not load, paste its full URL here.\"\nA URL field with the same size and limits.",
+    "words": "Paste form of Codex, below the row while a sign-in waits\nLabel \"If the final localhost page does not load, paste its full URL here.\"\nA URL field with the same size and limits.\nSetting: Live",
     "reason": "`PAS` (sign-in, data) | S | Serves: PS-03, HA-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Continue\" of the paste form\n\"Continue\"\nOutline, small, as wide as its text. Disabled while the field is empty or has only spaces. A click, or Enter in the field, completes the sign-in.",
+    "words": "Button \"Continue\" of the paste form\n\"Continue\"\nOutline, small, as wide as its text. Disabled while the field is empty or has only spaces. A click, or Enter in the field, completes the sign-in.\nSetting: Live",
     "reason": "`PAS` (sign-in) | S: each text is accepted. The build must give the text to the CLI and show a failure. | Serves: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Cursor: no paste form\nA Cursor browser sign-in shows only \"Open browser\", the copy button and \"Cancel\".",
+    "words": "Cursor: no paste form\nA Cursor browser sign-in shows only \"Open browser\", the copy button and \"Cancel\".\nSetting: Live",
     "reason": "Cogwork (data) | W | Serves: PS-03, HA-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-113-to-sp-ha-119.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A sign-in that completes\nThe account is signed in. The description is \"Signed in as {email}\". The start button is \"Change account\", and \"Sign out\" shows. The list status is \"Authenticated · {plan}\". A Cursor account gets an end date 90 days later (fixture: 2027-03-17). A Claude or Codex account gets no end date.",
+    "words": "A sign-in that completes\nThe account is signed in. The description is \"Signed in as {email}\". The start button is \"Change account\", and \"Sign out\" shows. The list status is \"Authenticated · {plan}\". A Cursor account gets an end date 90 days later (fixture: 2027-03-17). A Claude or Codex account gets no end date.\nSetting: Live",
     "reason": "Cogwork (state) | S | Serves: PS-03, HA-14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-113-to-sp-ha-119.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Cursor API key\": title and description\n\"Cursor API key\" / \"Optional. Overrides browser sign-in for this account.\"\nThe title is the label of the field. The row shows always for a Cursor account, as the last row of \"Setup\".",
+    "words": "Row \"Cursor API key\": title and description\n\"Cursor API key\" / \"Optional. Overrides browser sign-in for this account.\"\nThe title is the label of the field. The row shows always for a Cursor account, as the last row of \"Setup\".\nSetting: Not a setting: a secret in the Credential store (HA-09)",
     "reason": "`PIC` (\"Grok Build API key\") (sign-in) | W | Serves: PS-03, SE-04, HA-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-113-to-sp-ha-119.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Key field\nPlaceholder \"Paste API key\" (no key saved) or \"Saved\" (a key is saved)\nA password field, height 1.75rem, 14rem wide when the row is 32rem wide or more. No autocomplete, no spell check. A text that is not empty saves when the field loses focus. Then the field is empty again with the placeholder \"Saved\". A saved key never shows. Enter does not save.",
+    "words": "Key field\nPlaceholder \"Paste API key\" (no key saved) or \"Saved\" (a key is saved)\nA password field, height 1.75rem, 14rem wide when the row is 32rem wide or more. No autocomplete, no spell check. A text that is not empty saves when the field loses focus. Then the field is empty again with the placeholder \"Saved\". A saved key never shows. Enter does not save.\nSetting: same",
     "reason": "`PIC` (sign-in) | S: nothing is stored. The build must write the key to the Credential store and check it. | Serves: PS-03, SE-04, HA-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-113-to-sp-ha-119.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Clear button of the key\naria-label \"Clear Cursor API key\"\nA ghost icon button (small) with a red \"x\" icon, right of the field. Shows only when a key is saved. A click removes the key at once, with no confirm. The row \"Account\" shows again.",
+    "words": "Clear button of the key\naria-label \"Clear Cursor API key\"\nA ghost icon button (small) with a red \"x\" icon, right of the field. Shows only when a key is saved. A click removes the key at once, with no confirm. The row \"Account\" shows again.\nSetting: same",
     "reason": "`PIC` (sign-in) | S | Serves: PS-03, HA-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-113-to-sp-ha-119.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Cursor account\"\n\"Cursor account\" / \"Using the Cursor API key. Remove it from this account to use browser sign-in.\"\nRead only, no control. It replaces the row \"Account\" while a key is saved.",
+    "words": "Row \"Cursor account\"\n\"Cursor account\" / \"Using the Cursor API key. Remove it from this account to use browser sign-in.\"\nRead only, no control. It replaces the row \"Account\" while a key is saved.\nSetting: Live",
     "reason": "`PSP` (\"Grok Build account\"), new words (sign-in) | W | Serves: PS-03, HA-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-113-to-sp-ha-119.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Status of a Cursor account with a saved key\n\"Authenticated · API key\"\nIn the list and in the row \"Status\", when the account has no browser sign-in.",
+    "words": "Status of a Cursor account with a saved key\n\"Authenticated · API key\"\nIn the list and in the row \"Status\", when the account has no browser sign-in.\nSetting: Live",
     "reason": "`PST` (accounts) | W | Serves: HA-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-113-to-sp-ha-119.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text field of a runtime row: common behaviour\nThe row title is the label of the field. Height 1.75rem, 14rem wide when the row is 32rem wide or more, full width below. No spell check. It saves when the field loses focus, and Enter makes it lose focus. The text is trimmed. An empty text means \"use the default\". A value that is not empty makes the reset button of the header show (first account).",
+    "words": "Text field of a runtime row: common behaviour\nThe row title is the label of the field. Height 1.75rem, 14rem wide when the row is 32rem wide or more, full width below. No spell check. It saves when the field loses focus, and Enter makes it lose focus. The text is trimmed. An empty text means \"use the default\". A value that is not empty makes the reset button of the header show (first account).\nSetting: Record",
     "reason": "`PSF` (runtime) | W | Serves: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Binary path\", Codex\n\"Binary path\" / \"Path to the Codex binary used by this account.\" / placeholder \"codex\"\nA value makes the note of the row \"Runtime\" in \"Setup\" show, and hides \"Install Codex\".",
+    "words": "Row \"Binary path\", Codex\n\"Binary path\" / \"Path to the Codex binary used by this account.\" / placeholder \"codex\"\nA value makes the note of the row \"Runtime\" in \"Setup\" show, and hides \"Install Codex\".\nSetting: Record: binary path",
     "reason": "`PSF`, `packages/contracts/src/settings.ts` (data) | W; the path is not checked. | Serves: PS-06, HA-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Binary path\", Claude\n\"Binary path\" / \"Path to the Claude binary used by this account.\" / placeholder \"claude\"\nAs Codex.",
+    "words": "Row \"Binary path\", Claude\n\"Binary path\" / \"Path to the Claude binary used by this account.\" / placeholder \"claude\"\nAs Codex.\nSetting: Record: binary path",
     "reason": "`PSF` (data) | W; not checked. | Serves: PS-06, HA-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"CODEX_HOME path\" (Codex)\n\"CODEX_HOME path\" / \"Custom Codex home and config directory.\" / placeholder \"~/.codex\" for the first account; \"~/.cogwork/harness-accounts/{id}\" for each other account\nThe placeholder of an account that is not the first is the folder that Cogwork makes for it (HA-07). A value points the account at a folder of the person. The dialog \"Add account\" does not have this field.",
+    "words": "Row \"CODEX_HOME path\" (Codex)\n\"CODEX_HOME path\" / \"Custom Codex home and config directory.\" / placeholder \"~/.codex\" for the first account; \"~/.cogwork/harness-accounts/{id}\" for each other account\nThe placeholder of an account that is not the first is the folder that Cogwork makes for it (HA-07). A value points the account at a folder of the person. The dialog \"Add account\" does not have this field.\nSetting: Record: folder",
     "reason": "`PSF` (data, runtime) | W; no effect. | Serves: PS-06, HA-06, HA-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -334,7 +334,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"CLAUDE_CONFIG_DIR path\" (Claude)\n\"CLAUDE_CONFIG_DIR path\" / \"Custom Claude home and config directory. Keeps .claude.json and .claude separate.\" / placeholder \"~/.claude\" for the first account; \"~/.cogwork/harness-accounts/{id}\" for each other account. Fixture: \"~/.cogwork/harness-accounts/claude-work\"\nAs the Codex folder row.",
+    "words": "Row \"CLAUDE_CONFIG_DIR path\" (Claude)\n\"CLAUDE_CONFIG_DIR path\" / \"Custom Claude home and config directory. Keeps .claude.json and .claude separate.\" / placeholder \"~/.claude\" for the first account; \"~/.cogwork/harness-accounts/{id}\" for each other account. Fixture: \"~/.cogwork/harness-accounts/claude-work\"\nAs the Codex folder row.\nSetting: Record: folder",
     "reason": "`PSF` (data, runtime) | W; no effect. | Serves: PS-06, HA-06, HA-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -349,7 +349,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Auto-compact after\" (Claude)\n\"Auto-compact after\" / \"Compact after 100,000 to 1,000,000 tokens. Leave empty to use Claude's default.\" / placeholder \"e.g. 300000\"\nValid: empty, or a whole number from 100000 to 1000000.",
+    "words": "Row \"Auto-compact after\" (Claude)\n\"Auto-compact after\" / \"Compact after 100,000 to 1,000,000 tokens. Leave empty to use Claude's default.\" / placeholder \"e.g. 300000\"\nValid: empty, or a whole number from 100000 to 1000000.\nSetting: Record",
     "reason": "`PSF` (data) | W | Serves: PS-10a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
@@ -379,7 +379,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Compact idle threads\" (Claude): title and description\n\"Compact idle threads\" / \"When to compact an idle thread over 200,000 tokens: after you return, or never. Overrides the default in Harnesses > Advanced.\"",
+    "words": "Row \"Compact idle threads\" (Claude): title and description\n\"Compact idle threads\" / \"When to compact an idle thread over 200,000 tokens: after you return, or never. Overrides the default in Harnesses > Advanced.\"\nSetting: Record",
     "reason": "`PSF` (data) | W | Serves: PS-10a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"

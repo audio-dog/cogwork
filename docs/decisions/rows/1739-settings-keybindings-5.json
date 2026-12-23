@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Command\" menu: the list, 24 rem wide, at the end edge of the trigger\nOne item for each command: the label at the left\nThe list holds each fixed App command (80), the two fixture Project action commands at all times, and each other command that has a row. Order: by label, alphabetical. Exception: the eight `usage.*` commands keep the order of SP-KB-29, at the place of \"Usage: Cost\". The first labels are \"Appearance: Cycle\", \"Chat: Find\", \"Chat: New\"; the last is \"Usage: Period: 90 days\". A choice closes the menu.",
+    "words": "\"Command\" menu: the list, 24 rem wide, at the end edge of the trigger\nOne item for each command: the label at the left\nThe list holds each fixed App command (80), the two fixture Project action commands at all times, and each other command that has a row. Order: by label, alphabetical. Exception: the eight `usage.*` commands keep the order of SP-KB-29, at the place of \"Usage: Cost\". The first labels are \"Appearance: Cycle\", \"Chat: Find\", \"Chat: New\"; the last is \"Usage: Period: 90 days\". A choice closes the menu.\nSetting: NS-list",
     "reason": "`KL:476-487` (`N:53`, `:72-87`; `RS:253-256`)\nW\nServes: ST-03, SET-11, PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Command\" menu: the key caps of an item, at the right of the item\nOne key cap for each binding of the command, one below the other, right-aligned. Each holds the full key label: \"⌘ N\" on macOS, \"Ctrl+N\" on other systems\nA binding shows when it has a known chord and is not \"Unassigned\". A command with no binding shows no key cap.",
+    "words": "\"Command\" menu: the key caps of an item, at the right of the item\nOne key cap for each binding of the command, one below the other, right-aligned. Each holds the full key label: \"⌘ N\" on macOS, \"Ctrl+N\" on other systems\nA binding shows when it has a known chord and is not \"Unassigned\". A command with no binding shows no key cap.\nSetting: NS-view",
     "reason": "`KS:1251-1261`, `:1287-1303` (`N:45-50`, `:77-83`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "\"Command\" menu: the tooltip of a key cap (the `title` of the element)\nThe `when` text of that binding\nA binding with no condition has no tooltip.",
+    "words": "\"Command\" menu: the tooltip of a key cap (the `title` of the element)\nThe `when` text of that binding\nA binding with no condition has no tooltip.\nSetting: NS-view",
     "reason": "`KS:1287-1303` (`N:79`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Key field of the row\naria-label \"Keybinding for new keybinding\", or \"Keybinding for {label}\". Placeholder \"Unassigned\" with no key and no recording; \"Press shortcut\" during a recording\nIt records as a row does (SP-KB-43 to SP-KB-56). It starts empty and without focus. Escape with no modifier clears the key draft and removes focus from the field. The row stays open.",
+    "words": "Key field of the row\naria-label \"Keybinding for new keybinding\", or \"Keybinding for {label}\". Placeholder \"Unassigned\" with no key and no recording; \"Press shortcut\" during a recording\nIt records as a row does (SP-KB-43 to SP-KB-56). It starts empty and without focus. Escape with no modifier clears the key draft and removes focus from the field. The row stays open.\nSetting: NS-rule",
     "reason": "`KS:1194-1209`, `:1312-1342` (`N:117-125`, `:144-151`)\nW\nServes: ST-03, SP-D3",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Conflict warning of the row, between the \"Command\" menu and the key field\nAs SP-KB-68\nComputed as SP-KB-67 from the key draft and the `when` draft, against each row of the page.",
+    "words": "Conflict warning of the row, between the \"Command\" menu and the key field\nAs SP-KB-68\nComputed as SP-KB-67 from the key draft and the `when` draft, against each row of the page.\nSetting: NS-view",
     "reason": "`KS:1416-1430` (`N:109-113`, `:143`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Save\", small, primary\n\"Save\"\nAlways shows. Disabled with no command, with an empty key, or with an error in the `when` text. A click adds one rule at the end of the file (see the file `-file-rules`) and closes the row. The new row shows in its group at its place in the order, with the badge \"Custom\" or \"Project\".",
+    "words": "Button \"Save\", small, primary\n\"Save\"\nAlways shows. Disabled with no command, with an empty key, or with an error in the `when` text. A click adds one rule at the end of the file (see the file `-file-rules`) and closes the row. The new row shows in its group at its place in the order, with the badge \"Custom\" or \"Project\".\nSetting: NS-rule",
     "reason": "`KS:1183`, `:1426-1428` (`N:115`, `:152-160`; `P:216-219`)\nW\nServes: ST-03, SET-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "X button: ghost, small icon button, last in the row\naria-label \"Cancel new keybinding\"\nCloses the row. The draft is lost with no question. \"Add keybinding\" is enabled again. Escape does not close the row.",
+    "words": "X button: ghost, small icon button, last in the row\naria-label \"Cancel new keybinding\"\nCloses the row. The draft is lost with no question. \"Add keybinding\" is enabled again. Escape does not close the row.\nSetting: NS-view",
     "reason": "`KS:1368-1397` (`N:161-177`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tooltip of the X button, above the button\n\"Cancel\"\nShows on hover and on keyboard focus.",
+    "words": "Tooltip of the X button, above the button\n\"Cancel\"\nShows on hover and on keyboard focus.\nSetting: NS-view",
     "reason": "`KS:1368-1397` (`N:176`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Four fixed App commands have no default rule\n\"Thread: Stop\" (`thread.stop`), \"Thread: Regenerate Title\" (`thread.regenerateTitle`), \"Composer: Increase Effort\" (`composer.increaseEffort`), \"Composer: Decrease Effort\" (`composer.decreaseEffort`)\nThey have no row at the start. They show only in the \"Command\" menu, with no key cap. After a save of a rule, the command has a \"Custom\" row in its group; the menu of that row has only \"Remove\". After \"Remove\" the row is gone again.",
+    "words": "Four fixed App commands have no default rule\n\"Thread: Stop\" (`thread.stop`), \"Thread: Regenerate Title\" (`thread.regenerateTitle`), \"Composer: Increase Effort\" (`composer.increaseEffort`), \"Composer: Decrease Effort\" (`composer.decreaseEffort`)\nThey have no row at the start. They show only in the \"Command\" menu, with no key cap. After a save of a rule, the command has a \"Custom\" row in its group; the menu of that row has only \"Remove\". After \"Remove\" the row is gone again.\nSetting: NS-list",
     "reason": "`KL:345-367` (`D:136-216`)\nW\nServes: TC-06, TH-12, MO-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Replaced by SP-KB-Q1.",
+    "words": "Replaced by SP-KB-Q1.\nSetting: NS-rule",
     "reason": "`KL:164-167`, `:590-606` (`D:82`, `:218-221`)\nW\nServes: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Replaced by SP-KB-Q1.",
+    "words": "Replaced by SP-KB-Q1.\nSetting: NS-rule",
     "reason": "same\nW\nServes: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Label rule of a Project action command\n\"Run Script: {name}\"\nThe name is the id part in title case: a space before each capital letter and in place of each `-` or `_`. `script.build-docs.run` gives \"Run Script: Build Docs\".",
+    "words": "Label rule of a Project action command\n\"Run Script: {name}\"\nThe name is the id part in title case: a space before each capital letter and in place of each `-` or `_`. `script.build-docs.run` gives \"Run Script: Build Docs\".\nSetting: NS-list",
     "reason": "`KL:590-606` (`D:101-125`)\nW\nServes: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Behaviour of a \"Project\" row\nThe key, the \"When\" line, the recording, \"Save\" and the conflict warning work as on each other row. The menu has only \"Remove\". After \"Remove\" the row is gone, and the command stays in the \"Command\" menu of \"Add keybinding\" (SP-KB-103).",
+    "words": "Behaviour of a \"Project\" row\nThe key, the \"When\" line, the recording, \"Save\" and the conflict warning work as on each other row. The menu has only \"Remove\". After \"Remove\" the row is gone, and the command stays in the \"Command\" menu of \"Add keybinding\" (SP-KB-103).\nSetting: NS-rule",
     "reason": "`KS:1013-1016` (`R:232-234`; `RS:253-256`)\nW\nServes: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One search entry for each App command: 82 entries (80 fixed commands and the 2 fixture Project actions)\nTitle: the label of the command. Second line: \"Keybindings › {group title}\", such as \"Keybindings › Navigation\"\nSearch terms: the command id and each default key text of the command, with a space between them, such as `chat.new Mod+N Mod+Shift+O`. The key text is the library form, not the key label: \"mod+k\" finds the entry and \"⌘K\" does not. A command with no default has only its id as a term. The entries do not change with the rules of the person.",
+    "words": "One search entry for each App command: 82 entries (80 fixed commands and the 2 fixture Project actions)\nTitle: the label of the command. Second line: \"Keybindings › {group title}\", such as \"Keybindings › Navigation\"\nSearch terms: the command id and each default key text of the command, with a space between them, such as `chat.new Mod+N Mod+Shift+O`. The key text is the library form, not the key label: \"mod+k\" finds the entry and \"⌘K\" does not. A command with no default has only its id as a term. The entries do not change with the rules of the person.\nSetting: NS-list",
     "reason": "`SS:217-231` (`D:255-271`; `settings-prototype-search.ts`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-112-to-sp-kb-117.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A click on such an entry, for a command that has a row\nThe Keybindings page opens. The search field of the page is cleared, so the row is not hidden. The first row of the command scrolls to the centre and gets focus (SP-KB-37).",
+    "words": "A click on such an entry, for a command that has a row\nThe Keybindings page opens. The search field of the page is cleared, so the row is not hidden. The first row of the command scrolls to the centre and gets focus (SP-KB-37).\nSetting: NS-view",
     "reason": "`KS:1495-1504`, `:1550-1553` (`P:155-159`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-112-to-sp-kb-117.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A click on such an entry, for a command that has no row\nThe page opens and its search field is cleared. Nothing scrolls. This applies to the four commands of SP-KB-111, to a Project action after \"Remove\", and to a command whose each row is gone. t3code goes to the top of the page.",
+    "words": "A click on such an entry, for a command that has no row\nThe page opens and its search field is cleared. Nothing scrolls. This applies to the four commands of SP-KB-111, to a Project action after \"Remove\", and to a command whose each row is gone. t3code goes to the top of the page.\nSetting: NS-view",
     "reason": "`SS:229` (`P:155-159`)\nS\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-112-to-sp-kb-117.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The page has no entry of its own in the sidebar search, and no entry for a group\nt3code has one entry \"Keybindings\" with the search terms \"keyboard shortcuts hotkeys commands bindings json\". See SP-KB-215.",
+    "words": "The page has no entry of its own in the sidebar search, and no entry for a group\nt3code has one entry \"Keybindings\" with the search terms \"keyboard shortcuts hotkeys commands bindings json\". See SP-KB-215.\nSetting: NS-view",
     "reason": "`SS:1131-1136` (`D:261-271`)\nS\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-112-to-sp-kb-117.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fold at the bottom of the page: a closed bar with an arrow icon\n\"Prototype: the file\", and at the right in a mono font \"keybindings.jsonc · {n} rules\" (\"1 rule\" for one)\nIt stays at the bottom edge of the page while the page scrolls. A click opens and closes it; the arrow turns. Start: \"keybindings.jsonc · 2 rules\".",
+    "words": "Fold at the bottom of the page: a closed bar with an arrow icon\n\"Prototype: the file\", and at the right in a mono font \"keybindings.jsonc · {n} rules\" (\"1 rule\" for one)\nIt stays at the bottom edge of the page while the page scrolls. A click opens and closes it; the arrow turns. Start: \"keybindings.jsonc · 2 rules\".\nSetting: NS-view",
     "reason": "Cogwork (`P:119-147`)\nW\nServes: SET-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-112-to-sp-kb-117.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Body of the fold\nThe rules of the person as JSON, with 2 spaces of indent. aria-label \"keybindings.jsonc, read-only\"\nRead-only, mono font, at most 16 rem high, then it scrolls. It changes with each action. It shows no comment and no default rule.",
+    "words": "Body of the fold\nThe rules of the person as JSON, with 2 spaces of indent. aria-label \"keybindings.jsonc, read-only\"\nRead-only, mono font, at most 16 rem high, then it scrolls. It changes with each action. It shows no comment and no default rule.\nSetting: NS-view",
     "reason": "Cogwork (`P:136-142`)\nW\nServes: SET-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-112-to-sp-kb-117.md"
