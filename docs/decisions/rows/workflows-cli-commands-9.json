@@ -109,7 +109,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person runs `cogwork scheduling pause`. The row \"Pause Runs\" on the page \"Workflows\" of Settings is on.",
+    "words": "A person runs `cogwork scheduling pause`. The row \"Pause Runs\" on the page \"Workflows\" of Settings shows \"Paused\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-13",

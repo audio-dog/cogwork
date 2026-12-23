@@ -30,7 +30,6 @@
       }
     ],
     "toOthers": [
-      { "row": "DL-06", "feature": "AU-14" },
       { "row": "DL-06", "feature": "AU-06" },
       { "row": "DL-06", "feature": "IS-07" },
       { "row": "PM-19", "feature": "PJ-05" },
