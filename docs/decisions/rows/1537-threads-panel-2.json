@@ -176,9 +176,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread that works in a worktree folder on the branch `fix/login` is open. The first row of the details card shows \"fix/login\", and not \"Current checkout\".",
+    "words": "A thread works on the branch `fix/login` in a worktree folder with the name `login-1`, and it is open. The first row of the details card shows \"login-1\", and not \"Current checkout\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-workspace.tsx"
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-workspace.tsx",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L142"
     ],
     "proof": "scenario",
     "feature": "TH-24",
@@ -224,7 +225,8 @@
       "SP-AP-50",
       "SP-AP-171",
       "SP-AP-190",
-      "SP-Q104"
+      "SP-Q104",
+      "AS-303"
     ]
   },
   {
@@ -376,28 +378,6 @@
     "proof": "scenario",
     "feature": "TH-24",
     "cites": ["SP-AP-36"]
-  },
-  {
-    "id": "TH-24.21",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Workflow with the name \"Morning summary\" sends a message to the open thread each weekday at 09:00. The details card shows the section \"Workflows\" with \"Morning summary\" and \"Each weekday at 09:00\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-24",
-    "cites": ["WE-106", "WE-107", "AS-303"]
-  },
-  {
-    "id": "TH-24.22",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The details card shows the section \"Workflows\". A person right-clicks the card and clicks \"Automations\". The section \"Workflows\" goes from the card.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-24",
-    "cites": ["WE-106", "SP-AP-45", "AS-303"]
   },
   {
     "id": "TH-25.1",

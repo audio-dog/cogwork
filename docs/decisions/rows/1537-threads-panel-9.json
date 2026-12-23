@@ -1,0 +1,268 @@
+[
+  {
+    "id": "TH-23.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pinned the thread of a Run that ended as done, and its row shows \"Done\". The person opens the thread, then opens a different thread. The row of the pinned thread in the list shows the time, and it does not show \"Done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["WR-Q12", "WR-55", "LP-66"]
+  },
+  {
+    "id": "TH-23.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Resume after usage limits\" is on, a turn of an active Run stopped at a usage limit with a reset time in 2 hours, and the Working shelf is open. The row of the thread of the Run in the shelf shows \"Working\" and the duration, and it does not show \"Limited\" or \"Failed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["HA-28", "MA-323", "WR-56"]
+  },
+  {
+    "id": "TH-24.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the first icon button at the right of the top bar. The tooltip \"Toggle thread details\" shows below the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["LP-129"]
+  },
+  {
+    "id": "TH-25.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the second icon button at the right of the top bar. The tooltip \"Toggle terminal drawer\" shows below the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-129"]
+  },
+  {
+    "id": "TH-25.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is in dark mode, a thread that works in a Repository is open, and a person clicks \"Toggle right panel\" in the top bar. The right panel has a dark background, and the names of its tabs are light.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "TH-26.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tab of the right panel shows a Subagent that works, and the Subagent fails. The header of the tab shows \"Failed\" in the destructive colour.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L408",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRelationshipIcon.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": []
+  },
+  {
+    "id": "TH-26.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tab of the right panel shows a Subagent. A person clicks \"Open in main view\" in the header of the tab, then opens the first thread from the sidebar. The right panel has no tab of the Subagent.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useOpenSurfaceInMainView.ts"
+    ],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": []
+  },
+  {
+    "id": "TH-26.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tab of the right panel shows a Subagent. A person right-clicks the tab, clicks \"Open in main view\", then opens the first thread from the sidebar. The right panel has no tab of the Subagent.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useOpenSurfaceInMainView.ts"
+    ],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": []
+  },
+  {
+    "id": "TH-26.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tab of the right panel shows a Subagent with the title \"Check the tests\" that completed its work. The tab has no dot, and its accessible name is \"Check the tests\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L821"
+    ],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": []
+  },
+  {
+    "id": "TH-26.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Thread\" in the menu of \"Add panel surface\", and the list shows the threads \"Fix the login\" and \"Write the docs\". The person types \"login\" in the search field. The list shows \"Fix the login\", and it does not show \"Write the docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["LP-149", "AS-305"]
+  },
+  {
+    "id": "TH-26.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person added the thread \"Fix the login\" with \"Thread\" in the menu of \"Add panel surface\". The header of the tab shows \"Fix the login\" and the icon buttons \"Open in main view\" and \"Close\", and it shows no status and no \"Back to subagents\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["AS-305"]
+  },
+  {
+    "id": "TH-26.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tab of the right panel shows the second thread \"Fix the login\", and a person clicks \"Open in main view\" in the header of the tab. The main view shows \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L104"
+    ],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["AS-305"]
+  },
+  {
+    "id": "TH-26.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tab of the right panel shows the second thread \"Fix the login\", and a person clicks \"Close\" in the header of the tab. The tab goes from the right panel, and the list of the sidebar continues to show \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L115"
+    ],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["AS-305", "AS-304"]
+  },
+  {
+    "id": "TH-27.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Delete side chat \"Test question\"?\" shows, and a person clicks \"Cancel\". The dialog closes, and the tab continues to show the side chat.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L92"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete confirmation\" is off, and a person clicks \"Delete side chat\" in the header of the tab of a side chat. No dialog shows, and the tab goes from the right panel.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L217"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["SP-GE-23"]
+  },
+  {
+    "id": "TH-27.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tab of the right panel shows the side chat \"Test question\" of the thread \"Fix the login\". A person opens the side chat in the main view with `Mod` and a click on its row in the details card, deletes it with the menu \"Thread actions for Test question\", and opens \"Fix the login\". The tab shows \"This side chat was deleted.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L456"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The side chat \"Test question\" has the message \"What does this test do?\". A person clicks \"Add to chat\" in the header of its tab, and sends \"Use this\" in the composer of the chat column. The fake Harness gets \"Use this\" with a reference to the side chat, and it does not get \"What does this test do?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["PH-A5"]
+  },
+  {
+    "id": "TH-27.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a Subagent that the agent started with the Tool `thread-start`, and a person sends \"/side Why?\". A toast shows \"Side chat not started\" and \"Subagent threads cannot start side chats.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useComposerSend.ts#L585",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3348"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The side chat \"Test question\", which a tab of the right panel shows, is idle. The tab has no dot, and its accessible name is \"Test question\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L821"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-37.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Ask in side chat\" for \"the port is 9334\", and sends \"Why?\" in the composer of the side chat. The message in the timeline of the side chat shows the quote \"the port is 9334\" and \"Why?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": ["MA-434", "LP-290"]
+  },
+  {
+    "id": "TH-28.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A completed turn has the text \"I look at the tests\", then a Tool call, then the text \"The tests pass\". A person puts the pointer on \"I look at the tests\". \"Fork from this response\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["LP-236"]
+  },
+  {
+    "id": "TH-29.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the sidebar with no filter shows the threads \"A\", \"C\" and \"B\", in this order. The filter \"Needs you\" is on, its list shows \"A\" and \"B\", and \"B\" is open. A person presses `Mod+{`. The main view shows \"A\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["WR-Q11", "SP-KB-311", "KB-30"]
+  }
+]

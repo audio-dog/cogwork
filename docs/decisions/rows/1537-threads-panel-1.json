@@ -107,14 +107,14 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A turn stops at a usage limit in a thread that is not open. The row of the thread in the list shows \"Limited\".",
+    "words": "A turn stops at a usage limit in a chat thread that is not open. The row of the thread in the list shows \"Limited\" in the warning colour, and it does not show \"Failed\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L38",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L971"
     ],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": []
+    "cites": ["AS-312", "LP-63", "HT-1008"]
   },
   {
     "id": "TH-23.12",
@@ -235,7 +235,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["WR-55", "WR-46"]
+    "cites": ["WR-55", "WR-46", "WR-Q12"]
   },
   {
     "id": "TH-23.23",
