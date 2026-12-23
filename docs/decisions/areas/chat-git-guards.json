@@ -18,6 +18,10 @@
       {
         "row": "SP-SC-4",
         "reason": "The row is the switch \"Automatically pull\" of GI-13, which lists it. No feature of this area pulls with no act of a person."
+      },
+      {
+        "row": "SP-SC-107",
+        "reason": "The row is the title and the rescan button of the section \"Version Control\" of Settings. GI-05 and SC-01a list it, and no feature of this area has a control in that section."
       }
     ],
     "toOthers": [
@@ -25,15 +29,12 @@
       { "row": "LO-41", "feature": "GI-05" },
       { "row": "LO-41", "feature": "SC-01a" },
       { "row": "LO-41", "feature": "MO-11a" },
-      { "row": "SP-SC-107", "feature": "GI-05" },
-      { "row": "SP-SC-107", "feature": "GI-06" },
       { "row": "SP-SC-108", "feature": "SC-01a" },
       { "row": "SP-SC-108", "feature": "IS-04" },
       { "row": "SP-SC-109", "feature": "SC-01a" },
       { "row": "SP-SC-110", "feature": "MO-11a" },
       { "row": "SP-SC-111", "feature": "MO-11a" },
       { "row": "SP-SC-112", "feature": "SC-02" },
-      { "row": "SP-SC-112", "feature": "MO-11a" },
       { "row": "SP-SC-113", "feature": "SC-01a" },
       { "row": "SP-SC-114", "feature": "IS-04" },
       { "row": "SP-Q302", "feature": "SC-01a" },
@@ -41,7 +42,6 @@
       { "row": "SP-Q304", "feature": "IS-04" },
       { "row": "SP-Q305", "feature": "IS-04" },
       { "row": "SP-Q306", "feature": "SC-02" },
-      { "row": "SP-Q306", "feature": "MO-11a" },
       { "row": "SP-SC-115", "feature": "GI-13" },
       { "row": "SP-SC-115", "feature": "SC-02" },
       { "row": "SP-SC-115", "feature": "MO-11a" },
@@ -51,8 +51,7 @@
       { "row": "SP-SC-104", "feature": "GI-13" },
       { "row": "SP-20", "feature": "GI-05" },
       { "row": "SP-20", "feature": "AQ-07" },
-      { "row": "SP-SC-119", "feature": "DI-01" },
-      { "row": "SP-SC-119", "feature": "DI-13" }
+      { "row": "SP-SC-119", "feature": "DI-01" }
     ]
   }
 ]
