@@ -1,0 +1,341 @@
+[
+  {
+    "id": "PJ-11.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of \"docs-site\" in the Data folder has `harnesses.accounts.claude.enabled` with the text \"no\". A person selects \"docs-site\" on the page Harnesses. The row \"Claude\" shows below its status line \"projects/<ProjectId>/settings.jsonc \"no\" is not valid. Expected true or false. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-11",
+    "cites": ["SP-HA-322"]
+  },
+  {
+    "id": "PJ-11.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of \"docs-site\" in the Data folder has `harnesses.accounts.old-account.enabled`, and no account has this id. A person selects \"docs-site\" on the page Harnesses. The banner shows \"harnesses.accounts.old-account.enabled Unknown key. Cogwork has no setting with this key. The key is ignored.\", and the list has no new account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-11",
+    "cites": ["SP-HA-323"]
+  },
+  {
+    "id": "PJ-11.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person added the account \"Claude · Work\". The person selects \"docs-site\" on the page Harnesses and turns \"Enable Claude · Work\" off. The switch is off for \"docs-site\" and on for \"All projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-11",
+    "cites": ["SP-HA-252", "SET-06"]
+  },
+  {
+    "id": "PJ-11.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Enable Claude · Work\" is off for \"docs-site\" only. A person deletes the account \"Claude · Work\". The Settings file of \"docs-site\" in the Data folder has no key of this account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-11",
+    "cites": ["SP-HA-253"]
+  },
+  {
+    "id": "PJ-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Projects of Settings with \"All projects\" selected. The first block has the row \"Import projects and their threads\" with the button \"Open\" and no description.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["SP-PR-3", "SP-PR-4", "SP-PR-230"]
+  },
+  {
+    "id": "PJ-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects a Project on the page Projects of Settings. The first block has the row \"Import projects and their threads\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["SP-PR-3", "SP-PR-230"]
+  },
+  {
+    "id": "PJ-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Open\" of the row \"Import projects and their threads\" on the page Projects of Settings. Settings closes, and the Welcome page opens at its section \"Projects\" with the list of the projects open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ProjectsSettings.tsx#L52"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["SP-PR-4", "SP-PR-205", "SP-Q234", "CD-04"]
+  },
+  {
+    "id": "PJ-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Harness is ready. A person clicks \"Open\" of the row \"Import projects and their threads\". The Welcome page shows the section \"Projects\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L160"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["SP-PR-205", "CD-04"]
+  },
+  {
+    "id": "PJ-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Harness is ready. A person opens the Welcome page from the page About of Settings. The page shows \"Projects · after your first agent is ready\" and no section \"Projects\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L345"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts of Claude Code and of Codex are ready. A person opens the Welcome page from the page About of Settings. The section \"Projects\" shows \"Bring in your projects\", \"Cogwork can read your Claude Code and Codex session history to find the folders you worked in, and their git remotes.\" and the button \"Find my projects\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L964"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["FS-A4", "SP-AB-13", "CD-04"]
+  },
+  {
+    "id": "PJ-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude Code is on, and Codex is off. A person opens the Welcome page from the page About of Settings. The section \"Projects\" shows \"Cogwork can read your Claude Code session history to find the folders you worked in, and their git remotes.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L2089"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["FS-A4", "CD-04"]
+  },
+  {
+    "id": "PJ-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Only Cursor is on. A person opens the Welcome page from the page About of Settings. The page has no section \"Projects\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L955"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["FS-A4", "CD-04"]
+  },
+  {
+    "id": "PJ-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Projects\" of the Welcome page shows \"Find my projects\". The checkbox \"Also show my usage stats from these agents, which can read their sign-in to check limits\" is below it, and it is checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L988"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The checkbox \"Also show my usage stats from these agents, which can read their sign-in to check limits\" is checked, and \"Usage access\" of Claude has no answer. A person clicks \"Find my projects\". The switch \"Usage access for Claude\" on the page Harnesses is on.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L935"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The checkbox \"Also show my usage stats from these agents, which can read their sign-in to check limits\" is not checked. A person clicks \"Find my projects\". The switch \"Usage access for Claude\" on the page Harnesses is off.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L935"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history of Claude Code has 4 conversations of the last week in the folder `~/sites/app`, which is a Repository and not a Project. A person clicks \"Find my projects\" on the Welcome page. The section shows a checked checkbox with \"Import 1 project and its threads\" and below it \"From your Claude Code and Codex history\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1093"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["FS-A4", "CD-04"]
+  },
+  {
+    "id": "PJ-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Projects\" of the Welcome page shows \"Import 2 projects and their threads\". A person clears its checkbox. The text is \"Import projects and their threads\", and the button at the end of the page is \"Start\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1097"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Welcome page found 5 folders. The button at the right of \"Import 2 projects and their threads\" is \"Review all 5\". A person clicks it, the list opens, and the button is \"Hide\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1118"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the found folders is open on the Welcome page, with 5 folders and 2 of them checked. The line above the list shows \"2 of 5 selected\", \"Select all\" and \"Select none\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1146"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the found folders is open on the Welcome page with 5 folders. A person clicks \"Select all\". The line above the list shows \"5 of 5 selected\", and \"Select all\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1141"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the found folders is open on the Welcome page with 5 folders. A person clicks \"Select none\". The line above the list shows \"0 of 5 selected\", and \"Select none\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1149"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history has 3 conversations of the last 30 days in a Repository, and 2 conversations in a second Repository. A person opens the list of the found folders. The checkbox of the first folder is checked, and the checkbox of the second is not.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/projectImport.logic.ts#L7"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history has 3 conversations in a Repository, and the last one is 31 days old. A person opens the list of the found folders. The checkbox of the folder is not checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/projectImport.logic.ts#L7"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A folder of the history is a Project already. A person opens the list of the found folders. The folder is in the list, and its checkbox is not checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1655"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history has conversations in a folder that is not a Repository. A person opens the list of the found folders. The folder is in the closed group \"Other folders\", which shows \"1 folder\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1933"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The group \"Other folders\" of the list on the Welcome page is closed. A person clicks its name. The group opens and shows a row with the path of each folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1924"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history has two clones of the Repository `acme/example`. A person opens the list of the found folders. The group \"acme/example\" is open and has a row with the path of each clone.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1984"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  }
+]
