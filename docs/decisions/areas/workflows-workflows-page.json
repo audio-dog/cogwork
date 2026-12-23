@@ -4,7 +4,7 @@
     "spec": "workflows",
     "about": "the Workflows page with the \"Needs you\" queue",
     "features": ["AU-06"],
-    "rows": [],
+    "rows": ["OS-04", "OS-05"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 7101,
@@ -21,7 +21,345 @@
       "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7602677704",
       "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "SL-37",
+        "reason": "Not AU-06: the row is about notifications and unread marks, which NO-01 and TH-21 build. WM-51 has its AFK part."
+      },
+      {
+        "row": "AS-401",
+        "reason": "Not AU-06: the row is the input of the Tool `thread-update`, which TH-34a builds. WR-47 has what Settle does to a Park."
+      },
+      {
+        "row": "AS-2906",
+        "reason": "Not AU-06: the row is about the header of the Workflow editor, which AU-01 and AU-05 build."
+      },
+      {
+        "row": "WE-4",
+        "reason": "Not AU-06: the menu \"New\" of the list of Workflows, which AU-05 builds. WR-74 puts that list in the Workflows mode."
+      },
+      {
+        "row": "WE-5",
+        "reason": "Not AU-06: a row of the list of Workflows, which AU-05 builds. WR-74 puts that list in the Workflows mode."
+      },
+      {
+        "row": "WE-6",
+        "reason": "Not AU-06: a mark in the list of Workflows, which AU-05 builds. WR-74 puts that list in the Workflows mode."
+      },
+      {
+        "row": "WE-11",
+        "reason": "Not AU-06: the switch in the header of the Workflow editor, which AU-05 builds."
+      },
+      {
+        "row": "WE-12",
+        "reason": "Not AU-06: a text in the header of the Workflow editor, which AU-05 builds."
+      },
+      {
+        "row": "WE-16",
+        "reason": "Not AU-06: the menu in the header of the Workflow editor, which AU-05 builds."
+      },
+      {
+        "row": "WE-19",
+        "reason": "Not AU-06: the banner of a Diagnostic in the Workflow editor, which AU-05 builds."
+      },
+      {
+        "row": "WE-97",
+        "reason": "Not AU-06: the content of a new Workflow in the editor, which AU-05 builds."
+      },
+      {
+        "row": "WE-66",
+        "reason": "Not AU-06: the Projects chip of the Workflow editor, which AU-05 builds."
+      },
+      {
+        "row": "WE-G3",
+        "reason": "Not AU-06: the model picker and the Projects menu of the Workflow editor, which AU-05 builds."
+      },
+      {
+        "row": "WR-4",
+        "reason": "The width and the toggle of the sidebar, which TH-09 builds. WR-16 has what the filter row does at each width."
+      },
+      {
+        "row": "WR-31",
+        "reason": "The shelves of the list with no filter, which TH-08, TH-13 and TH-19 build."
+      },
+      {
+        "row": "WR-44",
+        "reason": "The card of the thread of a Run in the thread list, which TH-23 builds."
+      },
+      {
+        "row": "WR-45",
+        "reason": "The card that shows when the pointer is on a row, which TH-23 builds."
+      },
+      {
+        "row": "WR-48",
+        "reason": "The one-line row and the slim row of the thread list, which TH-14, TH-15 and TH-23 build."
+      },
+      {
+        "row": "WR-67",
+        "reason": "The right panel of a thread, which TH-25 builds."
+      },
+      {
+        "row": "WR-81",
+        "reason": "The bar of the prototype. The product does not have it."
+      },
+      {
+        "row": "MA-525",
+        "reason": "Not built now. AU-17 has it, because it is about the Tool `result`."
+      },
+      {
+        "row": "MA-528",
+        "reason": "A rule of the generated test, which AU-07a builds."
+      },
+      {
+        "row": "MA-529",
+        "reason": "A fact for the generated test, which AU-07a builds."
+      },
+      {
+        "row": "MA-536",
+        "reason": "The fixed cases of the generated test, which AU-07a builds."
+      },
+      {
+        "row": "OS-02",
+        "reason": "The fixed cases of the generated test, which AU-07a builds."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "MA-515",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-40",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WE-66",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WE-G3",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-63",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-72",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-74",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-75",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-76",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-77",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-78",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-79",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-82",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-83",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-D6",
+        "feature": "AU-05"
+      },
+      {
+        "row": "FS-A8",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-22",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-40",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-41",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-A4",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-A5",
+        "feature": "AU-05"
+      },
+      {
+        "row": "AS-7107",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-G11",
+        "feature": "AU-05"
+      },
+      {
+        "row": "WR-G10",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-40",
+        "feature": "SA-02"
+      },
+      {
+        "row": "WR-Q3",
+        "feature": "SA-02"
+      },
+      {
+        "row": "OS-03",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "OS-06",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "MA-530",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "NW-22",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "NW-24",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "AS-7111",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "DL-06",
+        "feature": "AU-08"
+      },
+      {
+        "row": "RD-532",
+        "feature": "AU-08"
+      },
+      {
+        "row": "RD-524",
+        "feature": "AU-08"
+      },
+      {
+        "row": "RD-531",
+        "feature": "AU-08"
+      },
+      {
+        "row": "DL-06",
+        "feature": "AU-14"
+      },
+      {
+        "row": "MA-524",
+        "feature": "AU-14"
+      },
+      {
+        "row": "MA-1132",
+        "feature": "AU-14"
+      },
+      {
+        "row": "AS-7110",
+        "feature": "AU-14"
+      },
+      {
+        "row": "AS-7111",
+        "feature": "AU-14"
+      },
+      {
+        "row": "NW-09",
+        "feature": "AU-16"
+      },
+      {
+        "row": "AS-7112",
+        "feature": "AU-16"
+      },
+      {
+        "row": "NW-07",
+        "feature": "NO-01"
+      },
+      {
+        "row": "HA-15",
+        "feature": "NO-01"
+      },
+      {
+        "row": "RD-1004",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-PR-270",
+        "feature": "GI-10"
+      },
+      {
+        "row": "AS-7103",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-HA-246",
+        "feature": "PS-04"
+      },
+      {
+        "row": "SP-HA-328",
+        "feature": "PS-04"
+      },
+      {
+        "row": "AS-7103",
+        "feature": "PS-04"
+      },
+      {
+        "row": "AS-7109",
+        "feature": "ST-04"
+      },
+      {
+        "row": "AS-7118",
+        "feature": "ST-04"
+      },
+      {
+        "row": "WR-Q11",
+        "feature": "ST-03"
+      },
+      {
+        "row": "AS-7118",
+        "feature": "ST-03"
+      },
+      {
+        "row": "AS-7120",
+        "feature": "TH-23"
+      },
+      {
+        "row": "WR-71",
+        "feature": "TH-08"
+      },
+      {
+        "row": "WR-A8",
+        "feature": "TH-08"
+      },
+      {
+        "row": "AS-7115",
+        "feature": "TH-01"
+      }
+    ]
   }
 ]

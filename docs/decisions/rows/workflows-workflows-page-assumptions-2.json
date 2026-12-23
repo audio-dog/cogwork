@@ -1,0 +1,84 @@
+[
+  {
+    "id": "AS-7115",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-Q10 says that the open Workflow after a restart follows the rule of the chat spec for the thread that was open last. The chat spec starts the app on the home screen with no open thread (TH-01, TH-08). The spec assumes that the app starts with the thread list and the home screen, also when the Workflows were open, and that the first click on the button \"Workflows\" then opens the first Workflow of the list. The other choice: the app starts with the Workflows and the Workflow that was open last.",
+    "reason": "It is the rule of the home screen, applied to the Workflows. WR-72 opens the first Workflow at the start.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7116",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-65 gives the notice of a queued entry, and no row says what shows when its Run starts while the notice is open, or when the item goes out of the queue with no Run. When the Run starts, the main view shows the thread of the Run in place of the notice, and the row of the thread is marked. When the item no longer matches, the main view shows the page of the Work item. The other choice: the notice stays until the person opens a different row.",
+    "reason": "\"Its thread starts when its Run starts\" is not true after the start, and the person opened this row to see this work.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7117",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-37 gives two texts for a list of Runs with no row: \"No runs of {Workflow}\" for a Workflow filter, and \"No runs in {project} yet\" with \"Show all projects\" for a Project scope. The two can apply together: WR-23 says that a choice of the filter can leave no Run because of the scope. The spec assumes that the text is \"No runs of {Workflow}\", with the button \"Show all projects\" below it when a Project scope is set. The other choice: the text of the Project scope.",
+    "reason": "The Workflow filter is the last choice of the person, and the button corrects the cause.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7118",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-Q11 gives four commands with no default key: one that opens and closes the Workflows, and one for each filter. It gives no id and no label. The commands are `workflows.toggle` (\"Workflows: Toggle\"), `threadFilter.chats` (\"Thread Filter: Chats\"), `threadFilter.runs` (\"Thread Filter: Runs\") and `threadFilter.needsYou` (\"Thread Filter: Needs You\"). A command of a filter does what a click on its chip does: it also turns off a filter that is on. While the Workflows are open, it closes them and turns the filter on. The other choice: one command that goes to the next filter.",
+    "reason": "The form of the id and of the label is that of the other App commands, for example `threadPanel.toggle` (\"Thread Panel: Toggle\").",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7119",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "DL-06 says that a preview names each thing that Start over deletes, and MA-517 says that it also names a chat thread that stays. No row gives the words. The dialog has the title \"Start over {item}?\". For each Repository it shows \"Branch\", \"Commits not pushed\" and \"Pull request\". Below them it shows \"Worktree folder\", \"Runs\" with their number, \"Threads that go\" with their titles, and \"Threads that stay\" with the titles of the chat threads on the same folder. The buttons are \"Keep it\" and \"Start over\". After the reset, the page of the Work item stays open, and its section \"Runs\" shows \"No runs yet\". The other choice: the dialog shows only the numbers.",
+    "reason": "RD-715 reworks the dialog of `main`, which has these words for one Repository. DL-06 asks for each Repository and the threads.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/start-over-dialog.tsx"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7120",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "NW-03 sends a Work item to the person when the agent reported done and the condition is still true. WM-46 and WR-A1 make a Park only from an end of not done, failed or cancelled, and MA-323 shows \"Done\" for such a Run. The spec assumes that this Run is a Park: its row and its banner show \"Not done\", it is in \"Needs you\", and its cause names the condition, for example \"The check is still red\". The Run record keeps the end \"done\" and the result of the agent. The other choice: the Run shows \"Done\" in \"Finished\", and only the page of the Work item says that work is left.",
+    "reason": "NW-03 gives the item an owner, and the prototype shows this case as \"Not done\" with the cause \"The check is still red\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-needs-you-data.ts"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7121",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-16, WR-26 and WR-G6 ask for facts of the filter row that a Scenario cannot see in one state of the window: the row has the name \"Filter the list\", the parts that do not show are out of the order of the Tab key, and at the width where the chips change to the menu the three chips fit with the count \"99+\". The spec assumes a test of the module for the three facts. The other choice: a Scenario measures the row at each width of the sidebar.",
+    "reason": "WR-16 and WR-G6 ask for a test at the breakpoint, and they do not ask for a Scenario.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["WR-16", "WR-26"]
+  }
+]

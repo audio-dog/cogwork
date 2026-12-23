@@ -1,0 +1,36 @@
+[
+  {
+    "id": "AU-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Setup dialog for another app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A palette command shows the steps to connect each app to the MCP server.",
+    "files": ["docs/user/outside-agents.md", "apps/web/src/components/mcp/UseInAnotherAppDialog.tsx"],
+    "bears": []
+  },
+  {
+    "id": "AU-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Thread commands in the CLI",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "On the host: `t3 thread start`, `send`, `show`, `list`, with `--wait`, `--json`, `--worktree`, `--provider`, `--model`.",
+    "files": ["docs/user/outside-agents.md", "apps/server/src/cli/thread.ts"],
+    "bears": ["CS-06"]
+  }
+]

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "AU-06.228",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run of \"Review\" works on a pull request, and \"Follow-up\" matches the same pull request. A person opens the page of the pull request. The line of \"Follow-up\" shows \"Waits in the queue: a Run is active\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["WM-37", "NW-63", "NW-08"]
+  },
+  {
+    "id": "AU-06.229",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run gave a failed result with the retry time 14:05. A person opens the page of the Work item. The line of the Workflow shows \"Waits in the queue: Retry at 14:05\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["WM-43", "NW-63", "NW-08"]
+  },
+  {
+    "id": "AU-06.230",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Work item waits with \"Retry at 14:05\". The time becomes 14:05. One new Run starts in the same thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["WM-43", "NW-63", "CM-08"]
+  },
+  {
+    "id": "AU-06.231",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "An issue had two Runs with a pull request on one branch, and a chat thread \"Check the parser\" works in the same worktree folder. A person clicks \"Start over\" on the page of the issue. A dialog with the title \"Start over #12?\" shows the branch, the commits that are not pushed, the pull request, the worktree folder, the threads of the two Runs below \"Threads that go\", and \"Check the parser\" below \"Threads that stay\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["DL-06", "MA-517", "AS-7119", "GC-32"]
+  },
+  {
+    "id": "AU-06.232",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The dialog \"Start over #12?\" is open. A person clicks \"Keep it\". The dialog closes, and the page still shows the Runs of the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-7119"]
+  },
+  {
+    "id": "AU-06.233",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run of an issue works, and the dialog \"Start over #12?\" is open. A person clicks \"Start over\". The turn of the fake Harness stops, and the page shows \"No runs yet\" in the section \"Runs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["DL-06", "AS-7119"]
+  },
+  {
+    "id": "AU-06.234",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "An issue has an open pull request and a branch in the fake GitHub, and the dialog \"Start over #12?\" is open. A person clicks \"Start over\". The pull request is closed on GitHub, and the branch is not in the remote and not in the local Repository.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["DL-06", "GC-32"]
+  },
+  {
+    "id": "AU-06.235",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "An issue has a worktree folder, and the dialog \"Start over #12?\" is open. A person clicks \"Start over\". The worktree folder is not on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["DL-06", "GC-32"]
+  },
+  {
+    "id": "AU-06.236",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "An issue had two Runs, and the dialog \"Start over #12?\" is open. A person clicks \"Start over\" and then the filter \"Runs\". The list has no row for the two Runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["DL-06"]
+  },
+  {
+    "id": "AU-06.237",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "An issue has a branch in each of two Repositories, and the dialog \"Start over #12?\" is open. A person looks at the dialog. It shows \"Branch\", \"Commits not pushed\" and \"Pull request\" for each of the two Repositories.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["DL-06", "AS-7119", "GC-74"]
+  },
+  {
+    "id": "AU-06.238",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A chat thread \"Check the parser\" works in the worktree folder of an issue. A person starts the issue over. The thread list still has \"Check the parser\", and the thread shows its earlier messages.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["MA-517", "DL-06"]
+  }
+]
