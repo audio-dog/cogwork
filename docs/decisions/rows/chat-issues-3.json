@@ -142,7 +142,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "IS-07",
-    "cites": ["NW-08", "NW-01", "WM-55", "MA-524"]
+    "cites": ["NW-08", "NW-01", "WM-55", "MA-524", "WM-43"]
   },
   {
     "id": "IS-07.4",
@@ -193,22 +193,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "In the Project \"cogwork\", a Run works on the issue #7, a Run for the issue #8 ended as failed and #8 still matches its Trigger, and no Run worked on #9. An agent calls the Tool `work-items` for the Project and with no Work item. The agent gets #7 and #8 with their states, and not #9.",
+    "words": "In the Project \"cogwork\", a Run works on the issue #7. A Run for the issue #8 ended as failed, and #8 still matches its Trigger. A Run for the issue #10 ended as not done with a retry time that is not reached. No Run worked on #9. An agent calls the Tool `work-items` for the Project and with no Work item. The agent gets #7, #8 and #10 with their states, and not #9.",
     "sources": [],
     "proof": "scenario",
     "feature": "IS-07",
-    "cites": ["TO-11"]
+    "cites": ["TO-11", "AS-5111", "WM-43"]
   },
   {
     "id": "IS-07.9",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread is in plan mode. Its agent calls the Tool `work-items` to read the issue #7. The agent gets the Work item, and no approval request shows in the thread.",
+    "words": "A thread on Claude Code is in plan mode. Its agent calls the Tool `work-items` to read the issue #7. The agent gets the Work item, and no approval request shows in the thread.",
     "sources": [],
     "proof": "scenario",
     "feature": "IS-07",
-    "cites": ["AM-04", "TO-23"]
+    "cites": ["AM-04", "TO-23", "MA-Q3"]
   },
   {
     "id": "IS-07.10",
@@ -369,7 +369,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An agent in Full access made no preview. The agent calls Start over for the issue #7 with the Tool `work-items`. The agent gets a Tool failure, and the pull request of the issue stays open.",
+    "words": "An agent in Full access made no preview. The agent calls Start over for the issue #7 with the Tool `work-items` and an ID that no preview has. The agent gets a Tool failure with a new preview, and the pull request of the issue stays open.",
     "sources": [],
     "proof": "scenario",
     "feature": "IS-07",

@@ -18,7 +18,7 @@
       },
       {
         "row": "SP-SC-124",
-        "reason": "Not IS-06: the row is about the team for a new issue, which IS-04 lists, and not about a link to a thread."
+        "reason": "Not IS-06 and not IS-07: the row is about the team for a new issue. IS-04 lists it, and the Tool `projects` gives the team to the agent (AS-5105)."
       },
       {
         "row": "SP-SC-47",
@@ -48,6 +48,23 @@
       {
         "row": "AS-5110",
         "reason": "Not IS-02: the row is about the row of a linked issue of IS-06, and names IS-02 only as Later."
+      },
+      {
+        "row": "SP-SC-90",
+        "reason": "Not IS-06: the row is about the disconnect of Linear, which IS-04 lists. A disconnect changes no link of a thread."
+      },
+      {
+        "row": "RD-621",
+        "reason": "Not IS-04: the file holds the sign-ins of Slack, Granola, Notion and Magic Patterns, and nothing of Linear. The row is for MS-07."
+      },
+      {
+        "row": "RD-903",
+        "reason": "Not IS-04: the route is for the page Connections, which does not have Linear (AS-7402). The row is for MS-07."
+      },
+      { "row": "NW-A1", "reason": "Not IS-07: the row has the same words as WM-55, which IS-07 lists." },
+      {
+        "row": "SL-29",
+        "reason": "Not IS-07: the row is about the end of a Run, which writes nothing by itself, and AU-05 lists it. TO-02, which IS-07 lists, gives the writes of the agent."
       }
     ],
     "toOthers": [
@@ -70,8 +87,6 @@
       { "row": "AS-5114", "feature": "AU-06" },
       { "row": "AS-5105", "feature": "AU-14" },
       { "row": "AS-5111", "feature": "AU-14" },
-      { "row": "AS-5109", "feature": "SC-09" },
-      { "row": "AS-5109", "feature": "SC-10" },
       { "row": "AS-5108", "feature": "SH-13" },
       { "row": "AS-5110", "feature": "SH-13" },
       { "row": "AS-5108", "feature": "ST-04" },

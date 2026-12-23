@@ -89,17 +89,6 @@
     "state": "open"
   },
   {
-    "id": "AS-5109",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-link`. For a Work item, the input has `thread` (optional: with no value, the thread of the agent), `workItem` (its URL, or its key in the Issue tracker of the Project of the thread: `#7`, `acme/example#7` or `ENG-42`), and `linked` (true or false, and true with no value). `linked: false` removes the link. The result has the Work item, its title, and if the link was there before the call. For a pull request, `thread` and `linked` are the same, and `pullRequest` takes the place of `workItem`. The links of a thread are in the result of `thread-read`. The other choice: one Tool for each act, as `link_issue`, `unlink_issue` and `list_thread_issues` of t3code.",
-    "reason": "TO-30: a Cogwork Tool that writes sets a state, and \"already so\" is a success. It has the form of the input of `thread-update` (AS-401).",
-    "sources": [],
-    "proof": "module-test",
-    "state": "open"
-  },
-  {
     "id": "AS-5110",
     "ticket": 1537,
     "kind": "assumption",
@@ -126,7 +115,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "DL-06 puts a preview before Start over, and no row says how the Tool `work-items` gives it, because an agent has no dialog. The spec assumes two calls. `startOver: \"preview\"` changes nothing, and it gives the list of each thing that Start over removes and an ID of that list. A second call with `startOver` and this ID does the act. When a thing of the list changed since the preview, or when no such preview exists, the second call removes nothing and gives a Tool failure with a new preview. The other choice: one call that starts the item over and returns the list of what it removed.",
+    "words": "DL-06 puts a preview before Start over, and no row says how the Tool `work-items` gives it, because an agent has no dialog. The spec assumes two calls. `startOver: \"preview\"` changes nothing, and it gives an ID and the list of each thing that Start over removes. The list also has the active Runs that Start over stops and, for each Repository, the commits that are not pushed, as the dialog of AS-7119 has them. A second call with `startOver` and this ID does the act. When a thing of the list changed since the preview, or when no such preview exists, the second call removes nothing and gives a Tool failure with a new preview. The other choice: one call that starts the item over and returns the list of what it removed.",
     "reason": "DL-06 names the rule \"Approval names what it approves\".",
     "sources": [],
     "proof": "scenario",

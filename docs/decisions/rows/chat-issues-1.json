@@ -32,7 +32,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "IS-03a",
-    "cites": ["PM-23"]
+    "cites": ["PM-23", "PM-20"]
   },
   {
     "id": "IS-03a.4",
@@ -142,7 +142,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "IS-04",
-    "cites": ["SP-SC-52", "SP-SC-53", "SP-SC-57", "SP-Q304"]
+    "cites": ["SP-SC-52", "SP-SC-53", "SP-SC-57", "SP-Q304", "SP-SC-108"]
   },
   {
     "id": "IS-04.6",
@@ -160,11 +160,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The details of the row \"Linear\" are open. A person clicks \"Create one\". `https://linear.app/settings/account/security` opens in the browser.",
+    "words": "The details of the row \"Linear\" are open. A person clicks \"Create one\". `https://linear.app/settings/account/security` opens in the browser of the system.",
     "sources": [],
     "proof": "scenario",
     "feature": "IS-04",
-    "cites": ["SP-SC-54"]
+    "cites": ["SP-SC-54", "SP-SC-99"]
   },
   {
     "id": "IS-04.8",
@@ -188,7 +188,7 @@
     ],
     "proof": "scenario",
     "feature": "IS-04",
-    "cites": ["SP-SC-45", "SP-SC-47", "SP-SC-55", "SP-SC-88"]
+    "cites": ["SP-SC-45", "SP-SC-47", "SP-SC-55", "SP-SC-88", "SP-SC-105"]
   },
   {
     "id": "IS-04.10",
@@ -331,7 +331,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "IS-04",
-    "cites": ["SP-SC-123"]
+    "cites": ["SP-SC-123", "AS-4904"]
   },
   {
     "id": "IS-04.23",

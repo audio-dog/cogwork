@@ -37,7 +37,10 @@
       "RD-1703",
       "RD-1708",
       "RD-312",
-      "RD-323"
+      "RD-323",
+      "CS-12",
+      "PM-20",
+      "RD-508"
     ]
   },
   {
@@ -159,7 +162,25 @@
       "RD-1739",
       "RD-1740",
       "RD-1817",
-      "RD-1835"
+      "RD-1835",
+      "RD-2116",
+      "MA-328",
+      "AS-7402",
+      "RD-622",
+      "RD-810",
+      "RD-104",
+      "RD-505",
+      "RD-543",
+      "RD-548",
+      "RD-549",
+      "RD-1502",
+      "RD-1410",
+      "RD-1426",
+      "SP-SC-108",
+      "SP-SC-99",
+      "SP-SC-100",
+      "SP-SC-105",
+      "AS-4904"
     ]
   },
   {
@@ -210,8 +231,7 @@
       "apps/server/src/mcp/toolkits/issues/handlers.ts",
       "apps/server/src/mcp/toolkits/issues/tools.ts",
       "packages/client-runtime/src/issueLinks.ts",
-      "packages/client-runtime/src/pullRequestLinkInput.ts",
-      "packages/provider-core/src/server/runtimeInstructions.ts"
+      "packages/client-runtime/src/pullRequestLinkInput.ts"
     ],
     "bears": [
       "CM-07",
@@ -228,8 +248,10 @@
       "TO-40",
       "TO-A8",
       "AS-5108",
-      "AS-5109",
-      "AS-5110"
+      "AS-5110",
+      "AS-4907",
+      "SS-43",
+      "AS-6502"
     ]
   },
   {
@@ -302,7 +324,13 @@
       "AS-5111",
       "AS-5112",
       "AS-5113",
-      "AS-5114"
+      "AS-5114",
+      "NW-50",
+      "RD-1639",
+      "AS-7010",
+      "AS-7119",
+      "MA-Q3",
+      "WM-43"
     ]
   },
   {

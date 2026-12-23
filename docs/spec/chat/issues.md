@@ -11,7 +11,7 @@ tool, and Cogwork has no page for an issue.
 
 ## GitHub Issues
 
-A Project with a Repository on GitHub gets its Work items from the issues of that Repository.
+This part is for a Project whose issues are on GitHub.
 
 <!-- decisions:features IS-03a -->
 <!-- decisions:end -->
