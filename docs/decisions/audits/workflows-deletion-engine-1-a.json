@@ -10,49 +10,81 @@
         "words": "The performance sensor stays with no change (DL-15, RD-1717, RD-1749), and its filer finds its earlier issues by a second hidden marker, `<!-- cogwork:selfperf fingerprint=... -->`, which it writes and reads through `github/markers.ts` (`wireCodec`). TO-32 and RD-1716 say that the agent mark is the one marker that stays. No assumption decides it. A builder who keeps only the agent mark removes the fingerprint, and the sensor no longer finds the issue that it filed. An assumption is needed: the marker of the performance sensor and the codec that reads it stay, and TO-32 is about the writes of the agent.",
         "source": "RD-1716",
         "verdict": "not-covered",
-        "rows": ["RD-1716", "TO-32", "RD-1717", "RD-1749", "DL-15"]
+        "rows": ["RD-1716", "TO-32", "RD-1717", "RD-1749", "DL-15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7502"]
+        }
       },
       {
         "words": "The kept filer creates an issue, adds labels and posts a comment on GitHub from engine code (`github/performance-issue-filer.ts`: `createIssue`, `addLabel`, `createPerformanceComment`). RD-1442 says \"No engine code writes to a tracker after the rework (TO-03)\". The two rows contradict, and no assumption names them. An assumption is needed: the writes of the performance sensor stay, and the sentence of RD-1442 is about the Workflow code.",
         "source": "RD-1442",
         "verdict": "not-covered",
-        "rows": ["RD-1442", "RD-1749", "RD-1717", "DL-15", "TO-03"]
+        "rows": ["RD-1442", "RD-1749", "RD-1717", "DL-15", "TO-03"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7503"]
+        }
       },
       {
         "words": "RD-1717 and RD-1749 are not in `toOthers`. The builder of AU-07a holds RD-1716 (\"The agent mark is the one marker that stays\") and gets it wrong without them: the performance filer reads its own marker through the same file. Hand the two rows to AU-07a.",
         "source": "RD-1717",
         "verdict": "not-covered",
-        "rows": ["RD-1717", "RD-1749", "RD-1716", "AU-07a"]
+        "rows": ["RD-1717", "RD-1749", "RD-1716", "AU-07a"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["RD-1717", "RD-1749", "AS-7502"]
+        }
       },
       {
         "words": "RD-1749 and RD-1717 are not in `toOthers` of AU-05. The builder of AU-05 holds RD-1442 (\"No engine code writes to a tracker after the rework\") and the client rows of the write calls, and can remove `createIssue`, `addLabel` or `createPerformanceComment`, which the kept filer calls. Hand the two rows to AU-05.",
         "source": "RD-1749",
         "verdict": "not-covered",
-        "rows": ["RD-1749", "RD-1717", "RD-1442", "RD-1708", "AU-05"]
+        "rows": ["RD-1749", "RD-1717", "RD-1442", "RD-1708", "AU-05"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["RD-1717", "RD-1749", "AS-7503"]
+        }
       },
       {
         "words": "AS-7501 asks the same question as AS-7020 of the area of AU-05 (does a Notion or Magic Patterns link in a Work item make its MCP server a required server), with the same choice. AU-05 lists AS-7020, and the line AU-05.303 cites it. The maintainer gets two assumptions for one question, and a reject of one leaves the other. Remove AS-7501 from the rows of the area, from its `rows` part and from `toOthers`, or mark it as replaced by AS-7020.",
         "source": "AS-7501",
         "verdict": "wrong",
-        "rows": ["AS-7501", "AS-7020", "AU-05.303", "RD-1441"]
+        "rows": ["AS-7501", "AS-7020", "AU-05.303", "RD-1441"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7020"]
+        }
       },
       {
         "words": "The prose of `deletion-engine.md` says \"Nothing on `main` imported these seven files.\" This is false for the three inner `index.ts` files: `daemon-engine.ts` imported `./github` and `./linear`, `provider-runner.ts` imported `./tools`, and the engine entry exported all three and `model-catalog`. DL-16 gives \"no production importer\" for four files only, and RD-1701 says \"Each importer names the file that has the symbol\". The finding SX-09 has the same wrong statement.",
         "source": "RD-1701",
         "verdict": "wrong",
-        "rows": ["RD-1617", "RD-1701", "RD-1726", "RD-1616", "DL-16", "SX-09"]
+        "rows": ["RD-1617", "RD-1701", "RD-1726", "RD-1616", "DL-16", "SX-09"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["RD-1616", "RD-1617", "RD-1701", "RD-1726"]
+        }
       },
       {
         "words": "The prose says \"these dependencies serve each module of the engine\". No row holds it, and the rows say the opposite: `@linear/sdk` serves 5 files of `linear/` (RD-1835), `proper-lockfile` serves `control-store-boot.ts` (RD-1834), `drizzle-orm` serves `control-store-schema.ts` (RD-1833).",
         "source": "RD-1835",
         "verdict": "wrong",
-        "rows": ["RD-1833", "RD-1834", "RD-1835"]
+        "rows": ["RD-1833", "RD-1834", "RD-1835"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["RD-1833", "RD-1834", "RD-1835"]
+        }
       },
       {
         "words": "The prose says \"The sensor watches the health of the daemon\". The sensor also takes samples of the renderer and of the main process (RD-925, RD-1014), and its verdict names the subsystem `daemon` or `renderer`. A builder who reads the sentence can drop the samples of the renderer.",
         "source": "RD-1750",
         "verdict": "wrong",
-        "rows": ["RD-1750", "RD-925", "RD-1014"]
+        "rows": ["RD-1750", "RD-925", "RD-1014"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["RD-1750", "RD-925", "RD-1014"]
+        }
       }
     ]
   }

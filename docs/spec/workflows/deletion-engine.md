@@ -4,11 +4,14 @@ This area has no feature. Its sources are the seven engine parts of the
 [rework deletion list](../rework-deletion-list.md): the files, the tables and the dependencies of
 `packages/engine`, each with a verdict. A row of the list belongs to the feature whose build takes the
 job of the old code, or removes its last user, so most rows are with a feature and not in this file.
-This file holds the rows that no feature needs, and one open question about a file that stays.
+This file holds the rows of the engine that no one feature owns, and two open questions about the performance
+sensor.
 
 ## The files that are gone
 
-Nothing on `main` imported these seven files. The change that built the structure checks removed them.
+The change that built the structure checks removed these seven files. Four of them had no production
+importer. The other three were the inner `index.ts` files of `github`, `linear` and `tools`. Production
+code imported those three, and its imports now name the file that has the symbol.
 
 <!-- decisions:rows RD-1240, RD-1241, RD-1616, RD-1617, RD-1701, RD-1726, RD-1803 -->
 <!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->
@@ -25,9 +28,12 @@ Nothing on `main` imported these seven files. The change that built the structur
 
 ## The performance sensor
 
-The sensor watches the health of the daemon, and no feature of the two specs shows it.
+The sensor watches the health of the daemon and of the renderer, and the app also samples the health of
+its main process for it. The rows of those samples are RD-925 and RD-1014, in the
+[deletion rows of the desktop app](../chat/deletion-desktop-2.md). No feature of the two specs shows the
+sensor. Its filer writes to GitHub and has a marker of its own, and the two assumptions are about that.
 
-<!-- decisions:rows RD-1717, RD-1748, RD-1749, RD-1750, RD-1751 -->
+<!-- decisions:rows RD-1717, RD-1748, RD-1749, RD-1750, RD-1751, AS-7502, AS-7503 -->
 <!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->
 <!-- prettier-ignore-start -->
 - **RD-1717** (decision, shared, proof: structure-check) `github/performance-issue-filer.ts` | 341 | Kept | `github` | DL-15 | The GitHub side of the performance issue filer. · Reason: `github` · Sources: [1](https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md)
@@ -35,6 +41,8 @@ The sensor watches the health of the daemon, and no feature of the two specs sho
 - **RD-1749** (decision, shared, proof: structure-check) `performance-issue-filer.ts` | 259 | Kept | `performance` | DL-15 | The filer contract. · Reason: `performance` · Sources: [1](https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md)
 - **RD-1750** (decision, shared, proof: structure-check) `performance-metrics.ts` | 165 | Kept | `performance` | DL-15 | The process health metrics. · Reason: `performance` · Sources: [1](https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md)
 - **RD-1751** (decision, shared, proof: structure-check) `performance-regression-sensor.ts` | 355 | Kept | `performance` | DL-15 | The regression sensor. · Reason: `performance` · Sources: [1](https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md)
+- **AS-7502** (assumption, open, AFK, proof: module-test) TO-32 and RD-1716 keep one marker in `github/markers.ts`, the agent mark. DL-15, RD-1717 and RD-1749 keep the performance sensor, and its filer finds the issue that it filed by a second hidden marker, `&lt;!-- cogwork:selfperf fingerprint=<the signal> -->`, which it writes and reads through that file. The spec assumes that the marker of the sensor stays, with the code of `github/markers.ts` that writes and reads it, and that TO-32 is about the comments of an agent. The other choice: the marker goes, and the filer finds its issue by the label `origin:selfperf` and the title. · Reason: DL-15 keeps the sensor and names no change to it. Without the marker, the filer does not find the open issue of a signal, and it files a second one. · Sources: [1](https://github.com/audio-dog/cogwork/blob/main/packages/engine/src/github/performance-issue-filer.ts) [2](https://github.com/audio-dog/cogwork/blob/main/packages/engine/src/performance-issue-filer.ts)
+- **AS-7503** (assumption, open, AFK, proof: module-test) RD-1442 says that no engine code writes to a tracker after the rework. DL-15, RD-1717 and RD-1749 keep the performance sensor, and its filer creates an issue, adds labels and posts a comment on GitHub from the engine. The spec assumes that these writes of the sensor stay, with the calls `createIssue`, `addLabel` and `createPerformanceComment` of the GitHub client, and that RD-1442 is about the code of Workflows. The other choice: the sensor writes only its evidence on the disk, and files no issue. · Reason: RD-1703 has the same sentence for the Workflow code of the engine only, and RD-1708 does not name these three calls in its list of the calls that go. · Sources: [1](https://github.com/audio-dog/cogwork/blob/main/packages/engine/src/github/performance-issue-filer.ts) [2](https://github.com/audio-dog/cogwork/blob/main/packages/engine/src/github/client-issues.ts)
 <!-- prettier-ignore-end -->
 <!-- decisions:end -->
 
@@ -54,7 +62,8 @@ These files serve the tests of many modules, and no feature is their only user.
 
 ## The package entry and the dependencies that stay
 
-The entry of the package and these dependencies serve each module of the engine.
+The entry of the package is what a host imports. Each row of a dependency names the files that use it, or
+their count.
 
 <!-- decisions:rows RD-1814, RD-1829, RD-1830, RD-1831, RD-1832, RD-1833, RD-1834, RD-1835 -->
 <!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->
@@ -67,16 +76,5 @@ The entry of the package and these dependencies serve each module of the engine.
 - **RD-1833** (decision, shared, proof: structure-check) `drizzle-orm` | `control-store-schema.ts` | Stays | SS-12 · Reason: The `dependencies` of `packages/engine/package.json` · Sources: [1](https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md)
 - **RD-1834** (decision, shared, proof: structure-check) `proper-lockfile` | `control-store-boot.ts`, 1 test | Stays | DF-01 (inferred) · Reason: The `dependencies` of `packages/engine/package.json` · Sources: [1](https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md)
 - **RD-1835** (decision, shared, proof: structure-check) `@linear/sdk` | 5 files of `linear/` | Stays | CS-11 · Reason: The `dependencies` of `packages/engine/package.json` · Sources: [1](https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md)
-<!-- prettier-ignore-end -->
-<!-- decisions:end -->
-
-## The links in the text of a Work item
-
-The row of `resource-references.ts` is with AU-05. It leaves the rule behind the file to this spec.
-
-<!-- decisions:rows AS-7501 -->
-<!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->
-<!-- prettier-ignore-start -->
-- **AS-7501** (assumption, open, AFK, proof: scenario) RD-1441 keeps `resource-references.ts` and leaves the rule of ADR 0032 to the Workflows spec: a link to Notion or to Magic Patterns in the text of a Work item makes the MCP server that reads that system a required server of the Run. WM-25 has only the servers that the Workflow author lists in `requires`. The spec assumes that the rule stays: Cogwork adds the server of each such link to the required servers of that one Run, and NW-06 applies to it. When the server is not ready, no Run starts, and the Work item waits with that cause. The other choice: a link requires nothing, only `requires` holds a Run back, and the agent reports a link that it cannot read. · Reason: RD-1441 gives the file the verdict Kept, and ADR 0032 is accepted. Without the rule, an author must list the server in `requires`, and then each Work item waits for it, also an item with no link. · Sources: [1](https://github.com/audio-dog/cogwork/blob/main/docs/adr/0032-resource-references-make-their-reader-a-required-need.md)
 <!-- prettier-ignore-end -->
 <!-- decisions:end -->
