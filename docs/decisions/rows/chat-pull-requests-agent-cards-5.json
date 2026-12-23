@@ -6,11 +6,12 @@
     "system": "chat",
     "words": "A Project with the Repository `acme/example` has no Issue tracker, and a reply in its thread has a link to issue #7 of `acme/example`. A person puts the pointer on the link. A card shows \"#7\" and the title of the issue.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L31"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L31",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L165"
     ],
     "proof": "scenario",
     "feature": "SC-20",
-    "cites": ["PM-22"]
+    "cites": []
   },
   {
     "id": "SC-20.12",
@@ -19,18 +20,19 @@
     "system": "chat",
     "words": "The Issue tracker of a Project with the Repository `acme/example` is Linear, and a reply in its thread has a link to issue #7 of `acme/example`. A person puts the pointer on the link. A card shows \"#7\" and the title of the issue.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L31"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L31",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L165"
     ],
     "proof": "scenario",
     "feature": "SC-20",
-    "cites": ["PM-22"]
+    "cites": []
   },
   {
     "id": "SC-20.13",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A reply has a link to a comment of \"mona\" on pull request #12 with the text \"This breaks the sign-in.\" A person puts the pointer on the link. The card shows \"#12\", \"mona\", \"commented\" and \"This breaks the sign-in.\", and it does not show the title of the pull request.",
+    "words": "A reply has a link to a comment on the open pull request #12 of `acme/example`. \"mona\" wrote the comment \"This breaks the sign-in.\" 2 hours before. A person puts the pointer on the link. The card shows \"acme/example\", \"#12\", \"Open\", \"mona\", \"commented\", \"2h ago\" and \"This breaks the sign-in.\", and it does not show the title of the pull request.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L204"
     ],
@@ -43,7 +45,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A reply has a link to a commit of pull request #12 with the message \"Repair the login test\". A person puts the pointer on the link. The card shows \"#12\", \"Repair the login test\" and the first 7 characters of the commit.",
+    "words": "A reply has a link to a commit of the open pull request #12 of `acme/example`. \"octocat\" made the commit with the message \"Repair the login test\" 2 hours before. A person puts the pointer on the link. The card shows \"acme/example\", \"#12\", \"Open\", \"Repair the login test\", the first 7 characters of the commit, \"octocat\" and \"2h ago\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L243"
     ],

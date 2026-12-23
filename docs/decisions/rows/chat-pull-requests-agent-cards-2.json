@@ -109,7 +109,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Project has the Repositories \"api\" and \"web\", each with a pull request #12, and the Repository picker shows \"web\". A person types \"#12\" in the text field of the dialog \"Checkout pull request\". The dialog shows the title of pull request #12 of \"web\".",
+    "words": "The Project folder is the Repository `api`, and the Project has the External folder `web`, which is a Repository. Each one has a pull request #12. A person types \"#12\" in the text field of the dialog \"Checkout pull request\". The dialog shows the title of pull request #12 of `api`.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-12",
@@ -120,8 +120,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Project has the Repositories \"api\" and \"web\", and the Repository picker shows \"web\". A person types the URL of a pull request of \"api\" in the text field of the dialog \"Checkout pull request\". The dialog shows the title of the pull request of \"api\".",
-    "sources": [],
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. A person opens the home screen with that Project. The row below the composer card has no branch picker.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.tsx#L924"
+    ],
     "proof": "scenario",
     "feature": "SC-12",
     "cites": ["AS-5004"]
@@ -131,11 +133,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Project has the Repositories \"api\" and \"web\", and the dialog \"Checkout pull request\" has a pull request of \"web\". A person clicks \"Worktree\". The new worktree folder has \"web\" on the branch of the pull request, and it has no folder \"api\".",
+    "words": "The Project folder is the Repository `api`, and the Project has the External folder `web`, which is a Repository. \"New worktree\" is selected on the home screen, and its control shows \"All repositories\". A person clicks \"Worktree\" in the dialog \"Checkout pull request\" for pull request #12 of `api`. The new worktree folder is a worktree of `api` on the branch of the pull request, and `web` has no new worktree.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-12",
-    "cites": ["AS-5004", "GC-11"]
+    "cites": ["AS-5004", "GC-02", "GC-11", "PM-28"]
   },
   {
     "id": "SC-13.1",

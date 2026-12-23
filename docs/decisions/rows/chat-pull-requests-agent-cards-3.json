@@ -183,7 +183,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has the linked pull request #12, and a check of the pull request fails on GitHub. A person looks at the details card. The row of the pull request shows the button \"Fix\".",
+    "words": "The open thread has the linked pull request #12, which is not a draft and has no conflict, and a check of the pull request fails on GitHub. A person looks at the details card. The row of the pull request shows the button \"Fix\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L387"

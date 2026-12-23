@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread in \"Full access\" has the linked pull request #12, which is open. The agent runs `gh pr merge 12 --squash --match-head-commit` with the head commit of the pull request, and the pull request merges on GitHub. The details card shows \"#12\" with \"Merged\".",
+    "words": "A thread in \"Full access\" has the linked pull request #12, which is open, and its agent ran the command `gh pr merge 12 --squash --match-head-commit` with the head commit of the pull request. The pull request merges on GitHub. The details card shows \"#12\" with \"Merged\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L42"
     ],
@@ -28,7 +28,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread in \"Supervised\" shows an approval request for the command `gh pr merge 12`. A person clicks \"Decline\". The fake GitHub has pull request #12 as open.",
+    "words": "A thread in \"Supervised\" shows an approval request for the command `gh pr merge 12`. A person clicks \"Decline\". The fake Harness gets the decline of the command.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-11b",
@@ -272,10 +272,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "GitHub has no pull request #99. A person types \"#99\" in the text field of the dialog \"Checkout pull request\". The dialog shows an error below the field, and \"Local\" and \"Worktree\" are disabled.",
+    "words": "GitHub has no pull request #99. A person types \"#99\" in the text field of the dialog \"Checkout pull request\". The dialog shows an error with \"Pull request not found. Check the PR number or URL and try again.\" below the field, and \"Local\" and \"Worktree\" are disabled.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L228",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L367"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L367",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/source-control-github/src/server/GitHubSourceControlProvider.ts#L389"
     ],
     "proof": "scenario",
     "feature": "SC-12",

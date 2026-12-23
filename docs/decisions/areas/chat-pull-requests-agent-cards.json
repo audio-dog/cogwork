@@ -37,6 +37,10 @@
       {
         "row": "SP-SC-120",
         "reason": "Not SC-15: the row is about the text that a Harness writes for a commit or a pull request, which is SC-02 and GI-05."
+      },
+      {
+        "row": "LP-139",
+        "reason": "Not SC-18a: the row is an old layout of the details card, LP-293 replaced it, and SC-18a lists LP-293."
       }
     ],
     "toOthers": [
