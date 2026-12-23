@@ -1,0 +1,327 @@
+[
+  {
+    "id": "AU-13.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Settings file of the machine has the value 7 for the daily budget of Runs. A person runs `cogwork status`. The line of the scheduler shows a budget of 0 of 7.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["MA-Q17", "WM-28", "WM-50", "RD-142"]
+  },
+  {
+    "id": "AU-13.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork scheduling pause`. The command prints \"scheduling: paused\". An issue then gets the label of a Workflow that is on, the clock moves to the next poll, and the thread list has no thread for a Run of the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["RD-138"]
+  },
+  {
+    "id": "AU-13.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The scheduling is paused, and an issue matches a Workflow that is on. A person runs `cogwork scheduling resume`. The command prints \"scheduling: running\", and the thread list shows a thread for the Run of the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["RD-138"]
+  },
+  {
+    "id": "AU-13.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "Claude has two Harness accounts, and one is not signed in. A person runs `cogwork harness list`. The command prints one line for each Harness account with its state, and `cogwork harness --help` lists no `enable` and no `disable`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["RD-113", "RD-507"]
+  },
+  {
+    "id": "AU-13.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The folder `~/sites/docs` is not a Project. A person runs `cogwork project add ~/sites/docs`. The command asks nothing and prints \"Added project <project> (docs) at <the full path of the folder>.\" The Projects menu of the thread list shows \"docs\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L573",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-05", "PM-06", "PM-01", "AS-7210"]
+  },
+  {
+    "id": "AU-13.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A folder has no Git history. A person runs `cogwork project add` with the folder. The Projects menu of the thread list shows the new Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-05", "FS-D1"]
+  },
+  {
+    "id": "AU-13.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project of `~/sites/docs` exists. A person runs `cogwork project add ~/sites/docs`. The command ends with exit code 1 and prints \"An active project already exists for '<the full path of the folder>'.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L158"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-05"]
+  },
+  {
+    "id": "AU-13.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A thread has a worktree folder that Cogwork made. A person runs `cogwork project add` with that folder. The command ends with exit code 1, and the Projects menu has no new Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-05"]
+  },
+  {
+    "id": "AU-13.18",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project of `~/sites` exists. A person runs `cogwork project add ~/sites/cogwork`. The Projects menu shows the two Projects.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-07"]
+  },
+  {
+    "id": "AU-13.19",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person archived the Project of `~/sites/docs`. A person runs `cogwork project add ~/sites/docs`. The command prints \"Unarchived project <project> (docs) at <the full path of the folder>.\", and the Projects menu shows \"docs\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L541"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": []
+  },
+  {
+    "id": "AU-13.20",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork project add ~/sites/docs --title Handbook`. The Projects menu shows \"Handbook\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L466"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": []
+  },
+  {
+    "id": "AU-13.21",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Repository `~/work/api` is outside `~/sites/docs`. A person runs `cogwork project add ~/sites/docs --track ~/work/api`. The command prints \"It also covers 1 other folder.\", and the page Projects of Settings shows `~/work/api` in the section \"Repositories\" of the Project.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L467",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L575"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-19"]
+  },
+  {
+    "id": "AU-13.22",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Repository `~/sites/docs/api` is inside `~/sites/docs`. A person runs `cogwork project add ~/sites/docs --track ~/sites/docs/api`. The section \"Repositories\" of the Project shows `api` one time, as a Repository of the Project folder and not as an External folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-19"]
+  },
+  {
+    "id": "AU-13.23",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork project add \"\"`. The command ends with exit code 1 and prints \"Project path cannot be empty.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L203"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": []
+  },
+  {
+    "id": "AU-13.24",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork project rename <project> Handbook` for the Project \"docs\". The command prints \"Renamed project <project> to Handbook.\", the Projects menu shows \"Handbook\", and the folder on the disk keeps its name.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L672"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-11", "AS-7210"]
+  },
+  {
+    "id": "AU-13.25",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork project rename ~/sites/docs Handbook`, with the folder in place of the ID. The Projects menu shows \"Handbook\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L640"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["AS-7210"]
+  },
+  {
+    "id": "AU-13.26",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project has the name \"docs\". A person runs `cogwork project rename <project> docs`. The command prints \"Project <project> is already named docs.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L663"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": []
+  },
+  {
+    "id": "AU-13.27",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork project rename <project> \" \"`. The command ends with exit code 1 and prints \"Project title cannot be empty.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L105"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": []
+  },
+  {
+    "id": "AU-13.28",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No Project has the ID or the folder \"missing\". A person runs `cogwork project remove missing`. The command ends with exit code 1 and prints \"No active project found for 'missing'.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L132"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": []
+  },
+  {
+    "id": "AU-13.29",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"docs\" has a thread. A person runs `cogwork project remove <project>`. The command ends with exit code 1 and prints \"Project <project> (docs) is not empty. Pass --force to remove it and its threads.\" The Projects menu still shows \"docs\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L194"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-12", "AS-7210"]
+  },
+  {
+    "id": "AU-13.30",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"docs\" has a thread. A person runs `cogwork project remove <project> --force`. The command prints \"Removed project <project> (docs).\", the Projects menu has no \"docs\", and the thread list has no thread of the Project.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L631"
+    ],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-12", "AS-7210"]
+  },
+  {
+    "id": "AU-13.31",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork project remove <project> --force`. Each file of the Project folder is still on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-12"]
+  },
+  {
+    "id": "AU-13.32",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"docs\" has no thread. A person runs `cogwork project remove <project>`. The Projects menu has no \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["AS-7210", "PM-12"]
+  },
+  {
+    "id": "AU-13.33",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" lists the Projects \"docs\" and \"cogwork\". A person runs `cogwork project remove` for \"docs\". The view \"Text\" of the Workflow lists only \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-A2", "PM-12"]
+  },
+  {
+    "id": "AU-13.34",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person moved the folder of the Project \"docs\" to `~/work/docs`, and the app shows the problem of the missing folder. A person runs `cogwork project re-bind <project> ~/work/docs`. The app does not show the problem, the threads of the Project stay, and `cogwork status` shows the same ID with the new folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["PM-09", "AS-7210", "RD-150"]
+  },
+  {
+    "id": "AU-13.35",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork project --help`. The help lists only `add`, `rename`, `re-bind` and `remove`, so no command turns on a worktree command of a Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["SP-PR-219", "PF-12", "AS-7210"]
+  },
+  {
+    "id": "AU-13.36",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"cogwork\" has a thread with a worktree folder. A person runs `cogwork worktree list --project <project>`. The command prints one line with the branch and the path of the worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-13",
+    "cites": ["RD-151", "PM-39"]
+  }
+]

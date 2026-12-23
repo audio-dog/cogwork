@@ -1,0 +1,154 @@
+[
+  {
+    "id": "AS-7201",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-70 gives the CLI the commands of the Tools `workflows` and `runs`, with export and import, and it leaves the exact input to the spec. RD-101, RD-137, RD-140, RD-147 and RD-149 keep commands of `main`. The spec assumes these commands. `cogwork workflow` has `list`, `get <workflow>`, `create <file>`, `replace <workflow> <file> --revision <number>`, `switch <workflow> on|off`, `delete <workflow>`, `export <workflow>`, `import <file>`, `validate <file>`, `templates`, `create-template <template>` and `catalog`. `cogwork runs` lists the Runs, `cogwork runs start <workflow>` starts one, and `cogwork runs show <run>` reads one. `cogwork cancel <run>` stops one. `cogwork watch` and `cogwork start-over` stay. `<workflow>` is the name of the Workflow, as in the Tool (AS-2911). `<file>` is a path, or `-` for the standard input. A Work item is `--project <project> --item <reference>`, for example `--item \"#13\"`. Each command that lists or reads has `--json`. The other choice: the commands about a Run are below `cogwork workflow`, as in t3code.",
+    "reason": "The deletion list keeps the names of `main`, and the name of the Workflow is the key of the Tool. t3code gives `-` for the standard input and `--json` to its thread commands (CD-07).",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/workflow.ts#L504",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L924"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7202",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "t3code has `workflow resume`, `questions`, `signal`, `withdraw`, `hooks` and `store`, and the flags `--key` and `--input` of `workflow start`. WM-70 lists the commands of Cogwork and has none of them, and a Workflow is one agent with no step (WM-01). The spec assumes that the CLI has none of the six commands and none of the two flags. A person answers the question of a Run with `cogwork thread send`, because the question is in the thread of the Run. \"Try again\" of a Park (WM-46) is only in the window. A webhook is Later (AU-07b), and Cogwork has no store that Workflows share. The other choice: `cogwork runs try-again <run>` and `cogwork runs questions`.",
+    "reason": "WM-70 is the row of the maintainer for the commands, and a row wins over t3code (CD-06).",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/workflow.ts#L216",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/workflow.ts#L375",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/workflow.ts#L499"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7203",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-112 and WE-115 show warnings with choices on the review page of an import, and the CLI has no such page. The spec assumes that `cogwork workflow import` asks nothing. When a Workflow with the name exists, the command makes no Workflow, ends with exit code 1, and prints \"A Workflow with the name {name} exists. Pass --name <new name> to import a copy, or --replace to replace it.\" With `--replace`, it makes a new revision, and the Workflow stays on or off as it was. For a Project that this machine does not have, it prints the warning of WE-115 and imports the Workflow. Each imported Workflow with a new name is off. The other choice: the command asks the person in the terminal.",
+    "reason": "The choices are those of the review page. A script cannot answer a question. AS-2916 keeps the on or off state for a new text.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528"],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7204",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The CLI prints the status of a Run and of a thread. WR-Q2 gives one table of words with two lengths for the window, and no row names the CLI. The spec assumes that `cogwork runs`, `cogwork runs show`, `cogwork thread list` and `cogwork thread show` print the short word of that table, for example \"Working\", \"Approval\", \"Input\", \"Plan\", \"Queued\", \"Not done\", \"Failed\", \"Stopped\" and \"Done\". A chat thread for which no word applies shows \"Idle\". The other choice: the words of t3code, for example \"needs input\" and \"running\".",
+    "reason": "WR-Q2 asks for one table of words, and one function gives the status (MA-323). The words of t3code are the status of its own runs, which Cogwork does not have (WM-41).",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L998"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7205",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-01 says that an agent can start threads with a script that uses the CLI, CM-11 has a person, a Trigger or an agent as the sender of a message, and CM-12 makes the thread that an agent starts a child. No row says who the sender is for the CLI. The spec assumes that each message of the CLI has a person as its sender, also when a command of an agent runs the CLI. The thread that `cogwork thread start` makes has no parent, it is a row of the thread list, and it is not a thread of the Run in which the command ran. A script uses `--wait` when the agent needs the result. The other choice: the command of an agent gives the ID of its thread to the CLI, and the new thread is a child of that thread.",
+    "reason": "t3code does the same: its CLI signs in as the owner of the machine, and the new thread has no parent. A Harness gets no variable of the instance (DA-08), so the CLI cannot know the thread. The Tool `thread-start` is the way for a child.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L252"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7206",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The thread commands of t3code have the flags `--provider` and `--model`, and their JSON has the key `runId`. In Cogwork, a Model selection is the account, the model and the model options (HA-03), and a Run is not a turn (CM-10). The spec assumes the flags `--account <Harness account>`, `--model <model>` and `--option <id>=<value>`, and the key `turnId` in place of `runId`. The other choice: the names of t3code.",
+    "reason": "The Workflow document already has the field `account` (WM-20), and \"provider\" is not a term of Cogwork for a Harness account.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1022"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7207",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "In t3code, `t3` starts a server and opens the web app, and `t3 serve` starts the server with no browser. Cogwork has no web app, and CS-06 keeps `cogwork daemon` as the daemon host. The spec assumes that `cogwork daemon` is the command for `t3 serve`, that Cogwork has no command `serve` and no command `start`, and that `cogwork` with no command prints the help and starts nothing. `cogwork app` opens the desktop app window on a Project. The other choice: `cogwork` with no command opens the desktop app.",
+    "reason": "The deletion list keeps the command `daemon` (RD-107). The hosted web app is Out (RM-09).",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/server.ts#L74",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/server.ts#L83"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7208",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The feature AU-13 is In, and its text has `t3 update`. That command replaces the `t3` program and its background service. In Cogwork the command `cogwork` is a link to a part of the desktop app (SP-AB-8), and the update of the desktop app is Later (ST-14b). The spec assumes that the CLI has no command `update` now, and that the command comes with ST-14b. The other choice: `cogwork update` updates the desktop app before ST-14b is built.",
+    "reason": "The command has nothing of its own to update. The Harness CLIs have their own update in the window (PS-07).",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/update.ts#L363"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7209",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "`t3 doctor` inspects one database and the Settings file of t3code. Cogwork has two databases of records, `control.db` and `threads.db`, and SET-24 keeps the last good values when a Settings file does not parse. The spec assumes that `cogwork doctor` inspects the two databases and each Settings file of the machine and of the Projects, and the keybindings file. It prints one line for each database: \"{file}: {size}, {size} reclaimable.\" For each file that does not parse, it prints \"Settings file rejected: {path}\", the line of the error, and \"Cogwork keeps the last values that it read, and it does not write to this file until you repair it.\" With nothing to do, it prints \"Nothing to repair.\" It has no part about a database from before 0.1.0. The other choice: only the two databases.",
+    "reason": "The form and the words are those of t3code (CD-08), changed where Cogwork does a different thing.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/doctor.ts#L63",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/doctor.ts#L75",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/doctor.ts#L125"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7210",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "RD-150 says that the four commands of the group `workspace` change with the group `project`, and it does not give the new form. The spec assumes `cogwork project add <folder>`, `rename <project> <name>`, `re-bind <project> <folder>` and `remove <project>`. `<project>` is the ID or the folder of the Project. Cogwork has no JSON file as the input of these commands. PM-12 asks for a confirmation before a remove: a Project that has a thread needs the flag `--force`, and the flag is the confirmation. A Project with no thread goes with no flag. The other choice: the command asks \"Remove?\" in the terminal.",
+    "reason": "The names `add`, `rename` and `remove`, and the flag `--force`, are those of t3code (CD-07). `re-bind` is the name on `main`, and PM-09 needs it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L461",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L583",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L637"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7211",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "A database with much free space, and a repair of it, are states that a Scenario cannot make. The spec assumes a test of the module for the repair of `cogwork doctor`. A repair is recommended from the free space of t3code. The command shows \"Reclaim database space\" with \"(recommended)\", and it does the repair only with `--fix` or after a choice in the terminal. `--dry-run` changes nothing and prints \"Dry run: nothing changed.\" With no terminal and no `--fix`, it prints \"Run in a terminal to choose repairs, or pass --fix for the recommended ones.\" It refuses the repair while a daemon uses the Data folder, with \"Stop Cogwork before repairing the database.\" The other choice: the daemon does the repair while it runs.",
+    "reason": "The repair needs the whole file, and TM-05 limits each vacuum call of the daemon.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/doctor.ts#L99",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/doctor.ts#L134",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/doctor.ts#L140",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/persistence/DatabaseMaintenance.ts#L43"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  }
+]
