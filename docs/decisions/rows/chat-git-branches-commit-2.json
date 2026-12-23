@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-10",
-    "cites": ["PF-11", "GC-06", "SP-PR-221"]
+    "cites": ["PF-11", "GC-06", "SP-PR-221", "GC-30"]
   },
   {
     "id": "GI-10.35",
@@ -19,7 +19,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-10",
-    "cites": ["SP-PR-157"]
+    "cites": ["SP-PR-157", "GC-16", "SP-WT-92"]
   },
   {
     "id": "GI-10.36",
@@ -30,7 +30,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-10",
-    "cites": ["PF-11", "GC-06"]
+    "cites": ["PF-11", "GC-06", "GC-16", "SP-WT-92"]
   },
   {
     "id": "GI-10.37",
@@ -41,28 +41,29 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-10",
-    "cites": ["PF-13", "SP-PR-269"]
+    "cites": ["PF-13", "SP-PR-269", "GC-20"]
   },
   {
     "id": "GI-10.38",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The row \"Create command\" shows \"Needs approval\", and a thread is in the Permission mode \"Full access\". The agent calls the Tool `settings` to approve the command. The call gives a failure, and the row still shows \"Needs approval\".",
+    "words": "The row \"Create command\" shows \"Needs approval\", and a thread is in the Permission mode \"Full access\". The agent calls the Tool `settings` with the action `set`, the key that the create command has in the Project file, and the text of the command. The Tool call gives a failure, and the row still shows \"Needs approval\".",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-10",
-    "cites": ["SP-PR-219", "AM-07", "PF-12", "PF-13"]
+    "cites": ["SP-PR-219", "AM-07", "PF-12", "PF-13", "AS-3250", "MA-1136"]
   },
   {
     "id": "GI-11.1",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. A person selects \"New worktree\" on the home screen. The row below the composer shows the control \"All repositories\".",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. A person selects \"New worktree\" on the home screen. The row below the composer shows the control \"All repositories\", with the accessible name \"Repositories in the new worktree: All repositories\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadRepositories.ts#L714-L715",
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L104"
     ],
     "proof": "scenario",
     "feature": "GI-11",

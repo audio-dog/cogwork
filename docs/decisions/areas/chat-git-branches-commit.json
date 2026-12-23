@@ -23,6 +23,42 @@
       {
         "row": "SP-PR-154",
         "reason": "It is a control of the prototype only (\"Not part of the product\"): the prompt that it opens is SP-PR-173, which GI-10 lists."
+      },
+      {
+        "row": "SP-PR-263",
+        "reason": "Not GI-10: PJ-09 has it, and its line PJ-09.29 states that the page has no section \"Worktree layout\". PF-01 and SP-PR-152 in GI-10 give the same rule."
+      },
+      {
+        "row": "SP-PR-268",
+        "reason": "Not GI-10: it is about the keys that the Project file cannot hold, which PJ-09 shows. PF-05 in GI-10 says that the file holds the two worktree commands."
+      },
+      {
+        "row": "SP-PR-270",
+        "reason": "Not GI-10: it needs a Work item that waits, so AU-06 has it with its lines (AU-06.118 to AU-06.120). PF-15 in GI-10 gives the rule for the command."
+      },
+      {
+        "row": "SP-PR-232",
+        "reason": "Not GI-11: it is about the switch in Settings, which PJ-05 has. PM-20 and PF-08 in GI-11 give the effect of the ignore."
+      },
+      {
+        "row": "SP-Q224",
+        "reason": "Not GI-11: it is about the label of the switch \"Ignore\" in Settings, which PJ-05 has."
+      },
+      {
+        "row": "SP-Q225",
+        "reason": "Not GI-11: it is about the place where Settings stores the switch \"Ignore\", which PJ-05 has. PF-08 in GI-11 says which value has priority."
+      },
+      {
+        "row": "SP-SC-94",
+        "reason": "Not GI-18: MO-11a has it, with the line for a commit with an empty message (MO-11a.13). SP-SC-120 in GI-18 says when the writing settings apply."
+      },
+      {
+        "row": "AS-5706",
+        "reason": "Not GI-12: AS-4703 decides the message after `thread-move`, and it has the lower number. AS-5706 is for the other messages of Cogwork, in TL-9."
+      },
+      {
+        "row": "AS-7103",
+        "reason": "Not GI-10: it is about the entry in \"Needs you\" and its words, which AU-06 has."
       }
     ],
     "toOthers": [

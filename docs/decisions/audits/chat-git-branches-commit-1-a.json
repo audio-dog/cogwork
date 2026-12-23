@@ -11,55 +11,91 @@
         "words": "SP-PR-161: the button \"Approve\" has the aria label \"Approve the create command\" on the create row and \"Approve the remove command\" on the remove row. No line has the two names, and a picture compare does not show an accessible name.",
         "source": "SP-PR-161",
         "verdict": "in-part",
-        "rows": ["GI-10.4", "GI-10.5"]
+        "rows": ["GI-10.4", "GI-10.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-10.39"]
+        }
       },
       {
         "words": "SP-PR-162: the button \"Revoke\" has the aria label \"Revoke approval of the create command\" or \"Revoke approval of the remove command\". No line has the two names.",
         "source": "SP-PR-162",
         "verdict": "in-part",
-        "rows": ["GI-10.5", "GI-10.6"]
+        "rows": ["GI-10.5", "GI-10.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-10.40"]
+        }
       },
       {
         "words": "SP-PR-179: Escape does the same as \"Cancel\". GI-10.26 says only that the dialog closes and the command stays \"Needs approval\". It does not say that no thread starts and that the composer keeps the message.",
         "source": "SP-PR-179",
         "verdict": "in-part",
-        "rows": ["GI-10.26"]
+        "rows": ["GI-10.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-10.41", "GI-10.26"]
+        }
       },
       {
         "words": "SP-PR-267: after a pull changes the Project file, the section \"Worktree layout\" shows or hides on the open page with no notice and no restart. GI-10.3 states only the page of a Project that declared no command from the start; GI-10.8 states only a changed text.",
         "source": "SP-PR-267",
         "verdict": "in-part",
-        "rows": ["GI-10.3", "GI-10.8"]
+        "rows": ["GI-10.3", "GI-10.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-10.42", "GI-10.43"]
+        }
       },
       {
         "words": "SP-PR-7: \"Remove command\" is a search target of Settings, like \"Create command\". GI-10.17 has only \"Create command\".",
         "source": "SP-PR-7",
         "verdict": "in-part",
-        "rows": ["GI-10.17"]
+        "rows": ["GI-10.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-10.44"]
+        }
       },
       {
         "words": "GC-16 (and SP-WT-92) is not in the bears of GI-10. GI-10.35 and GI-10.36 need it: after cleanup removed a folder, the next turn makes it again from the local branch, and this runs the create command again or shows the card of GC-06.",
         "source": "GC-16",
         "verdict": "not-covered",
-        "rows": ["GI-10.35", "GI-10.36", "SP-WT-92"]
+        "rows": ["GI-10.35", "GI-10.36", "SP-WT-92"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-10.35", "GI-10.36"]
+        }
       },
       {
         "words": "GC-30 is not in the bears of GI-10. GI-10.33 and GI-10.34 need it: the delete of the last thread of a worktree folder asks \"Delete the worktree too?\", or the setting \"Delete worktree folders with deleted threads\" removes a safe folder with no prompt. Both paths run an approved remove command.",
         "source": "GC-30",
         "verdict": "not-covered",
-        "rows": ["GI-10.33", "GI-10.34"]
+        "rows": ["GI-10.33", "GI-10.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-10.33", "GI-10.34", "GI-10.45"]
+        }
       },
       {
         "words": "GC-20 is not in the bears of GI-10. GI-10.37 needs it: the input of thread-start can ask for a new worktree folder that starts from the commit of the parent, so this path also uses the create command.",
         "source": "GC-20",
         "verdict": "not-covered",
-        "rows": ["GI-10.37"]
+        "rows": ["GI-10.37"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-10.37"]
+        }
       },
       {
         "words": "GI-10.38: the agent calls the Tool `settings` \"to approve the command\" and the line gives no input. TO-11 gives the Tool find, set and reset of settings, and an approval is not a setting (PF-12), so a Scenario cannot make the call. The line needs an exact input (for example a set of the Project-file key `worktree.layout.create` of MA-1136) or a different proof.",
         "source": "PF-12",
         "verdict": "wrong",
-        "rows": ["GI-10.38"]
+        "rows": ["GI-10.38"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-10.38"]
+        }
       }
     ]
   },
@@ -75,49 +111,81 @@
         "words": "PM-20: an ignored Repository is in no picker. The menu \"Other repositories...\" of the details card is a picker, and no line shows that an ignored Repository is not in it. GI-11.25 cites PM-20 and has no ignored Repository in its start.",
         "source": "PM-20",
         "verdict": "in-part",
-        "rows": ["GI-11.25"]
+        "rows": ["GI-11.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-11.34"]
+        }
       },
       {
         "words": "Task 4 (no prototype): the control below the composer has the accessible name \"Repositories in the new worktree: {label}\", for example \"Repositories in the new worktree: All repositories\" (WorktreeRepositoriesControl.tsx, aria-label of the trigger). No line has it.",
         "source": "GI-11",
         "verdict": "not-covered",
-        "rows": ["GI-11.1"]
+        "rows": ["GI-11.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-11.1"]
+        }
       },
       {
         "words": "Task 4: the field \"Filter repositories\" shows only with more than 8 Repositories to choose (FILTER_ABOVE_CHOICES). No line says that a menu with 8 or fewer has no field.",
         "source": "GI-11",
         "verdict": "not-covered",
-        "rows": ["GI-11.3", "GI-11.10"]
+        "rows": ["GI-11.3", "GI-11.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-11.35"]
+        }
       },
       {
         "words": "Task 4: the control does not show when no Repository of the Project can get a worktree (each one ignored or with no commit), also when the Project folder holds Repositories. GI-11.24 states only a Project with no Repository.",
         "source": "GI-11",
         "verdict": "not-covered",
-        "rows": ["GI-11.12", "GI-11.13", "GI-11.24"]
+        "rows": ["GI-11.12", "GI-11.13", "GI-11.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-11.36"]
+        }
       },
       {
         "words": "Task 4: the control shows only for a new thread. After the first message, the row below the composer has no control for the Repositories (BranchToolbar.tsx, offersRepositoryChoice). No line has this state.",
         "source": "GI-11",
         "verdict": "not-covered",
-        "rows": ["GI-11.1"]
+        "rows": ["GI-11.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-11.37"]
+        }
       },
       {
         "words": "Task 4: the field \"Base branch\" and its status line show only when the Project folder is not a Repository (offersBaseBranch). No line says that the menu of a Project folder that is a Repository with child Repositories has no such field.",
         "source": "GI-11",
         "verdict": "not-covered",
-        "rows": ["GI-11.16"]
+        "rows": ["GI-11.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-11.38"]
+        }
       },
       {
         "words": "Task 4: when \"Other repositories...\" cannot add a Repository, an error toast shows the title \"Could not add {name}\" with the error as its text, and the Repository is not added (ThreadRepositorySections.tsx). No line has it.",
         "source": "GI-11",
         "verdict": "not-covered",
-        "rows": ["GI-11.26"]
+        "rows": ["GI-11.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-11.39"]
+        }
       },
       {
         "words": "Task 4: the base branch that a person types in \"Base branch\" is kept for the Project, like the chosen Repositories (worktreeRepositoryChoiceStore.ts). GI-11.19 states only the Repositories.",
         "source": "GI-11",
         "verdict": "not-covered",
-        "rows": ["GI-11.17", "GI-11.19"]
+        "rows": ["GI-11.17", "GI-11.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-11.40"]
+        }
       }
     ]
   },
@@ -133,25 +201,41 @@
         "words": "GC-02 is not in the bears of GI-12. thread-move in a Project with Repositories makes one worktree for each selected Repository, each on the branch of the call. No GI-12 line or row in bears gives this.",
         "source": "GC-02",
         "verdict": "not-covered",
-        "rows": ["GI-12.1", "GI-12.2"]
+        "rows": ["GI-12.1", "GI-12.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-12.16"]
+        }
       },
       {
         "words": "GC-11 is not in the bears of GI-12. The agent that builds thread-move needs the layout: in a Project folder that is not a Repository, each selected Repository has its worktree at its relative path, the other files are links, and an unselected Repository is not there.",
         "source": "GC-11",
         "verdict": "not-covered",
-        "rows": ["GI-12.2"]
+        "rows": ["GI-12.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-12.16"]
+        }
       },
       {
         "words": "AS-4703 says that the input of thread-move has the name of the branch and an optional continuation. CD-07 decides the input: t3code also has `baseRef` (default: the checked-out branch), `startFromOrigin` (default: the server setting) and `runSetupScript` (default true) in packages/contracts/src/worktreeMcp.ts. A builder with this assumption drops the three. The assumption needs to speak only of the message.",
         "source": "AS-4703",
         "verdict": "wrong",
-        "rows": ["AS-4703"]
+        "rows": ["AS-4703"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4703"]
+        }
       },
       {
         "words": "GI-12.4 (with AS-4703) says that the timeline shows the message after thread-move as a message that the agent sent. AS-5706 says that the message after thread-move (GC-21) has the sender Cogwork and shows \"Sent by Cogwork\". The two cannot both be true. GI-12.5 (the default text) has the same open sender. The link file places AS-5706; this item is about the contradiction of the line and of AS-4703 with it.",
         "source": "AS-4703",
         "verdict": "wrong",
-        "rows": ["GI-12.4", "GI-12.5", "AS-4703", "AS-5706"]
+        "rows": ["GI-12.4", "GI-12.5", "AS-4703", "AS-5706"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-4703 and AS-5706 decide the sender of the message after `thread-move` in different ways, and the assumption with the lower number stays: AS-4703. It also agrees with t3code, which records this message with `createdBy: \"agent\"` and `creationSource: \"mcp\"`, and shows \"Sent by T3 Code\" only for the source `server`. AS-5706 needs the correction, and the file for the other areas names it."
+        }
       }
     ]
   },
@@ -167,31 +251,51 @@
         "words": "SP-SC-4: the switch has the aria label \"Default automatic pull\". No line has it, and a picture compare does not show it.",
         "source": "SP-SC-4",
         "verdict": "not-covered",
-        "rows": ["GI-13.1"]
+        "rows": ["GI-13.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-13.1"]
+        }
       },
       {
         "words": "SP-SC-4: the settings search finds the row \"Automatically pull\" by the hidden words \"automatic pull default branch current fetch update checkout\". No line searches for the row.",
         "source": "SP-SC-4",
         "verdict": "not-covered",
-        "rows": ["GI-13.1"]
+        "rows": ["GI-13.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-13.13"]
+        }
       },
       {
         "words": "SP-SC-4: for a Project with no value of its own, the switch shows the value that applies. No line turns the switch on for the machine and reads it on for a Project with no own value (GI-13.3 sets the Project to off; GI-13.10 sets the Project on).",
         "source": "SP-SC-4",
         "verdict": "in-part",
-        "rows": ["GI-13.3", "GI-13.10"]
+        "rows": ["GI-13.3", "GI-13.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-13.14"]
+        }
       },
       {
         "words": "SP-SC-11: the reset button has the tooltip \"Reset to default\" at \"All projects\" and \"Reset to inherited value\" for a Project. No line has a tooltip, and a picture does not show one.",
         "source": "SP-SC-11",
         "verdict": "in-part",
-        "rows": ["GI-13.2", "GI-13.3"]
+        "rows": ["GI-13.2", "GI-13.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-13.15", "GI-13.16"]
+        }
       },
       {
         "words": "SP-SC-11: a Project with its own value shows the reset button (aria label \"Reset Automatically pull to default\"). GI-13.3 sets a Project value and does not say that the row shows the reset button; GI-13.2 has only \"All projects\".",
         "source": "SP-SC-11",
         "verdict": "in-part",
-        "rows": ["GI-13.3"]
+        "rows": ["GI-13.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-13.3"]
+        }
       }
     ]
   },
