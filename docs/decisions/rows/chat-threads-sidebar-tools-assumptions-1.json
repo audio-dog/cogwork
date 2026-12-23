@@ -48,7 +48,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "The catalogs of the Settings prototype have a table \"The build must also make\", and some of its rows say a different thing than a row of the prototype: SP-AP-172 and SP-AP-75 (random sample threads), SP-TH-96 and SP-TH-47 (the clock of the previews), SP-TH-131 and SP-TH-127 (the snooze editor is read-only when the file does not parse, with a tooltip), SP-AP-182 and the prototype (the button \"Customize\" is then read-only). The row of the table \"The build must also make\" wins. The other choice: the row of the prototype wins.",
+    "words": "The catalogs of the Settings prototype have a table \"The build must also make\", and some of its rows say a different thing than a row of the prototype: SP-AP-172 and SP-AP-75 (random sample threads), SP-TH-96 and SP-TH-47 (the clock of the previews), SP-TH-131 and SP-TH-127 (the snooze editor is read-only when the file does not parse, with a tooltip and with no reset button: SP-FR-116, SP-FR-112), SP-AP-182 and the prototype (the button \"Customize\" is then read-only). The row of the table \"The build must also make\" wins. The other choice: the row of the prototype wins.",
     "reason": "Each of these rows corrects a limit of the prototype on purpose.",
     "sources": [],
     "proof": "scenario",
@@ -59,7 +59,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-AP-55, SP-TH-39 and SP-TH-94 show the reset button when the value is not the default, and SP-AP-236, SP-FR-110, SP-Q15 and SP-GE-45 show it when the settings file has the key. SP-TH-131 leaves the choice for the snooze options to the build. The rows \"Sidebar thread rows\" and \"Snooze options\" show the reset button when the settings file of the machine has the key, also when the value is the default. The other choice: the two rows compare the value with the default.",
+    "words": "SP-TH-39 and SP-TH-94 show the reset button of the row \"Snooze options\" when the list is not the default, and SP-FR-110, SP-Q15 and SP-GE-45 show a reset button when the settings file has the key. SP-TH-131 leaves the choice for this row to the build. The row \"Snooze options\" shows the reset button when the settings file of the machine has the key, also when the list is the default. The other choice: the row compares the list with the default.",
     "reason": "SP-GE-45: the build keeps the rule of the frame and does not copy t3code here. Each Settings row then has one rule.",
     "sources": [],
     "proof": "scenario",
@@ -175,5 +175,17 @@
     "sources": [],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-417",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-97 says that the weekday names and the form of the time in the snooze editor come from the locale, and a Scenario cannot set the locale. The spec assumes a test of the module that gives the snooze editor a locale that is not English, with \"Time format\" on \"System default\". The select \"When\" and the previews show the weekday names of that locale, and the previews show the time in the form of that locale. The other choice: no proof for a different locale.",
+    "reason": "SP-TH-97 names the locale as a thing that the build makes. TH-46.36 proves the form of the time for the setting \"Time format\".",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-TH-97"]
   }
 ]

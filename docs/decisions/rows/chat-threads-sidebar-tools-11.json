@@ -246,5 +246,108 @@
     "proof": "scenario",
     "feature": "TH-47",
     "cites": ["SET-07"]
+  },
+  {
+    "id": "TH-38.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person clicks \"Workflows\" in the footer of the sidebar. The filters \"Chats\", \"Runs\" and \"Needs you\" do not show in the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-A9"]
+  },
+  {
+    "id": "TH-40.104",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the radio card \"Same height\" is the only difference from the default layout. The person clicks \"Reset\" in the footer. The radio card \"Fit each thread\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-121"]
+  },
+  {
+    "id": "TH-40.105",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the form \"Wrap to two lines\" of the chip \"Thread title\" is the only difference from the default layout. The person clicks \"Reset\" in the footer. The chip \"Thread title\" shows \"One line\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-121"]
+  },
+  {
+    "id": "TH-46.100",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 1 hour. The person types 0 in the field \"Amount\" and presses Enter. The field shows 1.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-100", "SP-TH-42"]
+  },
+  {
+    "id": "TH-46.101",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Snooze options\" shows its reset button. The person changes the file `settings.jsonc` by hand, and the file does not parse. The row \"Snooze options\" shows no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-FR-112", "SP-TH-131", "SP-TH-127", "AS-405"]
+  },
+  {
+    "id": "TH-46.102",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has only the lines \"Tomorrow\" at 14:00 and \"In\" 3 days, in this order. The person selects \"In\" in the select \"When\" of the first line, clicks \"Remove snooze option 1\", and selects \"Tomorrow\" in the select \"When\" of the line that is left. The line shows the time 09:00.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-126", "SP-TH-41"]
+  },
+  {
+    "id": "TH-47.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the folder \"fix/reconnect\" has a chat thread and the thread of a Run. The person clicks the filter \"Chats\". The folder \"fix/reconnect\" shows the row of the chat thread, and not the row of the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["WR-32"]
+  },
+  {
+    "id": "TH-47.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu of the sidebar shows \"docs\" before \"cogwork\", and no Project is pinned. The open list has a thread of \"cogwork\", a thread of \"docs\" and a thread with no Project. The person selects \"Worktree\" in the View menu. The headings of the list are \"docs\", \"cogwork\" and \"No project\", in this order.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-sidebar-views.ts"
+    ],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-39"]
+  },
+  {
+    "id": "TH-47.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "In the Project view, the folder \"cogwork\" has, from the top, a thread on the worktree branch \"fix/reconnect\", a thread with no worktree, and a thread on the worktree branch \"feat/shortcuts\". The person selects \"Worktree\" in the View menu. The folders below the heading \"cogwork\" are \"fix/reconnect\", \"main\" and \"feat/shortcuts\", in this order.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-sidebar-views.ts"
+    ],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-39"]
   }
 ]

@@ -1,0 +1,162 @@
+[
+  {
+    "area": "threads-sidebar-tools",
+    "round": 2,
+    "feature": "TH-40",
+    "read": "cfc21468",
+    "listed": 103,
+    "covered": 101,
+    "items": [
+      {
+        "words": "SP-AP-121: the default layout is the same chips in the same lanes and sequence, the same forms, and the row height \"Fit each thread\". \"Reset\" is disabled only when all of them are at the default, and a click puts all of them back. TH-40.72 to TH-40.74 and TH-40.97 change and check only the lanes. No line has \"Reset\" when only the row height is \"Same height\", or when only a form is changed (\"Wrap to two lines\"). Missing: with only \"Same height\" selected, or only the form \"Wrap to two lines\", the button \"Reset\" is not disabled, and a click selects \"Fit each thread\" and gives \"Thread title\" the form \"One line\" again.",
+        "source": "SP-AP-121",
+        "verdict": "in-part",
+        "rows": ["TH-40.72", "TH-40.73", "TH-40.97"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.104", "TH-40.105"]
+        }
+      },
+      {
+        "words": "SP-AP-195 is a decision for the Appearance page: \"The reset button of a row shows when the file holds the key.\" It is not in the `bears` of TH-40. With SP-AP-236 (the row layout gets the reset rule \"the file holds the key\"), it decides the question for the row \"Sidebar thread rows\", so AS-406 asks the maintainer about a thing that rows decide. Link SP-AP-195, cite it in TH-40.75 to TH-40.78, and let AS-406 name only the row \"Snooze options\", for which SP-TH-131 leaves the choice open.",
+        "source": "SP-AP-195",
+        "verdict": "not-covered",
+        "rows": ["TH-40", "TH-40.78", "AS-406"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-AP-195", "TH-40.75", "TH-40.76", "TH-40.77", "TH-40.78", "AS-406"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 2,
+    "feature": "TH-42",
+    "read": "e31b8b12",
+    "listed": 32,
+    "covered": 31,
+    "items": [
+      {
+        "words": "CM-21 and SS-40 decide where the Thread lineage is stored: the parent and the relation are under one key in the `metadata` of the thread index entry, and the lineage of a fork also holds the fork point, one position in the log of the parent. The two are not in the `bears` of TH-42, the feature of the Thread lineage. CM-31, which is there, says only that the relation is a fact of the thread record. Link CM-21 and SS-40. They have proofs of their own and need no line.",
+        "source": "SS-40",
+        "verdict": "not-covered",
+        "rows": ["TH-42", "CM-21", "CM-31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CM-21", "SS-40"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 2,
+    "feature": "TH-44",
+    "read": "e4e9af8a",
+    "listed": 30,
+    "covered": 29,
+    "items": [
+      {
+        "words": "GC-30: for the last thread of a worktree folder, a delete asks \"Delete the worktree too?\". So with \"Delete confirmation\" off, the dialog still shows for such a thread (TH-18.25). GC-30 is not in the `bears` of TH-44, and the agent that builds the switch needs it: without it, \"off\" deletes each thread with no dialog. TH-44.18 has the condition \"a thread with no worktree folder\", and no row that it cites gives this condition. Link GC-30 and cite it in TH-44.18.",
+        "source": "GC-30",
+        "verdict": "not-covered",
+        "rows": ["TH-44", "TH-44.18", "TH-18.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GC-30", "TH-44.18"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 2,
+    "feature": "TH-46",
+    "read": "ec1ec5a5",
+    "listed": 91,
+    "covered": 87,
+    "items": [
+      {
+        "words": "TH-46.27 expects the preview \"Tomorrow\" and 14:30, and its start does not say that \"Time format\" is \"24-hour\". The default is \"System default\" (SP-GE-27), and SP-TH-97 applies this setting to the preview, so the preview shows \"2:30 PM\" on a machine with a 12-hour clock (TH-16.1 expects this form with the default). Add the condition \"Time format\" is \"24-hour\", as in TH-46.29 to TH-46.35.",
+        "source": "SP-TH-97",
+        "verdict": "wrong",
+        "rows": ["TH-46.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.27"]
+        }
+      },
+      {
+        "words": "SP-FR-112: a row has no reset button while it is read-only. SP-TH-127 says the opposite for the snooze editor when `settings.jsonc` does not parse: \"its reset button still shows\". AS-405 lets SP-TH-131 win for the read-only state and the tooltip, and does not name the reset button. SP-FR-112 is not in the `bears` of TH-46, and no line has the reset button in this state. Missing: `settings.jsonc` does not parse, and the row \"Snooze options\" shows no reset button.",
+        "source": "SP-FR-112",
+        "verdict": "not-covered",
+        "rows": ["TH-46", "TH-46.65", "AS-405"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-FR-112", "TH-46.101", "AS-405"]
+        }
+      },
+      {
+        "words": "SP-TH-100 is about a number out of range whose limited value is the same as the stored value: there the prototype keeps the typed text in the field. TH-46.14 (3 hours, types 900, shows 720) and TH-46.97 (3 hours, types 0, shows 1) have a limited value that is different from the stored one, so they pass with the defect. Missing: the line is \"In\" 1 hour, a person types 0 in the field \"Amount\" and presses Enter, and the field shows 1.",
+        "source": "SP-TH-100",
+        "verdict": "in-part",
+        "rows": ["TH-46.14", "TH-46.97"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.100"]
+        }
+      },
+      {
+        "words": "SP-TH-97 has two parts: the form of the time, and the weekday names of the snooze editor, which come from the locale. TH-46.36 has only the form of the time. No line and no assumption has the weekday names. A Scenario cannot set the locale, so this part goes into an assumption with the proof `module-test`: with a different locale, the select \"When\" and the previews show the weekday names of that locale.",
+        "source": "SP-TH-97",
+        "verdict": "in-part",
+        "rows": ["TH-46.36"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-417"]
+        }
+      },
+      {
+        "words": "SP-TH-126: a removed line takes its memory with it, and each other line keeps its own. TH-46.8 and TH-46.9 have the memory of a line that stays, and no line has a removal. Missing: the first line had the time 14:00 and is now a duration, and the second line is \"In\" 3 hours with no earlier day. A person removes the first line, and selects \"Tomorrow\" in the line that is left. The line shows 09:00, and not 14:00.",
+        "source": "SP-TH-126",
+        "verdict": "in-part",
+        "rows": ["TH-46.8", "TH-46.9", "TH-46.40"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.102"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 2,
+    "feature": "TH-47",
+    "read": "00ba14d5",
+    "listed": 42,
+    "covered": 40,
+    "items": [
+      {
+        "words": "WR-32: \"Chats\" shows the same list with only the threads that no Run points at. TH-47.31 checks only that the headings and the folders of the chat threads show, so it passes when the filter hides nothing. Missing: the folder \"fix/reconnect\" has a chat thread and the thread of a Run, and a person clicks \"Chats\". The folder shows the chat thread and not the thread of the Run.",
+        "source": "WR-32",
+        "verdict": "in-part",
+        "rows": ["TH-47.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-47.33"]
+        }
+      },
+      {
+        "words": "LP-39 gives the headings and the folders of the Worktree view, and no row, line or assumption gives their sequence. t3code has no such view, so CD-07 gives no answer, and the feature has no `files`. The prototype has a sequence (`worktreeFolders` and `projectNames` in `layout-prototype-sidebar-views.ts`): the Projects in the sequence of the Project list, then \"No project\" as the last heading; below a heading, the folders in the sequence of their first threads, with no special place for \"main\". Add a line for it with the link to the prototype.",
+        "source": "LP-39",
+        "verdict": "not-covered",
+        "rows": ["TH-47.2", "TH-47.3", "TH-47.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-47.34", "TH-47.35"]
+        }
+      }
+    ]
+  }
+]

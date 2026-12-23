@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-34a",
-    "cites": ["WR-47", "WR-Q6", "TO-40"]
+    "cites": ["WR-47", "WR-Q6", "TO-40", "LP-61"]
   },
   {
     "id": "TH-34a.20",
@@ -19,7 +19,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-34a",
-    "cites": ["WR-47", "WR-Q6", "TO-40"]
+    "cites": ["WR-47", "WR-Q6", "TO-40", "LP-62"]
   },
   {
     "id": "TH-34a.21",
@@ -39,7 +39,7 @@
     "system": "chat",
     "words": "The sidebar has a second thread that the person started. The agent calls the Tool `thread-update` with that thread and `regenerateTitle: true`. The row of that thread in the sidebar shows the title that the text generation model wrote.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md#L104"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L91"
     ],
     "proof": "scenario",
     "feature": "TH-34a",

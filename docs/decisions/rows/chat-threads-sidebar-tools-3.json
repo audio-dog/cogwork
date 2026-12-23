@@ -228,7 +228,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Projects menu is open, and \"docs\" is the last Project and is not pinned. The person clicks \"Pin docs\", and opens the menu again. The row \"docs\" is the first Project of the menu.",
+    "words": "The Projects menu is open, and \"docs\" is the last Project and is not pinned. The person clicks \"Pin docs\", closes the menu, and opens it again. The row \"docs\" is the first Project of the menu.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-39",
