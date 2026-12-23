@@ -158,11 +158,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The filter \"Needs you\" has the thread of a Run that ended as failed. A person chooses \"Delete\" in the menu of its card and clicks \"Delete\" in the dialog, and \"Needs you\" does not have the thread.",
+    "words": "The thread of a Run that ended as failed has a card in the open list. A person chooses \"Delete\" in its menu and clicks \"Delete\" in the dialog, and the thread has no card in the thread list and no row on the page Archive.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-18",
-    "cites": ["WR-47", "WM-46", "AS-221"]
+    "cites": ["WR-47"]
   },
   {
     "id": "TH-18.32",
@@ -174,17 +174,6 @@
     "proof": "scenario",
     "feature": "TH-18",
     "cites": ["WR-47", "PO-03", "AS-221"]
-  },
-  {
-    "id": "TH-18.33",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The agent works in the thread of a Run. A person chooses \"Delete\" in the menu of its card and clicks \"Delete\" in the dialog, and the filter \"Needs you\" has no row for that Run.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-18",
-    "cites": ["WR-47", "WM-46", "AS-221"]
   },
   {
     "id": "TH-18.34",
@@ -305,29 +294,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-19",
-    "cites": ["SP-TH-65", "SP-TH-88"]
-  },
-  {
-    "id": "TH-19.54",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Run ended as failed. The clock moves 8 days forward with no activity in its thread, and the filter \"Needs you\" has the thread.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-19",
-    "cites": ["WM-46", "AS-222"]
-  },
-  {
-    "id": "TH-19.55",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The automatic settlement put the thread of a Run that ended as failed into the shelf \"Settled\". A person clicks \"Settle\" on its card in the filter \"Needs you\", and \"Needs you\" does not have the thread.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-19",
-    "cites": ["WM-46", "AS-222"]
+    "cites": ["SP-TH-65", "SP-TH-88", "AS-2316"]
   },
   {
     "id": "TH-21.18",

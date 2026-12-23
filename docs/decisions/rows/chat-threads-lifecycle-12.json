@@ -85,7 +85,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-13",
-    "cites": ["MA-1004"]
+    "cites": ["MA-1004", "SP-GE-19"]
   },
   {
     "id": "TH-13.17",
@@ -115,17 +115,6 @@
     "kind": "acceptance-line",
     "system": "chat",
     "words": "The turn of the thread of a Run ended, and a Subagent works in its background. A person opens the shelf \"Working\", and the shelf has the card of the thread with \"Waiting\" and the time.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-13",
-    "cites": ["MA-532"]
-  },
-  {
-    "id": "TH-13.20",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The turn of the thread of a Run ended, and a Subagent works in its background. A person clicks the filter \"Needs you\", and the list does not have the thread.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-13",
@@ -196,5 +185,269 @@
     "proof": "scenario",
     "feature": "TH-17",
     "cites": ["MA-1004", "WR-47", "LP-86"]
+  },
+  {
+    "id": "TH-10.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One thread is pinned, and two active threads are not. A person drags the card of an active thread and does not let it go. The list has the label \"Pinned\" above the pinned card and the label \"Active\" above the active cards.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["MA-620", "AS-223"]
+  },
+  {
+    "id": "TH-10.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags an active card and lets it go at its old place. The list has no label \"Pinned\" and no label \"Active\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["LP-31", "AS-223"]
+  },
+  {
+    "id": "TH-10.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No thread is pinned, and three active threads have a card. A person drags the third card above the label \"Active\", which shows during the drag, and lets it go. The card has a pin icon, and it is the first of the three.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["MA-620", "AS-223"]
+  },
+  {
+    "id": "TH-10.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Each card of the open list is pinned. A person drags one of them and does not let it go. An empty box with the text \"Active\" shows below the pinned cards.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["MA-620", "AS-223"]
+  },
+  {
+    "id": "TH-12.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Text generation model\" in Settings. The result \"Text generation model\" has \"Threads › Text generation\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-6"]
+  },
+  {
+    "id": "TH-12.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Text generation model\" in Settings and clicks the result \"Text generation model\". The page Threads shows with the focus on the row \"Text generation model\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-6"]
+  },
+  {
+    "id": "TH-12.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" is closed. A person searches \"Thread title instructions\" in Settings and clicks the result, and \"Advanced\" is open with the row in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-6", "SP-TH-71"]
+  },
+  {
+    "id": "TH-12.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected on the page Threads, and a person changed the model of \"Text generation model\". A person moves the pointer to the button \"Reset Text generation model to default\" of the row, and the tooltip is \"Reset to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-2"]
+  },
+  {
+    "id": "TH-12.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page Threads, and a person changed the model of \"Text generation model\". A person moves the pointer to the button \"Reset Text generation model to default\" of the row, and the tooltip is \"Reset to inherited value\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-2"]
+  },
+  {
+    "id": "TH-13.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread of the Project \"cogwork\", and the Project \"docs\" has only an active thread that does not work. A person selects \"docs\" in the Projects menu, and the list has no shelf \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-13",
+    "cites": ["LP-36"]
+  },
+  {
+    "id": "TH-13.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"monitoring\" in Settings. The results have \"Working section\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-13",
+    "cites": ["SP-GE-19"]
+  },
+  {
+    "id": "TH-15.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" is open. A person moves the pointer to one of its rows, and the button \"Un-settle\" has the accessible name \"Un-settle thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-71"]
+  },
+  {
+    "id": "TH-15.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" is open. A person moves the pointer to the button \"Un-settle\" of one of its rows, and no tooltip shows for the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-103"]
+  },
+  {
+    "id": "TH-16.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread waits for an approval. A person right-clicks its card, and \"Snooze\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["WR-47", "WR-Q6"]
+  },
+  {
+    "id": "TH-16.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Snoozed\" is open. A person moves the pointer to one of its rows, and the button \"Wake\" has the accessible name \"Wake thread now\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-71"]
+  },
+  {
+    "id": "TH-16.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Snoozed\" is open. A person moves the pointer to the button \"Wake\" of one of its rows, and no tooltip shows for the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-103"]
+  },
+  {
+    "id": "TH-17.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Archive has a row for the thread \"Old plan\". A person clicks the button with the accessible name \"Unarchive Old plan\", and the row goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-17",
+    "cites": ["SP-AR-7"]
+  },
+  {
+    "id": "TH-17.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the button \"Unarchive\" of a row of the page Archive. The tooltip \"Unarchive\" shows above the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-17",
+    "cites": ["SP-AR-7", "SP-AR-42"]
+  },
+  {
+    "id": "TH-18.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the button \"Delete\" of a row of the page Archive. The tooltip \"Delete\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-18",
+    "cites": ["SP-AR-9", "SP-AR-42"]
+  },
+  {
+    "id": "TH-18.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is on \"Unarchive\" of a row of the page Archive. A person presses Tab, and the tooltip \"Delete\" shows for the button \"Delete\" of the row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-18",
+    "cites": ["SP-AR-9", "SP-AR-42"]
+  },
+  {
+    "id": "TH-19.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended as done, and no person opened its thread. The clock moves 8 days forward, and the card of the thread is in the open list with \"Done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["WR-Q12", "WR-31"]
+  },
+  {
+    "id": "TH-19.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended as done, its thread has a link to an open pull request, and no person opened the thread. The pull request merges on GitHub, and the card of the thread is in the open list with \"Done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["WR-Q12", "WR-31"]
+  },
+  {
+    "id": "TH-19.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has no key `threads.autoSettleAfterDays`. A person clicks into \"Days of inactivity before auto-settle\", presses Enter and moves the focus out of the field, and the file has no such key and \"Auto-settle inactive threads\" has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["SP-TH-64"]
+  },
+  {
+    "id": "TH-19.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Auto-settle inactive threads\" is off. A person clicks the reset button of its row, and the switch is on and \"Days of inactivity before auto-settle\" has 7.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["SP-TH-61"]
   }
 ]

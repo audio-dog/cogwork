@@ -98,22 +98,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The filter \"Needs you\" has the thread of a Run that ended as failed. A person clicks \"Settle\" on its card in the list \"All\", and \"Needs you\" does not have the thread.",
+    "words": "The shelf \"Settled\" is open, and the thread of a Run that ended as failed has a card in the open list. A person clicks \"Settle\" on the card, and the thread has a row in the shelf and no card in the open list.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-15",
-    "cites": ["WM-46", "WR-47", "WR-Q6"]
+    "cites": ["WR-47", "WR-Q6"]
   },
   {
     "id": "TH-15.23",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person settled the thread of a Run that ended as failed. A person clicks \"Un-settle\" on its row in the open shelf \"Settled\", and the filter \"Needs you\" has the thread again.",
+    "words": "A person settled the thread of a Run that ended as failed. A person clicks \"Un-settle\" on its row in the open shelf \"Settled\", and the card of the thread is in the open list.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-15",
-    "cites": ["WM-46", "WR-47"]
+    "cites": ["WR-47"]
   },
   {
     "id": "TH-15.24",

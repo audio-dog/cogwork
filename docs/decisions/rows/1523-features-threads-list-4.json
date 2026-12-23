@@ -1,0 +1,45 @@
+[
+  {
+    "id": "TH-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Working section",
+    "reason": "Not beta in t3code now",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Threads that run or wait on background work move to a Working group. Changed: The Working section is not beta now. It is on by default, at Settings → General. Evidence: D `user/thread-sidebar.md`. Changed: Manual order in Active now works while the Working section is on. A thread that returns from Working goes to the top. Threads in a group stay with their group.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "apps/web/src/components/Sidebar.tsx",
+      "apps/web/src/components/sidebar/SidebarListMarkers.tsx",
+      "packages/client-runtime/src/state/threadInbox.ts",
+      "packages/client-runtime/src/state/threadList.ts"
+    ],
+    "bears": [
+      "CM-40",
+      "LP-33",
+      "LP-34",
+      "LP-37",
+      "SP-GE-19",
+      "HI-04",
+      "LP-35",
+      "LP-D5",
+      "SP-GE-48",
+      "WR-31",
+      "HI-11",
+      "CM-23",
+      "LP-38",
+      "AS-415",
+      "SP-GE-35",
+      "MA-1004",
+      "MA-532",
+      "HI-61",
+      "LP-36"
+    ]
+  }
+]
