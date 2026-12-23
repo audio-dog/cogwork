@@ -11,67 +11,111 @@
         "words": "SL-14: in the AFK system there is only the automatic compaction. TC-12.8 shows that the automatic one works in the thread of a Run. No line and no assumption says that a person cannot compact there: what the `/` menu of a Run thread has, what a sent `/compact` does, and whether \"Compact\" / \"Compact and send\" can show. AS-6002 decides the same point for `/clear` and restart only. Add a line or an assumption (while the Run is active, and after it).",
         "source": "SL-14",
         "verdict": "not-covered",
-        "rows": ["TC-12.8", "SL-14", "AS-6002"]
+        "rows": ["TC-12.8", "SL-14", "AS-6002"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-5907", "TC-12.28", "TC-12.29", "TC-12.30", "TC-12.31"]
+        }
       },
       {
         "words": "MA-711 (read in source): a Codex turn that compacts refuses a steer. HC-2 says \"Codex: Yes\" for steer during compaction, and HI-23 names only Cursor for the queue. MA-711 and HC-2 are both in the bears, they contradict, and no assumption picks one. A builder needs: does a message sent during a Codex compaction steer, or show as a queued message.",
         "source": "MA-711",
         "verdict": "not-covered",
-        "rows": ["MA-711", "HC-2", "HI-23", "TC-12.11"]
+        "rows": ["MA-711", "HC-2", "HI-23", "TC-12.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-5908", "TC-12.32", "TC-12.33"]
+        }
       },
       {
         "words": "LP-288 offers \"Compact\" with \"200k tokens or more\". SP-HA-210 and SP-HA-128 (the setting descriptions) say \"over 200,000 tokens\". No assumption picks one (t3code and the prototype use 200,000 or more), and no line uses exactly 200,000: TC-12.12 uses 210,000 and TC-12.18 uses 199,000. Add a line at 200,000 where the control shows, and an assumption that names the two texts.",
         "source": "LP-288",
         "verdict": "in-part",
-        "rows": ["TC-12.12", "TC-12.18", "SP-HA-210", "SP-HA-128"]
+        "rows": ["TC-12.12", "TC-12.18", "SP-HA-210", "SP-HA-128"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-5909", "TC-12.23"]
+        }
       },
       {
         "words": "AS-5904: after \"Compact\" changes to \"Keep\", a second click changes it back to \"Compact\". No line has the second click; TC-12.15 ends at \"Keep\".",
         "source": "AS-5904",
         "verdict": "not-covered",
-        "rows": ["TC-12.15", "AS-5904"]
+        "rows": ["TC-12.15", "AS-5904"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-12.24"]
+        }
       },
       {
         "words": "TC-12.15 says that the send button is \"Submit message\". No cited row (LP-288, AS-5904) has this label. It is in LP-281, which is not in the bears of TC-12. Cite LP-281 and add it to the bears.",
         "source": "LP-281",
         "verdict": "wrong",
-        "rows": ["TC-12.15", "LP-281"]
+        "rows": ["TC-12.15", "LP-281"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-12.15"]
+        }
       },
       {
         "words": "AS-5902 puts `/compact` in the composer menu on each of the three Harnesses. Only TC-12.5 (Cursor) shows the menu. No line shows `/compact` in the `/` menu of a Claude Code or a Codex thread; on Codex it is not a command of the Harness (HI-55: `thread/compact/start`), so Cogwork adds it. TC-12.1 to TC-12.3 only send the text.",
         "source": "AS-5902",
         "verdict": "in-part",
-        "rows": ["TC-12.1", "TC-12.3", "TC-12.5", "AS-5902", "LP-289"]
+        "rows": ["TC-12.1", "TC-12.3", "TC-12.5", "AS-5902", "LP-289"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-12.25", "TC-12.26"]
+        }
       },
       {
         "words": "HE-14: Codex and Cursor also give token counts for a compaction, as two reads of the context size. TC-12.3 and TC-12.4 ask only for a line that starts with \"Context compacted\", so a build with no counts on these two passes. LP-221 has \"Context compacted 182K → 24K tokens\". State the counts in the two lines.",
         "source": "HE-14",
         "verdict": "in-part",
-        "rows": ["TC-12.3", "TC-12.4", "HE-14", "LP-221"]
+        "rows": ["TC-12.3", "TC-12.4", "HE-14", "LP-221"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-12.3", "TC-12.4"]
+        }
       },
       {
         "words": "AS-3606 is not in the bears of TC-12 (only PS-10a lists it): Cogwork sends no `/compact` by itself for an idle thread, also not after a message of a Workflow; only the composer starts one. The builder of TC-12 reads the t3code files that do the opposite (docs/user/providers-claude.md, \"Scheduled tasks\").",
         "source": "AS-3606",
         "verdict": "not-covered",
-        "rows": ["AS-3606"]
+        "rows": ["AS-3606"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-12"]
+        }
       },
       {
         "words": "PH-42 is not in the bears of TC-12: a native slash command is the start of the prompt, the turn of `/compact` gets no handoff (the handoff goes with the next turn), and only Claude Code runs a command from a prompt. The builder of the Compact send needs it. CO-10 and SH-09 have the lines.",
         "source": "PH-42",
         "verdict": "not-covered",
-        "rows": ["PH-42", "CO-10.10", "SH-09.41"]
+        "rows": ["PH-42", "CO-10.10", "SH-09.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-12"]
+        }
       },
       {
         "words": "AS-6503 is not in the bears of TC-12 (only MS-04 lists it): after a compaction on Cursor, the adapter puts the text of Cogwork after the text of the person again. A compaction built without this row loses the instructions of the Cursor agent.",
         "source": "AS-6503",
         "verdict": "not-covered",
-        "rows": ["AS-6503"]
+        "rows": ["AS-6503"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-12"]
+        }
       },
       {
         "words": "HI-01 is not in the bears of TC-12: when a send cannot do the usual thing, the composer shows the behaviour before the send. During a compaction on Cursor the primary button is \"Queue message\". TC-12.11 has only the state after the send; TC-03.19 has the button.",
         "source": "HI-01",
         "verdict": "not-covered",
-        "rows": ["TC-12.11", "HI-01", "TC-03.19"]
+        "rows": ["TC-12.11", "HI-01", "TC-03.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-12.27"]
+        }
       }
     ]
   }

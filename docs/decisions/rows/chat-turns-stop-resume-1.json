@@ -108,7 +108,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A turn works for 41 seconds, and a person ends it with \"Force stop\". The timeline shows \"You stopped after 41s\", and the fold of the turn is open.",
+    "words": "The Harness does not confirm a Stop, and a person ends the turn with \"Force stop\". The timeline shows a line that starts with \"You stopped after\", and the fold of the turn is open.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-07",
@@ -228,22 +228,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Harness process ends by itself while a turn runs. The timeline shows an error row with the button \"Resume\".",
+    "words": "The Harness reports an error during a turn, and the turn fails. The timeline shows an error row with the button \"Resume\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-08",
-    "cites": ["SL-30", "AS-5901", "PO-41"]
+    "cites": ["SL-30", "AS-5703"]
   },
   {
     "id": "TC-08.10",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Harness process ends by itself while a turn runs. The timeline shows no button \"Retry\".",
+    "words": "The Harness process ended by itself while a turn ran, and the composer is empty. The primary button of the composer is \"Resume thread\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-08",
-    "cites": ["AS-5901", "LP-222"]
+    "cites": ["AS-5906", "AS-5703", "PO-41"]
   },
   {
     "id": "TC-08.11",
@@ -254,7 +254,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-08",
-    "cites": ["SL-30", "AS-5901", "HI-53"]
+    "cites": ["SL-30", "AS-5703", "HI-53"]
   },
   {
     "id": "TC-08.12",

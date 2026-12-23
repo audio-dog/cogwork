@@ -66,10 +66,12 @@
     "kind": "acceptance-line",
     "system": "chat",
     "words": "A thread on Codex has a goal, and the agent works. A person clicks \"Stop generation\". The end of the timeline shows \"Goal paused\" with the buttons \"Resume\" and \"Clear\".",
-    "sources": [],
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/composer.md#L182"
+    ],
     "proof": "scenario",
     "feature": "TC-11",
-    "cites": ["LP-275"]
+    "cites": ["LP-275", "HI-02"]
   },
   {
     "id": "TC-11.6",
@@ -87,7 +89,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The end of the timeline shows a goal. A person clicks \"Clear\". The goal line goes.",
+    "words": "The end of the timeline of a thread on Codex shows \"Goal paused\". A person clicks \"Clear\". The goal line goes.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-11",
@@ -192,22 +194,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread on Codex has a completed turn. A person sends `/compact`. The timeline shows \"Compacting context\", and after the compaction a line that starts with \"Context compacted\".",
+    "words": "A thread on Codex has 182,000 tokens in its context. A person sends `/compact`, and the compaction ends with 24,000 tokens. The timeline shows \"Compacting context\", and after the compaction \"Context compacted 182K → 24K tokens\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-12",
-    "cites": ["HI-55", "LP-221", "SL-14"]
+    "cites": ["HI-55", "LP-221", "SL-14", "HE-14"]
   },
   {
     "id": "TC-12.4",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread on Cursor has a completed turn. A person sends `/compact`. The timeline shows \"Compacting context\", and after the compaction a line that starts with \"Context compacted\".",
+    "words": "A thread on Cursor has 182,000 tokens in its context. A person sends `/compact`, and the compaction ends with 24,000 tokens. The timeline shows \"Compacting context\", and after the compaction \"Context compacted 182K → 24K tokens\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-12",
-    "cites": ["HI-55", "LP-221", "AS-5902"]
+    "cites": ["HI-55", "LP-221", "AS-5902", "HE-14"]
   },
   {
     "id": "TC-12.5",
@@ -328,7 +330,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-12",
-    "cites": ["LP-288", "AS-5904"]
+    "cites": ["LP-288", "AS-5904", "LP-281"]
   },
   {
     "id": "TC-12.16",
