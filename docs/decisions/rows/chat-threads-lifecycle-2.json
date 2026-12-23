@@ -224,11 +224,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person changed the model and the effort of \"Text generation model\". A click on the reset button of the row puts the default model and the default effort back.",
+    "words": "A person changed the model and the effort of \"Text generation model\". A person clicks the reset button of the row, and the trigger shows \"GPT-5.6 mini\" and the effort button shows \"Low\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-101", "SP-TH-111", "AS-213"]
+    "cites": ["SP-TH-101", "SP-TH-111", "AS-213", "SP-TH-68", "SP-TH-121"]
   },
   {
     "id": "TH-12.26",

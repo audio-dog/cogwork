@@ -189,5 +189,27 @@
     "sources": [],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-221",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WR-47 gives the thread of a Run the context menu of a chat thread, and \"Delete\" is an item of that menu. WM-46 names only Settle and Archive as the dismiss of a Park, and no row says what a delete does to the Run. The spec assumes that a delete of the thread of an active Run ends the Run as cancelled. A delete is also the dismiss, so the Run is not in \"Needs you\" after it. The other choice: \"Delete\" is disabled while the Run is active, and a Park with no thread stays in \"Needs you\".",
+    "reason": "PO-03 stops the Harness process at a delete, WM-41 gives the end cancelled to a Run that a person stopped, and WM-46 makes the archive of the thread the dismiss.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-222",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WR-Q12 applies the automatic settlement to the thread of a Run that ended as failed, and WM-46 makes Settle of the thread the dismiss of its Park. No row says if the automatic settlement is also the dismiss. The spec assumes that it is not. The thread goes to the shelf \"Settled\", and the filter \"Needs you\" keeps its card, with the button \"Settle\", while the Park continues. A click on that button is the dismiss. The other choice: the automatic settlement is the dismiss, and the Run goes from \"Needs you\" with no act of a person.",
+    "reason": "WR-A1 keeps a Run in \"Needs you\" until the person dismisses it, and CM-03 starts no Run after a Stop until the person uses \"Try again\" or \"Dismiss\".",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
   }
 ]
