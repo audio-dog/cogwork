@@ -1,0 +1,19 @@
+docs/decisions/areas/chat-diffs-rewind-toolbar.json
+  s_c8d82926218d7d::t_2dd0c19fa6f1d2 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c1e69db71668b6b8c6a758a46e43d13b1927db11",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
