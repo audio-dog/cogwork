@@ -1,0 +1,45 @@
+docs/decisions/audits/chat-threads-lifecycle-4.json
+  s_c8d82926218d7d::t_b485241e530031 1-105
+docs/decisions/audits/chat-threads-panel-4-2.json
+  s_c8d82926218d7d::t_a1467353ec22de 1-173
+docs/decisions/audits/chat-threads-panel-4.json
+  s_c8d82926218d7d::t_7e0c6ff6d3e5d8 1-114
+docs/decisions/audits/chat-threads-sidebar-tools-4-2.json
+  s_c8d82926218d7d::t_6952949fd4d604 1-195
+docs/decisions/audits/chat-threads-sidebar-tools-4.json
+  s_c8d82926218d7d::t_4d74a0f6df7cc9 1-71
+docs/decisions/audits/chat-threads-start-4.json
+  s_c8d82926218d7d::t_32898bf1bb6233 1-118
+docs/decisions/audits/chat-verification-proof-2.json
+  s_c8d82926218d7d::t_76ff70a11aa57d 1-467
+docs/decisions/audits/workflows-automation-schedule-triggers-2-2.json
+  s_c8d82926218d7d::t_8986e0b591ec41 1-96
+docs/decisions/audits/workflows-automation-schedule-triggers-2.json
+  s_c8d82926218d7d::t_094f16b2c1264d 1-128
+docs/decisions/audits/chat-threads-lifecycle-4-2.json
+  s_4a93823fb31972::t_d76a6ecfa57938 1-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d009141524b61549d88aba6c1027e4e30daf71c",
+  "prompts": {},
+  "sessions": {
+    "s_4a93823fb31972": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a748bf1ea852c4bd7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
