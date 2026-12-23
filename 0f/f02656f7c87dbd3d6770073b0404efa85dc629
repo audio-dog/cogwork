@@ -1,0 +1,23 @@
+docs/decisions/areas/chat-search-activity.json
+  s_c8d82926218d7d::t_1918cd320c52a6 102-121
+docs/decisions/rows/1523-features-timeline-6.json
+  s_c8d82926218d7d::t_1ac4fb01c63732 52-53
+docs/spec/chat/search-activity-2.md
+  s_c8d82926218d7d::t_ddaa1a5323bbce 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0ff02656f7c87dbd3d6770073b0404efa85dc629",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
