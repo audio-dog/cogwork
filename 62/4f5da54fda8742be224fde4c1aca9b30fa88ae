@@ -1,0 +1,213 @@
+docs/decisions/audits/chat-pull-requests-agent-cards-1-a.json
+  s_c8d82926218d7d::t_978d80bff38600 1-13,15-19,21-35,37-41,43-47,49-53,55-59,61-65,67-90,92-96,98-102,104-108,110-114,116-120,122-136,138-142,144-148,150-154,156-157,159-160,162-164
+  s_c8d82926218d7d::t_c5e12853cc071d 14,20,36,42,48,54,60,66,91,97,103,109,115,121,137,143,149,155,158,161,165
+docs/decisions/audits/chat-composer-commands-drafts-1-b-2.json
+  s_c8d82926218d7d::t_1ce49047fa29be 1-13,15-19,21-25,27-31,33-37,39-43,45-49,51-55,57-61,63-67,69-73,75-78
+  s_c8d82926218d7d::t_a89079c2e65898 14,20,26,32,38,44,50,56,62,68,74
+docs/decisions/audits/chat-settings-frame-1-b.json
+  s_c8d82926218d7d::t_c3f92b32a6604d 1-158
+docs/decisions/audits/chat-models-list-meter-1-a.json
+  s_c8d82926218d7d::t_be61efe6fdae7a 1-131
+docs/decisions/audits/chat-projects-add-1-d.json
+  s_c8d82926218d7d::t_0c60d29a5e298f 14-210
+  s_c8d82926218d7d::t_56b946b9018b2b 1-13
+docs/decisions/audits/chat-issues-1-a.json
+  s_c8d82926218d7d::t_89cc9b6302427a 14-156
+  s_c8d82926218d7d::t_bbe1f34ba53f6c 1-13
+docs/decisions/audits/chat-projects-add-1-a.json
+  s_c8d82926218d7d::t_05542545b9c00e 1-198
+docs/decisions/audits/chat-mcp-settings-agent-1-b.json
+  s_c8d82926218d7d::t_bf0c7aec1d624a 14-118
+  s_c8d82926218d7d::t_1d5df7ffc19b0b 1-13,119-122
+docs/decisions/audits/chat-notifications-1-a.json
+  s_c8d82926218d7d::t_0ea2561e624ae7 1-146
+docs/decisions/audits/chat-harness-setup-accounts-1-b.json
+  s_c8d82926218d7d::t_0c3cb2dc6b0d15 1-196
+docs/decisions/audits/chat-requests-other-1-b.json
+  s_c8d82926218d7d::t_6e8bb9ce73b422 1-78
+docs/decisions/audits/chat-out-of-scope-groups-1-a.json
+  s_c8d82926218d7d::t_c02a27a822f174 1-83
+docs/decisions/audits/chat-git-guards-1-a.json
+  s_c8d82926218d7d::t_819287486753a6 1-118
+docs/decisions/audits/chat-diffs-files-1-b.json
+  s_c8d82926218d7d::t_31eb76263c9c83 1-200
+docs/decisions/audits/chat-composer-commands-drafts-1-b.json
+  s_c8d82926218d7d::t_1ce49047fa29be 1-13,15-19,21-25,27-31,33-37,39-43,45-49,51-55,57-61,63-67,69-73,75-89,91-95,97-101,103-107,109-113,115-119,121-125,127-131,133-137,139-143,145-148
+  s_c8d82926218d7d::t_a89079c2e65898 14,20,26,32,38,44,50,56,62,68,74,90,96,102,108,114,120,126,132,138,144
+docs/decisions/audits/chat-composer-send-1-a.json
+  s_c8d82926218d7d::t_50ff6b96a8422f 1-256
+docs/decisions/audits/chat-terminal-actions-1-a.json
+  s_c8d82926218d7d::t_7b4502636d8b87 32-104
+  s_c8d82926218d7d::t_101d12ae831b87 1-31
+docs/decisions/audits/chat-pull-requests-link-1-b.json
+  s_c8d82926218d7d::t_52e780a136e6b3 1-148
+docs/decisions/audits/chat-settings-frame-1-a.json
+  s_c8d82926218d7d::t_c8e860fcc74af6 1-244,246-252
+  s_c8d82926218d7d::t_aa47be508c9a89 245
+docs/decisions/audits/chat-subagents-1-b.json
+  s_c8d82926218d7d::t_c67041f05b3948 1-132
+docs/decisions/audits/chat-settings-frame-1-c.json
+  s_c8d82926218d7d::t_26e3e8e9578363 1-184
+docs/decisions/audits/chat-share-handoff-1-a.json
+  s_c8d82926218d7d::t_85b5da08a90fa7 32,48,54,60,66,84,102,108,114,158,228,246
+  s_c8d82926218d7d::t_12c306e519f081 1-31,33-47,49-53,55-59,61-65,67-83,85-101,103-107,109-113,115-157,159-227,229-245,247-256
+docs/decisions/audits/chat-mcp-project-skills-1-a.json
+  s_c8d82926218d7d::t_7be1bfed9caf08 14,38,44,50,56,62,68,74,80,86,92,108,114,120,126,132,138,144,160,166,172,178,184,200,206,212,218,224
+  s_c8d82926218d7d::t_481d5a1e107468 1-13,15-37,39-43,45-49,51-55,57-61,63-67,69-73,75-79,81-85,87-91,93-107,109-113,115-119,121-125,127-131,133-137,139-143,145-159,161-165,167-171,173-177,179-183,185-199,201-205,207-211,213-217,219-223,225-228
+docs/decisions/audits/chat-settings-keybindings-app-1-a.json
+  s_c8d82926218d7d::t_6a4c8c2b28057c 1-186
+docs/decisions/audits/chat-usage-1-a.json
+  s_c8d82926218d7d::t_5df1438c6ac809 1-200
+docs/decisions/audits/chat-projects-settings-1-c.json
+  s_c8d82926218d7d::t_9482baccdaac69 14-220
+  s_c8d82926218d7d::t_f8261fbe23f652 1-13
+docs/decisions/audits/chat-settings-keybindings-app-1-b.json
+  s_c8d82926218d7d::t_d44a2681f2d503 14-206
+  s_c8d82926218d7d::t_00460814bb9320 1-13,207-210
+docs/decisions/audits/chat-terminal-drawer-1-b.json
+  s_c8d82926218d7d::t_4902c3b66c79e0 23
+  s_c8d82926218d7d::t_714b85b7f2fa1c 1-22,24-70
+docs/decisions/audits/chat-approvals-questions-1-a.json
+  s_c8d82926218d7d::t_8ef0031eaa499f 1-147
+docs/decisions/audits/chat-composer-input-mentions-1-b.json
+  s_c8d82926218d7d::t_d1d53a928d8ff8 2-110
+  s_c8d82926218d7d::t_3db7bd048a9bed 1
+docs/decisions/audits/chat-harness-test-cases-1-a.json
+  s_c8d82926218d7d::t_c37d5f30a5d0da 1-89
+docs/decisions/audits/chat-harness-test-recordings-1-a.json
+  s_c8d82926218d7d::t_31eb76263c9c83 1-131
+docs/decisions/audits/chat-composer-send-1-b.json
+  s_c8d82926218d7d::t_b3c583587319e0 1-18
+docs/decisions/audits/chat-git-guards-1-b.json
+  s_c8d82926218d7d::t_0d0c04bcb66504 14-88
+  s_c8d82926218d7d::t_8f0f6d04663129 1-13
+docs/decisions/audits/chat-turns-stop-resume-1-b.json
+  s_c8d82926218d7d::t_b3320ecfd6b43e 1-78
+docs/decisions/audits/chat-mcp-settings-agent-1-a.json
+  s_c8d82926218d7d::t_6ec2e23b5a1049 1-286
+docs/decisions/audits/chat-diffs-rewind-toolbar-1-b.json
+  s_c8d82926218d7d::t_ee90380489d94d 14-176
+  s_c8d82926218d7d::t_15b01c5a1ecc9f 1-13
+docs/decisions/audits/chat-harness-setup-accounts-1-c-2.json
+  s_c8d82926218d7d::t_3d40b8e5885918 1-13,15-19,21-25,27-31,33-37,39-43,45-49,51-55,57-61,63-67,69-73,75-79,81-85,87-91,93-97,99-103,105-109,111-115,117-121,123-127,129-133,135-139,141-145,147-151,153-156
+  s_c8d82926218d7d::t_5444e7b6e9437e 14,20,26,32,38,44,50,56,62,68,74,80,86,92,98,104,110,116,122,128,134,140,146,152
+docs/decisions/audits/chat-projects-settings-1-b.json
+  s_c8d82926218d7d::t_62e62a89b4164b 1-210
+docs/decisions/audits/chat-projects-add-1-b.json
+  s_c8d82926218d7d::t_62e62a89b4164b 1-172
+docs/decisions/audits/chat-timeline-lines-1-b.json
+  s_c8d82926218d7d::t_62e62a89b4164b 1-138
+docs/decisions/audits/chat-settings-appearance-1-d.json
+  s_c8d82926218d7d::t_2b96b3f5fa6576 1-112
+docs/decisions/audits/chat-turns-session-status-1-a.json
+  s_c8d82926218d7d::t_77b695abd8b4b3 1-154
+docs/decisions/audits/chat-composer-commands-drafts-1-a.json
+  s_c8d82926218d7d::t_0dfff81e7e080c 14-138
+  s_c8d82926218d7d::t_e5f06594bf102c 1-13,139-142
+docs/decisions/audits/chat-harness-setup-accounts-1-a.json
+  s_c8d82926218d7d::t_ec700484b426df 1-250
+docs/decisions/audits/chat-pull-requests-link-1-a.json
+  s_c8d82926218d7d::t_1da31f2bffcc10 8-173
+  s_c8d82926218d7d::t_b8442ed800d869 1-7,174-196
+docs/decisions/audits/chat-git-branches-commit-1-a.json
+  s_c8d82926218d7d::t_4a6fd1c5de9593 14-194
+  s_c8d82926218d7d::t_ce568f5818bd16 1-13,195-207
+docs/decisions/audits/chat-process-rules-1-a.json
+  s_c8d82926218d7d::t_6b06bd88dc3861 13-53
+  s_c8d82926218d7d::t_ecd08498f2c757 1-12
+docs/decisions/audits/chat-settings-appearance-1-a.json
+  s_c8d82926218d7d::t_43ec5d10ec004e 1-174
+docs/decisions/audits/workflows-deletion-engine-1-a.json
+  s_c8d82926218d7d::t_7989b4c2316e7b 1-59
+docs/decisions/audits/chat-search-activity-1-b.json
+  s_c8d82926218d7d::t_62e62a89b4164b 1-70
+docs/decisions/audits/chat-git-branches-commit-1-b.json
+  s_c8d82926218d7d::t_d52e6ef819d566 14-176
+  s_c8d82926218d7d::t_9f12ca94df70ac 1-13,177-180
+docs/decisions/audits/chat-approvals-questions-1-b.json
+  s_c8d82926218d7d::t_070e366188854f 1-82
+docs/decisions/audits/chat-terminal-actions-1-b.json
+  s_c8d82926218d7d::t_b5da0e631cead5 1-30
+docs/decisions/audits/chat-git-workspace-worktrees-1-c.json
+  s_c8d82926218d7d::t_19dd86f0ea9132 1-168
+docs/decisions/audits/chat-models-picker-permissions-1-c.json
+  s_c8d82926218d7d::t_a1d074018f02f7 1-162
+docs/decisions/audits/chat-deletion-packages-1-a.json
+  s_c8d82926218d7d::t_748f2e785958d9 1-41
+docs/decisions/audits/chat-harness-setup-accounts-1-c.json
+  s_c8d82926218d7d::t_5444e7b6e9437e 14,20,26,32,38,44,50,56,62,68,74,80,86,92,98,104,110,116,122,128,134,140,146,152,158,164,170,176,182,188,194,200,206,212,218,224,230,236,242
+  s_c8d82926218d7d::t_3d40b8e5885918 1-13,15-19,21-25,27-31,33-37,39-43,45-49,51-55,57-61,63-67,69-73,75-79,81-85,87-91,93-97,99-103,105-109,111-115,117-121,123-127,129-133,135-139,141-145,147-151,153-157,159-163,165-169,171-175,177-181,183-187,189-193,195-199,201-205,207-211,213-217,219-223,225-229,231-235,237-241,243-246
+docs/decisions/audits/chat-projects-add-1-e.json
+  s_c8d82926218d7d::t_aae44d07d2406a 14-114
+  s_c8d82926218d7d::t_29fae9855aded1 1-13
+docs/decisions/audits/chat-settings-appearance-1-b.json
+  s_c8d82926218d7d::t_4d1876b1745133 149
+  s_c8d82926218d7d::t_68a292890a4c78 14-146,152-229
+  s_c8d82926218d7d::t_f3f9dcfb0fb4cb 1-13,147-148,150-151
+docs/decisions/audits/chat-subagents-1-a.json
+  s_c8d82926218d7d::t_17b8f158f6713f 1-110
+docs/decisions/audits/chat-git-workspace-worktrees-1-b.json
+  s_c8d82926218d7d::t_662c020a747063 14,20,26,32,38,44,50,56,62,68,74,80,86,92,117,123,129,135,151,157,163,169,175
+  s_c8d82926218d7d::t_d6e0f39165dda8 1-13,15-19,21-25,27-31,33-37,39-43,45-49,51-55,57-61,63-67,69-73,75-79,81-85,87-91,93-116,118-122,124-128,130-134,136-150,152-156,158-162,164-168,170-174,176-179
+docs/decisions/audits/chat-models-picker-permissions-1-b.json
+  s_c8d82926218d7d::t_d70454f7bfdaeb 1-180
+docs/decisions/audits/chat-projects-settings-1-a.json
+  s_c8d82926218d7d::t_43ec5d10ec004e 1-160
+docs/decisions/audits/chat-diffs-rewind-toolbar-1-a.json
+  s_c8d82926218d7d::t_f07dfda9a62905 1-91,93-97,99-103,105-109,111-115,117-159,161-165,167-171,173-177,179-183,185-190
+  s_c8d82926218d7d::t_0b1ff85ed7ebff 92,98,104,110,116,160,166,172,178,184
+docs/decisions/audits/chat-diffs-files-1-a.json
+  s_c8d82926218d7d::t_9cc6d7bbd77365 1-224
+docs/decisions/audits/chat-search-activity-1-a.json
+  s_c8d82926218d7d::t_61f7b394a575b5 1-96
+docs/decisions/audits/chat-deletion-desktop-1-a.json
+  s_c8d82926218d7d::t_1e79b6afaf7b23 1-65
+docs/decisions/audits/chat-composer-input-mentions-1-a.json
+  s_c8d82926218d7d::t_856e69b8f2cf63 1-190
+docs/decisions/audits/chat-diffs-files-1-c.json
+  s_c8d82926218d7d::t_e33b01cbdc3e08 1-172
+docs/decisions/audits/chat-git-workspace-worktrees-1-a.json
+  s_c8d82926218d7d::t_1c0ed762499af0 1-192
+docs/decisions/audits/chat-harness-setup-options-1-a.json
+  s_c8d82926218d7d::t_1a8445a59a7cc8 1-184
+docs/decisions/audits/chat-models-list-meter-1-b.json
+  s_c8d82926218d7d::t_33fc3e0d9f1f31 1-116
+docs/decisions/audits/chat-models-picker-permissions-1-a.json
+  s_c8d82926218d7d::t_b99dc506aa4492 1-176
+docs/decisions/audits/chat-projects-add-1-c.json
+  s_c8d82926218d7d::t_eeb0932e287cb8 1-138
+docs/decisions/audits/chat-pull-requests-link-1-c.json
+  s_c8d82926218d7d::t_70873affb7adb6 1-88
+docs/decisions/audits/chat-requests-other-1-a.json
+  s_c8d82926218d7d::t_43b64f56c12960 1-172
+docs/decisions/audits/chat-secrets-1-a.json
+  s_c8d82926218d7d::t_66750e83d17a75 1-164
+docs/decisions/audits/chat-settings-appearance-1-c.json
+  s_c8d82926218d7d::t_c17b9b87687ed6 1-256
+docs/decisions/audits/chat-terminal-drawer-1-a.json
+  s_c8d82926218d7d::t_83ad9946f457dd 1-86
+docs/decisions/audits/chat-timeline-replies-1-b.json
+  s_c8d82926218d7d::t_519d10dc3caa27 1-24
+docs/decisions/audits/chat-usage-1-b.json
+  s_c8d82926218d7d::t_b76e5849002cd2 1-205
+docs/decisions/audits/workflows-app-control-1-b.json
+  s_c8d82926218d7d::t_6c37973b5327ab 1-102
+docs/decisions/audits/workflows-cli-commands-1-b.json
+  s_c8d82926218d7d::t_8fc62c7a68fccf 1-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "624f5da54fda8742be224fde4c1aca9b30fa88ae",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
