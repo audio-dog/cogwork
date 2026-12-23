@@ -1,0 +1,162 @@
+[
+  {
+    "id": "AS-6601",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-114, SP-TO-115, SP-TO-120 and SP-TO-122 give states of the page \"Tools\" that no Scenario can reach: a load, a save or a remove that runs or that fails. The spec assumes the states below. While the list loads, the card shows a spinner and \"Checking your MCP servers…\". When the load fails, the card shows \"Couldn't check your MCP servers\", the error text, and the button \"Try again\", which loads the list again. While a save runs, the submit button of the dialog is disabled. When a save fails, the dialog stays open and shows the error text in red above the footer. While a remove runs, \"Remove\" shows a spinner, and the two buttons of the dialog are disabled. When a remove fails, a toast shows \"Couldn't remove ${server}\" with the error text. While \"Check again\" runs, its label is \"Checking…\" and it does not react (SP-TO-117). The other choice: the page does not show these states.",
+    "reason": "The rows give each state and its words. A Scenario cannot cause a fault inside Cogwork or hold a call open.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-TO-114", "SP-TO-115", "SP-TO-120", "SP-TO-122"]
+  },
+  {
+    "id": "AS-6602",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-109 says that the daemon keeps the list of servers and names no store. SP-TO-148 disables \"Add server\", \"Edit\" and \"Remove\" when the machine Settings file holds the list and does not parse. The spec assumes that the Control store holds the list, and that a Settings file holds only the switch of a server. When \"settings.jsonc\" does not parse, the switches are read-only, a row has no reset button (SP-FR-112; SP-TO-148 shows the button at half strength), and \"Add server\", \"Edit\" and \"Remove\" work. The other choice: the list is in \"settings.jsonc\", as in t3code, and a person can change it by hand.",
+    "reason": "SP-FR-260: no Settings file holds the record of an MCP server. SET-06 and SP-TO-153: the record is not a setting. HA-04 keeps the record of a Harness account in the Control store.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6603",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "DL-09 keeps the Plugins with their MCP servers, and an agent gets each server of an installed Plugin (ADR 0071). No row says if the page \"Tools\" shows such a server. The spec assumes that it does not. The page, and the list that the Tool `mcp-servers` gives, hold only the servers that a person or an agent added. A person stops the server of a Plugin with a removal of the Plugin. The name of such a server is in use, so the add dialog refuses it with the message of SP-TO-77. The other choice: the server of a Plugin is a row with a switch and with no \"Edit\" and no \"Remove\".",
+    "reason": "SET-06 gives a switch to a thing that a person adds. ADR 0071 removes the switch for each contribution. A Harness keys its MCP servers by name, so two servers cannot have one name.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6604",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-1 gives the page \"Tools\" the second section \"Found in your agents\", and the empty state of SP-TO-45 says \"Add one here, or from the servers your agents use below.\" AM-12 makes that section Later. The spec assumes that the page has only the section \"MCP servers\", and that the empty state says \"Add one here.\" The other choice: the text of SP-TO-45 stays as it is.",
+    "reason": "AM-12 and MS-08: \"Found in your agents\" is Later. A text does not name a part that is not on the page.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6605",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-87 says that no toast shows after a save. SP-TO-119 lists three success toasts that the build makes: \"Added ${server}\", \"Saved ${server}\" and \"Removed ${server}\". The spec assumes the toasts of SP-TO-119. The other choice: no toast, because the list shows the change.",
+    "reason": "SP-TO-87 describes the prototype, and SP-TO-119 says that the prototype frame has no toast. t3code shows the three toasts.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6606",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-149 says that the build gives a server row a place for its warning text. SP-FR-266 says that the build decides if the key of a thing that does not exist is a problem. The spec assumes that the warning text of a bad value shows in the row of the server, below its name and its address. A key \"mcpServer.<name>.enabled\" with a name that no server has is the problem \"Unknown key\". The other choice for the key: it is no problem, and no place shows it.",
+    "reason": "SP-FR-146 puts the warning text below the other texts of the row. SP-Q324: the daemon gives a value for each thing that exists, so a key with no thing has no Setting definition (SP-FR-133).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6607",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-7 says that no server row is a search result. SP-FR-266 says that a new MCP server gives a new search result. The spec assumes SP-TO-7: the settings search finds the section \"MCP servers\" and no server. The other choice: the search has one result for the switch of each server.",
+    "reason": "SP-TO-7 is the row of this page. SP-FR-266 speaks of three kinds of thing together.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6608",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-28 says that the Project file cannot hold the switch of a server. SP-TO-31, SP-TO-33, SP-TO-111 and SP-Q323 say that the Project file can turn a server off. The spec assumes SP-TO-28. A key \"mcpServer.<name>.enabled\" in the Project file is ignored, and the banner shows it with the kind \"Key not permitted in this file\". A server row thus never shows the text \"Project file\" of SP-D19. The other choice: the Project file can hold the key, and its value applies between the value of the Project and the value of the machine.",
+    "reason": "PF-05 lists what the Project file holds in the first build, and SP-FR-134 repeats the list. The answers of #1764 say that the prototype accepts more keys and that this is a fault of the prototype.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6609",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-127 asks two things: if Cursor reads `~/.cursor/mcp.json`, which PS-12 decides, and if Cursor can use a manual client. The form shows \"Client registration\" for each URL server (SP-Q327). The spec assumes that the adapters of Claude Code and Codex give the client of a server to the Harness. The Cursor adapter gives the server with its URL and its headers, and with no client. The form does not say this. The build proves it with one case for each Harness. The other choice: a text below the toggle names the Harnesses that use the client.",
+    "reason": "ADR 0071: Claude Code and Codex can do the OAuth sign-in of a server themselves, and Cursor takes only headers. t3code does the same when its gateway is off.",
+    "sources": [],
+    "proof": "harness-case",
+    "state": "open",
+    "cites": ["SP-TO-127"]
+  },
+  {
+    "id": "AS-6610",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `mcp-servers`. The field `action` is \"list\", \"set\" or \"remove\". \"list\" takes no other field. \"set\" takes `name`, and `server` or `enabled` or the two, and `level` (AS-6611). `server` replaces the full server: `command` with `args` and `env`, or `url` with `headers` and `oauth` (`clientId`, `clientSecret`, `issuer`, `tokenEndpoint`). A value of `env` or `headers`, and `clientSecret`, is a text, `{ secretRef, prefix }` with a reference from `request-secret`, or `{ stored: true }` to keep a saved secret. \"remove\" takes `name`. Each call gives the list after it: each server with its values, its `enabled` for the machine, and its `enabled` for each Project that has a value. A secret shows as `{ stored: true }`. The Tool refuses each value that the form refuses (SP-TO-76, SP-TO-78 to SP-TO-86), as a Tool failure with the path. The other choice: two Tools, one that reads and one that changes, as in t3code.",
+    "reason": "TO-11 has one Tool for the two features. The fields are those of t3code (`apps/server/src/mcp/toolkits/environment/tools.ts`), with the two fields of the client that a person can fill in the form (FS-R2).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-6611",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-153 says that a server that an agent adds from a thread of a Project is off for the machine and on for that Project. No row says how an agent adds a server for each Project. The spec assumes the field `level` of the Tool `mcp-servers`: \"machine\", or the ID of a Project. With no `level`, a new server is on for the Project of the thread and off for the machine. In a thread with no Project it is on for the machine. A change of a server that exists keeps each switch, unless the call has `enabled`. \"remove\" removes the record and each switch, for the machine and for each Project. The other choice: with no `level`, a new server is on for the machine, as in t3code.",
+    "reason": "SP-TO-153 for the level of a new server. SP-TO-88 for a change, and SP-TO-113 for a remove.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6612",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 has one Tool, `mcp-servers`, that lists and changes the servers. TO-23 says that each Tool says truly if it only reads. Codex asks the person before a Tool that does not only read, below Full access (EN-17). The spec assumes that the Tool says that it can change and destroy. On Codex below Full access, a list thus shows an approval request. The other choice: a second Tool that only lists, which asks nobody on each Harness.",
+    "reason": "TO-11 and TO-23. The same is true for the Tools `settings`, `workflows` and `runs`, so one answer applies to each of them.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6613",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The rows in `cites` describe the section \"Found in your agents\" and the import of a server from the configuration of an agent. AM-12 and DL-08 make that feature Later (MS-08). The spec assumes that the build of MS-07 makes none of these rows. A test of the module shows that the page has no such section, and that the dialog has two modes: add and edit. The rows stay in the list of MS-08 for the time when it is In. The other choice: MS-08 is In, with the read of the configuration files of Claude Code, Codex and Cursor as its source.",
+    "reason": "AM-12, and the reason of MS-08: Later until a decision gives it a source.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": [
+      "SP-TO-51",
+      "SP-TO-91",
+      "SP-TO-92",
+      "SP-TO-97",
+      "SP-TO-101",
+      "SP-TO-102",
+      "SP-TO-104",
+      "SP-TO-106",
+      "SP-TO-108",
+      "SP-TO-124",
+      "SP-TO-125",
+      "SP-TO-126",
+      "SP-TO-129"
+    ]
+  }
+]

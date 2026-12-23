@@ -1,0 +1,366 @@
+[
+  {
+    "id": "MS-07.145",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"playwright\" is off in \"settings.jsonc\", and the file then does not parse. The row \"playwright\" shows the switch off, and no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-07",
+    "cites": ["SP-TO-148", "AS-6602", "SP-FR-112"]
+  },
+  {
+    "id": "MS-07.146",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"settings.jsonc\" does not parse. A person adds the server \"linear\". The row \"linear\" is in the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-07",
+    "cites": ["AS-6602", "SP-FR-260"]
+  },
+  {
+    "id": "MS-07.147",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"mcpServer.playwright.enabled\" has the value \"off\" in \"settings.jsonc\". The banner at the top of the page \"Tools\" shows \"mcpServer.playwright.enabled Value not valid. \"off\" is not valid. Expected true or false. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-07",
+    "cites": ["SP-TO-149", "SP-FR-132", "SP-FR-141", "SP-FR-144", "SP-D16"]
+  },
+  {
+    "id": "MS-07.148",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"mcpServer.playwright.enabled\" has the value \"off\" in \"settings.jsonc\". The switch of \"playwright\" is on. The row shows the warning \"settings.jsonc \"off\" is not valid. Expected true or false. The value is ignored.\" below its name and its address.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-07",
+    "cites": ["SP-TO-149", "AS-6606", "SP-FR-132", "SP-FR-146", "SP-D16"]
+  },
+  {
+    "id": "MS-07.149",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"settings.jsonc\" has the key \"mcpServer.figma.enabled\", and the list has no server \"figma\". The banner shows \"mcpServer.figma.enabled Unknown key. Cogwork has no setting with this key. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-07",
+    "cites": ["AS-6606", "SP-FR-133", "SP-FR-266"]
+  },
+  {
+    "id": "MS-07.150",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of the selected Project has \"mcpServer.playwright.enabled\" with the value false. The switch of \"playwright\" is on, and the row has no text \"Project file\". The banner shows \"mcpServer.playwright.enabled Key not permitted in this file. This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-07",
+    "cites": ["AS-6608", "SP-TO-149", "SP-FR-134", "SP-TO-34", "SP-D19", "SP-TO-132"]
+  },
+  {
+    "id": "MS-07.151",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person writes \"mcp\" into the search field of Settings. The result \"MCP servers\" shows with \"Tools › MCP servers\". The person clicks it. The page \"Tools\" opens, and the heading \"MCP servers\" has the keyboard focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-07",
+    "cites": ["SP-TO-7", "SP-FR-243", "SP-FR-60", "SET-09"]
+  },
+  {
+    "id": "MS-07.152",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person writes \"connector\" into the search field of Settings. The result \"MCP servers\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-07",
+    "cites": ["SP-TO-7"]
+  },
+  {
+    "id": "MS-07.153",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list has the server \"playwright\". A person writes \"playwright\" into the search field of Settings. No result is the server.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-07",
+    "cites": ["SP-TO-7", "AS-6607"]
+  },
+  {
+    "id": "MS-10a.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list has the URL server \"linear\", which is on, and the command server \"playwright\" with one argument, which is off. The agent calls the Tool `mcp-servers` with `action: \"list\"`. The Tool result has \"linear\" with its URL and `enabled: true`, and \"playwright\" with its command, its argument and `enabled: false`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L123"
+    ],
+    "proof": "scenario",
+    "feature": "MS-10a",
+    "cites": ["TO-11", "FS-R2", "AS-6610"]
+  },
+  {
+    "id": "MS-10a.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No server is in the list of Cogwork. The agent calls the Tool `mcp-servers` with `action: \"list\"`. The Tool result is an empty list, with no entry \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10a",
+    "cites": ["SP-TO-147", "AS-6610"]
+  },
+  {
+    "id": "MS-10a.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Plugin \"Linear\" is installed, and no person added a server. The agent calls the Tool `mcp-servers` with `action: \"list\"`. The Tool result has no entry \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10a",
+    "cites": ["AS-6603"]
+  },
+  {
+    "id": "MS-10a.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"linear\" has the header \"Authorization\" with a saved secret and the header \"X-Team\" with the value \"blue\" and \"Secret\" off. The agent lists the servers. The Tool result shows \"Authorization\" as `{ \"stored\": true }` and \"X-Team\" as \"blue\", and it does not have the secret.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10a",
+    "cites": ["SP-TO-110", "AS-6610"]
+  },
+  {
+    "id": "MS-10a.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"linear\" is off for the machine and on for the Project \"docs-site\". The agent lists the servers. The entry \"linear\" has `enabled: false` for the machine and `true` for \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10a",
+    "cites": ["SP-TO-153", "AS-6610"]
+  },
+  {
+    "id": "MS-10a.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of Claude Code is in \"Supervised\". The agent calls the Tool `mcp-servers` with `action: \"list\"`. No approval request shows, and the agent gets the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10a",
+    "cites": ["AM-02", "AM-04"]
+  },
+  {
+    "id": "MS-10a.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of Codex is in \"Supervised\". The agent calls the Tool `mcp-servers` with `action: \"list\"`. An approval request shows. The person clicks \"Approve\", and the agent gets the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10a",
+    "cites": ["AS-6612", "AM-04"]
+  },
+  {
+    "id": "MS-10a.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of Codex in \"Full access\" is in plan mode. The agent calls the Tool `mcp-servers` with `action: \"list\"`. The agent gets the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10a",
+    "cites": ["AM-02"]
+  },
+  {
+    "id": "MS-10a.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `mcp-servers` with `action: \"list\"`. The timeline shows the call as one tool call, and a click on it opens its result.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L123"
+    ],
+    "proof": "scenario",
+    "feature": "MS-10a",
+    "cites": ["MA-429"]
+  },
+  {
+    "id": "MS-10b.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is in \"Full access\". The agent calls the Tool `mcp-servers` to add \"linear\" with a URL. The page \"Tools\" shows the row \"linear\" with that URL and its switch on.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L124"
+    ],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["TO-11", "AM-02", "FS-R2", "AS-6610", "AS-6611"]
+  },
+  {
+    "id": "MS-10b.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is in \"Full access\". The agent calls the Tool `mcp-servers` to add \"playwright\" with `command: \"npx\"` and `args: [\"@playwright/mcp@latest\"]`. The page \"Tools\" shows the row \"playwright\" with \"npx @playwright/mcp@latest\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L124"
+    ],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["TO-11", "AS-6610"]
+  },
+  {
+    "id": "MS-10b.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of the Project \"cogwork\" is in \"Full access\". Its agent adds \"linear\" with no level. With \"All projects\" selected, the row \"linear\" shows \"Turned off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["SP-TO-153", "AS-6611"]
+  },
+  {
+    "id": "MS-10b.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread of the Project \"cogwork\" added \"linear\" with no level. A person selects \"cogwork\" on the page \"Tools\". The switch of \"linear\" is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["SP-TO-153", "AS-6611"]
+  },
+  {
+    "id": "MS-10b.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread of the Project \"cogwork\" added \"linear\" with no level. A person sends the next message in that thread. The Harness gets the server \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["SP-TO-153", "SP-TO-109", "PO-A3"]
+  },
+  {
+    "id": "MS-10b.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread of the Project \"cogwork\" added \"linear\" with no level. A person sends the first message of a new thread in a different Project. The Harness does not get the server \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["SP-TO-153", "SP-TO-112"]
+  },
+  {
+    "id": "MS-10b.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread of the Project \"cogwork\" adds \"linear\" with `level: \"machine\"`. With \"All projects\" selected, the switch of \"linear\" is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AS-6611"]
+  },
+  {
+    "id": "MS-10b.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page \"Tools\" is open, and it has no server. The agent of a thread adds \"linear\". The row \"linear\" shows on the page, with no act of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["SP-TO-123"]
+  },
+  {
+    "id": "MS-10b.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"linear\" is off for \"All projects\". The agent calls the Tool `mcp-servers` to give \"linear\" a new URL. The row \"linear\" shows the new URL and \"Turned off\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L124"
+    ],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AS-6611", "SP-TO-88", "TO-11"]
+  },
+  {
+    "id": "MS-10b.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"playwright\" is on. The agent calls the Tool `mcp-servers` with `action: \"set\"`, the name \"playwright\", `enabled: false` and `level: \"machine\"`. With \"All projects\" selected, the row \"playwright\" shows \"Turned off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AS-6610", "SP-TO-28", "SET-06"]
+  },
+  {
+    "id": "MS-10b.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `mcp-servers` with `action: \"remove\"` and the name \"linear\". The row \"linear\" is not on the page \"Tools\", and the dialog \"Remove linear?\" does not show.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L124"
+    ],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["TO-11", "SP-TO-44", "AM-02", "AS-6611"]
+  },
+  {
+    "id": "MS-10b.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread of the Project \"cogwork\" removes \"linear\", which has a value for \"All projects\" and a value for \"cogwork\". \"settings.jsonc\" and the Settings file of \"cogwork\" have no key \"mcpServer.linear.enabled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["SP-TO-113", "AS-6611"]
+  },
+  {
+    "id": "MS-10b.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No server has the name \"linear\". The agent calls the Tool `mcp-servers` with `action: \"remove\"` and the name \"linear\". The Tool call gives no failure.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["TO-30"]
+  },
+  {
+    "id": "MS-10b.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in \"Supervised\". The agent calls the Tool `mcp-servers` to add \"linear\". The Tool call gives a failure, and the page \"Tools\" has no row \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AM-02"]
+  }
+]
