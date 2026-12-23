@@ -78,7 +78,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["WR-30", "WR-D8", "WR-D2"]
+    "cites": ["WR-30", "WR-D8", "WR-D2", "LP-Q2"]
   },
   {
     "id": "AU-06.8",
@@ -265,7 +265,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["WR-23", "WE-D5"]
+    "cites": ["WR-23"]
   },
   {
     "id": "AU-06.25",

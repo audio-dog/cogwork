@@ -11,151 +11,251 @@
         "words": "Two pause controls. AS-7113 and lines .178 and .181 put a button \"Scheduling live\"/\"Paused\" in the row \"Threads\" of the Workflows mode, with the banner also above a thread. AS-7008 (workflow-editor, lines AU-05.304, .309, .310) puts the switch \"Pause Runs\" first on the Settings page \"Workflows\", with the banner only at the top of the main view of the Workflows. A builder of both gets two controls and two banner places. Keep one assumption and one set of lines.",
         "source": "AS-7008",
         "verdict": "wrong",
-        "rows": ["AU-06.178", "AU-06.181", "AS-7113"]
+        "rows": ["AU-06.178", "AU-06.181", "AS-7113"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.179", "AU-06.180", "AS-7008"]
+        }
       },
       {
         "words": "The wait reason while paused is \"Scheduling is paused\" (lines .179, .180, AS-7111). AS-7008, AS-7010 and AU-05.309 give \"Runs are paused\" for the same state.",
         "source": "AS-7010",
         "verdict": "wrong",
-        "rows": ["AU-06.179", "AU-06.180", "AS-7111", "AS-7113"]
+        "rows": ["AU-06.179", "AU-06.180", "AS-7111", "AS-7113"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.179", "AU-06.180", "AS-7008", "AS-7010"]
+        }
       },
       {
         "words": "The daily budget reason is \"The limit of Runs for today is used\". AS-7010 and AU-05.244 give \"{n} of {n} Runs today\" (\"1 of 1 Runs today\").",
         "source": "AS-7010",
         "verdict": "wrong",
-        "rows": ["AU-06.211", "AU-06.212", "AS-7111"]
+        "rows": ["AU-06.211", "AU-06.212", "AS-7111"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.211", "AU-06.212", "AS-7010"]
+        }
       },
       {
         "words": "The Branch lease reason is \"A different Run holds the branch {branch}\". AS-7010 gives \"The branch {branch} is in use by a different Run\".",
         "source": "AS-7010",
         "verdict": "wrong",
-        "rows": ["AU-06.227", "AS-7111"]
+        "rows": ["AU-06.227", "AS-7111"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.227", "AS-7010"]
+        }
       },
       {
         "words": "The Diagnostic reason is \"{Workflow} does not run: {message}\". AS-7010 gives \"This Workflow does not run: {message}\".",
         "source": "AS-7010",
         "verdict": "wrong",
-        "rows": ["AU-06.225", "AS-7111"]
+        "rows": ["AU-06.225", "AS-7111"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.225", "AS-7010"]
+        }
       },
       {
         "words": "The MCP reason is \"linear is not ready\" (lines .217, .218, and the problem text in .116). AS-7010, AU-05.233 and AU-05.303 give \"The MCP server linear is not ready\".",
         "source": "AS-7010",
         "verdict": "wrong",
-        "rows": ["AU-06.217", "AU-06.218", "AU-06.116", "AS-7111", "AS-7103"]
+        "rows": ["AU-06.217", "AU-06.218", "AU-06.116", "AS-7111", "AS-7103"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.217", "AU-06.218", "AU-06.116", "AS-7010", "AS-7103"]
+        }
       },
       {
         "words": "The cause of a failed result is the fixed text \"The agent did not do it\" (also a group heading). AS-7011 (workflow-editor, the same question) says that the cause of \"not done\" is the reason that the agent gave, and that the group in \"Needs you\" has the cause as its name. With AS-7011 each failed result is its own group.",
         "source": "AS-7011",
         "verdict": "wrong",
-        "rows": ["AU-06.79", "AU-06.100", "AU-06.101", "AU-06.202", "AS-7104"]
+        "rows": ["AU-06.79", "AU-06.100", "AU-06.101", "AU-06.202", "AS-7104"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.79", "AU-06.100", "AU-06.101", "AU-06.202", "AS-7011"]
+        }
       },
       {
         "words": "Agent reported done and the condition is still true: AU-06 writes the cause \"The check is still red\" (and \"The conflict is still there\" and others). AS-7023 and AS-7011 give one text, \"the agent reported done, and the condition is still true\".",
         "source": "AS-7023",
         "verdict": "wrong",
-        "rows": ["AU-06.81", "AU-06.82", "AU-06.83", "AU-06.102", "AU-06.140", "AS-7104"]
+        "rows": ["AU-06.81", "AU-06.82", "AU-06.83", "AU-06.102", "AU-06.140", "AS-7104"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.81", "AU-06.82", "AU-06.83", "AU-06.102", "AU-06.140", "AS-7011", "AS-7023"]
+        }
       },
       {
         "words": "The other causes of AS-7104 do not agree with AS-7011 (AU-05.287, .288): \"The Harness stopped\" against \"3 continuations in a row\", \"A usage limit\" against \"usage limit\", \"You stopped it\" against \"a person stopped it\", \"The time limit of {n} hours\", \"The agent gave no result\" and \"No worktree\" against the same texts with a small first letter. AS-7104 also has no text for \"the thread was deleted\" (AS-221).",
         "source": "AS-7011",
         "verdict": "wrong",
-        "rows": ["AU-06.103", "AU-06.104", "AS-7104"]
+        "rows": ["AU-06.103", "AU-06.104", "AS-7104"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.103", "AU-06.104", "AU-06.250", "AS-7011"]
+        }
       },
       {
         "words": "AS-7120 keeps the end \"done\" in the Run record. AS-7023 says that the Run ends as \"not done\". This changes the status rule (MA-323), the chain Trigger and the Tool `runs`.",
         "source": "AS-7023",
         "verdict": "wrong",
-        "rows": ["AS-7120"]
+        "rows": ["AS-7120"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.102", "AS-7023"]
+        }
       },
       {
         "words": "AS-7112 shows the start toast only when a Work item matched. AS-7310 (lines AU-16.20, .21) also counts each missed schedule, so a toast shows with no Work item. Line .183 does not say that no schedule was missed.",
         "source": "AS-7310",
         "verdict": "wrong",
-        "rows": ["AU-06.183", "AS-7112"]
+        "rows": ["AU-06.183", "AS-7112"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "NW-09 counts \"items waited\", and a missed schedule is not a Work item. AS-7112 counts the Work items and has the lower number, so AS-7310 goes, and AU-16 takes AS-7112. Line AU-06.183 agrees with AS-7112: no Work item, no toast."
+        }
       },
       {
         "words": "AS-7102 puts \"the chat threads and the Runs that wait for an approval, an answer or a plan\" in \"Needs you\". WR-39, WR-35 and WR-15 give only a chat thread that waits for an approval or an answer. A chat thread with a plan is not in the list.",
         "source": "WR-39",
         "verdict": "wrong",
-        "rows": ["AS-7102"]
+        "rows": ["AS-7102"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7102"]
+        }
       },
       {
         "words": "AS-7102 adds each shared problem to the count of the chip. WR-15 and WR-A4 say that the count is the waiting chat threads plus the Runs. The assumption names WR-35 only, so the maintainer does not see that it changes WR-15 and WR-A4.",
         "source": "WR-15",
         "verdict": "wrong",
-        "rows": ["AU-06.80", "AS-7102"]
+        "rows": ["AU-06.80", "AS-7102"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.80", "AS-7102"]
+        }
       },
       {
         "words": "Line .59 has \"a second person opens an issue\" and expects a Run. SP-08 starts a Run only for a person with write access; the line does not say it (lines .179 and .207 do).",
         "source": "SP-08",
         "verdict": "wrong",
-        "rows": ["AU-06.59"]
+        "rows": ["AU-06.59"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.59"]
+        }
       },
       {
         "words": "Exact words: the lines say that the sentence \"names the label\", \"names the login of the author and the missing write access\" and \"names the assignee\". No line and no assumption gives the text after \"Does not match:\" for a label, an author or an assignee.",
         "source": "NW-08",
         "verdict": "wrong",
-        "rows": ["AU-06.196", "AU-06.199", "AU-06.200", "AS-7110"]
+        "rows": ["AU-06.196", "AU-06.199", "AU-06.200", "AS-7110"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.196", "AU-06.199", "AU-06.200", "AU-06.252", "AU-06.253", "AU-06.254", "AS-7122"]
+        }
       },
       {
         "words": "AS-7118 repeats AS-3203 (same four ids and labels) and leaves out its group \"Navigation\". The lines of ST-04 cite AS-3203. Cite AS-3203 and remove or narrow AS-7118 to the case with the Workflows open.",
         "source": "AS-3203",
         "verdict": "wrong",
-        "rows": ["AU-06.173", "AU-06.174", "AU-06.175", "AS-7118"]
+        "rows": ["AU-06.173", "AU-06.174", "AU-06.175", "AS-7118"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.173", "AU-06.174", "AU-06.175", "AU-06.176", "AU-06.177", "AS-3203", "AS-7118"]
+        }
       },
       {
         "words": "The Run banner of a Run that \"Run now\" or the Tool `runs` started shows the Workflow and the Work item and no sentence of a Trigger. AS-2920 is not in `bears`, and line .131 and WR-61 give the builder of the banner a Trigger sentence each time (lines AU-14.6 and AU-05.252 have the other case).",
         "source": "AS-2920",
         "verdict": "not-covered",
-        "rows": ["AU-06.131"]
+        "rows": ["AU-06.131"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.245", "AS-2920"]
+        }
       },
       {
         "words": "With a Workflow chosen the accessible name of the filter button is \"Workflow: {name}\". Line .28 has the tooltip and the dot only.",
         "source": "WR-21",
         "verdict": "in-part",
-        "rows": ["AU-06.28"]
+        "rows": ["AU-06.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.239"]
+        }
       },
       {
         "words": "The breadcrumb of the Workflows mode is a `nav` with the name \"Workflow breadcrumb\" that holds a list. A picture does not show it, and no line or module-test assumption has it.",
         "source": "WR-76",
         "verdict": "not-covered",
-        "rows": []
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.242"]
+        }
       },
       {
         "words": "While the menu of the Workflow filter is open, its button has the hover fill.",
         "source": "WR-22",
         "verdict": "not-covered",
-        "rows": ["AU-06.28"]
+        "rows": ["AU-06.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.240"]
+        }
       },
       {
         "words": "The menu button has no dot when the count is 0. Lines have the dot, and no dot with \"Needs you\" on, and not the count 0 case.",
         "source": "WR-18",
         "verdict": "in-part",
-        "rows": ["AU-06.20", "AU-06.21"]
+        "rows": ["AU-06.20", "AU-06.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.241"]
+        }
       },
       {
         "words": "A row with a cut title has a tooltip (WR-43). Line .72 says that the hover card shows the full title, so no line has the tooltip, and it states a different part than the row.",
         "source": "WR-43",
         "verdict": "in-part",
-        "rows": ["AU-06.72"]
+        "rows": ["AU-06.72"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.72"]
+        }
       },
       {
         "words": "The fade is on each list. Line .15 has the list of \"Runs\" only; no line has \"Needs you\" or the list of Workflows.",
         "source": "WR-3",
         "verdict": "in-part",
-        "rows": ["AU-06.15"]
+        "rows": ["AU-06.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.15", "AU-06.243", "AU-06.244"]
+        }
       },
       {
         "words": "`bears` has three replaced rows, LP-155, LP-157 and WE-D5, and line .24 cites WE-D5. Their words are only \"Replaced by …\", and a ticket prints them.",
         "source": "WE-D5",
         "verdict": "wrong",
-        "rows": ["AU-06.24"]
+        "rows": ["AU-06.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06.24"]
+        }
       },
       {
         "words": "`files` lacks apps/web/src/components/workflows/useWorkflowThreadOpen.ts and WorkflowThreadPane.tsx (a Run opens its thread), WorkflowRunProgress.tsx (the state of a Run) and WorkflowsEmpty.tsx (the empty texts).",
         "source": "AU-06",
         "verdict": "wrong",
-        "rows": []
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-06"]
+        }
       }
     ]
   }

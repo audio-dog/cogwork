@@ -107,7 +107,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["WR-55", "WM-41", "WR-33"]
+    "cites": ["WR-55", "WM-41", "WR-33", "WM-31"]
   },
   {
     "id": "AU-06.49",
@@ -224,11 +224,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The filter \"Runs\" is on, and a second person opens an issue that a Workflow matches. The new Run starts. The group \"Working\" has a row for it with no click of the person.",
+    "words": "The filter \"Runs\" is on, and a second person with write access opens an issue that a Workflow matches. The new Run starts. The group \"Working\" has a row for it with no click of the person.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["LP-104", "LP-105", "WR-28", "WR-G8"]
+    "cites": ["LP-104", "LP-105", "WR-28", "WR-G8", "SP-08"]
   },
   {
     "id": "AU-06.60",
@@ -367,7 +367,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The filter \"Runs\" is on, and the title of a thread is cut with \"…\". A person puts the pointer on the row. The card at the right of the row shows the full title.",
+    "words": "The filter \"Runs\" is on, and the title of a thread is cut with \"…\". A person puts the pointer on the title in its row. A tooltip shows the full title.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
