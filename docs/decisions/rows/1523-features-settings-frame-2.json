@@ -241,7 +241,12 @@
     "proof": "scenario",
     "answer": "In",
     "does": "\"Something went wrong\" with Copy error, Try again, Reload app, **Use bundled frontend**. Also \"Page not found\" with Go home.",
-    "files": ["apps/web/src/routes/__root.tsx"],
-    "bears": []
+    "files": [
+      "apps/web/src/routes/__root.tsx",
+      "apps/web/src/components/ui/standalone-page.tsx",
+      "apps/web/src/hooks/useCopyToClipboard.ts",
+      "apps/web/src/lib/chunkReloadGuard.ts"
+    ],
+    "bears": ["CF-02", "RD-709", "AS-6903"]
   }
 ]

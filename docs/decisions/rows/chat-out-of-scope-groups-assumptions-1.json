@@ -1,0 +1,37 @@
+[
+  {
+    "id": "AS-6901",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "RM-10a says that a thread continues when the person closes the window, and no row says what the close button does. RD-1020 moves the value `closeToHide` into the Settings file of the machine, and no Settings page has a row for it. The spec assumes that the close button hides the window with no question, and the app, the daemon and the agents continue. The icon of the app and the item \"Show cogwork\" of the tray icon (RD-1018) show the same window again. The app ends only when the person quits it. The setting is `background.closeToHide`, a boolean of the machine, with the default `true` and the mark \"file only\" (SET-09). With the value `false`, the close button quits the app, also with no question (PO-A5). The other choice: no setting, and the close button always hides the window.",
+    "reason": "The app does this today, with the default `true` (read in source, `main/window.ts`, `main/window-preferences.ts`). RD-1020 and RD-1021 keep the value. ST-18, the quit and close behaviour of t3code, is Later, so no page gets a row.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6902",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The reason of BR-10 names two Tools of t3code, `html_preview` and `html_render`. The Tool catalog TO-11 has one, `show-html`. The spec assumes one Tool: `show-html` shows the page. The agent gets no picture of the page before it shows it, and Cogwork downloads no headless Chromium for that. The other choice: a second Tool gives the agent a picture of the page first, as `html_preview` does.",
+    "reason": "TO-11 is newer than the reason of BR-10, and it lists each Tool. In t3code, only `html_preview` and the measure of the height need the headless Chromium, and in Cogwork the window measures the height (LP-241; read in source).",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/toolkits/html/tools.ts#L30-L77"
+    ],
+    "proof": "structure-check",
+    "state": "open"
+  },
+  {
+    "id": "AS-6903",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "XX-3 shows a screen when a page fails and when an address is no page. No act of a person in the window makes one of the two occur, and a Scenario has no ability for it. The spec assumes two calls of the fixture. `cogwork.failPage({ message, times })` makes the next page that the window opens throw an error with that message, for the given number of times. `cogwork.openAddress(path)` opens a path in the router of the window. Each call works from outside the app, through the router object that TanStack Router puts on the window (`__TSR_ROUTER__`), so the built app has no code for a test. The other choice: a test of the component proves the two screens, and XX-3 has no Scenario.",
+    "reason": "The router of the window has its history in memory, so the window has no address bar and no URL (read in source, `router.tsx`). TanStack Router 1.171.27 sets `__TSR_ROUTER__` (read in source, `router-core/src/router.ts`). FG-01 keeps each fake at the edge. Not ran.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  }
+]

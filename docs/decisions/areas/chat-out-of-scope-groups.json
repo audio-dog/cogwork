@@ -73,7 +73,77 @@
       "to": 6999
     },
     "reads": [],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "SP-CH-18",
+        "reason": "It is about the words of the setting \"Open subagents and side chats in\". It names RM-06 only as the reason, and TH-26 lists it."
+      },
+      {
+        "row": "AS-2327",
+        "reason": "It is an ability of the Scenario fixture, and the area verification-proof builds it. Not RM-10a: a Scenario of RM-10a uses the two calls, and AS-6901 holds what the close button does."
+      },
+      {
+        "row": "SP-AB-31",
+        "reason": "It is about the rows of the Settings page About. It names RM-13 only as the reason that the row \"Mobile app\" is not there."
+      },
+      {
+        "row": "SP-AP-190",
+        "reason": "It is about the list \"Thread details\" of the page Appearance. It names RM-24 only as the reason that \"Machine load\" is not there, and TH-24 lists it."
+      },
+      {
+        "row": "KB-12",
+        "reason": "It is about the command `chat.find` of SH-02. It names BR-01 only for the context key `previewFocus`."
+      },
+      {
+        "row": "SP-KB-314",
+        "reason": "It is about the condition select of the Keybindings page. It names BR-01 only as the reason that `previewOpen` is not there."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "PO-A5",
+        "feature": "TC-09"
+      },
+      {
+        "row": "SP-GE-60",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-GE-60",
+        "feature": "AU-16"
+      },
+      {
+        "row": "AS-6901",
+        "feature": "AU-16"
+      },
+      {
+        "row": "SP-AP-169",
+        "feature": "ST-26"
+      },
+      {
+        "row": "SP-AP-169",
+        "feature": "ST-11"
+      },
+      {
+        "row": "LP-248",
+        "feature": "DI-07a"
+      },
+      {
+        "row": "SP-AP-57",
+        "feature": "DI-07a"
+      },
+      {
+        "row": "MA-628",
+        "feature": "CO-19"
+      },
+      {
+        "row": "KB-12",
+        "feature": "SH-02"
+      },
+      {
+        "row": "SP-KB-314",
+        "feature": "ST-03"
+      }
+    ]
   }
 ]

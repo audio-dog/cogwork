@@ -12,8 +12,34 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The agent makes a chart, a diagram, or a mockup as an HTML page. The page shows above the reply in a sandbox, and opens full size.",
-    "files": ["docs/user/html-renders.md", "apps/web/src/components/chat/HtmlRenderFrame.tsx"],
-    "bears": ["TO-11", "FS-R2", "LP-241"]
+    "files": [
+      "docs/user/html-renders.md",
+      "apps/server/src/mcp/toolkits/html/tools.ts",
+      "apps/server/src/mcp/toolkits/html/handlers.ts",
+      "apps/server/src/htmlRender/HtmlRender.ts",
+      "packages/shared/src/htmlRender.ts",
+      "apps/web/src/session-logic.ts",
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "apps/web/src/components/chat/HtmlRenderFrame.tsx",
+      "apps/web/src/components/chat/HtmlRenderDialog.tsx",
+      "apps/web/src/components/files/BrowserDocumentFrame.tsx",
+      "apps/web/src/hooks/useHtmlRenderTheme.ts",
+      "apps/web/src/components/chat/chatCanvasLayout.ts"
+    ],
+    "bears": [
+      "TO-11",
+      "FS-R2",
+      "LP-241",
+      "LP-217",
+      "SP-AP-33",
+      "SP-AP-169",
+      "MA-628",
+      "AM-04",
+      "TO-22",
+      "TO-23",
+      "TO-40",
+      "AS-6902"
+    ]
   },
   {
     "id": "BR-11",
@@ -45,8 +71,17 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Mermaid code blocks show as diagrams . A setting renders LaTeX math.",
-    "files": ["docs/user/appearance.md", "apps/web/src/components/chat/MermaidDiagram.tsx"],
-    "bears": ["LP-248", "SP-AP-57"]
+    "files": [
+      "docs/user/appearance.md",
+      "apps/web/src/components/ChatMarkdown.tsx",
+      "apps/web/src/components/chat/MarkdownMermaidCodeBlock.tsx",
+      "apps/web/src/components/chat/MermaidDiagram.tsx",
+      "apps/web/src/components/chat/ExpandedImageDialog.tsx",
+      "apps/web/src/markdown/wordsHast.ts",
+      "packages/shared/src/markdownMath.ts",
+      "apps/web/src/markdown-clipboard.ts"
+    ],
+    "bears": ["LP-248", "SP-AP-57", "SP-AP-169", "RD-1108"]
   },
   {
     "id": "BR-01",

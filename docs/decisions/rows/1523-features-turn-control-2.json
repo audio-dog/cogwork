@@ -267,6 +267,17 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["PO-A5"]
+    "bears": [
+      "PO-A5",
+      "SP-GE-60",
+      "SP-12",
+      "PO-42",
+      "MA-1114",
+      "RD-1015",
+      "RD-1018",
+      "RD-1020",
+      "RD-1021",
+      "AS-6901"
+    ]
   }
 ]
