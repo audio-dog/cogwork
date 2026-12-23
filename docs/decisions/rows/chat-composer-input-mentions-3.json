@@ -61,7 +61,7 @@
     ],
     "proof": "scenario",
     "feature": "CO-06",
-    "cites": []
+    "cites": ["LP-84", "AS-6405"]
   },
   {
     "id": "CO-06.7",
@@ -151,8 +151,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A sent message has the thread chip \"Repair the login test\". A person deletes that thread. The chip in the message says \"Thread no longer available\".",
-    "sources": [],
+    "words": "A sent message has the thread chip \"Repair the login test\". A person deletes that thread and puts the pointer on the chip in the message. The chip continues to have the text \"Repair the login test\", and its tooltip \"Thread no longer available\" shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-markdown-chips.tsx"
+    ],
     "proof": "scenario",
     "feature": "CO-06",
     "cites": ["LP-252"]
@@ -177,7 +179,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "CO-06",
-    "cites": ["AS-4104", "LP-291", "WR-D8"]
+    "cites": ["AS-4104", "LP-291", "WR-D8", "WR-47"]
   },
   {
     "id": "CO-07.1",
@@ -265,17 +267,6 @@
     "cites": ["SP-PR-200"]
   },
   {
-    "id": "CO-07.8",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Projects \"docs-old\" and \"docs-site\" exist, and only \"docs-site\" is pinned. A person types `@docs` in the composer. In the menu, the Project \"docs-site\" is above the Project \"docs-old\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "CO-07",
-    "cites": ["SP-PR-200", "SP-PR-17"]
-  },
-  {
     "id": "CO-07.9",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -284,7 +275,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "CO-07",
-    "cites": ["MA-434"]
+    "cites": ["MA-434", "LP-233"]
   },
   {
     "id": "CO-09.1",

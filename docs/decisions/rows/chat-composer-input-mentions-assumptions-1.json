@@ -54,10 +54,22 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "MA-905 says that each pull request works on one Repository at a time, and it names the Repository picker of the diff pane and that of the Git actions. No row says which Repository the menu of `#` uses when the working folder of a thread has two or more. It uses the Repository that the Repository picker of the Git actions has selected. The other choice: the menu lists the pull requests of all the Repositories, each with the name of its Repository.",
+    "words": "MA-905 says that each pull request works on one Repository at a time, and AS-4605 makes the Repository picker of the Git actions the part \"Repositories\" of the thread details card, where each row can be closed. No row says which Repository the menu of `#` uses when the working folder of a thread has two or more. It uses the Repository whose row the person opened last in that part, also after the row closes. When the person opened no row in the thread, it uses the first row. On the home screen, it uses the first Repository of the Project. The other choice: the menu lists the pull requests of all the Repositories, each with the name of its Repository.",
     "reason": "MA-905 gives the rule of one Repository at a time, and the Git actions are the place where a person opens a pull request.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-4106",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-270 gives the banner of a held send, and LP-267 keeps it above the composer while a question shows. The banner shows only for the short time in which Cogwork prepares an attached image, so no Scenario can reach it. When a person sends a message before the image is ready, the banner shows \"Sending once image is ready\", \"Edit or press Esc to cancel\" and \"Cancel\", and the message goes when the image is ready. The banner stays above the composer when the agent asks a question. \"Cancel\" and Esc send nothing, and the text and the image stay in the composer. The spec assumes that a test of the module proves this. The other choice: a Scenario ability that holds the preparation of an image.",
+    "reason": "The words are those of LP-270, and LP-267 names the held send. t3code does the same (`ComposerHeldSendBanner.tsx`).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["LP-267"]
   }
 ]

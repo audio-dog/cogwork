@@ -195,13 +195,14 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The composer is empty, and the clipboard has a text of 32,768 bytes. A person pastes it into the composer. The composer shows a file chip, and it does not show the text.",
+    "words": "The composer is empty, and the clipboard has a text of 32,768 bytes. A person pastes it into the composer. The text of the composer has a chip \"pasted-text.txt\", and it does not show the pasted text.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/textPaste.ts#L47"
     ],
     "proof": "scenario",
     "feature": "CO-02",
-    "cites": []
+    "cites": ["AS-4102"]
   },
   {
     "id": "CO-02.2",
@@ -234,7 +235,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person puts a text of 120,001 characters into the composer, in parts that are each smaller than 32 KiB, and presses Enter. The text stays in the composer. Below it, the text \"Prompt is 1 character over the 120,000-character limit. Shorten or split it before sending.\" shows, and the fake Harness gets no message.",
+    "words": "The composer has a text of 120,000 characters, which a person pasted in parts that are each smaller than 32 KiB. The person types one more character and presses Enter. The text stays in the composer. Below it, the text \"Prompt is 1 character over the 120,000-character limit. Shorten or split it before sending.\" shows, and the fake Harness gets no message.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/composerSubmission.ts#L15-L37"
@@ -272,22 +273,24 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has a conversation with Claude Code. A person selects a Codex model whose context window has no room for the new message, types a message and sends it. The message stays in the composer.",
+    "words": "A custom model of Codex has no context window in the Harness catalog, so its window is 128,000 tokens. A thread on \"Opus 5\" has one turn. A person selects the custom model, puts a text of 100,000 characters into the composer, in parts that are each smaller than 32 KiB, and sends it. The composer continues to have the 100,000 characters, and the fake Harness gets no message.",
     "sources": [],
     "proof": "scenario",
     "feature": "CO-02",
-    "cites": ["PH-33", "PH-62"]
+    "cites": ["PH-33", "PH-62", "PH-31", "PH-32", "PH-34"]
   },
   {
     "id": "CO-02.8",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has a conversation with Claude Code. A person selects a Codex model whose context window has no room for the new message, and sends a message. A row at the composer names two actions: make the message shorter, or select a model with a larger context window.",
-    "sources": [],
+    "words": "A custom model of Codex has no context window in the Harness catalog, so its window is 128,000 tokens. A thread on \"Opus 5\" has one turn. A person selects the custom model and sends a text of 100,000 characters. A row at the composer shows \"The request leaves too little context for a provider handoff. Shorten the request or use a larger-context model; the current request has not been truncated.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/provider-core/src/server/failure.ts#L28"
+    ],
     "proof": "scenario",
     "feature": "CO-02",
-    "cites": ["PH-33", "PH-62"]
+    "cites": ["PH-33", "PH-62", "PH-31", "PH-32", "PH-34"]
   },
   {
     "id": "CO-03.1",

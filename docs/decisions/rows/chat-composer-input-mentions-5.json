@@ -1,0 +1,301 @@
+[
+  {
+    "id": "CO-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Rich text composer\" is off, and the Project folder has the file \"src/composer.tsx\". A person types `@compo` in the composer and presses Enter. The composer has a chip \"composer.tsx\" in place of `@compo`, and the fake Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["LP-289", "SP-CH-14"]
+  },
+  {
+    "id": "CO-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer is empty, and no request of the thread waits. The Subagent \"Check the tests\" asks for an approval. The card \"Approval needed from Check the tests\" shows above the composer, and the placeholder of the composer stays \"Ask anything. @ files, $ skills, / commands\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["AS-6205", "LP-287"]
+  },
+  {
+    "id": "CO-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"wysiwyg\" in the search field of Settings. The results show \"Rich text composer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["SP-CH-2"]
+  },
+  {
+    "id": "CO-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `composer.richText` with the default value `true`. A person opens the page Chat of Settings. The row \"Rich text composer\" shows the button \"Reset Rich text composer to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["SP-CH-20", "SP-FR-109"]
+  },
+  {
+    "id": "CO-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned off the switch \"Rich text composer\". The person clicks the button \"Reset Rich text composer to default\". The switch is on, the button goes, and the file `settings.jsonc` has no key `composer.richText`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-01",
+    "cites": ["SP-CH-20", "SP-FR-109"]
+  },
+  {
+    "id": "CO-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read\" and the chip \"pasted-text.txt\" of a pasted text of 40,000 bytes. A person clicks \"Remove pasted-text.txt\" on the chip and sends the message. The fake Harness gets \"Read\" with no file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": ["AS-4102"]
+  },
+  {
+    "id": "CO-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read and explain\", and the cursor is after \"Read \". A person pastes a text of 40,000 bytes. The chip \"pasted-text.txt\" is between \"Read\" and \"and explain\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": ["AS-4101"]
+  },
+  {
+    "id": "CO-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has only the chip \"pasted-text.txt\" of a pasted text. A person types \"Read\" before the chip and \"first\" after it. The composer has \"Read\", the chip and \"first\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": ["AS-4101"]
+  },
+  {
+    "id": "CO-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read\" and then the chip \"pasted-text.txt\" of a pasted text, and the cursor is immediately after the chip. A person presses Backspace one time. The full chip goes, and the text \"Read\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-02",
+    "cites": ["AS-4202"]
+  },
+  {
+    "id": "CO-03.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read and explain\", and the cursor is after \"Read \". A person clicks \"Attach files\" and picks \"notes.md\". The chip \"notes.md\" is between \"Read\" and \"and explain\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["AS-4101"]
+  },
+  {
+    "id": "CO-03.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has only the chip of the attached file \"notes.md\". A person types \"Read\" before the chip and \"first\" after it. The composer has \"Read\", the chip and \"first\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["AS-4101"]
+  },
+  {
+    "id": "CO-03.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read\" and then the chip of the attached file \"notes.md\", and the cursor is immediately after the chip. A person presses Backspace one time and sends the message. The fake Harness gets \"Read\" with no file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-03",
+    "cites": ["AS-4202", "AS-4102"]
+  },
+  {
+    "id": "CO-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Use and explain\", and the cursor is after \"Use \". A person drops the folder \"design-tokens\" on the composer. The chip \"design-tokens\" is between \"Use\" and \"and explain\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-04",
+    "cites": ["AS-4101"]
+  },
+  {
+    "id": "CO-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has only the chip \"design-tokens\" of a dropped folder. A person types \"Use\" before the chip and \"first\" after it. The composer has \"Use\", the chip and \"first\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-04",
+    "cites": ["AS-4101"]
+  },
+  {
+    "id": "CO-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Use\" and then the chip \"design-tokens\" of a dropped folder, and the cursor is immediately after the chip. A person presses Backspace one time. The full chip goes, and the text \"Use\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-04",
+    "cites": ["AS-4202"]
+  },
+  {
+    "id": "CO-05.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file \"main.py\". A person types `@main` in the composer and clicks the row \"main.py\". The chip \"main.py\" in the composer has the icon of a Python file, and not the icon of a general file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["SP-AP-181", "SP-D10"]
+  },
+  {
+    "id": "CO-05.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read\" and then the file chip \"composer.tsx\", and the cursor is immediately after the chip. A person presses Backspace one time. The full chip goes, and the text \"Read\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-05",
+    "cites": ["AS-4202"]
+  },
+  {
+    "id": "CO-06.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The threads \"Repair the login test\" and \"Repair the login page\" exist, and a different thread is open. The menu of `@Repair` shows the two with the first row highlighted. A person presses Arrow Down and then Tab. The composer has the thread chip of the second row, and the keyboard focus stays in the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-06.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Compare\" and then the thread chip \"Repair the login test\", and the cursor is immediately after the chip. A person presses Backspace one time. The full chip goes, and the text \"Compare\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["AS-4202"]
+  },
+  {
+    "id": "CO-06.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the thread chip \"Repair the login test\". The chip in the bubble has a cyan colour, and not blue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-06",
+    "cites": ["MA-614"]
+  },
+  {
+    "id": "CO-07.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"docs-old\" and \"docs-site\" exist, and the menu of `@docs` shows the two with the first row highlighted. A person presses Arrow Down and then Tab. The composer has the chip of the second row, and the keyboard focus stays in the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-07.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Look in\" and then the chip of the Project \"docs-site\", and the cursor is immediately after the chip. A person presses Backspace one time. The full chip goes, and the text \"Look in\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["AS-4202"]
+  },
+  {
+    "id": "CO-07.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the chip of the Project \"docs-site\". The bubble in the timeline shows the chip \"docs-site\" with a folder icon. The person puts the pointer on the chip. A tooltip with the full path of the Project folder shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/WorkspaceEntryIcon.tsx#L27-L44"
+    ],
+    "proof": "scenario",
+    "feature": "CO-07",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "CO-09.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The part \"Repositories\" of the thread details card has the rows \"api\" and \"web\", in this order, and a person opened none of the two. \"api\" has the pull request 7, and \"web\" has the pull request 9. The person types `#` in the composer. The menu has the row \"#7\", and it has no row \"#9\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["AS-4105", "AS-4605"]
+  },
+  {
+    "id": "CO-09.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository \"api\" of a thread has the pull request 7, and \"web\" has the pull request 9. A person opened the row \"web\" in the part \"Repositories\" of the thread details card and closed it again. The person types `#` in the composer. The menu has the row \"#9\", and it has no row \"#7\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["AS-4105", "AS-4605"]
+  },
+  {
+    "id": "CO-09.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project \"shop\" with the Repositories \"api\" and \"web\", in this order. \"api\" has the pull request 7, and \"web\" has the pull request 9. A person types `#` in the composer. The menu has the row \"#7\", and it has no row \"#9\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["AS-4105", "MA-905"]
+  },
+  {
+    "id": "CO-09.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Review\" and then the chip \"#15\" of a pull request, and the cursor is immediately after the chip. A person presses Backspace one time. The full chip goes, and the text \"Review\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["AS-4202"]
+  }
+]

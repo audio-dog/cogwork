@@ -23,9 +23,24 @@
       "apps/web/src/components/chat/ComposerCodeBlockNodeView.tsx",
       "apps/web/src/components/chat/ComposerCodeBlockLanguagePicker.tsx",
       "apps/web/src/composer-undo-grouping.ts",
-      "apps/web/src/composerPlaceholder.ts"
+      "apps/web/src/composerPlaceholder.ts",
+      "apps/web/src/composer-markdown-source.ts"
     ],
-    "bears": ["SP-CH-1", "SP-CH-2", "SP-CH-14", "LP-287", "LP-D11", "MA-622"]
+    "bears": [
+      "SP-CH-1",
+      "SP-CH-2",
+      "SP-CH-14",
+      "LP-287",
+      "LP-D11",
+      "MA-622",
+      "LP-289",
+      "SP-CH-20",
+      "SP-FR-109",
+      "SP-AP-57",
+      "AS-6205",
+      "RD-2102",
+      "MA-328"
+    ]
   },
   {
     "id": "CO-02",
@@ -47,9 +62,15 @@
       "apps/web/src/components/chat/ComposerPromptLengthValidation.tsx",
       "apps/web/src/components/chat/ChatComposer.tsx",
       "apps/web/src/lib/desktopPasteAsText.ts",
-      "apps/server/src/orchestration-v2/ProviderTurnStartService.ts"
+      "apps/server/src/orchestration-v2/ProviderTurnStartService.ts",
+      "apps/web/src/components/composerAttachmentInsertion.ts",
+      "apps/web/src/components/chat/TimelineUserMessageRow.tsx",
+      "apps/web/src/components/chat/TimelineUserMessageRow.logic.ts",
+      "apps/server/src/orchestration-v2/ContextHandoffDelivery.ts",
+      "packages/provider-core/src/server/handoffBudget.ts",
+      "packages/provider-core/src/server/failure.ts"
     ],
-    "bears": ["PH-33", "PH-62", "LP-232", "SS-21"]
+    "bears": ["PH-33", "PH-62", "LP-232", "SS-21", "PH-31", "PH-32", "PH-34", "AS-4101", "AS-4102", "AS-4202"]
   },
   {
     "id": "CO-03",
@@ -76,7 +97,10 @@
       "apps/web/src/lib/attachmentUploadQueue.ts",
       "apps/server/src/assets/AttachmentUpload.ts",
       "packages/provider-core/src/server/attachmentPrompt.ts",
-      "apps/web/src/components/chat/ChatComposer.tsx"
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/composerAttachmentInsertion.ts",
+      "apps/web/src/components/chat/composerAttachmentReferences.ts",
+      "apps/web/src/components/chat/TimelineUserMessageRow.tsx"
     ],
     "bears": [
       "SS-21",
@@ -93,7 +117,13 @@
       "LP-270",
       "AS-4101",
       "AS-4102",
-      "AS-4103"
+      "AS-4103",
+      "LP-267",
+      "HC-3",
+      "AS-4202",
+      "AS-4106",
+      "RD-2102",
+      "MA-328"
     ]
   },
   {
@@ -114,9 +144,10 @@
       "apps/web/src/components/chat/workspaceFileDrop.ts",
       "apps/web/src/components/chat/ChatComposer.tsx",
       "packages/shared/src/composerTrigger.ts",
-      "apps/desktop/src/preload.ts"
+      "apps/desktop/src/preload.ts",
+      "apps/web/src/components/ComposerPromptEditorTiptap.tsx"
     ],
-    "bears": ["LP-286", "AS-4101", "AS-4102", "AS-4103"]
+    "bears": ["LP-286", "AS-4101", "AS-4102", "AS-4103", "AS-4202"]
   },
   {
     "id": "CO-05",
@@ -142,126 +173,21 @@
       "apps/web/src/state/queries.ts",
       "apps/server/src/workspace/WorkspaceEntries.ts",
       "apps/server/src/workspace/WorkspaceSearchIndex.ts",
-      "apps/web/src/components/chat/UserMessageContextChips.tsx"
-    ],
-    "bears": ["LP-289", "SP-D10", "LP-233", "LP-290", "MA-434", "MA-614", "GC-01", "CM-41", "AS-4101"]
-  },
-  {
-    "id": "CO-06",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Thread reference (`@` thread)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "`@` and part of a title, a dragged thread, or a pasted link adds a thread chip. The agent reads the thread on demand.",
-    "files": [
-      "docs/user/composer.md",
-      "apps/web/src/components/chat/useComposerMenuItems.ts",
-      "packages/client-runtime/src/composerThreadItems.ts",
-      "apps/web/src/components/chat/threadContextDrag.ts",
-      "apps/web/src/components/chat/threadContextDrop.logic.ts",
-      "apps/web/src/components/chat/ThreadContextDragGhost.tsx",
-      "apps/web/src/components/Sidebar.tsx",
-      "apps/web/src/components/composerInlineTokenPaste.ts",
-      "packages/shared/src/threadLinks.ts",
-      "packages/shared/src/composerContextReferences.ts",
-      "apps/web/src/components/ThreadContextChip.tsx",
-      "apps/web/src/components/chat/ChatComposer.tsx",
-      "apps/web/src/components/chat/UserMessageContextChips.tsx"
-    ],
-    "bears": [
-      "PH-A5",
-      "LP-252",
-      "LP-291",
-      "LP-289",
-      "LP-233",
-      "LP-290",
-      "MA-434",
-      "TO-10",
-      "WR-D8",
-      "AS-4101",
-      "AS-4104"
-    ]
-  },
-  {
-    "id": "CO-07",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Project reference (`@` Project)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "`@` and part of a project name inserts the project folder path.",
-    "files": [
-      "docs/user/composer.md",
-      "apps/web/src/components/chat/useComposerMenuItems.ts",
-      "packages/client-runtime/src/composerThreadItems.ts",
-      "apps/web/src/components/chat/ChatComposer.tsx",
-      "packages/shared/src/composerTrigger.ts"
-    ],
-    "bears": ["LP-289", "LP-290", "MA-434", "SP-PR-200", "SP-PR-17", "AS-4101"]
-  },
-  {
-    "id": "CO-08",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Model mention (`@opus`)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": {
-      "none": "the answer is Later"
-    },
-    "answer": "Later",
-    "does": "`@opus` names a model in the prompt (for delegation). The thread model does not change.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/chat/ModelMentionChip.tsx"],
-    "bears": ["HA-03"]
-  },
-  {
-    "id": "CO-09",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Pull request reference (`#`)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "`#` lists recent pull requests. Digits match a number. A word searches.",
-    "files": [
-      "docs/user/composer.md",
-      "packages/shared/src/composerTrigger.ts",
-      "apps/web/src/components/chat/useComposerMenuItems.ts",
-      "packages/shared/src/composerPullRequestMatches.ts",
-      "apps/web/src/components/pullRequest/pullRequestList.logic.ts",
-      "apps/web/src/components/chat/ComposerCommandMenu.tsx",
-      "apps/web/src/components/chat/ChatComposer.tsx",
-      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts",
-      "apps/web/src/lib/composerContextRecords.ts",
-      "apps/web/src/components/composerContextPresentation.tsx",
-      "apps/web/src/components/PullRequestContextDetails.tsx",
-      "apps/web/src/components/chat/UserMessageContextChips.tsx"
+      "apps/web/src/components/chat/UserMessageContextChips.tsx",
+      "apps/web/src/components/ComposerPromptEditorTiptap.tsx"
     ],
     "bears": [
       "LP-289",
+      "SP-D10",
       "LP-233",
       "LP-290",
       "MA-434",
-      "MA-905",
-      "PM-24",
-      "GC-70",
-      "GC-72",
+      "MA-614",
+      "GC-01",
+      "CM-41",
       "AS-4101",
-      "AS-4105"
+      "SP-AP-181",
+      "AS-4202"
     ]
   },
   {
