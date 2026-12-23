@@ -1,0 +1,27 @@
+docs/decisions/areas/workflows-deletion-engine-2.json
+  s_c8d82926218d7d::t_d22b85883d6eea 206-212
+docs/decisions/areas/workflows-deletion-engine.json
+  s_c8d82926218d7d::t_442243ded215c8 32-33
+docs/decisions/audits/workflows-deletion-engine-1-a.json
+  s_c8d82926218d7d::t_99728f9250d642 13-17,23-27,33-37,43-47,53-57,63-67,73-77,83-87
+docs/decisions/rows/workflows-deletion-engine-assumptions-1.json
+  s_c8d82926218d7d::t_674e219844ac75 3,7-8,10-11,13-27
+docs/spec/workflows/deletion-engine.md
+  s_c8d82926218d7d::t_c3f2e95e9796f1 7-8,12-14,31-34,36,44-45,65-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ec2a25ba1f7d694201a5b8bb1de470933e4e58f3",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
