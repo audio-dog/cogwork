@@ -1,0 +1,15 @@
+[
+  {
+    "id": "AS-7501",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "RD-1441 keeps `resource-references.ts` and leaves the rule of ADR 0032 to the Workflows spec: a link to Notion or to Magic Patterns in the text of a Work item makes the MCP server that reads that system a required server of the Run. WM-25 has only the servers that the Workflow author lists in `requires`. The spec assumes that the rule stays: Cogwork adds the server of each such link to the required servers of that one Run, and NW-06 applies to it. When the server is not ready, no Run starts, and the Work item waits with that cause. The other choice: a link requires nothing, only `requires` holds a Run back, and the agent reports a link that it cannot read.",
+    "reason": "RD-1441 gives the file the verdict Kept, and ADR 0032 is accepted. Without the rule, an author must list the server in `requires`, and then each Work item waits for it, also an item with no link.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0032-resource-references-make-their-reader-a-required-need.md"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
