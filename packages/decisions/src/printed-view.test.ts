@@ -15,6 +15,7 @@ import {
   uiRule,
 } from "./report-fixtures.ts";
 import { indexRows } from "./row-index.ts";
+import { RowId } from "./row.ts";
 
 const index = indexRows(rows);
 
@@ -189,6 +190,22 @@ describe("the printed view of a build ticket", () => {
     expect(printTicketBody(shared, "Serves: TH-27.1, CM-12\n")).toContain("- **TH-30** (Later)");
     expect(printTicketBody(index, body)).not.toContain("Also of");
     expect(printChatSpec(shared, chatSpecTemplate)).not.toContain("Also of");
+  });
+
+  it("gives only the count for a file that more than six other features have, and does not list them", () => {
+    const others = ["TH-31", "TH-32", "TH-33", "TH-34", "TH-35", "TH-36", "TH-37"].map((id) => ({
+      ...pinFeature,
+      id: RowId.make(id),
+      files: ["docs/user/thread-sidebar.md"],
+    }));
+    const shared = indexRows([
+      ...rowsWith({ ...renameFeature, files: ["docs/user/thread-sidebar.md"] }),
+      ...others,
+    ]);
+    const printed = printTicketBody(shared, body);
+
+    expect(printed).toContain("`.repos/t3code/docs/user/thread-sidebar.md` · Also of 7 other features\n");
+    expect(printed).not.toContain("- **TH-31** (Later)");
   });
 
   it("lists the proof that the ticket owes by its kind, with the picture compares", () => {

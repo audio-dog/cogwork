@@ -44,6 +44,18 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   of the feature, and what each other ticket of the feature builds: the control, the state, the
   command, and not a range of IDs. Where two tickets build one control (a shelf, a menu), each one says
   which builds it first.
+- **A shared row names its part.** A row of words or of layout can cover a whole screen, and a ticket
+  builds a part of it. The draft has one line for each such row: what this ticket builds of it, and
+  which ticket builds the rest. A row of which the ticket builds nothing is not in its `Serves:` line:
+  it goes to the ticket that builds the thing.
+- **The effect of a command is tested where the command is built.** A row that a blocker proved can
+  give an effect to a command of this ticket (settle stops the Harness process). The ticket adds a
+  test of that effect, and the draft names it.
+- **The first ticket of a command builds the full command**, with its refusals, also when a later
+  ticket has the acceptance lines of the refusals. **Each stored field has one ticket that writes it**,
+  and its `Gives:` says so.
+- **A control whose action a later ticket builds** is enabled, shows its tooltip, and does nothing at a
+  click. The draft says which controls these are.
 - **A range of numbers with room.** Give the tickets of an area a range that the count cannot reach. A
   limit of the count joins two features in one ticket, and leaves a ticket above the size that
   `check-tickets.mjs` permits.
