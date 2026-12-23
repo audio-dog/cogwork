@@ -23,11 +23,6 @@
       "SS-43",
       "SS-45",
       "SS-46",
-      "CM-10",
-      "CM-14",
-      "CM-20",
-      "CM-21",
-      "CM-31",
       "SL-41",
       "SS-05",
       "SS-50",
@@ -104,6 +99,26 @@
       {
         "row": "MA-701",
         "reason": "Not SH-01: the row is a rule for the code that reads the stream of `chat()`, and TC-01 builds the projector and lists it. SH-01 reads the index."
+      },
+      {
+        "row": "CM-10",
+        "reason": "The id of a turn. TC-01 lists it, and `threads-panel` has it in `rows`. No search reads the id of a turn."
+      },
+      {
+        "row": "CM-14",
+        "reason": "The content of the Run record. AU-05, AU-06 and AU-22 list it, and `threads-panel` has it in `rows`."
+      },
+      {
+        "row": "CM-20",
+        "reason": "The authority for the facts of a turn. TC-01, US-01 and AU-05 list it. The rule of the search index is SS-30, which SH-01 lists."
+      },
+      {
+        "row": "CM-21",
+        "reason": "The fields of the thread record. TH-12, TH-27 and TH-28 list it, and `threads-panel` has it in `rows`."
+      },
+      {
+        "row": "CM-31",
+        "reason": "The relation of a delegated thread. TH-27, TH-28 and SA-02 list it, and `threads-panel` has it in `rows`."
       }
     ],
     "toOthers": [
@@ -147,7 +162,6 @@
       { "row": "CM-14", "feature": "AU-05" },
       { "row": "CM-14", "feature": "AU-06" },
       { "row": "CM-14", "feature": "AU-22" },
-      { "row": "CM-14", "feature": "US-01" },
       { "row": "HI-47", "feature": "AQ-01" },
       { "row": "HI-47", "feature": "AQ-04" },
       { "row": "SL-41", "feature": "AU-05" },
@@ -172,7 +186,6 @@
       { "row": "SS-A1", "feature": "AU-22" },
       { "row": "SS-A2", "feature": "AU-22" },
       { "row": "SS-A6", "feature": "TC-01" },
-      { "row": "SS-A6", "feature": "ST-28" },
       { "row": "MA-429", "feature": "TL-8" },
       { "row": "HE-09", "feature": "TL-8" },
       { "row": "LP-224", "feature": "TL-1" },
