@@ -13,9 +13,38 @@
     "does": "The work of a completed turn folds below one line: \"Worked for 2m\" or \"You stopped after 40s\". A click opens it and loads the work. Work after a steer folds below \"Continued for…\". An attempt that a steer stopped shows as \"Superseded attempt\".",
     "files": [
       "apps/web/src/components/chat/MessagesTimeline.logic.ts",
-      "apps/web/src/components/chat/MessagesTimeline.tsx"
+      "apps/web/src/components/chat/MessagesTimeline.tsx",
+      "apps/web/src/components/chat/useTimelineRows.ts",
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "apps/web/src/components/chat/TimelineRowParts.tsx",
+      "packages/client-runtime/src/state/threads.ts",
+      "apps/server/src/orchestration-v2/threadHistoryPaging.ts"
     ],
-    "bears": ["LP-201", "LP-217", "LP-218", "HE-18"]
+    "bears": [
+      "LP-201",
+      "LP-217",
+      "LP-218",
+      "HE-18",
+      "ET-1",
+      "MA-622",
+      "MA-630",
+      "MA-433",
+      "MA-435",
+      "MA-427",
+      "MA-439",
+      "MA-626",
+      "HE-17",
+      "ES-4",
+      "ES-11",
+      "LP-219",
+      "LP-220",
+      "LP-224",
+      "LP-237",
+      "LP-120",
+      "AS-5602",
+      "SS-30",
+      "SS-52"
+    ]
   },
   {
     "id": "TL-2",
@@ -29,8 +58,17 @@
     "proof": "scenario",
     "answer": "In",
     "does": "\"Load earlier turns\" and \"Load skipped turns\" load the older parts of a long thread.",
-    "files": ["apps/web/src/components/chat/MessagesTimeline.tsx"],
-    "bears": ["SS-51", "LP-205"]
+    "files": [
+      "apps/web/src/components/chat/MessagesTimeline.tsx",
+      "apps/web/src/components/chat/useThreadFindNavigation.ts",
+      "apps/web/src/components/ChatView.tsx",
+      "packages/client-runtime/src/state/threads.ts",
+      "packages/client-runtime/src/state/threadHistoryController.ts",
+      "packages/client-runtime/src/state/threadHistoryMerge.ts",
+      "packages/client-runtime/src/state/threadHistoryAutoLoad.ts",
+      "apps/server/src/orchestration-v2/threadHistoryPaging.ts"
+    ],
+    "bears": ["SS-51", "LP-205", "ET-2", "MA-630", "MA-431", "MA-403", "MA-440", "MA-441", "SS-30"]
   },
   {
     "id": "TL-3",
@@ -47,9 +85,32 @@
     "files": [
       "apps/web/src/components/chat/useTimelineFollow.ts",
       "apps/web/src/components/chat/TimelineOverlays.tsx",
-      "apps/web/src/components/chat/useTimelinePositionRestore.ts"
+      "apps/web/src/components/chat/useTimelinePositionRestore.ts",
+      "apps/web/src/components/chat/timelineScrollAnchoring.ts",
+      "apps/web/src/components/chat/timelineViewport.ts",
+      "apps/web/src/components/chat/pageScrollController.ts",
+      "apps/web/src/components/chat/MessagesTimeline.tsx",
+      "apps/web/src/components/ChatView.tsx"
     ],
-    "bears": ["SS-50", "SS-51", "SS-55", "LP-202", "LP-203", "LP-204"]
+    "bears": [
+      "SS-50",
+      "SS-51",
+      "SS-55",
+      "LP-202",
+      "LP-203",
+      "LP-204",
+      "ET-3",
+      "MA-630",
+      "MA-403",
+      "MA-440",
+      "MA-432",
+      "MA-625",
+      "MA-626",
+      "LP-206",
+      "SS-60",
+      "RD-1033",
+      "SS-52"
+    ]
   },
   {
     "id": "TL-4",
@@ -65,9 +126,14 @@
     "does": "A code block shows its language or file name, with Wrap lines, Copy code, and, for a shell block, Run in terminal. A Markdown block changes between source and rendered view.",
     "files": [
       "apps/web/src/components/chat/MarkdownCodeBlock.tsx",
-      "apps/web/src/components/ChatMarkdown.tsx"
+      "apps/web/src/components/chat/MarkdownCodeBlock.logic.ts",
+      "apps/web/src/components/chat/HighlightedCodeLines.tsx",
+      "apps/web/src/components/ChatMarkdown.tsx",
+      "apps/web/src/hooks/useCopyToClipboard.ts",
+      "apps/web/src/lib/syntaxHighlighting.ts",
+      "apps/web/src/pierre-icons.ts"
     ],
-    "bears": ["LP-245", "SP-A3"]
+    "bears": ["LP-245", "SP-A3", "ET-4", "MA-609", "SP-AP-152", "SP-AP-181", "RD-1103"]
   },
   {
     "id": "TL-5",
@@ -84,10 +150,32 @@
     "does": "A file link opens the file viewer. Its menu opens the editor, shows the file in the file manager, and copies the path. The menu of a web link opens the built-in browser or the system browser, or links a pull request to the thread. A thread link shows as a chip.",
     "files": [
       "apps/web/src/components/chat/MarkdownFileLink.tsx",
+      "apps/web/src/components/chat/MarkdownFileLink.logic.ts",
       "apps/web/src/components/chat/externalLinkContextMenu.ts",
-      "apps/web/src/components/chat/MarkdownThreadLink.tsx"
+      "apps/web/src/components/chat/MarkdownExternalLink.tsx",
+      "apps/web/src/components/chat/MarkdownThreadLink.tsx",
+      "apps/web/src/components/chat/markdownChipPunctuation.ts",
+      "apps/web/src/components/ThreadContextChip.tsx",
+      "apps/web/src/components/ChatMarkdown.tsx",
+      "apps/web/src/markdown-links.ts",
+      "apps/web/src/browser/useOpenInSystemBrowser.ts",
+      "apps/web/src/editorPreferences.ts",
+      "apps/web/src/editorLabels.ts"
     ],
-    "bears": ["FS-A2", "LP-250", "LP-251", "LP-252"]
+    "bears": [
+      "FS-A2",
+      "LP-250",
+      "LP-251",
+      "LP-252",
+      "ET-5",
+      "MA-614",
+      "MA-605",
+      "LP-254",
+      "SP-Q511",
+      "SP-AP-181",
+      "RD-830",
+      "CM-42"
+    ]
   },
   {
     "id": "TL-6",
@@ -104,9 +192,14 @@
     "files": [
       "apps/web/src/components/ChatMarkdown.tsx",
       "apps/web/src/components/chat/MarkdownDetails.tsx",
-      "apps/web/src/components/chat/MarkdownTable.tsx"
+      "apps/web/src/components/chat/MarkdownTable.tsx",
+      "apps/web/src/components/chat/tablePng.ts",
+      "apps/web/src/components/chat/markdownFragments.ts",
+      "apps/web/src/markdown-clipboard.ts",
+      "apps/web/src/markdown/wordsHast.ts",
+      "apps/web/src/index.css"
     ],
-    "bears": ["LP-243", "LP-244", "LP-246", "LP-247"]
+    "bears": ["LP-243", "LP-244", "LP-246", "LP-247", "ET-4", "MA-605", "MA-610", "RD-1104", "AS-5601"]
   },
   {
     "id": "TL-7",
