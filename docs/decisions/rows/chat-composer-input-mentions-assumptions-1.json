@@ -1,0 +1,63 @@
+[
+  {
+    "id": "AS-4101",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-289 says that a pick in a menu of the composer becomes a chip, and CO-12 says that chips show at the cursor. The prototype shows the chips in a row above the text. A chip is in the text of the composer, at the place of the cursor, and a person can type before it and after it. This is the same for a file, a folder, a thread, a Project and a pull request. The other choice: the chips are in a row above the text.",
+    "reason": "CO-12 has the answer In, and its description gives the cursor as the place. The text field of the prototype is plain text and cannot hold a chip: `layout-prototype-composer-parts-chips.tsx` says so. t3code has the chips in the text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/composer.md#L188"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4102",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-621 says that the build shows the name of a file attachment on its chip. The prototype shows an attached file in a row of its own above the text, and LP-286 names only the tiles. An attached image is a tile above the text. A different attached file, or a dropped folder, is a chip in the text with its name and the button \"Remove {name}\". The removal of the chip takes the file out of the message. The other choice: each attached file has a row above the text.",
+    "reason": "MA-621 is a later row, and it says that the build shows what t3code shows. t3code has a chip for a file and a tile for an image.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/composer.md#L194"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4103",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-280 and LP-286 give one paperclip with the name \"Attach files\", and a click on it in the prototype opens the file picker. The button of t3code opens a menu with \"Files…\" and \"Folder…\", and CO-04 names only the drop of a folder. A click on \"Attach files\" opens the file picker with no menu, and a person attaches a folder with a drop. The other choice: the button has the name \"Attach files or a folder\" and opens the menu of t3code.",
+    "reason": "The prototype that the maintainer approved wins over t3code (CD-06). MA-620 says that a thing that the prototype does not have is not a decision to leave it out, so the maintainer confirms that the menu goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerAttachmentStrip.tsx#L816"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4104",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-10 lets an agent read each thread of the person, and WR-D8 puts the thread of each Run in the sidebar. No row says if a person can refer to the thread of a Run in the composer. The menu of `@` lists the thread of a Run by its title, as a chat thread, and a row of a Run that a person drops on the composer becomes a thread chip. The other choice: only a chat thread can be a reference.",
+    "reason": "WR-47 gives a Run thread the drag of a chat thread, and the agent can read it with the same Tool.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4105",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-905 says that each pull request works on one Repository at a time, and it names the Repository picker of the diff pane and that of the Git actions. No row says which Repository the menu of `#` uses when the working folder of a thread has two or more. It uses the Repository that the Repository picker of the Git actions has selected. The other choice: the menu lists the pull requests of all the Repositories, each with the name of its Repository.",
+    "reason": "MA-905 gives the rule of one Repository at a time, and the Git actions are the place where a person opens a pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
