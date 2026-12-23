@@ -1,5 +1,68 @@
 [
   {
+    "id": "AS-2344",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "A terminal is a picture on a canvas that a screen reader does not get, so the page has no text of it. The spec assumes that a Scenario reads a terminal as a person copies from it. `cogwork.terminal(name)` gives a handle. `selectLine(n)` selects the text of a line of the view with the mouse. `selection()` presses the keys of the copy and gives the text that the app wrote to the clipboard (AS-2321), or nothing when no text is selected. `lines()` selects the full view with the mouse, copies it, and takes the selection away with a click. So a Scenario reads the selection before it reads the lines. `selectLines(from, to)` selects the text from one line of the view to a different one. `click(text, { meta, line })` clicks at a text of the view, with `Meta` held or not. `line` is the line of a text that goes over more than one line. The fixture finds the place from the lines of the view and from the width of one character. `font()` gives the font family and the font size in which the terminal draws its text: the fixture replaces the function that draws a text on a canvas, in the window before the page loads, and it keeps the font of the last text of each canvas. The other choice: the built app gives the text of the terminal to a test.",
+    "reason": "The built app then has no code for a test (FG-01). t3code draws the terminal with a 2D canvas that is `aria-hidden` (read in source). Not ran. Not ran: the click at a place that the fixture computes, and the font of a canvas.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminal/ghostty/surface.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2345",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Lines name the fonts of the machine, and a CI machine has different fonts than the machine of the maintainer. The spec assumes the option `fonts: [{ family: \"Fira Code\", monospace: true }]`. The fixture replaces the call that lists the fonts (`queryLocalFonts`) in the window before the page loads, and the list has only these fonts. It also gives each name to the page as a font, from one of two font files of `packages/scenarios`: one with a fixed width and one with a proportional width. So the app can measure the font, and a text in it has the name as its computed font family. With no option, the list is empty. The letters do not have the form of the real font. The other choice: the CI job installs the real fonts.",
+    "reason": "SP-AP-150 needs the difference between a monospace font and a different one. t3code lists the fonts with this call and measures each one on a canvas (read in source). Not ran.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/appearanceFonts.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2346",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Lines need a host that answers with one file: an image at an `https:` address (MA-628), and the price list of the page Usage. The proxy refuses each host with no fake (FG-02). The spec assumes `cogwork.webFile({ url, type, body })`: the proxy answers that address with the bytes, for a request of the window and for a request of the daemon. The option `webFiles` gives the files that are there before the app starts. Chromium does not read the proxy variables on each system, so the fixture also gives the proxy and its certificate to the window, with launch arguments. For a price list, the Scenario gives the text in the form of the list that Cogwork reads, with only its own models. With no such file, Cogwork gets no price list, and no Scenario reads the real one. Each other address stays refused. The other choice: the CI machine reaches the real hosts.",
+    "reason": "FG-01 gives the reason for GitHub. t3code reads its price list from one file on `raw.githubusercontent.com` (read in source). Not ran: a request of the window through the proxy.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/usage/UsageService.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2347",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "ST-07 searches and installs themes of Open VSX, and the proxy refuses that host (FG-02). The spec assumes a fake Open VSX in the proxy of the instance, as FG-01 has for GitHub. `openVsx.extension({ name, publisher, downloads, rating, date, description, source, themes })` adds an extension. `themes` has the name, the mode and the colours of each variant, and the fake makes the package from them. A second call with the same name replaces the extension. `openVsx.hold()` keeps each answer back until `openVsx.release()`. `openVsx.answer(503)` gives each request that HTTP status, and `openVsx.answer(200)` ends this. `openVsx.requests()` gives the list of the requests. The window reaches the fake as AS-2346 says. The ticket that builds the search makes the fake. The other choice: no Scenario for the search.",
+    "reason": "SP-AP-223 to SP-AP-225 are about the search, an install and an update. t3code sends these requests from the window (read in source). Not ran.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/openVsxThemes.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2348",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "PJ-03 shows a clone while it runs, and a clone of the fake GitHub ends at once. The spec assumes `github.holdClone({ after })` for the next clone: `start` holds it before the first object, and `part` after a part of the objects. `github.releaseClone()` ends the clone, and `github.releaseClone({ error })` makes it fail with that text. For this, the rule of FG-03 gives Git an address that starts with `file://`, and the Git settings of the instance home name a program of the fixture as `uploadpack.packObjectsHook`. While a clone is on hold, the Scenario can move the clock (AS-2305). The other choice: a test of a module with a double for Git.",
+    "reason": "With an address that is a path only, Git copies the files and shows no progress. Ran with Git 2.50.1 in a small Repository: the program got the call, it held the clone after a part of the objects, the percent showed, and its error text came back as `remote: <text>`.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
     "id": "AS-2349",
     "ticket": 1537,
     "kind": "assumption",
@@ -48,7 +111,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "shared",
-    "words": "US-01, US-03, US-11, TC-11 and TC-12 start from the numbers of a turn and from a goal, and AS-2308 does not name them. The spec assumes three more values for `cogwork.nextTurn`. `usage`: the model id, the speed, the count of the uncached input tokens, the cached input tokens, the tokens written to the cache and the output tokens, and the cost or no cost. A turn on Codex has no cost. `context`: the tokens in the context after the turn. For a turn that compacts, it has the two counts, before and after. `goal`: the objective and its state (active, paused or cleared). The fake puts each value into the `in` entries in which its Harness reports it (MV-07), and AS-2307 applies. The other choice: one Recording for each number.",
+    "words": "US-01, US-03, US-11, TC-11 and TC-12 start from the numbers of a turn and from a goal, and AS-2308 does not name them. The spec assumes three more values for `cogwork.nextTurn`. `usage`: the model id, the speed, the count of the uncached input tokens, the cached input tokens, the tokens written to the cache and the output tokens, and the cost or no cost. A turn on Codex has no cost. `context`: the tokens in the context after the turn. For a turn that compacts, it has the two counts, before and after. `goal`: the objective and its state (active, paused or cleared). The fake puts each value into the `in` entries in which its Harness reports it (MV-07), and AS-2307 applies. `context` can also be a list with one count for each model request of the turn, in their order, and it takes `window`, the size of the context window that the Harness reports with the turn. `usage` can be a list with one set for each part of a turn that a steer divides. `limits` is a fourth value: the windows that the Harness sends during the turn, or with a stop at a usage limit, in the form of the windows of AS-2314. A window of `limits` can be empty. The other choice: one Recording for each number.",
     "reason": "SS-30, SS-31 and MA-207 say that a turn has these numbers. `usage` of AS-2314 is the limit of an account, and not the tokens of a turn.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
     "proof": "module-test",
@@ -86,52 +149,6 @@
     "words": "A Cursor account has a saved key, a browser sign-in, both or none (HA-09), and AS-2314 writes a key for each Cursor account. The spec assumes the option `cursorAccount: { key, browserSignIn }`. The fixture writes these entries into the Credential store of the instance before the app starts, and an absent one is not there. `browserSignIn` has an email and an end date. With the two absent, the account is signed out. `cogwork.harnessState({ harness: \"cursor\", acceptedKeys })` gives the keys that the fake `api2.cursor.sh` accepts. It answers a different key with the HTTP 401 of MA-104. The default stays one saved key that the fake accepts. The other choice: the Scenario makes each state on the page Harnesses.",
     "reason": "SP-HA-29, SP-HA-240 and SP-HA-321 give the text for each combination. A start from the page needs steps that other lines prove.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
-    "proof": "module-test",
-    "state": "open"
-  },
-  {
-    "id": "AS-2357",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "shared",
-    "words": "AS-2314 gives a list of models with their effort levels. The lines of MO-04 need the other options of a model, and the lines of MS-05 and MS-06 need the Skills that a Harness reports. The spec assumes more input for two lists of `cogwork.harnessState`. A model has `efforts`, which can be empty, `speeds`, and `options`: fast mode, Ultracode, thinking, Cyber Access and the context window. A speed and a choice of an option have a label, a description and if it is the default. `skills` is a list with the name, the aliases, the description and the path of each Skill. The fake gives them in its answer to `initialize` on Claude Code and to `skills/list` on Codex. The two lists can change while the app runs. For Cursor, the Skills are files (DL-08, AS-2329). The other choice: a Recording for each list.",
-    "reason": "HA-03 gives the options of a model, and SP-TO-154 gives the Skills of a plugin. It follows AS-2314.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
-    "proof": "module-test",
-    "state": "open"
-  },
-  {
-    "id": "AS-2358",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "shared",
-    "words": "AS-2331 answers one sign-in for each Harness. AS-3505 gives \"Single sign-on\" of Claude and \"Device code\" of Codex, and a person can paste a code (SP-HA-236). The spec assumes that the fake also answers `claude auth login --sso` and the sign-in `chatgptDeviceCode` of Codex. `cogwork.harnessState({ signIn: { address, code, acceptedCode } })` gives the address that the next sign-in opens, the code that the device sign-in shows, and the code that the fake takes when a person pastes it. A correct code ends the sign-in as `done`, and a different code ends it as `failed`. The log of AS-2312 has the command. The other choice: no Scenario for these methods.",
-    "reason": "SP-HA-236 to SP-HA-238 are about these steps. The fake stays at the edge, as in AS-2331.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
-    "proof": "module-test",
-    "state": "open"
-  },
-  {
-    "id": "AS-2359",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "shared",
-    "words": "Two accounts of one Harness can use two CLIs (SP-HA-226), and AS-2314 has one CLI for each Harness. The spec assumes `cogwork.secondCli({ harness, version, latestVersion })`. It puts a second fake CLI of Claude or Codex below the instance folder, not in the `PATH`, and gives its path. The Scenario types the path into \"Binary path\" of an account. `cogwork.harnessState` and `cogwork.endHarnessAct` take `cli`, that path, and then change only this CLI: its version and its update. The log of AS-2312 has the path of the CLI of each process. A path in a line, such as \"/opt/codex/bin/codex\", stands for this path. The other choice: a test of a module for two CLIs.",
-    "reason": "SP-HA-301 gives one update for each CLI. A test cannot write into `/opt` on each machine.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
-    "proof": "module-test",
-    "state": "open"
-  },
-  {
-    "id": "AS-2360",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "shared",
-    "words": "PJ-12 imports the conversations that Claude Code and Codex keep on the disk. The spec assumes `cogwork.harnessHistory({ harness, folder, at, messages, title, name })`. It writes one conversation into the history of that Harness in the home folder of the instance, in the form of the real CLI. `at` is the time of the last message, on the clock of AS-2305. `messages` is the list of the prompts, the replies and the tool calls, or a count of messages. `title` is the title that Claude Code gave, and `name` is the name that the person gave. The fake Claude Code continues such a conversation when Cogwork resumes it, as each session (AS-2306). The other choice: each Scenario writes these files as text (AS-2329).",
-    "reason": "FS-A4 gives the import. Each of about 50 lines starts from such a history, and one call keeps the two forms in one place. t3code reads the files of the two CLIs (read in source). Not ran.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionScanner.ts"
-    ],
     "proof": "module-test",
     "state": "open"
   }

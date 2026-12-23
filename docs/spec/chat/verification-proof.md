@@ -19,6 +19,7 @@ Scenario, for its Recordings and for its pull request.
 | [File 11](verification-proof-11.md) | What a Scenario can do: a Harness outside a turn. The pictures of the prototypes      |
 | [File 12](verification-proof-12.md) | What a Scenario can do: the environment, the programs and the acts outside the window |
 | [File 13](verification-proof-13.md) | What a Scenario can do: the network, `gh`, and more of a Harness account              |
+| [File 14](verification-proof-14.md) | What a Scenario can do: the work of a turn, and the Welcome page                      |
 
 The rules DC-11 to DC-14 and CD-06 to CD-08 are not in a part here: `pnpm decisions print` writes each one
 into the build ticket that it is for.
