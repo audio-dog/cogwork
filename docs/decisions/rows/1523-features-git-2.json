@@ -11,8 +11,42 @@
     "proof": "scenario",
     "answer": "In",
     "does": "In a project with many repositories, the person selects which ones get a worktree.",
-    "files": ["docs/user/multi-repo-projects.md", "apps/web/src/components/WorktreeRepositoriesControl.tsx"],
-    "bears": ["FS-D1", "GC-02", "GC-11", "GC-22", "PM-28", "PM-32", "PF-08", "PM-31", "PM-20"]
+    "files": [
+      "docs/user/multi-repo-projects.md",
+      "apps/web/src/components/WorktreeRepositoriesControl.tsx",
+      "apps/web/src/hooks/useWorktreeRepositoryChoices.ts",
+      "apps/web/src/worktreeRepositoryChoiceStore.ts",
+      "apps/web/src/components/BranchToolbar.tsx",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/chat/ThreadRepositorySections.tsx",
+      "packages/client-runtime/src/state/threadRepositories.ts",
+      "apps/server/src/workspace/TaskFolders.ts",
+      "apps/server/src/workspace/WorkspaceFolders.ts"
+    ],
+    "bears": [
+      "FS-D1",
+      "GC-02",
+      "GC-11",
+      "GC-22",
+      "PM-28",
+      "PM-32",
+      "PF-08",
+      "PM-31",
+      "PM-20",
+      "GC-12",
+      "GC-13",
+      "GC-19",
+      "PM-02",
+      "PM-10",
+      "PM-17",
+      "PM-18",
+      "PM-19",
+      "PM-21",
+      "PM-33",
+      "PM-A3",
+      "SP-07",
+      "SP-PR-217"
+    ]
   },
   {
     "id": "GI-12",
@@ -28,8 +62,38 @@
     "proof": "scenario",
     "answer": "In",
     "does": "An agent moves its thread into a worktree and merges back (`t3_worktree_handoff`, `merge_back`).",
-    "files": ["apps/server/src/mcp/WorktreeMcpService.ts", "packages/contracts/src/worktreeMcp.ts"],
-    "bears": ["FS-R2", "TO-11", "GC-21", "GC-A5", "PO-23"]
+    "files": [
+      "apps/server/src/mcp/WorktreeMcpService.ts",
+      "packages/contracts/src/worktreeMcp.ts",
+      "apps/server/src/mcp/toolkits/worktree/tools.ts",
+      "apps/server/src/mcp/toolkits/worktree/handlers.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts",
+      "apps/server/src/workspace/TaskFolders.ts",
+      "apps/server/src/project/ProjectSetupScriptRunner.ts"
+    ],
+    "bears": [
+      "FS-R2",
+      "TO-11",
+      "GC-21",
+      "GC-A5",
+      "PO-23",
+      "MA-601",
+      "HT-902",
+      "GC-01",
+      "GC-10",
+      "GC-13",
+      "GC-17",
+      "GC-19",
+      "PM-21",
+      "PM-31",
+      "PF-11",
+      "PF-13",
+      "AM-07",
+      "SP-07",
+      "SP-PR-269",
+      "SP-WT-94",
+      "AS-4703"
+    ]
   },
   {
     "id": "GI-13",
@@ -45,9 +109,24 @@
     "does": "A setting fast-forwards a clean default-branch checkout from its upstream.",
     "files": [
       "docs/user/project-settings.md",
-      "apps/web/src/components/settings/ProjectDefaultsSettings.tsx"
+      "apps/web/src/components/settings/ProjectDefaultsSettings.tsx",
+      "apps/server/src/serverRuntimeStartup.ts",
+      "apps/server/src/vcs/VcsStatusBroadcaster.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
     ],
-    "bears": ["FS-R1", "GC-15", "GC-A1", "SP-SC-3", "SP-SC-4"]
+    "bears": [
+      "FS-R1",
+      "GC-15",
+      "GC-A1",
+      "SP-SC-3",
+      "SP-SC-4",
+      "SP-SC-76",
+      "SP-SC-5",
+      "SP-SC-11",
+      "SP-SC-103",
+      "SP-SC-115",
+      "SP-SC-128"
+    ]
   },
   {
     "id": "GI-14",
@@ -61,8 +140,14 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Threads that share a checkout share its branch. t3code blocks a branch switch while one runs.",
-    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/BranchToolbar.logic.ts"],
-    "bears": ["GC-18"]
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/server/src/git/sharedCheckoutGuard.ts",
+      "apps/server/src/ws.ts",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/BranchToolbarBranchSelector.tsx"
+    ],
+    "bears": ["GC-18", "GC-01", "GC-03", "GC-05"]
   },
   {
     "id": "GI-15",
@@ -76,8 +161,18 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A picker opens the folder or a file in an installed editor or the file manager. A shortcut opens the favourite editor.",
-    "files": ["apps/web/src/components/chat/OpenInPicker.tsx", "packages/contracts/src/editor.ts"],
-    "bears": ["GC-A1", "SP-Q511"]
+    "files": [
+      "apps/web/src/components/chat/OpenInPicker.tsx",
+      "apps/web/src/components/chat/OpenInPicker.logic.ts",
+      "apps/web/src/components/chat/OpenInPickerShortcut.ts",
+      "apps/web/src/components/editorIcons.ts",
+      "apps/web/src/editorPreferences.ts",
+      "apps/web/src/editorLabels.ts",
+      "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
+      "packages/contracts/src/editor.ts",
+      "apps/server/src/process/externalLauncher.ts"
+    ],
+    "bears": ["GC-A1", "SP-Q511", "KB-2", "LP-293", "GC-01", "SP-AP-38"]
   },
   {
     "id": "GI-16",
@@ -93,9 +188,15 @@
     "does": "A \"Start from remote\" switch on a base branch, and a setting \"Start new worktrees from remote by default\".",
     "files": [
       "apps/web/src/components/BranchPicker.tsx",
-      "apps/web/src/components/settings/WorktreesSettings.tsx"
+      "apps/web/src/components/BranchToolbarBranchSelector.tsx",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/settings/WorktreesSettings.tsx",
+      "apps/web/src/components/chat/useComposerSelection.ts",
+      "apps/server/src/orchestration-v2/ThreadLaunchService.ts",
+      "apps/server/src/workspace/TaskFolders.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
     ],
-    "bears": ["GC-13", "SP-WT-3", "SP-WT-7"]
+    "bears": ["GC-13", "SP-WT-3", "SP-WT-7", "SP-WT-57", "SP-WT-94", "SP-WT-101"]
   },
   {
     "id": "GI-17",
@@ -109,8 +210,18 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A new name creates a branch and switches to it. A pull request reference shows \"Checkout PR\". The menu copies the branch name.",
-    "files": ["apps/web/src/components/BranchToolbarBranchSelector.tsx"],
-    "bears": ["GC-60", "GC-A1"]
+    "files": [
+      "apps/web/src/components/BranchToolbarBranchSelector.tsx",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/BranchPicker.tsx",
+      "apps/web/src/components/PullRequestThreadDialog.tsx",
+      "apps/web/src/components/chat/usePullRequestDraftThread.ts",
+      "packages/client-runtime/src/pullRequestLinkInput.ts",
+      "packages/shared/src/git.ts",
+      "apps/server/src/git/GitManager.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
+    ],
+    "bears": ["GC-60", "GC-A1", "GC-18"]
   },
   {
     "id": "GI-18",
@@ -124,8 +235,15 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The person selects the files, writes a message or leaves it empty for a generated one, then selects Commit or \"Commit on new branch\".",
-    "files": ["apps/web/src/components/GitActionsControl.tsx"],
-    "bears": ["GC-60", "GC-61"]
+    "files": [
+      "apps/web/src/components/GitActionsControl.tsx",
+      "apps/web/src/components/GitActionsControl.logic.ts",
+      "packages/client-runtime/src/state/gitActions.ts",
+      "packages/contracts/src/git.ts",
+      "apps/server/src/git/GitManager.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
+    ],
+    "bears": ["GC-60", "GC-61", "GC-18", "GC-62", "MA-905", "SP-SC-120"]
   },
   {
     "id": "GI-19",

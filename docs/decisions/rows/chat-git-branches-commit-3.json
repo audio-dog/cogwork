@@ -1,0 +1,394 @@
+[
+  {
+    "id": "GI-11.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds no Repository. A person opens the home screen with the Project. The row below the composer has no control for the Repositories.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L86-L93"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["GC-19", "PM-21"]
+  },
+  {
+    "id": "GI-11.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder with only `api`. A person clicks \"Other repositories...\" in the details card. The menu shows \"web\" and does not show \"api\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L186-L236"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-28", "PM-20"]
+  },
+  {
+    "id": "GI-11.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder with only `api`. A person clicks \"Other repositories...\" in the details card and selects \"web\". The details card shows the Repository \"web\", and the worktree folder on the disk has `web` on the branch of the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L278-L302"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-28", "GC-02"]
+  },
+  {
+    "id": "GI-11.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder that has each Repository of the Project. A person clicks \"Other repositories...\" in the details card. The menu shows \"No other repositories\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L221-L230"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": []
+  },
+  {
+    "id": "GI-11.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder with only `api`, and its turn is open. The agent calls the Tool `thread-add-repository` with `web`. The details card shows the Repository \"web\", and the worktree folder has `web` on the branch of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-32", "GC-22"]
+  },
+  {
+    "id": "GI-11.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in one worktree folder with only `api`. The agent of the first thread calls the Tool `thread-add-repository` with `web`. A person opens the second thread, and its details card shows the Repository \"web\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-32", "GC-22"]
+  },
+  {
+    "id": "GI-11.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in the Project folder. The agent calls the Tool `thread-add-repository` with `web`. The call gives a failure, and no worktree of `web` is on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-32", "GC-22"]
+  },
+  {
+    "id": "GI-11.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a Scratch folder. The agent calls the Tool `thread-add-repository`. The call gives a failure.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-32", "GC-22"]
+  },
+  {
+    "id": "GI-11.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in plan mode works in a worktree folder with only `api`. The agent calls the Tool `thread-add-repository` with `web`. The call gives a failure, and the worktree folder does not have `web`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-32", "GC-22"]
+  },
+  {
+    "id": "GI-11.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder with only `api`, and `web` is ignored. The agent calls the Tool `thread-add-repository` with `web`. The call gives a failure, and the worktree folder does not have `web`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-32", "GC-22", "PM-20"]
+  },
+  {
+    "id": "GI-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in the Project folder. The agent calls the Tool `thread-move` with the branch `feat/search`. The details card of the thread shows the new worktree and the branch \"feat/search\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md"
+    ],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-21", "TO-11", "FS-R2"]
+  },
+  {
+    "id": "GI-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in the Project folder `shop`. The agent calls the Tool `thread-move` with the branch `feat/search`. The new folder is on the disk below `worktrees/shop/` of the Data folder, and it is on the branch `feat/search`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-21", "GC-10"]
+  },
+  {
+    "id": "GI-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-move`. The Harness process of the thread ends, and a new process starts in the worktree folder and resumes the same Session.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-21", "GC-A5", "PO-23", "HT-902"]
+  },
+  {
+    "id": "GI-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-move` with the continuation \"Add the search field\". The new process gets the message \"Add the search field\", and the timeline shows it as a message that the agent sent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-21", "AS-4703"]
+  },
+  {
+    "id": "GI-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-move` with the branch `feat/search` and no continuation. The new process gets the message \"This thread now works in a new worktree folder, on the branch feat/search. Continue the task there.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-21", "AS-4703"]
+  },
+  {
+    "id": "GI-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has a changed file that is not committed. The agent calls the Tool `thread-move`. The change stays in the Project folder, and the file in the worktree folder does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-21", "HT-902"]
+  },
+  {
+    "id": "GI-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder. The agent calls the Tool `thread-move`. The call gives a failure, and the details card shows the same worktree and the same branch as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-21"]
+  },
+  {
+    "id": "GI-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a Scratch folder. The agent calls the Tool `thread-move`. The call gives a failure, and the thread still works in the Scratch folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-21"]
+  },
+  {
+    "id": "GI-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the branch `feat/search`. The agent of a Local thread calls the Tool `thread-move` with the branch `feat/search`. The call gives a failure, and the thread still works in the Project folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/WorktreeMcpService.ts#L218-L235"
+    ],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-21"]
+  },
+  {
+    "id": "GI-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds no Repository. The agent calls the Tool `thread-move`. The call gives a failure, and the thread still works in the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["GC-19", "PM-21"]
+  },
+  {
+    "id": "GI-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Start from remote\" is on for the Project, and the remote base branch has a commit that the local branch does not have. The agent calls the Tool `thread-move`. The new worktree has the commit.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/WorktreeMcpService.ts#L255-L273"
+    ],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["SP-WT-94", "GC-13"]
+  },
+  {
+    "id": "GI-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project declares an approved create command, and the thread is in the Permission mode \"Auto-accept edits\". The agent calls the Tool `thread-move`. The create command does not run, and the thread still works in the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["PF-13", "SP-PR-269"]
+  },
+  {
+    "id": "GI-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project declares a create command that no person approved, and the thread is in the Permission mode \"Full access\". The agent calls the Tool `thread-move`. The call gives a failure, no dialog opens, and the thread still works in the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["PF-11", "AM-07"]
+  },
+  {
+    "id": "GI-12.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project action runs automatically on worktree creation, and the thread is in the Permission mode \"Full access\". The agent calls the Tool `thread-move`. The action runs in the worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["SP-07", "GC-17"]
+  },
+  {
+    "id": "GI-12.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project action runs automatically on worktree creation, and the thread is in the Permission mode \"Auto-accept edits\". The agent calls the Tool `thread-move`. The thread moves to the worktree folder, and the action does not run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-12",
+    "cites": ["SP-07", "PF-13", "SP-PR-269"]
+  },
+  {
+    "id": "GI-13.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Source control & issues\" of Settings. The section \"Repositories\" has the row \"Automatically pull\" with the text \"Keeps the default branch current when the checkout has no local changes or commits.\", and its switch is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-4", "SP-SC-3", "SP-SC-103"]
+  },
+  {
+    "id": "GI-13.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected on the page \"Source control & issues\". A person turns \"Automatically pull\" on. The switch is on, and the row shows the reset button with the aria label \"Reset Automatically pull to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-4", "SP-SC-11", "SP-SC-128"]
+  },
+  {
+    "id": "GI-13.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Automatically pull\" is on for the machine. A person selects a Project on the page \"Source control & issues\" and turns the switch off. The switch is off for the Project, and it is on for \"All projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-4"]
+  },
+  {
+    "id": "GI-13.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Automatically pull\" is on, and \"Git fetch interval\" is 30 seconds. The Project folder is on its default branch with no local change and no local commit, and the remote branch gets a new commit. 30 seconds pass. The Project folder has the new commit.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md"
+    ],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-76", "SP-SC-5", "SP-SC-4"]
+  },
+  {
+    "id": "GI-13.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Automatically pull\" is off, and the remote default branch gets a new commit. 60 seconds pass. The Project folder does not have the new commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-76", "SP-SC-4"]
+  },
+  {
+    "id": "GI-13.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Automatically pull\" is on, and the Project folder has a changed file that is not committed. The remote default branch gets a new commit, and 60 seconds pass. The Project folder does not have the new commit, and the changed file stays as it is.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-76"]
+  },
+  {
+    "id": "GI-13.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Automatically pull\" is on, and the Project folder has a new file that Git does not track. The remote default branch gets a new commit, and 60 seconds pass. The Project folder does not have the new commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-76"]
+  },
+  {
+    "id": "GI-13.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Automatically pull\" is on, and the default branch in the Project folder has a commit that the remote does not have. The remote default branch gets a new commit, and 60 seconds pass. The Project folder does not have the new commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-76"]
+  },
+  {
+    "id": "GI-13.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Automatically pull\" is on, and the Project folder is on the branch `feat/search`. The remote gets a new commit on each branch, and 60 seconds pass. The Project folder is still on `feat/search`, with no new commit.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/serverRuntimeStartup.ts#L220"
+    ],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-76"]
+  }
+]

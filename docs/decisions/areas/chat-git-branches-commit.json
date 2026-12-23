@@ -15,7 +15,50 @@
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md",
       "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7784809100"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "SP-PR-153",
+        "reason": "It is a control of the prototype only (\"Not part of the product\"): the row that it shows is SP-PR-170, which GI-10 lists."
+      },
+      {
+        "row": "SP-PR-154",
+        "reason": "It is a control of the prototype only (\"Not part of the product\"): the prompt that it opens is SP-PR-173, which GI-10 lists."
+      }
+    ],
+    "toOthers": [
+      { "row": "GC-18", "feature": "GI-02" },
+      { "row": "GC-18", "feature": "GI-20" },
+      { "row": "MA-905", "feature": "GI-05" },
+      { "row": "MA-905", "feature": "DI-01" },
+      { "row": "PF-11", "feature": "GI-09" },
+      { "row": "PF-11", "feature": "GI-23" },
+      { "row": "PF-11", "feature": "TH-18" },
+      { "row": "SP-PR-158", "feature": "GI-09" },
+      { "row": "SP-PR-158", "feature": "TH-18" },
+      { "row": "SP-PR-157", "feature": "GI-23" },
+      { "row": "PF-14", "feature": "GI-01" },
+      { "row": "SP-PR-222", "feature": "GI-01" },
+      { "row": "PF-15", "feature": "AU-06" },
+      { "row": "SP-PR-270", "feature": "AU-06" },
+      { "row": "PF-13", "feature": "GI-07" },
+      { "row": "SP-PR-224", "feature": "PJ-13" },
+      { "row": "SP-PR-266", "feature": "PJ-08" },
+      { "row": "SP-PR-269", "feature": "PJ-08" },
+      { "row": "MA-1136", "feature": "PJ-09" },
+      { "row": "MA-1136", "feature": "GI-08" },
+      { "row": "PM-36", "feature": "PJ-09" },
+      { "row": "PM-36", "feature": "MS-06" },
+      { "row": "SP-Q511", "feature": "ST-32" },
+      { "row": "SP-Q511", "feature": "TL-5" },
+      { "row": "SP-WT-57", "feature": "GI-08" },
+      { "row": "SP-WT-94", "feature": "GI-02" },
+      { "row": "SP-WT-94", "feature": "AU-05" },
+      { "row": "GC-22", "feature": "AU-05" },
+      { "row": "PM-33", "feature": "GI-02" },
+      { "row": "PM-31", "feature": "AU-05" },
+      { "row": "PM-20", "feature": "DI-01" },
+      { "row": "SP-SC-120", "feature": "SC-02" },
+      { "row": "SP-SC-120", "feature": "MO-11a" }
+    ]
   }
 ]

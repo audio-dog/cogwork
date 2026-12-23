@@ -1,0 +1,344 @@
+[
+  {
+    "id": "GI-10.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The remove command is not approved, and it writes a line to a file in the Project folder. A person deletes the last thread of a worktree folder with \"Delete the worktree too?\" checked. The worktree folder is not on the disk, and the file does not have the line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-11", "GC-06", "SP-PR-221"]
+  },
+  {
+    "id": "GI-10.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The create command is approved, and cleanup removed the worktree folder of a thread. A person sends a message in the thread. The create command runs again, and the worktree folder is on the disk with the file that the command makes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-157"]
+  },
+  {
+    "id": "GI-10.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The create command is not approved, and cleanup removed the worktree folder of a thread. A person sends a message in the thread. The thread shows the setup card with a failure, no turn starts, and the worktree folder is not on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-11", "GC-06"]
+  },
+  {
+    "id": "GI-10.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The create command is approved, and a thread is in the Permission mode \"Auto-accept edits\". The agent calls the Tool `thread-start` with a new worktree folder. The create command does not run, and no worktree folder is on the disk for the call.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-13", "SP-PR-269"]
+  },
+  {
+    "id": "GI-10.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Create command\" shows \"Needs approval\", and a thread is in the Permission mode \"Full access\". The agent calls the Tool `settings` to approve the command. The call gives a failure, and the row still shows \"Needs approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-219", "AM-07", "PF-12", "PF-13"]
+  },
+  {
+    "id": "GI-11.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. A person selects \"New worktree\" on the home screen. The row below the composer shows the control \"All repositories\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadRepositories.ts#L714-L715",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-28", "PM-31"]
+  },
+  {
+    "id": "GI-11.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. \"New worktree\" is selected on the home screen. A person selects \"Current checkout\". The row below the composer has no control for the Repositories.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.tsx#L787-L791"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-28"]
+  },
+  {
+    "id": "GI-11.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. \"New worktree\" is selected. A person clicks the control \"All repositories\". The menu shows \"Each gets its own worktree on the thread's branch\", the items \"api\" and \"web\", each with a check mark, and \"Select all\" and \"Select none\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L122-L196"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-28", "PM-31"]
+  },
+  {
+    "id": "GI-11.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The menu of the control \"All repositories\" is open. A person clicks \"web\". The menu stays open, \"web\" has no check mark, and the control shows \"1 repository\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L133-L158",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadRepositories.ts#L717-L726"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-28"]
+  },
+  {
+    "id": "GI-11.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds three Repositories, \"New worktree\" is selected, and the menu of the Repositories is open. A person removes the check mark of one Repository. The control shows \"2 repositories\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadRepositories.ts#L717-L726"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-28"]
+  },
+  {
+    "id": "GI-11.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The menu of the Repositories is open. A person clicks \"Select none\". No item has a check mark, the control shows \"No repositories\", and \"Select none\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L190-L196",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadRepositories.ts#L712-L713"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": []
+  },
+  {
+    "id": "GI-11.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The menu of the Repositories is open, and no item has a check mark. A person clicks \"Select all\". Each item has a check mark, the control shows \"All repositories\", and \"Select all\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L183-L189"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": []
+  },
+  {
+    "id": "GI-11.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds 8 Repositories. A person selects \"New worktree\". The control shows \"All repositories\", and each item of its menu has a check mark.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-31"]
+  },
+  {
+    "id": "GI-11.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds 9 Repositories. A person selects \"New worktree\" and clicks the control \"Choose repositories\". The menu shows \"Choose the repositories this thread works on\", and no item has a check mark.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadRepositories.ts#L710-L711",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L123-L127"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-31"]
+  },
+  {
+    "id": "GI-11.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds 9 Repositories, and one of them is `services/billing`. A person opens the menu of the Repositories and types \"billing\" in the field \"Filter repositories\". The menu shows only \"billing\", with \"services/billing\" beside it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L110-L120",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L154-L156"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": []
+  },
+  {
+    "id": "GI-11.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds 9 Repositories. A person opens the menu of the Repositories and types \"zzz\", which no Repository has in its name. The menu shows \"No repositories match\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L128-L132"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": []
+  },
+  {
+    "id": "GI-11.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and `web` has no commit. A person selects \"New worktree\" and opens the menu of the Repositories. The menu has \"api\" and does not have \"web\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-31"]
+  },
+  {
+    "id": "GI-11.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and the Project file ignores `web`. A person selects \"New worktree\" and opens the menu of the Repositories. The menu has \"api\" and does not have \"web\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-20", "PF-08", "SP-PR-217"]
+  },
+  {
+    "id": "GI-11.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file ignores the Repository `web`, and a person turned \"Ignore\" off for `web` in Settings. The person selects \"New worktree\" and opens the menu of the Repositories. The menu has \"web\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-20", "PF-08"]
+  },
+  {
+    "id": "GI-11.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person added an External folder that is a Repository to the Project. The person selects \"New worktree\" and opens the menu of the Repositories. The menu has the External folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["PM-19"]
+  },
+  {
+    "id": "GI-11.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The menu of the Repositories is open. The menu has the field \"Base branch\" below \"Start from this branch where a repository has it\", with the placeholder \"Each repository's default branch\". The row below the composer shows \"Each repository starts from its own default branch\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L161-L180",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.tsx#L924-L936"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["GC-13"]
+  },
+  {
+    "id": "GI-11.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The menu of the Repositories is open. A person types \"develop\" in the field \"Base branch\". The row below the composer shows \"Repositories start from develop where they have it\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.tsx#L932-L935"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["GC-13"]
+  },
+  {
+    "id": "GI-11.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. Only `api` has the branch `develop`. A person types \"develop\" in the field \"Base branch\" and sends the first message. The worktree of `api` starts from `develop`, and the worktree of `web` starts from the default branch of `web`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["GC-13"]
+  },
+  {
+    "id": "GI-11.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. A person removed the check mark of \"web\" and sent the message. The person opens the home screen again with the same Project and \"New worktree\". The control shows \"1 repository\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/WorktreeRepositoriesControl.tsx#L83-L86"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": []
+  },
+  {
+    "id": "GI-11.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. Only \"api\" has a check mark. A person sends the first message in \"New worktree\". The worktree folder on the disk has the worktree `api` at the same relative path, and it does not have `web`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md"
+    ],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["GC-02", "GC-11", "PM-28"]
+  },
+  {
+    "id": "GI-11.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The two have a check mark. A person sends the first message in \"New worktree\". The worktrees `api` and `web` are on the same branch name.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["GC-02", "PM-33"]
+  },
+  {
+    "id": "GI-11.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. The Project folder also has the file `README.md`. A person sends the first message in \"New worktree\". `README.md` in the worktree folder is a link to the file in the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["GC-11"]
+  },
+  {
+    "id": "GI-11.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is a Repository. A person sends the first message in \"New worktree\". The worktree folder is a worktree of that Repository.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["GC-11"]
+  }
+]

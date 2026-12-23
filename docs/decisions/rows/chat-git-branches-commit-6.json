@@ -1,0 +1,199 @@
+[
+  {
+    "id": "GI-18.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The change of `a.ts` adds 2 lines and removes 1, and the change of `b.ts` adds 3 lines. A person opens the dialog \"Commit changes\". The list \"Files\" shows `a.ts` with \"+2 / -1\" and `b.ts` with \"+3 / -0\", and the total \"+5 / -1\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1938-L2024"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": []
+  },
+  {
+    "id": "GI-18.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. A person clicks \"Edit\". Each file has a checkbox with a check mark, \"Files\" has the checkbox \"Include all files\", and the button shows \"Done\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1876-L1911"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-18.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. A person clicks \"Edit\" and removes the check mark of `b.ts`. The row of `b.ts` shows \"Excluded\" in place of its counts, and the total has only the lines of `a.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1982-L2024"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-18.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. The check mark of `b.ts` is removed. A person clicks \"Done\". The checkboxes go, and \"Files\" shows \"(1 of 2)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1892-L1896"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": []
+  },
+  {
+    "id": "GI-18.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. The checkboxes show. A person removes the check mark of \"Include all files\". Each file shows \"Excluded\", and \"Commit\" and \"Commit on new branch\" are disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1877-L1887",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L2051-L2065"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": []
+  },
+  {
+    "id": "GI-18.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. A person removes the check mark of `b.ts`, types \"Fix the parser\" in \"Commit message (optional)\", and clicks \"Commit\". The new commit has the message \"Fix the parser\" and only `a.ts`, and `b.ts` is still a change that is not committed.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1375-L1391"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-18.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. The field \"Commit message (optional)\" is empty and shows \"Leave empty to auto-generate\". A person clicks \"Commit\". The new commit has the message that the Harness wrote.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L2026-L2036"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["GC-61", "SP-SC-120"]
+  },
+  {
+    "id": "GI-18.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Git configuration of the person has the name \"Ada\" and an email address. A person commits with an empty message from the dialog \"Commit changes\". The author of the commit is \"Ada\" with that address, and the message has no trailer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["GC-61", "SP-SC-120"]
+  },
+  {
+    "id": "GI-18.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository is on its default branch and has a changed file. A person clicks \"Commit\" in the dialog \"Commit changes\". No question shows, and the default branch has the new commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["GC-62"]
+  },
+  {
+    "id": "GI-18.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. A person types a message and clicks \"Commit on new branch\". The Repository is on a new branch that has the commit, the branch from before does not have it, and the details card shows the new branch.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L2051-L2058"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-18.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the Project folder, and the turn of the thread \"Fix the login\" is open. A person clicks \"Commit on new branch\" in the second thread. A toast shows \"Action failed\" with \"'Fix the login' is still working in this checkout. Wait for it to finish, or use a worktree for a separate branch.\", and the Project folder stays on its branch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1319-L1328",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/git/sharedCheckoutGuard.ts#L35-L49"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["GC-18"]
+  },
+  {
+    "id": "GI-18.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. A person clicks the row of `a.ts`. The preferred editor gets the path of `a.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1965-L1979"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": []
+  },
+  {
+    "id": "GI-18.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the changed files `a.ts` and `b.ts`. The dialog \"Commit changes\" is open. A person removes the check mark of `b.ts`, types a message and clicks \"Cancel\". The Repository has no new commit. The person opens the dialog again, and the message is empty and each file is included.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L2039-L2050"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": []
+  },
+  {
+    "id": "GI-18.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The commit hook of the Repository fails. A person types \"Fix the parser\" in the dialog \"Commit changes\" and clicks \"Commit\". A toast shows \"Action failed\". The person opens the dialog again, and the field has \"Fix the parser\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1319-L1328",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1392-L1395"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": []
+  },
+  {
+    "id": "GI-18.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree folder of a thread has the Repositories `api` and `web`, each with a changed file. A person opens the dialog \"Commit changes\" from `api` in the details card and clicks \"Commit\". \"Folder\" showed \"api\", and only `api` has a new commit.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1855-L1860"
+    ],
+    "proof": "scenario",
+    "feature": "GI-18",
+    "cites": ["MA-905"]
+  }
+]

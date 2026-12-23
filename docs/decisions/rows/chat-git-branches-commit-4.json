@@ -1,0 +1,378 @@
+[
+  {
+    "id": "GI-13.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Automatically pull\" is off for the machine and on for one of two Projects. The two remote default branches get a new commit, and 60 seconds pass. Only the folder of the Project with the switch on has its new commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-76"]
+  },
+  {
+    "id": "GI-13.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Automatically pull\" is on, and a thread works in a worktree folder. The remote branch of that folder gets a new commit, and the person sends a message. The worktree folder does not have the new commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["GC-15"]
+  },
+  {
+    "id": "GI-13.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file sets `sourceControl.autoPull` to true. A person selects the Project on the page \"Source control & issues\". The switch \"Automatically pull\" is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-13",
+    "cites": ["SP-SC-115"]
+  },
+  {
+    "id": "GI-14.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the Project folder, and the turn of the thread \"Fix the login\" is open. A person selects a different branch in the details card of the second thread. A toast shows \"Failed to switch ref.\" with \"'Fix the login' is still working in this checkout. Wait for it to finish, or use a worktree for a separate branch.\", and the Project folder stays on its branch.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/git/sharedCheckoutGuard.ts#L35-L49",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbarBranchSelector.tsx#L628-L637"
+    ],
+    "proof": "scenario",
+    "feature": "GI-14",
+    "cites": ["GC-18"]
+  },
+  {
+    "id": "GI-14.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Three threads work in the Project folder, and the turns of \"Fix the login\" and \"Add the search\" are open. A person selects a different branch in the third thread. The toast shows \"'Fix the login' and 'Add the search' are still working in this checkout. Wait for them to finish, or use a worktree for a separate branch.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/git/sharedCheckoutGuard.ts#L35-L49"
+    ],
+    "proof": "scenario",
+    "feature": "GI-14",
+    "cites": ["GC-18"]
+  },
+  {
+    "id": "GI-14.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Three threads with an open turn work in the Project folder. A person selects a different branch in a fourth thread. The text of the toast names two of the three threads, then \"and 1 more are still working in this checkout.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/git/sharedCheckoutGuard.ts#L41-L48"
+    ],
+    "proof": "scenario",
+    "feature": "GI-14",
+    "cites": ["GC-18"]
+  },
+  {
+    "id": "GI-14.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the Project folder, and the turn of the first one ended. A person selects a different branch in the details card of the second thread. The Project folder is on the selected branch, and the details card shows it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-14",
+    "cites": ["GC-18"]
+  },
+  {
+    "id": "GI-14.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with an open turn works in a worktree folder. A person selects a different branch in a thread that works in the Project folder. The Project folder is on the selected branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-14",
+    "cites": ["GC-18"]
+  },
+  {
+    "id": "GI-14.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in one worktree folder, and the turn of the first one is open. A person selects a different branch in the details card of the second thread. The toast \"Failed to switch ref.\" names the first thread, and the worktree folder stays on its branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-14",
+    "cites": ["GC-18", "GC-03"]
+  },
+  {
+    "id": "GI-14.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run with an open turn works in the Project folder. A person selects a different branch in a chat thread on the Project folder. The toast \"Failed to switch ref.\" names the thread of the Run, and the Project folder stays on its branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-14",
+    "cites": ["GC-18", "GC-05"]
+  },
+  {
+    "id": "GI-14.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread in the Project folder is open, and the branch `feat/search` is in a worktree folder. A person opens the branch picker in the details card of the thread. The item \"feat/search\" is disabled, and the picker shows \"Stop the current turn to switch worktrees.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbarBranchSelector.tsx#L108",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbarBranchSelector.tsx#L914-L918"
+    ],
+    "proof": "scenario",
+    "feature": "GI-14",
+    "cites": ["GC-18"]
+  },
+  {
+    "id": "GI-15.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the editors Cursor and VS Code, and a thread works in the Project folder. A person clicks \"Open in Cursor\" in the details card. Cursor gets the path of the Project folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md"
+    ],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["LP-293", "GC-01"]
+  },
+  {
+    "id": "GI-15.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder. A person clicks \"Open in Cursor\" in the details card. Cursor gets the path of the worktree folder, and not the path of the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["GC-01", "LP-293"]
+  },
+  {
+    "id": "GI-15.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the editors Cursor and VS Code. A person clicks \"Choose editor\" in the details card. The menu shows \"Cursor\", \"VS Code\" and the file manager of the system (\"Finder\" on macOS), and it shows no editor that the machine does not have.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L186-L217"
+    ],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "GI-15.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card shows \"Open in Cursor\". A person clicks \"Choose editor\" and selects \"VS Code\". The button shows \"Open in VS Code\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L196-L206"
+    ],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "GI-15.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected the file manager in the menu \"Choose editor\". The person clicks \"Open in Finder\" on macOS. The file manager opens the folder of the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L161-L165"
+    ],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "GI-15.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person used an editor in Cogwork, and the machine has Cursor and VS Code. A person opens a thread. The button in the details card shows \"Open in Cursor\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["SP-Q511"]
+  },
+  {
+    "id": "GI-15.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened a folder in VS Code from Cogwork, and the app starts again. The button in the details card shows \"Open in VS Code\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["SP-Q511"]
+  },
+  {
+    "id": "GI-15.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person used VS Code last, and VS Code is then not on the machine. The app starts again. The button in the details card shows the first editor that the machine has.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["SP-Q511"]
+  },
+  {
+    "id": "GI-15.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card shows \"Open in VS Code\", and the focus is in the composer. A person presses Command+O on macOS, or Control+O on other systems. VS Code gets the path of the folder of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["KB-2"]
+  },
+  {
+    "id": "GI-15.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card is closed, and the focus is in a terminal of the thread. A person presses Command+O on macOS, or Control+O on other systems. The preferred editor gets the path of the folder of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-15",
+    "cites": ["KB-2"]
+  },
+  {
+    "id": "GI-16.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Worktrees\" of Settings. The section \"Creation\" has the row \"Start from remote\", and its switch is on.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-7", "SP-WT-3"]
+  },
+  {
+    "id": "GI-16.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected on the page \"Worktrees\". A person turns \"Start from remote\" off, then opens the page again. The switch is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-7"]
+  },
+  {
+    "id": "GI-16.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Start from remote\" is on, and the remote branch `main` has a commit that the local `main` does not have. A person starts a thread in \"New worktree\" from `main`. The new worktree has the commit, and the local `main` in the Project folder does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-57", "SP-WT-94", "GC-13"]
+  },
+  {
+    "id": "GI-16.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Start from remote\" is off, and the remote branch `main` has a commit that the local `main` does not have. A person starts a thread in \"New worktree\" from `main`. The new worktree does not have the commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-57", "SP-WT-7"]
+  },
+  {
+    "id": "GI-16.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Start from remote\" is on, and the local branch `work` tracks the remote branch `main`. A person starts a thread in \"New worktree\" from `work`. The new worktree starts from the newest commit of the remote branch `main`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-7", "SP-WT-57"]
+  },
+  {
+    "id": "GI-16.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Start from remote\" is on, and the local branch `work` tracks no branch. The remote `origin` has a branch `work` with a newer commit. A person starts a thread in \"New worktree\" from `work`. The new worktree has the newer commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-7", "SP-WT-57"]
+  },
+  {
+    "id": "GI-16.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Start from remote\" is on, and no remote has the branch `work`. A person starts a thread in \"New worktree\" from the local branch `work`. The new worktree starts from the local commit of `work`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-7", "SP-WT-57"]
+  },
+  {
+    "id": "GI-16.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Start from remote\" is on, and the Project folder holds the Repositories `api` and `web`. The remote of `api` has the branch `develop`, and `web` does not have it. A person starts a thread in \"New worktree\" from `develop`. The worktree of `api` starts from the remote `develop`, and the worktree of `web` starts from its remote default branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["GC-13", "SP-WT-94"]
+  },
+  {
+    "id": "GI-16.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Start from remote\" is on for the machine and off for one Project. The remote branch `main` of the Project has a newer commit. A person starts a thread in \"New worktree\" in that Project from `main`. The new worktree does not have the newer commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-57", "SP-WT-7"]
+  },
+  {
+    "id": "GI-16.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file sets `worktrees.startFromRemote` to false. A person selects the Project on the page \"Worktrees\". The switch \"Start from remote\" is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-101"]
+  },
+  {
+    "id": "GI-16.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"New worktree\" is selected on the home screen, and \"Start from remote\" is on in Settings. A person opens the picker of the base branch. The switch \"Start from remote\" is below the list, and it is on.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchPicker.tsx#L160-L200"
+    ],
+    "proof": "scenario",
+    "feature": "GI-16",
+    "cites": ["SP-WT-7"]
+  }
+]
