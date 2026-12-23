@@ -31,5 +31,27 @@
     "sources": [],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-3004",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The line PL-02.10 ends in a file that the app downloads, and AS-2321 replaces the calls of the browser, an editor, the file manager, a notification and the clipboard, and not a download. The spec assumes that the fixture of a Scenario keeps each file that the window downloads in the instance folder, with no dialog of the system, and that a Scenario reads the name and the text of each such file. The other choice: no Scenario checks the download, PL-02.10 goes, and a test of the module proves the name and the text of the file.",
+    "reason": "AS-2321 gives the same rule for the other things that leave the window: nothing reaches the machine of the person, and the Scenario reads what the app gave to the system.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3005",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The lines PL-04.1 and PL-04.3 to PL-04.10 start from a task list that the agent writes, with given tasks, and AS-2308 names the values that a Scenario gives to a turn: the task list is not one of them. The spec assumes that a Scenario gives a turn of the fake Harness one task list or more, each as the full list of its tasks with the text and the state (pending, in progress, completed) of each task, and that the fake sends each list in the form of its Harness (MA-412). The other choice: the Recording of the case HT-1-04 holds one fixed list, and these lines use the tasks of that Recording.",
+    "reason": "AS-2308 gives a Scenario the text of a reply, of a plan and of a question in the same way. MA-412: each Harness sends the task list as a full copy, so a value is one full list.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
   }
 ]

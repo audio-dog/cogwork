@@ -42,3 +42,11 @@ This feature is for an agent, or the author of a Workflow, that needs a plan bef
 
 <!-- decisions:features PL-05 -->
 <!-- decisions:end -->
+
+## What a Scenario of this area needs
+
+Two lines of this area start from, or end in, a thing that the Scenarios of the other areas do not
+use. The area "verification-proof" of this folder has the other abilities of a Scenario.
+
+<!-- decisions:rows AS-3004, AS-3005 -->
+<!-- decisions:end -->
