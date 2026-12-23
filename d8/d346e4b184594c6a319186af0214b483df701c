@@ -1,0 +1,45 @@
+docs/decisions/areas/chat-approvals-questions.json
+  s_c8d82926218d7d::t_cbd18e7747f767 7,105-168
+docs/decisions/audits/chat-approvals-questions-1-a.json
+  s_c8d82926218d7d::t_2ce162b441036c 14-18,24-28,34-38,63-67,73-77,93-97,103-107,113-117,123-127,133-137,153-157,163-167,173-177,183-187,193-197,203-207
+docs/decisions/audits/chat-approvals-questions-1-b.json
+  s_c8d82926218d7d::t_6eee6b23a6e415 14-18,24-28,34-38,44-48,54-58,74-78,84-88,94-98,104-108,114-118
+docs/decisions/rows/1523-features-approvals-plan-1.json
+  s_c8d82926218d7d::t_40d8e11e72073f 104-118,143,167-169,192-194
+docs/decisions/rows/1523-features-approvals-plan-4.json
+  s_c8d82926218d7d::t_4098a07947e8f2 1-215
+docs/decisions/rows/chat-approvals-questions-2.json
+  s_c8d82926218d7d::t_0578788a59b343 11,84,88,128,132
+docs/decisions/rows/chat-approvals-questions-3.json
+  s_c8d82926218d7d::t_5657fabd4ea670 18,22,226
+docs/decisions/rows/chat-approvals-questions-4.json
+  s_c8d82926218d7d::t_cab2634efacefb 46,53,272,304,310,317,323,330,334,341,345,352
+docs/decisions/rows/chat-approvals-questions-5.json
+  s_c8d82926218d7d::t_e7de97e2a2b15e 47,49-50,61,74,161,165
+docs/decisions/rows/chat-approvals-questions-6.json
+  s_c8d82926218d7d::t_e0ce06437860f3 176,180
+docs/decisions/rows/chat-approvals-questions-7.json
+  s_c8d82926218d7d::t_da1e6d3d87b5be 1-184
+docs/decisions/rows/chat-approvals-questions-8.json
+  s_c8d82926218d7d::t_355560d59406b0 1-191
+docs/decisions/rows/chat-approvals-questions-assumptions-1.json
+  s_c8d82926218d7d::t_48d93050468c0b 7-8,18,40-41,68-79
+docs/spec/chat/approvals-questions.md
+  s_c8d82926218d7d::t_fc4357977552ef 62,64,66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d8d346e4b184594c6a319186af0214b483df701c",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
