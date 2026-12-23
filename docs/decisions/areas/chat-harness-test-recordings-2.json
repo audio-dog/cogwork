@@ -5,67 +5,245 @@
     "about": "the Recordings, the replay, the live runs and the first prototypes of the Harness test set",
     "features": [],
     "rows": [],
-    "assumptionIds": { "prefix": "AS", "from": 7801, "to": 7899 },
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7801,
+      "to": 7899
+    },
     "reads": [],
     "notHere": [
-      { "row": "CR-01", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-02", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-03", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-04", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-05", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-06", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-07", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-08", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-09", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-11", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-12", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-13", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "CR-14", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "EP-01", "reason": "A `verification-proof` row on the Recording of a Tool call." },
-      { "row": "EP-02", "reason": "A `verification-proof` row on the Recording of a Tool call." },
-      { "row": "EP-03", "reason": "A `verification-proof` row on the Recording of a Tool call." },
-      { "row": "EP-04", "reason": "A `verification-proof` row on the Recording of a Tool call." },
-      { "row": "EP-05", "reason": "A `verification-proof` row on the Recording of a Tool call." },
-      { "row": "EP-06", "reason": "A `verification-proof` row on the Recording of a Tool call." },
-      { "row": "EP-07", "reason": "A `verification-proof` row on the Recording of a Tool call." },
-      { "row": "EP-08", "reason": "A `verification-proof` row on the Recording of a Tool call." },
-      { "row": "EP-09", "reason": "A `verification-proof` row on the Recording of a Tool call." },
-      { "row": "EP-10", "reason": "A `verification-proof` row on the Recording of a Tool call." },
-      { "row": "FG-06", "reason": "A `verification-proof` row on the fake Harness of a Scenario." },
-      { "row": "FK-01", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-02", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-03", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-04", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-05", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-06", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-07", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-14", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "FK-15", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "FK-18", "reason": "A `verification-proof` row on the Recordings of Cursor." },
-      { "row": "FK-19", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-20", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-21", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-22", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-23", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "FK-24", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "MA-119", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "MA-121", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "MA-123", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "MA-124", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "MA-125", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
-      { "row": "MA-1303", "reason": "A `verification-proof` row on the fake Harness of a Scenario." },
-      { "row": "MA-131", "reason": "A `verification-proof` row on the fake Harness of a Scenario." },
-      { "row": "MA-1313", "reason": "A `verification-proof` row on the fake Harness of a Scenario." },
-      { "row": "MV-01", "reason": "A `verification-proof` row on the move to `harness-testing`." },
-      { "row": "MV-02", "reason": "A `verification-proof` row on the move to `harness-testing`." },
-      { "row": "MV-03", "reason": "A `verification-proof` row on the move to `harness-testing`." },
-      { "row": "MV-04", "reason": "A `verification-proof` row on the move to `harness-testing`." },
-      { "row": "MV-05", "reason": "A `verification-proof` row on the move to `harness-testing`." },
-      { "row": "MV-06", "reason": "A `verification-proof` row on the move to `harness-testing`." },
-      { "row": "MV-07", "reason": "A `verification-proof` row on the move to `harness-testing`." },
-      { "row": "MV-08", "reason": "A `verification-proof` row on the move to `harness-testing`." },
-      { "row": "MV-09", "reason": "A `verification-proof` row on the move to `harness-testing`." },
-      { "row": "RC-04", "reason": "A `verification-proof` row on a Recording, its replay or its live run." },
+      {
+        "row": "CR-01",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-02",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-03",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-04",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-05",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-06",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-07",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-08",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-09",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-11",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-12",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-13",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "CR-14",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "EP-01",
+        "reason": "A `verification-proof` row on the Recording of a Tool call."
+      },
+      {
+        "row": "EP-02",
+        "reason": "A `verification-proof` row on the Recording of a Tool call."
+      },
+      {
+        "row": "EP-03",
+        "reason": "A `verification-proof` row on the Recording of a Tool call."
+      },
+      {
+        "row": "EP-04",
+        "reason": "A `verification-proof` row on the Recording of a Tool call."
+      },
+      {
+        "row": "EP-05",
+        "reason": "A `verification-proof` row on the Recording of a Tool call."
+      },
+      {
+        "row": "EP-06",
+        "reason": "A `verification-proof` row on the Recording of a Tool call."
+      },
+      {
+        "row": "EP-07",
+        "reason": "A `verification-proof` row on the Recording of a Tool call."
+      },
+      {
+        "row": "EP-08",
+        "reason": "A `verification-proof` row on the Recording of a Tool call."
+      },
+      {
+        "row": "EP-09",
+        "reason": "A `verification-proof` row on the Recording of a Tool call."
+      },
+      {
+        "row": "EP-10",
+        "reason": "A `verification-proof` row on the Recording of a Tool call."
+      },
+      {
+        "row": "FG-06",
+        "reason": "A `verification-proof` row on the fake Harness of a Scenario."
+      },
+      {
+        "row": "FK-01",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-02",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-03",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-04",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-05",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-06",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-07",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-14",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "FK-15",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "FK-18",
+        "reason": "A `verification-proof` row on the Recordings of Cursor."
+      },
+      {
+        "row": "FK-19",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-20",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-21",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-22",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-23",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "FK-24",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "MA-119",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "MA-121",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "MA-123",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "MA-124",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "MA-125",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
+      {
+        "row": "MA-1303",
+        "reason": "A `verification-proof` row on the fake Harness of a Scenario."
+      },
+      {
+        "row": "MA-131",
+        "reason": "A `verification-proof` row on the fake Harness of a Scenario."
+      },
+      {
+        "row": "MA-1313",
+        "reason": "A `verification-proof` row on the fake Harness of a Scenario."
+      },
+      {
+        "row": "MV-01",
+        "reason": "A `verification-proof` row on the move to `harness-testing`."
+      },
+      {
+        "row": "MV-02",
+        "reason": "A `verification-proof` row on the move to `harness-testing`."
+      },
+      {
+        "row": "MV-03",
+        "reason": "A `verification-proof` row on the move to `harness-testing`."
+      },
+      {
+        "row": "MV-04",
+        "reason": "A `verification-proof` row on the move to `harness-testing`."
+      },
+      {
+        "row": "MV-05",
+        "reason": "A `verification-proof` row on the move to `harness-testing`."
+      },
+      {
+        "row": "MV-06",
+        "reason": "A `verification-proof` row on the move to `harness-testing`."
+      },
+      {
+        "row": "MV-07",
+        "reason": "A `verification-proof` row on the move to `harness-testing`."
+      },
+      {
+        "row": "MV-08",
+        "reason": "A `verification-proof` row on the move to `harness-testing`."
+      },
+      {
+        "row": "MV-09",
+        "reason": "A `verification-proof` row on the move to `harness-testing`."
+      },
+      {
+        "row": "RC-04",
+        "reason": "A `verification-proof` row on a Recording, its replay or its live run."
+      },
       {
         "row": "TS-06",
         "reason": "A `verification-proof` row on the Recording, the replay and the live run of a case."
@@ -158,18 +336,54 @@
         "row": "TS-39",
         "reason": "A `verification-proof` row on the Recording, the replay and the live run of a case."
       },
-      { "row": "UP-06", "reason": "A `verification-proof` row on the pictures of the prototypes." },
-      { "row": "UP-07", "reason": "A `verification-proof` row on the pictures of the prototypes." },
-      { "row": "UP-08", "reason": "A `verification-proof` row on the pictures of the prototypes." },
-      { "row": "UP-12", "reason": "A `verification-proof` row on the pictures of the prototypes." },
-      { "row": "UP-13", "reason": "A `verification-proof` row on the pictures of the prototypes." },
-      { "row": "UP-14", "reason": "A `verification-proof` row on the pictures of the prototypes." },
-      { "row": "UP-15", "reason": "A `verification-proof` row on the pictures of the prototypes." },
-      { "row": "UP-17", "reason": "A `verification-proof` row on the pictures of the prototypes." },
-      { "row": "UP-18", "reason": "A `verification-proof` row on the pictures of the prototypes." },
-      { "row": "HC-6", "reason": "A capability: `harness-test-cases` places it with its cases." },
-      { "row": "HC-7", "reason": "A capability: `harness-test-cases` places it with its cases." },
-      { "row": "HC-9", "reason": "A capability: `harness-test-cases` places it with its cases." },
+      {
+        "row": "UP-06",
+        "reason": "A `verification-proof` row on the pictures of the prototypes."
+      },
+      {
+        "row": "UP-07",
+        "reason": "A `verification-proof` row on the pictures of the prototypes."
+      },
+      {
+        "row": "UP-08",
+        "reason": "A `verification-proof` row on the pictures of the prototypes."
+      },
+      {
+        "row": "UP-12",
+        "reason": "A `verification-proof` row on the pictures of the prototypes."
+      },
+      {
+        "row": "UP-13",
+        "reason": "A `verification-proof` row on the pictures of the prototypes."
+      },
+      {
+        "row": "UP-14",
+        "reason": "A `verification-proof` row on the pictures of the prototypes."
+      },
+      {
+        "row": "UP-15",
+        "reason": "A `verification-proof` row on the pictures of the prototypes."
+      },
+      {
+        "row": "UP-17",
+        "reason": "A `verification-proof` row on the pictures of the prototypes."
+      },
+      {
+        "row": "UP-18",
+        "reason": "A `verification-proof` row on the pictures of the prototypes."
+      },
+      {
+        "row": "HC-6",
+        "reason": "A capability: `harness-test-cases` places it with its cases."
+      },
+      {
+        "row": "HC-7",
+        "reason": "A capability: `harness-test-cases` places it with its cases."
+      },
+      {
+        "row": "HC-9",
+        "reason": "A capability: `harness-test-cases` places it with its cases."
+      },
       {
         "row": "HT-102",
         "reason": "A case: `harness-test-cases` places it, and its words name its features."
@@ -230,7 +444,10 @@
         "row": "HT-901",
         "reason": "A case: `harness-test-cases` places it, and its words name its features."
       },
-      { "row": "CR-10", "reason": "The words are \"Replaced by FK-14\". `verification-proof` has FK-14." },
+      {
+        "row": "CR-10",
+        "reason": "The words are \"Replaced by FK-14\". `verification-proof` has FK-14."
+      },
       {
         "row": "FK-10",
         "reason": "The steer of the drivers. `verification-proof` gives it to TC-03, and MV-02 names it in the checklist of the move."
@@ -263,16 +480,34 @@
         "row": "MA-442",
         "reason": "What a fork in the window did not prove. TH-28 has it in `bears`, and its ticket proves it."
       },
-      { "row": "TS-33", "reason": "The words of the feature ST-33, which has it in `bears`." },
-      { "row": "TS-34", "reason": "A rule on the file of ST-33, which has it in `bears`." },
+      {
+        "row": "TS-33",
+        "reason": "The words of the feature ST-33, which has it in `bears`."
+      },
+      {
+        "row": "TS-34",
+        "reason": "A rule on the file of ST-33, which has it in `bears`."
+      },
       {
         "row": "UP-10",
         "reason": "The search of the Settings sidebar uses the Command part. ST-01 has it in `bears`."
       },
-      { "row": "RD-1902", "reason": "A row of the deletion list, which `deletion-packages` places." },
-      { "row": "RD-1909", "reason": "A row of the deletion list, which `deletion-packages` places." },
-      { "row": "RD-1914", "reason": "A row of the deletion list, which `deletion-packages` places." },
-      { "row": "RD-2015", "reason": "A row of the deletion list, which `deletion-packages` places." }
+      {
+        "row": "RD-1902",
+        "reason": "A row of the deletion list, which `deletion-packages` places."
+      },
+      {
+        "row": "RD-1909",
+        "reason": "A row of the deletion list, which `deletion-packages` places."
+      },
+      {
+        "row": "RD-1914",
+        "reason": "A row of the deletion list, which `deletion-packages` places."
+      },
+      {
+        "row": "RD-2015",
+        "reason": "A row of the deletion list, which `deletion-packages` places."
+      }
     ],
     "toOthers": []
   }

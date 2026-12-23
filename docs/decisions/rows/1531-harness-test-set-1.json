@@ -2,7 +2,8 @@
   {
     "id": "TS-01",
     "ticket": 1531,
-    "kind": "decision",
+    "kind": "rule",
+    "when": "harness-case",
     "system": "shared",
     "words": "The Harness test set is the list of cases that run one time for each Harness adapter. One list serves the three adapters.",
     "reason": "The ticket asks for one set. t3code has one list of scenarios (a **borrow**).",
@@ -12,7 +13,8 @@
   {
     "id": "TS-02",
     "ticket": 1531,
-    "kind": "decision",
+    "kind": "rule",
+    "when": "harness-case",
     "system": "shared",
     "words": "A case goes through the interface of the Harness interaction module, through one call of the adapter contract, or through a stop and a start of the daemon.",
     "reason": "*Test through the interface, never past it.*",
@@ -32,7 +34,8 @@
   {
     "id": "TS-04",
     "ticket": 1531,
-    "kind": "decision",
+    "kind": "rule",
+    "when": "harness-case",
     "system": "shared",
     "words": "Each capability that an adapter declares has one case or more. A check fails when a declared capability has no case. A Harness that does not have the capability runs the form of the case for that state.",
     "reason": "HI-12; *Declared is not reachable.* 6 capabilities had no case.",
@@ -62,7 +65,8 @@
   {
     "id": "TS-07",
     "ticket": 1531,
-    "kind": "decision",
+    "kind": "rule",
+    "when": "harness-case",
     "system": "shared",
     "words": "A check reads a fact of the Harness: an event, a process, a file, or a call. A case about what the agent knows asks for one word, and the check looks only for that word.",
     "reason": "The model changed the result of two prototype cases.",
