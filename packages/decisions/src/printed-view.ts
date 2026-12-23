@@ -46,7 +46,8 @@ export const servedIds = (body: string) => {
 // Words that hold a mark would end the part early, and the next print would then change the text again.
 const oneLine = (text: string) => text.replaceAll("<!--", "&lt;!--").replaceAll(/\s+/g, " ").trim();
 
-const ruleLabels: Partial<Record<string, string>> = { feature: "for a ticket that builds a feature" };
+const ruleLabelOf = (when: string) =>
+  when === "feature" ? "for a ticket that builds a feature" : `for a ticket with a row of ${when}`;
 
 const systemLabels = { shared: "shared", chat: "chat only", afk: "AFK" };
 
@@ -57,8 +58,7 @@ const detailOf = (row: Row) =>
       feature: ({ answer }) => [answer],
       "prototype-item": ({ aspect }) => [aspect],
       assumption: ({ state }) => [state],
-      rule: ({ when }) =>
-        when === undefined ? [] : [ruleLabels[when] ?? `for a ticket with a row of ${when}`],
+      rule: ({ when }) => (when === undefined ? [] : [ruleLabelOf(when)]),
     },
     () => [],
   );
