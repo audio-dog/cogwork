@@ -4,12 +4,14 @@ Read [common.md](common.md) first. You are the first agent of your area. You do 
 
 ## Task 1: link the rows
 
-A row bears on a feature when the agent that builds the feature needs the row to build it correctly. Put each such row into the `bears` of the feature. Find the rows in four places:
+A row bears on a feature when the agent that builds the feature needs the row to build it correctly. Put each such row into the `bears` of the feature. Find the rows in five ways:
 
 1. **`rows` of your area record:** the rows that no feature lists yet. Read each one, and link it to each feature of your area that it bears on. A row of `rows` that bears on no feature stays for task 5.
 2. **The sources of `reads`:** `pnpm decisions area <slug> --stage link` lists each row of those sources that no feature of your area lists. Link it, or add it to `notHere` with a reason.
 3. **A row that names your feature:** the same check lists each row whose words name a feature ID of your area. Link it, or add it to `notHere`.
 4. **A row of a different area that decides a thing here.** Search the rows by the subject of each control of the feature: the label of the button, the name of the setting, the name of the list (`jq` with `test`). A Git setting can change what "Delete" does. A row of the Runs page can put a word on a thread row.
+
+5. **The twin of a feature.** After the four searches, go through the rows from the other side. For each row in the `bears` of a feature of your area, ask if a second feature needs it: the same act by a different actor (a person, the agent through a Tool, an automatic rule), the reverse act, the act next to it (archive and delete, settle and snooze), and the same part in a second view. In the first run, most of the rows that an audit still found were of this kind: a rule on Settle that the automatic settlement also needs, a rule on Archive that Delete also needs.
 
 A row that bears on a feature of a different area, which that feature does not list, goes into `toOthers` of your area record (`common.md`).
 
@@ -46,6 +48,7 @@ A row with the aspect `words` or `layout` needs no line: a picture compare prove
 - **One behaviour in one line.** Two results that a test checks one after the other are two lines.
 - **Exact words.** Each label, menu item, tooltip, title, message and button name is in quotation marks, as the row gives it. Do not describe a text ("a toast that says that…").
 - **A start and a result that a Scenario can reach** ("What a Scenario can do" in `common.md`). Give the numbers that a test needs: "for 8 days", "at 16:30".
+- **The special case that the row names.** When a row names a case on purpose (a limit, an empty value, the same value two times, one message of one line), the line uses that case. A line with the usual case passes also with the defect that the row prevents.
 - **The same words as the row.** Do not add a condition, a number or a label that the row does not have. When the line needs one and no row gives it, the rules of the sources decide (`common.md`): then the line does not state it, and the agent who builds takes it from t3code.
 - `cites` has each row that is the source of the line.
 
