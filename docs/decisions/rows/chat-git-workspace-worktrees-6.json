@@ -92,7 +92,7 @@
     ],
     "proof": "scenario",
     "feature": "GI-07",
-    "cites": ["GC-06", "NW-06", "AS-5901"]
+    "cites": ["GC-06", "NW-06"]
   },
   {
     "id": "GI-07.19",
@@ -158,7 +158,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-07",
-    "cites": ["GC-06", "AS-4610", "AS-5406"]
+    "cites": ["GC-06", "AS-4610"]
   },
   {
     "id": "GI-07.25",

@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "the workspace of a thread, branches, Git actions and worktrees",
     "features": ["GI-01", "GI-02", "GI-03", "GI-04", "GI-05", "GI-06", "GI-07", "GI-08", "GI-09"],
-    "rows": [],
+    "rows": ["SP-WT-100"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 4601,
@@ -101,7 +101,6 @@
         "row": "SP-WT-68",
         "reason": "The row is about the question in the delete dialog of a thread, and TH-18 and TH-44 list it. The page Worktrees does not show it."
       },
-      { "row": "SP-WT-100", "reason": "The row is replaced by SP-WT-101, which GI-04 lists." },
       {
         "row": "SP-SC-12",
         "reason": "Not GI-06: the section \"Version Control\" of Settings shows the state of Git on the machine, and GI-05 has its lines. The button \"Initialize Git\" is in the thread details card."
@@ -141,12 +140,22 @@
       {
         "row": "AS-3211",
         "reason": "Not GI-09: SP-WT-31 and SP-WT-50 decide the empty field and the limits of the number fields of cleanup, so an empty field becomes the minimum."
+      },
+      {
+        "row": "GC-24",
+        "reason": "The row is about the Branch lease of a Run, and AU-05 lists it. No feature here takes or shows a lease."
+      },
+      {
+        "row": "GC-45",
+        "reason": "The row removes the File-diff feed of the Engine, and DI-08 lists it. The checkpoint has its place."
+      },
+      {
+        "row": "SP-WT-69",
+        "reason": "The row is about the toast of a setting that does not save, and ST-01 lists it for each page of Settings. AS-3213 has the toast."
       }
     ],
     "toOthers": [
-      { "row": "GC-24", "feature": "AU-01" },
       { "row": "GC-25", "feature": "SC-11a" },
-      { "row": "GC-45", "feature": "DI-01" },
       { "row": "GC-74", "feature": "AU-07a" },
       { "row": "GC-A4", "feature": "GI-11" },
       { "row": "GC-12", "feature": "GI-11" },
@@ -159,7 +168,6 @@
       { "row": "MA-905", "feature": "DI-01" },
       { "row": "MA-905", "feature": "SC-02" },
       { "row": "MA-906", "feature": "DI-08" },
-      { "row": "MA-907", "feature": "DI-01" },
       { "row": "MA-907", "feature": "SC-01a" },
       { "row": "MA-928", "feature": "DI-09" },
       { "row": "MA-Q2", "feature": "AU-07a" },
@@ -171,15 +179,12 @@
       { "row": "NW-07", "feature": "AU-06" },
       { "row": "NW-07", "feature": "NO-01" },
       { "row": "PM-33", "feature": "GI-11" },
-      { "row": "PM-33", "feature": "AU-07a" },
       { "row": "SP-SC-11", "feature": "GI-13" },
       { "row": "SP-SC-11", "feature": "GI-25" },
       { "row": "SP-WT-57", "feature": "GI-16" },
       { "row": "SP-WT-94", "feature": "GI-16" },
       { "row": "SP-WT-85", "feature": "GI-16" },
-      { "row": "SP-WT-69", "feature": "ST-32" },
       { "row": "SP-WT-92", "feature": "GI-23" },
-      { "row": "SP-WT-93", "feature": "DI-08" },
       { "row": "SP-SC-78", "feature": "SC-01a" },
       { "row": "SP-SC-80", "feature": "SC-01a" },
       { "row": "SP-SC-120", "feature": "MO-11a" },
@@ -194,7 +199,6 @@
       { "row": "PF-13", "feature": "SA-02" },
       { "row": "SP-07", "feature": "PJ-08" },
       { "row": "SP-A2", "feature": "AU-01" },
-      { "row": "NW-A5", "feature": "AU-01" },
       { "row": "MA-1136", "feature": "GI-10" },
       { "row": "MA-1136", "feature": "PJ-09" },
       { "row": "SP-PR-280", "feature": "PJ-10" }

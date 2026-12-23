@@ -81,3 +81,10 @@ did.
 
 <!-- decisions:features GI-09 -->
 <!-- decisions:end -->
+
+## A row that a later row replaced
+
+This row belongs to no feature. Its words name the row that has its place.
+
+<!-- decisions:rows SP-WT-100 -->
+<!-- decisions:end -->
