@@ -4,6 +4,7 @@ import type { Finding, FindingGroup } from "./finding.ts";
 import {
   blocksOf,
   fileNameOf,
+  hasNoScreen,
   marksWithNoEnd,
   namedInOtherTickets,
   ownFeaturesOf,
@@ -91,6 +92,21 @@ const servedRowIds = (index: RowIndex, ticket: Ticket) => {
   return [...new Set<string>([...named, ...ofNamedFeatures])];
 };
 
+const ticketGaps: ReadonlyArray<{
+  readonly applies: (row: Row, serving: ReadonlyArray<Ticket>) => boolean;
+  readonly message: string;
+}> = [
+  {
+    applies: (_row, serving) => serving.length === 0,
+    message: "no `Serves:` line of a build ticket names it, or a feature that has it",
+  },
+  {
+    applies: (row, serving) => needsPicture(row) && serving.every(({ body }) => hasNoScreen(body)),
+    message:
+      "each build ticket that serves it has the line `Screen: none`, and a picture compare needs a ticket that builds the screen",
+  },
+];
+
 const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
   const placements = placementsOf(specFiles);
   const ticketsByRow = Map.groupBy(
@@ -129,10 +145,10 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
   const specGap = (row: Row) =>
     Row.matchOrElse(row, { feature: featureSpecGap, "acceptance-line": lineSpecGap }, listedRowSpecGap);
 
-  const ticketGap = (row: Row) =>
-    servingTickets(row).length > 0
-      ? undefined
-      : "no `Serves:` line of a build ticket names it, or a feature that has it";
+  const ticketGap = (row: Row) => {
+    const serving = servingTickets(row);
+    return ticketGaps.find(({ applies }) => applies(row, serving))?.message;
+  };
 
   const mergeGap = (row: Row) => {
     const serving = servingTickets(row);

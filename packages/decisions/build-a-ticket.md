@@ -50,6 +50,10 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   the features that the list below the rows names. Above six features, the mark gives the count and
   the list does not name them. Build from it only the part that is
   about a feature of this ticket. Do not build a control, a state or a command of a different feature.
+- **Build your part of the feature, and no other part.** A ticket for a part of a feature lists, below
+  the feature, the lines that a different ticket builds and that cite a row of this ticket. Do not
+  build them. A control of your part whose action is one of them is enabled, shows its tooltip, and
+  does nothing at a click.
 - **Use what the blockers give.** The list "Blocked by" says what each blocker gives. When the ticket
   needs a thing that no blocker gives and the base commit does not have, do not build it: report that
   the ticket is blocked, and name the thing.

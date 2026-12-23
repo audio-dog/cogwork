@@ -15,6 +15,7 @@ const beginMarkPattern = /<!-- decisions:(?!end)/g;
 const fencePattern = /^(```|~~~)[\s\S]*?^\1/gm;
 const servesLinePattern = /^[ \t]*(?:[-*][ \t]+)?\**serves\**[ \t]*:\**(.*)$/gim;
 const idEdgePattern = /^[`*]+|[`*.]+$/g;
+const noScreenPattern = /^[ \t]*(?:[-*][ \t]+)?\**screen\**[ \t]*:\**[ \t]*none\b/im;
 
 const notice = "<!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->";
 
@@ -42,6 +43,8 @@ export const servedIds = (body: string) => {
   const lines = [...withoutFences(body).matchAll(servesLinePattern)];
   return lines.length === 0 ? undefined : lines.flatMap(([, ids]) => idsIn(ids ?? ""));
 };
+
+export const hasNoScreen = (body: string) => noScreenPattern.test(withoutFences(body));
 
 // Words that hold a mark would end the part early, and the next print would then change the text again.
 const oneLine = (text: string) => text.replaceAll("<!--", "&lt;!--").replaceAll(/\s+/g, " ").trim();
@@ -96,6 +99,7 @@ interface View {
   readonly index: RowIndex;
   readonly places: Places;
   readonly own?: ReadonlySet<string>;
+  readonly noScreen?: boolean;
 }
 
 const otherFeatures = ({ own }: View, features: ReadonlyArray<Feature>) =>
@@ -177,11 +181,31 @@ const featureOfLine = (index: RowIndex) => (id: string) => {
 const partFeaturesOf = (index: RowIndex, ids: ReadonlyArray<string>) =>
   [...new Set(ids.flatMap(featureOfLine(index)))].filter((feature) => !ids.includes(feature));
 
-const renderFeaturesOfLines = (view: View, ids: ReadonlyArray<string>) =>
-  partFeaturesOf(view.index, ids).flatMap((feature) => [
-    `- A part of ${renderId(view, feature)}`,
-    ...renderReference(view, view.index.byId.get(feature)),
-  ]);
+const noOtherTicket = "no other ticket";
+
+const renderSeam = (view: View, own: ReadonlySet<string>, feature: Feature) => {
+  const atTheSeam = view.index
+    .linesOf(feature.id)
+    .filter(({ id, cites }) => !own.has(id) && cites.some((cited) => own.has(cited)));
+  if (atTheSeam.length === 0) return [];
+  const byTicket = Map.groupBy(atTheSeam, ({ id }) => view.places.get(id) ?? noOtherTicket);
+  return [
+    "  - Lines of the feature that cite a row of this ticket, and that this ticket does not build. A control of this part whose action is one of these lines is enabled, shows its tooltip, and does nothing at a click",
+    ...[...byTicket].flatMap(([ticket, lines]) => [
+      `    - In ${ticket}`,
+      ...lines.map(({ id, words }) => `      - **${id}** ${oneLine(words)}`),
+    ]),
+  ];
+};
+
+const renderFeaturesOfLines = (view: View, ids: ReadonlyArray<string>, own: ReadonlySet<string>) =>
+  rowsOf(view.index, partFeaturesOf(view.index, ids))
+    .filter(Row.guards.feature)
+    .flatMap((feature) => [
+      `- A part of ${renderId(view, feature.id)}`,
+      ...renderReference(view, feature),
+      ...renderSeam(view, own, feature),
+    ]);
 
 export const ownFeaturesOf = (index: RowIndex, ids: ReadonlyArray<string>) =>
   rowsOf(index, [...ids, ...partFeaturesOf(index, ids)]).filter(Row.guards.feature);
@@ -231,7 +255,8 @@ const renderProof = (rows: ReadonlyArray<Row>) => (proof: (typeof owedProofs)[nu
 };
 
 const renderProofs = (view: View, rows: ReadonlyArray<Row>) => {
-  const owed = [...owedProofs, ...pictureProofs(view)].flatMap(renderProof(rows));
+  const pictures = view.noScreen === true ? [] : pictureProofs(view);
+  const owed = [...owedProofs, ...pictures].flatMap(renderProof(rows));
   if (owed.length === 0) return [];
   return [
     "Proof that this ticket owes. A proof that exists stays green. A proof that does not exist is this ticket's to add.",
@@ -269,6 +294,7 @@ type Rule = Extract<Row, { readonly kind: "rule" }>;
 interface TicketRows {
   readonly rows: ReadonlyArray<Row>;
   readonly buildsAFeature: boolean;
+  readonly hasAScreen: boolean;
 }
 
 const hasARowWith =
@@ -278,7 +304,7 @@ const hasARowWith =
 
 const ruleScopes: Record<NonNullable<Rule["when"]>, (ticket: TicketRows) => boolean> = {
   feature: ({ buildsAFeature }) => buildsAFeature,
-  "prototype-item": ({ rows }) => rows.some(Row.guards["prototype-item"]),
+  "prototype-item": ({ rows, hasAScreen }) => hasAScreen && rows.some(Row.guards["prototype-item"]),
   scenario: hasARowWith("scenario"),
   "harness-case": hasARowWith("harness-case"),
   "module-test": hasARowWith("module-test"),
@@ -319,13 +345,14 @@ const renderServes = (base: View, ids: ReadonlyArray<string>) => {
   const cited = citedIdsOf(view.index, ids);
   return [
     ...renderProofs(view, rows),
-    ...renderFeaturesOfLines(view, ids),
+    ...renderFeaturesOfLines(view, ids, new Set([...ids, ...cited])),
     ...ids.flatMap((id) => renderWithChildren(view, id)),
     ...renderCited(view, cited),
     ...renderOtherFeatures(view, own, rows),
     ...renderRules(view.index, ids, {
       rows: [...rows, ...rowsOf(view.index, cited)],
       buildsAFeature: own.length > 0,
+      hasAScreen: view.noScreen !== true,
     }),
   ];
 };
@@ -384,7 +411,7 @@ export const printTicketBody = (index: RowIndex, body: string, elsewhere: Places
   const ids = servedIds(body);
   if (ids === undefined) return body;
   const hasPart = blocksOf(body).some(({ part }) => part === "serves");
-  const view = { index, places: elsewhere };
+  const view = { index, places: elsewhere, noScreen: hasNoScreen(body) };
   if (!hasPart) return `${body.trimEnd()}\n\n${renderBlock(view, "serves", " ", ids)}\n`;
   return body.replaceAll(blockPattern, (block, part: string, mark: string) =>
     part === "serves" ? renderBlock(view, part, mark, ids) : block,

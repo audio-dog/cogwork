@@ -41,6 +41,12 @@ describe("the cover of the tickets", () => {
     expect(subjectsOf(withDrafts("Serves: TH-27, AU-03, JO-01\n"), "ticket")).toEqual([]);
   });
 
+  it("asks a ticket that builds the screen for a row of words that only a ticket with `Screen: none` names", () => {
+    const noScreen = withDrafts("Screen: none\n\nServes: TH-27, AU-03, JO-01\n");
+
+    expect(subjectsOf(noScreen, "ticket")).toEqual(["LP-45"]);
+  });
+
   it("asks no ticket for a row with no proof that only a Later feature lists", () => {
     const laterOnly = completeEvidence(
       rowsWith(

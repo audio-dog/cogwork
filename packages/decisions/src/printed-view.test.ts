@@ -10,6 +10,7 @@ import {
   printChatSpec,
   printedSpecFiles,
   renameFeature,
+  renameLine,
   rows,
   rowsWith,
   triggerFeature,
@@ -155,6 +156,31 @@ describe("the printed view of a build ticket", () => {
     expect(printed).toContain("- A part of **TH-27** (feature,");
     expect(printed).toContain("    - `.repos/t3code/apps/web/src/Sidebar.tsx`");
     expect(printed).not.toContain("Rows that bear on it");
+  });
+
+  it("prints into a ticket for a part of a feature each line of a different ticket that cites a row of this ticket", () => {
+    const stopLine = { ...renameLine, id: RowId.make("TH-27.2"), words: "Escape stops the edit." };
+    const farLine = { ...renameLine, id: RowId.make("TH-27.3"), words: "The name is kept.", cites: [] };
+    const withLines = indexRows([...rows, stopLine, farLine]);
+    const tickets = [
+      { label: "#20", body: "Serves: TH-27.1\n" },
+      { label: "#21", body: "Serves: TH-27.2, TH-27.3\n" },
+    ];
+    const printed = printTicketBody(withLines, tickets[0]?.body ?? "", namedInOtherTickets(tickets)("#20"));
+
+    expect(printed).toContain("    - In #21\n      - **TH-27.2** Escape stops the edit.\n");
+    expect(printed).not.toContain("**TH-27.3**");
+    expect(printTicketBody(withLines, "Serves: TH-27.1\n")).toContain("    - In no other ticket\n");
+    expect(printTicketBody(withLines, body)).not.toContain("does nothing at a click");
+  });
+
+  it("owes no picture compare and gets no rule for a screen when the body has the line `Screen: none`", () => {
+    const forScreens = indexRows(rowsWith({ ...uiRule, when: "prototype-item" }));
+    const printed = printTicketBody(forScreens, `Screen: none\n\n${body}`);
+
+    expect(printed).not.toContain("A picture compare of the built screen");
+    expect(printed).not.toContain("**R-01**");
+    expect(printed).toContain("- A test of a module names the row: CM-12\n");
   });
 
   it("points to the ticket that names a line or a row of the feature, and does not print it again", () => {
