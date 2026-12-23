@@ -1,0 +1,39 @@
+docs/decisions/areas/chat-pull-requests-link.json
+  s_c8d82926218d7d::t_9ba8148da11df8 20,34-577
+docs/decisions/rows/1523-features-source-control-1.json
+  s_c8d82926218d7d::t_2953956fbb5409 14-29,57-94,128-137,152-179,310-324,326-344,358-388,406,410-429
+docs/decisions/rows/chat-pull-requests-link-1.json
+  s_c8d82926218d7d::t_4b5f8bbabfb8c6 1-453
+docs/decisions/rows/chat-pull-requests-link-2.json
+  s_c8d82926218d7d::t_ff9fbeb4c9e482 1-392
+docs/decisions/rows/chat-pull-requests-link-3.json
+  s_c8d82926218d7d::t_956c44b70b6160 1-377
+docs/decisions/rows/chat-pull-requests-link-4.json
+  s_c8d82926218d7d::t_af7733a45115af 1-404
+docs/decisions/rows/chat-pull-requests-link-5.json
+  s_c8d82926218d7d::t_9a33a2a90721d0 1-380
+docs/decisions/rows/chat-pull-requests-link-6.json
+  s_c8d82926218d7d::t_48397f24c3f083 1-363
+docs/decisions/rows/chat-pull-requests-link-7.json
+  s_c8d82926218d7d::t_f07c2d90eb67c2 1-252
+docs/decisions/rows/chat-pull-requests-link-assumptions-1.json
+  s_c8d82926218d7d::t_15b1d7044b4370 1-102
+docs/spec/chat/pull-requests-link.md
+  s_c8d82926218d7d::t_17c2b5de31933b 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "03a83ab7e049601a377bb5ade765827873daacf5",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
