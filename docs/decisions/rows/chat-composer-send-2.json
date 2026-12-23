@@ -125,11 +125,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\", \"Follow-up behavior\" is \"Steer\", and the open thread works. A person types a message and presses Mod+Shift+Enter. The message shows as a queued message at the end of the timeline.",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\", \"Follow-up behavior\" is \"Steer\", the open thread works, and no message waits in the queue. A person types a message and presses Mod+Shift+Enter. The message shows as a queued message at the end of the timeline.",
     "sources": [],
     "proof": "scenario",
     "feature": "CO-22",
-    "cites": ["SP-KB-217", "KB-43", "SP-CH-14", "LP-283"]
+    "cites": ["SP-KB-217", "KB-43", "SP-CH-14", "LP-283", "KB-33"]
   },
   {
     "id": "CO-22.25",
@@ -158,11 +158,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The setting \"Send shortcut\" is \"⌘ + Enter for multiline prompts\", \"Follow-up behavior\" is \"Steer\", and the open thread works. A person types a message of two lines and presses Mod+Shift+Enter. The message shows as a queued message at the end of the timeline.",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter for multiline prompts\", \"Follow-up behavior\" is \"Steer\", the open thread works, and no message waits in the queue. A person types a message of two lines and presses Mod+Shift+Enter. The message shows as a queued message at the end of the timeline.",
     "sources": [],
     "proof": "scenario",
     "feature": "CO-22",
-    "cites": ["SP-KB-217", "KB-43", "SP-CH-8", "LP-283"]
+    "cites": ["SP-KB-217", "KB-43", "SP-CH-8", "LP-283", "KB-33"]
   },
   {
     "id": "CO-22.28",

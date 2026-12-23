@@ -51,6 +51,14 @@ A person can start to type with no click into the composer first.
 <!-- decisions:features CO-31 -->
 <!-- decisions:end -->
 
+## Rows that later rows replaced
+
+These rows are about the composer of the first pass of the prototype. They belong to no feature. The
+words of each row name the rows that have its place.
+
+<!-- decisions:rows LP-121, LP-123, LP-124, LP-125, LP-127 -->
+<!-- decisions:end -->
+
 ## Not in this spec
 
 These features have a different answer than In.
