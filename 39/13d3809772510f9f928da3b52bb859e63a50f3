@@ -1,0 +1,35 @@
+packages/decisions/stages/write.md
+  s_c8d82926218d7d::t_98f6af1369b757 92
+packages/decisions/stages/fix.md
+  s_c8d82926218d7d::t_98f6af1369b757 28
+packages/decisions/src/area-check.test.ts
+  s_c8d82926218d7d::t_a327342d8c208f 5
+  s_c8d82926218d7d::t_98f6af1369b757 166
+  s_c8d82926218d7d::t_d9a7d13d032d02 147-161
+packages/decisions/stages/join.md
+  s_c8d82926218d7d::t_98f6af1369b757 22
+packages/decisions/src/area.ts
+  s_c8d82926218d7d::t_98f6af1369b757 31-51
+packages/decisions/stages/common.md
+  s_c8d82926218d7d::t_98f6af1369b757 13
+packages/decisions/src/area-plan.ts
+  s_c8d82926218d7d::t_a327342d8c208f 31-33
+packages/decisions/src/checkout.ts
+  s_c8d82926218d7d::t_98f6af1369b757 7,83-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3913d3809772510f9f928da3b52bb859e63a50f3",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
