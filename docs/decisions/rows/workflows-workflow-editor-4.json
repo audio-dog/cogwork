@@ -1,0 +1,392 @@
+[
+  {
+    "id": "AU-05.105",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Projects chip shows \"cogwork\". A person opens its menu and clicks \"docs-site\" with Shift. The menu stays open, and the chip shows the marks of the two Projects and \"cogwork, docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-66", "WE-67"]
+  },
+  {
+    "id": "AU-05.106",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Projects chip shows \"cogwork, docs-site\". A person opens its menu and clicks \"cogwork\" with Shift. The chip shows \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-66"]
+  },
+  {
+    "id": "AU-05.107",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Projects chip shows \"cogwork\". A person opens its menu and clicks \"Each Project\". The chip shows \"Each Project\", and the view \"Text\" shows \"projects: each\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-67", "WE-Q17", "PM-27"]
+  },
+  {
+    "id": "AU-05.108",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Projects menu of the Workflow is open. A person clicks the pin of \"docs-site\" and opens the Projects menu of the thread list. \"docs-site\" is pinned there also, and the threads of the thread list did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-66", "WE-D6"]
+  },
+  {
+    "id": "AU-05.109",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Projects menu of the Workflow is open, and the row \"docs-site\" is highlighted. A person clicks its settings button. The page \"Projects\" of Settings opens with \"docs-site\" selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-66"]
+  },
+  {
+    "id": "AU-05.110",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Projects menu of the Workflow is open. A person clicks \"Add project\". The same step to add a Project opens as from the Projects menu of the thread list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-66", "WE-D6"]
+  },
+  {
+    "id": "AU-05.111",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has no plan mode, no time limit, no limit of Runs for one item, no result and no `fallback`. A person looks at the footer of the card. The last chip shows \"More\" in quiet text and no number.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-68"]
+  },
+  {
+    "id": "AU-05.112",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has \"time-limit: 1h\" and \"runs-per-item: 20\". A person looks at the footer of the card. The last chip shows \"More\" and \"2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-68", "MA-506"]
+  },
+  {
+    "id": "AU-05.113",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens \"More\" and turns on the switch \"Wait for approval of a plan\". The view \"Text\" shows \"plan-mode: true\", and the chip \"More\" shows \"1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-69", "WE-D7", "WE-68"]
+  },
+  {
+    "id": "AU-05.114",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The switch \"Wait for approval of a plan\" is on. A person turns it off and opens the view \"Text\". The front matter has no `plan-mode`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-more.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-69"]
+  },
+  {
+    "id": "AU-05.115",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person looks at the footer of the card. It has \"@\", the model button, the Permission chip, the chip for the place of the work, the Projects chip and \"More\", in this order. It has no chip \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-D7", "WE-61", "WE-63"]
+  },
+  {
+    "id": "AU-05.116",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens \"More\", types 30 in the field \"Time limit\" and chooses \"minutes\" as its unit. The view \"Text\" shows \"time-limit: 30m\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-70", "WM-44"]
+  },
+  {
+    "id": "AU-05.117",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens \"More\" and types 20 in the field \"Runs for one item\". The view \"Text\" shows \"runs-per-item: 20\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-70", "WM-45"]
+  },
+  {
+    "id": "AU-05.118",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has \"time-limit: 30m\". A person opens \"More\" and clicks \"Use the default\" at \"Time limit\". The view \"Text\" shows no `time-limit`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-70"]
+  },
+  {
+    "id": "AU-05.119",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has \"runs-per-item: 20\". A person opens \"More\" and clicks \"Use the default\" at \"Runs for one item\". The view \"Text\" shows no `runs-per-item`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-70"]
+  },
+  {
+    "id": "AU-05.120",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has no `result`. A person opens \"More\". Below \"Result\", the popover shows \"This Workflow declares no result.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-71"]
+  },
+  {
+    "id": "AU-05.121",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens \"More\" and clicks \"+ Field\" at \"Result\". The list shows one field with a name, the kind \"Text\", \"Required\" and a remove control. The view \"Text\" shows a JSON Schema of the type \"object\" below `result`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-71", "WM-34"]
+  },
+  {
+    "id": "AU-05.122",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A field of the result has the kind \"Text\". A person opens the select of its kind. The select has \"Text\", \"Number\", \"Yes or no\" and \"One of a list\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-result-fields.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-71"]
+  },
+  {
+    "id": "AU-05.123",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person gives a field of the result the name \"verdict\" and the kind \"One of a list\", and types \"approved, changes-requested\" as its values. The view \"Text\" shows the property \"verdict\" with \"approved\" and \"changes-requested\" in its `enum`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-71", "WM-34"]
+  },
+  {
+    "id": "AU-05.124",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The result has the field \"verdict\". A person clicks \"Required\" in its row. The view \"Text\" shows \"verdict\" in the list `required` of the result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-71"]
+  },
+  {
+    "id": "AU-05.125",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The result has the only field \"verdict\". A person clicks its remove control \"Remove the field verdict\". The popover shows \"This Workflow declares no result.\", and the view \"Text\" shows no `result`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-result-fields.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-71"]
+  },
+  {
+    "id": "AU-05.126",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has a result with the property \"findings\", which is a list of texts. A person opens \"More\". The row \"findings\" shows \"A list or an object\" in the place of a kind.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-result.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-71"]
+  },
+  {
+    "id": "AU-05.127",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens \"More\", and clicks \"On\" at \"Fallback model\". The view \"Text\" shows \"fallback: on\", and the chip \"More\" shows \"1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7021", "HA-29"]
+  },
+  {
+    "id": "AU-05.128",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has \"fallback: on\". A person opens \"More\" and clicks \"Use the default\" at \"Fallback model\". The view \"Text\" shows no `fallback`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7021", "HA-29"]
+  },
+  {
+    "id": "AU-05.129",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The front matter has the comment \"# The second filter ends the work\", and the key `works-in` is before `projects`. A person clicks the chip \"Worktree\" and chooses \"Project folder\". In the view \"Text\", only the value of `works-in` is different: the comment, the order of the keys and the instructions are as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-87", "WM-05"]
+  },
+  {
+    "id": "AU-05.130",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "In the view \"Text\", a person changes \"works-in: worktree\" to \"works-in: project\" and does not save. The person opens the view \"Editor\". The chip shows \"Project folder\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-87"]
+  },
+  {
+    "id": "AU-05.131",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens the view \"Text\" of \"Implement\" and types a new line of instructions at the end. The view shows the front matter and the instructions in one text field, with a gutter of line numbers.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-80", "WE-D2"]
+  },
+  {
+    "id": "AU-05.132",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" has a line that is longer than the window is wide. The line wraps, and its number shows one time, at its first row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-80"]
+  },
+  {
+    "id": "AU-05.133",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The front matter has the key \"transitions\", which the document cannot have. A person opens the view \"Text\". The line of that key has a mark in the gutter and a wavy line below its text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-82", "MA-513"]
+  },
+  {
+    "id": "AU-05.134",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The line of \"transitions\" has a mark in the gutter of the view \"Text\". A person puts the pointer on the mark. A hover card shows \"A save refuses this text\" and the reason.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-problems.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-82"]
+  },
+  {
+    "id": "AU-05.135",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Trigger of \"Review\" has \"workflow: Build\", and no Workflow has the name \"Build\". A person opens the view \"Text\". The line of `workflow` has a mark in the gutter that is not the mark of a refusal. A hover shows \"This Workflow does not run\" and `No Workflow has the name \"Build\"`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-problems.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-82", "WE-27"]
+  },
+  {
+    "id": "AU-05.136",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The instructions name \"linear\", and `requires` is a list that does not have it. A person opens the view \"Text\". The line of `requires` has the mark of an advice in the gutter, and a hover shows \"Advice\" and the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-problems.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-82", "WE-27"]
+  },
+  {
+    "id": "AU-05.137",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person puts the caret into line 4, column 7 of the view \"Text\". The status line below the text shows \"Ln 4, Col 7\", \"Starts a Run\" and \"Valid\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-text.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-83"]
+  },
+  {
+    "id": "AU-05.138",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "Line 6 of the text does not decode, and the caret is in the last line. The status line below the text shows \"Line 6:\" and the reason. A person clicks it. The caret is in line 6.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-83"]
+  }
+]

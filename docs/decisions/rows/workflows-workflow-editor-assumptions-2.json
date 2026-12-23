@@ -1,0 +1,101 @@
+[
+  {
+    "id": "AS-7015",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "PM-04 says that a Workflow names a Project by its `ProjectId`, and the documents of MA-506 and WE-115 have the name of a Project in `projects`. The text has the names. Cogwork keeps the id of each name beside the text, and a new name of a Project goes into the text of each Workflow that lists it. A name that no Project has gives the Diagnostic `No Project has the name \"{name}\"`: it stops the Workflow when the list has no other Project, and it is advice when it has one. When the only Project of a list is removed (PM-12), the list is empty, the Projects chip shows \"No Project\", and the Diagnostic \"It lists no Project\" stops the Workflow. When a person takes the last Project out of the list in the Projects menu, the value is `each`, as in the prototype. The other choice: an empty list is each Project in the two cases.",
+    "reason": "A person who limits a Workflow to one Project does not ask for a Run in each other Project after a remove. A name in the text is what a person, an agent and a second machine can read.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7016",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-47 says that a Workflow that goes off or changes does not stop an active Run, and it does not name a delete. A delete of a Workflow also does not stop an active Run: the Run continues with its revision to its end. The items that wait for the Workflow leave the queue, and its Parks leave \"Needs you\". The other choice: the delete stops its Runs, and they end as cancelled.",
+    "reason": "The reason of WM-47 is true here also: the agent can be in the middle of a push. WR-63 has the banner of a Run whose Workflow is deleted.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7018",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-72 keeps a change that is not saved while the Workflows are closed, and no row says what occurs at a restart of the app. The change stays: after the restart the editor shows it with \"Discard\" and \"Save\", also for a new Workflow with no save. The other choice: a restart drops it.",
+    "reason": "The composer of a chat thread keeps its draft over a restart (CO-20), and the editor of a Workflow is a composer (MA-519).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7019",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-55 gives the menu \"@\" three groups, and no row says which entries each group has. \"Cogwork Tools\" has each Tool that the thread of a Run gets. \"Skills\" has the Skills of Cogwork, the Skills of the machine that the selected Harness finds, and the Skills of each Project that the Workflow lists. \"MCP servers\" has each server that is on for the machine or for a Project of the list. With `projects: each`, the Skills and the servers of a single Project are not in the menu. The same set decides which code span is a chip (WE-53). The other choice: the menu has only the entries of the machine.",
+    "reason": "A Run in a Project of the list gets these things. An entry that only some Runs get would fail in the others.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7020",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "RD-1441 keeps the module that finds Notion and Magic Patterns links in the text of a Work item, and it asks this spec to confirm the rule of ADR 0032. The rule stays: a link of a system in the title, the text or the comments of the item makes the MCP server that reads this system a required server of that Run, also when `requires` does not list it. When no such server is ready, the item waits with the reason \"The MCP server {name} is not ready\". The other choice: only `requires` holds a Run back.",
+    "reason": "ADR 0032 is accepted, and AM-09 and WM-25 do not name this case. Without the rule, the agent starts and cannot read the design that the item links.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7021",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-20 and HA-29 give the document the field `fallback: on | off`, and the prototype of the editor is older and has no control for it. The popover \"More\" has the setting \"Fallback model\" below \"Runs for one item\", with \"On\", \"Off\" and \"Use the default\". The chip \"More\" counts it. The other choice: a person writes the field only in the view \"Text\".",
+    "reason": "Each other field of WM-20 has a control in the editor view. The form is that of the other settings in \"More\" (WE-70).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7022",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "SP-09 gives a Workflow with no Permission mode the default of the Project and then of the app, and a chip shows the default when the document has no value (WE-62). A Workflow can list more than one Project. When it lists one Project, each chip shows the default of that Project. In each other case it shows the default of the machine. The Run uses the default of its own Project. The other choice: the chip shows \"Default\" with no value.",
+    "reason": "SET-06: a Run uses the settings of the Project of its thread. The chip shows one value, and with one Project that value is known.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7023",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "NW-03 sends an item to the person when the agent gave a value and the condition is still true. WM-41 calls a Run with a value \"done\", and WM-46 makes a Park only of a Run that ended as not done, failed or cancelled. Such a Run ends as \"not done\" with the cause \"the agent reported done, and the condition is still true\". Its value stays in the Run record, and a chain Trigger for a result with a value still fires. The other choice: the Run ends as \"done\", and WM-46 gets this case as one more kind of Park.",
+    "reason": "WM-46 and MA-324 then need no change, and the status in the list agrees with \"Needs you\".",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7024",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "TO-11 says that the spec gives each Tool its exact input. MA-1009 gives it for `publish-pull-request`, and no row gives it for `stack-state` and `restack-pull-request`. No feature of the inventory has the three Tools, so AU-05 builds them with the templates \"Stacked implement\" and \"Stacked follow-up\". The two have the input and the output of `main`: `stack-state` has no input, and `restack-pull-request` has `pullRequest` (a number), `base` (a branch) and `reason`. The other choice: a new input.",
+    "reason": "The rows RD-1252 and RD-1253 keep the procedures of the two and remove only their TanStack wrapper. A stacked template names each of the three (MA-504, MA-505).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  }
+]
