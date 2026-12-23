@@ -1,0 +1,59 @@
+docs/decisions/rows/1523-features-projects-4.json
+  s_c8d82926218d7d::t_46608fa472793e 317-318
+docs/decisions/rows/1523-features-appearance-1.json
+  s_c8d82926218d7d::t_46608fa472793e 204-205
+docs/decisions/rows/1523-features-settings-general-1.json
+  s_c8d82926218d7d::t_46608fa472793e 407-408,509-510
+docs/decisions/rows/1523-features-automation-model-3.json
+  s_c8d82926218d7d::t_46608fa472793e 87-88
+docs/decisions/rows/1523-features-settings-frame-2.json
+  s_c8d82926218d7d::t_46608fa472793e 119-120
+docs/decisions/rows/1523-features-git-2.json
+  s_c8d82926218d7d::t_46608fa472793e 414
+docs/decisions/rows/1523-features-harness-setup-3.json
+  s_c8d82926218d7d::t_46608fa472793e 177-178
+docs/decisions/rows/1523-features-cli-commands-1.json
+  s_c8d82926218d7d::t_46608fa472793e 113-114
+docs/decisions/rows/1523-features-tools-skills-secrets-9.json
+  s_c8d82926218d7d::t_46608fa472793e 319-320,397-398
+docs/decisions/rows/1523-features-harness-setup-1.json
+  s_c8d82926218d7d::t_46608fa472793e 156-157,349-350,531-532
+docs/decisions/rows/1523-features-source-control-1.json
+  s_c8d82926218d7d::t_46608fa472793e 124-126,507-508
+docs/decisions/rows/1523-features-diff-files-2.json
+  s_c8d82926218d7d::t_46608fa472793e 194-195,239-240
+docs/decisions/rows/1523-features-terminal-1.json
+  s_c8d82926218d7d::t_46608fa472793e 236-237
+docs/decisions/rows/1523-features-git-1.json
+  s_c8d82926218d7d::t_46608fa472793e 279-280
+docs/decisions/rows/1523-features-models-1.json
+  s_c8d82926218d7d::t_46608fa472793e 166-167,306
+docs/decisions/rows/1523-features-turn-control-send-queue.json
+  s_c8d82926218d7d::t_46608fa472793e 336-337,524-525,724-725
+docs/decisions/rows/1523-features-automation-model-2.json
+  s_c8d82926218d7d::t_46608fa472793e 113-114
+docs/decisions/rows/1523-features-projects-2.json
+  s_c8d82926218d7d::t_46608fa472793e 298-299
+docs/decisions/rows/1523-features-turn-control-7.json
+  s_c8d82926218d7d::t_46608fa472793e 223-224,306-307,379-381
+docs/decisions/rows/1523-features-projects-1.json
+  s_c8d82926218d7d::t_46608fa472793e 102-113,161-163,197-198
+docs/decisions/rows/1523-features-usage-1.json
+  s_c8d82926218d7d::t_46608fa472793e 72-73,147,416
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fe058ce341764d9696fc51f778e402974e1f8d28",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
