@@ -113,7 +113,8 @@ export const worktreeLayer = Layer.succeed(WorktreeManager, {
   remove: () => Effect.void,
   itemBranch: () => Effect.succeed(null),
   removeItemWorktree: () => Effect.void,
-  reconcile: (workspace, retention, now) => reconcileWorktrees(workspace, retention, now),
+  reconcile: (workspace, retention, now, confirmRetention) =>
+    reconcileWorktrees(workspace, retention, now, confirmRetention),
 });
 
 export const gitLayer = Layer.succeed(Git, {

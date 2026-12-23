@@ -6,7 +6,9 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 
 import type { WorktreeEntry } from "./git";
+import type { RegisteredWorkspace } from "./projector";
 import * as Worktree from "./worktree";
+import type { WorktreeManagerService } from "./worktree";
 import {
   decodeBranchName,
   fakeFs,
@@ -25,6 +27,17 @@ describe("Worktree.reconcile", () => {
     activeTicketKeys: ReadonlyArray<string>,
     ownedWorktreePaths: ReadonlyArray<string> = [],
   ) => ({ activeTicketKeys, ownedWorktreePaths });
+  const reconcileConfirmed = (
+    manager: WorktreeManagerService,
+    workspace: RegisteredWorkspace,
+    retained: ReturnType<typeof retention>,
+  ) =>
+    manager.reconcile(
+      workspace,
+      retained,
+      10_000,
+      Effect.sync(() => retained),
+    );
   const entries: ReadonlyArray<WorktreeEntry> = [
     { path: "/repo", branch: "main" },
     { path: "/repo.worktrees/active", branch: "active" },
@@ -45,7 +58,7 @@ describe("Worktree.reconcile", () => {
         provide(fakeGit(recorder, { worktrees: entries }), fs),
       );
       const maintenance = yield* manager.tryWithMaintenanceLock(
-        manager.reconcile(workspaceWith({ reapAfterMillis: 1000 }), retention(["active", "idle"]), 10_000),
+        reconcileConfirmed(manager, workspaceWith({ reapAfterMillis: 1000 }), retention(["active", "idle"])),
       );
       if (Option.isNone(maintenance)) return assert.fail("expected maintenance to run");
       const outcome = maintenance.value;
@@ -90,7 +103,7 @@ describe("Worktree.reconcile", () => {
         Worktree.make,
         provide(fakeGit(recorder, { worktrees: entries }), fs),
       );
-      const outcome = yield* manager.reconcile(workspaceWith(), retention(["active", "idle"]), 10_000);
+      const outcome = yield* reconcileConfirmed(manager, workspaceWith(), retention(["active", "idle"]));
       assert.deepStrictEqual(outcome.reaped, []);
       assert.deepStrictEqual(outcome.tornDown, ["gone"]);
       const removed = yield* Ref.get(recorder.removed);
@@ -108,7 +121,7 @@ describe("Worktree.reconcile", () => {
         Worktree.make,
         provide(fakeGit(recorder, { worktrees: renamed }), fakeFs(recorder, {})),
       );
-      const outcome = yield* manager.reconcile(workspaceWith(), retention(["13"]), 10_000);
+      const outcome = yield* reconcileConfirmed(manager, workspaceWith(), retention(["13"]));
       assert.deepStrictEqual(outcome.tornDown, []);
       const removed = yield* Ref.get(recorder.removed);
       assert.deepStrictEqual(removed, []);
@@ -126,7 +139,7 @@ describe("Worktree.reconcile", () => {
           fakeFs(recorder, {}),
         ),
       );
-      const outcome = yield* manager.reconcile(workspaceWith(), retention(["u"]), 10_000);
+      const outcome = yield* reconcileConfirmed(manager, workspaceWith(), retention(["u"]));
       assert.deepStrictEqual(outcome.tornDown, [branch]);
     }),
   );
@@ -142,7 +155,7 @@ describe("Worktree.reconcile", () => {
           fakeFs(recorder, {}),
         ),
       );
-      const outcome = yield* manager.reconcile(workspaceWith(), retention(["13", branch]), 10_000);
+      const outcome = yield* reconcileConfirmed(manager, workspaceWith(), retention(["13", branch]));
       assert.deepStrictEqual(outcome.tornDown, []);
       assert.deepStrictEqual(yield* Ref.get(recorder.removed), []);
     }),
@@ -155,10 +168,10 @@ describe("Worktree.reconcile", () => {
       const branch = decodeBranchName("705-in-flight");
       const path = `/repo.worktrees/${branch}`;
 
-      const outcome = yield* manager.reconcile(
+      const outcome = yield* reconcileConfirmed(
+        manager,
         workspaceWith({ reapAfterMillis: 1000 }),
         retention([], [path]),
-        10_000,
       );
 
       assert.deepStrictEqual(outcome, { tornDown: [], reaped: [] });

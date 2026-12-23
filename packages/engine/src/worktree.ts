@@ -471,19 +471,18 @@ export const make = Effect.gen(function* () {
     );
   });
 
-  const reconcile = Effect.fn("Worktree.reconcile")(function* <E = never, R = never>(
+  const reconcile = Effect.fn("Worktree.reconcile")(function* <E, R>(
     workspace: RegisteredWorkspace,
     retention: ReconcileRetention,
     now: number,
-    confirmRetention?: Effect.Effect<ReconcileRetention, E, R>,
+    confirmRetention: Effect.Effect<ReconcileRetention, E, R>,
   ) {
     const config = workspace.config.worktrees;
     const repoPath = workspace.config.checkoutPath;
     const entries = yield* managed(repoPath, config);
     const suspected = worktreeRules(retention);
     const suspects = entries.filter(suspected.isOrphaned);
-    const confirms = suspects.length > 0 && confirmRetention !== undefined;
-    const confirmed = confirms ? worktreeRules(yield* confirmRetention) : suspected;
+    const confirmed = suspects.length > 0 ? worktreeRules(yield* confirmRetention) : suspected;
     const orphaned = suspects.filter(confirmed.isOrphaned);
     const reapCandidates = entries.filter(confirmed.isReapCandidate);
     const reapAfterMillis = config?.reapAfterMillis;
