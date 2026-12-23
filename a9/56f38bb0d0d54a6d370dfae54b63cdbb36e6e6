@@ -1,0 +1,113 @@
+docs/decisions/areas/chat-approvals-questions.json
+  s_c8d82926218d7d::t_bf5c88155fca5b 1-32
+docs/decisions/areas/chat-composer-commands-drafts.json
+  s_c8d82926218d7d::t_5e6fe9cdf89943 1-29
+docs/decisions/areas/chat-composer-input-mentions.json
+  s_c8d82926218d7d::t_1b2144251d1982 1-17
+docs/decisions/areas/chat-composer-send.json
+  s_c8d82926218d7d::t_804e9534b8261b 1-30
+docs/decisions/areas/chat-deletion-desktop.json
+  s_c8d82926218d7d::t_e677afbe27756a 1-26
+docs/decisions/areas/chat-deletion-packages.json
+  s_c8d82926218d7d::t_68373def49a5e6 1-25
+docs/decisions/areas/chat-diffs-files.json
+  s_c8d82926218d7d::t_60bfc1d2708dd2 1-21
+docs/decisions/areas/chat-diffs-rewind-toolbar.json
+  s_c8d82926218d7d::t_5dc40c0750ffb0 1-20
+docs/decisions/areas/chat-git-branches-commit.json
+  s_c8d82926218d7d::t_8fd131b2f95b56 1-21
+docs/decisions/areas/chat-git-guards.json
+  s_c8d82926218d7d::t_b9a2473ee1cb02 1-20
+docs/decisions/areas/chat-git-workspace-worktrees.json
+  s_c8d82926218d7d::t_d1551cde1c9eea 1-35
+docs/decisions/areas/chat-harness-setup-accounts.json
+  s_c8d82926218d7d::t_24f027631b9254 1-47
+docs/decisions/areas/chat-harness-setup-options.json
+  s_c8d82926218d7d::t_332abc8a8cc7b1 1-36
+docs/decisions/areas/chat-harness-test-cases.json
+  s_c8d82926218d7d::t_cf1559a9322cf2 1-30
+docs/decisions/areas/chat-harness-test-recordings.json
+  s_c8d82926218d7d::t_d6d7e950591144 1-63
+docs/decisions/areas/chat-issues.json
+  s_c8d82926218d7d::t_927497d8786f6a 1-21
+docs/decisions/areas/chat-mcp-project-skills.json
+  s_c8d82926218d7d::t_c4fce555aabe20 1-37
+docs/decisions/areas/chat-mcp-settings-agent.json
+  s_c8d82926218d7d::t_ceec7149355fe4 1-41
+docs/decisions/areas/chat-models-list-meter.json
+  s_c8d82926218d7d::t_7fab2681f16164 1-20
+docs/decisions/areas/chat-models-picker-permissions.json
+  s_c8d82926218d7d::t_00bdfb8d65604a 1-27
+docs/decisions/areas/chat-notifications.json
+  s_c8d82926218d7d::t_fd07897da59587 1-19
+docs/decisions/areas/chat-out-of-scope-groups.json
+  s_c8d82926218d7d::t_959961ce894609 1-79
+docs/decisions/areas/chat-process-rules.json
+  s_c8d82926218d7d::t_6eb0a4340a5800 1-41
+docs/decisions/areas/chat-projects-add.json
+  s_c8d82926218d7d::t_7fbac8695a4aa1 1-32
+docs/decisions/areas/chat-projects-settings.json
+  s_c8d82926218d7d::t_f1af90a152639f 1-27
+docs/decisions/areas/chat-pull-requests-agent-cards.json
+  s_c8d82926218d7d::t_83501cf91434f8 1-31
+docs/decisions/areas/chat-pull-requests-link.json
+  s_c8d82926218d7d::t_f4aefb221e504b 1-37
+docs/decisions/areas/chat-requests-other.json
+  s_c8d82926218d7d::t_252c958d44d431 1-19
+docs/decisions/areas/chat-search-activity.json
+  s_c8d82926218d7d::t_1e4acd09b72e72 1-26
+docs/decisions/areas/chat-secrets.json
+  s_c8d82926218d7d::t_ddf18102a7fa30 1-20
+docs/decisions/areas/chat-settings-appearance.json
+  s_c8d82926218d7d::t_073338b2da6b6c 1-27
+docs/decisions/areas/chat-settings-frame.json
+  s_c8d82926218d7d::t_f1818eca19a2e8 1-47
+docs/decisions/areas/chat-settings-keybindings-app.json
+  s_c8d82926218d7d::t_8537baaeaddee8 1-34
+docs/decisions/areas/chat-share-handoff.json
+  s_c8d82926218d7d::t_a08823470b8451 1-33
+docs/decisions/areas/chat-subagents.json
+  s_c8d82926218d7d::t_213f5053e67f6d 1-58
+docs/decisions/areas/chat-terminal-actions.json
+  s_c8d82926218d7d::t_35c2e5cebece98 1-17
+docs/decisions/areas/chat-terminal-drawer.json
+  s_c8d82926218d7d::t_0d1d42f5453ca9 1-17
+docs/decisions/areas/chat-timeline-lines.json
+  s_c8d82926218d7d::t_c5876b04790bcc 1-26
+docs/decisions/areas/chat-timeline-replies.json
+  s_c8d82926218d7d::t_66e11001ba5c32 1-25
+docs/decisions/areas/chat-turns-send-queue.json
+  s_c8d82926218d7d::t_7b05b85ee6931b 1-21
+docs/decisions/areas/chat-turns-session-status.json
+  s_c8d82926218d7d::t_ceb6b98c09b9ea 1-17
+docs/decisions/areas/chat-turns-stop-resume.json
+  s_c8d82926218d7d::t_4d47e19df6ca4a 1-20
+docs/decisions/areas/chat-usage.json
+  s_c8d82926218d7d::t_8b093bf4fcd8fd 1-29
+docs/decisions/areas/workflows-app-control.json
+  s_c8d82926218d7d::t_096c95dbb3d7b5 1-21
+docs/decisions/areas/workflows-cli-commands.json
+  s_c8d82926218d7d::t_7178994d2505f4 1-17
+docs/decisions/areas/workflows-deletion-engine.json
+  s_c8d82926218d7d::t_2c2d7f9d1a9dbd 1-25
+docs/decisions/areas/workflows-workflow-editor.json
+  s_c8d82926218d7d::t_19dabf04cf657f 1-44
+docs/decisions/areas/workflows-workflows-page.json
+  s_c8d82926218d7d::t_3912d4f0e08ba2 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a956f38bb0d0d54a6d370dfae54b63cdbb36e6e6",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
