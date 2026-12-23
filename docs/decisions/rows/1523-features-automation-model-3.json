@@ -1,0 +1,85 @@
+[
+  {
+    "id": "AU-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Setup dialog for another app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A palette command shows the steps to connect each app to the MCP server.",
+    "files": ["docs/user/outside-agents.md", "apps/web/src/components/mcp/UseInAnotherAppDialog.tsx"],
+    "bears": []
+  },
+  {
+    "id": "AU-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Thread commands in the CLI",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "On the host: `t3 thread start`, `send`, `show`, `list`, with `--wait`, `--json`, `--worktree`, `--provider`, `--model`.",
+    "files": [
+      "docs/user/outside-agents.md",
+      "apps/server/src/cli/thread.ts",
+      "apps/server/src/mcp/toolkits/project/handlers.ts",
+      "apps/server/src/mcp/toolkits/orchestrator/handlers.ts",
+      "apps/server/src/mcp/toolkits/thread/handlers.ts",
+      "apps/server/src/mcp/OrchestratorMcpService.ts",
+      "apps/server/src/orchestration-v2/ThreadLaunchService.ts"
+    ],
+    "bears": [
+      "CS-06",
+      "WM-01",
+      "CM-02",
+      "CM-03",
+      "CM-10",
+      "CM-11",
+      "CM-12",
+      "CM-30",
+      "HI-02",
+      "HI-25",
+      "HI-46",
+      "HI-A8",
+      "TO-10",
+      "HA-02",
+      "HA-03",
+      "HA-22",
+      "HA-23",
+      "SP-03",
+      "SET-20",
+      "PM-04",
+      "PM-07",
+      "PM-21",
+      "PM-28",
+      "PF-05",
+      "GC-01",
+      "GC-06",
+      "GC-13",
+      "GC-14",
+      "GC-19",
+      "SP-WT-83",
+      "SP-TH-88",
+      "SS-51",
+      "WR-Q2",
+      "MA-323",
+      "MA-1004",
+      "DA-02",
+      "DA-08",
+      "AS-7204",
+      "AS-7205",
+      "AS-7206"
+    ]
+  }
+]
