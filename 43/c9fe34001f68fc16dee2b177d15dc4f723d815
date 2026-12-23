@@ -1,0 +1,31 @@
+docs/decisions/areas/chat-approvals-questions.json
+  s_c8d82926218d7d::t_0f0730791c664d 7
+docs/decisions/audits/chat-approvals-questions-1-b.json
+  s_c8d82926218d7d::t_a630b0329ee553 47
+docs/decisions/rows/1523-features-approvals-plan-1.json
+  s_c8d82926218d7d::t_f44d8be695d501 118-119,144-157
+docs/decisions/rows/1523-features-approvals-plan-4.json
+  s_c8d82926218d7d::t_7cef0fcd82e9d2 47-49,143-145,216
+docs/decisions/rows/chat-approvals-questions-4.json
+  s_c8d82926218d7d::t_248b27ebbec72b 359
+docs/decisions/rows/chat-approvals-questions-5.json
+  s_c8d82926218d7d::t_a7edc68ea406c6 54,67,80
+docs/spec/chat/approvals-questions.md
+  s_c8d82926218d7d::t_339a1045e20198 62,64,66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "43c9fe34001f68fc16dee2b177d15dc4f723d815",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
