@@ -1,0 +1,25 @@
+docs/decisions/rows/1523-features-settings-frame-2.json
+  s_c8d82926218d7d::t_38dad5850ebd65 560-571
+docs/decisions/rows/1523-features-turn-control-2.json
+  s_c8d82926218d7d::t_14a92c62f7f3fe 341-342
+docs/decisions/rows/chat-out-of-scope-groups-2.json
+  s_c8d82926218d7d::t_ad0ae493abad81 112-122
+docs/decisions/rows/chat-out-of-scope-groups-assumptions-1.json
+  s_c8d82926218d7d::t_507eb61c5f8677 7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c6795efbddf0657a798953e3d4c800a402561fbe",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
