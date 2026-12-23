@@ -166,10 +166,8 @@ Serves: TH-27, CM-12
 - `print` adds a part `<!-- decisions:serves -->` with those rows to the body of an open ticket. A
   ticket that names lines and not their feature gets the feature also, with its files of t3code, as "A
   part of". A line or a row of a feature that a different ticket names gets one line with that ticket.
-  A ticket for a part also gets each line of the feature that a different ticket builds and that
-  cites a row of this ticket.
-- A ticket with the line `Screen: none` builds no screen. `print` asks it for no picture compare, and
-  writes no rule for a ticket with a prototype row into it.
+- A ticket with the line `Screen: none` builds no screen. `print` writes into it no rule that is only
+  for a ticket with a prototype row. It serves no row of words or of layout.
 - The script also reads `**Serves:** TH-27` and `- Serves: TH-27`. It does not read a line in a code
   fence.
 - An issue with no `Serves:` line is not a build ticket. A pull request that closes no build ticket
@@ -233,7 +231,7 @@ The report also shows these flags:
 - a `Serves:` line with no ID, or with an ID that no row has;
 - an open build ticket whose body, with its printed part, has more than 65,536 characters;
 - an open build ticket with no list "Blocked by", or with a blocker that has no `Gives:` text;
-- a row of words or of layout that only build tickets with `Screen: none` name: it stops at link 2;
+- a build ticket with the line `Screen: none` that serves a row of words or of layout;
 - a row that no feature has in `bears`, that no `rows` part names, and that is not a `rule`;
 - a prototype row of behaviour or state that no acceptance line cites;
 - a prototype row of words or layout with no picture compare that agrees;

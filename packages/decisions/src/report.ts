@@ -92,21 +92,6 @@ const servedRowIds = (index: RowIndex, ticket: Ticket) => {
   return [...new Set<string>([...named, ...ofNamedFeatures])];
 };
 
-const ticketGaps: ReadonlyArray<{
-  readonly applies: (row: Row, serving: ReadonlyArray<Ticket>) => boolean;
-  readonly message: string;
-}> = [
-  {
-    applies: (_row, serving) => serving.length === 0,
-    message: "no `Serves:` line of a build ticket names it, or a feature that has it",
-  },
-  {
-    applies: (row, serving) => needsPicture(row) && serving.every(({ body }) => hasNoScreen(body)),
-    message:
-      "each build ticket that serves it has the line `Screen: none`, and a picture compare needs a ticket that builds the screen",
-  },
-];
-
 const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
   const placements = placementsOf(specFiles);
   const ticketsByRow = Map.groupBy(
@@ -145,10 +130,10 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
   const specGap = (row: Row) =>
     Row.matchOrElse(row, { feature: featureSpecGap, "acceptance-line": lineSpecGap }, listedRowSpecGap);
 
-  const ticketGap = (row: Row) => {
-    const serving = servingTickets(row);
-    return ticketGaps.find(({ applies }) => applies(row, serving))?.message;
-  };
+  const ticketGap = (row: Row) =>
+    servingTickets(row).length > 0
+      ? undefined
+      : "no `Serves:` line of a build ticket names it, or a feature that has it";
 
   const mergeGap = (row: Row) => {
     const serving = servingTickets(row);
@@ -305,6 +290,19 @@ const ticketIdFindings = (index: RowIndex, ticket: Ticket) => {
   return messages.flatMap((message) => found("ticket-ids", ticketName(ticket), message));
 };
 
+const ticketScreenFindings = (index: RowIndex, ticket: Ticket) =>
+  hasNoScreen(ticket.body)
+    ? rowsOf(index, servedRowIds(index, ticket))
+        .filter(needsPicture)
+        .flatMap(({ id }) =>
+          found(
+            "ticket-screen",
+            ticketName(ticket),
+            `has the line \`Screen: none\`, and it serves ${id}: the ticket that builds the screen serves a row of words or of layout`,
+          ),
+        )
+    : [];
+
 const ticketLabel = (ticket: Ticket) => fileNameOf(ticketName(ticket));
 
 const isLive = ({ open, mergedPullRequests }: Ticket) => open || mergedPullRequests.length > 0;
@@ -334,7 +332,7 @@ const ticketSizeFindings = (printedBody: PrintedBody, ticket: Ticket) => {
 };
 
 const blockedByPattern = /^(?:\*\*blocked by:?\*\*:?|#+[ \t]*blocked by:?)[ \t]*(.*)$/im;
-const sectionEndPattern = /^(?:#+ |\*\*[^*\n]+\*\*|serves[ \t]*:|<details|<!--)/im;
+const sectionEndPattern = /^(?:#+ |\*\*[^*\n]+\*\*|(?:serves|screen)[ \t]*:|<details|<!--)/im;
 const itemStartSource = String.raw`(?:[-*+]|\d+[.)])[ \t]+`;
 const itemBreakPattern = new RegExp(`\\n(?=${itemStartSource})`);
 const itemStartPattern = new RegExp(`^${itemStartSource}`);
@@ -378,7 +376,11 @@ const ticketViewFindings = (printedBody: PrintedBody, ticket: Ticket) => {
 
 const ticketFindings = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
   const printedBody = printedBodyOf(index, tickets);
-  return (ticket: Ticket) => [...ticketIdFindings(index, ticket), ...ticketViewFindings(printedBody, ticket)];
+  return (ticket: Ticket) => [
+    ...ticketIdFindings(index, ticket),
+    ...ticketScreenFindings(index, ticket),
+    ...ticketViewFindings(printedBody, ticket),
+  ];
 };
 
 const openTicketFindings = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
