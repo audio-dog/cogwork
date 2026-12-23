@@ -338,7 +338,27 @@
         "row": "MA-621",
         "reason": "It is about file names and times in the timeline, which TL-9 and SH-04 build."
       },
-      { "row": "MA-630", "reason": "It is about the scroll of the timeline, which TL-1 to TL-3 build." }
+      { "row": "MA-630", "reason": "It is about the scroll of the timeline, which TL-1 to TL-3 build." },
+      {
+        "row": "AS-7115",
+        "reason": "Not TH-08: it gives the view at the start of the app. TH-01 lists it for the home screen, and AU-06 for the Workflows."
+      },
+      {
+        "row": "AS-5705",
+        "reason": "Not TH-06: it is about a line of the timeline, which TL-7 builds, and TH-06 is Later."
+      },
+      {
+        "row": "AS-4205",
+        "reason": "Not TH-08: it is about the draft of a thread that exists. CO-20 builds the icon and the button on the card."
+      },
+      {
+        "row": "WR-71",
+        "reason": "Not TH-08: it gives the icon and the on state of the Workflows button, which AU-06 builds. TH-08 has its place and its tooltip (WR-70)."
+      },
+      {
+        "row": "WR-A8",
+        "reason": "Not TH-08: it is about a mark on the Workflows button, which AU-06 builds."
+      }
     ],
     "toOthers": [
       { "row": "LP-D11", "feature": "CO-01" },
@@ -446,11 +466,9 @@
       { "row": "MA-324", "feature": "AU-06" },
       { "row": "MA-325", "feature": "TH-23" },
       { "row": "MA-325", "feature": "AU-06" },
-      { "row": "MA-517", "feature": "GI-01" },
       { "row": "MA-Q6", "feature": "PJ-02" },
       { "row": "CM-06", "feature": "AU-06" },
       { "row": "MA-1101", "feature": "TH-25" },
-      { "row": "WR-70", "feature": "ST-04" },
       { "row": "WR-70", "feature": "US-01" },
       { "row": "WR-70", "feature": "AU-06" }
     ]

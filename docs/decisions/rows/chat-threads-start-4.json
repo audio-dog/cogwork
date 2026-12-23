@@ -287,7 +287,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",
-    "cites": ["LP-30", "LP-48"]
+    "cites": ["LP-30", "LP-48", "AS-3705"]
   },
   {
     "id": "TH-08.31",
