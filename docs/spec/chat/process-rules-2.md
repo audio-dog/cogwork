@@ -43,7 +43,7 @@ These rows give the form of a module, the table of the modules, and the borders 
 
 ## The checks of the structure
 
-A tool checks each of these rows in CI. Ticket 1751 built the checks.
+A tool checks each of these rows in CI.
 
 <!-- decisions:rows CS-20, CS-21, CS-22, CS-23, CS-24, CS-30 -->
 <!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->
