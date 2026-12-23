@@ -11,19 +11,31 @@
         "words": "The line of the starting phase is described, not quoted: 'a line that starts with \"Starting\"'. CD-08 gives the words of t3code: \"Starting {Harness name}\" (presentProviderStarting in packages/client-runtime/src/state/threadExecution.ts; t3code also has phase texts such as \"Connecting to {name}\"). Quote \"Starting Claude\" for a named Harness, and add apps/web/src/components/chat/TimelineWorkGroupRows.tsx to the files.",
         "source": "CD-08",
         "verdict": "in-part",
-        "rows": ["TC-01.5"]
+        "rows": ["TC-01.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-01.5"]
+        }
       },
       {
         "words": "TC-01.19 states the banner word \"Done\" and the button \"Stop run\", and its only cited row CM-02 has neither. Add WR-55, WR-61 and WR-62 to the cites and the bears.",
         "source": "WR-62",
         "verdict": "wrong",
-        "rows": ["TC-01.19", "CM-02"]
+        "rows": ["TC-01.19", "CM-02"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-01.19"]
+        }
       },
       {
         "words": "SL-04 is in bears and does not bear: it says that a chat does nothing before the start, and its AFK part (Claim, blockers, slot, budget) stays in the Engine.",
         "source": "SL-04",
         "verdict": "wrong",
-        "rows": ["SL-04"]
+        "rows": ["SL-04"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05"]
+        }
       }
     ]
   },
@@ -39,13 +51,21 @@
         "words": "The lines state the dashed card at the end of the timeline, and LP-283, the row that decides it, is not in the bears of TC-02 and no TC-02 line cites it. The builder of TC-02 does not get the row. Add LP-283 to bears and to the cites of TC-02.1.",
         "source": "LP-283",
         "verdict": "in-part",
-        "rows": ["TC-02.1", "LP-283"]
+        "rows": ["TC-02.1", "LP-283"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-02.1"]
+        }
       },
       {
         "words": "TC-02.16 states the button \"Stop run\", and its cited row CM-03 does not have it. Cite WR-61.",
         "source": "WR-61",
         "verdict": "wrong",
-        "rows": ["TC-02.16"]
+        "rows": ["TC-02.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-02.16"]
+        }
       }
     ]
   },
@@ -61,19 +81,31 @@
         "words": "LP-229 gives no mark to a steer after a steer. HI-02 and HI-20 say that a cancelled steer shows as not delivered. So the second of two steers that wait (TC-03.4, TL-9.8) has no mark, and after a Stop nothing says that it was not delivered. No line and no assumption decide it; AS-5801 gives only the form for one steer. It needs an assumption, for example: a cancelled steer always has the mark \"Steer · not delivered\".",
         "source": "HI-02",
         "verdict": "in-part",
-        "rows": ["TC-03.4", "TC-03.15", "LP-229", "AS-5801"]
+        "rows": ["TC-03.4", "TC-03.15", "LP-229", "AS-5801"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-03.23", "AS-5801"]
+        }
       },
       {
         "words": "TC-03.21 states the button \"Stop run\", and its cited row CM-03 does not have it. Cite WR-61.",
         "source": "WR-61",
         "verdict": "wrong",
-        "rows": ["TC-03.21"]
+        "rows": ["TC-03.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-03.21"]
+        }
       },
       {
         "words": "files does not have apps/web/src/components/chat/ComposerPrimaryActions.tsx (the button \"Steer message\" and its tooltip) or apps/web/src/components/chat/MessagesTimeline.tsx (the box \"Cut off by a steer\").",
         "source": "files",
         "verdict": "wrong",
-        "rows": ["TC-03"]
+        "rows": ["TC-03"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-03"]
+        }
       }
     ]
   },
@@ -89,37 +121,70 @@
         "words": "TC-04.24 (AS-5802) says that the description follows a changed key: \"Press ⌘ + J to do the opposite for one message.\" CO-22.31 (AS-4301) says that after a changed key the description still says \"Press ⌘ + Enter\". The two lines and the two open assumptions contradict. A builder cannot pass both. One assumption has to go, with its lines.",
         "source": "AS-4301",
         "verdict": "wrong",
-        "rows": ["TC-04.24", "CO-22.31", "AS-5802", "AS-4301"]
+        "rows": ["TC-04.24", "CO-22.31", "AS-5802", "AS-4301"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-04.24", "AS-4301"]
+        }
       },
       {
         "words": "TC-04.25 (AS-5802) says that with no key the description has only its first sentence. AS-4301 says that the description follows only \"Send shortcut\", so it keeps the second sentence.",
         "source": "AS-4301",
         "verdict": "wrong",
-        "rows": ["TC-04.25", "AS-5802", "AS-4301"]
+        "rows": ["TC-04.25", "AS-5802", "AS-4301"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-04.25", "AS-4301"]
+        }
       },
       {
         "words": "HI-A1: a slash command during a turn is queued. No line says what the opposite key or a Mod-click does with a slash command when \"Follow-up behavior\" is \"Queue\". A builder of the \"does the other\" rule steers it. Add: with \"Queue\", \"/compact\" and Mod+Enter shows as a dashed card.",
         "source": "HI-A1",
         "verdict": "in-part",
-        "rows": ["TC-04.7", "TC-04.10", "HI-A1"]
+        "rows": ["TC-04.7", "TC-04.10", "HI-A1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-04.37"]
+        }
       },
       {
         "words": "SP-CH-22: {mod} follows the platform. TC-04.5, 04.13-04.15, 04.24 and TC-03.12 state \"⌘\" with no platform condition, and no line gives the \"Ctrl\" form of the other systems. State that the app runs on macOS, as TC-05.17 does, and add one line or a module test for \"Ctrl\".",
         "source": "SP-CH-22",
         "verdict": "in-part",
-        "rows": ["TC-04.5", "TC-04.13", "TC-04.14", "TC-04.15", "TC-04.24", "TC-03.12"]
+        "rows": ["TC-04.5", "TC-04.13", "TC-04.14", "TC-04.15", "TC-04.24", "TC-03.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": [
+            "TC-03.12",
+            "TC-04.5",
+            "TC-04.13",
+            "TC-04.14",
+            "TC-04.15",
+            "TC-04.24",
+            "TC-04.25",
+            "AS-5807"
+          ]
+        }
       },
       {
         "words": "SP-FR-110: the reset button shows also when the value of the key is not valid. TC-04.34 has the bad value and does not say that the reset button shows.",
         "source": "SP-FR-110",
         "verdict": "in-part",
-        "rows": ["TC-04.34"]
+        "rows": ["TC-04.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-04.38"]
+        }
       },
       {
         "words": "SP-FR-117: the control inside the read-only wrapper takes no key. TC-04.30 tests the pointer only, and TC-04.31 tests only the focus ring and the tooltip.",
         "source": "SP-FR-117",
         "verdict": "in-part",
-        "rows": ["TC-04.30", "TC-04.31"]
+        "rows": ["TC-04.30", "TC-04.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-04.39"]
+        }
       }
     ]
   },
@@ -135,55 +200,91 @@
         "words": "HI-01 (2) and (3): when the Harness cannot take a steer now (Cursor compacting, a Claude Code CLI with no msg_lifecycle_v1, a turn that is not ready), no line says what \"Send now\" on a card and Mod+Shift+Enter do. HI-01 says that the control shows disabled with the cause; t3code hides the button. HI-01, HI-23 and SL-39 are not in the bears of TC-05. TC-17.11 decides it only for the Tool.",
         "source": "HI-01",
         "verdict": "not-covered",
-        "rows": ["HI-01", "HI-23", "SL-39", "TC-05.3"]
+        "rows": ["HI-01", "HI-23", "SL-39", "TC-05.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-05.24", "TC-05.25", "TC-05.26", "AS-5804"]
+        }
       },
       {
         "words": "HI-A1: a slash command during a turn is queued. No line says what \"Send now\" or Mod+Shift+Enter does on a queued \"/compact\". A builder that sends it as a steer breaks HI-A1. t3code moves it to the front of the queue (\"Move this command to the front of the queue\"). HI-A1 is not in the bears of TC-05.",
         "source": "HI-A1",
         "verdict": "not-covered",
-        "rows": ["HI-A1", "TC-05.3", "TC-05.16"]
+        "rows": ["HI-A1", "TC-05.3", "TC-05.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-05.27"]
+        }
       },
       {
         "words": "KB-33 gives Mod+Shift+Enter to \"send the first queued message\" (!terminalFocus). SP-KB-217 gives the same chord to the opposite of Queue or Steer when \"Send shortcut\" uses Mod+Enter. With a draft and a queued message the two apply. TC-05.16 does not name the send shortcut and contradicts TC-04.17, TC-04.19, CO-22.24 and CO-22.27 in that state. No line or assumption says which wins.",
         "source": "KB-33",
         "verdict": "not-covered",
-        "rows": ["TC-05.16", "TC-04.17", "TC-04.19", "CO-22.24", "CO-22.27", "SP-KB-217"]
+        "rows": ["TC-05.16", "TC-04.17", "TC-04.19", "CO-22.24", "CO-22.27", "SP-KB-217"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-05.28", "TC-04.17", "TC-04.19"]
+        }
       },
       {
         "words": "TC-05.1 has one card and says that its edit button has the tooltip \"Edit in the composer\". The last card of t3code and of the prototype has \"Edit in the composer (⌥↑)\" (CD-07, LP-283 \"⌥↑ edits the last one\"). An exact check of the line fails on the correct build.",
         "source": "LP-283",
         "verdict": "wrong",
-        "rows": ["TC-05.1"]
+        "rows": ["TC-05.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-05.1", "TC-05.22", "TC-05.23"]
+        }
       },
       {
         "words": "No line or assumption says what occurs when the turn ends while a queued message is in the composer for an edit. The prototype takes the message out of the queue while it is edited, so it is not sent (and Cancel puts it at the end). t3code leaves it in the queue, so it starts with the old text and a toast \"Queued message is no longer queued\" shows. CD-06 makes the prototype win, and no row or line states it.",
         "source": "LP-283",
         "verdict": "not-covered",
-        "rows": ["TC-05.6", "TC-05.9", "LP-283", "HI-24"]
+        "rows": ["TC-05.6", "TC-05.9", "LP-283", "HI-24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-05.29", "TC-05.30", "TC-05.31", "AS-5805"]
+        }
       },
       {
         "words": "No line or assumption says what occurs with a draft that is in the composer when Edit starts (Alt+ArrowUp works in a composer with a draft, KB-18). The prototype writes over the draft and Cancel empties the composer; t3code keeps the draft and gives it back.",
         "source": "LP-283",
         "verdict": "not-covered",
-        "rows": ["TC-05.5", "TC-05.20", "KB-18"]
+        "rows": ["TC-05.5", "TC-05.20", "KB-18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-05.32", "TC-05.33", "TC-05.34", "AS-5806"]
+        }
       },
       {
         "words": "HI-02 and HI-A8: after a person clicks \"Send now\" on a held queue, no line says if the other held messages stay held or if this send releases the queue (HI-02: held until the person sends a message). TC-05.4 has one message. AS-6006 and TC-17.13 decide it only for the Tool. HI-02 and HI-A8 are not in the bears of TC-05.",
         "source": "HI-02",
         "verdict": "not-covered",
-        "rows": ["TC-05.4", "HI-02", "HI-A8", "AS-6006"]
+        "rows": ["TC-05.4", "HI-02", "HI-A8", "AS-6006"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-05.35"]
+        }
       },
       {
         "words": "KB-34: off macOS, Control+Enter in a composer that is not empty does not send the oldest queued message. No line has the condition.",
         "source": "KB-34",
         "verdict": "in-part",
-        "rows": ["TC-05.17", "KB-34"]
+        "rows": ["TC-05.17", "KB-34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-5807"]
+        }
       },
       {
         "words": "TC-05.12 to TC-05.15 state the limit (more than 3 cards shows the first 2) that no cited row holds; LP-283 gives only the two button labels. The number is true in the prototype (queueVisibleRows = 3) and in t3code (QUEUE_VISIBLE_ROWS = 3). Keep the lines and record the number.",
         "source": "LP-283",
         "verdict": "wrong",
-        "rows": ["TC-05.12", "TC-05.13", "TC-05.14", "TC-05.15"]
+        "rows": ["TC-05.12", "TC-05.13", "TC-05.14", "TC-05.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-05.12", "TC-05.13", "TC-05.14", "TC-05.15"]
+        }
       }
     ]
   }

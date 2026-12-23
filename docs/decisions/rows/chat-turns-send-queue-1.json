@@ -52,9 +52,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sent a message, and the Harness has the message and gave no output. The end of the timeline shows a line that starts with \"Starting\".",
+    "words": "The Harness of the thread is Claude Code. A person sent a message, and the Harness has the message and gave no output. The end of the timeline shows a line with \"Starting Claude\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L49"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L49",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadExecution.ts#L160"
     ],
     "proof": "scenario",
     "feature": "TC-01",
@@ -216,7 +217,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-01",
-    "cites": ["CM-02"]
+    "cites": ["CM-02", "WR-55", "WR-61", "WR-62"]
   },
   {
     "id": "TC-01.20",
@@ -273,7 +274,7 @@
     ],
     "proof": "scenario",
     "feature": "TC-02",
-    "cites": ["SL-09", "LP-282"]
+    "cites": ["SL-09", "LP-282", "LP-283"]
   },
   {
     "id": "TC-02.2",

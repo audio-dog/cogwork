@@ -4,33 +4,33 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Send shortcut\" is \"Enter\", and a person opens the page Chat. The row \"Follow-up behavior\" has the description \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter to do the opposite for one message.\"",
+    "words": "The app runs on macOS, \"Send shortcut\" is \"Enter\", and a person opens the page Chat. The row \"Follow-up behavior\" has the description \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter to do the opposite for one message.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-04",
-    "cites": ["SP-CH-8", "SP-CH-21", "SP-CH-22"]
+    "cites": ["SP-CH-8", "SP-CH-21", "SP-CH-22", "AS-4301"]
   },
   {
     "id": "TC-04.14",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The page Chat is open, and a person selects \"⌘ + Enter for multiline prompts\" in the row \"Send shortcut\". The description of \"Follow-up behavior\" is at once \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter for single-line prompts or ⌘ + Shift + Enter for multiline prompts to do the opposite for one message.\"",
+    "words": "The app runs on macOS, the page Chat is open, and a person selects \"⌘ + Enter for multiline prompts\" in the row \"Send shortcut\". The description of \"Follow-up behavior\" is at once \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter for single-line prompts or ⌘ + Shift + Enter for multiline prompts to do the opposite for one message.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-04",
-    "cites": ["SP-CH-8", "SP-CH-3", "SP-CH-15"]
+    "cites": ["SP-CH-8", "SP-CH-3", "SP-CH-15", "AS-4301"]
   },
   {
     "id": "TC-04.15",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The page Chat is open, and a person selects \"⌘ + Enter always\" in the row \"Send shortcut\". The description of \"Follow-up behavior\" is at once \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Shift + Enter to do the opposite for one message.\"",
+    "words": "The app runs on macOS, the page Chat is open, and a person selects \"⌘ + Enter always\" in the row \"Send shortcut\". The description of \"Follow-up behavior\" is at once \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Shift + Enter to do the opposite for one message.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-04",
-    "cites": ["SP-CH-8", "SP-CH-3", "SP-CH-15"]
+    "cites": ["SP-CH-8", "SP-CH-3", "SP-CH-15", "AS-4301"]
   },
   {
     "id": "TC-04.16",
@@ -48,7 +48,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Send shortcut\" is \"⌘ + Enter always\", \"Follow-up behavior\" is \"Steer\", and the agent works. A person types \"Use tabs\" and presses Mod+Shift+Enter, and \"Use tabs\" shows as a dashed card.",
+    "words": "\"Send shortcut\" is \"⌘ + Enter always\", \"Follow-up behavior\" is \"Steer\", the agent works, and the queue is empty. A person types \"Use tabs\" and presses Mod+Shift+Enter, and \"Use tabs\" shows as a dashed card.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-04",
@@ -70,7 +70,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Send shortcut\" is \"⌘ + Enter for multiline prompts\", \"Follow-up behavior\" is \"Steer\", and the agent works. A person types a message of two lines and presses Mod+Shift+Enter, and the message shows as a dashed card.",
+    "words": "\"Send shortcut\" is \"⌘ + Enter for multiline prompts\", \"Follow-up behavior\" is \"Steer\", the agent works, and the queue is empty. A person types a message of two lines and presses Mod+Shift+Enter, and the message shows as a dashed card.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-04",
@@ -125,22 +125,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Send shortcut\" is \"Enter\", and a person changed the key of \"Composer: Opposite Queue or Steer Action\" to Mod+J on the page Keybindings. The person opens the page Chat, and the description of \"Follow-up behavior\" is \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + J to do the opposite for one message.\"",
+    "words": "The app runs on macOS, \"Send shortcut\" is \"Enter\", and a person changed the key of \"Composer: Opposite Queue or Steer Action\" to Mod+J on the page Keybindings. The person opens the page Chat, and the description of \"Follow-up behavior\" is still \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter to do the opposite for one message.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-04",
-    "cites": ["AS-5802", "SP-CH-21", "SP-CH-15"]
+    "cites": ["AS-4301", "SP-CH-21"]
   },
   {
     "id": "TC-04.25",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person removed each key of \"Composer: Opposite Queue or Steer Action\" on the page Keybindings. The person opens the page Chat, and the description of \"Follow-up behavior\" is \"Queue follow-ups while the agent runs or steer the current run.\"",
+    "words": "The app runs on macOS, \"Send shortcut\" is \"Enter\", and a person removed each key of \"Composer: Opposite Queue or Steer Action\" on the page Keybindings. The person opens the page Chat, and the description of \"Follow-up behavior\" is still \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter to do the opposite for one message.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-04",
-    "cites": ["AS-5802"]
+    "cites": ["AS-4301"]
   },
   {
     "id": "TC-04.26",
@@ -268,7 +268,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "One message waits in the queue. Its dashed card is at the end of the timeline and has the button \"Send now\", a button with the tooltip \"Edit in the composer\", and a button with the tooltip \"Remove from queue\".",
+    "words": "The app runs on macOS, and one message waits in the queue. Its dashed card is at the end of the timeline and has the button \"Send now\", a button with the tooltip \"Edit in the composer (⌥↑)\", and a button with the tooltip \"Remove from queue\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L53"
     ],
@@ -342,7 +342,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The message \"Fix the footer\" is in the composer for an edit. A person changes it to \"Fix the header\" and clicks \"Update queued message\", and the dashed card shows \"Fix the header\" and the composer is empty.",
+    "words": "The composer was empty, and the message \"Fix the footer\" is in it for an edit. A person changes it to \"Fix the header\" and clicks \"Update queued message\", and the dashed card shows \"Fix the header\" and the composer is empty.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L53"
     ],

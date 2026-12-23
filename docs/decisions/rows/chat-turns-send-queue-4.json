@@ -18,7 +18,10 @@
     "kind": "acceptance-line",
     "system": "chat",
     "words": "Four messages wait in the queue. The timeline shows the first two as dashed cards, and the button \"Show all 4 queued\" below them.",
-    "sources": [],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-queue.tsx#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/QueuedRunsControl.tsx#L72"
+    ],
     "proof": "scenario",
     "feature": "TC-05",
     "cites": ["LP-283"]
@@ -29,7 +32,10 @@
     "kind": "acceptance-line",
     "system": "chat",
     "words": "Three messages wait in the queue. The timeline shows three dashed cards, and no button \"Show all 3 queued\".",
-    "sources": [],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-queue.tsx#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/QueuedRunsControl.tsx#L72"
+    ],
     "proof": "scenario",
     "feature": "TC-05",
     "cites": ["LP-283"]
@@ -40,7 +46,10 @@
     "kind": "acceptance-line",
     "system": "chat",
     "words": "The timeline shows two of four dashed cards. A person clicks \"Show all 4 queued\", and the timeline shows four dashed cards and the button \"Show fewer\".",
-    "sources": [],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-queue.tsx#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/QueuedRunsControl.tsx#L72"
+    ],
     "proof": "scenario",
     "feature": "TC-05",
     "cites": ["LP-283"]
@@ -51,7 +60,10 @@
     "kind": "acceptance-line",
     "system": "chat",
     "words": "The timeline shows four dashed cards and \"Show fewer\". A person clicks \"Show fewer\", and the timeline shows two dashed cards and \"Show all 4 queued\".",
-    "sources": [],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-queue.tsx#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/QueuedRunsControl.tsx#L72"
+    ],
     "proof": "scenario",
     "feature": "TC-05",
     "cites": ["LP-283"]
@@ -188,7 +200,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicked \"Stop generation\" and the turn stopped. The primary button of the composer is \"Submit message\", and the row of the thread in the sidebar does not show \"Working\".",
+    "words": "A person clicked \"Stop generation\", the turn stopped, and the composer is empty. The primary button of the composer is \"Resume thread\", and the row of the thread in the sidebar does not show \"Working\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-06",
@@ -240,7 +252,7 @@
     ],
     "proof": "scenario",
     "feature": "TC-06",
-    "cites": ["HI-02", "HI-30", "HT-301"]
+    "cites": ["HI-02", "HI-30", "HT-301", "LP-273"]
   },
   {
     "id": "TC-06.11",
@@ -271,7 +283,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An approval request waits in the open thread, and a person clicks \"Stop generation\". The turn stops, and the request in the timeline has no buttons \"Approve\" and \"Decline\".",
+    "words": "An approval request for a command waits in the open thread, and a person clicks \"Stop generation\". The turn stops, and the request becomes the line \"Command approval · Cancelled\" with no button.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-06",
@@ -297,7 +309,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-06",
-    "cites": ["HI-02", "SL-13"]
+    "cites": ["HI-02", "SL-13", "LP-283"]
   },
   {
     "id": "TC-06.16",
@@ -341,7 +353,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-06",
-    "cites": ["CM-03"]
+    "cites": ["CM-03", "WR-50", "WR-61"]
   },
   {
     "id": "TC-06.20",
