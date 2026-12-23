@@ -15,11 +15,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The approval request of a Subagent shows above the composer. A person sends \"Use a different folder\", and the card goes and the fake Harness gets the decline of the request.",
+    "words": "The approval request of a Subagent shows above the composer, and the thread has no approval request of its own. A person sends \"Use a different folder\", and the card stays with \"Decline\" and \"Approve\", and the fake Harness got no decline.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-03",
-    "cites": ["HI-45", "LP-260"]
+    "cites": ["AS-6205", "LP-260"]
   },
   {
     "id": "AQ-03.14",
@@ -223,7 +223,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The drawer shows the first of three questions, and it has no answer. The button \"Next question\" is disabled, and it is enabled after the person selects an option.",
+    "words": "The drawer shows the first of three questions, which takes more than one answer, and no checkbox is selected. The button \"Next question\" is disabled, and it is enabled after the person selects a checkbox.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
     ],

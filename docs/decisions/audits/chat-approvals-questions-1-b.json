@@ -11,31 +11,51 @@
         "words": "AQ-06.4 says that a composer send while the non-blocking question waits reaches the Harness as \"a steer of the turn\", and HI-46 does not say that. HI-46 gives the non-blocking question \"its answer as a message\". The line does not say if the text is the answer (does the drawer go?) or an ordinary steer (does the question stay?), and no row or assumption decides it. In t3code the composer text is the own answer of the question also in this mode (`useComposerSend.ts`, `answeringQuestion`): the question ends and the agent gets the question and the text as one message. AQ-04.29 (\"as the answer to the question, and no steer\", with no limit to a blocking question) and the placeholder of AQ-04.28 say the same as t3code, so a builder gets two different behaviours.",
         "source": "HI-46",
         "verdict": "wrong",
-        "rows": ["AQ-06.4", "AQ-04.29", "AQ-04.28", "AS-6102"]
+        "rows": ["AQ-06.4", "AQ-04.29", "AQ-04.28", "AS-6102"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-06.4", "AQ-04.29", "AS-6102"]
+        }
       },
       {
         "words": "After \"Dismiss question without answering\" on a non-blocking question, the timeline shows the line \"Question dismissed\" (prototype `layout-prototype-requests.tsx`, each dismissed question). AQ-06.7 states only that the drawer goes and that the Harness gets no message. Only AQ-04.24 states the line, for a blocking question.",
         "source": "LP-261",
         "verdict": "not-covered",
-        "rows": ["AQ-06.7", "AQ-04.24"]
+        "rows": ["AQ-06.7", "AQ-04.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-06.13"]
+        }
       },
       {
         "words": "HI-46: the answer of a non-blocking question is a message. No line states what the timeline shows after the answer (a message of the person, or the line \"Answered questions\"), for the steer (AQ-06.3) or for the new turn (AQ-06.6).",
         "source": "HI-46",
         "verdict": "not-covered",
-        "rows": ["AQ-06.3", "AQ-06.6", "AQ-04.31"]
+        "rows": ["AQ-06.3", "AQ-06.6", "AQ-04.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-06.14", "AQ-06.15"]
+        }
       },
       {
         "words": "LP-267: while a question shows, the held send stays above the composer. AQ-06.12 states only the usage limit, and no line of AQ-06, AQ-04 or TC-13 states that a held send stays.",
         "source": "LP-267",
         "verdict": "not-covered",
-        "rows": ["AQ-06.12"]
+        "rows": ["AQ-06.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-6107"]
+        }
       },
       {
         "words": "No line and no assumption says if a person can settle a thread whose turn ended with a non-blocking question open. WR-47 refuses Settle with an open question, and TH-15.20 keeps the card after \"Settle\" for \"a thread [that] waits for the answer to a question\". AS-6104 says that such a thread does not wait, and t3code permits the settle for a question answered by a message (`Orchestrator.ts`, `blockingRequestExists`). AS-6104 decides only the status word. WR-47 is not in the bears of AQ-06.",
         "source": "WR-47",
         "verdict": "not-covered",
-        "rows": ["AS-6104", "TH-15.20"]
+        "rows": ["AS-6104", "TH-15.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-47", "AS-6104", "AQ-06.16", "AQ-06.17"]
+        }
       }
     ]
   },
@@ -51,31 +71,51 @@
         "words": "HI-45: a typed message declines the question and reaches the agent. AQ-07.23 states only the decline and that nothing is pushed: not that the agent gets the text, and not that the timeline shows it. AS-6101 says that on Claude Code the text is only the reason of the decline, with no steer. The push hooks question is held by the Tool, and its decline is the fixed failure of AQ-07.9, so under AS-6101 the text of the person can be lost. t3code gives this request no feedback (`ClaudeAdapterV2.ts`, no `supportsFeedback` for `mcp-elicitation`): it declines and then sends the text as a message. No line or assumption decides this, or the placeholder of the composer while this question waits (AQ-02.1 \"Send feedback to decline this request\" is for each approval request on Claude Code).",
         "source": "HI-45",
         "verdict": "in-part",
-        "rows": ["AQ-07.23", "AQ-07.9", "AS-6101", "AQ-02.1"]
+        "rows": ["AQ-07.23", "AQ-07.9", "AS-6101", "AQ-02.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-6101", "AQ-07.23", "AQ-07.24", "AQ-07.25", "AQ-07.26", "AQ-02.1"]
+        }
       },
       {
         "words": "A request names its origin (HI-40). When a Subagent calls `publish-pull-request`, the card of the Subagent above the composer of the parent shows \"Run this repository's push hooks?\" with \"Branch\" and \"Hook file\" (prototype `ApprovalNotice`; t3code `ChildThreadApprovals.tsx`). No line of AQ-07 or AQ-03 has this case.",
         "source": "HI-40",
         "verdict": "not-covered",
-        "rows": ["AQ-07.1", "AQ-03.1"]
+        "rows": ["AQ-07.1", "AQ-03.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-07.27"]
+        }
       },
       {
         "words": "MA-1001: the question names the hooks. Each line has a Repository with one hook, so a question that shows only the first hook passes. No line has two hooks, for example a hook file and a configured hook together.",
         "source": "MA-1001",
         "verdict": "in-part",
-        "rows": ["AQ-07.1", "AQ-07.2"]
+        "rows": ["AQ-07.1", "AQ-07.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-07.28"]
+        }
       },
       {
         "words": "AM-10: during a Run, the Run shows that it needs the person for a Git hooks request. AQ-07.20 states only that the Run does not end and that its thread shows the question. TH-23.63 states the thread row, not the Run.",
         "source": "AM-10",
         "verdict": "in-part",
-        "rows": ["AQ-07.20", "TH-23.63"]
+        "rows": ["AQ-07.20", "TH-23.63"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-07.29"]
+        }
       },
       {
         "words": "`files` of AQ-07 do not list `apps/web/src/components/chat/ChildThreadApprovals.tsx`, which shows the push hooks details for a Subagent, or `apps/server/src/workspace/TaskFolders.ts`, whose `projectCommandsForAgent` decides if the Tool asks (below Full access).",
         "source": "AQ-07",
         "verdict": "wrong",
-        "rows": ["AQ-07"]
+        "rows": ["AQ-07"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-07"]
+        }
       }
     ]
   }

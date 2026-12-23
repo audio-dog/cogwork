@@ -43,14 +43,14 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-04",
-    "cites": ["LP-261", "LP-287"]
+    "cites": ["LP-261", "LP-287", "LP-D11"]
   },
   {
     "id": "AQ-04.29",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent asks one question that takes an own answer. A person types \"Keep it for two releases\" in the composer and presses Enter, and the fake Harness gets \"Keep it for two releases\" as the answer to the question, and no steer.",
+    "words": "The agent asks one question that blocks the turn and takes an own answer. A person types \"Keep it for two releases\" in the composer and presses Enter, and the fake Harness gets \"Keep it for two releases\" as the answer to the question, and no steer.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-04",
@@ -269,7 +269,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-04",
-    "cites": ["AM-10", "SL-19"]
+    "cites": ["AM-10", "SL-19", "SP-12"]
   },
   {
     "id": "AQ-04.49",
@@ -301,55 +301,55 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The drawer shows a question that takes an own answer. A person clicks \"Attach files\" in the composer and selects `log.txt`, and the composer shows a tile for `log.txt` with \"Remove log.txt\".",
+    "words": "The drawer shows a question that takes an own answer. A person clicks \"Attach files\" in the composer and selects `log.txt`, and the composer shows a chip `log.txt` in its text, with the button \"Remove log.txt\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"
     ],
     "proof": "scenario",
     "feature": "AQ-05",
-    "cites": ["LP-286"]
+    "cites": ["LP-286", "AS-4102"]
   },
   {
     "id": "AQ-05.3",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The drawer shows a question that takes an own answer. A person pastes an image into the composer, and the composer shows a tile with the image.",
+    "words": "The drawer shows a question that takes an own answer. A person pastes an image into the composer, and the composer shows a tile above the text with a visible picture.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"
     ],
     "proof": "scenario",
     "feature": "AQ-05",
-    "cites": ["LP-286"]
+    "cites": ["LP-286", "AS-4102", "MA-624"]
   },
   {
     "id": "AQ-05.4",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The drawer shows a question that takes an own answer. A person drops `log.txt` on the composer, and the composer shows a tile for `log.txt`.",
+    "words": "The drawer shows a question that takes an own answer. A person drops `log.txt` on the composer, and the composer shows a chip `log.txt` in its text.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-05",
-    "cites": ["LP-286"]
+    "cites": ["LP-286", "AS-4102"]
   },
   {
     "id": "AQ-05.5",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The composer shows the tile of `log.txt` for the answer to a question. A person clicks \"Remove log.txt\", and the tile goes.",
+    "words": "The composer shows the chip `log.txt` for the answer to a question. A person clicks \"Remove log.txt\", and the chip goes.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-05",
-    "cites": ["LP-286"]
+    "cites": ["LP-286", "AS-4102"]
   },
   {
     "id": "AQ-05.6",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The composer shows the tile of `log.txt` for the answer to a question. A person types \"See the log\" and presses Enter, and the fake Harness gets an answer with \"See the log\" and the path of the saved `log.txt`.",
+    "words": "The composer shows the chip `log.txt` for the answer to a question. A person types \"See the log\" and presses Enter, and the fake Harness gets an answer with \"See the log\" and the path of the saved `log.txt`.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"

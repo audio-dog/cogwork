@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "approval requests and questions of the agent",
     "features": ["AQ-01", "AQ-02", "AQ-03", "AQ-04", "AQ-05", "AQ-06", "AQ-07"],
-    "rows": ["MA-127"],
+    "rows": ["HI-49"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 6101,
@@ -36,24 +36,12 @@
         "reason": "It is the continuation of a thread after a restart or after lost background work, which TC-09 builds."
       },
       {
-        "row": "HI-47",
-        "reason": "It is a request whose Harness process ended, which AQ-12 builds (requests-other)."
-      },
-      {
         "row": "HI-51",
         "reason": "It is the end of plan mode by a message of the person, which PL-01 builds."
       },
       {
         "row": "HI-65",
         "reason": "It is the event \"the Harness process ended\" and the lost background work, which SA-06 builds. AQ-12 builds the request that ends with it."
-      },
-      {
-        "row": "LP-256",
-        "reason": "It is the popover with the cause of a request, which AQ-11 builds (requests-other)."
-      },
-      {
-        "row": "LP-258",
-        "reason": "It is the request whose agent process is gone, which AQ-12 builds (requests-other)."
       },
       {
         "row": "LP-263",
@@ -114,6 +102,70 @@
       {
         "row": "MA-1312",
         "reason": "It is the steps that remove the request lines from the TanStack AI patches with the adapter change. No person sees it, and no feature of the area uses the patches. The area harness-setup-accounts reads the same source."
+      },
+      {
+        "row": "MA-127",
+        "reason": "It is how a case of the Harness test set starts the daemon. The area harness-test-cases has it in `rows` and prints it."
+      },
+      {
+        "row": "LP-256",
+        "reason": "Not AQ-03: it is the popover with the cause of a request, which AQ-11 builds. The card of a Subagent shows the cause as a text (AQ-11.7)."
+      },
+      {
+        "row": "LP-258",
+        "reason": "Not AQ-01 and not AQ-03: it is the request whose agent process is gone, which AQ-12 builds (AQ-12.1 and AQ-12.10)."
+      },
+      {
+        "row": "LP-266",
+        "reason": "Not AQ-03: it is the dock of the banners and of the question drawer. The card of a Subagent is a card of its own above the composer, and not a part of the dock."
+      },
+      {
+        "row": "SP-CH-13",
+        "reason": "Not AQ-01 and not AQ-04: it is the words of the row in Settings, which SH-05 builds. The effect of the setting is SP-CH-14, which AQ-01 and AQ-04 list."
+      },
+      {
+        "row": "SL-20",
+        "reason": "Not AQ-04: it is the answer of an agent for a second thread, which AQ-13 builds."
+      },
+      {
+        "row": "AM-13",
+        "reason": "Not AQ-04: it is the question of a child thread that goes to its parent agent, which AQ-13 and SA-09 build."
+      },
+      {
+        "row": "MA-731",
+        "reason": "Not AQ-02: it is a steer on Cursor while a request waits. A decline with a reason is only on Claude Code, and AQ-10 builds the message on Cursor."
+      },
+      {
+        "row": "SL-21",
+        "reason": "Not AQ-04: it is the sign-in of an MCP server and the background work that needs the person. AM-10 has the rule for a question of a Run, and AQ-04 lists it."
+      },
+      {
+        "row": "AS-6201",
+        "reason": "Not AQ-01: it is the answer for a request of an MCP server of its own, which AQ-08 builds."
+      },
+      {
+        "row": "AS-6204",
+        "reason": "Not AQ-02: AS-6101 assumes the same thing with a lower number, and AQ-02 lists it."
+      },
+      {
+        "row": "AS-6206",
+        "reason": "Not AQ-03: it is when \"Why am I being asked this?\" shows, which AQ-11 builds, also for the card of a Subagent (AQ-11.7)."
+      },
+      {
+        "row": "AS-6207",
+        "reason": "Not AQ-01 and not AQ-03: it is the row of a request whose agent process is gone, which AQ-12 builds."
+      },
+      {
+        "row": "PO-40",
+        "reason": "Not AQ-04: it is the event for the end of the Harness process, which TC-09 and SA-06 build. AQ-12 builds the question that stays after it."
+      },
+      {
+        "row": "PO-41",
+        "reason": "Not AQ-01 and not AQ-04: it is what ends with the Harness process. AQ-12 builds the request that ends with it."
+      },
+      {
+        "row": "PO-A6",
+        "reason": "Not AQ-01: a request comes with no turn only from a Subagent, so AQ-03 lists it, with AS-6105."
       }
     ],
     "toOthers": [

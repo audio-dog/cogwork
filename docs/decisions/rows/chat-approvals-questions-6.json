@@ -173,10 +173,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The question about the push hooks waits. A person sends a message, and the question becomes the line \"Push hooks approval · Declined\", and the remote does not have the branch.",
+    "words": "The question about the push hooks waits in a Claude Code thread. A person sends \"Use a new branch\", and the question becomes the line \"Push hooks approval · Declined\", and the remote does not have the branch.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-07",
-    "cites": ["HI-45"]
+    "cites": ["HI-45", "AS-6101"]
   }
 ]
