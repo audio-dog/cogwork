@@ -1,0 +1,413 @@
+[
+  {
+    "id": "ST-01.154",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a time format and a key that Cogwork does not know. A person clicks \"Restore machine defaults\" and \"Confirm\". The file has only the key that Cogwork does not know.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["SP-FR-218", "SP-FR-265", "AS-3217"]
+  },
+  {
+    "id": "ST-01.155",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page General of Settings. The page has no row \"Project grouping\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-01",
+    "cites": ["LO-15"]
+  },
+  {
+    "id": "ST-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person presses `Mod+K`. The dialog \"Command palette\" opens with the cursor in its field, and the placeholder of the field is \"Search commands, projects, and threads...\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L412",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L911"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["KB-1", "MA-620"]
+  },
+  {
+    "id": "ST-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The palette is open. A person presses `Mod+K`. The palette closes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L155"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["KB-1"]
+  },
+  {
+    "id": "ST-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in the terminal of a thread. A person presses `Mod+K`. The palette does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["KB-1"]
+  },
+  {
+    "id": "ST-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sets the key `Mod+Shift+Y` for \"Command Palette: Toggle\" on the page Keybindings, and closes Settings. The person presses `Mod+Shift+Y`. The palette opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["KB-1", "SP-KB-224"]
+  },
+  {
+    "id": "ST-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Three threads \"A\", \"B\" and \"C\" exist, and \"A\" is open. A person opens the palette. It shows the group \"Actions\" and then the group \"Recent Threads\", and the second group has \"B\" and \"C\" and not \"A\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L888",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1142"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person used the thread \"B\" after the thread \"C\", and a third thread is open. The person opens the palette. In the group \"Recent Threads\", \"B\" is above \"C\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1142"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has 20 threads, and one is open. A person opens the palette. The group \"Recent Threads\" has 12 threads.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L46"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette with no text in its field. The first row has the highlight.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3496"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette. The footer shows the up arrow and the down arrow with \"Navigate\", \"Enter\" with \"Select\", and \"Esc\" with \"Close\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteContent.tsx#L97",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3459"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The first row of the palette has the highlight. A person presses Arrow Down and then Enter. The action of the second row runs, and the palette closes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3210"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The palette is open. A person clicks the row of a thread. The palette closes, and the main view shows that thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteResults.tsx#L268",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThreadItems.tsx#L234"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The palette is open. A person clicks outside the palette. The palette closes, and the open thread stays.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L436"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the palette opened from its composer. A person presses Escape. The palette closes, and the cursor is in the composer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L424"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page General of Settings is open, and the switch \"Working section\" has the focus. A person presses `Mod+K` and then Escape. The page General is open, and the switch has the focus.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L424"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person opens the palette and types \"sidebar\". The list has the row \"Sidebar: Toggle\" with the key `Mod+B` at its right end.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["SP-KB-232", "SP-KB-224", "SET-11", "AS-3201"]
+  },
+  {
+    "id": "ST-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sets the key `Mod+Shift+Y` for \"Sidebar: Toggle\" on the page Keybindings, closes Settings, opens the palette and types \"sidebar\". The row \"Sidebar: Toggle\" shows `Mod+Shift+Y`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["SP-KB-232"]
+  },
+  {
+    "id": "ST-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the key of \"Sidebar: Toggle\" on the page Keybindings, closes Settings, opens the palette and types \"sidebar\". The row \"Sidebar: Toggle\" shows no key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["SP-KB-232"]
+  },
+  {
+    "id": "ST-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is open. A person opens the palette, types \"sidebar\" and clicks \"Sidebar: Toggle\". The palette and the sidebar close.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["SP-KB-232", "SET-11"]
+  },
+  {
+    "id": "ST-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and types \"regenerate title\" with a thread open. The list has the row \"Thread: Regenerate Title\" with no key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["SP-KB-232", "SP-KB-224"]
+  },
+  {
+    "id": "ST-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and types \"go to file\". The first row is \"File Picker: Toggle\", and no row has the title \"Go to file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201", "SP-KB-232"]
+  },
+  {
+    "id": "ST-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No thread is open. A person opens the palette and types \"settle\". The list has no row \"Thread: Settle\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3202"]
+  },
+  {
+    "id": "ST-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and its model picker is closed. A person opens the palette and types \"model picker\". The list has the row \"Model Picker: Toggle\", and it has no row \"Model Picker: Jump: 1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3202"]
+  },
+  {
+    "id": "ST-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Usage page is open. A person opens the palette and types \"usage\". The list has the row \"Usage: Cost\". The person closes the Usage page and opens the palette again, and \"Usage: Cost\" is not in the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3202"]
+  },
+  {
+    "id": "ST-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of an idle thread has the text \"Hello\" and the cursor. A person opens the palette, types \"next thread\" and clicks \"Composer: Send and Go to Next Thread\". The thread gets the message \"Hello\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3202"]
+  },
+  {
+    "id": "ST-04.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and types \"workflows\". The list has the row \"Workflows: Toggle\" with no key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["WR-Q11", "AS-3203"]
+  },
+  {
+    "id": "ST-04.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and types \"thread filter\". The list has the rows \"Thread Filter: Chats\", \"Thread Filter: Runs\" and \"Thread Filter: Needs You\", each with no key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["WR-Q11", "AS-3203"]
+  },
+  {
+    "id": "ST-04.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the sidebar has no filter. A person opens the palette and clicks \"Thread Filter: Runs\". The chip \"Runs\" of the sidebar is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["WR-Q11", "AS-3203"]
+  },
+  {
+    "id": "ST-04.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a rule with the key `Mod+Shift+Y` and the command \"Workflows: Toggle\" on the page Keybindings, and closes Settings. The person presses `Mod+Shift+Y`. The window shows the Workflows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["WR-Q11", "AS-3203"]
+  },
+  {
+    "id": "ST-04.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and clicks \"Open settings\". Settings opens on the page General.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2010"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201", "AS-3215"]
+  },
+  {
+    "id": "ST-04.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of the Project \"docs\" is open. A person opens the palette and clicks \"Project settings\", which has the description \"docs\". Settings opens on the page Projects with \"docs\" selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2061"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of the Project \"docs\" is open, and \"docs\" is not pinned. A person opens the palette and clicks \"Pin project\". The person opens the palette again, and the row is \"Unpin project\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2032"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and clicks \"Add project\". The palette stays open and shows the ways to add a Project.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1863"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  }
+]
