@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-start`. The input has `message` (the first message of the new thread) and these optional fields: `title` (a text), `fork` (only true: the new thread is a fork of the thread of the agent, and not a Subagent), `model` (the account, the model and the effort), `permissionMode` (one of the four Permission modes), `planMode` (only true), and `worktree` (only true: a new worktree folder, as GC-20 says). With no `model` and no `permissionMode`, the new thread takes the values of the thread of the agent. The result has the ID of the new thread. The other choice: the fields of `delegate_task` of t3code (`task`, `target`, `isolation`, `runtimeMode`, `interactionMode`).",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-start`. The input has `message` (the first message of the new thread) and these optional fields: `title` (a text), `fork` (only true: the new thread is a fork of the thread of the agent, and not a Subagent), `model` (the account, the model and the effort), `permissionMode` (one of the four Permission modes), `planMode` (only true), and `worktree` (only true: a new worktree folder, as GC-20 says). With no `model` and no `permissionMode`, the new thread takes the values of the thread of the agent. AS-7314 adds the optional field `result`. One call can have more than one of these fields. The result of the Tool has the ID of the new thread. The other choice: the fields of `delegate_task` of t3code (`task`, `target`, `isolation`, `runtimeMode`, `interactionMode`).",
     "reason": "TO-11 names a plan mode, a fork and a Permission mode, and GC-20 names a worktree folder. AS-401 uses the same form for `model`. One Tool starts each kind of thread, so the fork is a field.",
     "sources": [],
     "proof": "scenario",
@@ -105,6 +105,17 @@
     "system": "chat",
     "words": "WR-A4 says that \"Needs you\" holds the chat threads that wait for an approval or an answer, and WR-39 leaves out a chat thread that waits for background work. No row names a chat thread whose agent marked its background work as \"this needs the person\". The spec assumes that this thread is in \"Needs you\", and that the count has it. The other choice: only its row in the sidebar shows \"Input\".",
     "reason": "MA-1004 gives such a thread the activity *waiting for a person*, and its row shows \"Input\" as for a question. WR-39 is about work that only the agent waits for.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5311",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-A5 lets an agent mark a thread, and LP-273 gives the line at the end of the timeline and the dialog \"Background work\" only Subagents and commands. No row says how a marked thread shows there. The spec assumes that a marked thread that works is one item of the line and of the dialog, with the title of the thread as its label. In a line of more than one item it counts as \"1 thread\" or \"{n} threads\", after the Subagents and the commands. In the dialog it has \"Waiting\" and the buttons \"Open chat\" and \"Stop\". \"Stop\", in the line and in the dialog, ends only the wait: that thread continues to work, and its end starts no turn. The other choice: \"Stop\" also stops the work of that thread.",
+    "reason": "HI-02 stops the work of this thread, and the work of a thread that the agent did not start is not its work. t3code cannot mark a thread. \"Open chat\" is the button of the row \"Created thread\" (AS-5704).",
     "sources": [],
     "proof": "scenario",
     "state": "open"

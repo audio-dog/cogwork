@@ -26,7 +26,8 @@
       "packages/provider-core/src/server/subagentProjection.ts",
       "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
       "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
-      "packages/provider-cursor/src/server/adapter.ts"
+      "packages/provider-cursor/src/server/adapter.ts",
+      "apps/web/src/components/chat/NativeChildWorkDialog.tsx"
     ],
     "bears": [
       "CM-30",
@@ -59,7 +60,8 @@
       "LP-224",
       "SP-CH-10",
       "SP-CH-11",
-      "SP-CH-14"
+      "SP-CH-14",
+      "MA-127"
     ]
   },
   {
@@ -128,7 +130,15 @@
       "RD-1629",
       "AS-5301",
       "AS-5302",
-      "AS-5303"
+      "AS-5303",
+      "SP-07",
+      "PF-13",
+      "MA-424",
+      "AS-6403",
+      "PH-91",
+      "AS-5704",
+      "TO-10",
+      "AS-7314"
     ]
   },
   {
@@ -215,7 +225,10 @@
       "TO-40",
       "AS-5304",
       "AS-5306",
-      "AS-5307"
+      "AS-5307",
+      "AS-7706",
+      "HC-4",
+      "MA-916"
     ]
   },
   {
