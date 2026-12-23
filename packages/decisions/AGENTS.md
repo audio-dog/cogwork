@@ -102,8 +102,9 @@ names in `cites` the prototype rows that it covers. The report then asks no
 acceptance line for those rows.
 
 A `rule` is a rule for each ticket: `print` writes it into each build ticket. A rule in the `bears` of
-a feature is only in the tickets of that feature. A rule with the key `when` (a proof kind, or
-`prototype-item`) is only in a ticket that prints a row with that proof, or of that kind.
+a feature is only in the tickets of that feature. A rule with the key `when` (a proof kind,
+`prototype-item` or `feature`) is only in a ticket that prints a row with that proof or of that kind,
+or that builds a feature or a part of one.
 
 The proof of an **In** feature is not `none`. The proof of each other feature is `none`. The proof of
 an acceptance line and of a journey is `scenario`.
