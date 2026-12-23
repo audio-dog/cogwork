@@ -1,0 +1,122 @@
+[
+  {
+    "id": "TL-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 2,000 px wide. A person selects \"Full\" in the row \"Chat width\" on the page \"Appearance\" and opens a thread. The messages and the composer can be wider than with \"Wide\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-169", "SP-AP-32"]
+  },
+  {
+    "id": "TL-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"12-hour\". A person sent a message on 14 December 2026 at 17:02, and puts the pointer on the message on the same day. The time \"5:02 PM\" shows below the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["LP-231", "SP-GE-35"]
+  },
+  {
+    "id": "TL-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message shows the time \"5:02 PM\". A person puts the pointer on the time. A tooltip shows \"5:02 PM, 14th December 2026\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["LP-231"]
+  },
+  {
+    "id": "TL-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message of 17:02 shows the time \"5:02 PM\". A person selects \"24-hour\" in the row \"Time format\" on the page \"General\" and opens the thread again. A person puts the pointer on the message, and its time is \"17:02\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-35", "SP-GE-27"]
+  },
+  {
+    "id": "TL-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"System default\", and the system uses the 12-hour clock. A person puts the pointer on a message of 17:02. The time \"5:02 PM\" shows below the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-27", "SP-GE-55"]
+  },
+  {
+    "id": "TL-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file has the value \"military\" for `display.timestampFormat`. A person opens the page \"General\". The select of \"Time format\" shows \"System default\", and the row shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-27"]
+  },
+  {
+    "id": "TL-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on. The agent writes a code block with a line of 300 characters. The line wraps in the block, and the block has the button \"Disable line wrap\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-180", "SP-AP-152", "LP-245"]
+  },
+  {
+    "id": "TL-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Word wrap\" off on the page \"Appearance\" and opens a thread with a code block that has a line of 300 characters. The line does not wrap, the block scrolls to the side, and the block has the button \"Wrap lines\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-180", "SP-AP-152", "LP-245"]
+  },
+  {
+    "id": "TL-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is off, and a changed file has a line of 300 characters. A person opens the Diff tab. The line does not wrap in the diff.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-180", "SP-AP-152"]
+  },
+  {
+    "id": "TL-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is off, and `src/app.ts` has a line of 300 characters. A person opens the file in the Files tab. The line does not wrap in the preview.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-180", "SP-AP-152"]
+  }
+]
