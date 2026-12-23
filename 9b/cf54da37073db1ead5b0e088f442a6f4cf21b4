@@ -1,0 +1,41 @@
+docs/decisions/areas/chat-subagents-2.json
+  s_c8d82926218d7d::t_16d6f8f99a2238 14-24,189-190
+docs/decisions/audits/chat-subagents-1-a.json
+  s_c8d82926218d7d::t_6ce3e3c5c7173f 14-18,24-28,34-38,44-48,64-68,74-78,84-88,113-117,123-127,133-137
+docs/decisions/audits/chat-subagents-1-b.json
+  s_c8d82926218d7d::t_bd6bc964217958 14-18,24-28,34-38,44-48,64-77,83-87,93-97,113-117,123-127,133-137,143-147,163-167,173-177,183-187,193-197
+docs/decisions/rows/1523-features-subagents-1.json
+  s_c8d82926218d7d::t_ba2f9b234ce370 29-30,63-64,133-141,228-231
+docs/decisions/rows/1523-features-subagents-2.json
+  s_c8d82926218d7d::t_23f8e5731b7df2 109-116,168-177,224-226,248-249,277-278,312-317
+docs/decisions/rows/chat-subagents-1.json
+  s_c8d82926218d7d::t_16f9e7d90f35d3 213,296,307,318,384
+docs/decisions/rows/chat-subagents-2.json
+  s_c8d82926218d7d::t_de2fff62d26919 92,96,184,188,374
+docs/decisions/rows/chat-subagents-3.json
+  s_c8d82926218d7d::t_77c8706ed613de 143-146,149,204,215,222,279,329
+docs/decisions/rows/chat-subagents-4.json
+  s_c8d82926218d7d::t_d331912251f6d7 151,162-316
+docs/decisions/rows/chat-subagents-5.json
+  s_c8d82926218d7d::t_8b9cc0c79dcec3 1-123
+docs/decisions/rows/chat-subagents-assumptions-1.json
+  s_c8d82926218d7d::t_a9e01c27184aab 7,111-121
+docs/spec/chat/subagents.md
+  s_c8d82926218d7d::t_53d3e15eef7ae7 60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9bcf54da37073db1ead5b0e088f442a6f4cf21b4",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
