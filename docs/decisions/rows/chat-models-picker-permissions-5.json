@@ -1,0 +1,299 @@
+[
+  {
+    "id": "MO-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The column \"Effort\" of the model picker has the row \"Cyber Access\". A person clicks the row. A menu opens beside the row with \"Standard\" and \"Daybreak\", with the text \"Default\" after \"Standard\" and a check mark on \"Standard\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L484"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of the row \"Cyber Access\" is open. A person clicks \"Daybreak\". The menu closes, the model picker stays open, and the row shows \"Daybreak\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L484"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses a model of Codex with \"Daybreak\" selected in the row \"Cyber Access\". A person sends a message. The fake Codex gets the turn with that program.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": ["HA-03"]
+  },
+  {
+    "id": "MO-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses a model with the on and off option \"Thinking\", which is off. A person opens the model picker of the composer. A row below the effort levels shows \"Thinking\", \"Off\" and a switch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L513"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The column \"Effort\" of the model picker has the row \"Thinking\" with \"Off\". A person clicks the switch of the row. The switch is on, and the row shows \"On\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L513"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses a model that has the option \"Thinking\" and no effort levels. A person opens the model picker of the composer. The header of the column shows \"Options\" in place of \"Effort\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L567"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"GPT-5.6\", which has the speed \"Fast\" and the option \"Cyber Access\". A person looks at the row. It has a model trigger and an effort button, and no control for the speed or for \"Cyber Access\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": ["LO-55", "SP-MP-42"]
+  },
+  {
+    "id": "MO-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has the Permission mode \"Full access\". A person selects \"Supervised\" in the Permissions popover of the composer and sends a message, and the agent asks to run a command. An approval request shows in the timeline.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-02", "AM-12"]
+  },
+  {
+    "id": "MO-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has the Permission mode \"Supervised\". A person selects \"Full access\" in the Permissions popover of the composer and sends a message, and the agent runs a command. No approval request shows in the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-02"]
+  },
+  {
+    "id": "MO-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Settings file has a value for the default Permission mode. A person starts a new thread and opens the model picker of its composer. The footer of the picker shows the button \"Permissions: Full access\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-03", "SP-MP-50"]
+  },
+  {
+    "id": "MO-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has the mode \"Full access\", and the default is \"Full access\". A person looks at the footer of the composer. It has no Permission chip.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["LP-280", "SP-03"]
+  },
+  {
+    "id": "MO-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has the mode \"Full access\", and the default is \"Full access\". A person selects \"Auto\" in the Permissions popover of the model picker. A chip with \"Auto\" shows at the right of the model button of the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["LP-280"]
+  },
+  {
+    "id": "MO-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has the default \"Supervised\", and the default of the machine is \"Full access\". A person opens a thread of \"docs-site\" with the mode \"Supervised\". The footer of the composer has no Permission chip.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["LP-280", "SP-03"]
+  },
+  {
+    "id": "MO-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has the mode \"Supervised\", and the default is \"Full access\". A person puts the pointer on the Permission chip of the composer. The tooltip is \"Permissions: Supervised. Ask before commands and file changes.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-MP-50"]
+  },
+  {
+    "id": "MO-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has the mode \"Supervised\", and the default is \"Full access\". A person clicks the Permission chip of the composer. A popover opens with the title \"Permissions\" and four choices, and below them \"Supervised\" and \"Ask before commands and file changes.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["LP-285", "SP-MP-50"]
+  },
+  {
+    "id": "MO-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Permissions popover of the composer is open. A person puts the pointer on each of the four choices. They are \"Supervised\", \"Auto-accept edits\", \"Auto\" and \"Full access\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["LP-285", "SP-MP-50"]
+  },
+  {
+    "id": "MO-05.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Permissions popover of the composer is open. A person selects \"Auto-accept edits\" and opens the popover again. Below the choices it shows \"Auto-accept edits\" and \"Auto-approve edits, ask before other actions.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-MP-50"]
+  },
+  {
+    "id": "MO-05.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Permissions popover of the composer is open. A person selects \"Auto\" and opens the popover again. Below the choices it shows \"Auto\" and \"Supported providers approve routine actions; others still ask.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-MP-50"]
+  },
+  {
+    "id": "MO-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Permissions popover of the model picker is open, and the thread has the mode \"Full access\". A person looks at the text below the choices. It shows \"Full access\" and \"Allow commands and edits without prompts.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-MP-50"]
+  },
+  {
+    "id": "MO-05.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Permissions popover of the composer is open. A person clicks \"Auto\". The popover closes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-model.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["LP-285"]
+  },
+  {
+    "id": "MO-05.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the composer, and the default is \"Full access\". A person clicks \"Full access\" in the row below the composer. The Permissions popover opens with the four choices.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ComposerContextPermissions.tsx#L62"
+    ],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["LP-279"]
+  },
+  {
+    "id": "MO-05.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Supervised\" in the row below the composer of the home screen and sends a message. The composer of the new thread shows the Permission chip \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["LP-279", "LP-280"]
+  },
+  {
+    "id": "MO-05.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the composer of an open thread with no Permission chip. A person presses Cmd+Shift+A (Ctrl+Shift+A on Windows and Linux). The model picker opens with its Permissions popover open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/composerControlsOwnership.ts#L28"
+    ],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["KB-41"]
+  },
+  {
+    "id": "MO-05.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the composer of an open thread with the Permission chip \"Supervised\". A person presses Cmd+Shift+A (Ctrl+Shift+A on Windows and Linux). The Permissions popover of the chip opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/composerControlsOwnership.ts#L28"
+    ],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["KB-41"]
+  },
+  {
+    "id": "MO-05.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the terminal of an open thread. A person presses Cmd+Shift+A (Ctrl+Shift+A on Windows and Linux). No Permissions popover opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["KB-41"]
+  }
+]

@@ -1,0 +1,405 @@
+[
+  {
+    "id": "MO-08.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the add form of a custom model for the account \"Codex\", then for \"Claude\", then for \"Cursor\". The placeholder of the slug field is \"gpt-6.7-codex-ultra-preview\", then \"claude-sonnet-5\", then \"claude-sonnet-4-6\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-170"]
+  },
+  {
+    "id": "MO-08.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The add form of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings is open. A person types \"  gpt-5.6-lab  \" and presses Enter. The list has the model \"gpt-5.6-lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-170"]
+  },
+  {
+    "id": "MO-08.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The add form of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings is open with the text \"gpt-5\". A person presses Escape. The form closes, and the list has no new model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-170"]
+  },
+  {
+    "id": "MO-08.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The add form of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings is open with the text \"gpt-5\". A person clicks \"Cancel\" and then \"Add custom model\". The slug field is empty, and the list has no new model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-172"]
+  },
+  {
+    "id": "MO-08.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The add form of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings is open with an empty slug field. A person clicks \"Add\". The text \"Enter a model slug.\" shows below the form.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-173"]
+  },
+  {
+    "id": "MO-08.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The add form of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings is open, and the text \"Enter a model slug.\" shows. A person types a letter in the slug field. The text is gone.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-170"]
+  },
+  {
+    "id": "MO-08.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness Codex has the built-in model \"gpt-5.6\". A person types \"gpt-5.6\" in the add form of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings and clicks \"Add\". The text \"That model is already built in.\" shows below the form.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-174"]
+  },
+  {
+    "id": "MO-08.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The add form of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings is open. A person pastes a slug of 257 characters and clicks \"Add\". The text \"Model slugs must be 256 characters or less.\" shows below the form.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-175"]
+  },
+  {
+    "id": "MO-08.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The add form of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings is open. A person pastes a slug of 256 characters and clicks \"Add\". The form closes, and the list has the model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-175"]
+  },
+  {
+    "id": "MO-08.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\". A person types \"gpt-5.6-lab\" in the add form of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings and clicks \"Add\". The text \"That custom model is already saved.\" shows below the form.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-176"]
+  },
+  {
+    "id": "MO-08.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\" with the name \"Lab\". A person looks at its row in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The row shows \"Lab\", then \"gpt-5.6-lab\", then \"custom\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-161"]
+  },
+  {
+    "id": "MO-08.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\". A person puts the pointer on the switch of its row in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The switch is on and disabled, and the tooltip is \"Custom models are always shown in the picker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-177"]
+  },
+  {
+    "id": "MO-08.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\". A person puts the pointer on the button \"Edit gpt-5.6-lab\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The tooltip is \"Edit name and options\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-178"]
+  },
+  {
+    "id": "MO-08.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\" with no name of its own. A person clicks \"Edit gpt-5.6-lab\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. An editor opens below the row with an empty field \"Display name\", whose placeholder is \"gpt-5.6-lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-178", "SP-HA-179"]
+  },
+  {
+    "id": "MO-08.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of the custom model \"gpt-5.6-lab\" is open. A person clicks \"Edit gpt-5.6-lab\" again. The editor closes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-178"]
+  },
+  {
+    "id": "MO-08.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has two custom models, and the editor of the first one is open. A person clicks the edit button of the second one. The editor of the second one is open, and that of the first one is closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-178"]
+  },
+  {
+    "id": "MO-08.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of the custom model \"gpt-5.6-lab\" is open. A person types \"  Lab  \" in \"Display name\" and clicks \"Save\". The editor closes, and the row shows \"Lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-180"]
+  },
+  {
+    "id": "MO-08.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom model \"gpt-5.6-lab\" has the name \"Lab\", and its editor is open. A person removes the text of \"Display name\" and clicks \"Save\". The row shows \"gpt-5.6-lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-180"]
+  },
+  {
+    "id": "MO-08.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of the custom model \"gpt-5.6-lab\" is open. A person types \"Lab\" in \"Display name\" and clicks \"Cancel\". The editor closes, and the row shows \"gpt-5.6-lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-181"]
+  },
+  {
+    "id": "MO-08.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has eight models, and the editor of the custom model \"gpt-5.6-lab\" is open. A person types \"lab\" in the field \"Filter models\" of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The editor stays open below its row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-312"]
+  },
+  {
+    "id": "MO-08.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\". A person puts the pointer on the button \"Remove gpt-5.6-lab\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The tooltip is \"Remove custom model\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-182"]
+  },
+  {
+    "id": "MO-08.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\". A person clicks \"Remove gpt-5.6-lab\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The row is gone, and no dialog opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-182"]
+  },
+  {
+    "id": "MO-08.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom models \"lab-one\" and \"lab-two\", in this order. A person clicks \"Move lab-two up\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The list shows \"lab-two\" before \"lab-one\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-312"]
+  },
+  {
+    "id": "MO-08.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\". A person clicks its star in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The model is in the group \"Favorites\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-312"]
+  },
+  {
+    "id": "MO-08.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has built-in models that show and the custom model \"gpt-5.6-lab\". A person clicks \"Disable all\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The switch of \"gpt-5.6-lab\" is still on, and the button shows \"Enable all\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-312"]
+  },
+  {
+    "id": "MO-08.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has eight models, and its custom model \"gpt-5.6-lab\" has the name \"Lab\". A person types \"lab\" and then \"5.6-lab\" in the field \"Filter models\" of the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The list shows the row \"Lab\" for each of the two texts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-312"]
+  },
+  {
+    "id": "MO-08.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has the slug \"gpt-5.6\" of a built-in model in the custom models of the account \"Codex\", with the name \"Team GPT\". A person opens the model picker of the composer and clicks the rail button \"Codex\". The list has the row \"Team GPT\" in place of \"GPT-5.6\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/provider-core/src/server/snapshotProbe.ts#L213"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": []
+  },
+  {
+    "id": "MO-08.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model with no options is open. A person looks below \"Display name\". The part \"Options shown in the composer\" shows \"No custom options. The composer uses the provider's default options.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261", "SP-HA-319"]
+  },
+  {
+    "id": "MO-08.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model with no options is open. A person clicks \"Custom option\". A row \"Option 1\" shows with a select \"Option id\" on \"Custom…\", a field with the placeholder \"optionId\", a field \"Option label\", and a select \"Option type\" on \"Choices\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261", "SP-HA-319"]
+  },
+  {
+    "id": "MO-08.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model has the row \"Option 1\" with the type \"Choices\". A person clicks \"Add choice\". A row shows with the field \"Choice value\", the field \"Choice label\", the switch \"Default choice\" and the button \"Remove choice\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261", "SP-HA-319"]
+  },
+  {
+    "id": "MO-08.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The option \"Option 1\" of a custom model has two choices, and the first is the default. A person turns on the switch \"Default choice\" of the second one. The switch of the first one is off.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/CustomModelEditor.tsx#L82"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The option \"Option 1\" of a custom model has two choices. A person clicks \"Remove choice\" of the first one. The option has only the second choice.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261", "SP-HA-319"]
+  },
+  {
+    "id": "MO-08.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model has the row \"Option 1\". A person clicks \"Remove option 1\". The row is gone, and the text \"No custom options. The composer uses the provider's default options.\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261", "SP-HA-319"]
+  },
+  {
+    "id": "MO-08.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model is open, and the built-in model \"GPT-5.6\" has a reasoning option. A person clicks \"Copy from…\" and selects \"GPT-5.6\". The editor has a row for each option of \"GPT-5.6\", with its choices.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261", "SP-HA-319"]
+  },
+  {
+    "id": "MO-08.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model has the row \"Option 1\" with no id. A person clicks \"Save\". The editor stays open, and \"Option 1 needs an id.\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/customModelEditor.logic.ts#L236"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person gives the custom model \"gpt-5.6-lab\" the option \"Reasoning\" with the choices \"Low\" and \"High\", and clicks \"Save\". The person selects \"gpt-5.6-lab\" in the model picker of the composer. The effort column has the lines \"Low\" and \"High\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  }
+]

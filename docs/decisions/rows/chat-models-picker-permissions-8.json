@@ -1,0 +1,281 @@
+[
+  {
+    "id": "MO-07.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The effort menu of the row \"Model\" on the page Threads of Settings is open. A person presses Escape. The menu closes, and the keyboard focus is on the effort button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-39"]
+  },
+  {
+    "id": "MO-07.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\" with the effort \"High\". A person looks at the row. The accessible name of the effort button is \"Model effort: High\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-14", "SP-TH-119", "SP-MP-25", "SP-PR-23"]
+  },
+  {
+    "id": "MO-07.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings shows \"Automatic\". A person looks at the row. It has no effort button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-24", "SP-TH-14"]
+  },
+  {
+    "id": "MO-07.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Composer 2.5\" of Cursor in the row \"Model\" on the page Threads of Settings. The row has no effort button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-24"]
+  },
+  {
+    "id": "MO-07.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected, and the row \"Model\" on the page Threads of Settings has \"Opus 5\". A person selects \"High\" with the effort button. The machine Settings file has the key `threads.defaultModelEffort` with the value `high`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-53", "SP-MP-23"]
+  },
+  {
+    "id": "MO-07.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" is selected on the page Threads of Settings and has no model of its own, and the machine has \"Opus 5\". A person selects \"High\" with the effort button of the row \"Model\". The Settings file of the Project has the key `threads.defaultModelEffort` and not the key `threads.defaultModel`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-53"]
+  },
+  {
+    "id": "MO-07.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has the effort \"High\" and no model of its own, and the machine has \"Opus 5\" with the effort \"Low\". A person opens the home screen and selects \"docs-site\". The model button of the composer shows \"Opus 5\" and \"High\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-69", "AS-3903"]
+  },
+  {
+    "id": "MO-07.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\" with the effort \"Max\". A person selects \"GPT-5.6\" in the row. The effort button shows \"Extra High\", and the machine Settings file still has the effort `max`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-29"]
+  },
+  {
+    "id": "MO-07.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\" with the effort \"Max\". A person selects \"Composer 2.5\" in the row. The row has no effort button, and the machine Settings file still has the effort `max`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-29"]
+  },
+  {
+    "id": "MO-07.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Haiku 5\" has only the levels \"Low\", \"Medium\" and \"High\" with \"Medium\" as its default, and the machine Settings file has the effort `max`. A person selects \"Haiku 5\" in the row \"Model\" on the page Threads of Settings. The effort button shows \"Medium\", and the file still has `max`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-37", "SP-TH-130", "SP-MP-23", "AS-3903"]
+  },
+  {
+    "id": "MO-07.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Haiku 5\" has only the levels \"Low\", \"Medium\" and \"High\" with \"Medium\" as its default, and the row \"Model\" on the page Threads of Settings has \"Haiku 5\" with the effort `max` in the file. A person clicks the effort button. The item \"Medium\" is checked.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-54", "AS-3903"]
+  },
+  {
+    "id": "MO-07.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Haiku 5\" has only the levels \"Low\", \"Medium\" and \"High\" with \"Medium\" as its default, and the machine Settings file has \"Haiku 5\" with the effort `max` for the row \"Model\". A person starts a new thread. The fake Harness gets the turn with the effort `medium`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-130", "SP-MP-37", "AS-3903"]
+  },
+  {
+    "id": "MO-07.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has the effort \"extreme\" for the row \"Model\". A person opens the page Threads of Settings. The row \"Model\" shows \"settings.jsonc \"extreme\" is not valid. Expected \"low\", \"medium\", \"high\", \"max\". The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-130", "AS-3903", "SP-FR-132", "SP-FR-146"]
+  },
+  {
+    "id": "MO-07.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the model and the effort of the row \"Model\" on the page Threads of Settings. A person clicks the reset button of the row. The trigger shows \"Automatic\", and the machine Settings file has no key `threads.defaultModel` and no key `threads.defaultModelEffort`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-36", "SP-TH-101", "AS-3903"]
+  },
+  {
+    "id": "MO-07.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has the effort \"High\" and no model of its own, and the machine has \"Opus 5\" with the effort \"Low\". A person selects \"docs-site\" on the page Threads of Settings and clicks the reset button of the row \"Model\". The effort button shows \"Low\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-69", "SP-TH-101", "AS-3903"]
+  },
+  {
+    "id": "MO-07.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the model and the effort of the row \"Model\" on the page Threads of Settings. A person looks at the row. It has one reset button, after its title, and the effort has no reset button of its own.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-30", "AS-3903"]
+  },
+  {
+    "id": "MO-07.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file does not parse, and its last good values have \"Opus 5\". A person puts the pointer on the effort button of the row \"Model\" on the page Threads of Settings. The button does not react, and the tooltip is \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-4", "SP-MP-2", "SP-MP-51"]
+  },
+  {
+    "id": "MO-07.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Model effort\" in Settings and clicks the result \"Model effort\" with \"Threads › New threads\" below it. The page Threads shows with the focus on the row \"Model\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-119"]
+  },
+  {
+    "id": "MO-07.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has a model with a speed option. A person looks at the row. It has a model trigger and an effort button, and no control for a different option of the model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["LO-55"]
+  },
+  {
+    "id": "MO-08.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add custom model\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings, types \"gpt-5.6-lab\" and clicks \"Add\". The list has the model \"gpt-5.6-lab\" as the last of the shown models, and the form closes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-150", "SP-HA-171", "SP-HA-169"]
+  },
+  {
+    "id": "MO-08.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\". A person opens the model picker of the composer and clicks the rail button \"Codex\". The list has the row \"gpt-5.6-lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-MP-62", "LO-32"]
+  },
+  {
+    "id": "MO-08.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\". A person selects it in the model picker of the composer and sends a message. The fake Codex gets the turn with the model \"gpt-5.6-lab\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": []
+  },
+  {
+    "id": "MO-08.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Codex\" and \"Codex · Work\" exist. A person adds the custom model \"gpt-5.6-lab\" to \"Codex\". The section \"Models\" of \"Codex · Work\" does not have \"gpt-5.6-lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-300", "SET-06"]
+  },
+  {
+    "id": "MO-08.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add custom model\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The form shows below the list with a slug field, \"Add\" and \"Cancel\", and the button \"Add custom model\" is hidden.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-150", "SP-HA-169"]
+  },
+  {
+    "id": "MO-08.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add custom model\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The keyboard focus is in the slug field.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-265"]
+  }
+]

@@ -1,0 +1,276 @@
+[
+  {
+    "id": "MO-06.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has its own value \"Supervised\", and the machine has \"Auto\". A person selects \"docs-site\" on the page Threads of Settings and clicks the reset button of the row \"Permissions\". The row shows \"Auto\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-2"]
+  },
+  {
+    "id": "MO-06.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" is selected on the page Threads of Settings, and it has its own value in the row \"Permissions\". A person puts the pointer on the reset button of the row. The tooltip is \"Reset to inherited value\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-2"]
+  },
+  {
+    "id": "MO-06.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has the mode \"Full access\". A person selects \"Supervised\" in the row \"Permissions\" on the page Threads of Settings and opens the thread again. The button in the footer of the model picker of the thread is \"Permissions: Full access\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-16"]
+  },
+  {
+    "id": "MO-06.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Permissions\" on the page Threads of Settings has \"Supervised\". A person opens the home screen, selects a model of Cursor and sends a message. The composer of the new thread shows the mode \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-83"]
+  },
+  {
+    "id": "MO-06.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Claude settings of the Project turn the bypass of permissions off, and the default is \"Full access\". A person starts a new thread of the Project on Claude Code. The timeline shows \"Cogwork could not confirm Claude bypass permissions here, so Full access is running with approval checks.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts#L15790"
+    ],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-83"]
+  },
+  {
+    "id": "MO-06.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread with the mode \"Full access\" calls the Tool `settings` to set the default Permission mode to \"Supervised\". The Tool call gives a failure, and the row \"Permissions\" on the page Threads of Settings shows the same value as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-82", "SET-21"]
+  },
+  {
+    "id": "MO-06.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs-site\" has the key `threads.permissions`. A person selects \"docs-site\" on the page Threads of Settings. The row \"Permissions\" shows \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-128", "SP-TH-5", "SP-TH-16", "SP-FR-134", "SP-FR-146"]
+  },
+  {
+    "id": "MO-06.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs-site\" has the key `threads.permissions` with the value `approval-required`, and the default of the machine is \"Full access\". A person starts a new thread of \"docs-site\". The row below the composer shows \"Full access\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-128", "PF-04"]
+  },
+  {
+    "id": "MO-06.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has the value \"yolo\" for the key `threads.permissions`. A person opens the page Threads of Settings. The row \"Permissions\" shows \"Full access\" and the text \"settings.jsonc \"yolo\" is not valid. Expected \"approval-required\", \"auto-accept-edits\", \"auto\", \"full-access\". The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-FR-132", "SP-FR-146", "SP-TH-5"]
+  },
+  {
+    "id": "MO-06.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file does not parse. A person puts the pointer on the select of the row \"Permissions\" on the page Threads of Settings. The select does not react, and the tooltip is \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-4"]
+  },
+  {
+    "id": "MO-06.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Permissions\" in Settings. The list of results has \"Permissions\" with \"Threads › New threads\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-6"]
+  },
+  {
+    "id": "MO-07.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings shows \"Automatic\". A person selects \"Sonnet 5.5\" with the effort \"High\" in the composer of the home screen, sends a message, and opens the home screen again. The model button of the composer shows \"Sonnet 5.5\" and \"High\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-81", "AS-3904"]
+  },
+  {
+    "id": "MO-07.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings shows \"Automatic\", and an open thread uses \"Opus 5\". A person selects \"GPT-5.6\" in the composer of that thread and opens the home screen. The model button of the composer shows \"GPT-5.6\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["AS-3904"]
+  },
+  {
+    "id": "MO-07.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings shows \"Automatic\", and a person selected \"GPT-5.6\" with the speed \"Fast\" in the composer of a thread. The person starts the app again and opens the home screen. The model button of the composer shows \"GPT-5.6\" with a bolt.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["AS-3904"]
+  },
+  {
+    "id": "MO-07.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings shows \"Automatic\", and a person selected \"GPT-5.6\" in the composer of a thread of the Project \"cogwork\". The person opens the home screen and selects the Project \"docs-site\". The model button of the composer shows \"GPT-5.6\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["AS-3904"]
+  },
+  {
+    "id": "MO-07.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the accounts \"Claude\" and \"Claude · Work\". A person selects \"Opus 5\" of \"Claude · Work\" in the row \"Model\" on the page Threads of Settings and sends the first message of a new thread. The fake Harness gets the turn with the folder of the account \"Claude · Work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-HA-320"]
+  },
+  {
+    "id": "MO-07.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\", and a person selected \"GPT-5.6\" in the composer of a thread. The person opens the home screen. The model button of the composer shows \"Opus 5\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-81", "SP-TH-14"]
+  },
+  {
+    "id": "MO-07.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" shows \"Automatic\" for all Projects, and the Project \"docs-site\" has its own model \"Haiku 5\". A person who selected \"GPT-5.6\" last opens the home screen and selects \"docs-site\". The model button of the composer shows \"Haiku 5\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-81"]
+  },
+  {
+    "id": "MO-07.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\", and a person selects \"High\" with its effort button. The person opens the home screen. The model button of the composer shows \"Opus 5\" and \"High\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-119", "SP-TH-81"]
+  },
+  {
+    "id": "MO-07.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings files have no value for the effort. A person selects \"Opus 5\" in the row \"Model\" on the page Threads of Settings. An effort button shows after the model trigger with the text \"Medium\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-119", "SP-MP-23"]
+  },
+  {
+    "id": "MO-07.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\". A person clicks its effort button. A menu opens with the label \"Effort\" and the items \"Low\", \"Medium\", \"High\" and \"Max\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-23", "SP-MP-27", "SP-MP-26"]
+  },
+  {
+    "id": "MO-07.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"GPT-5.6\". A person clicks its effort button. The menu has the items \"Low\", \"Medium\", \"High\" and \"Extra High\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-27", "SP-TH-119"]
+  },
+  {
+    "id": "MO-07.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\" with the effort \"High\", and the default of the Harness is \"Medium\". A person clicks the effort button. The item \"High\" is checked, and the badge \"Default\" is after \"Medium\" and after no other item.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-27", "SP-MP-28"]
+  },
+  {
+    "id": "MO-07.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The effort menu of the row \"Model\" on the page Threads of Settings is open. A person clicks \"Low\". The menu closes, and the effort button shows \"Low\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-27", "SP-MP-47"]
+  }
+]
