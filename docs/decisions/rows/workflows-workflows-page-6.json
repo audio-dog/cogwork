@@ -37,11 +37,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Implement\" starts on the label \"ready-for-agent\", and an issue does not have the label. A person opens the page of the issue. The line of \"Implement\" shows \"Does not match:\" and names the label \"ready-for-agent\".",
+    "words": "The Workflow \"Implement\" starts on the label \"ready-for-agent\", and an issue does not have the label. A person opens the page of the issue. The line of \"Implement\" shows \"Does not match: the item does not have the label ready-for-agent\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-08", "NW-01", "WM-55", "AS-7110"]
+    "cites": ["NW-08", "NW-01", "WM-55", "AS-7110", "AS-7122"]
   },
   {
     "id": "AU-06.197",
@@ -70,22 +70,22 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person with no write access opened an issue, and the Trigger \"A new issue\" has no value for who can start a Run. A person opens the page of the issue. The line of the Workflow shows \"Does not match:\" and names the login of the author and the missing write access.",
+    "words": "\"hubot\" has no write access and opened an issue, and the Trigger \"A new issue\" has no value for who can start a Run. A person opens the page of the issue. The line of the Workflow shows \"Does not match: hubot has no write access\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["SP-08", "NW-50", "AS-7110"]
+    "cites": ["SP-08", "NW-50", "AS-7110", "AS-7122"]
   },
   {
     "id": "AU-06.200",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Assignee allowlist of the Project has only \"octocat\", and an issue has the assignee \"hubot\". A person opens the page of the issue. The line of the Workflow shows \"Does not match:\" and names the assignee.",
+    "words": "The Assignee allowlist of the Project has only \"octocat\", and an issue has the assignee \"hubot\". A person opens the page of the issue. The line of the Workflow shows \"Does not match: the assignee hubot is not on the Assignee allowlist\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-50", "NW-01", "AS-7110"]
+    "cites": ["NW-50", "NW-01", "AS-7110", "AS-7122"]
   },
   {
     "id": "AU-06.201",
@@ -103,11 +103,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Run of \"Implement\" for an issue ended with the cause \"The agent did not do it\". A person opens the page of the issue. The line of \"Implement\" shows \"Needs you: The agent did not do it\".",
+    "words": "A Run of \"Implement\" for an issue gave a failed result with the reason \"The test needs a secret\". A person opens the page of the issue. The line of \"Implement\" shows \"Needs you: The test needs a secret\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["WM-55", "NW-08", "AS-7110"]
+    "cites": ["WM-55", "NW-08", "AS-7110", "AS-7011"]
   },
   {
     "id": "AU-06.203",
@@ -184,7 +184,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-63", "NW-06", "AS-7111", "NW-08"]
+    "cites": ["NW-63", "NW-06", "AS-7010", "NW-08"]
   },
   {
     "id": "AU-06.210",
@@ -202,18 +202,18 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The setting for the Runs in one day is 1, one Run started today, and a second issue matches. A person opens the page of the Work item. The line of the Workflow shows \"Waits in the queue: The limit of Runs for today is used\".",
+    "words": "The setting for the Runs in one day is 1, one Run started today, and a second issue matches. A person opens the page of the Work item. The line of the Workflow shows \"Waits in the queue: 1 of 1 Runs today\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-63", "NW-06", "AS-7111", "NW-08"]
+    "cites": ["NW-63", "NW-06", "AS-7010", "NW-08"]
   },
   {
     "id": "AU-06.212",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The page of a Work item shows \"Waits in the queue: The limit of Runs for today is used\". The clock moves to the next day. The Run of the Work item starts, and the line of the Workflow on its page shows \"A Run is active\".",
+    "words": "The page of a Work item shows \"Waits in the queue: 1 of 1 Runs today\". The clock moves to the next day. The Run of the Work item starts, and the line of the Workflow on its page shows \"A Run is active\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
@@ -228,7 +228,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-63", "NW-06", "AS-7111", "NW-08"]
+    "cites": ["NW-63", "NW-06", "AS-7010", "NW-08"]
   },
   {
     "id": "AU-06.214",
@@ -250,7 +250,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-63", "NW-06", "AS-7111", "NW-08"]
+    "cites": ["NW-63", "NW-06", "AS-7010", "NW-08"]
   },
   {
     "id": "AU-06.216",
@@ -268,18 +268,18 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow requires the MCP server \"linear\", the server does not answer, and an issue matches. A person opens the page of the Work item. The line of the Workflow shows \"Waits in the queue: linear is not ready\".",
+    "words": "The Workflow requires the MCP server \"linear\", the server does not answer, and an issue matches. A person opens the page of the Work item. The line of the Workflow shows \"Waits in the queue: The MCP server linear is not ready\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-63", "NW-06", "AS-7111", "NW-08"]
+    "cites": ["NW-63", "NW-06", "AS-7010", "NW-08"]
   },
   {
     "id": "AU-06.218",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The page of a Work item shows \"Waits in the queue: linear is not ready\". The server answers again. The Run of the Work item starts, and the line of the Workflow on its page shows \"A Run is active\".",
+    "words": "The page of a Work item shows \"Waits in the queue: The MCP server linear is not ready\". The server answers again. The Run of the Work item starts, and the line of the Workflow on its page shows \"A Run is active\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
@@ -294,7 +294,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-63", "NW-06", "AS-7111", "NW-08"]
+    "cites": ["NW-63", "NW-06", "AS-7010", "NW-08"]
   },
   {
     "id": "AU-06.220",
@@ -316,7 +316,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-63", "NW-06", "AS-7111", "NW-08"]
+    "cites": ["NW-63", "NW-06", "AS-7010", "NW-08"]
   },
   {
     "id": "AU-06.222",
@@ -338,7 +338,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["HA-27", "NW-63", "AS-7111"]
+    "cites": ["HA-27", "NW-63", "AS-7010"]
   },
   {
     "id": "AU-06.224",
@@ -356,11 +356,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Implement\" starts on the label \"ready-for-agent\" and when a Run of \"Review\" ended, and no Workflow has the name \"Review\". An issue has the label. A person opens the page of the issue. The line of \"Implement\" shows `Waits in the queue: Implement does not run: No Workflow has the name \"Review\"`.",
+    "words": "The Workflow \"Implement\" starts on the label \"ready-for-agent\" and when a Run of \"Review\" ended, and no Workflow has the name \"Review\". An issue has the label. A person opens the page of the issue. The line of \"Implement\" shows `Waits in the queue: This Workflow does not run: No Workflow has the name \"Review\"`.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-63", "NW-06", "AS-7111"]
+    "cites": ["NW-63", "NW-06", "AS-7010"]
   },
   {
     "id": "AU-06.226",
@@ -378,10 +378,10 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Run of \"Implement\" for the issue #12 holds the branch of #12, and the check of the pull request of this branch fails. A person opens the page of the pull request. The line of \"Follow-up\" shows \"Waits in the queue: A different Run holds the branch\" and the name of the branch.",
+    "words": "A Run of \"Implement\" for the issue #12 holds the branch \"fix/parser\", and the check of the pull request of this branch fails. A person opens the page of the pull request. The line of \"Follow-up\" shows \"Waits in the queue: The branch fix/parser is in use by a different Run\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-63", "NW-06", "AS-7111"]
+    "cites": ["NW-63", "NW-06", "AS-7010"]
   }
 ]

@@ -37,8 +37,8 @@
     "ticket": 1538,
     "kind": "assumption",
     "system": "afk",
-    "words": "WR-Q11 gives four commands with no default key: one that opens and closes the Workflows, and one for each filter. It gives no id and no label. The commands are `workflows.toggle` (\"Workflows: Toggle\"), `threadFilter.chats` (\"Thread Filter: Chats\"), `threadFilter.runs` (\"Thread Filter: Runs\") and `threadFilter.needsYou` (\"Thread Filter: Needs You\"). A command of a filter does what a click on its chip does: it also turns off a filter that is on. While the Workflows are open, it closes them and turns the filter on. The other choice: one command that goes to the next filter.",
-    "reason": "The form of the id and of the label is that of the other App commands, for example `threadPanel.toggle` (\"Thread Panel: Toggle\").",
+    "words": "AS-3203 gives the four commands of WR-Q11, and the command of a filter does the click on its chip. While the Workflows are open, the sidebar has no chips (WR-A9), and no row says what the command of a filter does then. The command closes the Workflows and turns the filter on, also when this filter was on before the Workflows opened. The other choice: the command does nothing while the Workflows are open.",
+    "reason": "A person who gives the command wants to see this list. WR-73 closes the Workflows with one click also.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -57,19 +57,6 @@
     "state": "open"
   },
   {
-    "id": "AS-7120",
-    "ticket": 1538,
-    "kind": "assumption",
-    "system": "afk",
-    "words": "NW-03 sends a Work item to the person when the agent reported done and the condition is still true. WM-46 and WR-A1 make a Park only from an end of not done, failed or cancelled, and MA-323 shows \"Done\" for such a Run. The spec assumes that this Run is a Park: its row and its banner show \"Not done\", it is in \"Needs you\", and its cause names the condition, for example \"The check is still red\". The Run record keeps the end \"done\" and the result of the agent. The other choice: the Run shows \"Done\" in \"Finished\", and only the page of the Work item says that work is left.",
-    "reason": "NW-03 gives the item an owner, and the prototype shows this case as \"Not done\" with the cause \"The check is still red\".",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-needs-you-data.ts"
-    ],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-7121",
     "ticket": 1538,
     "kind": "assumption",
@@ -80,5 +67,16 @@
     "proof": "module-test",
     "state": "open",
     "cites": ["WR-16", "WR-26"]
+  },
+  {
+    "id": "AS-7122",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "NW-01 and NW-08 ask for the part of the Trigger that fails, WM-27 and MA-1132 give the text for two cases, and no row gives the others. The page of the Work item shows one of these texts after \"Does not match:\". For a label: \"the item does not have the label {label}\". For the rule of SP-08: \"{login} has no write access\", or \"{login} is not a person who can start a Run\" when the Trigger names people. For the Assignee allowlist: \"the assignee {login} is not on the Assignee allowlist\", or \"the item has no assignee\". For the three filters: \"{item} blocks the item\", \"the blocker {item} has no open pull request\" and \"the item has an open pull request\". For the three conditions of a pull request: \"no check failed\", \"the pull request has no conflict\" and \"the pull request is not behind a merged pull request\". For an event that did not occur: \"no new comment from a person\", with the name of the event. For a kind of item that no Trigger of the Workflow has: \"the Workflow does not start for {an issue}\". The other choice: the page shows the sentence of the Trigger, and does not say which part fails.",
+    "reason": "NW-22 asks for a value from a closed set with its data. The form is that of WM-27 and MA-1132: a short text with the name of the thing. The cases are the entries and the filters of WM-32, SP-08 and NW-50.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
   }
 ]

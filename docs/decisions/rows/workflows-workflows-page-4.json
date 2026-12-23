@@ -8,18 +8,18 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["HA-15", "AS-7103", "SP-HA-328"]
+    "cites": ["HA-15", "AS-3518", "SP-HA-328"]
   },
   {
     "id": "AU-06.116",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow that is on requires the MCP server \"linear\", and the server does not answer. A person clicks \"Needs you\". The group \"Problems\" has \"linear is not ready. 1 Workflow waits for it.\" and the button \"Open settings\".",
+    "words": "A Workflow that is on requires the MCP server \"linear\", and the server does not answer. A person clicks \"Needs you\". The group \"Problems\" has \"The MCP server linear is not ready. 1 Workflow waits for it.\" and the button \"Open settings\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["NW-07", "AS-7103"]
+    "cites": ["NW-07", "AS-7103", "AS-7010"]
   },
   {
     "id": "AU-06.117",
@@ -279,11 +279,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Run ended with the cause \"The check is still red\". A person opens its thread. The Run banner shows \"Not done\", \"The check is still red\" and \"Try again\".",
+    "words": "A Run ended with the cause \"the agent reported done, and the condition is still true\". A person opens its thread. The Run banner shows \"Not done\", \"the agent reported done, and the condition is still true\" and \"Try again\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["AS-7106", "AS-7104"]
+    "cites": ["AS-7106", "AS-7011", "AS-7023"]
   },
   {
     "id": "AU-06.141",
@@ -393,7 +393,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["WR-72", "WR-D6", "WR-5", "WR-77"]
+    "cites": ["WR-72", "WR-D6", "WR-5", "WR-77", "WE-D8"]
   },
   {
     "id": "AU-06.151",

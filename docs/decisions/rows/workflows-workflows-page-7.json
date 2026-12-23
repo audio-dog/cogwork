@@ -19,7 +19,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["WM-43", "NW-63", "NW-08"]
+    "cites": ["WM-43", "NW-63", "NW-08", "TO-41"]
   },
   {
     "id": "AU-06.230",
@@ -119,5 +119,181 @@
     "proof": "scenario",
     "feature": "AU-06",
     "cites": ["MA-517", "DL-06"]
+  },
+  {
+    "id": "AU-06.239",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The filter \"Runs\" is on, and a person chose \"Implement\" in the Workflow filter. A person looks at the icon button at the right end of the filter row. Its accessible name is \"Workflow: Implement\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["WR-21"]
+  },
+  {
+    "id": "AU-06.240",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The filter \"Runs\" is on. A person clicks \"Filter by Workflow\" and moves the pointer into the menu. While the menu is open, the icon button has the hover fill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["WR-22"]
+  },
+  {
+    "id": "AU-06.241",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The sidebar is 208 px wide, no filter is on, and nothing needs the person. A person looks at the button \"All\". It has no dot.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["WR-18"]
+  },
+  {
+    "id": "AU-06.242",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflows are open with \"Implement\". A person looks at the top bar of the main view. The breadcrumb is a navigation landmark with the accessible name \"Workflow breadcrumb\", and it holds a list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["WR-76"]
+  },
+  {
+    "id": "AU-06.243",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The filter \"Needs you\" is on, and its list has more rows than the sidebar can show. A person scrolls to the middle of the list. The list fades at its top edge and at its bottom edge.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["WR-3"]
+  },
+  {
+    "id": "AU-06.244",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflows are open, and the list of Workflows has more rows than the sidebar can show. A person scrolls to the middle of the list. The heading \"Workflows\" stays at its place, and the list fades at its top edge and at its bottom edge.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["WR-3"]
+  },
+  {
+    "id": "AU-06.245",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts on the label \"ready-for-agent\", and the issue #12 does not have the label. A person starts a Run of \"Implement\" for #12 with \"Run now\" and opens its thread. The Run banner shows \"Implement · #12\", and it shows no sentence of a Trigger.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-2920", "WR-61"]
+  },
+  {
+    "id": "AU-06.246",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No thread and no Run needs the person. The agent of a chat thread marked a command in the background with `needs-person` and ended its turn. A person looks at the filter \"Needs you\". It has the count \"1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-5310", "WR-14"]
+  },
+  {
+    "id": "AU-06.247",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Needs you\" has a Run of \"Implement\" that ended as failed. A person deletes the Workflow \"Implement\". \"Needs you\" has no row for the Run, and with the filter \"Runs\" on, its row is in \"Finished\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-7016", "AS-7107"]
+  },
+  {
+    "id": "AU-06.248",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person sent a message in the conversation beside the editor of \"Implement\", and did not click \"Open as a thread\". The person clicks \"Threads\" and then the filter \"Chats\". The list has no row for the conversation.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-7005"]
+  },
+  {
+    "id": "AU-06.249",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A chat thread \"Check the parser\" has a link to the issue #12. A person clicks \"Start over\" on the page of #12, and then \"Start over\" in the dialog. The tab \"Linked\" of \"Check the parser\" still shows #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-5114", "DL-06"]
+  },
+  {
+    "id": "AU-06.250",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person stopped a Run, and its issue still matches the Trigger. A person clicks \"Needs you\". The row shows \"Stopped\", and its second line starts with \"a person stopped it\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-7011", "AS-7106", "WR-50"]
+  },
+  {
+    "id": "AU-06.251",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "Two Runs of \"Follow-up\" ended, for the pull requests #12 and #14. In each one the agent reported done, and the check is still failed. A person clicks \"Needs you\". Below the heading \"The check is still red\", the second line of each row shows \"Follow-up\", its pull request, and \"the agent reported done, and the condition is still true\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-7106", "AS-7011"]
+  },
+  {
+    "id": "AU-06.252",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts on the label \"ready-for-agent\" with the filter \"Has no open pull request\". An issue has the label and an open pull request. A person opens the page of the issue. The line of \"Implement\" shows \"Does not match: the item has an open pull request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-7122", "NW-01", "NW-08"]
+  },
+  {
+    "id": "AU-06.253",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts on the label \"ready-for-agent\" with the filter \"Not blocked\". An issue has the label, and the open issue #9 blocks it. A person opens the page of the issue. The line of \"Implement\" shows \"Does not match: #9 blocks the item\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-7122", "NW-01", "NW-08"]
+  },
+  {
+    "id": "AU-06.254",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The one Trigger of the Workflow \"Follow-up\" is \"The checks of a pull request failed\". A person opens the page of an issue. The line of \"Follow-up\" shows \"Does not match: the Workflow does not start for an issue\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["AS-7122", "NW-08"]
   }
 ]
