@@ -1,0 +1,381 @@
+[
+  {
+    "id": "SH-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Search file contents in cogwork\" is open, and its field is empty. The person looks at the dialog. It shows \"Type to search across your project.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L271"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The word \"tokenizer\" is on two lines of `src/parser.ts` and on one line of `docs/guide.md` in the Project folder. A person types \"tokenizer\" in the dialog of the search in the files. The dialog shows \"3 results in 2 files\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L14",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L258"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The word \"tokenizer\" is on one line of one file in the Project folder. A person types \"tokenizer\" in the dialog of the search in the files. The dialog shows \"1 result in 1 file\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L258"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The word \"tokenizer\" is on two lines of `src/parser.ts`. A person types \"tokenizer\" in the dialog of the search in the files. The results have a heading with the icon of the file, \"parser.ts\", \"src\" and the count \"2\", and the two lines are below it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L276"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Line 14 of `src/parser.ts` is `const tokenizer = make();`. A person types \"tokenizer\" in the dialog of the search in the files. A row shows \"14\" and the text of the line, with \"tokenizer\" marked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L300",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L321"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of the search in the files shows a row for line 14 of `src/parser.ts`. The person clicks the row. The dialog closes, and the right panel shows `src/parser.ts` with line 14 in view.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L164"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of the search in the files has more than one result, and the first row is selected. The person presses Arrow Down. The second row is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L216"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of the search in the files has more than one result, and the first row is selected. The person presses Arrow Up. The last row is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L220"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The second row of the dialog of the search in the files is selected. The person presses Enter. The dialog closes, and the right panel shows the file of the second row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L224"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The first row of the dialog of the search in the files is selected. The person moves the pointer to the third row. The third row is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L311"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has one file with \"Parser\" and one with \"parser\", and the person typed \"parser\" in the dialog of the search in the files. The person clicks \"Match case\". The results have only the file with \"parser\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L186"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has one file with \"parse\" and one with \"parser\", and the person typed \"parse\" in the dialog of the search in the files. The person clicks \"Match whole word\". The results have only the file with \"parse\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L195"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has a file with \"token42\", and the person typed \"token[0-9]+\" in the dialog of the search in the files. The person clicks \"Use regular expression\". The results have the line with \"token42\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L203"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Use regular expression\" is on in the dialog of the search in the files. The person types \"token(\". The dialog shows \"Invalid regular expression\" in red.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L253"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No file of the Project folder has the text \"zzzz\". A person types \"zzzz\" in the dialog of the search in the files. The dialog shows \"No results found.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L270"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The word \"tokenizer\" is on 600 lines of the files of the Project folder. A person types \"tokenizer\" in the dialog of the search in the files. The dialog shows \"500+ results in\" and the count of the files.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L256",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/state/queries.ts#L55"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of the search in the files is open. The person pastes a text of 257 characters into its field. The dialog shows \"Search is limited to 256 characters.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/state/queries.ts#L548"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of the search in the files is open. The person looks at its footer. The footer shows \"Navigate\", \"Open file\" and \"Back\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L87"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of the search in the files is open. The person presses Escape. The command palette shows in place of the dialog.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/shortcuts/commandPaletteCommands.ts#L66"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": []
+  },
+  {
+    "id": "SH-03.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A new thread with \"No project\" is open, and it has no message. A person presses `Mod+Shift+F`. The dialog \"Search project contents\" shows \"Open a project to search its files.\", and its field with the placeholder \"Search project contents…\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L81"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["AS-6305"]
+  },
+  {
+    "id": "SH-03.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread works in a worktree folder, and only a file of that folder has the word \"tokenizer\". A person types \"tokenizer\" in the dialog of the search in the files. The results have the file of the worktree folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useActiveProjectTarget.ts#L26"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["GC-01"]
+  },
+  {
+    "id": "SH-03.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread works in a Scratch folder, and a file of that folder has the word \"tokenizer\". A person presses `Mod+Shift+F` and types \"tokenizer\" in the field with the placeholder \"Search in this folder\". The results have the file of the Scratch folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["AS-6305", "GC-01"]
+  },
+  {
+    "id": "SH-03.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder holds the Repositories \"web\" and \"api\", and one file of each has the word \"tokenizer\". A person types \"tokenizer\" in the dialog of the search in the files. The results have the two files, each with its path from the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["AS-6306"]
+  },
+  {
+    "id": "SH-03.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository \"vendor\" in the Project folder is ignored, and one of its files has the word \"tokenizer\". A person types \"tokenizer\" in the dialog of the search in the files. The results have the file of \"vendor\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["AS-6306", "PM-20"]
+  },
+  {
+    "id": "SH-03.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Navigation\" has the row \"Project Search: Toggle\" with the key caps of `Mod+Shift+F`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["KB-6", "SP-KB-224"]
+  },
+  {
+    "id": "SH-03.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A file that `.gitignore` of the Repository ignores has the word \"tokenizer\", and no other file has it. A person types \"tokenizer\" in the dialog of the search in the files. The dialog shows \"No results found.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["AS-6306"]
+  },
+  {
+    "id": "SH-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread works, and the agent read three files, searched the files, and then wrote a text. The person looks at the timeline. One line shows \"Read 3 files and searched files\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-210", "AS-6302"]
+  },
+  {
+    "id": "SH-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread works, and the agent ran two commands, changed one file, read one file, searched the web one time, and then wrote a text. The person looks at the timeline. One line shows \"Ran 2 commands, changed 1 file, and performed 2 other actions\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-210", "AS-6302"]
+  },
+  {
+    "id": "SH-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the closed group \"Read 3 files and searched files\". The person clicks it. The list \"Tool calls\" opens below it with four rows, one for each call.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "SH-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Tool calls\" of a group is open. The person clicks the line of the group. The list closes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-210"]
+  }
+]

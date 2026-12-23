@@ -1,0 +1,430 @@
+[
+  {
+    "id": "SH-01.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The word \"parser\" is in a message of 15 threads and in no title. A person types \"parser\" in the command palette. The group \"In messages\" has 10 threads.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/paletteSearch.ts#L1653"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar has the thread \"Repair the login test\". A person types \">login\" in the command palette. The palette does not show the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L636"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command palette shows the result \"Repair the login test\", and a different thread is open. The person drags the result to the composer and drops it. The palette is closed, and the composer has a thread chip \"Repair the login test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.drag.ts#L11"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person presses `Mod+F`. The bar \"Find in thread\" shows at the top right of the chat column, and the keyboard focus is in its field \"Find in thread\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["KB-12", "LP-226"]
+  },
+  {
+    "id": "SH-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person clicks the title in the breadcrumb and then \"Find in thread\". The bar \"Find in thread\" shows at the top right of the chat column.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-292", "LP-226"]
+  },
+  {
+    "id": "SH-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the terminal of the open thread. The person presses `Mod+F`. The bar \"Find in thread\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["KB-12"]
+  },
+  {
+    "id": "SH-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The word \"tokenizer\" is three times in the messages of the open thread. A person types \"tokenizer\" in the bar \"Find in thread\". The bar shows \"1/3\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The word \"tokenizer\" is one time in a message of the person and one time in a reply of the agent. The person types \"tokenizer\" in the bar \"Find in thread\". The bar shows \"1/2\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A plan card of the open thread has the word \"tokenizer\", and no message has it. A person types \"tokenizer\" in the bar \"Find in thread\". The bar shows \"1/1\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message of the open thread has the word \"Tokenizer\". A person types \"tokenizer\" in the bar \"Find in thread\". The bar shows \"1/1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread does not have the text \"zzzz\". A person types \"zzzz\" in the bar \"Find in thread\". The bar shows \"0/0\" in red.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" shows \"0/0\". The person looks at the buttons of the bar. \"Previous match\" and \"Next match\" are disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" shows \"1/3\", and the second match is outside the visible part of the timeline. The person clicks \"Next match\". The bar shows \"2/3\", and the second match is in the visible part of the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" shows \"2/3\". The person clicks \"Previous match\". The bar shows \"1/3\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" shows \"1/3\", and the keyboard focus is in its field. The person presses Enter. The bar shows \"2/3\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" shows \"2/3\", and the keyboard focus is in its field. The person presses Shift+Enter. The bar shows \"1/3\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" shows \"3/3\", and the keyboard focus is in its field. The person presses Enter. The bar shows \"1/3\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" shows \"1/3\", and the keyboard focus is in its field. The person presses Shift+Enter. The bar shows \"3/3\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" is open. The person clicks \"Close find\". The bar and the marks of the matches do not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" is open, and the keyboard focus is in its field. The person presses Escape. The bar and the marks of the matches do not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The word \"tokenizer\" is three times in the visible part of the timeline. A person types \"tokenizer\" in the bar \"Find in thread\". Each of the three words has a mark, and the mark of the first one has a different colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The work of a completed turn is closed below \"Worked for 2m 10s\" and has a text of the agent with the word \"tokenizer\". No other text of the thread has the word. A person types \"tokenizer\" in the bar \"Find in thread\". The bar shows \"1/1\", the fold opens, and the word is in the visible part of the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226", "LP-217"]
+  },
+  {
+    "id": "SH-02.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The word \"tokenizer\" is one time in the closed work of a completed turn and one time in its final reply. A person types \"tokenizer\" in the bar \"Find in thread\". The bar shows \"2/2\", and the fold stays closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226", "LP-217"]
+  },
+  {
+    "id": "SH-02.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" shows \"2/2\", and the first match is in the closed work of a completed turn. The person clicks \"Previous match\". The bar shows \"1/2\", and the fold opens at the match.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226", "LP-217"]
+  },
+  {
+    "id": "SH-02.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The work of a completed turn is closed and has the command `pnpm lint`. No other text of the thread has \"pnpm lint\". A person types \"pnpm lint\" in the bar \"Find in thread\". The bar shows \"1/1\", and the fold opens at the command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226", "LP-217"]
+  },
+  {
+    "id": "SH-02.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" of the thread A is open with the text \"tokenizer\". The person opens the thread B. The chat column shows no bar \"Find in thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person typed \"tokenizer\" in the bar \"Find in thread\" of the thread A and then opened the thread B. The person opens A again. The bar \"Find in thread\" shows with \"tokenizer\" in its field.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" is open with the text \"tokenizer\", and the keyboard focus is in the composer. The person presses `Mod+F`. The keyboard focus is in the field of the bar, and the text \"tokenizer\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["KB-12", "LP-226"]
+  },
+  {
+    "id": "SH-02.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread works, and the bar \"Find in thread\" shows \"1/1\" for \"tokenizer\". The agent writes one more text with the word \"tokenizer\". The bar shows \"1/2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-02.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has six turns and shows its last 4 turns, and only the first turn has the word \"tokenizer\". A person types \"tokenizer\" in the bar \"Find in thread\". The bar shows \"1/1\", and the timeline shows the first turn with the word in its visible part.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["SS-34", "LP-205", "LP-226"]
+  },
+  {
+    "id": "SH-02.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread, and only a message of the first thread before the fork point has the word \"tokenizer\". The person types \"tokenizer\" in the bar \"Find in thread\" of the fork. The bar shows \"1/1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["SS-34", "PH-A3"]
+  },
+  {
+    "id": "SH-02.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread, and only a message of the first thread after the fork point has the word \"tokenizer\". The person types \"tokenizer\" in the bar \"Find in thread\" of the fork. The bar shows \"0/0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["SS-34", "PH-A3"]
+  },
+  {
+    "id": "SH-02.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person scrolled up, and \"Scroll to end\" shows above the composer. The person presses `Mod+F`. \"Scroll to end\" does not show while the bar \"Find in thread\" is open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["LP-203"]
+  },
+  {
+    "id": "SH-02.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Threads\" has the row \"Chat: Find\" with the key caps of `Mod+F`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-02",
+    "cites": ["KB-12", "SP-KB-224"]
+  },
+  {
+    "id": "SH-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of the Project \"cogwork\" is open. A person presses `Mod+Shift+F`. The dialog \"Search file contents in cogwork\" opens, and the keyboard focus is in its field with the placeholder \"Search in cogwork\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L14",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/search/ProjectContentSearchDialog.tsx#L178"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["KB-6"]
+  },
+  {
+    "id": "SH-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Search file contents in cogwork\" is open. The person presses `Mod+Shift+F`. The dialog closes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/shortcuts/commandPaletteCommands.ts#L117"
+    ],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["KB-6"]
+  },
+  {
+    "id": "SH-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the terminal of the open thread. The person presses `Mod+Shift+F`. The dialog of the search in the files does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["KB-6"]
+  }
+]

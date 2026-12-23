@@ -1,0 +1,413 @@
+[
+  {
+    "id": "SH-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 900 px high, and a group has 40 calls. The person clicks the group. The list \"Tool calls\" is at most 18rem high, and it scrolls.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "SH-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread works, and between two texts the agent read only the file `src/app.ts`. The person looks at the timeline. It shows the row \"Read src/app.ts\" and no group.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "SH-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent runs the command `pnpm test`, and the command has not ended. The person looks at the timeline. The row of the call shows \"Running pnpm\" with a shimmer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "SH-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last call of a group is a command that failed. The person looks at the line of the group. Its accessible name ends with \", tool call failed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "SH-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline has the row of the command `pnpm test` that ended with the output \"12 passed\". The person clicks the row. It opens and shows \"$\", the command with syntax colours, and \"12 passed\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-211"]
+  },
+  {
+    "id": "SH-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command ended with an output of 100 lines. The person opens the row of the command. The part with the output is at most 320 px high, and it scrolls.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-211"]
+  },
+  {
+    "id": "SH-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command ended with no output. The person opens the row of the command. It shows \"No output.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-211"]
+  },
+  {
+    "id": "SH-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of a Codex thread ended with the exit code 1. The person opens the row of the command. It shows \"exit 1\" in red below the output.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-211", "MA-411"]
+  },
+  {
+    "id": "SH-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of a Codex thread ended with the exit code 0. The person opens the row of the command. It shows the output and no text \"exit\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-211"]
+  },
+  {
+    "id": "SH-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of a Claude Code thread failed, and no text of the Harness has its exit code. The person opens the row of the command. The row has the mark of a failed call and the output, and no text \"exit\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["MA-411"]
+  },
+  {
+    "id": "SH-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of a Codex thread runs, and the Harness sent the output \"test 1 passed\". The person opens the row of the command. The row shows \"test 1 passed\" before the command ends.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["SS-21"]
+  },
+  {
+    "id": "SH-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a command that runs is open and shows \"test 1 passed\". The Harness sends the output \"test 2 passed\". The row shows \"test 1 passed\" and \"test 2 passed\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["SS-21"]
+  },
+  {
+    "id": "SH-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of a Claude Code thread runs, and the private output file of the CLI is not there. The person opens the row of the command. The row shows the command and no output.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["MA-Q5"]
+  },
+  {
+    "id": "SH-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a command of a Claude Code thread is open with no output, because the private output file of the CLI is not there. The command ends with the output \"12 passed\". The row shows \"12 passed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["MA-Q5"]
+  },
+  {
+    "id": "SH-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command runs, and its open row shows the live output \"test 1 passed\". The person starts the app again on the same Data folder and opens the row. The row does not show \"test 1 passed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["SS-A4"]
+  },
+  {
+    "id": "SH-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command ended with an output of 300 KiB that starts with \"first line\" and ends with \"last line\". The person opens the row of the command. The output ends with \"last line\", and it does not have \"first line\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["SS-21", "SS-A3"]
+  },
+  {
+    "id": "SH-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last command of a thread ended 90 days ago with the output \"12 passed\". The person opens the thread, opens the work of the turn, and opens the row of the command. The row shows \"12 passed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["SS-06"]
+  },
+  {
+    "id": "SH-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the tool `search_notes` of an MCP server of the person with the argument `query: \"roadmap\"`. The timeline shows a row for the call.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["MA-429"]
+  },
+  {
+    "id": "SH-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline has the row of a call of the tool `search_notes` of an MCP server that ended. The person opens the row. It shows the name of the tool, the argument `query` with \"roadmap\", the state and the result.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["MA-429"]
+  },
+  {
+    "id": "SH-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline has the row of a command that started at 16:30. The person moves the pointer to the row. The row shows the time of 16:30.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["MA-621"]
+  },
+  {
+    "id": "SH-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Chat of Settings. The section \"Activity\" has the row \"Tool calls in chat\" with the description \"Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.\", and its select shows \"Show all\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-12", "SP-CH-13"]
+  },
+  {
+    "id": "SH-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Chat of Settings is open. The person clicks the select of \"Tool calls in chat\". The list has \"Show all\", \"Hide successful\", \"Hide all\" and \"Zen\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "LP-224"]
+  },
+  {
+    "id": "SH-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Show all\", and the thread works. The agent ran one command with success and then wrote a text. The timeline shows the row of the command.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["LP-224", "SP-CH-14"]
+  },
+  {
+    "id": "SH-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide successful\", and the thread works. The agent ran one command with success and then wrote a text. The timeline does not show the row of the command.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["LP-224", "SP-CH-14"]
+  },
+  {
+    "id": "SH-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide successful\", and the thread works. A command of the agent failed, and then the agent wrote a text. The timeline shows the row of the command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "LP-224"]
+  },
+  {
+    "id": "SH-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide successful\". The agent runs a command, and the command has not ended. The timeline shows the row of the command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["LP-224"]
+  },
+  {
+    "id": "SH-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide successful\", and the thread works. Between two texts, the agent ran two commands with success and one command that failed. The timeline shows only the row of the command that failed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "LP-224"]
+  },
+  {
+    "id": "SH-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide all\", and the thread works. The agent read a file, a command of the agent failed, and then the agent wrote a text. The timeline shows no row and no group for the two calls.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["LP-224", "SP-CH-13"]
+  },
+  {
+    "id": "SH-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide all\", and the thread works. The Harness gave a reasoning text, and then the agent wrote a text. The timeline shows the row of the reasoning.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["LP-224", "LP-209"]
+  },
+  {
+    "id": "SH-05.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\", and the thread works. The agent ran a command and then wrote a text. The timeline shows no row and no group for the command.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["LP-224"]
+  },
+  {
+    "id": "SH-05.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\", and the thread works. The Harness gave a reasoning text, and then the agent wrote a text. The timeline shows no row for the reasoning.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "LP-209"]
+  },
+  {
+    "id": "SH-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\". The agent writes \"The parser is ready. Now I run the tests.\", and the turn has not ended. The reply does not show in the timeline, and one preview line \"The parser is ready.\" shows above \"Working for\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["LP-224", "LP-208"]
+  },
+  {
+    "id": "SH-05.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\". The turn runs, and the agent gave no text. The preview line above \"Working for\" shows \"Thinking\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["LP-224", "LP-208"]
+  },
+  {
+    "id": "SH-05.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\", and the preview line shows the first line of the reply. The turn ends. The timeline shows the full final reply, and the preview line and \"Working for\" do not show.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["LP-224", "SP-CH-13"]
+  },
+  {
+    "id": "SH-05.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\". A turn with a command, a first text and a final reply ended. The timeline shows the message of the person and the final reply, and no first text and no line \"Worked for\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["LP-224", "LP-217", "SP-CH-13"]
+  }
+]
