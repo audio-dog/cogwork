@@ -1,0 +1,51 @@
+docs/decisions/areas/chat-threads-lifecycle-2.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 1-30
+docs/decisions/rows/chat-threads-lifecycle-5.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 44,55,66
+docs/decisions/rows/chat-threads-lifecycle-4.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 101,105,112,116
+docs/decisions/rows/chat-threads-lifecycle-1.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 386,390
+docs/decisions/rows/chat-threads-lifecycle-9.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 79,83
+docs/decisions/rows/chat-threads-lifecycle-10.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 147
+docs/decisions/rows/chat-threads-lifecycle-11.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 161,165,297
+docs/decisions/audits/chat-threads-lifecycle-3-2.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 14-18,24-28,34-38,44-48,54-58,64-68,84-88,94-98,104-108,124-128,134-138,144-148,164-168,174-178,184-188,194-198,204-208,214-218
+docs/decisions/rows/chat-threads-lifecycle-8.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 264
+docs/decisions/rows/1523-features-threads-list-4.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 41-42
+docs/decisions/rows/chat-threads-lifecycle-12.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 88,188-451
+docs/decisions/audits/chat-threads-lifecycle-3.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 14-18,24-28,44-48,54-58,74-78,84-88,94-98,114-118,124-128,134-138,163-167,173-177,183-187
+docs/decisions/areas/chat-threads-lifecycle.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 360
+docs/decisions/rows/1523-features-threads-list-2.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 245-246,398-399
+docs/decisions/rows/chat-threads-lifecycle-assumptions-1.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 214-236
+docs/decisions/rows/chat-threads-lifecycle-6.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 319,348,352
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_13fb7fc73fc060 467-469,536-537,595-597
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f234eae6e83f81d350044d40a14eca048330723b",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
