@@ -37,11 +37,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person rewound a thread on Cursor to its second sent message, and sends a new message. The timeline shows the line \"Recovered context\" at the start of the new turn.",
+    "words": "A person rewound a thread on Cursor, whose adapter declares no native rewind, to its second sent message, and sends a new message. The timeline shows the line \"Recovered context\" at the start of the new turn.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-09",
-    "cites": ["PH-A2", "PH-61", "PH-82"]
+    "cites": ["PH-A2", "PH-61", "PH-82", "HC-17", "TS-05"]
   },
   {
     "id": "DI-09.37",
