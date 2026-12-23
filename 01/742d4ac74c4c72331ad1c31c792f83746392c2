@@ -1,0 +1,37 @@
+docs/decisions/areas/chat-mcp-settings-agent.json
+  s_c8d82926218d7d::t_e5998d35a846ce 38-393
+docs/decisions/rows/1523-features-tools-skills-secrets-1.json
+  s_c8d82926218d7d::t_d18ad8393b96b6 103,105-112,114-311,335-377,400-411,425-448,465-503
+docs/decisions/rows/chat-mcp-settings-agent-1.json
+  s_c8d82926218d7d::t_68bf7bead94b31 1-400
+docs/decisions/rows/chat-mcp-settings-agent-2.json
+  s_c8d82926218d7d::t_8a094c0013c680 1-400
+docs/decisions/rows/chat-mcp-settings-agent-3.json
+  s_c8d82926218d7d::t_27f1d6aa69b71d 1-387
+docs/decisions/rows/chat-mcp-settings-agent-4.json
+  s_c8d82926218d7d::t_bb305bc5f31704 1-415
+docs/decisions/rows/chat-mcp-settings-agent-5.json
+  s_c8d82926218d7d::t_feb2fcfaa6e978 1-366
+docs/decisions/rows/chat-mcp-settings-agent-6.json
+  s_c8d82926218d7d::t_2ea42b27fa6651 1-123
+docs/decisions/rows/chat-mcp-settings-agent-assumptions-1.json
+  s_c8d82926218d7d::t_4ac9123040f1ae 1-162
+docs/spec/chat/mcp-settings-agent.md
+  s_c8d82926218d7d::t_b372147b66b460 1-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "01742d4ac74c4c72331ad1c31c792f83746392c2",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
