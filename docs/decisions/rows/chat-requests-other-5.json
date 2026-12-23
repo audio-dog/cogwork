@@ -1,0 +1,130 @@
+[
+  {
+    "id": "AQ-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval waits in a thread, and the Harness process of the thread ends by a signal. The row of the approval in the work log shows \"Provider process is gone. Interrupt or restart the run to respond.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["LP-258", "HI-47", "PO-40"]
+  },
+  {
+    "id": "AQ-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval waits in a thread, and the Harness process of the thread ends by a signal. The row of the approval has no \"Waiting for approval\", no \"Decline\", no \"Approve\" and no \"More approval options\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["LP-258", "HI-47"]
+  },
+  {
+    "id": "AQ-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval waits in a thread, and the Harness process of the thread ends by a signal. The card of the thread in the open list of the sidebar shows \"Failed\", and not \"Approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["PO-41", "LP-63", "AS-6207"]
+  },
+  {
+    "id": "AQ-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval waits in a thread, and the Harness process of the thread ends by a signal. The composer shows the placeholder \"Ask anything. @ files, $ skills, / commands\", and not the text for a decline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["AS-6207", "LP-287", "LP-259"]
+  },
+  {
+    "id": "AQ-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of an approval shows \"Provider process is gone. Interrupt or restart the run to respond.\" A person sends the message \"Try again\". A new turn starts, and the row of the approval keeps its text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["AS-6207", "HI-47"]
+  },
+  {
+    "id": "AQ-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent question with the options \"Yes\" and \"No\" waits in a thread, and the Harness process of the thread ends by a signal. The drawer above the composer still shows the question with \"Yes\" and \"No\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["HI-47", "LP-261"]
+  },
+  {
+    "id": "AQ-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent question with the options \"Yes\" and \"No\" waits in a thread, and the Harness process of the thread ends by a signal. A person selects \"Yes\" and clicks \"Submit answers\". A new turn starts, and the fake Harness gets the answer \"Yes\" as its message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["HI-47", "HI-46", "LP-261"]
+  },
+  {
+    "id": "AQ-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval waits in a thread, and a person quits the app and starts it again. The row of that approval in the work log shows \"Provider process is gone. Interrupt or restart the run to respond.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["SP-12", "PO-42", "HI-47", "AS-6207"]
+  },
+  {
+    "id": "AQ-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval waits in a thread, a person quits the app and starts it again, and the agent asks for the same approval again. The work log shows a second row with \"Waiting for approval\" and \"Approve\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["SP-12"]
+  },
+  {
+    "id": "AQ-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card \"Approval needed from Check the tests\" of a Subagent waits above the composer, and the Harness process ends by a signal. The card shows \"Provider process is gone. Interrupt or restart the child thread to respond.\", and \"Decline\", \"Approve\" and \"More approval options\" are disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChildThreadApprovals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["LP-260"]
+  },
+  {
+    "id": "AQ-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval waits in a thread, and no person acts. The clock moves 10 minutes forward. The row still shows \"Waiting for approval\" and \"Approve\", and not the text for a process that is gone.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["PO-31"]
+  }
+]

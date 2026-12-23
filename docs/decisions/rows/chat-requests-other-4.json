@@ -1,0 +1,101 @@
+[
+  {
+    "id": "AQ-11.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "In a Claude Code thread in \"Full access\", the agent runs a command that an ask rule in the Claude settings of the person matches. The row of the approval in the work log shows the link \"Why am I being asked this?\" beside its buttons.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-11",
+    "cites": ["LP-256", "MA-1007", "AS-6206"]
+  },
+  {
+    "id": "AQ-11.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "In a Claude Code thread in \"Full access\", the agent runs a command that an ask rule in the Claude settings of the person matches. The row of the approval in the work log shows \"Waiting for approval\", \"Decline\", \"Approve\" and \"More approval options\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-11",
+    "cites": ["MA-1007", "LP-255"]
+  },
+  {
+    "id": "AQ-11.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A \"Command approval\" with \"Why am I being asked this?\" waits in a Claude Code thread in \"Full access\". Its cause is an ask rule, and a person clicks \"Why am I being asked this?\". A popover opens with the text \"Full access skips approvals, but an ask rule in the agent's own settings matches this action, so it still asks. Remove or narrow that rule to stop these prompts.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadRequests.ts#L314"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-11",
+    "cites": ["LP-256", "AS-6206"]
+  },
+  {
+    "id": "AQ-11.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A \"Command approval\" with \"Why am I being asked this?\" waits in a Claude Code thread in \"Full access\". Its cause is a safety check of Claude Code, and a person clicks \"Why am I being asked this?\". A popover opens with the text \"Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Cogwork can't turn these off, so check the request and approve it if it's what you expect.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadRequests.ts#L314"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-11",
+    "cites": ["LP-256", "AS-6206"]
+  },
+  {
+    "id": "AQ-11.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A \"Command approval\" with \"Why am I being asked this?\" waits in a Claude Code thread in \"Full access\". A person moves the pointer to \"Why am I being asked this?\" and does not click. The popover with the cause opens.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-11",
+    "cites": ["LP-256"]
+  },
+  {
+    "id": "AQ-11.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Claude Code thread in \"Supervised\" asks for the approval of a command. The row of the approval in the work log has no \"Why am I being asked this?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-11",
+    "cites": ["AS-6206"]
+  },
+  {
+    "id": "AQ-11.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent of a Claude Code thread in \"Full access\" asks for an approval because of an ask rule. The card \"Approval needed from Check the tests\" above the composer shows the text of the cause below the command, with no link \"Why am I being asked this?\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChildThreadApprovals.tsx#L54"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-11",
+    "cites": ["LP-260", "AS-6206"]
+  },
+  {
+    "id": "AQ-11.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex asks for the approval of a command in a thread in \"Full access\". The work log shows no approval that waits, and the fake Harness gets the answer that accepts the command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-11",
+    "cites": ["MA-1007"]
+  }
+]
