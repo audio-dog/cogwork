@@ -41,7 +41,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-10",
-    "cites": ["SP-FR-197", "SP-FR-202"]
+    "cites": ["SP-FR-197", "SP-FR-202", "SP-FR-206", "SET-14"]
   },
   {
     "id": "PJ-10.39",
@@ -195,7 +195,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-10",
-    "cites": ["SP-FR-136", "SP-FR-139", "SP-FR-171", "SP-Q14"]
+    "cites": ["SP-FR-136", "SP-FR-139", "SP-FR-171", "SP-Q14", "SP-FR-144"]
   },
   {
     "id": "PJ-10.53",

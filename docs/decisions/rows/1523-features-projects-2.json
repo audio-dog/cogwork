@@ -24,7 +24,9 @@
       "apps/web/src/components/settings/ProjectDefaultsSettings.tsx",
       "apps/web/src/components/settings/ProjectSettingsPanel.tsx",
       "packages/shared/src/projectSettings.ts",
-      "packages/contracts/src/settings.ts"
+      "packages/contracts/src/settings.ts",
+      "apps/web/src/components/settings/useScopedSettings.ts",
+      "apps/web/src/components/settings/ProjectsSettings.tsx"
     ],
     "bears": [
       "SET-02",
@@ -162,7 +164,39 @@
       "SP-PR-188",
       "SP-FR-213",
       "SP-PR-189",
-      "SP-PR-271"
+      "SP-PR-271",
+      "MA-305",
+      "LP-26",
+      "SP-FR-206",
+      "SET-14",
+      "SP-FR-144",
+      "SP-PR-3",
+      "SP-FR-212",
+      "AS-3230",
+      "SP-FR-65",
+      "RD-2115",
+      "MA-328",
+      "RD-727",
+      "RD-728",
+      "RD-729",
+      "RD-730",
+      "RD-732",
+      "RD-852",
+      "RD-914",
+      "RD-920",
+      "RD-406",
+      "RD-410",
+      "SP-Q15",
+      "SP-HA-3",
+      "SP-MP-52",
+      "PM-37",
+      "PF-04",
+      "SP-PR-7",
+      "AS-3707",
+      "AS-3216",
+      "SP-D2",
+      "SP-KB-6",
+      "SP-KB-300"
     ]
   },
   {
@@ -210,7 +244,15 @@
       "SP-HA-215",
       "SP-HA-322",
       "SP-HA-323",
-      "SP-HA-253"
+      "SP-HA-253",
+      "AS-3902",
+      "SP-FR-134",
+      "SP-FR-132",
+      "SP-FR-146",
+      "SP-FR-133",
+      "SP-HA-39",
+      "SP-MP-32",
+      "AS-3818"
     ]
   },
   {
@@ -250,7 +292,8 @@
       "SP-AB-28",
       "SP-AB-13",
       "AS-3813",
-      "SP-PR-205"
+      "SP-PR-205",
+      "SP-PR-7"
     ]
   },
   {
@@ -302,7 +345,6 @@
       "LO-34",
       "LO-35",
       "SP-PR-241",
-      "SP-AR-36",
       "RD-550",
       "AS-3812",
       "SP-PR-258",
@@ -318,7 +360,10 @@
       "AS-3805",
       "AS-3806",
       "SP-PR-273",
-      "SP-PR-7"
+      "SP-PR-7",
+      "AS-7304",
+      "SP-PR-2",
+      "AS-3707"
     ]
   },
   {
@@ -358,7 +403,12 @@
       "SP-PR-259",
       "SP-PR-273",
       "SP-FR-208",
-      "SP-PR-7"
+      "SP-PR-7",
+      "SP-AR-31",
+      "AS-7304",
+      "RD-540",
+      "AS-3707",
+      "AS-7015"
     ]
   },
   {
@@ -397,9 +447,20 @@
       "apps/web/src/hooks/useSidebarProjectGroups.ts",
       "apps/web/src/components/Sidebar.logic.ts",
       "apps/web/src/components/CommandPaletteLookups.ts",
-      "apps/web/src/uiStateStore.ts"
+      "apps/web/src/uiStateStore.ts",
+      "packages/client-runtime/src/state/threadSort.ts"
     ],
-    "bears": ["SP-GE-17", "SP-GE-18", "LP-26", "LO-15", "SP-GE-35", "SP-GE-38", "AS-416", "SP-PR-200"]
+    "bears": [
+      "SP-GE-17",
+      "SP-GE-18",
+      "LP-26",
+      "LO-15",
+      "SP-GE-35",
+      "SP-GE-38",
+      "AS-416",
+      "SP-PR-200",
+      "AS-418"
+    ]
   },
   {
     "id": "PJ-17",
@@ -509,7 +570,20 @@
       "AS-3810",
       "HA-32",
       "SP-TH-85",
-      "AS-3815"
+      "AS-3815",
+      "AS-6803",
+      "SP-FR-109",
+      "AS-3902",
+      "SP-MP-32",
+      "PO-04",
+      "PO-22",
+      "SP-MP-29",
+      "SP-MP-48",
+      "SP-HA-254",
+      "SP-HA-320",
+      "SP-D6",
+      "MA-227",
+      "MA-313"
     ]
   },
   {
@@ -547,7 +621,10 @@
       "SP-TH-80",
       "SP-TH-3",
       "SP-TH-6",
-      "SP-TH-4"
+      "SP-TH-4",
+      "SP-FR-109",
+      "AS-3816",
+      "AS-3817"
     ]
   },
   {

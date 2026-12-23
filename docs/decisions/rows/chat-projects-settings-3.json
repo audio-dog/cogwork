@@ -48,7 +48,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Settings file of \"docs-site\" in the Data folder does not parse. A person selects \"docs-site\" on the page Projects. The model button and the select \"Default workspace\" do not react, and the field \"Project name\" and the button \"Remove project\" react.",
+    "words": "The Settings file of \"docs-site\" in the Data folder does not parse, and the machine value of \"Model\" is \"Opus 5\". A person selects \"docs-site\" on the page Projects. The model button, the effort button and the select \"Default workspace\" do not react, and the field \"Project name\" and the button \"Remove project\" react.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-10",
@@ -63,7 +63,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-10",
-    "cites": ["SP-PR-1", "SP-PR-5", "SP-PR-228"]
+    "cites": ["SP-PR-1", "SP-PR-5", "SP-PR-228", "SP-PR-3"]
   },
   {
     "id": "PJ-10.74",
@@ -129,7 +129,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-10",
-    "cites": ["SP-PR-185", "SP-PR-223", "SP-PR-186"]
+    "cites": ["SP-PR-185", "SP-PR-223"]
   },
   {
     "id": "PJ-10.80",
@@ -140,7 +140,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-10",
-    "cites": ["SP-PR-188", "SP-PR-223", "SP-PR-186"]
+    "cites": ["SP-PR-188", "SP-PR-223"]
   },
   {
     "id": "PJ-10.81",
@@ -246,11 +246,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Enable Codex\" is off for \"docs-site\" only. A person opens the home screen with \"docs-site\" and opens the model picker. The person cannot select a model of Codex.",
+    "words": "\"Enable Codex\" is off for \"docs-site\" only. A person opens the home screen with \"docs-site\" and opens the model picker. The rail has no button \"Codex\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-11",
-    "cites": ["SP-HA-324"]
+    "cites": ["SP-HA-324", "AS-3902", "SP-MP-32"]
   },
   {
     "id": "PJ-11.7",
@@ -360,6 +360,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-11",
-    "cites": ["SP-HA-277", "SP-Q402", "SP-HA-35"]
+    "cites": ["SP-HA-277", "SP-Q402", "SP-HA-35", "SP-FR-134"]
   }
 ]

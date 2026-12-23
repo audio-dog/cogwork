@@ -70,7 +70,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person added \"alpha\" and then \"beta\", and the two Projects have no thread. The person selects \"Created at\" in the row \"Project order\" and clicks \"Back to app\". The Projects menu of the sidebar shows \"beta\" before \"alpha\".",
+    "words": "A person started a thread in \"alpha\", then a thread in \"beta\", and then sent a message in the thread of \"alpha\". \"Project order\" is \"Last user message\", and the Projects menu of the sidebar shows \"alpha\" before \"beta\". The person selects \"Created at\" in the row \"Project order\" and clicks \"Back to app\". The menu shows \"beta\" before \"alpha\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-16",
@@ -92,7 +92,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Project order\" is \"Last user message\", and the last message of a person is in a thread of \"docs-site\". A person opens the command palette and looks at its Projects. \"docs-site\" is before \"cogwork\".",
+    "words": "\"Project order\" is \"Last user message\", and the last message of a person is in a thread of \"docs-site\". A person opens the command palette and clicks \"New thread in...\". \"docs-site\" is above \"cogwork\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-16",
@@ -103,7 +103,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Project order\" is \"Manual\", and a person moved \"docs-site\" above \"cogwork\" in the Projects menu of the sidebar. The person opens the command palette and looks at its Projects. \"docs-site\" is before \"cogwork\".",
+    "words": "\"Project order\" is \"Manual\", and a person moved \"docs-site\" above \"cogwork\" in the Projects menu of the sidebar. The person opens the command palette and clicks \"New thread in...\". \"docs-site\" is above \"cogwork\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-16",
@@ -217,18 +217,18 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-17",
-    "cites": ["SP-TH-27", "SP-MP-23", "SP-MP-24", "SP-TH-120"]
+    "cites": ["SP-TH-27", "SP-MP-23", "SP-MP-24", "SP-TH-120", "SP-MP-48"]
   },
   {
     "id": "PJ-17.5",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selects \"GPT-5.6\" in the picker of the row \"Fallback model\". The file `settings.jsonc` has the key `threads.fallbackModel`, and the row shows its reset button.",
+    "words": "A person selects \"GPT-5.6\" in the picker of the row \"Fallback model\". The file `settings.jsonc` has the key `threads.fallbackModel`, and the row shows its reset button \"Reset Fallback model to default\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-17",
-    "cites": ["SP-MP-52", "SP-TH-26"]
+    "cites": ["SP-MP-52", "SP-TH-26", "SP-FR-109"]
   },
   {
     "id": "PJ-17.6",
@@ -257,11 +257,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The machine file has only the effort of the fallback model and no fallback model. A person opens the page Threads. The row \"Fallback model\" shows \"None\" and its reset button.",
+    "words": "The machine file has only the effort of the fallback model and no fallback model. A person opens the page Threads. The row \"Fallback model\" shows \"None\" and its reset button \"Reset Fallback model to default\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-17",
-    "cites": ["SP-TH-101", "AS-3809", "AS-213"]
+    "cites": ["SP-TH-101", "AS-3809", "AS-213", "SP-FR-109"]
   },
   {
     "id": "PJ-17.9",
@@ -323,7 +323,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Harness of the fallback model has the levels \"Low\", \"Medium\" and \"High\" with \"Medium\" as its default, and the machine file has the effort `max`. A person opens the page Threads. The effort button of the row \"Fallback model\" shows \"Medium\".",
+    "words": "The Harness of the fallback model has the levels \"Low\", \"Medium\" and \"High\" with \"Medium\" as its default, and the machine file has the effort `max`. A person opens the page Threads. The effort button of the row \"Fallback model\" shows \"Medium\", and the file still has `max`.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-17",
@@ -345,7 +345,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selects \"docs-site\" on the page Threads. The row \"Fallback model\" shows the model of the machine, and its picker does not open. The tooltip shows \"Saved on this machine. Select All projects to change it.\"",
+    "words": "The fallback model is \"GPT-5.6\". A person selects \"docs-site\" on the page Threads and clicks the model button of the row \"Fallback model\". The button still shows \"GPT-5.6\", and no picker opens. The tooltip shows \"Saved on this machine. Select All projects to change it.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-17",
@@ -356,10 +356,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The machine has no fallback model, and the account of \"GPT-5.6\" is signed out. A person selects \"GPT-5.6\" in the row \"Fallback model\". A toast shows \"Fallback model not saved\" and \"Codex is signed out.\", and the row shows \"None\".",
+    "words": "The account of Codex is signed out. A person opens the picker of the row \"Fallback model\" and clicks the rail button \"Codex\". The tab lists no model, and it shows the button \"Open provider setup\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-17",
-    "cites": ["SP-TH-84", "AS-3811"]
+    "cites": ["AS-3902"]
   }
 ]

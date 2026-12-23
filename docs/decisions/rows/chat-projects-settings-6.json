@@ -26,22 +26,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Workflows \"Triage\" and \"Review\" have \"docs-site\" in their list of Projects. A person clicks \"Remove project\" in the section \"Danger\". The dialog shows the line \"2 Workflows lose this project: Review, Triage\".",
+    "words": "The Workflows \"Triage\" and \"Review\" have \"docs-site\" in their list of Projects. A person clicks \"Remove project\" in the section \"Danger\". The dialog shows, below the line that starts with \"Path: \", the line \"2 Workflows lose this project: Review, Triage\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-13",
-    "cites": ["SP-PR-279", "AS-3803"]
+    "cites": ["SP-PR-279", "AS-3803", "SP-PR-195"]
   },
   {
     "id": "PJ-13.21",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Workflow \"Triage\" has \"docs-site\" in its list of Projects. A person clicks \"Remove project\" in the section \"Danger\". The dialog shows the line \"1 Workflow loses this project: Triage\".",
+    "words": "The Workflow \"Triage\" has \"docs-site\" in its list of Projects. A person clicks \"Remove project\" in the section \"Danger\". The dialog shows, below the line that starts with \"Path: \", the line \"1 Workflow loses this project: Triage\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-13",
-    "cites": ["SP-PR-279", "AS-3803"]
+    "cites": ["SP-PR-279", "AS-3803", "SP-PR-195"]
   },
   {
     "id": "PJ-13.22",
@@ -158,22 +158,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"docs-site\" is selected on the page Projects. The agent of a thread of \"cogwork\" with Full access calls the Tool `projects` to remove \"docs-site\". The page shows \"This project is no longer available.\"",
+    "words": "\"docs-site\" is selected on the page Projects, and it has no thread. The agent of a thread of \"cogwork\" with Full access calls the Tool `projects` to remove \"docs-site\". The page shows \"This project is no longer available.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-13",
-    "cites": ["SP-PR-273", "SP-PR-26", "AS-3801"]
+    "cites": ["SP-PR-273", "SP-PR-26", "AS-3801", "AS-7304"]
   },
   {
     "id": "PJ-13.33",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a thread in the mode \"Auto-accept edits\" calls the Tool `projects` to remove \"docs-site\". The call fails, and \"docs-site\" is still in the Projects menu of the sidebar.",
+    "words": "\"docs-site\" has no thread. The agent of a thread in the mode \"Auto-accept edits\" calls the Tool `projects` to remove \"docs-site\" with `force: true`. The call fails, and \"docs-site\" is still in the Projects menu of the sidebar.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-13",
-    "cites": ["SP-PR-273"]
+    "cites": ["SP-PR-273", "PM-35", "AS-7304"]
   },
   {
     "id": "PJ-13.34",
@@ -294,7 +294,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-14",
-    "cites": ["SP-PR-199"]
+    "cites": ["SP-PR-199", "SP-AR-31"]
   },
   {
     "id": "PJ-14.10",
@@ -389,11 +389,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"docs-site\" is selected on the page Projects. The agent of a thread with Full access calls the Tool `projects` to rename the Project to \"guides\". The field \"Project name\" shows \"guides\".",
+    "words": "\"docs-site\" is selected on the page Projects. The agent of a thread with Full access calls the Tool `projects` to change the name of the Project to \"guides\". The field \"Project name\" shows \"guides\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-14",
-    "cites": ["SP-PR-273"]
+    "cites": ["SP-PR-273", "AS-7304"]
   },
   {
     "id": "PJ-14.19",

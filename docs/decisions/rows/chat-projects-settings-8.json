@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The machine has no fallback model, and the account of \"GPT-5.6\" has no usage left until 14:05. A person selects \"GPT-5.6\" in the row \"Fallback model\". A toast shows \"Fallback model not saved\" and \"Codex has no usage left until 14:05.\", and the row shows \"None\".",
+    "words": "\"Time format\" is \"24-hour\". The machine has no fallback model, and the account of \"GPT-5.6\" has no usage left until 14:05. A person selects \"GPT-5.6\" in the row \"Fallback model\". A toast shows \"Fallback model not saved\" and \"Codex has no usage left until 14:05.\", and the row shows \"None\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-17",
@@ -37,7 +37,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The default model is \"Opus 5\", the fallback model is \"GPT-5.6\", and the account of \"Opus 5\" has no usage left until 14:05. A person opens the home screen. A banner above the composer shows \"Using GPT-5.6\" and \"Claude is out of usage · resets 14:05\", with the button \"Use Opus 5\".",
+    "words": "\"Time format\" is \"24-hour\". The default model is \"Opus 5\", the fallback model is \"GPT-5.6\", and the account of \"Opus 5\" has no usage left until 14:05. A person opens the home screen. A banner above the composer shows \"Using GPT-5.6\" and \"Claude is out of usage · resets 14:05\", with the button \"Use Opus 5\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-17",
@@ -125,7 +125,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread of \"Opus 5\" stopped at the usage limit of Claude, which resets at 14:05. A person clicks \"Continue on GPT-5.6 (Codex)\". The timeline shows the line \"Changed to GPT-5.6 on Codex. Claude has no usage left until 14:05.\"",
+    "words": "\"Time format\" is \"24-hour\". A thread of \"Opus 5\" stopped at the usage limit of Claude, which resets at 14:05. A person clicks \"Continue on GPT-5.6 (Codex)\". The timeline shows the line \"Changed to GPT-5.6 on Codex. Claude has no usage left until 14:05.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-17",
@@ -136,7 +136,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread of \"Opus 5\" stopped at a usage limit. A person clicks \"Continue on GPT-5.6 (Codex)\". The timeline shows one line with the title \"Context handoff\" at the start of the next turn.",
+    "words": "A thread of \"Opus 5\" stopped at a usage limit. A person clicks \"Continue on GPT-5.6 (Codex)\". The timeline shows one line with the title \"Context handoff\" at the start of the next turn. The line has \"Opus 5\" and \"GPT-5.6\", and no count.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-17",
@@ -158,11 +158,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread stopped at a usage limit, and a command still runs in its background. The fallback model is of a different Harness. The button \"Continue on GPT-5.6 (Codex)\" is disabled, and its tooltip shows \"Background work still runs. Stop it to change the model.\"",
-    "sources": [],
+    "words": "A thread stopped at a usage limit, and a command still runs in its background. The fallback model is of a different Harness. The button \"Continue on GPT-5.6 (Codex)\" is disabled, and its tooltip shows \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5303"
+    ],
     "proof": "scenario",
     "feature": "PJ-17",
-    "cites": ["HA-25", "AS-3810"]
+    "cites": ["HA-25", "AS-3810", "PO-04"]
   },
   {
     "id": "PJ-17.33",
@@ -235,11 +237,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the page Threads of Settings the first time. The row \"Add project starts in\" has the description \"Leave empty to use \"~/\" when the Add Project browser opens.\" and an empty field with the placeholder \"~/\".",
+    "words": "A person opens the page Threads of Settings the first time. The row \"Add project starts in\" has the description \"Leave empty to use \"~/\" when the Add Project browser opens. New projects and clones go in this folder.\" and an empty field with the placeholder \"~/\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-18",
-    "cites": ["SP-TH-8", "SP-TH-9"]
+    "cites": ["SP-TH-8", "SP-TH-9", "AS-3816"]
   },
   {
     "id": "PJ-18.3",
@@ -290,7 +292,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Add project starts in\" is \"~/sites\". A person opens the Add Project browser from \"Add project\" in the Projects menu of the sidebar. The browser has the path \"~/sites/\" and lists the folders of `~/sites`.",
+    "words": "\"Add project starts in\" is \"~/sites\". A person clicks \"Add project\" in the Projects menu of the sidebar and then \"Local folder\". The text field of the Add Project browser has the text \"~/sites/\", and the list shows the folders of `~/sites`.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-18",
@@ -301,7 +303,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Add project starts in\" is empty. A person opens the Add Project browser. The browser has the path \"~/\" and lists the folders of the home folder.",
+    "words": "\"Add project starts in\" is empty. A person opens the Add Project browser and clicks \"Local folder\". The text field has the text \"~/\", and the list shows the folders of the home folder.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-18",
@@ -312,22 +314,24 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Add project starts in\" is \"sites\". A person opens the Add Project browser. The browser has the path \"~/sites/\".",
-    "sources": [],
+    "words": "\"Add project starts in\" is \"sites\". A person opens the Add Project browser and clicks \"Local folder\". The text field has the text \"~/sites/\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/operations/projects.ts#L268"
+    ],
     "proof": "scenario",
     "feature": "PJ-18",
-    "cites": ["SP-TH-136"]
+    "cites": []
   },
   {
     "id": "PJ-18.10",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Add project starts in\" is \"~/sites\". A person clicks the reset button of the row. The field is empty, and the Add Project browser opens with the path \"~/\".",
+    "words": "\"Add project starts in\" is \"~/sites\". A person clicks the button \"Reset Add project starts in to default\" of the row. The field is empty, and `settings.jsonc` has no key `threads.addProjectBaseDirectory`.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-18",
-    "cites": ["SP-TH-8", "SP-TH-79"]
+    "cites": ["SP-TH-8", "SP-FR-109"]
   },
   {
     "id": "PJ-18.11",
@@ -378,10 +382,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person turns \"Clone into host folders\" on. The file `settings.jsonc` has `threads.ghqCloneLayout` with `true`, and the row shows its reset button.",
+    "words": "A person turns \"Clone into host folders\" on. The file `settings.jsonc` has `threads.ghqCloneLayout` with `true`, and the row shows its reset button \"Reset Clone into host folders to default\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-18",
-    "cites": ["SP-TH-11", "SP-TH-10"]
+    "cites": ["SP-TH-11", "SP-TH-10", "SP-FR-109"]
   }
 ]

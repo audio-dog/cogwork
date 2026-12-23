@@ -1,0 +1,103 @@
+[
+  {
+    "id": "PJ-17.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the accounts \"Claude\" and \"Claude · Work\", which has the id `claude-work`. A person selects \"Opus 5\" in the tab \"Claude · Work\" of the picker of the row \"Fallback model\". The file `settings.jsonc` has `threads.fallbackModel` with `claude-work:opus`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["SP-HA-320", "HA-03"]
+  },
+  {
+    "id": "PJ-17.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is off for the account of the default model \"Opus 5\", the fallback model is \"GPT-5.6\", and a turn on that account stopped at a usage limit that resets at 14:05. A person opens the home screen before 14:05. The model button of the composer shows \"GPT-5.6\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["AS-6803", "HA-23"]
+  },
+  {
+    "id": "PJ-17.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is off for the account of the default model \"Opus 5\", the fallback model is \"GPT-5.6\", and the account is at its usage limit. No turn on the account stopped yet. A person opens the home screen. The model button of the composer shows \"Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["AS-6803"]
+  },
+  {
+    "id": "PJ-18.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person reset the row \"Add project starts in\", which had \"~/sites\". The person opens the Add Project browser and clicks \"Local folder\". The text field has the text \"~/\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-18",
+    "cites": ["SP-TH-79", "SP-TH-8"]
+  },
+  {
+    "id": "PJ-18.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Add project starts in\" is \"~/sites\", and \"Clone into host folders\" is on. A person types \"https://gitlab.com/acme/example.git\" in the field for a Git URL of the Add Project browser and presses Enter. The text field has the text \"~/sites/gitlab.com/acme/example\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/cloneUrl.ts#L132"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-18",
+    "cites": ["SP-TH-80"]
+  },
+  {
+    "id": "PJ-18.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine file does not parse. A person moves the pointer to the switch \"Clone into host folders\". The switch does not react, and the tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-18",
+    "cites": ["SP-TH-4"]
+  },
+  {
+    "id": "PJ-18.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"add project\" in the search of Settings and clicks the result \"Add project starts in\". The page Threads shows with the focus on the row \"Add project starts in\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-18",
+    "cites": ["SP-TH-6"]
+  },
+  {
+    "id": "PJ-18.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"add project\" in the search of Settings. The result \"Add project starts in\" shows with \"Threads › New projects\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-18",
+    "cites": ["SP-TH-6"]
+  },
+  {
+    "id": "PJ-18.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"clone\" in the search of Settings. The result \"Clone into host folders\" shows with \"Threads › New projects\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-18",
+    "cites": ["SP-TH-6"]
+  }
+]

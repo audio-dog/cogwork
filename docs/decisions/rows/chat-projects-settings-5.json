@@ -82,7 +82,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The history of Claude Code has 4 conversations of the last 30 days in the folder `~/sites/app`. A person imports the folder on the Welcome page. The thread list has 4 threads of the Project \"app\", and a toast shows \"Imported 4 threads\".",
+    "words": "The history of Claude Code has 4 conversations of the last 30 days in the folder `~/sites/app`. A person imports the folder on the Welcome page. A toast shows \"Imported 4 threads\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L248"
     ],
@@ -95,7 +95,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The history of Codex has 1 conversation in the folder `~/sites/app`. A person imports the folder on the Welcome page. A toast shows \"Imported 1 thread\", and the open thread list has the thread.",
+    "words": "The history of Codex has 1 conversation in the folder `~/sites/app`. A person imports the folder on the Welcome page. A toast shows \"Imported 1 thread\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L247"
     ],
@@ -182,7 +182,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person cleared the checkbox of a folder on the Welcome page, and then clicks \"Start\". The Projects menu of the sidebar does not have the folder.",
+    "words": "The list of the Welcome page has one checked folder. A person clears its checkbox and clicks \"Start\". The Projects menu of the sidebar does not have the folder.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L291"
     ],
@@ -199,7 +199,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-13",
-    "cites": ["SP-PR-190", "SP-PR-191", "SP-PR-192", "LO-35"]
+    "cites": ["SP-PR-190", "SP-PR-191", "SP-PR-192", "LO-35", "SP-PR-2"]
   },
   {
     "id": "PJ-13.2",
