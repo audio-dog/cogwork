@@ -1,0 +1,61 @@
+docs/decisions/areas/chat-composer-commands-drafts.json
+  s_c8d82926218d7d::t_ce61ab89b457cf 49
+docs/decisions/areas/chat-requests-other.json
+  s_c8d82926218d7d::t_4e66015df89d45 31
+docs/decisions/areas/chat-subagents-2.json
+  s_c8d82926218d7d::t_499f4f9cb83d08 24-27
+docs/decisions/audits/chat-approvals-questions-1-b.json
+  s_c8d82926218d7d::t_0292d80ca3a48a 47
+docs/decisions/audits/chat-turns-session-status-1-a.json
+  s_c8d82926218d7d::t_b8b5f43796d4fb 17,27,37
+docs/decisions/rows/1523-features-approvals-plan-4.json
+  s_c8d82926218d7d::t_c4348f4c8907ec 143,216
+docs/decisions/rows/1523-features-automation-model-2.json
+  s_c8d82926218d7d::t_b5ce68d1c8e3d0 198-199
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_7159c84bdcf3a3 77-78
+docs/decisions/rows/1523-features-threads-list-3.json
+  s_c8d82926218d7d::t_ae14608a338d21 50-51
+docs/decisions/rows/1523-features-threads-list-4.json
+  s_c8d82926218d7d::t_ab598f1ee7b3bd 44-45
+docs/decisions/rows/1523-features-turn-control-5.json
+  s_c8d82926218d7d::t_50e31e983ff49c 56
+docs/decisions/rows/chat-git-workspace-worktrees-5.json
+  s_c8d82926218d7d::t_20cf7f302cd98c 344
+docs/decisions/rows/chat-git-workspace-worktrees-assumptions-1.json
+  s_c8d82926218d7d::t_c814685f5c34ec 108
+docs/decisions/rows/chat-terminal-drawer-1.json
+  s_c8d82926218d7d::t_b1890be5f0f35a 248
+docs/decisions/rows/chat-threads-lifecycle-10.json
+  s_c8d82926218d7d::t_898d4d66070907 18,22
+docs/decisions/rows/chat-threads-lifecycle-3.json
+  s_c8d82926218d7d::t_fbe80306f49f95 18,22
+docs/decisions/rows/chat-threads-start-8.json
+  s_c8d82926218d7d::t_8b71bd4b983c96 205,209,216,220,227,231,238,242,249,253,260,264,271,275
+docs/decisions/rows/chat-turns-stop-resume-assumptions-1.json
+  s_c8d82926218d7d::t_efc839afa3cac4 51
+docs/decisions/rows/workflows-app-control-1.json
+  s_c8d82926218d7d::t_e5effcd2fda21c 143,154,165,176,198,231,235
+docs/decisions/rows/workflows-app-control-5.json
+  s_c8d82926218d7d::t_99ef58bcc8ee33 117
+docs/decisions/rows/workflows-workflow-editor-8.json
+  s_c8d82926218d7d::t_aeae0a6bb2e12f 29
+docs/decisions/rows/workflows-workflow-editor-9.json
+  s_c8d82926218d7d::t_a740abaf494fa6 95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aee163d8b7e5e13e73679c05ae33e44052922afe",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
