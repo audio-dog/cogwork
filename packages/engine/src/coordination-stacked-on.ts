@@ -39,7 +39,8 @@ const everyItemCountsAsOpen = (error: IssueTrackerError) =>
 
 const isOpenItemIn = Effect.fn("CoordinationStackedOn.isOpenItemIn")(
   function* (workspace: RegisteredWorkspace) {
-    const openIssues = new Set((yield* (yield* IssueTracker).observe(workspace)).map(({ id }) => id));
+    const items = yield* (yield* IssueTracker).observe(workspace, "shared");
+    const openIssues = new Set(items.map(({ id }) => id));
     return ({ item }: StackedOnRecord) => openIssues.has(item.id);
   },
   (effect) => Effect.catchTag(effect, "IssueTrackerError", everyItemCountsAsOpen),

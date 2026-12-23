@@ -1,3 +1,4 @@
+import { linearTeams } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -6,6 +7,7 @@ import { layer as githubAdapterLayer } from "./github/adapter";
 import { IssueTracker, type IssueTrackerService } from "./issue-tracker";
 import { layer as linearAdapterLayer } from "./linear/adapter";
 import type { WorkspaceIssueTrackerBinding } from "./projector";
+import * as SharedRead from "./shared-read";
 
 export const route = (github: IssueTrackerService, linear: IssueTrackerService): IssueTrackerService => {
   const forWorkspace = (workspace: WorkspaceIssueTrackerBinding) =>
@@ -32,11 +34,34 @@ export const route = (github: IssueTrackerService, linear: IssueTrackerService):
   };
 };
 
+const itemListKeyOf = ({ config, repository }: WorkspaceIssueTrackerBinding) =>
+  [
+    config.id,
+    repository,
+    config.issueTracker.type,
+    config.issueTracker.connectionId,
+    config.issueTracker.organization,
+    config.issueTracker.priority?.field,
+    ...linearTeams(config.issueTracker),
+  ].join("\n");
+
+const withSharedItemList = Effect.fn("IssueTracker.withSharedItemList")(function* (
+  tracker: IssueTrackerService,
+) {
+  const items = yield* SharedRead.make(itemListKeyOf, (workspace: WorkspaceIssueTrackerBinding) =>
+    tracker.observe(workspace),
+  );
+  return {
+    ...tracker,
+    observe: (workspace, freshness = "fresh") => items[freshness](workspace),
+  } satisfies IssueTrackerService;
+});
+
 export const routedLayer = Layer.effect(
   IssueTracker,
   Effect.gen(function* () {
     const github = Context.get(yield* Layer.build(githubAdapterLayer), IssueTracker);
     const linear = Context.get(yield* Layer.build(linearAdapterLayer), IssueTracker);
-    return route(github, linear);
+    return yield* withSharedItemList(route(github, linear));
   }),
 );

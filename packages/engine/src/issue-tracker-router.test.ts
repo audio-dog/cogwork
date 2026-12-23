@@ -305,6 +305,62 @@ describe("routed issue tracker reads", () => {
   );
 });
 
+const githubIssueTitled = (title: string) => Object.assign(githubIssue(1), { title });
+const linearIssueTitled = (title: string) => Object.assign(linearIssue(2_500), { title });
+
+const targetNamingGitHubClient = Layer.mock(GitHubClient, {
+  listIssues: ({ name, connectionId }) => Effect.succeed([githubIssueTitled(`${name} ${connectionId}`)]),
+});
+
+const targetNamingLinearClient = Layer.mock(LinearClient, {
+  observeIssues: ({ team, account }) =>
+    Effect.succeed([linearIssueTitled(`${team} ${account.connectionId}`)]),
+});
+
+const targetNamingTracker = routedLayer.pipe(
+  Layer.provide([targetNamingGitHubClient, targetNamingLinearClient]),
+  Layer.merge(runCriticalCaller),
+);
+
+const rebindings = [
+  {
+    change: "repository",
+    before: workspaceOf("same", { type: "github" }, "acme/first"),
+    after: workspaceOf("same", { type: "github" }, "acme/second"),
+    titles: ["first undefined", "second undefined"],
+  },
+  {
+    change: "teams",
+    before: workspaceOf("same", { type: "linear", teams: ["AUD"] }),
+    after: workspaceOf("same", { type: "linear", teams: ["FEL"] }),
+    titles: ["AUD undefined", "FEL undefined"],
+  },
+  {
+    change: "Connection",
+    before: workspaceOf("same", { type: "linear", teams: ["AUD"], connectionId: "linear/first" }),
+    after: workspaceOf("same", { type: "linear", teams: ["AUD"], connectionId: "linear/second" }),
+    titles: ["AUD linear/first", "AUD linear/second"],
+  },
+];
+
+it.effect.each(rebindings)(
+  "the shared item list of a Workspace is not used after its $change changes",
+  ({ before, after, titles }) =>
+    Effect.gen(function* () {
+      const tracker = yield* IssueTracker;
+      const lists = yield* Effect.forEach(
+        [yield* before, yield* after],
+        (workspace) => tracker.observe(workspace, "shared"),
+        { concurrency: 1 },
+      );
+
+      assert.deepStrictEqual(
+        lists.flat().map(({ title }) => title),
+        titles,
+      );
+    }).pipe(Effect.provide(targetNamingTracker)),
+);
+
 class DeletedComments extends Context.Service<DeletedComments, Ref.Ref<ReadonlyArray<string>>>()(
   "@cogwork/engine/issue-tracker-router.test/DeletedComments",
 ) {
