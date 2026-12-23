@@ -145,10 +145,6 @@
         "feature": "AU-06"
       },
       {
-        "row": "HA-14",
-        "feature": "AU-06"
-      },
-      {
         "row": "HA-15",
         "feature": "AU-06"
       },
@@ -189,24 +185,8 @@
         "feature": "TL-10"
       },
       {
-        "row": "AS-5201",
-        "feature": "AU-06"
-      },
-      {
-        "row": "AS-5202",
-        "feature": "AU-06"
-      },
-      {
-        "row": "AS-5205",
-        "feature": "AU-06"
-      },
-      {
         "row": "AS-5209",
         "feature": "RM-10a"
-      },
-      {
-        "row": "AS-5209",
-        "feature": "AU-16"
       }
     ]
   }
