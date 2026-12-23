@@ -92,7 +92,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "HT-1008 says that a turn that stops at a usage limit ends as failed, and LP-63 gives \"Failed\" in the destructive colour to a thread whose turn failed. TH-23 names \"limited\" as a status of a thread row, and LP-59 to LP-66 do not have it. The spec assumes that the row of a chat thread shows \"Limited\" in the warning colour after such a turn, and that the row of the thread of a Run shows \"Failed\" (WR-51). The other choice: the row of a chat thread also shows \"Failed\".",
+    "words": "HT-1008 says that a turn that stops at a usage limit ends as failed, and LP-63 gives \"Failed\" in the destructive colour to a thread whose turn failed. TH-23 names \"limited\" as a status of a thread row, and LP-59 to LP-66 do not have it. The spec assumes that the row of a chat thread shows \"Limited\" in the warning colour after such a turn, and that the row of the thread of a Run that ended with the cause \"usage limit\" shows \"Failed\" (WR-51). A Run ends in this way only with \"Resume after usage limits\" off, or with no reset time (HA-28). With the setting on and a reset time, the Run waits, and the row shows \"Working\" (WR-56). The other choice: the row of a chat thread also shows \"Failed\".",
     "reason": "MA-620 says that a thing that the prototype does not have is not a decision to leave it out, and that the feature rows decide. t3code shows \"Limited\" on the row. WR-51 and CM-15 decide the status of a Run that ended with the cause \"usage limit\".",
     "sources": [],
     "proof": "scenario",
@@ -110,5 +110,17 @@
     ],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-314",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "`Mod+}` and `Mod+{` have no condition (KB-28, KB-30). With the focus in a terminal, macOS gives the same keys to the commands of the terminal (KB-64, KB-66), and Windows and Linux do not (KB-63, KB-65). A Scenario runs with the platform macOS only (UP-14). The spec assumes a test of the module for the other platforms: with the focus in a terminal on Windows and on Linux, `Mod+}` gives the command `thread.next`, and `Mod+{` gives the command `thread.previous`. The other choice: no proof for this case.",
+    "reason": "KB-28 and KB-30 say that the rule always applies, and AS-2322 gives no option of a Scenario that changes the platform.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["KB-28", "KB-30"]
   }
 ]

@@ -1,0 +1,259 @@
+[
+  {
+    "id": "TH-24.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Other\" has the row \"Thread Panel: Toggle\" with the key caps of `Mod+Shift+B`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["KB-76", "SP-KB-224"]
+  },
+  {
+    "id": "TH-24.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has two linked pull requests: #12 with the title \"Fix the login\", which is open, and #14 with the title \"Add the tests\", which is a draft. The details card shows one row with \"#12\", \"Fix the login\" and \"Open\", and one row with \"#14\", \"Add the tests\" and \"Draft\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L39"
+    ],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["CM-42", "LP-293", "SP-AP-40"]
+  },
+  {
+    "id": "TH-24.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the linked Work item #7 with the title \"The login fails\". The details card shows a row with \"#7\" and \"The login fails\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L39"
+    ],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["CM-42"]
+  },
+  {
+    "id": "TH-25.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Navigation\" has the row \"Right Panel: Close\" with the key caps of `Mod+W`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["KB-7", "SP-KB-224"]
+  },
+  {
+    "id": "TH-25.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Navigation\" has the row \"Right Panel: New\" with the key caps of `Mod+T`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["KB-8", "SP-KB-224"]
+  },
+  {
+    "id": "TH-25.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Navigation\" has the row \"Right Panel: Toggle\" with the key caps of `Mod+Alt+B`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["KB-9", "SP-KB-224"]
+  },
+  {
+    "id": "TH-25.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Navigation\" has the row \"Right Panel: Toggle Maximized\" with the key caps of `Mod+Alt+E`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["KB-10", "SP-KB-224"]
+  },
+  {
+    "id": "TH-25.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Other\" has the row \"Reopen Closed Tab\" with the key caps of `Mod+Shift+T`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["KB-85", "SP-KB-224"]
+  },
+  {
+    "id": "TH-25.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is open, and the focus is in the terminal drawer. A person presses `Mod+T`. The menu with \"Thread\", \"Side chat\", \"Terminal\" and \"File\" does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["KB-8"]
+  },
+  {
+    "id": "TH-25.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A page of Settings is open, and a person presses `Mod+Alt+B`. The window shows no right panel.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SP-FR-8", "SP-D14", "SP-FR-240", "KB-9"]
+  },
+  {
+    "id": "TH-25.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel of a thread is open, and a person opens Settings. The window shows no right panel and no button \"Toggle right panel\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SP-FR-8", "SP-D14", "SP-FR-240"]
+  },
+  {
+    "id": "TH-25.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the width of the right panel to 440 px, and reads `settings.jsonc` in the Data folder. The file has no key for the width of the right panel.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SET-07"]
+  },
+  {
+    "id": "TH-26.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person set \"Open subagents and side chats in\" to \"Main view\", and clicks a Subagent that works in the section \"Lineage\" of the details card with the middle button of the mouse. The right panel shows a tab with the timeline of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["SP-CH-11", "SP-CH-14", "LP-294"]
+  },
+  {
+    "id": "TH-27.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses the model \"Opus 5\" and has one turn. A person starts a side chat, selects the model \"GPT-5.6\" in the composer of the side chat, and sends a message. The line \"Context handoff\" at the start of the first turn of the side chat shows \"Opus 5\" and \"GPT-5.6\", and it shows no count.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["PH-61", "PH-A1", "PH-80"]
+  },
+  {
+    "id": "TH-27.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The budget of a portable handoff is 1,024 tokens, and the open thread uses Cursor and has a conversation that is larger than the budget. A person starts a side chat, the main thread then completes a turn with more than 8,000 characters of activity, and the person sends the first message in the side chat. With the message, the fake Harness gets a part of the conversation of the main thread, the full text that starts with \"This thread is a side chat beside the main thread\", the last 8,000 characters of the activity, and the pointer to the Tool `thread-read` for the main thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["PH-81", "MA-247", "PH-80", "PH-30"]
+  },
+  {
+    "id": "TH-28.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread on the model \"Opus 5\", selects the model \"GPT-5.6\" in the composer of the new thread, and sends a message. The line \"Context handoff\" at the start of the first turn of the new thread shows \"Opus 5\" and \"GPT-5.6\", and it shows no count.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["PH-61", "PH-A1", "PH-80"]
+  },
+  {
+    "id": "TH-29.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Navigation\" has the row \"Navigation: Back\" with the key caps of `Mod+[`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["KB-4", "SP-KB-224"]
+  },
+  {
+    "id": "TH-29.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Navigation\" has the row \"Navigation: Forward\" with the key caps of `Mod+]`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["KB-5", "SP-KB-224"]
+  },
+  {
+    "id": "TH-29.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Threads\" has the row \"Thread: Next\" with the key caps of `Mod+}`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["KB-28", "SP-KB-224"]
+  },
+  {
+    "id": "TH-29.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Threads\" has the row \"Thread: Previous\" with the key caps of `Mod+{`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["KB-30", "SP-KB-224"]
+  },
+  {
+    "id": "TH-29.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Threads\" has the rows \"Thread: Jump: 1\" with the key caps of `Mod+1`, \"Thread: Jump: 2\" with the key caps of `Mod+2`, \"Thread: Jump: 3\" with the key caps of `Mod+3`, \"Thread: Jump: 4\" with the key caps of `Mod+4`, \"Thread: Jump: 5\" with the key caps of `Mod+5`, \"Thread: Jump: 6\" with the key caps of `Mod+6`, \"Thread: Jump: 7\" with the key caps of `Mod+7`, \"Thread: Jump: 8\" with the key caps of `Mod+8` and \"Thread: Jump: 9\" with the key caps of `Mod+9`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["KB-19", "KB-20", "KB-21", "KB-22", "KB-23", "KB-24", "KB-25", "KB-26", "KB-27", "SP-KB-224"]
+  },
+  {
+    "id": "TH-29.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS. The list of the sidebar shows the threads \"A\", \"B\" and \"C\", \"B\" is open, and the focus is in a terminal. A person presses `Mod+}`. The main view continues to show \"B\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["KB-28", "KB-64"]
+  },
+  {
+    "id": "TH-29.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS. The list of the sidebar shows the threads \"A\", \"B\" and \"C\", \"B\" is open, and the focus is in a terminal. A person presses `Mod+{`. The main view continues to show \"B\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["KB-30", "KB-66"]
+  }
+]

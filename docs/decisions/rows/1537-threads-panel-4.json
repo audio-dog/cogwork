@@ -354,11 +354,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread uses Cursor and has one turn. A person sends \"/side What does this test do?\". The first turn of the side chat shows the line \"Context handoff\".",
+    "words": "The open thread uses Cursor and has one turn. A person sends \"/side What does this test do?\". The first turn of the side chat starts with the line \"Context handoff\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-27",
-    "cites": ["PH-A1", "FS-D3"]
+    "cites": ["PH-A1", "FS-D3", "PH-61"]
   },
   {
     "id": "TH-27.15",

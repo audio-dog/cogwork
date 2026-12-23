@@ -133,10 +133,6 @@
         "reason": "It says that a thread has zero or one Project, which TH-02 and TH-03 list."
       },
       {
-        "row": "CM-42",
-        "reason": "It is the record of a link to a Work item or a pull request, which SC-09, IS-06 and SH-13 list."
-      },
-      {
         "row": "CM-43",
         "reason": "It is about the holder of a Claim in the Coordination module, and no chat feature takes a Claim."
       },
@@ -302,7 +298,14 @@
       { "row": "MA-246", "feature": "SH-09" },
       { "row": "MA-404", "feature": "DI-09" },
       { "row": "MA-431", "feature": "TL-2" },
-      { "row": "MA-434", "feature": "CO-13" }
+      { "row": "MA-434", "feature": "CO-13" },
+      { "row": "KB-64", "feature": "TE-01" },
+      { "row": "KB-66", "feature": "TE-01" },
+      { "row": "SP-FR-8", "feature": "ST-01" },
+      { "row": "SP-D14", "feature": "ST-01" },
+      { "row": "SP-FR-240", "feature": "ST-01" },
+      { "row": "SP-KB-224", "feature": "ST-04" },
+      { "row": "SP-KB-224", "feature": "ST-24" }
     ]
   }
 ]

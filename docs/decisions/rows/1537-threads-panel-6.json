@@ -63,7 +63,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-28",
-    "cites": ["TO-11", "CM-30"]
+    "cites": ["TO-11", "CM-30", "LP-294"]
   },
   {
     "id": "TH-29.1",

@@ -242,7 +242,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread of a Run exists whose Run is active for 5 minutes and does not wait for a person, and the Working shelf is open. The row of the thread in the shelf shows \"Working 5m\".",
+    "words": "A thread of a Run exists whose Run is active for 5 minutes and does not wait for a person, and the Working shelf is open. The row of the thread in the shelf shows \"Working 5m\" with the icon `RiLoader2Line` in the info colour.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",

@@ -157,6 +157,7 @@
       "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
       "apps/web/src/components/chat/ThreadDetailsBlocks.tsx",
       "apps/web/src/components/chat/ThreadDetailsSection.tsx",
+      "apps/web/src/components/chat/ThreadRepositorySections.tsx",
       "apps/web/src/components/chat/ThreadDetailsItemsMenu.tsx",
       "apps/web/src/components/chat/threadDetailsItems.ts",
       "apps/web/src/components/chat/threadDetailsCardLayout.ts",
@@ -199,7 +200,9 @@
       "SP-Q106",
       "AS-303",
       "SET-02",
-      "KB-76"
+      "KB-76",
+      "SP-KB-224",
+      "CM-42"
     ]
   },
   {
@@ -273,7 +276,12 @@
       "MA-616",
       "MA-620",
       "MA-622",
-      "MA-1101"
+      "MA-1101",
+      "SP-KB-224",
+      "SP-FR-8",
+      "SP-D14",
+      "SP-FR-240",
+      "SET-07"
     ]
   },
   {
@@ -310,7 +318,8 @@
       "AS-305",
       "MA-616",
       "MA-620",
-      "AS-304"
+      "AS-304",
+      "LP-294"
     ]
   },
   {
@@ -378,7 +387,10 @@
       "HC-16",
       "HT-716",
       "SP-GE-23",
-      "AS-313"
+      "AS-313",
+      "PH-61",
+      "SS-40",
+      "PH-30"
     ]
   },
   {
