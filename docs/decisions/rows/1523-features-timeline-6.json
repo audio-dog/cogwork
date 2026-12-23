@@ -1,0 +1,114 @@
+[
+  {
+    "id": "SH-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Activity log, with live command output",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Commands, file edits, searches, and tool calls show as groups that expand. A running command streams its output. A tool call shows its input, status, and exit code.",
+    "files": [
+      "apps/web/src/components/chat/WorkLog.tsx",
+      "apps/web/src/components/chat/TimelineWorkGroupRows.tsx",
+      "apps/web/src/components/chat/TimelineWorkEntryRow.tsx",
+      "apps/web/src/components/chat/TimelineWorkEntryRow.logic.ts",
+      "apps/web/src/components/chat/TimelineToolActivityIcon.tsx",
+      "apps/web/src/components/chat/V2ItemInspector.tsx",
+      "apps/web/src/components/chat/ShellCommandBlock.tsx",
+      "apps/web/src/components/chat/CommandOutputPanel.tsx",
+      "packages/client-runtime/src/work-log/presentation.ts",
+      "packages/client-runtime/src/work-log/itemDetail.ts",
+      "packages/client-runtime/src/state/commandOutput.ts",
+      "apps/server/src/orchestration-v2/CommandOutputHub.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeTaskOutputTail.ts"
+    ],
+    "bears": [
+      "SS-21",
+      "LP-210",
+      "LP-211",
+      "HE-06",
+      "SS-A4",
+      "SS-A3",
+      "SS-06",
+      "ET-11",
+      "HT-103",
+      "HT-1321",
+      "MA-411",
+      "MA-429",
+      "MA-Q5",
+      "MA-621",
+      "HE-09",
+      "RD-2102",
+      "MA-328",
+      "RD-710",
+      "MA-410",
+      "MA-422",
+      "MA-419",
+      "HE-07",
+      "AS-5708"
+    ]
+  },
+  {
+    "id": "SH-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Tool calls in chat: show all, hide successful, hide all, Zen (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A setting selects Show all, Hide successful, Hide all, or Zen (only the prompt and the final reply). Approvals, questions, and errors always show.",
+    "files": [
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "packages/contracts/src/settings.ts",
+      "apps/web/src/components/chat/MessagesTimeline.tsx",
+      "apps/web/src/components/chat/MessagesTimeline.logic.ts",
+      "packages/client-runtime/src/work-log/presentation.ts"
+    ],
+    "bears": [
+      "LP-224",
+      "SP-CH-12",
+      "SP-CH-13",
+      "SP-CH-14",
+      "LP-208",
+      "LP-209",
+      "LP-217",
+      "LP-255",
+      "SP-CH-20",
+      "SP-FR-109",
+      "SP-FR-110",
+      "AS-6307"
+    ]
+  },
+  {
+    "id": "SH-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Reasoning text",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "The reasoning of the agent streams into the timeline.",
+    "files": [
+      "apps/web/src/components/chat/TimelineWorkEntryRow.tsx",
+      "apps/web/src/components/chat/TimelineWorkEntryRow.logic.ts",
+      "apps/web/src/components/chat/TimelineWorkGroupRows.tsx",
+      "apps/web/src/components/chat/MessagesTimeline.logic.ts",
+      "apps/web/src/components/chat/V2ItemInspector.tsx",
+      "packages/client-runtime/src/work-log/presentation.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
+      "packages/provider-cursor/src/server/adapter.ts"
+    ],
+    "bears": ["HE-12", "LP-209", "ET-12", "HE-20", "LP-201", "MA-420", "AS-6304", "LP-217"]
+  }
+]

@@ -27,7 +27,7 @@
       "apps/server/src/orchestration-v2/ThreadSearch.ts",
       "apps/server/src/orchestration-v2/messageSearchIndex.ts"
     ],
-    "bears": ["SS-30", "SS-34", "WR-Q4", "LP-226", "AS-6301", "AS-6303"]
+    "bears": ["SS-30", "SS-34", "WR-Q4", "LP-226", "AS-6301", "AS-6303", "CS-17", "IN-07", "AS-7005"]
   },
   {
     "id": "SH-02",
@@ -54,9 +54,23 @@
       "apps/web/src/components/chat/useChatShortcuts.ts",
       "apps/web/src/components/chat/MessagesTimeline.tsx",
       "apps/server/src/orchestration-v2/ThreadFind.ts",
-      "packages/shared/src/threadFindText.ts"
+      "packages/shared/src/threadFindText.ts",
+      "apps/web/src/components/chat/threadFindPosition.ts",
+      "packages/shared/src/threadSearch.ts"
     ],
-    "bears": ["SS-34", "LP-226", "KB-12", "SP-KB-224", "LP-292", "LP-203", "LP-205", "LP-217", "PH-A3"]
+    "bears": [
+      "SS-34",
+      "LP-226",
+      "KB-12",
+      "SP-KB-224",
+      "LP-292",
+      "LP-203",
+      "LP-205",
+      "LP-217",
+      "PH-A3",
+      "RD-2102",
+      "MA-328"
+    ]
   },
   {
     "id": "SH-03",
@@ -82,7 +96,7 @@
       "apps/server/src/workspace/WorkspaceEntries.ts",
       "apps/server/src/workspace/WorkspaceSearchIndex.ts"
     ],
-    "bears": ["KB-6", "SP-KB-224", "GC-01", "PM-20", "AS-6305", "AS-6306"]
+    "bears": ["KB-6", "SP-KB-224", "GC-01", "PM-20", "AS-6305", "AS-6306", "PM-19"]
   },
   {
     "id": "SH-08",
