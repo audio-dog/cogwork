@@ -29,6 +29,42 @@
       {
         "row": "HT-101",
         "reason": "Not AU-17: the case is the structured output of a Harness, and the result of a Run comes with the Tool `result` (TO-50). TO-52 takes that value from the capability profile."
+      },
+      {
+        "row": "RD-563",
+        "reason": "Not AU-14: the RPC is for the window and the CLI. The Tool `runs` works in the daemon, and AU-05 and AU-08 list the row."
+      },
+      { "row": "HA-12", "reason": "Not AU-14: the Tool `harness-accounts` is a part of PS-05." },
+      {
+        "row": "SP-11",
+        "reason": "Not AU-14: the rule is for a Tool that writes a Workflow, and AU-04 has the Tool `workflows`. AM-03 gives the rule for `runs`."
+      },
+      { "row": "DL-06", "reason": "Not AU-14: Start over with the Tool `work-items` is a part of IS-07." },
+      {
+        "row": "MA-524",
+        "reason": "Not AU-14: the owner of a Work item is in the result of `work-items`, which IS-07 builds."
+      },
+      {
+        "row": "MA-1132",
+        "reason": "Not AU-14: the answer for a Workflow that is off is in the result of `work-items`, which IS-07 builds."
+      },
+      { "row": "AS-7110", "reason": "Not AU-14: the row is about the page of a Work item (AU-06)." },
+      {
+        "row": "AS-7111",
+        "reason": "Not AU-14: AS-7010 has the lower number and gives the reasons of a wait."
+      },
+      { "row": "AS-5209", "reason": "Not AU-16: the notifications of a closed window are a part of NO-01." },
+      {
+        "row": "MA-1131",
+        "reason": "Not AU-17: the row is about the Skills in the text of a Run, and AU-05 builds that text."
+      },
+      {
+        "row": "AS-7903",
+        "reason": "Not AU-22: the row is about the idle time of a session. AS-7804 decides the removal of a large log."
+      },
+      {
+        "row": "MA-401",
+        "reason": "Not AU-22: the row is a rule of the display of the page Usage (US-11). SS-33 says that the rows of the turns stay."
       }
     ],
     "toOthers": [

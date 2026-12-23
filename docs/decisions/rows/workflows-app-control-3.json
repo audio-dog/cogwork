@@ -193,33 +193,33 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person quits Cogwork, two issues get the label that the Workflow \"Implement\" starts on, and the clock moves 3 days forward. The person starts Cogwork. A toast shows \"Cogwork did not run from\" with the time of the quit, \"to\" with the time of the start, and \"and 2 items waited\".",
+    "words": "\"Time format\" is \"24-hour\", and the Workflow \"Implement\" is on. A person quits Cogwork on 16 December at 10:00, two issues get the label that \"Implement\" starts on, and the clock moves 3 days forward. The person starts Cogwork. A toast shows \"Cogwork did not run from Dec 16, 10:00 to Dec 19, 10:00, and 2 items waited\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-16",
-    "cites": ["NW-09", "AS-7310"]
+    "cites": ["NW-09", "AS-7112"]
   },
   {
     "id": "AU-16.20",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00. A person quits Cogwork at 08:50 and starts it at 10:00, and no Work item waited. A toast shows \"Cogwork did not run from\" with the two times, and \"and 1 item waited\".",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00, and no other Workflow is on. A person quits Cogwork at 08:50 and starts it at 10:00. No toast with \"Cogwork did not run\" shows.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-16",
-    "cites": ["NW-09", "AS-7310"]
+    "cites": ["AS-7112"]
   },
   {
     "id": "AU-16.21",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "No Workflow is on. A person quits Cogwork, and the clock moves 3 days forward. The person starts Cogwork, and no toast starts with \"Cogwork did not run\".",
+    "words": "No Workflow is on, and an issue has the label that the Workflow \"Implement\" starts on. A person quits Cogwork, the clock moves 3 days forward, and the person starts Cogwork. No toast with \"Cogwork did not run\" shows.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-16",
-    "cites": ["AS-7310"]
+    "cites": ["AS-7112"]
   },
   {
     "id": "AU-16.22",
@@ -230,7 +230,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-16",
-    "cites": ["AS-7310"]
+    "cites": ["AS-7112"]
   },
   {
     "id": "AU-17.1",
@@ -316,18 +316,18 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The turn of a Run ends, no background work runs, and the agent gave no result. Cogwork sends a reminder to the agent, and a second turn starts in the same thread.",
+    "words": "The turn of a Run ends, no background work runs, and the agent gave no result. A second turn starts in the same thread, and the fake Harness gets \"Your turn ended without a result. Do not redo the work: call `result` now with the value, or with a failure and the reason.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-17",
-    "cites": ["TO-08"]
+    "cites": ["TO-08", "AS-7014"]
   },
   {
     "id": "AU-17.9",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The agent of a Run gave no result after its first turn and after the two turns that the 2 reminders started. The Run banner shows \"Failed\", and the fake Harness gets no third reminder.",
+    "words": "The agent of a Run gave no result after its first turn and after the two turns that the 2 reminders started. The Run banner shows \"Failed\", the Tool `runs` gives the cause \"the agent gave no result\" for the Run, and the fake Harness gets no third reminder.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-17",
@@ -353,7 +353,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-17",
-    "cites": ["MA-509", "TO-08"]
+    "cites": ["MA-509", "TO-08", "MA-325"]
   },
   {
     "id": "AU-17.12",
@@ -375,7 +375,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-17",
-    "cites": ["TO-A1", "HI-05"]
+    "cites": ["TO-A1", "HI-05", "MA-1023"]
   },
   {
     "id": "AU-17.14",

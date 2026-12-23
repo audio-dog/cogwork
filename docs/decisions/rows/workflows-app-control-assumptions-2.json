@@ -4,8 +4,8 @@
     "ticket": 1538,
     "kind": "assumption",
     "system": "afk",
-    "words": "SS-02 and SS-22 remove the conversation of the thread of a Run and keep its thread record, and WR-D8 puts the thread of each Run into the list. SS-02 also says that Cogwork \"hides the removed thread\" when a fork shows its conversation. No row says what a person sees after the removal. In the two cases the row of the thread stays in the list, with the end of its Run. The thread opens with its Run banner and its composer, and the timeline has one line: \"Cogwork removed this conversation {n} days after the Run ended.\" A message of the person starts a new Session with no earlier conversation. When a thread had more than one Run, the days count from the end of the last one. The other choice: the thread goes from each list at the removal.",
-    "reason": "SS-22 keeps the time of the removal, and SS-55 keeps the item `Gap` for a removed conversation. WR-D8 is later than SS-02. \"Hides\" is the rule for a thread that a person deleted (SS-03).",
+    "words": "SS-02 and SS-22 remove the conversation of the thread of a Run and keep its thread record, and WR-D8 puts the thread of each Run into the list. SS-02 hides the removed thread when a fork that is not deleted shows its conversation. No row says what a person sees after the removal. With no such fork, the row of the thread stays in the list, with the end of its Run. The thread opens with its Run banner and its composer, and the timeline has one line: \"Cogwork removed this conversation {n} days after the Run ended.\" A message of the person starts a new Session with no earlier conversation. \"Try again\" starts the new Run in the same thread, in a new Session with no earlier conversation, and the line stays above its first message. When a thread had more than one Run, the days count from the end of the last one. With such a fork, no list has the thread of the Run, also after the person deletes the fork. The Run record stays in the two cases. The other choice: the row stays in the list also with a fork.",
+    "reason": "SS-22 keeps the time of the removal, and SS-55 keeps the item `Gap` for a removed conversation. WM-07 continues the thread of the Run that ended. SS-02 names the case of the fork, and WR-D8 is the general rule of the list.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -17,6 +17,17 @@
     "system": "afk",
     "words": "SS-02 keeps the conversation when a person sent a message in the thread of a Run, or pinned the thread. No row says if a pin that the person removed still counts, or if an answer to a request counts as a message. Only a pin that is on at the time of the removal counts. A message of the person counts always. An answer to an agent question and to an approval request does not count. The other choice: each act of a person in the thread keeps its conversation.",
     "reason": "A pin is a mark that the person can take away. Most Runs that ask for an approval would stay for ever when an answer counts.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7318",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "SS-02 speaks of \"the thread of a Run\", and a Run can have more than one thread (CM-14): the first thread, and each Subagent that an agent started in the Run (WR-Q3). No row says what the removal does with the conversation of a Subagent. The removal takes the conversation of each thread of the Run, at the same time. A message of a person or a pin in the first thread keeps the conversation of that thread and of its Subagents. A message of a person in a Subagent keeps only the conversation of that Subagent and of the Subagents below it. The other choice: Cogwork removes only the conversation of the first thread, and the conversations of the Subagents stay.",
+    "reason": "SS-02 makes a thread with a message of a person a chat thread for this rule, and SS-01 keeps a chat thread: its Subagents are a part of what a person reads there. Most of the conversation of a Run can be in its Subagents, so a removal of only the first thread keeps the larger part.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
