@@ -1,0 +1,27 @@
+docs/decisions/areas/chat-issues.json
+  s_c8d82926218d7d::t_b3502012361e73 68-91
+docs/decisions/rows/1523-features-source-control-3.json
+  s_c8d82926218d7d::t_98021b5457b422 43-44,184-185,335-338
+docs/decisions/rows/chat-issues-3.json
+  s_c8d82926218d7d::t_98952e8d6d42fe 130,350
+docs/decisions/rows/chat-issues-4.json
+  s_c8d82926218d7d::t_05084ad6f8cbfc 188-198
+docs/decisions/rows/chat-issues-assumptions-1.json
+  s_c8d82926218d7d::t_ed6c495b663209 62,96,107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0dab0a83cca277828f88f80937df401ee053eab",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
