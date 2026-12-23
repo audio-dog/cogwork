@@ -1,0 +1,330 @@
+[
+  {
+    "id": "TL-7.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code with the model \"Sonnet 5.5\" and has one turn. A person selects \"Opus 5\" in the model picker and sends a message. The new turn starts with a line between two rules: \"Switched to Opus 5 · From Sonnet 5.5\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26"
+    ],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["LP-222", "AS-5702"]
+  },
+  {
+    "id": "TL-7.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code with the model \"Sonnet 5.5\" and has one turn. A person selects \"Opus 5\" in the model picker and sends a message. The timeline shows no line \"Context handoff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["PH-01"]
+  },
+  {
+    "id": "TL-7.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses the model \"Opus 5\" with the effort \"Medium\" and has one turn. A person selects the effort \"High\" and sends a message. The new turn starts with a line between two rules that shows \"Medium\" and \"High\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26"
+    ],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": []
+  },
+  {
+    "id": "TL-7.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code with the model \"Sonnet 5.5\". The agent calls the Tool `thread-update` for its own thread with the model \"Opus 5\", and the turn ends. A person sends a message. The new turn starts with the line \"Switched to Opus 5 · From Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["HA-32", "LP-222", "AS-420", "AS-5702"]
+  },
+  {
+    "id": "TL-7.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Codex with the model \"GPT-5.2\" and has one turn. A person selects \"Opus 5\" on Claude Code and sends a message. The new turn starts with the line \"Context handoff\", which shows \"GPT-5.2\" and \"Opus 5\" and no count.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26"
+    ],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["PH-61", "AS-5701"]
+  },
+  {
+    "id": "TL-7.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses the model \"Opus 5\" on Claude Code and has one turn. The person starts the app again, and Claude Code does not have the conversation of the thread any more. The person sends a message. The new turn starts with the line \"Recovered context\", which shows \"Opus 5\" and no count, and the reply of the agent is below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["PH-61", "PH-03"]
+  },
+  {
+    "id": "TL-7.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor and has three turns. A person clicks \"Edit from here\" on the second message, clicks \"Revert and keep changes\", and sends the message. The new turn starts with the line \"Recovered context\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["PH-A2", "PH-82"]
+  },
+  {
+    "id": "TL-7.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor and has one turn. A person clicks \"Fork from this response\" below the reply and sends a message in the new thread. The first turn after the fork starts with the line \"Context handoff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["PH-A1"]
+  },
+  {
+    "id": "TL-7.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor and has one turn. A person starts a side chat and sends a message in it. The first turn of the side chat starts with the line \"Context handoff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["PH-A1"]
+  },
+  {
+    "id": "TL-7.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\", and the fallback model is \"GPT-5.2\" on Codex. The open thread uses the account \"Claude · Work\", and its last turn stopped at a usage limit that resets at 14:05. A person clicks \"Continue on GPT-5.2\" in the banner. The timeline shows the line \"Changed to GPT-5.2 on Codex. Claude · Work has no usage left until 14:05.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["HA-32", "HA-25"]
+  },
+  {
+    "id": "TL-7.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fallback model is \"GPT-5.2\" on Codex, and the last turn of the open thread stopped at a usage limit of the model \"Opus 5\" on Claude Code. A person clicks \"Continue on GPT-5.2\" in the banner. The new turn also shows the line \"Context handoff\" with \"Opus 5\" and \"GPT-5.2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["PH-60", "PH-61", "HA-32"]
+  },
+  {
+    "id": "TL-7.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fallback model is \"GPT-5.2\" on Codex. The open thread uses the account \"Cursor · Work\", and its last turn stopped at a usage limit with no reset time. A person clicks \"Continue on GPT-5.2\" in the banner. The timeline shows the line \"Changed to GPT-5.2 on Codex. Cursor · Work has no usage left.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["HA-32", "AS-5707"]
+  },
+  {
+    "id": "TL-7.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last turn of the open thread stopped at a usage limit. A person clicks \"Continue on GPT-5.2\" in the banner and goes to a different app. The model of the thread changes, and Cogwork shows no system notification about the change of the model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["HA-32"]
+  },
+  {
+    "id": "TL-7.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, and its Harness process ends with the exit code 1. The timeline shows the line \"Run interrupted · Agent process exited (code 1)\" between two rules, and the button \"Retry\" is below the line.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chat-scripts-other-threads.ts"
+    ],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["LP-222", "AS-5703"]
+  },
+  {
+    "id": "TL-7.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline ends with the line \"Run interrupted\" and the button \"Retry\". A person clicks \"Retry\". The agent continues the turn, and the fake Harness gets the same conversation.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["LP-222", "AS-5703", "HI-53"]
+  },
+  {
+    "id": "TL-7.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, and a person clicks \"Stop generation\". The timeline shows the line \"Run interrupted · Stopped by user\", with no \"Retry\" below it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/contractLabels.ts#L41",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/V2LifecycleRow.tsx#L94"
+    ],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["AS-5703"]
+  },
+  {
+    "id": "TL-7.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn started with the line \"Switched to Opus 5 · From Sonnet 5.5\" and called three tools. The turn ends, and its work folds into one line. The line \"Switched to Opus 5 · From Sonnet 5.5\" stays in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["LP-217", "LP-222"]
+  },
+  {
+    "id": "TL-7.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness starts a compaction by itself during a turn, and the compaction is in progress. The timeline shows the line \"Compacting context\" between two rules.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26"
+    ],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["LP-221", "MA-415"]
+  },
+  {
+    "id": "TL-7.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness completes an automatic compaction from 182,000 tokens to 24,000 tokens. The timeline shows the line \"Context compacted 182K → 24K tokens\" between two rules, and the line \"Compacting context\" goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26"
+    ],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["LP-221", "MA-415"]
+  },
+  {
+    "id": "TL-7.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-start` for a fork with the title \"Try the other parser\". The timeline shows the row \"Created thread · Try the other parser\" with the button \"Open chat\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/V2LifecycleRow.tsx#L156"
+    ],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["AS-5704"]
+  },
+  {
+    "id": "TL-7.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the row \"Created thread · Try the other parser\". A person clicks \"Open chat\". The main view shows the thread \"Try the other parser\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/V2LifecycleRow.tsx#L156"
+    ],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["AS-5704"]
+  },
+  {
+    "id": "TL-7.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in the mode \"Local\" calls the Tool `thread-move`. The timeline shows the call as a Tool call, and it shows no line \"Thread moved\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26"
+    ],
+    "proof": "scenario",
+    "feature": "TL-7",
+    "cites": ["AS-5705"]
+  },
+  {
+    "id": "TL-8.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent on Claude Code read the lines 10 to 20 of `src/app.ts`, and a person clicks the row of the call. The row opens and shows \"L10-20\" and the panel \"File contents\" with the text of the lines.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-212", "HE-07"]
+  },
+  {
+    "id": "TL-8.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a file read of the lines 10 to 20 of `src/app.ts` is open. Each line of the panel \"File contents\" has its line number, from 10 to 20, and the code has syntax colours.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["MA-609", "LP-212"]
+  },
+  {
+    "id": "TL-8.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent searched the text \"port\" and got three matches in `src/a.ts` and one match in `src/b.ts`. A person clicks the row of the call. The row opens and shows the three matches below `src/a.ts` and the one match below `src/b.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-213"]
+  },
+  {
+    "id": "TL-8.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a search with three matches in `src/a.ts` is open. The line of `src/a.ts` shows \"3 matches\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-213"]
+  },
+  {
+    "id": "TL-8.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a search for the text \"port\" is open. Each \"port\" in the lines of the matches is highlighted.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-213"]
+  }
+]
