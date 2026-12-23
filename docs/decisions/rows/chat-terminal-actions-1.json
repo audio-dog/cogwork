@@ -1,0 +1,361 @@
+[
+  {
+    "id": "TE-08.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent writes a reply with a code block whose fence has the language \"sh\", and the reply ends. The header of the code block shows the button \"Run in terminal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-08",
+    "cites": ["LP-245"]
+  },
+  {
+    "id": "TE-08.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply streams, its first code block has the language \"sh\" and is complete, and the turn stays open. The header of the code block shows \"Copy code\" and no button \"Run in terminal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-08",
+    "cites": ["LP-245"]
+  },
+  {
+    "id": "TE-08.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply that ended has a code block with the language \"ts\". The header of the code block shows \"Copy code\" and no button \"Run in terminal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-08",
+    "cites": ["LP-245"]
+  },
+  {
+    "id": "TE-08.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply that ended has a \"sh\" code block with the command \"echo hello > out.txt\", and the thread works in the Project folder. A person clicks \"Run in terminal\" on the code block. The Project folder has the file \"out.txt\" with the text \"hello\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-08",
+    "cites": ["LP-245", "GC-01"]
+  },
+  {
+    "id": "TE-08.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer and the right panel are closed, and a reply that ended has a \"sh\" code block. A person clicks \"Run in terminal\" on the code block. The terminal drawer opens with the command in a terminal, and the right panel stays closed.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-08",
+    "cites": ["LP-245", "LP-129"]
+  },
+  {
+    "id": "TE-08.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder, and a reply that ended has a \"sh\" code block with the command \"echo hello > out.txt\". A person clicks \"Run in terminal\" on the code block. The file \"out.txt\" is in the worktree folder, and it is not in the Project folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-08",
+    "cites": ["GC-01"]
+  },
+  {
+    "id": "TE-08.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has no Project, and a reply that ended has a \"sh\" code block with the command \"echo hello > out.txt\". A person clicks \"Run in terminal\" on the code block. The file \"out.txt\" is in the Scratch folder of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-08",
+    "cites": ["CM-41", "GC-01"]
+  },
+  {
+    "id": "TE-08.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Permission mode of a thread is \"Supervised\", and a reply that ended has a \"sh\" code block with the command \"echo hello > out.txt\". A person clicks \"Run in terminal\" on the code block. The file \"out.txt\" is in the working folder, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-08",
+    "cites": ["SP-A3"]
+  },
+  {
+    "id": "TE-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has one terminal with no program that runs, and the focus is in it. A person presses `Mod+W`. A dialog shows with the title \"Close terminal \"Terminal 1\"?\", the text \"This stops the running process and clears its history.\" and the buttons \"Cancel\" and \"Confirm\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/terminalCloseConfirm.ts#L32",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L94"
+    ],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24", "SP-GE-35", "KB-61"]
+  },
+  {
+    "id": "TE-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Close terminal \"Terminal 1\"?\" shows. A person clicks \"Confirm\". The dialog closes, and the terminal is not in the drawer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24", "SP-GE-35"]
+  },
+  {
+    "id": "TE-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A program runs in a terminal, and the dialog to close the terminal shows. A person clicks \"Confirm\". The program does not run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24"]
+  },
+  {
+    "id": "TE-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A program runs in a terminal, and the dialog to close the terminal shows. A person clicks \"Cancel\". The terminal stays in the drawer, and the program runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24", "SP-GE-35"]
+  },
+  {
+    "id": "TE-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Close terminal \"Terminal 1\"?\" shows. A person presses Escape. The dialog closes, and the terminal stays in the drawer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "TE-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Close terminal \"Terminal 1\"?\" shows. A person presses `Mod+W`. The dialog stays, and the window stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatShortcuts.ts#L142"
+    ],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["KB-61"]
+  },
+  {
+    "id": "TE-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command \"sleep 600\" runs in the only terminal of the drawer. A person clicks the close button at the top right of the terminal. A dialog shows with the title \"Close terminal \"sleep\"?\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L2016",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/terminal/Manager.ts#L460"
+    ],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24"]
+  },
+  {
+    "id": "TE-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\", and \"Terminal 1\" is active. A person clicks the button \"Close Terminal 2\" in the list of terminals. A dialog shows with the title \"Close terminal \"Terminal 2\"?\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1561"
+    ],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24"]
+  },
+  {
+    "id": "TE-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person added a terminal tab to the right panel and split it, so the tab holds \"Terminal 1\" and \"Terminal 2\", and \"Terminal 1\" is active. The person closes the tab. A dialog shows with the title \"Close 2 terminals?\" and the text \"This stops their running processes and clears their histories: \"Terminal 1\", \"Terminal 2\".\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/terminalCloseConfirm.ts#L41"
+    ],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24", "AS-304"]
+  },
+  {
+    "id": "TE-09.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Close 2 terminals?\" shows for a tab of the right panel. A person clicks \"Cancel\". The tab stays, and it holds the two terminals.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-35", "AS-304"]
+  },
+  {
+    "id": "TE-09.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Terminal close confirmation\" is off, and the focus is in the only terminal of the drawer. A person presses `Mod+W`. No dialog shows, and the terminal is not in the drawer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24", "SP-GE-35", "KB-61"]
+  },
+  {
+    "id": "TE-09.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Terminal close confirmation\" is off, and a tab that a person added to the right panel holds two terminals. The person closes the tab. No dialog shows, and the tab is not in the right panel.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24", "SP-GE-35", "AS-304"]
+  },
+  {
+    "id": "TE-09.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new, and a person opens the General page of Settings. The section \"Confirmations\" has the row \"Terminal close confirmation\" with the description \"Ask before closing terminals and stopping their running processes.\", and its switch is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-20", "SP-GE-24"]
+  },
+  {
+    "id": "TE-09.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the General page of Settings. The accessible name of the switch of \"Terminal close confirmation\" is \"Confirm terminal closing\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24"]
+  },
+  {
+    "id": "TE-09.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"shell console\" in the search field of Settings. The results show \"Terminal close confirmation\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24"]
+  },
+  {
+    "id": "TE-09.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Terminal close confirmation\" off on the General page of Settings. The machine Settings file has the key `confirmations.terminalClose` with the value `false`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-09",
+    "cites": ["SP-GE-24", "SET-02"]
+  },
+  {
+    "id": "TE-10.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout of the thread rows is the default layout, and a person starts \"sleep 600\" in a terminal of a thread. The third line of the card of the thread shows a terminal icon with the count 1. The tooltip of the icon is \"1 terminal process running. Open terminal\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadStatusIndicators.tsx#L1072"
+    ],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": ["AS-403", "SP-AP-80", "SP-AP-95"]
+  },
+  {
+    "id": "TE-10.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"sleep 600\" runs in two terminals of a thread. A person puts the pointer on the terminal icon of the card. The tooltip is \"2 terminal processes running. Open terminal\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadStatusIndicators.tsx#L1072"
+    ],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": ["SP-AP-80"]
+  },
+  {
+    "id": "TE-10.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has two terminals, and no program runs in them. The card of the thread shows no terminal icon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": ["SP-AP-80"]
+  },
+  {
+    "id": "TE-10.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"sleep 600\" runs in the only terminal of a thread, and the card of the thread shows the terminal icon. A person presses Ctrl+C in the terminal. The card shows no terminal icon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": ["SP-AP-80"]
+  },
+  {
+    "id": "TE-10.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"sleep 600\" ran in the only terminal of a thread, and a person ended it. The person puts the pointer on the card of the thread. The card at the right of the row shows no line about a terminal process.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": ["LP-98"]
+  },
+  {
+    "id": "TE-10.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A program runs in a terminal of the drawer of the thread \"A\", the drawer is closed, and the thread \"B\" is open. A person clicks the terminal icon on the card of \"A\". The main view shows \"A\" with the terminal drawer open, and the focus is in that terminal.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadStatusIndicators.tsx#L1090",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/revealThreadTerminal.ts#L9"
+    ],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": []
+  }
+]

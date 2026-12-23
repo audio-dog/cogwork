@@ -1,0 +1,24 @@
+[
+  {
+    "id": "AS-5501",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PF-18 gives a command the environment variables of t3code, and t3code takes the path of the Project folder from a hidden project when a thread has no Project. Cogwork has no hidden Project (CM-41). The spec assumes that a terminal of a thread with no Project has `COGWORK_THREAD_ID` and does not have `COGWORK_PROJECT_ROOT`. The other choice: `COGWORK_PROJECT_ROOT` has the path of the Scratch folder.",
+    "reason": "CM-41: such a thread has no Project, so it has no Project folder. A command can then see the difference.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5502",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The description of TE-11 says that a terminal that runs a program holds back automatic settlement. WR-31 and WR-Q12 put the thread of a Run that ended as done into Settled when the person reads it, and they name two things that keep it in the open list: a pin, and a message of the person. No row says if a program in a terminal of that thread also keeps it there. The spec assumes that it does, and that the thread goes to Settled when the program ends. The other choice: the thread goes to Settled when the person reads it, and the program continues.",
+    "reason": "The two moves are automatic, and TE-11 gives one rule for a program that the person started. A thread in a closed shelf hides a program that runs.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

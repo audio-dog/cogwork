@@ -11,7 +11,33 @@
       "to": 5599
     },
     "reads": [],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "TO-21",
+        "reason": "Not TE-13: the row is about the MCP server entry of the Cogwork Tools, and its \"TE-02\" and \"TE-13\" are results of the Tool endpoint prototype, not the features of the terminal."
+      }
+    ],
+    "toOthers": [
+      { "row": "KB-61", "feature": "TE-01" },
+      { "row": "KB-62", "feature": "TE-01" },
+      { "row": "KB-63", "feature": "TE-01" },
+      { "row": "KB-64", "feature": "TE-01" },
+      { "row": "KB-65", "feature": "TE-01" },
+      { "row": "KB-66", "feature": "TE-01" },
+      { "row": "KB-67", "feature": "TE-01" },
+      { "row": "KB-68", "feature": "TE-01" },
+      { "row": "KB-69", "feature": "TE-01" },
+      { "row": "SP-KB-227", "feature": "TE-01" },
+      { "row": "SP-KB-Q4", "feature": "TE-01" },
+      { "row": "LP-129", "feature": "TE-01" },
+      { "row": "CD-04", "feature": "TE-01" },
+      { "row": "GC-01", "feature": "TE-01" },
+      { "row": "CM-41", "feature": "TE-01" },
+      { "row": "AS-304", "feature": "TE-03" },
+      { "row": "LP-149", "feature": "TE-03" },
+      { "row": "KB-1", "feature": "ST-04" },
+      { "row": "SP-PR-208", "feature": "PJ-08" },
+      { "row": "DA-02", "feature": "AU-13" }
+    ]
   }
 ]
