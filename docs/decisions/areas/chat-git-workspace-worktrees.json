@@ -113,6 +113,34 @@
       {
         "row": "SP-SC-14",
         "reason": "Not GI-06: the row shows the version of Git on the machine, and GI-05 has its line. It makes no Repository."
+      },
+      {
+        "row": "SP-PR-222",
+        "reason": "Not GI-01: the row is about the prompt for the custom worktree commands. GI-10 builds the prompt and has its lines from the first message on."
+      },
+      {
+        "row": "SP-WT-94",
+        "reason": "Not GI-02: the row is about the fetch and the base in each Repository. GI-16 lists it and has its lines, and GI-02 only shows the base branch."
+      },
+      {
+        "row": "SP-SC-94",
+        "reason": "Not GI-05: the row is about the settings that change a text that a model writes. MO-11a and SC-02 list it and have lines for the commit and for the pull request."
+      },
+      {
+        "row": "SP-SC-107",
+        "reason": "Not GI-06: the section \"Version Control\" of Settings makes no Repository. GI-05 lists the row and has its lines."
+      },
+      {
+        "row": "WM-26",
+        "reason": "Not GI-07: the row decides the working folder of a Run, and AU-05 lists it and has its lines. With no worktree folder there is no setup, so no card shows."
+      },
+      {
+        "row": "AS-4902",
+        "reason": "Not GI-05: AS-4607 decides the states of the scan for GI-05. The other states of the row are those of the token, which SC-01a builds."
+      },
+      {
+        "row": "AS-3211",
+        "reason": "Not GI-09: SP-WT-31 and SP-WT-50 decide the empty field and the limits of the number fields of cleanup, so an empty field becomes the minimum."
       }
     ],
     "toOthers": [

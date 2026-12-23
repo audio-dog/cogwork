@@ -146,11 +146,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The folder of a Project is `packages/api` inside the Repository `~/sites/mono`. A person opens the menu \"Workspace\" on the home screen with that Project. \"New worktree\" is disabled, with the text \"This folder is inside the repository at ~/sites/mono. Add that folder as a project to use worktrees.\" below it.",
+    "words": "The folder of a Project is `packages/api` inside the Repository `~/sites/mono`. A person opens the menu \"Workspace\" on the home screen with that Project. \"New worktree\" is disabled, with the text \"This folder is inside the repository ~/sites/mono. Add that folder as a project to use worktrees.\" below it.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-01",
-    "cites": ["PM-10", "GC-19", "AS-4604"]
+    "cites": ["PM-10", "GC-19", "AS-4604", "AS-3808"]
   },
   {
     "id": "GI-01.14",
@@ -168,22 +168,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selects a Project with no Repository on the page Threads of Settings and opens the select \"Default workspace\". The option \"New worktree\" is disabled, with the text \"This project has no Git repository.\" below it.",
+    "words": "A person selects a Project with no Repository on the page Threads of Settings and opens the select \"Default workspace\". The option \"New worktree\" is disabled, with the text \"This project has no repository.\" below it.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-01",
-    "cites": ["SP-PR-280", "PM-21", "AS-4604"]
+    "cites": ["SP-PR-280", "PM-21", "AS-3808"]
   },
   {
     "id": "GI-01.16",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selects a Project whose folder is inside the Repository `~/sites/mono` on the page Threads of Settings and opens the select \"Default workspace\". The option \"New worktree\" is disabled, with the text \"This folder is inside the repository at ~/sites/mono. Add that folder as a project to use worktrees.\" below it.",
+    "words": "A person selects a Project whose folder is inside the Repository `~/sites/mono` on the page Threads of Settings and opens the select \"Default workspace\". The option \"New worktree\" is disabled, with the text \"This folder is inside the repository ~/sites/mono. Add that folder as a project to use worktrees.\" below it.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-01",
-    "cites": ["SP-PR-280", "PM-10", "AS-4604"]
+    "cites": ["SP-PR-280", "PM-10", "AS-3808"]
   },
   {
     "id": "GI-01.17",
@@ -282,7 +282,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-01",
-    "cites": ["SP-WT-70", "SP-D19", "SP-TH-113"]
+    "cites": ["SP-WT-70", "SP-D19", "SP-TH-113", "SP-PR-277"]
   },
   {
     "id": "GI-01.26",
@@ -293,7 +293,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-01",
-    "cites": ["SP-PR-24", "SP-TH-112"]
+    "cites": ["SP-PR-24", "SP-TH-112", "SP-Q208", "SP-PR-245"]
   },
   {
     "id": "GI-01.27",

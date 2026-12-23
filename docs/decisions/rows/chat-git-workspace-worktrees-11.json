@@ -1,0 +1,372 @@
+[
+  {
+    "id": "GI-04.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Worktree branch naming\" has \"Semantic prefix\" for the Project \"docs-site\" and \"Static prefix\" for all Projects. A person selects \"docs-site\" and clicks the reset button of the row, which has the tooltip \"Reset to inherited value\". The row shows \"Static prefix\", and the button goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-21"]
+  },
+  {
+    "id": "GI-04.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Branch prefix\" has \"docs\" for the Project \"docs-site\" and \"cogwork\" for all Projects. A person selects \"docs-site\" and clicks the reset button of the row \"Branch prefix\". The field shows \"cogwork\", and the button goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-22"]
+  },
+  {
+    "id": "GI-05.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is on the default branch `main` and has a changed file. A person opens \"Git action options\" in the details card of a thread that works there. The item \"Create PR\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L195"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["AS-4804"]
+  },
+  {
+    "id": "GI-05.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app cannot find Git on the machine. A person opens the page \"Source control & issues\" of Settings. The status dot on the Git icon is not green.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlSettings.tsx#L119"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["SP-SC-81"]
+  },
+  {
+    "id": "GI-05.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of the open thread has a detached HEAD. A person clicks \"Git action options\" in the details card. The menu shows \"Detached HEAD: create and check out a branch to enable push and pull request actions.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1593"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": []
+  },
+  {
+    "id": "GI-05.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of the open thread has a detached HEAD, and \"Git action options\" is open. A person moves the pointer to \"Push\" and then to \"Create PR\". The two do not react, with the texts \"Detached HEAD: check out a branch before pushing.\" and \"Detached HEAD: check out a branch before creating a pull request.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L236",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L252"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": []
+  },
+  {
+    "id": "GI-05.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has a `pre-push` hook that prints \"checking types\" and waits. A person clicks \"Push\" in \"Git action options\". The Git action shows \"checking types\" below \"Running pre-push...\", and a time in seconds at the right.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L362"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": []
+  },
+  {
+    "id": "GI-05.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of the open thread has a changed file. A person commits it with the message \"Add the form\" in the dialog \"Commit changes\". The Git action shows \"Committed\" with the first 7 characters of the SHA of the new commit, and \"Add the form\" below it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/git/GitManager.ts#L704"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-05.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project whose Repository has no changed file and no commit to push. A person opens the details card with \"Toggle thread details\". The card has no Git action and no \"Git action options\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1195"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": []
+  },
+  {
+    "id": "GI-05.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project whose Repository is on `main` and has a changed file. A person opens the details card with \"Toggle thread details\". The Git action shows \"Commit & push\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1195"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": []
+  },
+  {
+    "id": "GI-05.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of the open thread is not on the remote, and it has no changed file, no commit that `main` does not have and no pull request. A person moves the pointer to the Git action of the details card. The Git action shows \"Push\" and does not react, and the tooltip is \"No local commits to push.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L427"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": []
+  },
+  {
+    "id": "GI-05.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is on the default branch `main`, with no changed file and no commit to push. A person opens a thread that works there and moves the pointer to the Git action of the details card. The Git action shows \"Commit\" and does not react, and the tooltip is \"Branch is up to date. No action needed.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L528"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": []
+  },
+  {
+    "id": "GI-05.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository `web` of a worktree folder has one changed file with 5 added lines and 2 removed lines, and its branch has the open pull request 12. A person opens the details card. The row \"web\" shows \"#12\", \"+5\" and \"-2\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L131"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["MA-905", "AS-4605"]
+  },
+  {
+    "id": "GI-05.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A worktree folder has the Repositories `web` and `api`, and `web` has a detached HEAD. A person opens the details card. The row \"web\" shows \"Detached HEAD\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L129"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["MA-905", "AS-4605"]
+  },
+  {
+    "id": "GI-05.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A worktree folder has the Repositories `web` and `api`, and a person deleted the `.git` file of `api` in it. A person opens the details card. The row \"api\" shows \"Not a Git repository\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L128"
+    ],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["MA-905", "AS-4605"]
+  },
+  {
+    "id": "GI-05.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repositories `web`, `api` and `docs`, and `docs` is ignored. A person opens the details card of a thread that works in the Project folder. The part with the Repositories has the rows \"web\" and \"api\", and no row \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["PM-20", "AS-4605"]
+  },
+  {
+    "id": "GI-05.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Source control & issues\" of Settings. The section \"Version Control\" has the row \"Git\" and no other row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["LO-39"]
+  },
+  {
+    "id": "GI-05.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects a Project on the page \"Source control & issues\". The section \"Version Control\" shows the row \"Git\" with its version and \"Available\" as before, and the button \"Rescan Git and hosting integrations\" reacts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["SP-SC-106"]
+  },
+  {
+    "id": "GI-05.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of the open thread is on the remote with a commit that `main` does not have, and it has no pull request. A person clicks \"Create PR\" in \"Git action options\". No dialog asks for a title or a text, and the fake GitHub has one new pull request from the branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-05",
+    "cites": ["AS-4906", "GC-60"]
+  },
+  {
+    "id": "GI-07.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Submodules\" is \"Recursive\", the Repository has the submodule `lib`, and the agent waits for the setup action, which does not end. A person sends a message with \"New worktree\". The setup card has the stage \"Init submodules\" with a check mark, below \"Check out files\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242", "AS-4608"]
+  },
+  {
+    "id": "GI-07.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action runs, and the agent waits for it. A person looks at the setup card. Its last stage is \"Start agent\", which did not start.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242", "AS-4608"]
+  },
+  {
+    "id": "GI-07.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, the setup action still runs, and the last row of the timeline shows \"Background setup\". A person clicks \"Background setup\". The stages show with the action that runs, with \"Details\" and \"Open terminal\", and with no \"Work locally\" and no \"Cancel\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineWorkGroupRows.tsx#L404"
+    ],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["LP-242", "SP-PR-106"]
+  },
+  {
+    "id": "GI-08.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"disk\" in the search field of Settings. The results have \"Worktree location\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-4"]
+  },
+  {
+    "id": "GI-08.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"recursive\" in the search field of Settings. The results have \"Submodules\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-9"]
+  },
+  {
+    "id": "GI-08.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens \"Advanced\" of the section \"Creation\", goes to the page \"General\", and comes back to the page Worktrees. \"Advanced\" is closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-8"]
+  },
+  {
+    "id": "GI-08.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`settings.jsonc` has \"recursive\" for `worktrees.submodules`. A person opens the page Worktrees with \"All projects\" and opens \"Advanced\" of the section \"Creation\". The row \"Submodules\" shows \"Recursive\" with its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-9", "SP-WT-85"]
+  },
+  {
+    "id": "GI-09.92",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Worktrees of Settings. \"Delete settled scratch folders\" has the description \"Remove scratch folders this many days after their thread settles. Set 0 days to remove them at the next cleanup. Thread history is kept. Scratch files are not in Git, so deleted files cannot be recovered.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-97", "SP-WT-89", "AS-4621"]
+  },
+  {
+    "id": "GI-09.93",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Delete inactive scratch folders\" on, types 14 into its number field and presses Enter. `settings.jsonc` has 14 for `scratchFolders.cleanup.afterDays`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-97", "AS-4621"]
+  },
+  {
+    "id": "GI-09.94",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete settled scratch folders\" has 7 days. A person turns its switch off. The row shows \"Off\" and no number field, and `settings.jsonc` has `null` for `scratchFolders.cleanup.settledAfterDays`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-97", "AS-4621"]
+  },
+  {
+    "id": "GI-09.95",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects a Project on the page Worktrees and moves the pointer to the switch of \"Delete inactive scratch folders\". The tooltip is \"Saved on this machine. Select All projects to change it.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-97", "SP-D15", "GC-33"]
+  },
+  {
+    "id": "GI-09.96",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete worktrees with deleted threads\" is on, and a thread with no Project has an empty Scratch folder. A person deletes the thread, and a cleanup runs. The Scratch folder is on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["GC-30", "SP-WT-28"]
+  }
+]

@@ -1,0 +1,349 @@
+[
+  {
+    "id": "GI-01.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project picker \"No project\". A person looks at the row below the composer card. The row has no control \"Current checkout\" and no control \"New worktree\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L86"
+    ],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["GC-01"]
+  },
+  {
+    "id": "GI-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of a Project is a Repository with no commit. A person opens the menu \"Workspace\" on the home screen with that Project. \"New worktree\" is disabled, with the text \"This repository has no commit yet.\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["PM-31", "AS-4620"]
+  },
+  {
+    "id": "GI-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Workspace\" of Settings has \"New worktree\" for all Projects, and the folder of a Project is a Repository with no commit. A person sends a message in that Project. The agent starts in the Project folder, and the disk has no new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["PM-31", "AS-4620"]
+  },
+  {
+    "id": "GI-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project whose folder is a Repository, and the keyboard focus is in the terminal of its terminal drawer. A person presses Cmd+Shift+X (Ctrl+Shift+X on Windows and Linux). The menu \"Workspace\" does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["KB-48"]
+  },
+  {
+    "id": "GI-01.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, and the row below the composer card shows \"Current checkout\". A person moves the pointer to it. The control has the accessible name \"Workspace\", and the tooltip is \"Current checkout · ⇧⌘X\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbarEnvModeSelector.tsx#L128"
+    ],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["KB-48"]
+  },
+  {
+    "id": "GI-01.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Composer context\" is on in Settings, and a thread works in the Project folder. A person opens the thread. The row below the composer card shows \"Local checkout\", and a click on it opens no menu.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L151"
+    ],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["SP-AP-63", "PM-28"]
+  },
+  {
+    "id": "GI-01.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Composer context\" is on in Settings, and the open thread works in the worktree folder `login-1`. A person moves the pointer to \"login-1\" in the row below the composer card. The tooltip is the full path of the worktree folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbarEnvModeSelector.tsx#L103"
+    ],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["SP-AP-63"]
+  },
+  {
+    "id": "GI-01.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread works in the worktree folder `login-1`. A person right-clicks \"login-1\" in the details card and clicks \"Copy full path\". The clipboard has the full path of the worktree folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.tsx#L142"
+    ],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": []
+  },
+  {
+    "id": "GI-01.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows \"Current checkout\" for the Project \"cogwork\", and no person set a value for \"cogwork\". A pull in the Project folder brings a Project file with the workspace \"worktree\". A person starts a new thread in \"cogwork\". The row below the composer card shows \"New worktree\", and no toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["PF-14", "SP-PR-267"]
+  },
+  {
+    "id": "GI-01.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of \"cogwork\" in the Data folder does not parse. A person selects \"cogwork\" on the page Threads of Settings and moves the pointer to the select of the row \"Workspace\". The select does not react, the row has no reset button, and the tooltip is \"projects/{ProjectId}/settings.jsonc does not parse. Repair the file to change this setting.\", with the ID of \"cogwork\" in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["SP-PR-250"]
+  },
+  {
+    "id": "GI-01.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file in the Project folder has no workspace, and its copy in a worktree folder has the workspace \"worktree\". A person opens the home screen with that Project. The row below the composer card shows \"Current checkout\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["PF-02", "PF-05"]
+  },
+  {
+    "id": "GI-01.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of a Project is a Repository with no commit. A person selects the Project on the page Threads of Settings and opens the select \"Default workspace\". The option \"New worktree\" is disabled, with the text \"This repository has no commit yet.\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-01",
+    "cites": ["PM-31", "AS-4620"]
+  },
+  {
+    "id": "GI-02.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread works in the worktree folder of `fix/login`, the default branch is `main`, and the Project folder is on `develop`. A person clicks the branch row of the details card and selects \"main\". The details card shows \"Current checkout\" and \"main\", the Project folder is on `main`, and the worktree folder stays on `fix/login`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L393"
+    ],
+    "proof": "scenario",
+    "feature": "GI-02",
+    "cites": ["AS-4603", "GC-60"]
+  },
+  {
+    "id": "GI-02.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows \"Current worktree\" and \"fix/login\", and the Project folder is on `main`. A person selects \"main\" in the branch list. The row below the composer card shows \"Current checkout\" and \"main\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L382"
+    ],
+    "proof": "scenario",
+    "feature": "GI-02",
+    "cites": ["GC-03"]
+  },
+  {
+    "id": "GI-02.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"New worktree\" is selected, `fix/login` is in a worktree folder, and the setting \"Start from remote\" is off. A person selects \"fix/login\" in the branch list. The row below the composer card shows \"New worktree\" and \"From fix/login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbarBranchSelector.tsx#L530"
+    ],
+    "proof": "scenario",
+    "feature": "GI-02",
+    "cites": ["GC-13"]
+  },
+  {
+    "id": "GI-02.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is on `main`, and \"Current checkout\" is selected. A person opens the home screen with that Project. The branch control has the accessible name \"Branch: main\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbarBranchSelector.tsx#L991"
+    ],
+    "proof": "scenario",
+    "feature": "GI-02",
+    "cites": []
+  },
+  {
+    "id": "GI-02.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project whose folder is a Repository, and the keyboard focus is in the terminal of its terminal drawer. A person presses Cmd+Shift+G (Ctrl+Shift+G on Windows and Linux). The branch list does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-02",
+    "cites": ["KB-37"]
+  },
+  {
+    "id": "GI-03.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs in a chat thread that works in the worktree folder of `fix/login`, and a Run starts in the same folder. The agent of the Run starts at once, and the turn of the chat thread continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["GC-05"]
+  },
+  {
+    "id": "GI-03.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs in the chat thread \"Fix login\" in a worktree folder, and the thread of a Run works in the same folder. A person opens the thread of the Run. A notice above the composer shows \"Fix login is working in this folder.\" and the button \"Open thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["AS-4601", "GC-05"]
+  },
+  {
+    "id": "GI-03.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs in the chat thread \"Fix login\" in a worktree folder, and a Run starts in the same folder. The input that the fake Harness gets for the turn of the Run has the title \"Fix login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["GC-05", "GC-A3"]
+  },
+  {
+    "id": "GI-03.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"New thread on fix/login\", and the row below the composer card shows \"Current worktree\". The person opens the menu \"Workspace\". It has \"Current worktree\" and \"New worktree\", and no \"Current checkout\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L138"
+    ],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["LP-75"]
+  },
+  {
+    "id": "GI-03.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"New thread on fix/login\", selects \"New worktree\" in the menu \"Workspace\", and sends a message. The disk has one new worktree folder, the agent of the new thread starts in it, and the folder of `fix/login` stays.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbarEnvModeSelector.tsx#L114"
+    ],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["GC-13"]
+  },
+  {
+    "id": "GI-03.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on `fix/login` has the newest activity of the threads that work in a worktree folder, and a thread on `feat/form` the next. A person selects \"Previous worktree\" with \"fix/login\" and opens the menu \"Workspace\" again. The item \"Previous worktree\" shows \"feat/form\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L171"
+    ],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": []
+  },
+  {
+    "id": "GI-03.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The threads of a Project have only one worktree folder. A person selects \"Previous worktree\" and opens the menu \"Workspace\" again. The menu has no \"Previous worktree\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L171"
+    ],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": []
+  },
+  {
+    "id": "GI-03.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project with a thread in a worktree folder and \"Current checkout\", and the keyboard focus is in the terminal of its terminal drawer. A person presses Cmd+Shift+L (Ctrl+Shift+L on Windows and Linux). The row below the composer card still shows \"Current checkout\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["KB-42"]
+  },
+  {
+    "id": "GI-04.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Branch prefix\" has \"ts\", and the request for the branch name fails. A person sends the first message of a thread with \"New worktree\". The agent starts in the worktree folder, and its branch is `ts/` with 8 characters from `0` to `9` and `a` to `f` after it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ThreadLaunchService.ts#L742"
+    ],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["GC-14"]
+  },
+  {
+    "id": "GI-04.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in one new worktree folder, and the Harness has not given the name of its branch yet. The Harness gives the name \"add search\". The branch row of the details card of each of the two threads shows \"cogwork/add-search\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["GC-14"]
+  },
+  {
+    "id": "GI-04.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Worktree branch naming\" has \"Custom instructions\", the Repository has the branch `julius/add-search`, and the Harness gives the name \"julius/add-search\". A person sends the first message of a thread with \"New worktree\". The branch is `julius/add-search-1`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["GC-14", "SP-WT-95"]
+  },
+  {
+    "id": "GI-04.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the branch `12-the-login-fails` with a commit that the default branch does not have, and then a Run starts for the issue 12 with the title \"The login fails\". A person opens the thread of the Run. The branch row of the details card shows \"12-the-login-fails\", and the worktree folder has the commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["GC-14"]
+  }
+]

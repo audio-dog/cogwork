@@ -15,14 +15,14 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project folder is on the default branch `main` and has a changed file. A person clicks \"Commit & push\" in the details card. A dialog opens with the title \"Commit & push to default ref?\" and the buttons \"Abort\", \"Commit & push to main\" and \"Check out feature branch & continue\", and the remote gets no commit.",
+    "words": "The Project folder is on the default branch `main` and has a changed file. A person clicks \"Commit & push\" in the details card. A dialog opens with the title \"Commit & push to default branch?\" and the buttons \"Abort\", \"Commit & push to main\" and \"Check out feature branch & continue\", and the remote gets no commit.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L551",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/gitActions.ts#L464",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L2105"
     ],
     "proof": "scenario",
     "feature": "GI-05",
-    "cites": ["GC-62"]
+    "cites": ["GC-62", "AS-4803"]
   },
   {
     "id": "GI-05.24",
@@ -173,7 +173,7 @@
     ],
     "proof": "scenario",
     "feature": "GI-05",
-    "cites": ["AS-4606", "SP-SC-81"]
+    "cites": ["AS-4606", "SP-SC-81", "AS-4901"]
   },
   {
     "id": "GI-05.37",
@@ -304,7 +304,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project action \"Install\" runs on worktree creation and does not end. A person sends a message with \"New worktree\". The thread shows the setup card with \"Setting up worktree…\", the stages \"Fetch base branch\" and \"Check out files\" with a check mark, and the stage \"Install\" that runs.",
+    "words": "The Project action \"Install\" runs on worktree creation and does not end, and the agent waits for it. A person sends a message with \"New worktree\". The thread shows the setup card with \"Setting up worktree…\", the stages \"Fetch base branch\" and \"Check out files\" with a check mark, and the stage \"Install\" that runs.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-07",
@@ -315,7 +315,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The setup action printed 6 lines and did not end. A person looks at the setup card. The card shows the last 4 lines below the stage of the action.",
+    "words": "The setup action printed 6 lines and did not end, and the agent waits for it. A person looks at the setup card. The card shows the last 4 lines below the stage of the action.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-07",
@@ -326,7 +326,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The setup card shows. A person clicks \"Details\". The card shows \"Branch\" with the name of the branch, and \"Setup\" with the command of the setup action.",
+    "words": "The setup action runs, and the agent waits for it. A person clicks \"Details\". The card shows \"Branch\" with the name of the branch, and \"Setup\" with the command of the setup action.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-07",
@@ -337,22 +337,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The setup action runs. A person clicks \"Open terminal\" on the setup card. The terminal of the setup action opens with its output.",
+    "words": "The setup action runs, and the agent waits for it. A person clicks \"Open terminal\" on the setup card. The terminal of the setup action opens with its output.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-07",
-    "cites": ["LP-242"]
+    "cites": ["LP-242", "AS-5406"]
   },
   {
     "id": "GI-07.5",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The setup action runs, and it does not end. A person looks at the setup card. It has the buttons \"Details\", \"Open terminal\", \"Work locally\" and \"Cancel\".",
+    "words": "The setup action runs, and the agent waits for it. A person looks at the setup card. It has the buttons \"Details\", \"Open terminal\", \"Work locally\" and \"Cancel\".",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-07",
-    "cites": ["LP-242"]
+    "cites": ["LP-242", "SP-PR-106"]
   },
   {
     "id": "GI-07.6",

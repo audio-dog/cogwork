@@ -48,9 +48,9 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Repository has the branch `cogwork/add-search`, and the Harness gives the name \"add search\". A person sends the first message of a thread with \"New worktree\". The branch is `cogwork/add-search-2`.",
+    "words": "The Repository has the branch `cogwork/add-search`, and the Harness gives the name \"add search\". A person sends the first message of a thread with \"New worktree\". The branch is `cogwork/add-search-1`.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/vcs/GitVcsDriverCore.ts#L9743"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/vcs/GitVcsDriverCore.ts#L2018"
     ],
     "proof": "scenario",
     "feature": "GI-04",
@@ -107,7 +107,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Branch prefix\" has \"ts\", and a Run of a Work item worked in a worktree folder. A person opens the thread of the Run. The branch row of the details card shows a branch that does not start with \"ts/\".",
+    "words": "\"Branch prefix\" has \"ts\", and a Run of the issue 12 with the title \"The login fails\" worked in a new worktree folder. A person opens the thread of the Run. The branch row of the details card shows \"12-the-login-fails\".",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-04",
@@ -260,7 +260,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The branch of the open thread has an open pull request. A person clicks \"Git action options\" in the details card. The menu has \"Commit\" and \"Push\", and no \"Create PR\".",
+    "words": "The branch of the open thread has a changed file and an open pull request. A person clicks \"Git action options\" in the details card. The menu has \"Commit\" and \"Push\", and no \"Create PR\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L176"
     ],
@@ -273,7 +273,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The working folder of the open thread has no changed file and no commit to push. A person opens \"Git action options\" and moves the pointer to \"Commit\" and then to \"Push\". The two do not react, with the texts \"Worktree is clean. Make changes before committing.\" and \"No local commits to push.\"",
+    "words": "The branch of the open thread is on the remote with a commit that `main` does not have, and it has no changed file, no commit to push and no pull request. A person opens \"Git action options\" and moves the pointer to \"Commit\" and then to \"Push\". The two do not react, with the texts \"Worktree is clean. Make changes before committing.\" and \"No local commits to push.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L229",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L245"
@@ -287,7 +287,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The branch of the open thread has no commit that `main` does not have. A person opens \"Git action options\" and moves the pointer to \"Create PR\". It does not react, and the text is \"No local commits to include in a pull request.\"",
+    "words": "The branch of the open thread has a changed file and no commit that `main` does not have. A person opens \"Git action options\" and moves the pointer to \"Create PR\". It does not react, and the text is \"No local commits to include in a pull request.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L276"
     ],
