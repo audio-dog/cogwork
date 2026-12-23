@@ -43,6 +43,22 @@
       {
         "row": "SP-AP-152",
         "reason": "Not ST-26: the row is about the switch \"Word wrap\". TL-12 has it."
+      },
+      {
+        "row": "SP-FR-257",
+        "reason": "The row is about the menu of the Project picker of Settings. PJ-10 and PJ-06 have it."
+      },
+      {
+        "row": "SP-PR-248",
+        "reason": "The row is about an archived Project in the Project picker of Settings. PJ-10 and PJ-06 have it."
+      },
+      {
+        "row": "SP-PR-278",
+        "reason": "The row is about the last good values of a Project file that does not parse. PJ-09, PJ-07, PJ-05 and GI-10 have it."
+      },
+      {
+        "row": "SP-MP-47",
+        "reason": "The row is about the effort menu of Settings. MO-07 has it."
       }
     ],
     "toOthers": []
