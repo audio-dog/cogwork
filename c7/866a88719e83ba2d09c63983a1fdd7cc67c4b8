@@ -1,0 +1,35 @@
+docs/decisions/areas/chat-out-of-scope-groups.json
+  s_c8d82926218d7d::t_1a1fa38ef987dc 76-147
+docs/decisions/rows/1523-features-settings-frame-2.json
+  s_c8d82926218d7d::t_50700ae6e0cb41 244-250
+docs/decisions/rows/1523-features-timeline-2.json
+  s_c8d82926218d7d::t_088a95953ffb94 15-42,74-84
+docs/decisions/rows/1523-features-turn-control-2.json
+  s_c8d82926218d7d::t_9192fcfbbf50b2 270-281
+docs/decisions/rows/chat-out-of-scope-groups-1.json
+  s_c8d82926218d7d::t_10744c7733a5b0 1-135
+docs/decisions/rows/chat-out-of-scope-groups-2.json
+  s_c8d82926218d7d::t_a623faa775e2ab 1-250
+docs/decisions/rows/chat-out-of-scope-groups-3.json
+  s_c8d82926218d7d::t_b670c5a0ebb462 1-184
+docs/decisions/rows/chat-out-of-scope-groups-assumptions-1.json
+  s_c8d82926218d7d::t_f64f8b8cb545b3 1-37
+docs/spec/chat/out-of-scope-groups.md
+  s_c8d82926218d7d::t_270536137b4c02 1-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c7866a88719e83ba2d09c63983a1fdd7cc67c4b8",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
