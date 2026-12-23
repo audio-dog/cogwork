@@ -67,3 +67,10 @@ A person can name a pull request of the Repository with its number or with a wor
 
 <!-- decisions:out-of-scope CO-08 -->
 <!-- decisions:end -->
+
+## A row that a later row replaced
+
+This row belongs to no feature. Its words name the row that has its place.
+
+<!-- decisions:rows LP-122 -->
+<!-- decisions:end -->
