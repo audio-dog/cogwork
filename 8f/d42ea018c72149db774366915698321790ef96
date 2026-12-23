@@ -1,0 +1,29 @@
+docs/decisions/areas/chat-secrets.json
+  s_c8d82926218d7d::t_59a9c4b46385a6 17-22
+docs/decisions/audits/chat-secrets-1-a.json
+  s_c8d82926218d7d::t_07b17c1f88370b 14-18,24-28,34-38,44-48,54-58,64-68,74-78,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,194-198,204-208,214-218,224-228,234-238,244-248
+docs/decisions/rows/1523-features-tools-skills-secrets-2.json
+  s_c8d82926218d7d::t_1f0c55cbb84950 77-85,176-185,214-216,247-265
+docs/decisions/rows/chat-secrets-1.json
+  s_c8d82926218d7d::t_b81a931f2cc7e7 160-163,166,216,328,332
+docs/decisions/rows/chat-secrets-2.json
+  s_c8d82926218d7d::t_e1d8429f721d63 121,156,189,193,314
+docs/decisions/rows/chat-secrets-3.json
+  s_c8d82926218d7d::t_7868f0f77a2a87 33,128,132-299
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8fd42ea018c72149db774366915698321790ef96",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
