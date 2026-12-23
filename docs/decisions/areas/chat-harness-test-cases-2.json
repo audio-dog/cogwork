@@ -11,7 +11,16 @@
       "to": 7799
     },
     "reads": [],
-    "notHere": [],
+    "notHere": [
+      {
+        "row": "HT-201",
+        "reason": "TC-03 lists the case. Not TC-04: the case proves that a steer joins the turn, and the setting of TC-04 only selects a steer or a queued message."
+      },
+      {
+        "row": "HM-1",
+        "reason": "SA-09 lists the test. Not SA-06b: the test is about the mark `needs-person`, which SA-09 builds."
+      }
+    ],
     "toOthers": [
       { "row": "HT-1304", "feature": "DI-09" },
       { "row": "HT-1305", "feature": "DI-09" },
@@ -99,8 +108,6 @@
       { "row": "HT-103", "feature": "SH-04" },
       { "row": "HT-104", "feature": "PL-04" },
       { "row": "HT-105", "feature": "TL-8" },
-      { "row": "HT-201", "feature": "TC-03" },
-      { "row": "HT-201", "feature": "TC-04" },
       { "row": "HT-202", "feature": "TC-03" },
       { "row": "HT-203", "feature": "TC-03" },
       { "row": "HT-204", "feature": "TC-03" },
