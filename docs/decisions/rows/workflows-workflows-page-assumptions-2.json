@@ -33,17 +33,6 @@
     "state": "open"
   },
   {
-    "id": "AS-7118",
-    "ticket": 1538,
-    "kind": "assumption",
-    "system": "afk",
-    "words": "AS-3203 gives the four commands of WR-Q11, and the command of a filter does the click on its chip. While the Workflows are open, the sidebar has no chips (WR-A9), and no row says what the command of a filter does then. The command closes the Workflows and turns the filter on, also when this filter was on before the Workflows opened. The other choice: the command does nothing while the Workflows are open.",
-    "reason": "A person who gives the command wants to see this list. WR-73 closes the Workflows with one click also.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-7119",
     "ticket": 1538,
     "kind": "assumption",

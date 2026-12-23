@@ -295,5 +295,16 @@
     "proof": "scenario",
     "feature": "AU-06",
     "cites": ["AS-7122", "NW-08"]
+  },
+  {
+    "id": "AU-06.255",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflows are open with \"Implement\". A person looks at the window. It has no bar with a control for the layouts, the menu \"States\" or the notes of the prototype.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-06",
+    "cites": ["WR-81", "RD-2103"]
   }
 ]

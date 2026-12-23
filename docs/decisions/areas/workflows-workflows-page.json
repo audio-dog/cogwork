@@ -4,7 +4,24 @@
     "spec": "workflows",
     "about": "the Workflows page with the \"Needs you\" queue",
     "features": ["AU-06"],
-    "rows": ["OS-04", "OS-05"],
+    "rows": [
+      "OS-04",
+      "LP-143",
+      "LP-144",
+      "LP-145",
+      "LP-146",
+      "LP-154",
+      "LP-155",
+      "LP-156",
+      "LP-157",
+      "LP-158",
+      "LP-159",
+      "LP-161",
+      "WE-D5",
+      "WE-G5",
+      "WE-1",
+      "WE-2"
+    ],
     "assumptionIds": {
       "prefix": "AS",
       "from": 7101,
@@ -94,7 +111,6 @@
         "reason": "The one-line row and the slim row of the thread list, which TH-14, TH-15 and TH-23 build."
       },
       { "row": "WR-67", "reason": "The right panel of a thread, which TH-25 builds." },
-      { "row": "WR-81", "reason": "The bar of the prototype. The product does not have it." },
       { "row": "MA-525", "reason": "Not built now. AU-17 has it, because it is about the Tool `result`." },
       { "row": "MA-528", "reason": "A rule of the generated test, which AU-07a builds." },
       { "row": "MA-529", "reason": "A fact for the generated test, which AU-07a builds." },
@@ -103,14 +119,6 @@
       {
         "row": "AS-7902",
         "reason": "Not AU-06: the row is about a bot in Slack, which no feature builds. It names AU-06 only in its reason."
-      },
-      {
-        "row": "AS-7405",
-        "reason": "Not AU-06: FS-A8 decides the same point, and AU-06 lists it. AU-06.170 is its line."
-      },
-      {
-        "row": "AS-3404",
-        "reason": "Not AU-06: AS-3203 decides the same four commands and has the lower number, and AU-06 lists it."
       },
       {
         "row": "AS-5201",
@@ -123,10 +131,6 @@
       {
         "row": "AS-5205",
         "reason": "Not AU-06: a notification that Cogwork does not send, which NO-01 builds."
-      },
-      {
-        "row": "AS-5211",
-        "reason": "Not AU-06: the notification of an account, which NO-01 builds. HA-15 and AS-3518 have the entry in \"Needs you\"."
       },
       {
         "row": "HA-14",
@@ -152,7 +156,14 @@
       },
       { "row": "RD-845", "reason": "Not AU-06: the session of the list of Workflows, which AU-05 reworks." },
       { "row": "RD-847", "reason": "Not AU-06: the session of the list of Workflows, which AU-05 reworks." },
-      { "row": "RD-848", "reason": "Not AU-06: the export and the import of a Workflow, which AU-05 builds." }
+      {
+        "row": "RD-848",
+        "reason": "Not AU-06: the export and the import of a Workflow, which AU-05 builds."
+      },
+      {
+        "row": "OS-05",
+        "reason": "Not AU-06: which proof a build ticket needs, a rule that the area verification-proof has in its rows."
+      }
     ],
     "toOthers": [
       { "row": "MA-515", "feature": "AU-05" },
@@ -168,16 +179,13 @@
       { "row": "WR-78", "feature": "AU-05" },
       { "row": "WR-79", "feature": "AU-05" },
       { "row": "WR-82", "feature": "AU-05" },
-      { "row": "WR-83", "feature": "AU-05" },
       { "row": "WR-D6", "feature": "AU-05" },
-      { "row": "FS-A8", "feature": "AU-05" },
       { "row": "NW-22", "feature": "AU-05" },
       { "row": "NW-40", "feature": "AU-05" },
       { "row": "NW-41", "feature": "AU-05" },
       { "row": "NW-A4", "feature": "AU-05" },
       { "row": "NW-A5", "feature": "AU-05" },
       { "row": "AS-7107", "feature": "AU-05" },
-      { "row": "WR-G11", "feature": "AU-05" },
       { "row": "WR-G10", "feature": "AU-05" },
       { "row": "SL-40", "feature": "SA-02" },
       { "row": "WR-Q3", "feature": "SA-02" },
@@ -187,7 +195,6 @@
       { "row": "NW-22", "feature": "AU-07a" },
       { "row": "NW-24", "feature": "AU-07a" },
       { "row": "DL-06", "feature": "AU-08" },
-      { "row": "RD-532", "feature": "AU-08" },
       { "row": "RD-524", "feature": "AU-08" },
       { "row": "RD-531", "feature": "AU-08" },
       { "row": "NW-09", "feature": "AU-16" },
@@ -200,7 +207,6 @@
       { "row": "AS-7103", "feature": "PS-04" },
       { "row": "AS-7109", "feature": "ST-04" },
       { "row": "WR-Q11", "feature": "ST-03" },
-      { "row": "AS-7115", "feature": "TH-01" },
       { "row": "MA-1132", "feature": "IS-07" },
       { "row": "AS-7122", "feature": "AU-07a" }
     ]
