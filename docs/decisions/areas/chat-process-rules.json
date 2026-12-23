@@ -4,7 +4,109 @@
     "spec": "chat",
     "about": "the decisions about the process of the rework that no feature builds",
     "features": [],
-    "rows": [],
+    "rows": [
+      "PD-01",
+      "PD-02",
+      "PD-03",
+      "PD-04",
+      "PD-05",
+      "PD-06",
+      "PD-07",
+      "PD-08",
+      "PD-09",
+      "PD-10",
+      "PD-11",
+      "PD-12",
+      "PD-13",
+      "PD-14",
+      "PD-15",
+      "PD-16",
+      "PD-17",
+      "PD-18",
+      "PD-19",
+      "PD-20",
+      "PD-21",
+      "PD-22",
+      "PD-23",
+      "PD-25",
+      "PD-26",
+      "PD-27",
+      "CS-01",
+      "CS-02",
+      "CS-03",
+      "CS-04",
+      "CS-05",
+      "CS-06",
+      "CS-07",
+      "CS-10",
+      "CS-11",
+      "CS-12",
+      "CS-13",
+      "CS-14",
+      "CS-15",
+      "CS-16",
+      "CS-17",
+      "CS-19",
+      "MA-331",
+      "CS-20",
+      "CS-21",
+      "CS-22",
+      "CS-23",
+      "CS-24",
+      "CS-30",
+      "DL-01",
+      "DL-02",
+      "DL-03",
+      "DL-04",
+      "DL-06",
+      "DL-07",
+      "DL-08",
+      "DL-09",
+      "DL-10",
+      "DL-11",
+      "DL-12",
+      "DL-13",
+      "DL-14",
+      "DL-15",
+      "DL-16",
+      "DL-17",
+      "MA-308",
+      "MA-330",
+      "MA-1304",
+      "DA-01",
+      "DF-01",
+      "DF-02",
+      "DF-03",
+      "DF-04",
+      "DF-05",
+      "DF-06",
+      "DF-07",
+      "CS-18",
+      "MA-1101",
+      "MA-1102",
+      "MA-1103",
+      "MA-1104",
+      "MA-1204",
+      "MA-1302",
+      "IN-05",
+      "IN-08",
+      "MA-Q16",
+      "R-01",
+      "R-02",
+      "R-03",
+      "R-04",
+      "R-05",
+      "R-06",
+      "R-07",
+      "R-08",
+      "R-09",
+      "R-10",
+      "R-11",
+      "R-12",
+      "R-13",
+      "R-14",
+      "MA-1105"
+    ],
     "assumptionIds": {
       "prefix": "AS",
       "from": 7901,
@@ -35,7 +137,449 @@
       "https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785",
       "https://github.com/audio-dog/cogwork/issues/1729"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "MA-702",
+        "reason": "The row is about a second delivery of the same Trigger event. AU-07a lists it, and it states no rule of the process."
+      },
+      {
+        "row": "MA-1107",
+        "reason": "The row is about a slow poll of a Trigger source, a known gap. AU-07a lists it, and it states no rule of the process."
+      },
+      {
+        "row": "MA-1108",
+        "reason": "The row is about the test of the Assignee allowlist. AU-07a lists it, and it states no rule of the process."
+      },
+      {
+        "row": "MA-1303",
+        "reason": "The row is about a version update of the Cursor SDK and its Recordings. The area verification-proof has it in `rows`."
+      },
+      {
+        "row": "MA-305",
+        "reason": "The row is about the deletion of the Activity session of the renderer. It is work of the area deletion-desktop, which reads the lists of these files and has RD-802, the row of the Board atom."
+      },
+      {
+        "row": "RD-1258",
+        "reason": "The row is the deletion list entry of one engine file, and the area deletion-engine places it. DL-06 is the decision, and it is in `rows` here."
+      },
+      {
+        "row": "RD-1946",
+        "reason": "The row is the deletion list entry of one dependency of the contracts, and the area deletion-packages places it. CS-05 is the decision, and it is in `rows` here."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "CS-01",
+        "feature": "TC-01"
+      },
+      {
+        "row": "CS-01",
+        "feature": "MS-05"
+      },
+      {
+        "row": "CS-01",
+        "feature": "MS-06"
+      },
+      {
+        "row": "CS-02",
+        "feature": "TC-01"
+      },
+      {
+        "row": "CS-03",
+        "feature": "TC-01"
+      },
+      {
+        "row": "CS-05",
+        "feature": "TC-01"
+      },
+      {
+        "row": "CS-05",
+        "feature": "US-04"
+      },
+      {
+        "row": "CS-05",
+        "feature": "AU-12"
+      },
+      {
+        "row": "CS-05",
+        "feature": "SH-15"
+      },
+      {
+        "row": "CS-05",
+        "feature": "CO-19"
+      },
+      {
+        "row": "CS-06",
+        "feature": "SE-05"
+      },
+      {
+        "row": "CS-06",
+        "feature": "GI-01"
+      },
+      {
+        "row": "CS-08",
+        "feature": "MO-02"
+      },
+      {
+        "row": "CS-08",
+        "feature": "DI-09"
+      },
+      {
+        "row": "CS-12",
+        "feature": "IS-03a"
+      },
+      {
+        "row": "CS-12",
+        "feature": "IS-04"
+      },
+      {
+        "row": "CS-12",
+        "feature": "SC-01a"
+      },
+      {
+        "row": "CS-13",
+        "feature": "TC-02"
+      },
+      {
+        "row": "CS-14",
+        "feature": "IS-06"
+      },
+      {
+        "row": "CS-14",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "CS-16",
+        "feature": "MS-04"
+      },
+      {
+        "row": "CS-17",
+        "feature": "TC-01"
+      },
+      {
+        "row": "CS-17",
+        "feature": "SH-01"
+      },
+      {
+        "row": "CS-18",
+        "feature": "TC-09"
+      },
+      {
+        "row": "CS-19",
+        "feature": "MS-06"
+      },
+      {
+        "row": "HI-10",
+        "feature": "TC-01"
+      },
+      {
+        "row": "PO-10",
+        "feature": "TC-01"
+      },
+      {
+        "row": "PO-10",
+        "feature": "TC-06"
+      },
+      {
+        "row": "PO-35",
+        "feature": "TC-01"
+      },
+      {
+        "row": "PO-35",
+        "feature": "TC-09"
+      },
+      {
+        "row": "DL-01",
+        "feature": "MO-01"
+      },
+      {
+        "row": "DL-01",
+        "feature": "PS-01"
+      },
+      {
+        "row": "DL-02",
+        "feature": "TC-01"
+      },
+      {
+        "row": "DL-02",
+        "feature": "MO-05"
+      },
+      {
+        "row": "DL-03",
+        "feature": "AU-05"
+      },
+      {
+        "row": "DL-04",
+        "feature": "MS-02"
+      },
+      {
+        "row": "DL-04",
+        "feature": "MS-07"
+      },
+      {
+        "row": "DL-05",
+        "feature": "SA-02"
+      },
+      {
+        "row": "DL-06",
+        "feature": "AU-06"
+      },
+      {
+        "row": "DL-06",
+        "feature": "AU-08"
+      },
+      {
+        "row": "DL-06",
+        "feature": "IS-07"
+      },
+      {
+        "row": "DL-08",
+        "feature": "CO-10"
+      },
+      {
+        "row": "DL-09",
+        "feature": "MS-06"
+      },
+      {
+        "row": "DL-09",
+        "feature": "MS-07"
+      },
+      {
+        "row": "DL-11",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "DL-12",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "DL-13",
+        "feature": "AU-06"
+      },
+      {
+        "row": "DL-14",
+        "feature": "AU-08"
+      },
+      {
+        "row": "DL-16",
+        "feature": "MO-02"
+      },
+      {
+        "row": "DL-17",
+        "feature": "PS-06"
+      },
+      {
+        "row": "HA-A1",
+        "feature": "PS-06"
+      },
+      {
+        "row": "DA-01",
+        "feature": "AU-13"
+      },
+      {
+        "row": "DF-01",
+        "feature": "TC-09"
+      },
+      {
+        "row": "DF-02",
+        "feature": "PJ-13"
+      },
+      {
+        "row": "MA-1101",
+        "feature": "CO-20"
+      },
+      {
+        "row": "IN-01",
+        "feature": "MO-10"
+      },
+      {
+        "row": "IN-01",
+        "feature": "SH-09"
+      },
+      {
+        "row": "IN-02",
+        "feature": "SH-09"
+      },
+      {
+        "row": "IN-02",
+        "feature": "TC-08"
+      },
+      {
+        "row": "IN-03",
+        "feature": "SH-15"
+      },
+      {
+        "row": "IN-03",
+        "feature": "MS-04"
+      },
+      {
+        "row": "IN-03",
+        "feature": "SH-09"
+      },
+      {
+        "row": "IN-04",
+        "feature": "MO-10"
+      },
+      {
+        "row": "IN-05",
+        "feature": "TL-2"
+      },
+      {
+        "row": "IN-06",
+        "feature": "AU-22"
+      },
+      {
+        "row": "IN-06",
+        "feature": "TH-18"
+      },
+      {
+        "row": "IN-07",
+        "feature": "SH-01"
+      },
+      {
+        "row": "IN-09",
+        "feature": "MS-06"
+      },
+      {
+        "row": "MA-1207",
+        "feature": "SH-01"
+      },
+      {
+        "row": "AS-7903",
+        "feature": "AU-22"
+      },
+      {
+        "row": "AS-7903",
+        "feature": "TL-2"
+      },
+      {
+        "row": "AS-7903",
+        "feature": "TH-18"
+      },
+      {
+        "row": "MA-302",
+        "feature": "MS-02"
+      },
+      {
+        "row": "MA-302",
+        "feature": "SE-05"
+      },
+      {
+        "row": "MA-303",
+        "feature": "MS-02"
+      },
+      {
+        "row": "MA-303",
+        "feature": "SE-05"
+      },
+      {
+        "row": "MA-304",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-304",
+        "feature": "TC-03"
+      },
+      {
+        "row": "MA-701",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-701",
+        "feature": "SH-01"
+      },
+      {
+        "row": "MA-703",
+        "feature": "TL-8"
+      },
+      {
+        "row": "MA-704",
+        "feature": "SA-01"
+      },
+      {
+        "row": "MA-901",
+        "feature": "MO-05"
+      },
+      {
+        "row": "MA-901",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-928",
+        "feature": "DI-09"
+      },
+      {
+        "row": "MA-928",
+        "feature": "CO-23"
+      },
+      {
+        "row": "MA-1106",
+        "feature": "AU-06"
+      },
+      {
+        "row": "MA-1106",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "MA-1301",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-1301",
+        "feature": "US-08"
+      },
+      {
+        "row": "MA-1301",
+        "feature": "TL-11"
+      },
+      {
+        "row": "MA-1304",
+        "feature": "TC-17"
+      },
+      {
+        "row": "PM-36",
+        "feature": "PJ-09"
+      },
+      {
+        "row": "PM-36",
+        "feature": "MS-06"
+      },
+      {
+        "row": "PM-36",
+        "feature": "CO-11"
+      },
+      {
+        "row": "SP-FR-256",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-FR-256",
+        "feature": "PJ-09"
+      },
+      {
+        "row": "QG-1",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "QG-1",
+        "feature": "PJ-09"
+      },
+      {
+        "row": "QG-2",
+        "feature": "MS-07"
+      },
+      {
+        "row": "QG-2",
+        "feature": "AQ-09"
+      },
+      {
+        "row": "QG-3",
+        "feature": "GI-08"
+      },
+      {
+        "row": "QG-3",
+        "feature": "GI-09"
+      }
+    ]
   }
 ]
