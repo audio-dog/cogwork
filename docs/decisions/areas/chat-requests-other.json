@@ -21,6 +21,10 @@
       {
         "row": "SP-TO-135",
         "reason": "Not AQ-09: the row is about the text of a server on the Tools page of Settings, which MS-07 has. SP-D20 gives this feature the decision."
+      },
+      {
+        "row": "LP-274",
+        "reason": "Not AQ-13: the row is about the line at the end of the timeline of the parent thread, which SA-09 builds (SA-09.5). AQ-13 has the wake turn and the answer."
       }
     ],
     "toOthers": [
@@ -63,7 +67,6 @@
       { "row": "SL-21", "feature": "AQ-04" },
       { "row": "SL-21", "feature": "SA-09" },
       { "row": "AS-6201", "feature": "AQ-01" },
-      { "row": "AS-6204", "feature": "AQ-02" },
       { "row": "AS-6205", "feature": "AQ-03" },
       { "row": "AS-6206", "feature": "AQ-03" },
       { "row": "AS-6207", "feature": "AQ-01" },

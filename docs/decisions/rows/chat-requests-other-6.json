@@ -40,11 +40,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The shelf \"Working\" is open, and the open list has the card of a second thread with \"Input\". The agent of the first thread calls the Tool `thread-answer` with the open question of the second thread and an answer. The card of the second thread moves to the shelf \"Working\".",
+    "words": "The agent of a first thread works, and its card is in the open shelf \"Working\". The open list has the card of a second thread with \"Input\". The first agent calls the Tool `thread-answer` with the open question of the second thread and an answer, and the turn of the second thread continues. The card of the second thread moves to the shelf \"Working\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-13",
-    "cites": ["TO-11", "LP-62"]
+    "cites": ["TO-11", "LP-62", "LP-33"]
   },
   {
     "id": "AQ-13.5",
@@ -62,7 +62,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A second thread, which the person started, has an agent question with the header \"Database\" and the options \"SQLite\" and \"Postgres\". A person answers it in the second thread. Then the agent of the first thread calls the Tool `thread-answer` for the same request. The Tool call gives a failure, and the timeline of the second thread keeps the answer of the person.",
+    "words": "A second thread, which the person started, has an agent question with the header \"Database\" and the options \"SQLite\" and \"Postgres\". A person answers it with \"Postgres\" in the second thread. Then the agent of the first thread calls the Tool `thread-answer` for the same request with \"SQLite\". The Tool call gives a failure, and the timeline of the second thread keeps \"Answered questions · Database: Postgres\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-13",
@@ -77,7 +77,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-13",
-    "cites": ["SL-20", "AM-05", "TO-11", "TO-40", "AS-6208"]
+    "cites": ["SL-20", "AM-05", "TO-11", "TO-40", "AS-6208", "LP-255"]
   },
   {
     "id": "AQ-13.8",
@@ -95,7 +95,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread that the agent of a parent thread started asks an agent question, and the turn of the parent thread ended. A new turn starts in the parent thread, and its fake Harness gets a message with the question.",
+    "words": "The Subagent \"Check the tests\", which the agent of a parent thread started with the Tool `thread-start`, asks an agent question, and the turn of the parent thread ended. A new turn starts in the parent thread, and its fake Harness gets a message with the question.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-13",
@@ -106,7 +106,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread that the agent of a parent thread started asks an agent question, and the turn of the parent thread ended. The parent agent calls the Tool `thread-answer` in its wake turn. The timeline of the child thread shows the line \"Answered questions\" with that answer.",
+    "words": "The Subagent \"Check the tests\", which the agent of a parent thread started with the Tool `thread-start`, asks an agent question, and the turn of the parent thread ended. The parent agent calls the Tool `thread-answer` in its wake turn. The timeline of the child thread shows the line \"Answered questions\" with that answer.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-13",
@@ -117,33 +117,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread that the agent of a parent thread started asks an agent question, and the turn of the parent thread ended. The parent agent asks its person the same question in its wake turn. The drawer above the composer of the parent thread shows the question, and the question in the child thread stays open.",
+    "words": "The Subagent \"Check the tests\", which the agent of a parent thread started with the Tool `thread-start`, asks an agent question, and the turn of the parent thread ended. The parent agent asks its person the same question in its wake turn. The drawer above the composer of the parent thread shows the question, and the question in the child thread stays open.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-13",
     "cites": ["AM-13", "TO-61", "LP-261"]
   },
   {
-    "id": "AQ-13.12",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A thread that the agent of a parent thread started asks an agent question, and the turn of the parent thread ended. The parent thread shows \"Subagent needs input\", the title of the child thread, and \"Open question\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "AQ-13",
-    "cites": ["LP-274", "AM-13"]
-  },
-  {
     "id": "AQ-13.13",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The shelf \"Working\" is open, and the open list has the card of a thread of a Run with \"Input\". The agent of a chat thread calls the Tool `thread-answer` with the open question of that thread and an answer. The card of the thread of the Run moves to the shelf \"Working\".",
+    "words": "The agent of a chat thread works, and its card is in the open shelf \"Working\". The open list has the card of a thread of a Run with \"Input\". The agent calls the Tool `thread-answer` with the open question of the thread of the Run and an answer, and the turn of that thread continues. The card of the thread of the Run moves to the shelf \"Working\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-13",
-    "cites": ["TO-10", "AM-10", "LP-62"]
+    "cites": ["TO-10", "AM-10", "LP-62", "LP-33"]
   },
   {
     "id": "AQ-13.14",
@@ -155,5 +144,93 @@
     "proof": "scenario",
     "feature": "AQ-13",
     "cites": ["AM-13", "AM-10", "LP-62"]
+  },
+  {
+    "id": "AQ-13.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread on Codex has an agent question that does not block its turn, with the header \"Database\" and the options \"SQLite\" and \"Postgres\", and its turn runs. The agent of the first thread calls the Tool `thread-answer` with that question and the answer \"SQLite\". The fake Harness of the second thread gets the answer \"SQLite\" as a steer of the turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["HI-46", "TO-11", "AS-6208"]
+  },
+  {
+    "id": "AQ-13.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a parent thread runs, and its Subagent \"Check the tests\", which the agent started with the Tool `thread-start`, asks an agent question. A person clicks \"Stop generation\" in the parent thread. The turn stops, and no new turn starts in the parent thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["HI-63", "HI-02"]
+  },
+  {
+    "id": "AQ-13.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a parent thread runs, and its Subagent \"Check the tests\", which the agent started with the Tool `thread-start`, asks an agent question. The turn of the parent thread ends. Then a new turn starts in the parent thread, and its fake Harness gets a message with the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["HI-63", "AM-13", "TO-61"]
+  },
+  {
+    "id": "AQ-13.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread, which the person started, has an agent question with the header \"Database\" and the options \"SQLite\" and \"Postgres\". The agent of the first thread calls the Tool `thread-answer` with the second thread and the answer \"SQLite\", and with no `request`. The timeline of the second thread shows \"Answered questions · Database: SQLite\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AS-6208"]
+  },
+  {
+    "id": "AQ-13.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread, which the person started, has an agent question with the header \"Database\" and the options \"SQLite\" and \"Postgres\". A person clicks \"Dismiss question without answering\". Then the agent of the first thread calls the Tool `thread-answer` for the same request with \"SQLite\". The Tool call gives a failure, and the timeline of the second thread keeps \"Question dismissed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AS-6208", "AS-6103", "TO-40"]
+  },
+  {
+    "id": "AQ-13.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread, which the person started, has an agent question with the header \"Database\" and the options \"SQLite\" and \"Postgres\". The question takes an own answer. The agent of the first thread calls the Tool `thread-answer` with that question and the text \"Keep both for one release\". The timeline of the second thread shows \"Answered questions · Database: Keep both for one release\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AS-6208", "LP-261"]
+  },
+  {
+    "id": "AQ-13.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread has one request with two agent questions: \"Database\" with the options \"SQLite\" and \"Postgres\", and \"Scope\" with \"Engine types\", \"Docs\" and \"Tests\", which takes more than one answer. The agent of the first thread calls the Tool `thread-answer` with \"SQLite\" for the first question, and \"Engine types\" and \"Docs\" for the second one. The timeline of the second thread shows \"Answered questions · Database: SQLite · Scope: Engine types, Docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AS-6208", "LP-261"]
+  },
+  {
+    "id": "AQ-13.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A secret request with the label \"Linear API key\" waits in a second thread. The agent of the first thread calls the Tool `thread-answer` with that thread and that request. The Tool call gives a failure, and the card in the second thread still shows \"Save securely\" and \"Decline\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AS-6701", "AS-6208", "TO-40"]
   }
 ]

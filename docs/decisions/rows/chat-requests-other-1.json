@@ -136,7 +136,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An MCP server of a Claude Code thread asks the person for an approval of its own. The work log shows the question of the server in a monospace box, with \"Decline\" and \"Approve\".",
+    "words": "The MCP server \"linear\" of a Claude Code thread in \"Supervised\" asks the person for an approval of its own. The work log shows the question of the server in a monospace box, with \"Waiting for approval\", \"Decline\", \"Approve\" and \"More approval options\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts#L14464"
@@ -172,33 +172,33 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a Codex thread in \"Supervised\" calls a Cogwork Tool that can destroy and that reaches an outside system. The work log shows an \"App access approval\" with the name of the Tool and its input.",
+    "words": "The agent of a Codex thread in \"Supervised\" calls the Tool `publish-pull-request`, and the Repository has no hook that a push runs. The work log shows an \"App access approval\" with `publish-pull-request` and the input of the call.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-08",
-    "cites": ["AM-04", "MA-911", "EN-17"]
+    "cites": ["AM-04", "MA-911", "EN-17", "AS-6504"]
   },
   {
     "id": "AQ-08.16",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An \"App access approval\" for a Cogwork Tool that can destroy and that reaches an outside system waits in a Codex thread. A person clicks \"Decline\". The Tool does not run, and the fake Harness gets the decline.",
+    "words": "An \"App access approval\" for a call of the Tool `publish-pull-request` waits in a Codex thread. A person clicks \"Decline\". The Tool does not run, and the fake Harness gets the decline.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-08",
-    "cites": ["AM-04", "HT-816"]
+    "cites": ["AM-04", "HT-816", "AS-6504"]
   },
   {
     "id": "AQ-08.17",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a Codex thread in \"Full access\" calls a Cogwork Tool that can destroy and that reaches an outside system. The Tool runs, and the work log shows no approval that waits.",
+    "words": "The agent of a Codex thread in \"Full access\" calls the Tool `publish-pull-request`, and the Repository has no hook that a push runs. The Tool runs, and the work log shows no approval that waits.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-08",
-    "cites": ["AM-04", "SP-A5", "MA-1007"]
+    "cites": ["AM-04", "SP-A5", "MA-1007", "AS-6504"]
   },
   {
     "id": "AQ-08.18",
@@ -229,21 +229,128 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a Claude Code thread in \"Supervised\" calls a Cogwork Tool that can destroy and that reaches an outside system. The Tool runs, and the work log shows no approval that waits.",
+    "words": "The agent of a Claude Code thread in \"Supervised\" calls the Tool `publish-pull-request`, and the Repository has no hook that a push runs. The Tool runs, and the work log shows no approval that waits.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-08",
-    "cites": ["AM-04"]
+    "cites": ["AM-04", "AS-6504"]
   },
   {
     "id": "AQ-08.21",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a Cursor thread in \"Supervised\" calls a Cogwork Tool that can destroy and that reaches an outside system. The Tool runs, and the work log shows no approval that waits.",
+    "words": "The agent of a Cursor thread in \"Supervised\" calls the Tool `publish-pull-request`, and the Repository has no hook that a push runs. The Tool runs, and the work log shows no approval that waits.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-08",
-    "cites": ["AM-04"]
+    "cites": ["AM-04", "AS-6504"]
+  },
+  {
+    "id": "AQ-08.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The MCP server \"linear\" of a Claude Code thread in \"Supervised\" asks the person for an approval of its own. The accessible name of the row in the work log is \"App access approval\", and the row shows the name of the app, \"linear\", below the monospace box.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts#L14464"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-08",
+    "cites": ["LP-255", "HI-40"]
+  },
+  {
+    "id": "AQ-08.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Claude Code thread in \"Supervised\" calls a tool of the MCP server \"linear\", and Claude Code asks for the approval. The work log shows a \"Command approval\" with the name of the tool and its full input in a monospace box, \"Waiting for approval\", \"Decline\", \"Approve\" and \"More approval options\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts#L4452"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-08",
+    "cites": ["HI-40", "LP-255", "MA-706"]
+  },
+  {
+    "id": "AQ-08.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The MCP server \"linear\" of a Codex thread in \"Supervised\" asks the person for a confirmation of its own, and not for a tool call. The work log shows an \"App access approval\" with the question of the server, the name \"linear\", \"Decline\" and \"Approve\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts#L6937"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-08",
+    "cites": ["MA-754", "LP-255"]
+  },
+  {
+    "id": "AQ-08.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The MCP server \"linear\" of a Codex thread in \"Supervised\" asks the person to open a link. The work log shows no approval that waits, and the fake Harness gets the answer that cancels the request.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/provider/CodexMcpElicitation.ts#L190"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-08",
+    "cites": ["MA-754"]
+  },
+  {
+    "id": "AQ-08.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person answered a request of the MCP server \"linear\" in a Claude Code thread with \"Always allow this session\". The same server asks a different question in the same Harness process. The work log shows an approval with the new question, \"Waiting for approval\" and \"Approve\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-08",
+    "cites": ["AS-6201"]
+  },
+  {
+    "id": "AQ-08.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person answered a request of the MCP server \"linear\" in a Claude Code thread with \"Always allow this session\", and the Harness process then stopped because it had no work. The person sends a message, and the server asks the same question again. The work log shows an approval with \"Waiting for approval\" and \"Approve\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-08",
+    "cites": ["AS-6201", "HI-42"]
+  },
+  {
+    "id": "AQ-08.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Claude Code thread in plan mode calls the Tool `thread-start` with a task. The new thread starts, and the work log shows no approval that waits.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-08",
+    "cites": ["MA-Q3", "AM-04", "EN-18"]
+  },
+  {
+    "id": "AQ-08.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types in the composer of a Codex thread, and during the typing the agent calls a tool of the MCP server \"linear\" that needs an approval. The work log shows the \"App access approval\" only after the person typed nothing for 1.5 seconds.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-08",
+    "cites": ["LP-262"]
+  },
+  {
+    "id": "AQ-08.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An \"App access approval\" for the MCP server \"linear\" waits in a Codex thread. A person clicks \"Stop generation\". The row becomes one quiet line: \"App access approval · Cancelled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-08",
+    "cites": ["HI-02", "LP-255"]
   }
 ]

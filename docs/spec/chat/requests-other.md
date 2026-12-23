@@ -9,7 +9,7 @@ are in the part of the approval requests and the agent questions.
 
 ## An external app
 
-A tool of an MCP server acts in an app outside Cogwork. The person decides on each use.
+A tool of an MCP server acts in an app outside Cogwork, for example in Linear.
 
 <!-- decisions:features AQ-08 -->
 <!-- decisions:end -->

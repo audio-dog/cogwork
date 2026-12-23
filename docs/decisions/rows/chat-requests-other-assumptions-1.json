@@ -33,17 +33,6 @@
     "state": "open"
   },
   {
-    "id": "AS-6204",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "HI-45 and LP-259 say that a message declines the approval request and goes to the agent as a steer, and that on Claude Code the text is the reason of the decline. The two together can give the agent the same text two times. The spec assumes that a Claude Code agent gets the text one time, as the reason, with no steer after it. The timeline shows the text as a message of the person. The other choice: the agent gets the reason and then a steer with the same text.",
-    "reason": "The reason of a decline reaches the agent in the same turn, so a steer adds nothing. t3code sends the text only as the reason (`useComposerSend.ts`). The prototype shows the text as a message on each Harness.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-6205",
     "ticket": 1537,
     "kind": "assumption",
@@ -70,8 +59,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "PO-41 says that each open request ends when the Harness process ends, and LP-255 shows a request that ended as one quiet line. LP-258 shows an approval request whose process is gone as a row with a text and no buttons. The spec assumes that the row keeps the form of LP-258 for good, also after a restart of the app and after the next message. The request does not wait for the person: the row of the thread in the sidebar does not show \"Approval\", and a message declines nothing. The other choice: the row becomes the quiet line at the next turn.",
-    "reason": "PO-40 derives this state from the event \"the Harness process ended\", and PO-42 writes the same event after a restart, so there is one form for the two. The person sees that nobody answered the request. MA-1004 counts only an open request as a wait.",
+    "words": "PO-41 says that each open request ends when the Harness process ends, and LP-255 shows a request that ended as one quiet line. LP-258 shows an approval request whose process is gone as a row with a text and no buttons. The spec assumes that the row keeps the form of LP-258 for good, also after a restart of the app and after the next message. The request does not wait for the person: the row of the thread in the sidebar does not show \"Approval\", and a message declines nothing. An agent question of that process stays in the drawer and takes its answer as a message (HI-47), and it also does not count as a wait: the row of the thread does not show \"Input\". The other choice: the row of the approval request becomes the quiet line at the next turn, and the row of the thread shows \"Input\" until the person answers the question.",
+    "reason": "PO-40 derives this state from the event \"the Harness process ended\", and PO-42 writes the same event after a restart, so there is one form for the two. The person sees that nobody answered the request. MA-1004 counts only an open request that blocks the agent as a wait, and PO-41 ends each open request with the process. AS-6104 gives the same rule for a question that does not block.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -81,8 +70,19 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-answer`. The input has `thread` (the ID of the second thread), `request` (the ID of the agent question), and `answers` (for each question of the request: its ID, and the labels of the selected options or a text). With no `answers`, the Tool changes nothing and gives each open agent question of the thread, with its ID, its text and its options. With no `request`, it takes the open question when there is only one. A request that has its answer or that a person dismissed gives a Tool failure. An approval request also gives a Tool failure. The other choice: one more Tool that lists and reads the questions.",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-answer`. The input has `thread` (the ID of the second thread), `request` (the ID of the agent question), and `answers` (for each question of the request: its ID, and the labels of the selected options or a text). With no `answers`, the Tool changes nothing and gives each open agent question of the thread, with its ID, its text and its options. With no `request`, it takes the open question when there is only one. A request that has its answer or that a person dismissed gives a Tool failure. An approval request and a secret request (AS-6701) also give a Tool failure. The other choice: one more Tool that lists and reads the questions.",
     "reason": "`t3_pending_request` of t3code lists, reads and answers in one Tool, and it does not list approval requests. TO-11 has one Tool for the feature. AM-05 refuses an approval request. TO-40 gives the form of a failure.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6209",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-45 says that a message that a person sends while an approval request waits goes to the agent as a steer. LP-282 says that ⌘ and Enter does the opposite of Enter for one message. The two disagree for ⌘ and Enter while an approval request waits. The spec assumes that ⌘ and Enter declines the approval requests that show and puts the message into the queue. Enter and a click on the primary button steer, also when \"Follow-up behavior\" is \"Queue\". On Claude Code each key gives the text as the reason of the decline (AS-6101), and nothing goes into the queue. The other choice: ⌘ and Enter also steers.",
+    "reason": "The person pressed the key that means \"queue\" on purpose. The prototype does this (`layout-prototype-composer-parts-submit.ts`), and t3code also does it: with an approval request that shows, its default is a steer, and the other key queues (`ChatComposer.tsx`, `composer-dispatch.ts`).",
     "sources": [],
     "proof": "scenario",
     "state": "open"

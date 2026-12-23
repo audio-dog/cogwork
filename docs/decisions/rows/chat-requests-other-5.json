@@ -21,7 +21,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-12",
-    "cites": ["LP-258", "HI-47"]
+    "cites": ["LP-258", "HI-47", "LP-255"]
   },
   {
     "id": "AQ-12.3",
@@ -72,7 +72,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An agent question with the options \"Yes\" and \"No\" waits in a thread, and the Harness process of the thread ends by a signal. A person selects \"Yes\" and clicks \"Submit answers\". A new turn starts, and the fake Harness gets the answer \"Yes\" as its message.",
+    "words": "An agent question with the options \"Yes\" and \"No\" waits in a thread, and the Harness process of the thread ends by a signal. A person clicks \"Yes\" in the drawer. A new turn starts, and the fake Harness gets the answer \"Yes\" as its message.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
     ],
@@ -96,11 +96,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An approval waits in a thread, a person quits the app and starts it again, and the agent asks for the same approval again. The work log shows a second row with \"Waiting for approval\" and \"Approve\".",
+    "words": "An approval waits in the thread of an active Run, and a person quits the app and starts it again. The turn continues, and the agent asks for the same approval again. The work log shows a second row with \"Waiting for approval\" and \"Approve\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-12",
-    "cites": ["SP-12"]
+    "cites": ["SP-12", "NW-41"]
   },
   {
     "id": "AQ-12.10",
@@ -126,5 +126,38 @@
     "proof": "scenario",
     "feature": "AQ-12",
     "cites": ["PO-31"]
+  },
+  {
+    "id": "AQ-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent question with the options \"Yes\" and \"No\" waits in a chat thread that is not open, and the Harness process of the thread ends by a signal. The card of the thread in the open list of the sidebar shows \"Failed\", and not \"Input\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["AS-6207", "PO-41", "LP-63"]
+  },
+  {
+    "id": "AQ-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent question with the options \"Yes\" and \"No\" waits in a chat thread, and a person quits the app and starts it again. The drawer above the composer of the thread shows the question with \"Yes\" and \"No\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["HI-47", "PO-42", "LP-261"]
+  },
+  {
+    "id": "AQ-12.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent question with the options \"Yes\" and \"No\" waits in a chat thread, and a person quits the app and starts it again. The person clicks \"Yes\" in the drawer. A new turn starts, and the fake Harness gets the answer \"Yes\" as its message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-12",
+    "cites": ["HI-47", "HI-46", "PO-42"]
   }
 ]
