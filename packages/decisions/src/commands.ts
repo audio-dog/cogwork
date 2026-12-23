@@ -24,8 +24,15 @@ import {
 import { DecisionsError, GapsFound } from "./decisions-error.ts";
 import { renderFindings } from "./finding.ts";
 import { GitHub } from "./github.ts";
-import { printSpecFiles, printTicketBody } from "./printed-view.ts";
-import { reportAll, reportPullRequest, reportSpec, reportTickets, ticketName } from "./report.ts";
+import { printSpecFiles } from "./printed-view.ts";
+import {
+  printedBodyOf,
+  reportAll,
+  reportPullRequest,
+  reportSpec,
+  reportTickets,
+  ticketName,
+} from "./report.ts";
 import { type SpecName, specNames, specsOf } from "./row-index.ts";
 import { Result, type Row } from "./row.ts";
 
@@ -67,11 +74,11 @@ const oneSpec = (spec: SpecName) =>
 const onePullRequest = (pullRequest: number) =>
   Effect.fn("Decisions.onePullRequest")(function* (root: string) {
     const github = yield* GitHub;
-    const [local, proofNames, closed] = yield* Effect.all(
-      [readLocalEvidence(root), readProofNames(root), github.pullRequest(pullRequest)],
+    const [local, proofNames, closed, tickets] = yield* Effect.all(
+      [readLocalEvidence(root), readProofNames(root), github.pullRequest(pullRequest), github.tickets],
       { concurrency: "unbounded" },
     );
-    const evidence = { ...local, proofNames, tickets: closed.closes };
+    const evidence = { ...local, proofNames, tickets };
     return {
       title: `Pull request ${pullRequest}`,
       evidence,
@@ -130,10 +137,11 @@ export const print = Effect.fn("Decisions.print")(function* (
     { concurrency: "unbounded" },
   );
   const staleFiles = printSpecFiles(index, specFiles).filter(({ text, printed }) => printed !== text);
+  const printedBody = printedBodyOf(index, tickets);
   const staleTickets = tickets
     .values()
     .filter(({ open }) => open)
-    .map((ticket) => ({ ticket, printed: printTicketBody(index, ticket.body) }))
+    .map((ticket) => ({ ticket, printed: printedBody(ticket) }))
     .filter(({ ticket, printed }) => printed !== ticket.body)
     .toArray();
   const writeTicket = ({ ticket, printed }: (typeof staleTickets)[number]) =>
