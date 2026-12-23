@@ -46,6 +46,8 @@ export const servedIds = (body: string) => {
 // Words that hold a mark would end the part early, and the next print would then change the text again.
 const oneLine = (text: string) => text.replaceAll("<!--", "&lt;!--").replaceAll(/\s+/g, " ").trim();
 
+const ruleLabels: Partial<Record<string, string>> = { feature: "for a ticket that builds a feature" };
+
 const systemLabels = { shared: "shared", chat: "chat only", afk: "AFK" };
 
 const detailOf = (row: Row) =>
@@ -55,7 +57,8 @@ const detailOf = (row: Row) =>
       feature: ({ answer }) => [answer],
       "prototype-item": ({ aspect }) => [aspect],
       assumption: ({ state }) => [state],
-      rule: ({ when }) => (when === undefined ? [] : [`for a ticket with a row of ${when}`]),
+      rule: ({ when }) =>
+        when === undefined ? [] : [ruleLabels[when] ?? `for a ticket with a row of ${when}`],
     },
     () => [],
   );
@@ -100,26 +103,25 @@ const otherFeatures = ({ own }: View, features: ReadonlyArray<Feature>) =>
 
 const manyFeatures = 6;
 
+const isMany = (others: ReadonlyArray<Feature>) => others.length > manyFeatures;
+
 const alsoOfTexts: ReadonlyArray<{
-  readonly applies: (count: number) => boolean;
+  readonly applies: (others: ReadonlyArray<Feature>) => boolean;
   readonly text: (others: ReadonlyArray<Feature>) => string;
 }> = [
-  { applies: (count) => count === 0, text: () => "" },
-  {
-    applies: (count) => count > manyFeatures,
-    text: (others) => ` · Also of ${others.length} other features`,
-  },
+  { applies: (others) => others.length === 0, text: () => "" },
+  { applies: isMany, text: (others) => ` · Also of ${others.length} other features` },
+  { applies: () => true, text: (others) => ` · Also of ${others.map(({ id }) => id).join(", ")}` },
 ];
 
 const alsoOf = (view: View, features: ReadonlyArray<Feature>) => {
   const others = otherFeatures(view, features);
-  const special = alsoOfTexts.find(({ applies }) => applies(others.length));
-  return special?.text(others) ?? ` · Also of ${others.map(({ id }) => id).join(", ")}`;
+  return alsoOfTexts.find(({ applies }) => applies(others))?.text(others) ?? "";
 };
 
 const namedOthers = (view: View, features: ReadonlyArray<Feature>) => {
   const others = otherFeatures(view, features);
-  return others.length > manyFeatures ? [] : others;
+  return isMany(others) ? [] : others;
 };
 
 const renderId = (view: View, id: string) => {
@@ -202,17 +204,20 @@ const owedProofs: ReadonlyArray<{ readonly applies: (row: Row) => boolean; reado
   { applies: hasProof("document"), title: "A document has the row in a `Proves:` line" },
 ];
 
-const pictureProofs = (view: View): typeof owedProofs => {
-  const isShared = ({ id }: Row) => otherFeatures(view, view.index.listedBy(id)).length > 0;
+const pictureProofs = (view: View) => {
+  const buildsAFeature = (view.own?.size ?? 0) > 0;
+  const hasABuiltTwin = ({ id }: Row) =>
+    otherFeatures(view, view.index.listedBy(id)).some(({ answer }) => answer === "In");
+  const isShared = (row: Row) => view.places.has(row.id) || (buildsAFeature && hasABuiltTwin(row));
   return [
     {
-      applies: (row) => needsPicture(row) && !isShared(row),
+      applies: (row: Row) => needsPicture(row) && !isShared(row),
       title: "A picture compare of the built screen and the prototype agrees",
     },
     {
-      applies: (row) => needsPicture(row) && isShared(row),
+      applies: (row: Row) => needsPicture(row) && isShared(row),
       title:
-        "A picture compare agrees for the part of the row that this ticket builds. The row is also of a feature of a different ticket: the ticket that builds the last part writes the result",
+        "A picture compare agrees for the part of the row that this ticket builds. A different ticket builds a part of the row also: the ticket that builds the last part writes the result",
     },
   ];
 };
@@ -244,31 +249,52 @@ const renderOtherFeatures = (view: View, own: ReadonlyArray<Feature>, rows: Read
     ),
   ];
   const others = [...new Map(named.map((feature) => [feature.id, feature])).values()];
-  if (others.length === 0) return [];
+  const hasAMark =
+    rows.some(({ id }) => otherFeatures(view, view.index.listedBy(id)).length > 0) ||
+    own.some((feature) =>
+      (feature.files ?? []).some((file) => otherFeatures(view, view.index.readersOf(file)).length > 0),
+    );
+  if (!hasAMark) return [];
   return [
     "",
-    'Features that this ticket does not build. A row or a file above that has "Also of" is of one of them also. Build from it only what the lines and the rows of this ticket need.',
-    "",
-    ...others.map(({ id, answer, words }) => `- **${id}** (${answer}) ${oneLine(words)}`),
+    'A row or a file above that has "Also of" is also of a feature that this ticket does not build. Build from it only what the lines and the rows of this ticket need.',
+    ...(others.length === 0
+      ? []
+      : ["", ...others.map(({ id, answer, words }) => `- **${id}** (${answer}) ${oneLine(words)}`)]),
   ];
 };
 
 type Rule = Extract<Row, { readonly kind: "rule" }>;
 
-const kindGuards = { "prototype-item": Row.guards["prototype-item"], feature: Row.guards.feature };
+interface TicketRows {
+  readonly rows: ReadonlyArray<Row>;
+  readonly buildsAFeature: boolean;
+}
 
-const isOfKind = (when: NonNullable<Rule["when"]>) =>
-  when === "prototype-item" || when === "feature" ? kindGuards[when] : hasProof(when);
+const hasARowWith =
+  (kind: ProofKind) =>
+  ({ rows }: TicketRows) =>
+    rows.some(hasProof(kind));
 
-const isForTheTicket = (index: RowIndex, rows: ReadonlyArray<Row>) => (rule: Rule) =>
-  rule.when === undefined ? index.listedBy(rule.id).length === 0 : rows.some(isOfKind(rule.when));
+const ruleScopes: Record<NonNullable<Rule["when"]>, (ticket: TicketRows) => boolean> = {
+  feature: ({ buildsAFeature }) => buildsAFeature,
+  "prototype-item": ({ rows }) => rows.some(Row.guards["prototype-item"]),
+  scenario: hasARowWith("scenario"),
+  "harness-case": hasARowWith("harness-case"),
+  "module-test": hasARowWith("module-test"),
+  "structure-check": hasARowWith("structure-check"),
+  document: hasARowWith("document"),
+};
 
-const renderRules = (index: RowIndex, ids: ReadonlyArray<string>, rows: ReadonlyArray<Row>) => {
+const isForTheTicket = (index: RowIndex, ticket: TicketRows) => (rule: Rule) =>
+  rule.when === undefined ? index.listedBy(rule.id).length === 0 : ruleScopes[rule.when](ticket);
+
+const renderRules = (index: RowIndex, ids: ReadonlyArray<string>, ticket: TicketRows) => {
   const ofParts = rowsOf(index, partFeaturesOf(index, ids))
     .filter(Row.guards.feature)
     .flatMap(({ bears }) => rowsOf(index, bears))
     .filter(Row.guards.rule);
-  const forTheTicket = index.rows.filter(Row.guards.rule).filter(isForTheTicket(index, rows));
+  const forTheTicket = index.rows.filter(Row.guards.rule).filter(isForTheTicket(index, ticket));
   const rules = [...new Set([...forTheTicket, ...ofParts])];
   if (rules.length === 0) return [];
   return ["", "Rules for this ticket:", "", ...rules.map((rule) => `- ${renderRow(rule)}`)];
@@ -297,7 +323,10 @@ const renderServes = (base: View, ids: ReadonlyArray<string>) => {
     ...ids.flatMap((id) => renderWithChildren(view, id)),
     ...renderCited(view, cited),
     ...renderOtherFeatures(view, own, rows),
-    ...renderRules(view.index, ids, [...rows, ...own, ...rowsOf(view.index, cited)]),
+    ...renderRules(view.index, ids, {
+      rows: [...rows, ...rowsOf(view.index, cited)],
+      buildsAFeature: own.length > 0,
+    }),
   ];
 };
 

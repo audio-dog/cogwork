@@ -24,7 +24,9 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   - the proof that the ticket owes, by kind, with the picture compares. Do not write a list of proof
     by hand;
   - "Also of <IDs>" after a row or a file that a feature of a different ticket has also, and the list
-    of those features;
+    of those features (above six features: the count, and no list). For a picture compare of a row
+    that a second ticket builds a part of, the proof list says that the ticket of the last part writes
+    the result;
   - each rule that no feature lists. A rule for a part of the build (the patches, one package) is in
     the `bears` of the features that it is about, and `print` writes it only into their tickets.
 - **A blocker says what it gives.** The body has a list "Blocked by", also when the edges are native.
@@ -34,8 +36,8 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   that the ticket does not build: a screen, a control, a command, a store, an ability of a Scenario.
   Each thing is in the `Gives:` of a blocker, or it is on the base commit and the planning notes name
   its path. A row of the ticket whose code a different ticket builds makes that ticket a blocker.
-  `report` shows a blocker that has no `Gives:`. Name the ticket that gives a thing also when it is a
-  blocker of a blocker: the builder reads only its own ticket, and cannot know what an earlier ticket
+  `report` shows a blocker that has no `Gives:`. Name the ticket that gives a thing in the list "Blocked by" also when it
+  is a blocker of a blocker (the native edge goes to the direct blocker): the builder reads only its own ticket, and cannot know what an earlier ticket
   gave.
 - **A ticket decides nothing.** A choice that the rows leave open is not made in a draft: a draft that
   says "as t3code does" for a thing that its writer did not read in t3code gave a builder a wrong fact.
@@ -53,7 +55,7 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   test of that effect, and the draft names it.
 - **The first ticket of a command builds the full command**, with its refusals, also when a later
   ticket has the acceptance lines of the refusals. **Each stored field has one ticket that writes it**,
-  and its `Gives:` says so.
+  and the item of that ticket in each list "Blocked by" says so.
 - **A control whose action a later ticket builds** is enabled, shows its tooltip, and does nothing at a
   click. The draft says which controls these are.
 - **A range of numbers with room.** Give the tickets of an area a range that the count cannot reach. A
