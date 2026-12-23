@@ -1,0 +1,23 @@
+docs/decisions/areas/chat-models-list-meter.json
+  s_c8d82926218d7d::t_2d9cfe7f0ad264 7
+docs/decisions/rows/1523-features-models-3.json
+  s_c8d82926218d7d::t_91582c27641aa3 88-89
+docs/spec/chat/models-list-meter.md
+  s_c8d82926218d7d::t_68ad80be621ff6 66-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "39b1e7bf1c085039ce5c33d1147b4043b8a000fd",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
