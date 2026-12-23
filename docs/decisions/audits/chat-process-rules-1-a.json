@@ -1,0 +1,53 @@
+[
+  {
+    "area": "process-rules",
+    "round": 1,
+    "read": "3ccea827",
+    "listed": 104,
+    "covered": 99,
+    "items": [
+      {
+        "words": "MA-1302: in the first build in which real threads write to the Thread store, an agent reads the spans of its calls on the machine of the maintainer with 6 to 8 real agents at work (95th percentile of `append` below 2 ms, no call blocks for more than 50 ms; if not, first a checkpoint worker, then a writer worker), and each method of the store has a named span (`Effect.fn`). TC-01 builds the store (SS-10 to SS-12) and does not list MA-1302. The record does not hand it over in `toOthers`, and no other feature lists it. Add `{MA-1302, TC-01}` to `toOthers`.",
+        "source": "MA-1302",
+        "verdict": "not-covered",
+        "rows": ["MA-1302"]
+      },
+      {
+        "words": "MA-1204: no call of the Thread store blocks the event loop of the daemon for more than 50 ms, and each vacuum call has a page count. The builder of TC-01 (the Thread store) does not get this target: TC-01 does not list MA-1204, and the record does not hand it over. Add `{MA-1204, TC-01}` to `toOthers`.",
+        "source": "MA-1204",
+        "verdict": "not-covered",
+        "rows": ["MA-1204"]
+      },
+      {
+        "words": "MA-308: the ticket that deletes a mechanism removes its glossary entry and the dated ADR 0071 note: Tool gate (DL-04), Context assembler and Customize (DL-08), Owned tool set, Worktree sandbox and Path confinement (DL-01), Authoring tree. No feature lists MA-308 and `toOthers` does not hand it over (the sibling row MA-307 is in the `bears` of MO-05). Hand it to the features that delete these mechanisms, for example MS-07, MS-06 and MO-05.",
+        "source": "MA-308",
+        "verdict": "not-covered",
+        "rows": ["MA-308", "DL-01", "DL-04", "DL-08"]
+      },
+      {
+        "words": "CD-05 is a decision about the process of the rework (a `rows` part can name an acceptance line or a row of `bears`, and `print` writes it there with a link under the feature). No feature lists it and no `rows` part names it. Add it to `rows` of this area and to a `rows` part.",
+        "source": "CD-05",
+        "verdict": "not-covered",
+        "rows": ["CD-05"]
+      },
+      {
+        "words": "AS-7903 asks the same question as AS-7804 of the area harness-test-recordings (removal of a log above 80 MB with one `deleteLog` or in ranges). The maintainer gets one question twice and can answer it in two ways. AS-7804 also says that such a log is an accepted exception to the 50 ms target of MA-1204, and AS-7903 does not. Keep one assumption for the removal, and limit AS-7903 to the idle time of a session (IN-05).",
+        "source": "AS-7804",
+        "verdict": "wrong",
+        "rows": ["AS-7903", "AS-7804"]
+      },
+      {
+        "words": "AS-7901 takes \"mission control\" out of `README.md`, `GLOSSARY-MAP.md` and the desktop glossaries and does not say when. PD-23 keeps these documents as a description of the code on `main`, and PD-24 changes them with the ticket that replaces the mechanism. The `Feed` entry of `GLOSSARY-surfaces.md` describes the home screen of `main`. A builder cannot tell if the text changes now or with the ticket that replaces that screen. Say which ticket changes the words.",
+        "source": "PD-23",
+        "verdict": "wrong",
+        "rows": ["AS-7901", "PD-23", "PD-24", "PD-27"]
+      },
+      {
+        "words": "The prose of `docs/spec/chat/process-rules-2.md`, part \"The checks of the structure\", says \"A tool checks each of these rows in CI. Ticket 1751 built the checks.\" No row holds that ticket 1751 built them. No check title and no `Proves:` line names CS-20 to CS-24 or CS-30, so these rows still have no proof. Delete the second sentence, or say that the proofs do not name the rows yet.",
+        "source": "CS-20",
+        "verdict": "wrong",
+        "rows": ["CS-20", "CS-21", "CS-22", "CS-23", "CS-24", "CS-30"]
+      }
+    ]
+  }
+]

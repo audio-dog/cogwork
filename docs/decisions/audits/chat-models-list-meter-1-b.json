@@ -1,0 +1,116 @@
+[
+  {
+    "area": "models-list-meter",
+    "round": 1,
+    "feature": "MO-14",
+    "read": "ebb535a4",
+    "listed": 35,
+    "covered": 30,
+    "items": [
+      {
+        "words": "MO-14.7 and MO-05.23 and MO-06.17 give different words for one event: Claude settings turn bypass off and a turn starts in \"Full access\". MO-14.7: \"Running with approval checks: this project's Claude settings turn Full access off. Switch this thread to Supervised or Auto-accept edits, or change the setting.\" MO-05.23 and MO-06.17: \"Cogwork could not confirm Claude bypass permissions here, so Full access is running with approval checks.\" One Scenario fails. Select one text for all three.",
+        "source": "SP-15",
+        "verdict": "wrong",
+        "rows": ["MO-14.7", "MO-05.23", "MO-06.17", "AS-4003"]
+      },
+      {
+        "words": "AS-4003 says that t3code has words only for its auto mode. t3code has words for the bypass case too: \"T3 could not confirm Claude bypass permissions here, so Full access is running with approval checks.\" (apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts, near line 15790). CD-08 gives that notice with \"Cogwork\" for the name. The part of AS-4003 on the notice rests on a false fact: correct it (MO-05.23 has the t3code text), and MO-14.7.",
+        "source": "AS-4003",
+        "verdict": "wrong",
+        "rows": ["AS-4003", "MO-14.7"]
+      },
+      {
+        "words": "MO-14.13 opens the Permissions and moves the pointer to \"a mode that the thread does not have\": the control is open and one mode is disabled. PO-04 says that the control is disabled, and MO-05.26 says that the Permission chip is disabled. The line does not give the mode of the thread, so with a mode that is not the default the person cannot open the control through the chip. State the start (default mode, model picker footer) and what is disabled, as MO-05.26 does.",
+        "source": "PO-04",
+        "verdict": "wrong",
+        "rows": ["MO-14.13", "MO-05.26", "PO-04"]
+      },
+      {
+        "words": "MA-Q13 is not in the bears of MO-14. It answers the question of PO-04 against PO-22: on Claude Code the Permission mode is disabled during background work only when the process did not start with the permission to skip. AS-4004 says the same in other words. No line has the disabled case on Claude: for example a Claude thread in \"Supervised\" with background work, and \"Full access\" when the change needs a new process (MA-1005: bypass needs allowDangerouslySkipPermissions). Link MA-Q13, and state the case in a line or say that the adapter always starts with the permission, so the case does not occur.",
+        "source": "MA-Q13",
+        "verdict": "not-covered",
+        "rows": ["MO-14.15", "AS-4004"]
+      },
+      {
+        "words": "AS-4003: with bypass off in the settings of the person (not of the Project), the tooltip of \"Full access\" is \"Your Claude settings turn Full access off.\" No line has it: MO-14.4 has only the Project file.",
+        "source": "AS-4003",
+        "verdict": "not-covered",
+        "rows": ["MO-14.4"]
+      },
+      {
+        "words": "AS-4003: with bypass off in the managed (organization) Claude settings, the tooltip starts with \"Your organization's Claude settings\". No line has it. If a Scenario cannot write managed settings, an assumption with the proof module-test holds it.",
+        "source": "AS-4003",
+        "verdict": "not-covered",
+        "rows": ["MO-14.4"]
+      },
+      {
+        "words": "AS-4003: a thread in \"Auto\" with auto mode off shows \"Supervised\" in the composer. No line has it: MO-14.8 is a thread in \"Full access\", and MO-14.9 checks the approval request and the notice only.",
+        "source": "AS-4003",
+        "verdict": "not-covered",
+        "rows": ["MO-14.8", "MO-14.9"]
+      }
+    ]
+  },
+  {
+    "area": "models-list-meter",
+    "round": 1,
+    "feature": "MO-15",
+    "read": "17f3e602",
+    "listed": 15,
+    "covered": 15,
+    "items": [
+      {
+        "words": "CA-08 is in the bears of MO-15. It is about harness-native-arguments.ts, which gives the effort to the SDK as an option. It does not bear on the form of the effort in the composer. Remove it from bears.",
+        "source": "CA-08",
+        "verdict": "wrong",
+        "rows": ["CA-08"]
+      }
+    ]
+  },
+  {
+    "area": "models-list-meter",
+    "round": 1,
+    "feature": "MO-16",
+    "read": "ef838153",
+    "listed": 20,
+    "covered": 17,
+    "items": [
+      {
+        "words": "MO-16.14 expects the row of the custom model \"above Show more\", but its start has no older model. With no older model there is no row \"Show more\" (MO-16.7). Add to the start: the Harness gives a model that the Harness catalog marks as older.",
+        "source": "AS-4001",
+        "verdict": "wrong",
+        "rows": ["MO-16.14", "MO-16.7"]
+      },
+      {
+        "words": "MO-16.12: a person hid an older model and clicks \"Show more\". If that is the only older model, the row does not show. Add to the start a second older model of the same Harness that is not hidden.",
+        "source": "SP-MP-62",
+        "verdict": "wrong",
+        "rows": ["MO-16.12"]
+      },
+      {
+        "words": "MO-16.1 sets the clock to 6 days after a release date of the Harness catalog. The catalog is compiled into the adapter, and a Scenario moves the clock only forward (AS-2305). When the newest release date is more than 6 days old at the time of the run, the start does not exist. A Scenario needs a catalog entry that it controls (a row of the area verification-proof), or the line needs the proof module-test.",
+        "source": "AS-4001",
+        "verdict": "wrong",
+        "rows": ["MO-16.1", "AS-2305"]
+      },
+      {
+        "words": "AS-4001: a model that the Harness gives and that the Harness catalog does not have has no badge \"New\" and is not in the group of older models. No line has it: MO-16.14 is a custom model only.",
+        "source": "AS-4001",
+        "verdict": "not-covered",
+        "rows": ["MO-16.14"]
+      },
+      {
+        "words": "AS-4001: the same model (not in the catalog) is in the main list and not behind \"Show more\". No line has it.",
+        "source": "AS-4001",
+        "verdict": "not-covered",
+        "rows": ["MO-16.3", "MO-16.14"]
+      },
+      {
+        "words": "t3code keeps the open group only while the picker is open (the state expandedLegacyInstances is local to the picker, apps/web/src/components/chat/ModelPickerContent.tsx near line 473; inference from the code, not run). At the next open the older models do not show, unless the thread uses an older model. MO-16 has no UI prototype (CD-04), and no line has this state.",
+        "source": "MO-16",
+        "verdict": "not-covered",
+        "rows": ["MO-16.4", "MO-16.8"]
+      }
+    ]
+  }
+]

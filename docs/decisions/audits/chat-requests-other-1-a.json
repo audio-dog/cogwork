@@ -1,0 +1,172 @@
+[
+  {
+    "area": "requests-other",
+    "round": 1,
+    "feature": "AQ-08",
+    "read": "c2474309",
+    "listed": 35,
+    "covered": 29,
+    "items": [
+      {
+        "words": "AQ-08: no line has the main act on Claude Code for a tool call. The agent of a Claude Code thread in \"Supervised\" calls a tool of an MCP server, and an approval shows with the full input. AQ-08.1 is Codex, AQ-08.14 is Cursor, AQ-08.12 is an elicitation. t3code shows such a call as \"Command approval\" (`classifyClaudeNativeTool`, unknown name), so the line states that kind or an assumption names a different one.",
+        "source": "AQ-08",
+        "verdict": "not-covered",
+        "rows": ["AQ-08.1", "AQ-08.12", "AQ-08.14"]
+      },
+      {
+        "words": "AQ-08.12 does not state the kind \"App access approval\", the app name below the box, \"Waiting for approval\" or \"More approval options\" for the elicitation of a Claude Code thread. `does` says that Claude shows it as an approval with the app name.",
+        "source": "LP-255",
+        "verdict": "in-part",
+        "rows": ["AQ-08.12"]
+      },
+      {
+        "words": "MA-754: the server request of Codex also carries a form or a link of an MCP server, with no `codex_approval_kind`. No line says what a person sees for it on Codex (t3code: \"App access approval\"; a link is answered with cancel).",
+        "source": "MA-754",
+        "verdict": "not-covered",
+        "rows": ["AQ-08.12", "MA-754"]
+      },
+      {
+        "words": "AS-6201 keeps the answer for the same server and the same question only. No line has a different question of the same server after \"Always allow this session\": an approval shows again.",
+        "source": "AS-6201",
+        "verdict": "not-covered",
+        "rows": ["AQ-08.13"]
+      },
+      {
+        "words": "AS-6201 ends the kept answer with the Harness process. No line has the same question after the process ended: an approval shows again. AQ-01.17 is a command, not a request of an MCP server, whose answer Cogwork itself keeps.",
+        "source": "AS-6201",
+        "verdict": "not-covered",
+        "rows": ["AQ-08.13", "AQ-01.17"]
+      },
+      {
+        "words": "MA-Q3 is not in the bears of AQ-08: in plan mode on Claude Code the adapter accepts the request for a `cogwork` Tool and the person sees nothing. AM-04 (in the bears) says only that Claude Code sends the request. TL-10.6 and TL-10.7 say that the thread shows it, and MS-04.24 and PL-01.8 say that it does not; the two sets contradict (not lines of this feature).",
+        "source": "MA-Q3",
+        "verdict": "not-covered",
+        "rows": ["MA-Q3", "EN-18", "TL-10.6", "MS-04.24"]
+      },
+      {
+        "words": "AQ-08.15, .16, .17, .20 and .21 name no Tool (\"a Cogwork Tool that can destroy and that reaches an outside system\"), so a Scenario has no call to make. Name `publish-pull-request` (AS-6504). .15, .16, .20 and .21 also need \"for a branch with no Git hooks\": with hooks the push question of AQ-07 shows.",
+        "source": "AM-04",
+        "verdict": "wrong",
+        "rows": ["AQ-08.15", "AQ-08.16", "AQ-08.17", "AQ-08.20", "AQ-08.21"]
+      },
+      {
+        "words": "The prose of the part says \"The person decides on each use.\" It states a behaviour, and it is false: \"Always allow this session\" (HI-42) and Full access (MA-1007) give uses with no decision. Remove the sentence.",
+        "source": "HI-42",
+        "verdict": "wrong",
+        "rows": ["AQ-08"]
+      }
+    ]
+  },
+  {
+    "area": "requests-other",
+    "round": 1,
+    "feature": "AQ-09",
+    "read": "3496db98",
+    "listed": 26,
+    "covered": 21,
+    "items": [
+      {
+        "words": "AQ-09.12 says \"the text of the failure\" and quotes no text. Give the words that show (t3code: \"Couldn't finish the sign-in to {server}.\", or the detail of the Harness, for example \"That address isn't from this sign-in. Paste the address your browser went to after you approved.\").",
+        "source": "SP-TO-128",
+        "verdict": "wrong",
+        "rows": ["AQ-09.12"]
+      },
+      {
+        "words": "AQ-09.13 says \"the text of the failure\" and quotes no text. Give the words that show (t3code: \"Couldn't start the sign-in to {server}.\").",
+        "source": "SP-TO-128",
+        "verdict": "wrong",
+        "rows": ["AQ-09.13"]
+      },
+      {
+        "words": "No line clicks \"Try again\": the sign-in starts again, and with an address from the Harness the dialog shows \"Open sign-in page\", \"Copy link\", the empty field and \"Finish sign-in\".",
+        "source": "SP-TO-128",
+        "verdict": "not-covered",
+        "rows": ["AQ-09.13"]
+      },
+      {
+        "words": "No line has the key Enter in the field \"Address of the page your browser opened\": the field is in a form, and Enter does the same as \"Finish sign-in\" (`McpSignInDialog.tsx`).",
+        "source": "SP-TO-128",
+        "verdict": "not-covered",
+        "rows": ["AQ-09.9"]
+      },
+      {
+        "words": "No line has the state where \"Sign in\" finds the server already signed in: the Harness gives no address, the dialog closes and the toast \"Signed in to {server}\" shows (`McpSignInDialog.tsx`, `result.value === null`).",
+        "source": "SP-TO-128",
+        "verdict": "not-covered",
+        "rows": ["AQ-09.4", "AQ-09.11"]
+      },
+      {
+        "words": "`files` has `docs/user/providers-codex.md`, which holds no part of the MCP sign-in (its only sign-in is that of the Codex CLI). Remove it.",
+        "source": "AQ-09",
+        "verdict": "wrong",
+        "rows": ["AQ-09"]
+      }
+    ]
+  },
+  {
+    "area": "requests-other",
+    "round": 1,
+    "feature": "AQ-10",
+    "read": "c1b67101",
+    "listed": 24,
+    "covered": 21,
+    "items": [
+      {
+        "words": "LP-259 says that a send declines. Each line sends with Enter. No line sends with Cmd-Enter (the other of steer and queue, LP-282) or with a click on the send button: each also declines the request (`useComposerSubmit` of the prototype).",
+        "source": "LP-282",
+        "verdict": "not-covered",
+        "rows": ["AQ-10.1", "AQ-10.10"]
+      },
+      {
+        "words": "LP-229: a steer shows \"Steer · waiting to be read\" until the agent reads it, then \"Steer\". AQ-10.3 gives \"Steer\" with no condition that the agent read it.",
+        "source": "LP-229",
+        "verdict": "in-part",
+        "rows": ["AQ-10.3"]
+      },
+      {
+        "words": "AS-6205: with only the card of a Subagent, the placeholder stays \"Ask anything. @ files, $ skills, / commands\", not the text for a decline. AQ-10.15 does not state the placeholder.",
+        "source": "AS-6205",
+        "verdict": "not-covered",
+        "rows": ["AQ-10.15"]
+      }
+    ]
+  },
+  {
+    "area": "requests-other",
+    "round": 1,
+    "feature": "AQ-11",
+    "read": "1b20958e",
+    "listed": 13,
+    "covered": 13,
+    "items": [
+      {
+        "words": "AQ-11.7 says \"the text of the cause\" and quotes no text. Quote the ask rule text of AQ-11.3.",
+        "source": "AS-6206",
+        "verdict": "wrong",
+        "rows": ["AQ-11.7"]
+      }
+    ]
+  },
+  {
+    "area": "requests-other",
+    "round": 1,
+    "feature": "AQ-12",
+    "read": "d2902bc9",
+    "listed": 25,
+    "covered": 23,
+    "items": [
+      {
+        "words": "A question whose process is gone stays in the drawer (AQ-12.6), but no line and no assumption says what the row of the thread in the sidebar shows: \"Input\" (HI-47, it still takes an answer) or \"Failed\" with no wait (PO-41 says that each open request ends). AS-6207 and AQ-12.3 decide this for an approval only.",
+        "source": "HI-47",
+        "verdict": "not-covered",
+        "rows": ["AQ-12.3", "AQ-12.6", "AS-6207"]
+      },
+      {
+        "words": "`does` says \"After recovery, a question takes its answer as a message\", and PO-42 gives a restart the same state as an ended process. Only an approval has a restart line (AQ-12.8). No line has a question that waits, a restart of the app, and an answer that goes as a message.",
+        "source": "HI-47",
+        "verdict": "not-covered",
+        "rows": ["AQ-12.7", "AQ-12.8"]
+      }
+    ]
+  }
+]

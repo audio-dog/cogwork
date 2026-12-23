@@ -1,0 +1,147 @@
+[
+  {
+    "area": "approvals-questions",
+    "round": 1,
+    "feature": "AQ-01",
+    "read": "1a645cef",
+    "listed": 47,
+    "covered": 45,
+    "items": [
+      {
+        "words": "MA-707: each control character and each format character shows by name with its code point, and a new line and a tab stay as they are. AQ-01.24 has only the format character U+202E. No line has a control character, or a command with a new line or a tab that shows as it is.",
+        "source": "MA-707",
+        "verdict": "in-part",
+        "rows": ["AQ-01.24"]
+      },
+      {
+        "words": "PO-31 is not in bears: a request that waits keeps the Harness process, also after the 2 minutes of PO-01. AQ-01.16 and AQ-01.17 give the builder the 2-minute stop. AQ-01.30 (24 hours) and AQ-12.11 check the result. Add PO-31 to bears and cite it in AQ-01.30.",
+        "source": "PO-31",
+        "verdict": "not-covered",
+        "rows": ["AQ-01.30"]
+      },
+      {
+        "words": "HI-49 is in bears, and its words are only \"Replaced by CU-04\". It does not bear on the feature. Remove it from bears.",
+        "source": "HI-49",
+        "verdict": "wrong",
+        "rows": ["HI-49"]
+      }
+    ]
+  },
+  {
+    "area": "approvals-questions",
+    "round": 1,
+    "feature": "AQ-02",
+    "read": "14281a15",
+    "listed": 10,
+    "covered": 10,
+    "items": []
+  },
+  {
+    "area": "approvals-questions",
+    "round": 1,
+    "feature": "AQ-03",
+    "read": "f355d6ff",
+    "listed": 17,
+    "covered": 16,
+    "items": [
+      {
+        "words": "AQ-03.13 says that a message declines the request of a Subagent and the card goes. AQ-10.15 (cites AS-6205 and LP-260) says that the card stays with \"Decline\" and \"Approve\". The two lines contradict. HI-45 declines \"the approval requests that show\"; AS-6205 assumes that the card of a Subagent is not one of them. Keep one of the two and correct the other line and, if needed, AS-6205.",
+        "source": "HI-45",
+        "verdict": "wrong",
+        "rows": ["AQ-03.13", "AQ-10.15", "AS-6205"]
+      },
+      {
+        "words": "HI-41 and LP-260 (\"the same buttons\"): no line has the act \"Always allow this session\" or \"Cancel\" on the card of a Subagent. AQ-03.2 only opens the menu. Missing: what the fake Harness gets for the Subagent, that the card goes, and what Cancel stops.",
+        "source": "HI-41",
+        "verdict": "in-part",
+        "rows": ["AQ-03.2"]
+      }
+    ]
+  },
+  {
+    "area": "approvals-questions",
+    "round": 1,
+    "feature": "AQ-04",
+    "read": "c85a1c9e",
+    "listed": 36,
+    "covered": 34,
+    "items": [
+      {
+        "words": "AQ-04.15 uses a question that takes one option: \"Next question\" is disabled and \"is enabled after the person selects an option\". A click on such an option goes to the second question (AQ-04.11), so a Scenario cannot check the enabled button. Use a question with checkboxes, or a typed own answer.",
+        "source": "LP-261",
+        "verdict": "wrong",
+        "rows": ["AQ-04.15", "AQ-04.11"]
+      },
+      {
+        "words": "AQ-12.7 selects \"Yes\" and clicks \"Submit answers\" on one question that takes one option. AQ-04.18 and the prototype give \"Submit answer\" on a first and only question, and AQ-04.8 says that the click on the option sends the answer.",
+        "source": "LP-261",
+        "verdict": "wrong",
+        "rows": ["AQ-12.7", "AQ-04.8", "AQ-04.18"]
+      },
+      {
+        "words": "CO-31.4 presses 2 on a question with three options and says that the second option stays selected. AQ-04.5 says that the key sends the answer and the drawer goes. CO-31.4 does not say that its question takes more than one answer, so the two contradict.",
+        "source": "LP-261",
+        "verdict": "wrong",
+        "rows": ["CO-31.4", "AQ-04.5"]
+      },
+      {
+        "words": "HI-46: the composer text is the answer only when the question blocks the turn. AQ-04.29 does not say that the question blocks. For a question that does not block, AQ-06.4 sends a steer, and AQ-04.29 says \"no steer\".",
+        "source": "HI-46",
+        "verdict": "in-part",
+        "rows": ["AQ-04.29"]
+      },
+      {
+        "words": "AS-6102: the composer text replaces the selected option and the text in the text field of the drawer, and a send on the last question sends all answers. AQ-04.29 has one question with nothing selected, and AQ-04.30 sends only on the first of three. No line has either clause.",
+        "source": "AS-6102",
+        "verdict": "in-part",
+        "rows": ["AQ-04.29", "AQ-04.30"]
+      }
+    ]
+  },
+  {
+    "area": "approvals-questions",
+    "round": 1,
+    "feature": "AQ-05",
+    "read": "20c55528",
+    "listed": 18,
+    "covered": 13,
+    "items": [
+      {
+        "words": "AQ-05.2, .4, .5, .10 and .11 show a tile for a .txt file. CO-03.9 (cites LP-286) shows an image as a tile and \"notes.md\" as a chip, as AS-4102 and MA-621 say. Say \"chip\" for a file that is not an image.",
+        "source": "LP-286",
+        "verdict": "wrong",
+        "rows": ["AQ-05.2", "AQ-05.4", "AQ-05.5", "AQ-05.10", "AQ-05.11", "CO-03.9"]
+      },
+      {
+        "words": "t3code UI state with no line: attachments alone are an answer, so \"Next question\" and \"Submit answer\" are enabled with a file and no text and no option (resolvePendingUserInputAnswer counts attachments). The prototype button waits for an option or a text. AQ-05.10 goes to the second question with only a file and does not say how.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["AQ-05.10", "AQ-04.15"]
+      },
+      {
+        "words": "t3code UI state with no line: \"Stop generation\" while a question holds a typed answer and files moves the text and the files to the draft of the thread (returnUnsentAnswersToThreadDraft in apps/web/src/questionAttachments.ts).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["AQ-05.12", "AQ-04.40"]
+      },
+      {
+        "words": "t3code UI state with no line: a click on an option while the composer has a typed answer shows a toast \"Your typed text was set aside\" with \"It will be back in the composer once the question is answered.\", and the text returns after the answer. AQ-05.12 has a file and no text (usePendingThreadRequests.ts).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["AQ-05.12"]
+      },
+      {
+        "words": "t3code UI state with no line: one set of answers takes 100 files at most (docs/user/question-attachments.md). Above the limit the composer shows \"You can attach up to 100 files per message.\", and an option that has no room for the set-aside files is not taken, with the toast \"The attachment limit has been reached.\".",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["AQ-05.2", "AQ-05.12"]
+      },
+      {
+        "words": "AS-6106 is not in bears of AQ-05: the result of the Tool ask-person gives the paths of the attached files. The builder of AQ-05 needs it for a Codex or Cursor question.",
+        "source": "AS-6106",
+        "verdict": "not-covered",
+        "rows": ["AS-6106"]
+      }
+    ]
+  }
+]

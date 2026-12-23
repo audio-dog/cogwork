@@ -1,0 +1,210 @@
+[
+  {
+    "area": "settings-keybindings-app",
+    "round": 1,
+    "feature": "ST-14a",
+    "read": "16ac509e",
+    "listed": 42,
+    "covered": 30,
+    "items": [
+      {
+        "words": "ST-14a.12 and ST-14a.27: a failed update after \"Update all\" or the footer button \"Update\" shows the toast \"Could not update Codex\". AS-3603 and PS-07.23 give the toast of \"Update all\": \"Harness update failed\", or \"1 of 2 Harness updates failed\". In t3code, \"Could not update {name}\" is the toast of the button of one account, when the command does not start (ProviderSettingsPanel.tsx:722-733; ProviderUpdatesAction.tsx uses the run toast). SP-HA-314 puts the two under \"Update all\". Decide which toast, and make the lines agree.",
+        "source": "SP-HA-314",
+        "verdict": "wrong",
+        "rows": ["ST-14a.12", "ST-14a.27", "PS-07.23", "AS-3603"]
+      },
+      {
+        "words": "ST-14a.14 is a Scenario line for an update that ends with the same version. AS-3602 (3) says that no fixture gives such an update, and gives it to a module test; AS-2331 gives only \"done\" (the version changes) and \"failed\". Remove the line or change the fixture. AS-3602 (3) also says that the button is enabled again.",
+        "source": "AS-3602",
+        "verdict": "wrong",
+        "rows": ["ST-14a.14", "SP-HA-225"]
+      },
+      {
+        "words": "AS-3603 is not in bears. It gives the word \"Harness\" for the texts of an update (\"Update available: install the latest Harness version.\", \"The Harness update command could not be started.\", \"Could not check Harness updates\") and the toasts after \"Update all\" (\"Harness updated\", \"2 Harnesses updated\", \"New sessions will use the updated Harnesses.\", \"1 of 2 Harness updates failed\"). A builder of the footer button reads \"provider\" in SP-HA-224 and SP-HA-314.",
+        "source": "AS-3603",
+        "verdict": "not-covered",
+        "rows": ["AS-3603"]
+      },
+      {
+        "words": "No line has the text of a toast when the error has no text: \"The provider update command could not be started.\" (AS-3603 gives \"Harness\").",
+        "source": "SP-HA-314",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-314"]
+      },
+      {
+        "words": "No line has the toast \"Could not check Harness updates\" with the error or \"Refresh failed.\", and AS-3604, which names the act and the module test, is not in bears.",
+        "source": "SP-HA-314",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-314", "AS-3604"]
+      },
+      {
+        "words": "The states \"Update now\" (no version known) and \"Reinstall\" of the update button are in no line, and AS-3602, which gives them a module test, is not in bears. No picture can show them (the row says \"No fixture\").",
+        "source": "SP-HA-224",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-224", "AS-3602"]
+      },
+      {
+        "words": "The busy text \"Updating\" of the popover button and of the button of the row \"Status\" is in no line of ST-14a (only PS-07.1).",
+        "source": "SP-HA-224",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-224", "PS-07.1"]
+      },
+      {
+        "words": "\"Update available: install the latest provider version.\" needs the Cogwork word. The row is in bears, and the replacement (AS-3603) is not.",
+        "source": "SP-HA-224",
+        "verdict": "in-part",
+        "rows": ["SP-HA-224", "AS-3603"]
+      },
+      {
+        "words": "With no message of the update, the status is \"Updating · Starting update\". ST-14a.11 has only the progress.",
+        "source": "SP-HA-221",
+        "verdict": "in-part",
+        "rows": ["ST-14a.11"]
+      },
+      {
+        "words": "SP-HA-14 is not in bears: the tooltip of \"Update all\" has the labels of the Harnesses with an update, each one time, with \", \" between.",
+        "source": "SP-HA-14",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-14", "PS-07.19"]
+      },
+      {
+        "words": "SP-HA-286 is not in bears: a Cursor account has no version and no update, so no update button and no name \"Cursor\" in a tooltip of an update button. No line of ST-14a states it.",
+        "source": "SP-HA-286",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-286"]
+      },
+      {
+        "words": "ST-14a.16 and ST-14a.22 state the icon \"Update available, view details\", and SP-HA-41 is not in bears and not in their cites. SP-HA-41 also gives the tooltip \"Update available\" and that a click does not select the row.",
+        "source": "SP-HA-41",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-41", "ST-14a.16", "ST-14a.22"]
+      }
+    ]
+  },
+  {
+    "area": "settings-keybindings-app",
+    "round": 1,
+    "feature": "ST-24",
+    "read": "c98801a2",
+    "listed": 25,
+    "covered": 22,
+    "items": [
+      {
+        "words": "Two assumptions contradict, and so do lines. AS-3403 adds the App command settings.open \"Settings: Open\", and ST-24.3 and .6 to .11 use it. AS-3215 says that Settings has no App command, and ST-01.39 says that a search for \"settings\" on the page Keybindings finds no such row. No builder can pass ST-24.6 and ST-01.39. Keep one assumption, and change the lines of the other.",
+        "source": "AS-3215",
+        "verdict": "wrong",
+        "rows": [
+          "ST-24.3",
+          "ST-24.6",
+          "ST-24.7",
+          "ST-24.8",
+          "ST-24.9",
+          "ST-24.10",
+          "ST-24.11",
+          "AS-3403",
+          "ST-01.39"
+        ]
+      },
+      {
+        "words": "ST-24.39: a right-click on the web link \"https://example.com/docs\" in a reply gives a menu whose first item is \"Copy Link\". LP-250 and TL-5.4 give the menu of the app for the same URL: \"Open in system browser\", then \"Copy Link\". LP-250 wins (CD-06) and is not in bears. The native \"Copy Link\" needs a link with no menu of the app.",
+        "source": "LP-250",
+        "verdict": "wrong",
+        "rows": ["ST-24.39", "TL-5.4", "SC-20.20", "LP-250"]
+      },
+      {
+        "words": "ST-24.41: a right-click on an image in a reply gives the native item \"Copy Image\". CO-19.16 to .18 give the menu of the app for the same act, with \"Copy image\" (and \"Save image\", \"Copy full path\"). In t3code, the menu of the media stops the native menu (MediaActions.tsx). The line needs an image with no menu of the app, or it goes.",
+        "source": "CD-06",
+        "verdict": "wrong",
+        "rows": ["ST-24.41", "CO-19.18"]
+      },
+      {
+        "words": "When the person takes the key of \"Settings: Open\" away, the item \"Settings...\" shows no key. No line has this case.",
+        "source": "AS-3403",
+        "verdict": "not-covered",
+        "rows": ["AS-3403", "SP-KB-230"]
+      },
+      {
+        "words": "The other items of the menu have fixed keys that a person cannot change: the page Keybindings has no row for \"Reload\", \"Zoom In\" or \"Paste as Text\". No line states it.",
+        "source": "AS-3403",
+        "verdict": "in-part",
+        "rows": ["AS-3403", "ST-24.23"]
+      },
+      {
+        "words": "ST-24.6 puts \"Settings: Open\" in the group \"Other\". No cited row and no assumption gives a group: AS-3403 gives the id, the label, the key and the condition only. Add the group to AS-3403.",
+        "source": "SP-KB-224",
+        "verdict": "wrong",
+        "rows": ["ST-24.6"]
+      },
+      {
+        "words": "A Scenario cannot check these results: developer tools open or closed, full screen, and a minimized window. AS-2333 gives menu(), contextMenu(), clickMenuItem() and zoom() only, and no other row gives a read of these states. On Linux CI with no window manager, full screen and minimize can do nothing (inference). Give the abilities to the area verification-proof, or give the lines a module test.",
+        "source": "AS-2333",
+        "verdict": "wrong",
+        "rows": ["ST-24.26", "ST-24.27", "ST-24.32", "ST-24.33", "ST-24.35"]
+      },
+      {
+        "words": "ST-24.31 starts from Control and the mouse wheel. No ability list gives a wheel turn with a key held, and the event \"zoom-changed\" of Electron can fail to come from a wheel event that Playwright makes (inference, not run).",
+        "source": "AS-2333",
+        "verdict": "wrong",
+        "rows": ["ST-24.31"]
+      },
+      {
+        "words": "The result of \"Reload\" and \"Force Reload\" is the same as the start (the same thread shows), so an item that does nothing passes. The line needs a result that a reload changes, for example a state that only the page holds and that goes.",
+        "source": "ST-24",
+        "verdict": "wrong",
+        "rows": ["ST-24.24", "ST-24.25"]
+      },
+      {
+        "words": "ST-24.21 gives no size for \"a text so large that a usual paste makes a text file\". A Scenario needs the number (CO-02.5 uses 40,000 bytes).",
+        "source": "ST-24",
+        "verdict": "wrong",
+        "rows": ["ST-24.21"]
+      }
+    ]
+  },
+  {
+    "area": "settings-keybindings-app",
+    "round": 1,
+    "feature": "ST-29",
+    "read": "cc1a7b44",
+    "listed": 45,
+    "covered": 41,
+    "items": [
+      {
+        "words": "These lines start with the folder of the link on the PATH. SN-02 and instance.mjs fix the PATH of an instance (the fake CLIs and the system folders) with an empty HOME, and no row or assumption lets a Scenario add a folder. So \"Installed at ${path}. Open a new terminal to use it.\" cannot show. The area verification-proof needs a PATH for the instance.",
+        "source": "SN-02",
+        "verdict": "wrong",
+        "rows": ["ST-29.16", "ST-29.17", "ST-29.18", "ST-29.21"]
+      },
+      {
+        "words": "These lines need a shell that Cogwork can or cannot set up. SN-04 removes the fake SHELL, the instance sets no SHELL, and no row lets a Scenario set one. t3code then reads the login shell of the machine, so the result depends on the machine. Needs an ability in verification-proof.",
+        "source": "SN-04",
+        "verdict": "wrong",
+        "rows": ["ST-29.26", "ST-29.27", "ST-29.28", "ST-29.29", "ST-29.32"]
+      },
+      {
+        "words": "The toasts of the command row show \"Something went wrong.\" when the error has no text. No line and no assumption (AS-3415 has not this state) gives it.",
+        "source": "SP-AB-24",
+        "verdict": "not-covered",
+        "rows": ["SP-AB-24"]
+      },
+      {
+        "words": "SP-AB-33 has two causes: a person removes the file, and a new version moves the app. ST-29.22 has the first only. No line gives the state of the row, or the link, after the app moved.",
+        "source": "SP-AB-33",
+        "verdict": "not-covered",
+        "rows": ["SP-AB-33", "ST-29.22"]
+      },
+      {
+        "words": "The version number button has the accessible name \"Copy version ${version}\". A picture does not show it, and no line has it.",
+        "source": "SP-AB-5",
+        "verdict": "not-covered",
+        "rows": ["SP-AB-5", "ST-29.6"]
+      },
+      {
+        "words": "The tooltip \"Copy version\" also shows on keyboard focus. ST-29.10 has the pointer only.",
+        "source": "SP-AB-6",
+        "verdict": "not-covered",
+        "rows": ["SP-AB-6", "ST-29.10"]
+      }
+    ]
+  }
+]

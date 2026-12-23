@@ -1,0 +1,156 @@
+[
+  {
+    "area": "harness-setup-accounts",
+    "round": 1,
+    "feature": "PS-06",
+    "read": "cd2517e7",
+    "listed": 75,
+    "covered": 58,
+    "items": [
+      {
+        "words": "SP-HA-57: the reset button of an account has the tooltip \"Reset to default\". No PS-06 line.",
+        "source": "SP-HA-57",
+        "verdict": "not-covered",
+        "rows": ["PS-06.23"]
+      },
+      {
+        "words": "SP-HA-65 is not in the bears of PS-06: \"Cancel\" in the reset dialog closes it with no change. No line; PS-05.69 is the delete dialog only.",
+        "source": "SP-HA-65",
+        "verdict": "not-covered",
+        "rows": ["PS-06.26"]
+      },
+      {
+        "words": "SP-HA-80: with a colour set, the button has the name \"Change accent color for {name}\" (screen reader text \"Change accent color\"). No line quotes it.",
+        "source": "SP-HA-80",
+        "verdict": "not-covered",
+        "rows": ["PS-06.13", "PS-06.15"]
+      },
+      {
+        "words": "SP-HA-81: a click outside closes the colour popover. No line.",
+        "source": "SP-HA-81",
+        "verdict": "not-covered",
+        "rows": ["PS-06.20"]
+      },
+      {
+        "words": "SP-HA-81: the popover stays open after \"Clear color\". PS-06.19 does not say it.",
+        "source": "SP-HA-81",
+        "verdict": "in-part",
+        "rows": ["PS-06.19"]
+      },
+      {
+        "words": "SP-HA-83: the hue slider starts at 217. No line gives the start value.",
+        "source": "SP-HA-83",
+        "verdict": "in-part",
+        "rows": ["PS-06.12"]
+      },
+      {
+        "words": "SP-HA-195: in the dialog, the colour button is named with the typed label, or the Harness label when the label is empty. An accessible name is not in a picture, and no line has it.",
+        "source": "SP-HA-195",
+        "verdict": "not-covered",
+        "rows": ["PS-06.21"]
+      },
+      {
+        "words": "SP-HA-136: the fields have the names \"Environment variable name {number}\" and \"Environment variable value {number}\" (SP-HA-138), and the value placeholder \"value\". No PS-06 line.",
+        "source": "SP-HA-136",
+        "verdict": "not-covered",
+        "rows": ["PS-06.36"]
+      },
+      {
+        "words": "SP-HA-136: a name that is not valid marks the field aria-invalid. PS-06.37 has only the text.",
+        "source": "SP-HA-136",
+        "verdict": "in-part",
+        "rows": ["PS-06.37"]
+      },
+      {
+        "words": "SP-HA-136: the name saves trimmed when the field loses focus. No line types a name with spaces.",
+        "source": "SP-HA-136",
+        "verdict": "in-part",
+        "rows": ["PS-06.36"]
+      },
+      {
+        "words": "AS-3514: \"CLAUDE_CONFIG_DIR\" shows \"Use the field \"CLAUDE_CONFIG_DIR path\" for this value.\" and is not saved. PS-06.42 and PS-06.43 have only the other two names.",
+        "source": "AS-3514",
+        "verdict": "not-covered",
+        "rows": ["PS-06.42", "PS-06.43"]
+      },
+      {
+        "words": "AS-3511 and SP-HA-22: a long label is cut with \"…\" in the list and the heading, with no maximum. No line uses a long label.",
+        "source": "AS-3511",
+        "verdict": "not-covered",
+        "rows": ["PS-06.11"]
+      },
+      {
+        "words": "SP-HA-325: a change of the launch arguments also starts a check. No line.",
+        "source": "SP-HA-325",
+        "verdict": "in-part",
+        "rows": ["PS-06.47", "PS-06.32"]
+      },
+      {
+        "words": "HA-13 (\"on a change of the account\") is not in the bears of PS-06, although PS-06.32 and PS-06.47 depend on that check.",
+        "source": "HA-13",
+        "verdict": "not-covered",
+        "rows": ["PS-06.32", "PS-06.47"]
+      },
+      {
+        "words": "SP-HA-139 to SP-HA-142 and SP-HA-309 are not in the bears of PS-06 (SE-04 has them and their lines), but \"does\" of PS-06 has \"some marked sensitive\" and the variable box of PS-06 holds the lock button, the password field \"Saved\" and the footer text. The builder of PS-06 does not get them.",
+        "source": "SP-HA-139",
+        "verdict": "not-covered",
+        "rows": ["PS-06.36", "SE-04.1"]
+      },
+      {
+        "words": "SP-HA-263 is not in the bears of PS-06: the accent colour marks the account in the model picker (MO-01.13 has the line). The builder of the colour does not get it.",
+        "source": "SP-HA-263",
+        "verdict": "not-covered",
+        "rows": ["PS-06.21", "MO-01.13"]
+      },
+      {
+        "words": "SP-HA-260: the popover also has a saturation area, as t3code. It is a layout row in the list of what the build adds; no picture of the prototype shows it and no line says what a drag does.",
+        "source": "SP-HA-260",
+        "verdict": "in-part",
+        "rows": ["PS-06.12"]
+      },
+      {
+        "words": "PS-06.47 cannot fail: \"Checked just now\" can already show before the variable is added, so the line passes with no check after the change. The line needs the clock moved first (or a result that differs). Its cited row SP-HA-325 does not have the text \"Checked just now\".",
+        "source": "SP-HA-325",
+        "verdict": "wrong",
+        "rows": ["PS-06.47"]
+      },
+      {
+        "words": "PS-06.32 describes and does not give the result: \"shows the state of the sign-in in that folder\". A Scenario needs the folder state and the exact status text, for example \"Signed out\".",
+        "source": "SP-HA-325",
+        "verdict": "wrong",
+        "rows": ["PS-06.32"]
+      },
+      {
+        "words": "PS-06.33 and PS-06.34 state the placeholders \"~/.cogwork/harness-accounts/claude-work\" and \"~/.claude\", and cite only SP-Q404, which has neither; the row is SP-HA-125.",
+        "source": "SP-HA-125",
+        "verdict": "wrong",
+        "rows": ["PS-06.33", "PS-06.34", "SP-HA-125"]
+      },
+      {
+        "words": "PS-06.36 states the placeholder \"VARIABLE_NAME\" and cites only SP-HA-134, which does not have it (SP-HA-136 does).",
+        "source": "SP-HA-136",
+        "verdict": "wrong",
+        "rows": ["PS-06.36"]
+      },
+      {
+        "words": "PS-06.31 states the placeholder \"claude\" and cites only SP-HA-121, which does not have it (SP-HA-123 does).",
+        "source": "SP-HA-123",
+        "verdict": "wrong",
+        "rows": ["PS-06.31"]
+      },
+      {
+        "words": "files: apps/server/src/serverSettings.ts is not listed; it stores, redacts and removes the secrets of sensitive variables.",
+        "source": "PS-06",
+        "verdict": "wrong",
+        "rows": ["PS-06"]
+      },
+      {
+        "words": "files: packages/provider-core/src/server/instanceEnvironment.ts is not listed; mergeProviderInstanceEnvironment there puts the variables of an account into the process.",
+        "source": "PS-06",
+        "verdict": "wrong",
+        "rows": ["PS-06"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,205 @@
+[
+  {
+    "area": "usage",
+    "round": 1,
+    "feature": "US-04",
+    "read": "ecf8b622",
+    "listed": 37,
+    "covered": 34,
+    "items": [
+      {
+        "words": "HA-13: Cogwork checks an account at a reset time. US-04.28 moves the clock 61 minutes, so the 5-minute check also gives \"100%\" and the line passes with no check at the reset time. Set the reset so that it falls between two 5-minute checks and check before the next one, or cite a module test.",
+        "source": "HA-13",
+        "verdict": "in-part",
+        "rows": ["US-04.28"]
+      },
+      {
+        "words": "CD-04: the t3code bar, legend and popover show \"resets now\" when the reset time has passed and \"Resets momentarily\" under one minute (packages/shared/src/usageLimitsCopy.ts formatResetsIn). No line has either text.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-04"]
+      },
+      {
+        "words": "CD-04: two t3code texts of the view have no line: \"No limits reported.\" for a read that gives no window (usageLimitsCopy.ts limitsNotice), and the Codex window label \"Monthly credit limit\" (apps/server/src/provider/codexUsageLimits.ts individualLimit).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-04"]
+      },
+      {
+        "words": "\"Usage access\" is off for a new account and with no answer the page Usage shows \"Show agent usage?\" in place of the view (SP-HA-91, SP-HA-302, AS-6803, US-02.1). US-04.4 to US-04.22 and US-04.24 to US-04.31 do not state that \"Usage access\" is on, so their start cannot show these limits. Add \"\\\"Usage access\\\" is on\" to each, as US-04.1 to US-04.3 have it.",
+        "source": "SP-HA-302",
+        "verdict": "wrong",
+        "rows": [
+          "US-04.4",
+          "US-04.5",
+          "US-04.6",
+          "US-04.7",
+          "US-04.8",
+          "US-04.9",
+          "US-04.10",
+          "US-04.11",
+          "US-04.12",
+          "US-04.13",
+          "US-04.14",
+          "US-04.15",
+          "US-04.16",
+          "US-04.17",
+          "US-04.18",
+          "US-04.19",
+          "US-04.20",
+          "US-04.21",
+          "US-04.22",
+          "US-04.24",
+          "US-04.25",
+          "US-04.26",
+          "US-04.27",
+          "US-04.28",
+          "US-04.29",
+          "US-04.30",
+          "US-04.31"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "usage",
+    "round": 1,
+    "feature": "US-05",
+    "read": "facaaf67",
+    "listed": 29,
+    "covered": 23,
+    "items": [
+      {
+        "words": "AS-6803: with \"Usage access\" off (answered), the limit views show the t3code words for no access. For the details card that is the row \"Limits\" with \"Set up\" (ThreadDetailsUsage.tsx#L160, needsUsageAccess is true for denied also). US-05.22 has only the case with no answer, and no line has the card after the answer is off.",
+        "source": "AS-6803",
+        "verdict": "in-part",
+        "rows": ["US-05.22"]
+      },
+      {
+        "words": "CD-04: the dialog that \"Set up\" opens has the text \"Cogwork reads these from each agent, system-wide. Pick which agents to allow.\", the account description, a switch, \"Don't allow\" and a disabled \"Allow\" with the switch off (UsageAccessDialog.tsx). US-05.23 and US-05.24 have the title, one row and \"Allow\" only: no \"Don't allow\", and no close with no answer.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["US-05.23", "US-05.24"]
+      },
+      {
+        "words": "CD-04: the banner summary is the account label and \" · {plan}\" (ComposerUsageLimits.tsx AccountSummary). US-05.1 names the account only.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-05.1"]
+      },
+      {
+        "words": "CD-04: the tooltip of a bar in the banner also has \"Resets {time} · resets in {duration}\" (UsageLimits.tsx WindowBar). US-05.8 has the first two texts only.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["US-05.8"]
+      },
+      {
+        "words": "CD-04: each row of the banner has the pace icon with its tooltip (UsageLimits.tsx LimitWindows). The lines of the icon (US-04.13 to US-04.15) are for the view \"Limits\" only.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-05"]
+      },
+      {
+        "words": "CD-04: the banner of \"/usage-limits\" also closes when an approval or a question starts to wait, when a new turn starts, and when the person opens a different thread (ChatView.tsx#L1691, the key of the panel). US-05.11 to US-05.13 have Dismiss, a send and a model change only.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-05.12"]
+      },
+      {
+        "words": "\"Usage access\" is off for a new account and with no answer the page Usage shows \"Show agent usage?\" in place of the view (SP-HA-91, SP-HA-302, AS-6803, US-02.1). US-05.7 to US-05.9 and US-05.15 to US-05.21 do not state that \"Usage access\" is on: the banner shows \"Allow usage access to show this agent's limits.\" and the card shows \"Set up\".",
+        "source": "AS-6803",
+        "verdict": "wrong",
+        "rows": [
+          "US-05.7",
+          "US-05.8",
+          "US-05.9",
+          "US-05.15",
+          "US-05.16",
+          "US-05.17",
+          "US-05.18",
+          "US-05.19",
+          "US-05.20",
+          "US-05.21"
+        ]
+      },
+      {
+        "words": "LP-293: \"Usage limits\" is off by default on the details card. US-05.17 to US-05.21 and US-05.25 start from a row of the card and do not state that the item \"Usage limits\" has a check.",
+        "source": "LP-293",
+        "verdict": "wrong",
+        "rows": ["US-05.17", "US-05.18", "US-05.19", "US-05.20", "US-05.21", "US-05.25"]
+      },
+      {
+        "words": "files of US-05 lack apps/web/src/components/chat/ChatView.tsx: it builds the key of the /usage-limits panel (when the banner closes) and passes the account and model to it (ChatView.tsx#L1691).",
+        "source": "CD-04",
+        "verdict": "wrong",
+        "rows": ["US-05"]
+      }
+    ]
+  },
+  {
+    "area": "usage",
+    "round": 1,
+    "feature": "US-08",
+    "read": "fe66a040",
+    "listed": 23,
+    "covered": 23,
+    "items": [
+      {
+        "words": "US-08.6 and US-08.8 expect \"Resets 12/21 9:00 AM\" and give no date for the start. The text depends on the date (same day: the time; next day: \"tomorrow at\"). Add \"The date is 16 December\", as US-08.4 has it.",
+        "source": "LP-268",
+        "verdict": "wrong",
+        "rows": ["US-08.6", "US-08.8"]
+      },
+      {
+        "words": "US-08.7 and US-08.8 expect the check after the stop to read the limits. With \"Usage access\" off, the default, Cogwork makes no limit read (AS-6803). The lines do not state that it is on.",
+        "source": "AS-6803",
+        "verdict": "wrong",
+        "rows": ["US-08.7", "US-08.8"]
+      }
+    ]
+  },
+  {
+    "area": "usage",
+    "round": 1,
+    "feature": "US-09",
+    "read": "10e0f285",
+    "listed": 10,
+    "covered": 9,
+    "items": [
+      {
+        "words": "SP-GE-26: the settings search finds the row by \"usage limits bars direction used remaining quota percent\". A picture compare cannot prove search words, and no line of US-09 searches one (ST-01.90 searches \"general display\").",
+        "source": "SP-GE-26",
+        "verdict": "not-covered",
+        "rows": ["US-09"]
+      },
+      {
+        "words": "\"Usage access\" is off for a new account and with no answer the page Usage shows \"Show agent usage?\" in place of the view (SP-HA-91, SP-HA-302, AS-6803, US-02.1). US-09.2 to US-09.9 do not state that \"Usage access\" is on.",
+        "source": "AS-6803",
+        "verdict": "wrong",
+        "rows": ["US-09.2", "US-09.3", "US-09.4", "US-09.5", "US-09.6", "US-09.7", "US-09.8", "US-09.9"]
+      },
+      {
+        "words": "LP-293: \"Usage limits\" is off by default on the details card. US-09.7 and US-09.8 read a row of the card and do not state that the item has a check.",
+        "source": "LP-293",
+        "verdict": "wrong",
+        "rows": ["US-09.7", "US-09.8"]
+      }
+    ]
+  },
+  {
+    "area": "usage",
+    "round": 1,
+    "feature": "US-11",
+    "read": "12e04e74",
+    "listed": 10,
+    "covered": 9,
+    "items": [
+      {
+        "words": "SET-17 and \"No UI\" of the feature: usage.modelFilter is in the file only. US-11.9 checks the search for the retention only.",
+        "source": "SET-17",
+        "verdict": "in-part",
+        "rows": ["US-11.9"]
+      }
+    ]
+  }
+]

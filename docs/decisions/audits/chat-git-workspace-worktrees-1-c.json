@@ -1,0 +1,168 @@
+[
+  {
+    "area": "git-workspace-worktrees",
+    "round": 1,
+    "feature": "GI-09",
+    "read": "d66fe7aa",
+    "listed": 131,
+    "covered": 107,
+    "items": [
+      {
+        "words": "GC-30: \"A Scratch folder stays on the disk.\" No line of GI-09 has a thread with no Project deleted while \"Delete worktrees with deleted threads\" is on. TH-18.24 has the delete with the setting off and with files. t3code `storageCleanup.ts`, which the ticket names, treats the Scratch folder of a deleted thread as a folder that this setting can remove. The row wins; a line is needed with the setting on and an empty Scratch folder.",
+        "source": "GC-30",
+        "verdict": "not-covered",
+        "rows": ["GI-09.74", "GI-09.75"]
+      },
+      {
+        "words": "PF-06 and GC-31: a pull does not delete worktree folders, because the cleanup override of a Project is in the app only. GI-09.79 and GI-09.80 test only the page. No line says that a cleanup ignores a cleanup key of the Project file: for example the Project file has `worktrees.cleanup.onMerge` true, the machine has false, the pull request merges, a cleanup runs, and the folder stays on the disk.",
+        "source": "PF-06",
+        "verdict": "not-covered",
+        "rows": ["GI-09.79", "GI-09.80"]
+      },
+      {
+        "words": "GI-09.41 states \"Last run just now. 3 MB recovered.\" No row gives this form for 3 MB; SP-WT-36 says only \"such as 1.3 GB\". The formatter of t3code that the settings page uses (`apps/web/src/lib/formatBytes.ts`) gives \"3.00 MB\". The line also asks that the folder has exactly 3 MB, which a worktree with its checkout and its `.git` file does not give by the text of the line. State the size form that a row or assumption decides, with a start that a Scenario can make.",
+        "source": "SP-WT-36",
+        "verdict": "wrong",
+        "rows": ["GI-09.41"]
+      },
+      {
+        "words": "GI-09.40 and GI-09.41 cannot prove \"Delete now\". Their folders meet the inactive rule only after the clock moves, and the cleanup also runs each hour and after a change of a cleanup setting (AS-4614). The automatic run can remove the folders before the click: GI-09.40 then passes with a button that does nothing, and GI-09.41 then shows \"0 B recovered\". Use a start that meets a rule with no trigger of an automatic run, for example a pull request that merges on the fake GitHub.",
+        "source": "SP-WT-40",
+        "verdict": "wrong",
+        "rows": ["GI-09.40", "GI-09.41"]
+      },
+      {
+        "words": "GC-34, second half: cleanup also removes the checkpoints after Cogwork removed the conversation of the thread of a Run (SS-22), and the worktree folder of that thread then follows the rules of GC-31. No line has a thread of a Run whose conversation was removed, neither for the checkpoint refs nor for the folder.",
+        "source": "GC-34",
+        "verdict": "not-covered",
+        "rows": ["GI-09.76", "GI-09.77"]
+      },
+      {
+        "words": "AS-3806 is not in `bears`: after a Project is removed, a cleanup rule that is on, such as \"Delete worktrees with deleted threads\", applies to the worktree folders of that Project at its next run. No line of GI-09 has it, and PJ-13.31 has only the case with the setting off.",
+        "source": "AS-3806",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "GC-33: a Scratch folder with an active turn or an active Run stays. GI-09.89 has a Repository inside and GI-09.90 has a terminal. No line has a turn that runs, or a Run that works in the Scratch folder (PM-15).",
+        "source": "GC-33",
+        "verdict": "not-covered",
+        "rows": ["GI-09.89", "GI-09.90"]
+      },
+      {
+        "words": "SP-WT-97 and SP-WT-89: the two rows for Scratch folders need a Setting definition (key, default off, scope) and a description. The rows give only the two titles and the last sentence of each description. No line and no assumption gives the keys or the first part of each description. t3code has no such rows, so a builder has no source: an assumption is needed.",
+        "source": "SP-WT-97",
+        "verdict": "not-covered",
+        "rows": ["GI-09.82", "GI-09.83", "GI-09.89"]
+      },
+      {
+        "words": "SP-WT-97: each Scratch rule is \"a number of days\" and a setting for the machine. The lines cover only the values 30 and 7 after a turn on. No line has a person who changes the number and finds it saved in `settings.jsonc`, or who turns a rule off again.",
+        "source": "SP-WT-97",
+        "verdict": "in-part",
+        "rows": ["GI-09.84", "GI-09.87", "GI-09.88"]
+      },
+      {
+        "words": "GI-09.85 says that the two Scratch rows \"do not react\" with a Project selected. It leaves out how the page says why: the words \"Saved on this machine. Select All projects to change it.\" (SP-D15, as SP-WT-6 for \"Worktree location\"). SP-D15 is not in `bears`.",
+        "source": "SP-D15",
+        "verdict": "in-part",
+        "rows": ["GI-09.85"]
+      },
+      {
+        "words": "AS-4614: a cleanup runs after a change of a cleanup setting. No line turns a rule on and finds the folder removed with no click and no move of the clock.",
+        "source": "AS-4614",
+        "verdict": "not-covered",
+        "rows": ["GI-09.61", "GI-09.62"]
+      },
+      {
+        "words": "AS-4614: at a start of the daemon a cleanup runs when the last one ended more than one hour before, or when none ran. GI-09.47 has only the start after 10 minutes, with no new run. No line has the start after more than one hour.",
+        "source": "AS-4614",
+        "verdict": "not-covered",
+        "rows": ["GI-09.47"]
+      },
+      {
+        "words": "SP-WT-86: a kept result shows its size at the right. GI-09.55 has the size of a removed result and GI-09.57 no size for a failed one. GI-09.56 (kept, uncommitted changes) does not state the size.",
+        "source": "SP-WT-86",
+        "verdict": "not-covered",
+        "rows": ["GI-09.55", "GI-09.56", "GI-09.57"]
+      },
+      {
+        "words": "SP-WT-31: a text that is not a number in \"Delete inactive worktrees in days\" changes nothing. No line has it; the field and `settings.jsonc` keep the earlier value.",
+        "source": "SP-WT-31",
+        "verdict": "not-covered",
+        "rows": ["GI-09.7", "GI-09.12"]
+      },
+      {
+        "words": "SP-WT-43: a person can select the title and the description of a result row to copy them. No line has it.",
+        "source": "SP-WT-43",
+        "verdict": "not-covered",
+        "rows": ["GI-09.51", "GI-09.54"]
+      },
+      {
+        "words": "SP-WT-43: the result rows are in the order of the report. No line states an order for two or more results.",
+        "source": "SP-WT-43",
+        "verdict": "in-part",
+        "rows": ["GI-09.51"]
+      },
+      {
+        "words": "SP-WT-88: with the keyboard focus the line \"Last run\" shows a ring of 2 px inside its edge. No line has the focus ring, and a picture of the page with no focus does not show it.",
+        "source": "SP-WT-88",
+        "verdict": "not-covered",
+        "rows": ["GI-09.52"]
+      },
+      {
+        "words": "SP-WT-88: a click on \"Delete now\" does not change the open or closed state of \"Last run\". GI-09.53 has only the open case. The closed case is not there, and it is the one that fails when a run opens the fold.",
+        "source": "SP-WT-88",
+        "verdict": "in-part",
+        "rows": ["GI-09.53"]
+      },
+      {
+        "words": "SP-WT-54 gives hidden search words for \"Delete now\" (\"storage cleanup run now results report removed kept failed\") and \"Last run\" (\"storage cleanup results report removed kept failed\"). GI-09.59 and GI-09.60 search by the title only. No line finds a row by a hidden word.",
+        "source": "SP-WT-54",
+        "verdict": "in-part",
+        "rows": ["GI-09.59", "GI-09.60"]
+      },
+      {
+        "words": "SP-WT-28 and SP-WT-52 give hidden search words (\"disk storage automatic delete deleted archived threads old inactive merged settled unchanged worktrees retention days cleanup\"; \"any local files uncommitted changes edited tracked files ignored env build output cleanup\"). No line searches for a rule row by a hidden word.",
+        "source": "SP-WT-28",
+        "verdict": "in-part",
+        "rows": ["GI-09.2"]
+      },
+      {
+        "words": "SP-WT-26 and SP-D15 name the reset button of a row that a Project changed \"Reset to inherited value\". GI-09.16 says only \"a reset button\".",
+        "source": "SP-WT-26",
+        "verdict": "in-part",
+        "rows": ["GI-09.16"]
+      },
+      {
+        "words": "SP-WT-85: the reset button shows when the file of the level has the key, also when the value is the default (t3code shows it only for a value that is not the default). GI-09.5 and GI-09.6 use values that are not the default, so they pass with the t3code rule. A line needs a key that has the default value.",
+        "source": "SP-WT-85",
+        "verdict": "in-part",
+        "rows": ["GI-09.5", "GI-09.6"]
+      },
+      {
+        "words": "SP-Q308: \"Delete now\" and \"Last run\" show and work at each level. GI-09.39 has only \"Delete now\" with a Project selected. No line says that \"Last run\" shows, with the results of all Projects, with a Project selected.",
+        "source": "SP-Q308",
+        "verdict": "in-part",
+        "rows": ["GI-09.39"]
+      },
+      {
+        "words": "SP-WT-40: \"Delete now\" applies the rules of the machine and of each Project. GI-09.40 uses two folders that the same default rule removes, so it passes with the machine rules only. A line needs a folder that only the override of its Project removes, with a click on \"Delete now\".",
+        "source": "SP-WT-40",
+        "verdict": "in-part",
+        "rows": ["GI-09.40"]
+      },
+      {
+        "words": "SP-WT-50: \"Delete settled worktrees\" shows \"Off\" in place of the number field when off, and \"day\" for the value 1. No line states the text \"Off\" or \"day\" for this row.",
+        "source": "SP-WT-50",
+        "verdict": "in-part",
+        "rows": ["GI-09.19", "GI-09.22"]
+      },
+      {
+        "words": "`files` of GI-09 does not list `apps/web/src/components/settings/settingsSearch.ts`, which holds the search entries of the cleanup rows and their hidden words, or `apps/web/src/hooks/useThreadActions.ts`, which holds the part of \"Delete worktrees with deleted threads\" in the delete flow (GC-30).",
+        "source": "SP-WT-54",
+        "verdict": "wrong",
+        "rows": ["GI-09.59", "GI-09.60"]
+      }
+    ]
+  }
+]

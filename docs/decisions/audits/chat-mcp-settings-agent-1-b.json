@@ -1,0 +1,122 @@
+[
+  {
+    "area": "mcp-settings-agent",
+    "round": 1,
+    "feature": "MS-10a",
+    "read": "dfb6c002",
+    "listed": 25,
+    "covered": 22,
+    "items": [
+      {
+        "words": "MS-10a.7 says that Codex in \"Supervised\" shows an approval request for the list (AS-6612). AS-6504 says that mcp-servers cannot destroy and reaches no outside system, so Codex does not ask (EN-17), and MS-04.16 states the opposite of MS-10a.7 for the same start and act: \"the thread shows no approval request\". The two assumptions contradict. Decide one, then correct AS-6612 and MS-10a.7, or AS-6504 and MS-04.16. If MS-10a.7 stays, its label \"Approve\" is from LP-255, which the line does not cite.",
+        "source": "AS-6612",
+        "verdict": "wrong",
+        "rows": ["MS-10a.7", "AS-6612", "AS-6504", "MS-04.16"]
+      },
+      {
+        "words": "MA-Q3: in plan mode on Claude Code the adapter accepts at once the approval request for a Cogwork Tool of the server \"cogwork\", and the person sees nothing. mcp-servers is not read-only, so a list call gets such a request. No line has the case (MS-10a.8 is Codex only), and MA-Q3 is not in bears. Add MA-Q3 to bears and a line: a Claude Code thread in plan mode lists the servers, no approval request shows.",
+        "source": "MA-Q3",
+        "verdict": "not-covered",
+        "rows": ["MA-Q3", "MS-10a.8"]
+      },
+      {
+        "words": "MA-429: the card of the call shows the name, the arguments, the state and the result. MS-10a.9 says only that the call shows and that a click opens its result. The name, the arguments and the state are lost.",
+        "source": "MA-429",
+        "verdict": "in-part",
+        "rows": ["MS-10a.9"]
+      },
+      {
+        "words": "Prose of the section \"The agent lists the MCP servers\": \"An agent reads the list before it changes a server, or when a person asks which servers there are.\" This states a behaviour of the agent that no row holds. Minor: say only what the feature is for.",
+        "source": "MS-10a",
+        "verdict": "wrong",
+        "rows": ["MS-10a"]
+      }
+    ]
+  },
+  {
+    "area": "mcp-settings-agent",
+    "round": 1,
+    "feature": "MS-10b",
+    "read": "cd896a46",
+    "listed": 51,
+    "covered": 45,
+    "items": [
+      {
+        "words": "MS-10b.12 looks for the key \"mcpServer.linear.enabled\". No cited row gives a key: the source is MA-Q12, which is not in bears. SP-TO-28, which is in bears, and SP-Q324 give \"mcp.servers.<name>.enabled\", and the MS-02 lines use that form. A check that a key is absent passes also when the build writes the other form. Cite MA-Q12 and add it to bears, and make one form in all lines (the MS-07 lines use \"mcpServer\", the MS-02 lines use \"mcp.servers\").",
+        "source": "SP-TO-113",
+        "verdict": "wrong",
+        "rows": ["MS-10b.12", "SP-TO-28", "SP-Q324", "MA-Q12"]
+      },
+      {
+        "words": "AS-6610 says that the Tool refuses each value that the form refuses (SP-TO-76, SP-TO-78 to SP-TO-86), with the path. bears has SP-TO-76 and SP-TO-80 only. SP-TO-78, 79 (empty command or URL), 81 to 83 (OAuth client ID, issuer, token endpoint), 84 to 86 (variable name, name used two times, empty secret value) are not in bears, so the ticket does not print their rules.",
+        "source": "SP-TO-78",
+        "verdict": "not-covered",
+        "rows": [
+          "SP-TO-78",
+          "SP-TO-79",
+          "SP-TO-81",
+          "SP-TO-82",
+          "SP-TO-83",
+          "SP-TO-84",
+          "SP-TO-85",
+          "SP-TO-86",
+          "AS-6610"
+        ]
+      },
+      {
+        "words": "MA-Q3: on Claude Code in plan mode the adapter accepts at once the request for a Cogwork Tool, the person sees nothing, and the Tool host still refuses a change (AM-02). MS-10b.18 covers plan mode on Codex only, which sends no such request. No line says that a Claude Code thread in Full access in plan mode shows no approval request and gets a failure. MA-Q3 is not in bears.",
+        "source": "MA-Q3",
+        "verdict": "not-covered",
+        "rows": ["MA-Q3", "AM-02", "MS-10b.18"]
+      },
+      {
+        "words": "MA-429: a set or remove call shows in the timeline as a card with the name, the arguments, the state and the result. MA-429 is in bears of MS-10a only, and no line of MS-10b has the card. The arguments of a set call are what the person reads to know which command the agent added.",
+        "source": "MA-429",
+        "verdict": "not-covered",
+        "rows": ["MA-429"]
+      },
+      {
+        "words": "SP-TO-88: a save that replaces a server keeps the sign-in state of its row. No line says it for a change by the agent.",
+        "source": "SP-TO-88",
+        "verdict": "not-covered",
+        "rows": ["SP-TO-88", "MS-10b.24"]
+      },
+      {
+        "words": "SP-TO-110: secret values go to the Credential store and not to a Settings file. No line of MS-10b has it: MS-10b.23 checks only the placeholder of the dialog. SE-05.3 of a different feature checks it for an add by the agent.",
+        "source": "SP-TO-110",
+        "verdict": "in-part",
+        "rows": ["MS-10b.23", "SE-05.3"]
+      },
+      {
+        "words": "MS-10b.23 quotes \"Saved. Type to replace it.\", which no cited row has. The source is SP-TO-61, which is not cited and not in bears.",
+        "source": "SP-TO-61",
+        "verdict": "wrong",
+        "rows": ["MS-10b.23", "SP-TO-61"]
+      },
+      {
+        "words": "MS-10b.11 quotes the dialog title \"Remove linear?\", which no cited row has. The source is SP-TO-41, which is not cited and not in bears.",
+        "source": "SP-TO-41",
+        "verdict": "wrong",
+        "rows": ["MS-10b.11", "SP-TO-41"]
+      },
+      {
+        "words": "MS-10b.9 quotes \"Turned off\", which no cited row (AS-6611, SP-TO-88, TO-11) has. Cite SP-TO-28.",
+        "source": "SP-TO-28",
+        "verdict": "wrong",
+        "rows": ["MS-10b.9"]
+      },
+      {
+        "words": "files: the handler that does the change uses a secretRef through apps/server/src/secrets/SecretRequests.ts (handlers.ts, \"secretRequests.consume\"), which is not listed. The name and reserved-name rules are in packages/contracts/src/agentTools.ts (McpServerName), which MS-07 lists and MS-10b does not.",
+        "source": "MS-10b",
+        "verdict": "wrong",
+        "rows": ["MS-10b"]
+      },
+      {
+        "words": "Prose of the section \"The agent changes the MCP servers\": \"A person asks an agent to set up a server, and the agent does it in the thread.\" This states a behaviour, without the condition of AM-02. Minor.",
+        "source": "MS-10b",
+        "verdict": "wrong",
+        "rows": ["MS-10b"]
+      }
+    ]
+  }
+]

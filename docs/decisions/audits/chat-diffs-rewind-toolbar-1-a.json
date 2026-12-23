@@ -1,0 +1,190 @@
+[
+  {
+    "area": "diffs-rewind-toolbar",
+    "round": 1,
+    "feature": "DI-09",
+    "read": "c735d3f1",
+    "listed": 46,
+    "covered": 42,
+    "items": [
+      {
+        "words": "TH-02.14 (thread with no Project): the dialog \"Edit from here?\" has no choice \"Revert files too\". DI-09.20, same start: \"Revert files too\" is disabled. Both cite GC-41; one is false. LP-230 and t3code (`ChatOverlayHosts.tsx`) always render the button and disable it, so DI-09.20 is supported; correct TH-02.14 (area of TH-02).",
+        "source": "GC-41",
+        "verdict": "wrong",
+        "rows": ["DI-09.20", "TH-02.14"]
+      },
+      {
+        "words": "A message of a Trigger is folded, and \"Edit from here\" shows only after the person opens it (LP-234; prototype `AutomationRow` puts the button in a footer that is hidden until open; CO-23.15, .17, .18 open it first). DI-09.38, .39, .40 point at or click the button with no open step, so the control is not there. Add \"opens the folded message\". LP-234 also belongs in the bears of DI-09.",
+        "source": "LP-234",
+        "verdict": "wrong",
+        "rows": ["DI-09.38", "DI-09.39", "DI-09.40", "LP-234"]
+      },
+      {
+        "words": "MA-Q7 (recommended answer): a person cannot rewind to a steer inside a turn. No line says that the message of a steer has no \"Edit from here\". The prototype `OwnMessageRow` puts the button on each own message; t3code gives it only to a message that starts a turn (`session-logic.ts`, `deriveRevertTurnCountByUserMessageId`).",
+        "source": "MA-Q7",
+        "verdict": "not-covered",
+        "rows": ["DI-09.30"]
+      },
+      {
+        "words": "AS-4502 disables \"Edit from here\" for an open approval request or question. Only the approval has a line (DI-09.8). No line has an open question; the case that matters is a question that does not block (Codex, HI-46), with no turn running.",
+        "source": "AS-4502",
+        "verdict": "in-part",
+        "rows": ["DI-09.8", "AS-4502"]
+      },
+      {
+        "words": "AS-4507 disables \"Edit from here\" with background work on Claude Code and on Cursor. Lines have Claude Code (DI-09.11) and Codex (DI-09.13); none has Cursor.",
+        "source": "AS-4507",
+        "verdict": "in-part",
+        "rows": ["DI-09.11", "AS-4507"]
+      },
+      {
+        "words": "AS-4501: the dialog text is the same when \"Revert files too\" is disabled. No line checks the text in that state (Local mode or no Project).",
+        "source": "AS-4501",
+        "verdict": "not-covered",
+        "rows": ["DI-09.5", "DI-09.19"]
+      },
+      {
+        "words": "DI-09.12 says \"A person presses Stop\" with a dev server and no turn. There is no \"Stop generation\" then (LP-281 shows it only while the thread works), and the line names no part. Name the control: the \"Stop\" of the background work line at the end of the timeline (LP-273), or of the \"Background work\" dialog.",
+        "source": "PO-04",
+        "verdict": "wrong",
+        "rows": ["DI-09.12"]
+      },
+      {
+        "words": "files of DI-09 lacks two files that hold the feature: `packages/client-runtime/src/state/threadRepositories.ts` (`rewindFileRestore` decides if \"Revert files too\" is enabled) and `apps/web/src/components/chat/composerPromptHistory.ts` (`recallComposerMessage` rebuilds the message in the composer).",
+        "source": "files",
+        "verdict": "wrong",
+        "rows": ["DI-09"]
+      }
+    ]
+  },
+  {
+    "area": "diffs-rewind-toolbar",
+    "round": 1,
+    "feature": "DI-10",
+    "read": "e2248fc4",
+    "listed": 12,
+    "covered": 11,
+    "items": [
+      {
+        "words": "DI-10.1 to .7 click \"Revert files too\" for a thread with the Repositories `api` and `web`, and no line says what the Project folder is. With a plain folder that holds the two (the layout of DI-10.8 and .9) the button is \"Revert repositories too\" (AS-4501, t3code `rewindFileRestore`). State that the Project folder is itself a Repository, or use the other label. DI-10.3 to .5 also do not state the worktree folder start.",
+        "source": "AS-4501",
+        "verdict": "wrong",
+        "rows": ["DI-10.1", "DI-10.2", "DI-10.3", "DI-10.4", "DI-10.5", "DI-10.6", "DI-10.7"]
+      },
+      {
+        "words": "MA-Q10: a submodule that cannot be captured keeps its files at a restore (t3code: a submodule with no checkpoint ref is not reset to HEAD). No line has it; DI-10.10 has only the captured submodule.",
+        "source": "MA-Q10",
+        "verdict": "not-covered",
+        "rows": ["DI-10.10"]
+      }
+    ]
+  },
+  {
+    "area": "diffs-rewind-toolbar",
+    "round": 1,
+    "feature": "DI-11",
+    "read": "346f578c",
+    "listed": 13,
+    "covered": 7,
+    "items": [
+      {
+        "words": "A rewind that removes the turn of the shown tool call changes the tab \"Diff\" from \"Tool call\" to \"Changes\" (t3code `DiffPanel.tsx` about line 501, `toolCallRolledBack`). No line.",
+        "source": "GC-A1",
+        "verdict": "not-covered",
+        "rows": ["DI-11.4"]
+      },
+      {
+        "words": "t3code shows \"This tool call changed {recorded} files. The recorded patch omits {omitted} of them.\" above a tool call diff (`DiffPanel.tsx` about line 1897). No line in the area or in diffs-files.",
+        "source": "GC-A1",
+        "verdict": "not-covered",
+        "rows": ["DI-11.3"]
+      },
+      {
+        "words": "A tool call diff that is cut shows \"This preview exceeds the size limit. Changes shown are incomplete.\" The only lines for this text are for a turn (DI-14.22 and diffs-files).",
+        "source": "GC-A1",
+        "verdict": "not-covered",
+        "rows": ["DI-11.1"]
+      },
+      {
+        "words": "A tool call with no patch and no recorded content shows \"No patch available for this selection.\" No line.",
+        "source": "GC-A1",
+        "verdict": "not-covered",
+        "rows": ["DI-11.6"]
+      },
+      {
+        "words": "Recorded content that is empty shows \"Empty content.\" (a write of an empty file). No line.",
+        "source": "GC-A1",
+        "verdict": "not-covered",
+        "rows": ["DI-11.6"]
+      },
+      {
+        "words": "DI-11.6 leaves out the label of the content block: t3code shows \"Recorded content after\" above the text (and \"Recorded content before\" when there is an old text), `lib/toolCallDiff.ts`.",
+        "source": "EF-1",
+        "verdict": "in-part",
+        "rows": ["DI-11.6"]
+      }
+    ]
+  },
+  {
+    "area": "diffs-rewind-toolbar",
+    "round": 1,
+    "feature": "DI-12",
+    "read": "eaf88597",
+    "listed": 10,
+    "covered": 8,
+    "items": [
+      {
+        "words": "Two different notices for one thing. DI-12.9 (AS-4506): \"This turn can include changes of another thread in the same folder.\" A line of diffs-files (AS-4401), same start and same place: \"Another thread worked in this folder during this turn. The diff can include its changes.\" A build cannot pass both. Keep one assumption and one line; also AS-4401 and AS-4506 differ on nothing else.",
+        "source": "GC-43",
+        "verdict": "wrong",
+        "rows": ["DI-12.9", "AS-4506", "AS-4401"]
+      },
+      {
+        "words": "Counts of 1,000 or more show in a short form (\"1.2k\", \"3k\") in the edit row, the toolbar and the file rows, while the accessible name has the exact number (t3code `DiffStatLabel.tsx`, `formatDiffCount`). No line; each line uses small numbers.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-12.1", "DI-12.2"]
+      }
+    ]
+  },
+  {
+    "area": "diffs-rewind-toolbar",
+    "round": 1,
+    "feature": "DI-13",
+    "read": "0a51aa07",
+    "listed": 25,
+    "covered": 20,
+    "items": [
+      {
+        "words": "With no base that resolves (for example a Repository whose only branch is the current one, with no remote) the button of the base ref shows \"Automatic\" (`DiffPanel.tsx` about line 684). No line.",
+        "source": "GC-A1",
+        "verdict": "not-covered",
+        "rows": ["DI-13.1"]
+      },
+      {
+        "words": "With no branch name (detached HEAD) the toolbar shows \"HEAD\" as the head of the comparison (`DiffPanel.tsx` about line 680). No line.",
+        "source": "GC-A1",
+        "verdict": "not-covered",
+        "rows": ["DI-13.1"]
+      },
+      {
+        "words": "A person points at \"vs\" (narrow panel) and a tooltip shows \"{head} → {base}\". No line; DI-13.3 has only the text.",
+        "source": "GC-A1",
+        "verdict": "not-covered",
+        "rows": ["DI-13.3"]
+      },
+      {
+        "words": "The group of the two refs has the accessible name \"Comparing {head} against {base}\". No line.",
+        "source": "GC-A1",
+        "verdict": "not-covered",
+        "rows": ["DI-13.2"]
+      },
+      {
+        "words": "The chosen base ref stays for the thread after a change to \"Uncommitted\" and back, and after a restart (`diffPanelStore.ts`, `branchBaseRefByThreadKey`, persisted). DI-13.16 has only a change of thread.",
+        "source": "GC-A1",
+        "verdict": "not-covered",
+        "rows": ["DI-13.16"]
+      }
+    ]
+  }
+]

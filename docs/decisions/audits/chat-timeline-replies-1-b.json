@@ -1,0 +1,24 @@
+[
+  {
+    "area": "timeline-replies",
+    "round": 1,
+    "feature": "TL-6",
+    "read": "d05d4c85",
+    "listed": 36,
+    "covered": 36,
+    "items": [
+      {
+        "words": "TL-6.2 does not give the form of an Insight block. Its start \"a block that starts with `★ Insight`\" is not enough: in t3code (`wordsHast.ts`, `INSIGHT_OPENING`) and in the prototype (`layout-prototype-markdown-parse.ts`) the opening line is `★ Insight ───` (3 or more `─`), alone or in backticks, and a line of 3 or more `─` closes the block. A reply with `★ Insight` and no rule shows no callout there. Give the opening line and the closing line in the line, and say that the text after the closing line is outside the callout.",
+        "source": "LP-244",
+        "verdict": "wrong",
+        "rows": ["TL-6.2"]
+      },
+      {
+        "words": "TL-6.15 has no start in which the footnote is out of view. In a short reply the footnote and the number are always in view, so the two results pass when a click does nothing. Make the reply longer than the timeline, so that the footnote is not in view before the click on the number, and the number is not in view before the click on \"Back to reference 1\".",
+        "source": "LP-243",
+        "verdict": "wrong",
+        "rows": ["TL-6.15"]
+      }
+    ]
+  }
+]

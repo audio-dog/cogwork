@@ -1,0 +1,179 @@
+[
+  {
+    "area": "git-workspace-worktrees",
+    "round": 1,
+    "feature": "GI-05",
+    "read": "c0459241",
+    "listed": 52,
+    "covered": 43,
+    "items": [
+      {
+        "words": "AS-4803 gives the default-branch texts with \"branch\". GI-05.23 has the title \"Commit & push to default ref?\", and GI-20.9 has \"Commit & push to default branch?\" for the same click. The title is \"Commit & push to default branch?\". GI-05 does not have AS-4803 in bears.",
+        "source": "AS-4803",
+        "verdict": "wrong",
+        "rows": ["GI-05.23", "GI-20.9", "GC-62"]
+      },
+      {
+        "words": "AS-4804: \"Create PR\" is disabled on the default branch. GI-05 does not have the row in bears, and no line of GI-05 states it (GI-20.17 does). SC-02.7 cites the same GC-62 and says the opposite: on `main` a person clicks \"Create PR\" in the menu and the dialog \"Push & create PR from default branch?\" opens. SC-02.7 to SC-02.9 cannot be done as written.",
+        "source": "AS-4804",
+        "verdict": "not-covered",
+        "rows": ["GI-05.10", "GI-20.17", "SC-02.7", "SC-02.8", "SC-02.9"]
+      },
+      {
+        "words": "GI-05.12 cannot be done as written. With no changed file and no commit to push, \"Commit\" and \"Push\" are disabled, and in t3code \"Git action options\" is then itself disabled unless \"Create PR\" is enabled (hasUsableGitMenuContent, GitActionsControl.logic.ts#L310, GitActionsControl.tsx#L1744). The start needs a branch that is on the remote, has commits that `main` does not have, and has no pull request.",
+        "source": "GC-60",
+        "verdict": "wrong",
+        "rows": ["GI-05.12"]
+      },
+      {
+        "words": "GI-05.13 has no changed file in its start. With no commit beyond `main` and no changed file, all menu items are disabled and \"Git action options\" does not open. The start needs a changed file.",
+        "source": "GC-60",
+        "verdict": "wrong",
+        "rows": ["GI-05.13"]
+      },
+      {
+        "words": "GI-05.36 and GI-05.37 start with no Git on the machine, and then install Git. A Scenario cannot do this: it is not in \"What a Scenario can do\", and the PATH of an instance keeps the system folders (SN-02). The state needs a module-test assumption, or an ability row in verification-proof.",
+        "source": "SP-SC-81",
+        "verdict": "wrong",
+        "rows": ["GI-05.36", "GI-05.37", "AS-4606"]
+      },
+      {
+        "words": "SP-SC-81: the unavailable row \"Git\" has a dot that is not green. GI-05.36 states the text and the switch, not the dot.",
+        "source": "SP-SC-81",
+        "verdict": "in-part",
+        "rows": ["GI-05.36"]
+      },
+      {
+        "words": "Detached HEAD in the menu \"Git action options\" (t3code UI, CD-04): the menu has the warning \"Detached HEAD: create and check out a branch to enable push and pull request actions.\", and the disabled items have the tooltips \"Detached HEAD: check out a branch before pushing.\" and \"Detached HEAD: check out a branch before creating a pull request.\" No line has them. GI-05.9 has only the tooltip of the main button.",
+        "source": "GC-60",
+        "verdict": "not-covered",
+        "rows": ["GI-05.9"]
+      },
+      {
+        "words": "Progress of a Git action (t3code UI, CD-04): the Git action shows \"Starting source control action...\", then the phase labels \"Generating commit message...\", \"Committing...\", \"Preparing feature branch...\", \"Pushing...\", \"Generating PR content...\" and \"Preparing PR...\", with the elapsed time and, for a hook, its last output line. Only \"Running pre-push...\" has a line.",
+        "source": "GC-60",
+        "verdict": "in-part",
+        "rows": ["GI-05.18"]
+      },
+      {
+        "words": "Result of a commit with no push (t3code UI, CD-04): the place of the Git action shows \"Committed <short sha>\" with the subject of the commit (GitManager.ts#L704). No line of GI-05 or of GI-18 has it.",
+        "source": "GC-60",
+        "verdict": "not-covered",
+        "rows": ["GI-05.16", "GI-05.17"]
+      },
+      {
+        "words": "In a draft, or in a thread with no turn, the details card hides the Git action while the action is disabled and there is no change (quietUntilWork, GitActionsControl.tsx#L1196 and #L2270). No line has this, and a builder of GI-05.8, GI-05.12 or GI-05.13 on such a thread finds no control.",
+        "source": "GC-60",
+        "verdict": "not-covered",
+        "rows": ["GI-05.8", "GI-05.12", "GI-05.13"]
+      },
+      {
+        "words": "Two disabled states of the main Git action have no line (GitActionsControl.logic.ts#L417-L432 and #L528): a branch with no upstream, no commit and no pull request shows \"Push\" with \"No local commits to push.\"; a clean branch with an upstream, nothing to push and no pull request, for example the default branch, shows \"Commit\" with \"Branch is up to date. No action needed.\" GI-05.8 has only the case with an open pull request.",
+        "source": "GC-60",
+        "verdict": "in-part",
+        "rows": ["GI-05.8"]
+      },
+      {
+        "words": "Row of a Repository in the part \"Repositories\" (ThreadRepositorySections.tsx#L100-L160): beside the name it shows the branch or \"Detached HEAD\" or \"Not a Git repository\", the number of the pull request as \"#12\", and the added and removed lines of the changed files. GI-05.29 has only the name and the branch.",
+        "source": "MA-905",
+        "verdict": "in-part",
+        "rows": ["GI-05.29", "AS-4605"]
+      },
+      {
+        "words": "AS-4607 keeps the word \"workspace\": \"Install Git on this machine, add optional hosting integrations or credentials your workspace needs, then rescan.\" AS-4901 and AS-4902 make it \"Project\". The two assumptions give two texts for one empty state, and AS-4607 also repeats what AS-4902 decides.",
+        "source": "SP-SC-80",
+        "verdict": "wrong",
+        "rows": ["AS-4607", "AS-4902", "AS-4901"]
+      },
+      {
+        "words": "files: the commit and the push are in apps/server/src/vcs/GitVcsDriverCore.ts (prepareCommitContext, commit, pushCurrentBranch), and the default-branch check and texts are in packages/client-runtime/src/state/gitActions.ts. The two are not listed.",
+        "source": "GC-60",
+        "verdict": "wrong",
+        "rows": ["GI-05"]
+      }
+    ]
+  },
+  {
+    "area": "git-workspace-worktrees",
+    "round": 1,
+    "feature": "GI-06",
+    "read": "de55b7eb",
+    "listed": 5,
+    "covered": 5,
+    "items": []
+  },
+  {
+    "area": "git-workspace-worktrees",
+    "round": 1,
+    "feature": "GI-07",
+    "read": "f8219f66",
+    "listed": 48,
+    "covered": 46,
+    "items": [
+      {
+        "words": "AS-4608 gives five stages: \"Fetch base branch\", \"Check out files\", \"Init submodules\", the name of the setup action and \"Start agent\". No line has \"Init submodules\" or \"Start agent\". GI-07.1 has the other three.",
+        "source": "AS-4608",
+        "verdict": "in-part",
+        "rows": ["GI-07.1"]
+      },
+      {
+        "words": "AS-5406 decides \"Open terminal\": after a setup action ran it opens the terminal of that action, with no worktree folder it opens a new terminal in the Project folder, and the thread stays in Worktree mode with the card. GI-07 does not have AS-5406 in bears (TE-01.20 and TE-01.21 cite it). AS-4610 decides the no-folder case again, with a different \"other choice\".",
+        "source": "AS-5406",
+        "verdict": "not-covered",
+        "rows": ["GI-07.4", "GI-07.24", "AS-4610", "TE-01.21"]
+      },
+      {
+        "words": "GI-07.5 shows \"Work locally\" and \"Cancel\" while the action runs, and does not say that the agent waits. \"Wait for it to finish before the agent starts\" is off by default (SP-PR-106), and then the agent has started. t3code shows the two buttons only before the agent starts (MessagesTimeline.tsx#L2053-L2058, onWorkLocally null when embedded). The start needs the switch on, as GI-07.6 and GI-07.7 have it.",
+        "source": "SP-PR-106",
+        "verdict": "wrong",
+        "rows": ["GI-07.5"]
+      },
+      {
+        "words": "files: apps/web/src/components/chat/V2LifecycleRow.tsx has no code of the setup card. apps/web/src/components/chat/MessagesTimeline.logic.ts decides when the card shows, when it folds and when the working row carries it, and it is not listed.",
+        "source": "LP-242",
+        "verdict": "wrong",
+        "rows": ["GI-07"]
+      }
+    ]
+  },
+  {
+    "area": "git-workspace-worktrees",
+    "round": 1,
+    "feature": "GI-08",
+    "read": "0f2d8ba4",
+    "listed": 61,
+    "covered": 57,
+    "items": [
+      {
+        "words": "SP-WT-4 hidden search words \"worktree location folder directory path drive external disk\": a search for one of them, for example \"disk\", finds the row. No line has it, and a picture does not show it.",
+        "source": "SP-WT-4",
+        "verdict": "not-covered",
+        "rows": ["GI-08.3"]
+      },
+      {
+        "words": "SP-WT-9 hidden search words \"git submodule init recursive top-level none worktree project file\": a search finds the row \"Submodules\". GI-08.18 searches only the title.",
+        "source": "SP-WT-9",
+        "verdict": "in-part",
+        "rows": ["GI-08.18"]
+      },
+      {
+        "words": "SP-WT-8: the open state of \"Advanced\" is view state and is not kept. No line opens it, leaves the page, comes back and finds it closed.",
+        "source": "SP-WT-8",
+        "verdict": "not-covered",
+        "rows": ["GI-08.15", "GI-08.16"]
+      },
+      {
+        "words": "SP-WT-9 and SP-WT-85: the reset button shows when the file of the level has the key, also when the value is the default (`settings.jsonc` has \"recursive\": the row \"Submodules\" shows a reset button). t3code differs here. GI-08.14 uses a value that is not the default, so it passes with the t3code rule.",
+        "source": "SP-WT-85",
+        "verdict": "in-part",
+        "rows": ["GI-08.14", "GI-08.19"]
+      },
+      {
+        "words": "GC-31 is in bears of GI-08. It is about the two rules of worktree cleanup, which GI-09 builds; no setting of GI-08 and no line uses it.",
+        "source": "GC-31",
+        "verdict": "wrong",
+        "rows": ["GI-08"]
+      }
+    ]
+  }
+]

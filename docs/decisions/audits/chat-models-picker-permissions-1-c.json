@@ -1,0 +1,162 @@
+[
+  {
+    "area": "models-picker-permissions",
+    "round": 1,
+    "feature": "MO-08",
+    "read": "02db14dc",
+    "listed": 74,
+    "covered": 52,
+    "items": [
+      {
+        "words": "SP-HA-170: the slug field has no spell check. No line says it.",
+        "source": "SP-HA-170",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-170"]
+      },
+      {
+        "words": "SP-HA-170 and SP-HA-180: the slug and the display name are saved trimmed. MO-08.8 and MO-08.23 end in a row text, where the browser collapses the spaces, so both pass with no trim. End them in the value in the machine Settings file, or in the model that the fake Harness gets.",
+        "source": "SP-HA-170",
+        "verdict": "in-part",
+        "rows": ["MO-08.8", "MO-08.23"]
+      },
+      {
+        "words": "SP-HA-170: \"The two key presses go no further.\" MO-08.9 closes the form on Escape and does not say that Settings stays open. A builder whose Escape also closes Settings passes. MO-09.26 states this for the filter field.",
+        "source": "SP-HA-170",
+        "verdict": "in-part",
+        "rows": ["MO-08.9"]
+      },
+      {
+        "words": "SP-HA-177: the switch of a custom model has the accessible name \"Show {model name} in the model picker\". MO-08.18 says \"the switch of its row\" and does not quote it. A picture does not show it.",
+        "source": "SP-HA-177",
+        "verdict": "in-part",
+        "rows": ["MO-08.18"]
+      },
+      {
+        "words": "SP-HA-312: the filter finds a custom model by name and by slug. In MO-08.32 both texts (\"lab\", \"5.6-lab\") are in the slug \"gpt-5.6-lab\", so a filter that reads only the slug passes. Use a name that is not in the slug, as MO-09.25 does.",
+        "source": "SP-HA-312",
+        "verdict": "in-part",
+        "rows": ["MO-08.32"]
+      },
+      {
+        "words": "SP-HA-312: the editor stays open \"as long as the row shows\". No line has a filter text that hides the row of the open editor, or says what shows then and after the filter is cleared.",
+        "source": "SP-HA-312",
+        "verdict": "not-covered",
+        "rows": ["MO-08.26"]
+      },
+      {
+        "words": "SP-MP-62 is a row of the model picker of Settings: \"A custom model is always in the list\". MO-08.2 opens only the picker of the composer. No line has a custom model in the picker of a Settings row, for example \"Model\" on the page Threads.",
+        "source": "SP-MP-62",
+        "verdict": "not-covered",
+        "rows": ["MO-08.2"]
+      },
+      {
+        "words": "SP-HA-300: custom models are machine settings with the id of the account in the key, and a Project cannot override them. No line adds one with a Project selected on the page Harnesses and finds it under \"All projects\", in the machine Settings file, or after a restart. MO-09.39 to MO-09.41 do this only for hidden models and order.",
+        "source": "SP-HA-300",
+        "verdict": "in-part",
+        "rows": ["MO-08.4"]
+      },
+      {
+        "words": "SP-HA-300 and SET-06 give no key for custom models (only the example \"models.hidden\") and no shape for slug, name and options. MO-08.33 starts from a file that a person edited, so a Scenario and a builder need both. No assumption gives them (AS-6805 does this for the Usage keys). t3code has a list of a slug, or of {slug, name, capabilities}.",
+        "source": "SP-HA-300",
+        "verdict": "not-covered",
+        "rows": ["MO-08.33"]
+      },
+      {
+        "words": "SP-HA-319 marks the empty text \"Cogwork word needed\". MO-08.34 and MO-08.39 keep \"provider's\", a word that the glossary of the Harness contract avoids. No assumption gives the word. AS-3603 and AS-3507 did this for other texts, so for example \"No custom options. The composer uses the default options of the Harness.\"",
+        "source": "SP-HA-319",
+        "verdict": "wrong",
+        "rows": ["MO-08.34", "MO-08.39"]
+      },
+      {
+        "words": "SP-HA-319: the select \"Copy from…\" has the accessible name \"Copy options from a built-in model\". No line quotes it.",
+        "source": "SP-HA-319",
+        "verdict": "in-part",
+        "rows": ["MO-08.40"]
+      },
+      {
+        "words": "SP-HA-319: the option label field has the placeholder \"Label\". MO-08.35 gives only its name \"Option label\". The prototype has no options part, so no picture can prove the placeholder.",
+        "source": "SP-HA-319",
+        "verdict": "in-part",
+        "rows": ["MO-08.35"]
+      },
+      {
+        "words": "SP-HA-319: the choice fields have the placeholders \"value\" and \"Label\". No line has them, and the prototype has no picture of this part.",
+        "source": "SP-HA-319",
+        "verdict": "not-covered",
+        "rows": ["MO-08.36"]
+      },
+      {
+        "words": "CD-04: the options part has one button for each preset that the model does not have yet, which adds a filled option: Codex \"Reasoning\", \"Speed\"; Claude \"Reasoning\", \"Fast Mode\", \"Thinking\"; Cursor \"Reasoning\", \"Fast Mode\", \"Thinking\". The id select lists the same presets (id and label), then \"Custom…\"; a preset fills id, label, type and choices. No line has any of this (CustomModelEditor.tsx, DESCRIPTOR_PRESETS_BY_KIND in customModelEditor.logic.ts). SP-HA-319 does not name these controls either.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["CD-04"]
+      },
+      {
+        "words": "CD-04: the select \"Option type\" has a second value \"Toggle\". A Toggle option has no choice rows and no \"Add choice\". No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["CD-04"]
+      },
+      {
+        "words": "CD-04 and CD-08: only \"Option 1 needs an id.\" has a line. validateDraft also has \"Option {n}: id \\\"{id}\\\" is used twice.\", \"Option {n} needs a label.\", \"Option {n} needs at least one choice.\", \"Option {n} has a choice without a value.\" and \"Option {n}: choice \\\"{id}\\\" is used twice.\"",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["MO-08.41"]
+      },
+      {
+        "words": "SP-HA-261, main act of the options: the value that a person selects for a custom option reaches the turn. MO-08.3 checks only the model id and MO-08.42 only the lines of the effort column.",
+        "source": "SP-HA-261",
+        "verdict": "not-covered",
+        "rows": ["MO-08.3"]
+      },
+      {
+        "words": "SP-HA-319: \"The composer uses the provider's default options.\" No line opens the composer with a custom model that has no options and checks which effort and option controls show.",
+        "source": "SP-HA-319",
+        "verdict": "not-covered",
+        "rows": ["MO-08.34"]
+      },
+      {
+        "words": "SP-HA-162: \"A custom model has none\" (no \"Fast mode\", no \"No reasoning\" on its row). The row is not in the bears of MO-08 and no line has it. t3code at the reference hides only \"No reasoning\" and can show \"Fast mode\" on a custom model with that option, so \"as t3code does\" builds it wrong.",
+        "source": "SP-HA-162",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-162"]
+      },
+      {
+        "words": "SP-HA-52: a change of the selected account clears an open \"Add custom model\" form and an open custom model editor. PS-05.8 has only the filter. The row is not in the bears of MO-08.",
+        "source": "SP-HA-52",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-52"]
+      },
+      {
+        "words": "AS-4008: the delete of a Harness account also removes its custom models. MO-09.44 and MO-12.24 check only hidden models and favourites. The row is not in the bears of MO-08.",
+        "source": "AS-4008",
+        "verdict": "not-covered",
+        "rows": ["AS-4008"]
+      },
+      {
+        "words": "SP-HA-320 and AS-3901: a model belongs to its account. MO-08.4 checks only the section \"Models\" of \"Codex · Work\". No line checks that the picker tab \"Codex · Work\" lacks the model. MO-08.2 also uses the rail button of AS-3901, which is not in the bears of MO-08.",
+        "source": "SP-HA-320",
+        "verdict": "in-part",
+        "rows": ["MO-08.4"]
+      },
+      {
+        "words": "MO-08.42 cannot be done as written. \"A person gives the custom model the option \\\"Reasoning\\\" with the choices Low and High\" names no control: no line has the preset \"Reasoning\", and by \"Custom option\" the person also needs an option id and a value for each choice, which decide if the composer makes an effort column (Codex preset id \"reasoningEffort\", values \"low\", \"high\"). The effort column is SP-MP-50, which is not cited.",
+        "source": "SP-HA-261",
+        "verdict": "wrong",
+        "rows": ["MO-08.42", "SP-MP-50"]
+      },
+      {
+        "words": "MO-08.35 states the name \"Option type\", which no cited row has (SP-HA-319 says \"type select \\\"Choices\\\"\"), and has no link to the t3code source. Add the link to CustomModelEditor.tsx to sources.",
+        "source": "SP-HA-319",
+        "verdict": "wrong",
+        "rows": ["MO-08.35"]
+      },
+      {
+        "words": "files lacks apps/server/src/provider/ClaudeModelCatalog.ts, which merges custom models and their options into the catalog of Claude. apps/server/src/provider/CodexProvider.ts gives a custom model with no options its fallback options.",
+        "source": "MO-08 files",
+        "verdict": "wrong",
+        "rows": ["MO-08"]
+      }
+    ]
+  }
+]

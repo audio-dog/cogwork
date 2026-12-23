@@ -1,0 +1,246 @@
+[
+  {
+    "area": "harness-setup-accounts",
+    "round": 1,
+    "feature": "PS-05",
+    "read": "e68a8109",
+    "listed": 154,
+    "covered": 124,
+    "items": [
+      {
+        "words": "AS-3516: the second detail of \"Unavailable\" has no line: \"{entry} of this account is a link. Remove it, and sign in again.\" (a private entry that is a link, MA-110). PS-05.83 has only the two-files case.",
+        "source": "AS-3516",
+        "verdict": "not-covered",
+        "rows": ["PS-05.83", "MA-110"]
+      },
+      {
+        "words": "AS-3516: PS-05.83 says \"No turn starts\" but not that the thread that started the turn shows the same text as its error.",
+        "source": "AS-3516",
+        "verdict": "in-part",
+        "rows": ["PS-05.83"]
+      },
+      {
+        "words": "AS-3516 and SP-HA-220: PS-05.83 does not give the red dot of \"Unavailable\".",
+        "source": "AS-3516",
+        "verdict": "in-part",
+        "rows": ["PS-05.83"]
+      },
+      {
+        "words": "AS-3517: the banner has no dismiss button: no line in PS-05 or PS-04 says it. PS-05.74 also has only the title; the text \"Pick a model to continue.\", the button \"Pick a model\" and the disabled send button are only in PS-04.8 to PS-04.10.",
+        "source": "AS-3517",
+        "verdict": "in-part",
+        "rows": ["PS-05.74", "PS-04.8"]
+      },
+      {
+        "words": "SP-HA-254: after a delete, the fallback model that used the account has no line. PS-05.77 covers only the default model.",
+        "source": "SP-HA-254",
+        "verdict": "not-covered",
+        "rows": ["PS-05.77"]
+      },
+      {
+        "words": "SP-HA-324: a thread that selects an account that is off shows the state of SP-MP-32. No line of the composer of such a thread exists (PJ-11 and PJ-17 cover only the Settings rows and new pickers).",
+        "source": "SP-HA-324",
+        "verdict": "not-covered",
+        "rows": ["PS-05.28"]
+      },
+      {
+        "words": "AS-3519: the action \"list\" of the Tool \"harness-accounts\" (id, name, Harness, switch, state of each account) has no line.",
+        "source": "AS-3519",
+        "verdict": "not-covered",
+        "rows": ["PS-05.78"]
+      },
+      {
+        "words": "AS-3519: \"remove\" refuses the first account of a Harness. No line.",
+        "source": "AS-3519",
+        "verdict": "not-covered",
+        "rows": ["PS-05.80"]
+      },
+      {
+        "words": "AS-3519: \"add\" and \"remove\" fail in plan mode, also in Full access (AM-02). PS-05.81 has only the mode \"Auto\".",
+        "source": "AS-3519",
+        "verdict": "not-covered",
+        "rows": ["PS-05.81"]
+      },
+      {
+        "words": "AS-3507: the toast \"Account added\" has the description \"{name} was added.\". PS-05.57 leaves it out.",
+        "source": "AS-3507",
+        "verdict": "in-part",
+        "rows": ["PS-05.57"]
+      },
+      {
+        "words": "SP-HA-19: the accessible name of a list row is \"Select {name}\". No line quotes it.",
+        "source": "SP-HA-19",
+        "verdict": "not-covered",
+        "rows": ["PS-05.5"]
+      },
+      {
+        "words": "SP-HA-12: the plus button next to \"Accounts\" has the tooltip \"Add account\". PS-05.30 does not have it (PS-13.2 is the button of the model picker).",
+        "source": "SP-HA-12",
+        "verdict": "not-covered",
+        "rows": ["PS-05.30"]
+      },
+      {
+        "words": "SP-HA-33: on hover of a row that is off and not selected, the icon and the text are at 100 %. No line.",
+        "source": "SP-HA-33",
+        "verdict": "in-part",
+        "rows": ["PS-05.25"]
+      },
+      {
+        "words": "SP-HA-36: with the account off, the expiry line of the list hides (PS-01.39 has it for the list), and the row \"Status\" of the editor shows \"Disabled\" and not the email. No PS-05 line says \"not the email\".",
+        "source": "SP-HA-36",
+        "verdict": "in-part",
+        "rows": ["PS-05.24"]
+      },
+      {
+        "words": "SP-HA-39: with a settings file that does not parse, the switch is at 50 % opacity and the reset button hides. PS-05.19 has neither.",
+        "source": "SP-HA-39",
+        "verdict": "in-part",
+        "rows": ["PS-05.19"]
+      },
+      {
+        "words": "SP-HA-52: a change of the selected account also closes an open \"Add custom model\" form and custom model editor, and clears the \"Sign-in method\" select and the paste form. PS-05.8 has only the filter.",
+        "source": "SP-HA-52",
+        "verdict": "in-part",
+        "rows": ["PS-05.8"]
+      },
+      {
+        "words": "SP-HA-183: the dialog has the close button of the dialog component. No line (Escape only, PS-05.66).",
+        "source": "SP-HA-183",
+        "verdict": "not-covered",
+        "rows": ["PS-05.39"]
+      },
+      {
+        "words": "SP-HA-185: the step buttons have the names \"{step}, step {number}\". No line quotes them.",
+        "source": "SP-HA-185",
+        "verdict": "not-covered",
+        "rows": ["PS-05.33", "PS-05.34"]
+      },
+      {
+        "words": "SP-HA-189: a change of the Harness also clears the key and keeps the colour. PS-05.44 has only the binary path and the label.",
+        "source": "SP-HA-189",
+        "verdict": "in-part",
+        "rows": ["PS-05.44"]
+      },
+      {
+        "words": "SP-HA-190: only the step \"Harness\" has \"Cancel\". No line says that \"Identity\" and \"Config\" have no \"Cancel\".",
+        "source": "SP-HA-190",
+        "verdict": "not-covered",
+        "rows": ["PS-05.48", "PS-05.49"]
+      },
+      {
+        "words": "SP-HA-192: \"Sign in to Codex\" makes the account with the label, the colour and the fields of the draft. PS-05.60 has only the label.",
+        "source": "SP-HA-192",
+        "verdict": "in-part",
+        "rows": ["PS-05.60"]
+      },
+      {
+        "words": "SP-HA-194 (a behaviour row, so no picture proves it): the row \"Label\" has \"Shown in the account list.\" and the placeholder \"e.g. Work\". No line.",
+        "source": "SP-HA-194",
+        "verdict": "not-covered",
+        "rows": ["PS-05.50", "PS-05.45"]
+      },
+      {
+        "words": "SP-HA-204: the id is the label in lower case with each run of other characters as one \"-\". No line uses such a label (for example \"Work (EU)\" gives \"claude-work-eu\"); \"Work\" passes with the defect.",
+        "source": "SP-HA-204",
+        "verdict": "in-part",
+        "rows": ["PS-05.61"]
+      },
+      {
+        "words": "SP-HA-205: a new account is after the other accounts and has no usage. PS-05.56 and PS-05.1 do not say \"no usage line\".",
+        "source": "SP-HA-205",
+        "verdict": "in-part",
+        "rows": ["PS-05.56"]
+      },
+      {
+        "words": "SP-HA-265: the first field gets the focus on each step of the dialog. PS-05.65 names only \"Identity\"; no line for \"Harness\" or \"Config\".",
+        "source": "SP-HA-265",
+        "verdict": "in-part",
+        "rows": ["PS-05.65"]
+      },
+      {
+        "words": "SP-HA-298 and SP-HA-184: the step list hides in the sign-in step, and a done step shows no summary text. No line (PS-03.67 cites the row but does not say it).",
+        "source": "SP-HA-298",
+        "verdict": "not-covered",
+        "rows": ["PS-05.59", "PS-03.67"]
+      },
+      {
+        "words": "HA-09 is not in the bears of PS-05: a Cursor account is one API key, from a browser sign-in or a paste, and a pasted key has priority. A second Cursor account is exactly this.",
+        "source": "HA-09",
+        "verdict": "not-covered",
+        "rows": ["PS-05.58", "PS-05.59"]
+      },
+      {
+        "words": "HA-08 is not in the bears of PS-05: Cogwork starts the sign-in of a second account with the folder of the account, stores no credential, and empties the gateway token variables for a Claude account with a sign-in; a shared token otherwise makes the account show \"signed in\".",
+        "source": "HA-08",
+        "verdict": "not-covered",
+        "rows": ["PS-05.2"]
+      },
+      {
+        "words": "SP-HA-287 and SP-HA-200 are not in the bears of PS-05: for Cursor the step \"Config\" of the dialog is the field \"Cursor API key\" with \"Optional. Overrides browser sign-in for this account.\" and \"Paste API key\". PS-05.54 and PS-05.58 use the field with no row of it.",
+        "source": "SP-HA-287",
+        "verdict": "not-covered",
+        "rows": ["PS-05.54", "PS-05.58"]
+      },
+      {
+        "words": "SP-Q411 is not in the bears of PS-05: a Claude account gets no sign-in step; the dialog closes after \"Add account\". PS-05.1 says only \"completes the dialog\"; PS-05.56 is Codex.",
+        "source": "SP-Q411",
+        "verdict": "not-covered",
+        "rows": ["PS-05.1", "PS-05.56"]
+      },
+      {
+        "words": "Contradiction: PS-05.55 (AS-3515) says that \"Add account\" with \"Auto-compact after\" = 5 shows the error, keeps the dialog open and adds no account. PS-10a.36 (SP-HA-311) says that the dialog closes and the account is added with an empty field. SP-HA-311 decides it (\"Add account then makes the account without it, with no stop\"), so AS-3515 changes a row; SP-HA-267 asks only for a check before a later step opens.",
+        "source": "AS-3515",
+        "verdict": "wrong",
+        "rows": ["PS-05.55", "AS-3515", "PS-10a.36", "SP-HA-311"]
+      },
+      {
+        "words": "PS-05.76 is a Workflow step in a chat feature (write.md: it belongs to an AU- feature; AU-05.42 has it), and it says \"shows a Diagnostic\" with no exact words (AU-05.41: `This Workflow does not run: No Harness account has the id \"codex-2\"`).",
+        "source": "HA-11",
+        "verdict": "wrong",
+        "rows": ["PS-05.76", "AU-05.41", "AU-05.42"]
+      },
+      {
+        "words": "PS-05.77 describes and does not quote: \"shows that the account does not exist\". No cited row gives a text, so a Scenario has nothing exact to check.",
+        "source": "SP-HA-254",
+        "verdict": "wrong",
+        "rows": ["PS-05.77"]
+      },
+      {
+        "words": "PS-05.18 states \"This file cannot hold this setting. The key is ignored.\" and cites no row with that text (SP-FR-134, which is not in the bears of PS-05).",
+        "source": "SP-FR-134",
+        "verdict": "wrong",
+        "rows": ["PS-05.18", "SP-FR-134"]
+      },
+      {
+        "words": "PS-05.20 states \"is not valid. Expected true or false. The value is ignored.\" and no cited row has these words; the row of the \"Value not valid\" kind of the Settings frame is not cited and not in the bears of PS-05.",
+        "source": "SP-HA-322",
+        "verdict": "wrong",
+        "rows": ["PS-05.20"]
+      },
+      {
+        "words": "PS-05.79 quotes \"Finish signing in in your browser.\" and cites only SP-HA-326, which does not have the text; the sign-in row of PS-03 is not cited and not in the bears.",
+        "source": "SP-HA-326",
+        "verdict": "wrong",
+        "rows": ["PS-05.79", "PS-03.1"]
+      },
+      {
+        "words": "PS-05.24 names the button \"Change account\"; its one cited row SP-HA-36 says only \"the start button of the sign-in\" and \"Sign in again\". The row with the label is not cited.",
+        "source": "SP-HA-36",
+        "verdict": "wrong",
+        "rows": ["PS-05.24"]
+      },
+      {
+        "words": "files: apps/server/src/provider/ProviderInstanceRegistryMutator.ts is a service interface with no logic (29 lines); remove it.",
+        "source": "PS-05",
+        "verdict": "wrong",
+        "rows": ["PS-05"]
+      },
+      {
+        "words": "files: apps/server/src/serverSettings.ts is not listed; it persists the account map and owns the stored secrets of an account, also their removal on delete.",
+        "source": "PS-05",
+        "verdict": "wrong",
+        "rows": ["PS-05", "SP-HA-253"]
+      }
+    ]
+  }
+]

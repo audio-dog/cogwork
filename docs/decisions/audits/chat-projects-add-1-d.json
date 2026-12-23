@@ -1,0 +1,210 @@
+[
+  {
+    "area": "projects-add",
+    "round": 1,
+    "feature": "PJ-08",
+    "read": "1a622855",
+    "listed": 158,
+    "covered": 131,
+    "items": [
+      {
+        "words": "PF-10/SP-PR-208: two actions can have \"Run automatically on worktree creation\" (or \"on settle\") on. No row or line says which run. SP-PR-208 says '\"setup\" actions run' (plural); PF-15 and GI-07 say \"the setup action\"; t3code runs one, and a save that turns a switch on turns it off on the other actions (projectScripts.ts releaseClaimedRoles). Decide in a line or an assumption (by CD-07: one of each, the last save claims it).",
+        "source": "SP-PR-208",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.26", "PJ-08.30"]
+      },
+      {
+        "words": "AS-3709: no line says which list a change from the details card writes. In t3code an add, edit or delete on the card writes the list of the Project of the thread (a copy of the machine list plus the change); the machine list does not change (useProjectScriptEditing.ts). SP-PR-62 states this only for the page Projects.",
+        "source": "SP-PR-62",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.77"]
+      },
+      {
+        "words": "CD-04, card with no prototype: the primary button is the action that the person ran last in that Project; before a run, the first action with neither \"setup\" nor \"on settle\", else the first with no \"on settle\". PJ-08.72 shows \"Test\" and states no rule (ProjectScriptsControl.tsx, projectScripts.ts primaryProjectScript).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.72", "PJ-08.75"]
+      },
+      {
+        "words": "CD-04: the primary button of the card has the tooltip \"Run {name}\" (for example \"Run Test\"). No line quotes it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.72"]
+      },
+      {
+        "words": "CD-04: the menu \"Script actions\" labels an action \"{name} (setup)\", \"{name} (on settle)\" or with both marks (packages/shared/src/projectScriptsCopy.ts). No line has the labels.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.76"]
+      },
+      {
+        "words": "CD-04: no line says that the button \"Edit {name}\" in the card menu opens the dialog \"Edit Action\" over the thread, and that \"Delete\" there removes the action from the card. PJ-08.76 only shows the button.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["PJ-08.76"]
+      },
+      {
+        "words": "CD-04: with no action, a click on the card button \"Add project script\" opens the dialog \"Add Action\". PJ-08.78 shows the button only; PJ-08.77 clicks the menu item.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["PJ-08.78"]
+      },
+      {
+        "words": "CD-04: a run from the card that fails to start shows an error toast \"Failed to run script \"{name}\".\" (useChatTerminalActions.ts). No line has this state.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.73"]
+      },
+      {
+        "words": "AS-3715: with no own action and a Project file that offers one, t3code shows a split button \"Actions\" with the import group; AS-3715 removes the group, so the card shows \"Add project script\". PJ-08.78 states \"has no Project file\" and PJ-08.79 has an own action, so no line has this state and a builder can copy the t3code \"Actions\" button.",
+        "source": "AS-3715",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.78", "PJ-08.79"]
+      },
+      {
+        "words": "AS-3710/SP-PR-266: at 50 actions, no row or line says what the card item and button \"Add project script\" do. AS-3710 names only \"Add action\" and the import items. State: disabled, with \"A list has 50 actions at most.\"",
+        "source": "AS-3710",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.67", "PJ-08.77"]
+      },
+      {
+        "words": "AS-3713: with a Project file of settings that does not parse, all controls of the section \"Actions\" are read-only. PJ-08.64 has only \"Add action\". Missing: the edit button of a row, the import button \"Import scripts\", no reset button (SP-FR-112), and the add and edit from the details card of a thread of that Project.",
+        "source": "SP-PR-250",
+        "verdict": "in-part",
+        "rows": ["PJ-08.64", "AS-3713"]
+      },
+      {
+        "words": "SP-PR-261/SP-FR-146: PJ-08.65 does not quote the warning. It says \"a warning with `settings.jsonc` and the number of the action\"; SP-FR-146 gives \"<path> <message>\" and no row gives the message for a bad item. ST-32.76 gives the message \"Expected a list of up to 50 actions.\" with no item number for the same case. Give one exact message.",
+        "source": "SP-PR-261",
+        "verdict": "wrong",
+        "rows": ["PJ-08.65", "ST-32.76"]
+      },
+      {
+        "words": "PJ-08.65 cites SP-PR-251, which says that the row \"Actions\" shows no problem text even with a bad value. The line says the opposite (SP-PR-261). Remove the cite of SP-PR-251 or record the override.",
+        "source": "SP-PR-251",
+        "verdict": "wrong",
+        "rows": ["PJ-08.65"]
+      },
+      {
+        "words": "SP-PR-209: the conflict check covers App commands too. PJ-08.20 has only a conflict with a second action. Add a key of an App command in the editor, with the warning.",
+        "source": "SP-PR-209",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.20"]
+      },
+      {
+        "words": "PJ-08.20 quotes the warning as \"Conflicts with Run Script: Test.\" only. SP-KB-68 and SP-KB-220 (the same rules in the two places) end each warning with \"The most recent matching binding wins when both conditions can apply.\" and PJ-08.20 cites no row with its words (SP-KB-68). State the full text, or say that it is the first sentence.",
+        "source": "SP-KB-68",
+        "verdict": "wrong",
+        "rows": ["PJ-08.20"]
+      },
+      {
+        "words": "SP-PR-99: \"Each other key press does not reach the page\". No line: with the focus in \"Keybinding\", a press of an App command key (for example Cmd+B) records it and does not run the command.",
+        "source": "SP-PR-99",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.11"]
+      },
+      {
+        "words": "SP-PR-114/SP-PR-99: Escape with a modifier is recorded, and the dialog stays open. PJ-08.51 has only Escape with no modifier.",
+        "source": "SP-PR-114",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.51"]
+      },
+      {
+        "words": "SP-PR-269: the row says that the build decides if the row \"Run automatically on worktree creation\" or the section text says that setup does not run below Full access. t3code has no such text. No line and no assumption decides it.",
+        "source": "SP-PR-269",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.89"]
+      },
+      {
+        "words": "SP-PR-208: an \"on settle\" action runs in the worktree of the thread. No line has the negative: a person settles a Local thread, and the action does not run (TH-15.25 has only a worktree thread).",
+        "source": "SP-PR-208",
+        "verdict": "not-covered",
+        "rows": ["TH-15.25"]
+      },
+      {
+        "words": "SP-PR-62: the first edit with a Project selected copies the machine list into the Project list; the machine list keeps the old values. PJ-08.56 and .57 have add and delete; PJ-08.39 has an edit with no scope. No line has the edit in a Project.",
+        "source": "SP-PR-62",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.39", "PJ-08.56"]
+      },
+      {
+        "words": "SP-PR-260: after the editor that the edit button opened closes, the focus is on that edit button. PJ-08.54 has only \"Add action\".",
+        "source": "SP-PR-260",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.54"]
+      },
+      {
+        "words": "SP-PR-260: after the popover of \"Choose icon\" closes, the focus is on the button \"Choose icon\". No line.",
+        "source": "SP-PR-260",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.10"]
+      },
+      {
+        "words": "SP-PR-258: the dialog \"Delete action\" has no close button; only its buttons and Escape answer it. PJ-08.46 has the outside click and does not state that no close button shows.",
+        "source": "SP-PR-258",
+        "verdict": "in-part",
+        "rows": ["PJ-08.46"]
+      },
+      {
+        "words": "SP-PR-73: the values that the editor shows include the preview URL. PJ-08.36 lists name, command, icon, shortcut and switches, and leaves out the preview URL.",
+        "source": "SP-PR-73",
+        "verdict": "in-part",
+        "rows": ["PJ-08.36"]
+      },
+      {
+        "words": "SP-PR-73: on a touch device the edit button always shows. No line, and no assumption with the proof module-test names the clause.",
+        "source": "SP-PR-73",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.37"]
+      },
+      {
+        "words": "PJ-08.76 expects the item \"Test\" \"with its shortcut\", and its start gives the action no shortcut. State the shortcut in the start.",
+        "source": "AS-3709",
+        "verdict": "wrong",
+        "rows": ["PJ-08.76"]
+      },
+      {
+        "words": "PJ-08.1 quotes the row \"Import projects and their threads\" and cites no row that holds these words (SP-PR-3).",
+        "source": "SP-PR-3",
+        "verdict": "wrong",
+        "rows": ["PJ-08.1"]
+      },
+      {
+        "words": "PJ-08.2 cites SP-PR-75, which says that the machine list at the start has \"Test\" and \"Lint\" (a fixture). The line says that the list is empty. The row for the empty start is SP-PR-61 (\"Default: an empty list\").",
+        "source": "SP-PR-75",
+        "verdict": "wrong",
+        "rows": ["PJ-08.2"]
+      },
+      {
+        "words": "SP-KB-232 (and AS-3201) give the palette entries of the action commands, which PJ-08.82 states. They are not in the bears of PJ-08, and PJ-08.82 cites no row.",
+        "source": "SP-KB-232",
+        "verdict": "in-part",
+        "rows": ["PJ-08.82"]
+      },
+      {
+        "words": "No row, line or assumption says which \"Run Script: {name}\" entries the command palette lists: each action id of the machine, or only the actions of the Project of the open thread, and what shows with no thread open. The t3code palette has no action entries, so CD-07 does not decide it.",
+        "source": "SP-KB-232",
+        "verdict": "not-covered",
+        "rows": ["PJ-08.82"]
+      },
+      {
+        "words": "SP-KB-216 (entries of the settings search for Project actions come from the real actions, with the keys that work now) bears on PJ-08 and is not in its bears. ST-03.227 has the entry; no line has the search by the key.",
+        "source": "SP-KB-216",
+        "verdict": "in-part",
+        "rows": ["ST-03.227"]
+      },
+      {
+        "words": "SP-KB-71 and SP-KB-72 are in bears and say only \"Replaced by SP-KB-Q1\". They do not bear.",
+        "source": "SP-KB-71",
+        "verdict": "wrong",
+        "rows": ["SP-KB-71", "SP-KB-72"]
+      },
+      {
+        "words": "files leaves out parts of the feature: apps/web/src/components/terminal/useThreadTerminalActions.ts (starts the action terminal with cwd, environment, stopOnSettle), apps/server/src/terminal/Manager.ts (closeOnSettle does \"Stop this action\"), apps/web/src/lib/projectScriptTerminal.ts (terminal reuse), apps/web/src/lib/projectScriptKeybindings.ts (the rule from the editor), packages/shared/src/projectScriptsCopy.ts (menu labels).",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["PJ-08"]
+      }
+    ]
+  }
+]

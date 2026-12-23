@@ -1,0 +1,184 @@
+[
+  {
+    "area": "settings-frame",
+    "round": 1,
+    "feature": "ST-32",
+    "read": "1b217437",
+    "listed": 95,
+    "covered": 78,
+    "items": [
+      {
+        "words": "ST-32.81 has a person record a new key and save it while keybindings.jsonc does not parse. ST-03.235 (and SP-KB-209, no action writes) has \"Add keybinding\", each key button and each condition button disabled, so the step is not possible. Remove ST-32.81 or make it check the disabled button.",
+        "source": "SP-KB-209",
+        "verdict": "wrong",
+        "rows": ["ST-32.81", "ST-03.235"]
+      },
+      {
+        "words": "SP-FR-202: a set writes the value also when it is equal to the default or to the inherited value. No line has this case (ST-32.19 and ST-32.20 use a different value). Add: a person selects the value that already applies, and the file of the level gets the key.",
+        "source": "SP-FR-202",
+        "verdict": "not-covered",
+        "rows": ["ST-32.19", "ST-32.20"]
+      },
+      {
+        "words": "SP-D19 is not in bears. A row whose value comes from the Project file shows \"Project file\" after its title, also with the last good values of a broken Project file. ST-32.43 does not state the text.",
+        "source": "SP-D19",
+        "verdict": "not-covered",
+        "rows": ["ST-32.43", "ST-32.69"]
+      },
+      {
+        "words": "ST-32.29 and ST-32.70 name the text \"Project file\", and no row in their cites gives it. Add SP-D19 to the cites.",
+        "source": "SP-D19",
+        "verdict": "wrong",
+        "rows": ["ST-32.29", "ST-32.70"]
+      },
+      {
+        "words": "ST-32.41 gives the tooltip \"Saved on this machine. Select All projects to change it.\", and it cites only SP-FR-116, which does not have these words. Add SP-FR-115 to cites and bears.",
+        "source": "SP-FR-115",
+        "verdict": "wrong",
+        "rows": ["ST-32.41"]
+      },
+      {
+        "words": "SP-PR-261 is not in bears: the problem of a bad item of the list of actions names the item (PJ-08.65 shows the number of the action). ST-32.76 has only \"Expected a list of up to 50 actions.\" and no line says that the problem names the item.",
+        "source": "SP-PR-261",
+        "verdict": "not-covered",
+        "rows": ["ST-32.76", "PJ-08.65", "AS-3714", "AS-3236"]
+      },
+      {
+        "words": "PF-02 is not in bears: Cogwork reads the Project file only from the Project folder; a copy in a worktree folder has no effect (exception: Git reads the sparse pattern file from the branch that it checks out).",
+        "source": "PF-02",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "SP-FR-265 is not in bears: a setting that is only in the file has no row and no search result, and its problem shows in the banner with its kind and with no link \"Show the setting\".",
+        "source": "SP-FR-265",
+        "verdict": "not-covered",
+        "rows": ["AS-3219"]
+      },
+      {
+        "words": "SP-KB-208: the row asks the build to decide what a row of the Keybindings page with a draft does when its rule changes below it (by an editor or the Tool settings). No line and no assumption decides it.",
+        "source": "SP-KB-208",
+        "verdict": "not-covered",
+        "rows": ["ST-32.30"]
+      },
+      {
+        "words": "SP-FR-129 and SP-FR-173: the accessible name of the button \"Open\" of a file row is \"Open <path>\" (\"Open settings.jsonc\", \"Open .cogwork/settings.jsonc\", \"Open projects/<ProjectId>/settings.jsonc\"). No line states it for the rows; a picture does not show it.",
+        "source": "SP-FR-129",
+        "verdict": "not-covered",
+        "rows": ["ST-32.1", "ST-32.10", "AS-3237"]
+      },
+      {
+        "words": "AS-3230: the description of the toast is the cause, or \"The settings file was not opened.\", and the title for the Project file is \"Unable to open project file\". ST-32.9 has only the title \"Unable to open settings file\" for settings.jsonc.",
+        "source": "AS-3230",
+        "verdict": "in-part",
+        "rows": ["ST-32.9"]
+      },
+      {
+        "words": "SP-FR-212: \"Open\" also fails when an editor exists and the open command fails. ST-32.9 and ST-32.17 have only the machine with no editor.",
+        "source": "SP-FR-212",
+        "verdict": "in-part",
+        "rows": ["ST-32.9", "ST-32.17"]
+      },
+      {
+        "words": "SP-FR-207 and SP-FR-264: a problem that comes while the page is open shows with no restart (a person breaks settings.jsonc, or a checkout changes the Project file to a bad one: the banner shows on the open page). ST-32.39 has only the banner that goes, and ST-32.32 opens the page after the change.",
+        "source": "SP-FR-207",
+        "verdict": "in-part",
+        "rows": ["ST-32.32", "ST-32.39"]
+      },
+      {
+        "words": "SP-FR-139: the heading of a group of the banner is the name of the file and its path in the code font. ST-32.58 and ST-32.59 state only the names.",
+        "source": "SP-FR-139",
+        "verdict": "in-part",
+        "rows": ["ST-32.58", "ST-32.59"]
+      },
+      {
+        "words": "SP-FR-146 and SP-FR-140: a parse problem and an unknown key show only in the banner and put no text at a row, and the parse line has no link \"Show the setting\". No line states it.",
+        "source": "SP-FR-146",
+        "verdict": "not-covered",
+        "rows": ["ST-32.31", "ST-32.52"]
+      },
+      {
+        "words": "SP-FR-266: a new MCP server or a new Repository also gives a new row and a new search result while the page is open. ST-32.73 has only the Harness account.",
+        "source": "SP-FR-266",
+        "verdict": "in-part",
+        "rows": ["ST-32.73", "ST-32.75"]
+      },
+      {
+        "words": "SP-FR-126: the search finds the row \"Settings file\" also by the hidden words \"settings.jsonc json open edit file\". ST-01.93 types only \"settings file\".",
+        "source": "SP-FR-126",
+        "verdict": "not-covered",
+        "rows": ["ST-01.93"]
+      },
+      {
+        "words": "AS-3237 and SP-GE-41: a path that is too long in the description of the row \"Settings file\" is cut in the middle. ST-32.2 says only the full path.",
+        "source": "AS-3237",
+        "verdict": "in-part",
+        "rows": ["ST-32.2"]
+      },
+      {
+        "words": "AS-3234: the list in the banner is at most 288 px high, and the title and its count always show. ST-32.68 checks the first section and the scroll, and not the title.",
+        "source": "AS-3234",
+        "verdict": "in-part",
+        "rows": ["ST-32.68"]
+      },
+      {
+        "words": "files of ST-32 do not hold the Project file (apps/server/src/project/T3ProjectFileLoader.ts, packages/contracts/src/t3ProjectFile.ts), the parse of a keybinding rule and of its condition (packages/shared/src/keybindings.ts), or the merge and read of the settings (packages/shared/src/serverSettings.ts).",
+        "source": "ST-32",
+        "verdict": "not-covered",
+        "rows": ["ST-32"]
+      }
+    ]
+  },
+  {
+    "area": "settings-frame",
+    "round": 1,
+    "feature": "ST-33",
+    "read": "2efb58c8",
+    "listed": 17,
+    "covered": 11,
+    "items": [
+      {
+        "words": "TS-33 and AS-3261: one command makes the file a recording (pnpm --filter @cogwork/harness-testing record --from <file>: it puts the fixed values of TS-18 into a copy and saves the copy as a Recording). No line and no module-test assumption has the command. CR-04 also asks that no saved Recording holds the Cursor API key or the e-mail address.",
+        "source": "TS-33",
+        "verdict": "not-covered",
+        "rows": ["AS-3261", "TS-18", "CR-04", "TS-36"]
+      },
+      {
+        "words": "AS-3261: a Harness process that already runs when the setting goes on gets no file. No line has it.",
+        "source": "AS-3261",
+        "verdict": "not-covered",
+        "rows": ["ST-33.4"]
+      },
+      {
+        "words": "ST-33.7 gives the tooltip \"Saved on this machine. Select All projects to change it.\", and its only cite AS-3260 does not have these words. Add SP-FR-115 to cites and bears (it also gives: the machine value shows, and no reset button).",
+        "source": "SP-FR-115",
+        "verdict": "wrong",
+        "rows": ["ST-33.7"]
+      },
+      {
+        "words": "AS-3260: the description of the row is \"Write the messages between Cogwork and each Harness to a file on this machine, to find the cause of a problem. The files have your prompts and the content of your files.\" No line quotes it.",
+        "source": "AS-3260",
+        "verdict": "not-covered",
+        "rows": ["ST-33.1"]
+      },
+      {
+        "words": "TS-33 with TS-16 and RC-01, format of a recording: the first line also has the case and the origin; then the start arguments, each message in the two directions with its time in ms (also between turns), and the exit. ST-33.4 has only Harness, date, version and the text \"Hello\". No row gives the case and the origin of such a file.",
+        "source": "TS-33",
+        "verdict": "in-part",
+        "rows": ["ST-33.4", "TS-16", "RC-01"]
+      },
+      {
+        "words": "AS-3261: each Harness process gets its own file cache/harness-messages/<thread id>/<start time>.jsonl. ST-33.4 says \"one file for the thread\": no path form, and no second file for a second process.",
+        "source": "AS-3261",
+        "verdict": "in-part",
+        "rows": ["ST-33.4"]
+      },
+      {
+        "words": "AS-3260: the key is harnesses.saveProcessMessages in settings.jsonc. No line states it (ST-33.4 turns the switch on and does not read the file of the settings).",
+        "source": "AS-3260",
+        "verdict": "in-part",
+        "rows": ["ST-33.4"]
+      }
+    ]
+  }
+]

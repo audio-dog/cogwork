@@ -1,0 +1,165 @@
+[
+  {
+    "area": "pull-requests-agent-cards",
+    "round": 1,
+    "feature": "SC-11b",
+    "read": "c2c0e5ad",
+    "listed": 16,
+    "covered": 16,
+    "items": [
+      {
+        "words": "SC-11b.1: a turn of the fake Harness replays a Recording and runs no shell command (AS-2308 runs only a Cogwork Tool call; MA-807: `gh` is not on the PATH of an instance). The pull request cannot merge on GitHub by this step. Split it: prove the merge with a Harness case, and let the line show \"Merged\" after `github.mergePullRequest(12)` (AS-2315).",
+        "source": "AM-06",
+        "verdict": "wrong",
+        "rows": ["SC-11b.1"]
+      },
+      {
+        "words": "SC-11b.3: the result \"the fake GitHub has pull request #12 as open\" is true also when \"Decline\" does not work, because the fake Harness runs no command. The line cannot fail. A result that can fail: the fake Harness gets the decline of the command (the form of AQ-01.8).",
+        "source": "AM-06",
+        "verdict": "wrong",
+        "rows": ["SC-11b.3"]
+      }
+    ]
+  },
+  {
+    "area": "pull-requests-agent-cards",
+    "round": 1,
+    "feature": "SC-12",
+    "read": "1ce07cb3",
+    "listed": 40,
+    "covered": 34,
+    "items": [
+      {
+        "words": "SC-12.30, SC-12.31 and AS-5004 start from \"the Repository picker shows \\\"web\\\"\". The dialog opens from the home screen, and the picker of the Git actions is the part \"Repositories\" of the thread details card (AS-4605). The prototype home screen has no details card (`layout-prototype-parts.tsx:209` renders `HomeBody`; only the thread timeline renders `ThreadDetailsCard`). No Scenario can make or see this start, and a builder has no picker to read. AS-5004 needs a different source for the Repository of a number on the home screen.",
+        "source": "MA-905",
+        "verdict": "wrong",
+        "rows": ["SC-12.30", "SC-12.31", "AS-5004"]
+      },
+      {
+        "words": "SC-12.32 and AS-5004: the new worktree folder has only the Repository of the pull request. GC-02 gives one worktree for each selected Repository, and PM-28 lets the person select the Repositories in New worktree (the control \"All repositories\" of the home screen, GI-11). The line and the assumption drop this selection and name neither row.",
+        "source": "GC-02",
+        "verdict": "wrong",
+        "rows": ["SC-12.32", "AS-5004", "GC-02"]
+      },
+      {
+        "words": "SC-12.16: \"The dialog shows an error below the field\" quotes no text. The line needs the exact words that show for a pull request that GitHub does not have, or the words that the text of the provider holds.",
+        "source": "CD-04",
+        "verdict": "wrong",
+        "rows": ["SC-12.16"]
+      },
+      {
+        "words": "PF-14: no line says what \"Approve and continue\" does in the prompt that the button \"Worktree\" of the dialog opens: the permission is stored, the worktree folder is made, and the dialog closes. GI-10.23 proves only the start by a sent message.",
+        "source": "PF-14",
+        "verdict": "not-covered",
+        "rows": ["SC-12.28"]
+      },
+      {
+        "words": "GC-17: the setup action starts when a worktree folder is made. No line says that \"Worktree\" for a branch that has a folder does not run the action again. t3code runs it again when it moves the folder, and Cogwork does not move the folder (AS-5003).",
+        "source": "GC-17",
+        "verdict": "not-covered",
+        "rows": ["SC-12.23", "SC-12.27"]
+      },
+      {
+        "words": "The item \"Checkout pull request\" shows only in the branch picker of a new thread. In an open thread, a search for \"#12\" in the branch picker of the details card does not show it (`ChatView.tsx:1223`, `isLocalDraftThread`). No line of SC-12 or GI-17 has this state.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["SC-12.1"]
+      }
+    ]
+  },
+  {
+    "area": "pull-requests-agent-cards",
+    "round": 1,
+    "feature": "SC-13",
+    "read": "f206d639",
+    "listed": 16,
+    "covered": 16,
+    "items": []
+  },
+  {
+    "area": "pull-requests-agent-cards",
+    "round": 1,
+    "feature": "SC-18a",
+    "read": "c60e3e32",
+    "listed": 30,
+    "covered": 25,
+    "items": [
+      {
+        "words": "The bears have LP-139, and its words are \"Replaced by LP-293\". The row does not bear on the feature.",
+        "source": "LP-139",
+        "verdict": "wrong",
+        "rows": ["LP-139"]
+      },
+      {
+        "words": "A draft with a failed check and no conflict shows \"Ready\" and not \"Fix\" (`resolveThreadPanelPullRequestAction`). SC-18a.6 gives no check state, and SC-18a.10 does not say that the pull request is not a draft, so SC-18a.10 also reads as true for a draft. No line has the draft with a failed check.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["SC-18a.6", "SC-18a.10"]
+      },
+      {
+        "words": "After \"Ready\" succeeds, the toast \"Marked ready for review\" shows. No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["SC-18a.8"]
+      },
+      {
+        "words": "When GitHub refuses \"Ready\", the toast \"Could not mark this ready for review\" shows, with the error of the host or \"The host refused it. Check that you have write access to this repository.\", and the row keeps \"Draft\". No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["SC-18a.8"]
+      },
+      {
+        "words": "Popover: when no check failed, runs or waits, and one or more is skipped or neutral, the summary is \"{passed} of {total} passing\", for example \"2 of 3 passing\". No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["SC-18a.23"]
+      },
+      {
+        "words": "Popover: when a workflow awaits approval and a different check awaits action, the summary is \"1 workflow and 1 check awaiting action\". No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["SC-18a.28", "SC-18a.29"]
+      }
+    ]
+  },
+  {
+    "area": "pull-requests-agent-cards",
+    "round": 1,
+    "feature": "SC-20",
+    "read": "3c0066a1",
+    "listed": 18,
+    "covered": 14,
+    "items": [
+      {
+        "words": "SC-20.10: \"Linear is connected\" does not say that the Issue tracker of the Project is Linear. PM-22 gives a Project zero or one tracker, and t3code resolves a Linear link only through the tracker binding of a project. The line needs that start.",
+        "source": "PM-22",
+        "verdict": "in-part",
+        "rows": ["SC-20.10", "PM-22"]
+      },
+      {
+        "words": "SC-20.11 and SC-20.12 cite PM-22 for a card on a GitHub issue link in a Project with no tracker or with the tracker Linear. PM-22 says only that a Project has zero or one tracker, and \"A Project with none is for the chat only\". It gives no card. The lines state more than their row: cite the source of t3code (`issueLinks.ts`) in `sources`, or write an assumption.",
+        "source": "PM-22",
+        "verdict": "wrong",
+        "rows": ["SC-20.11", "SC-20.12"]
+      },
+      {
+        "words": "A link to a review shows the author, the verdict badge \"Approved\", \"Changes requested\" or \"Review dismissed\" in place of \"commented\", the age and the excerpt (`PullRequestLinkPreview.tsx`, `LinkedComment`). No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["SC-20.13"]
+      },
+      {
+        "words": "The card of a comment link keeps the top line (repository, number, state) and shows the age of the comment. The card of a commit link also shows the author and the age of the commit. SC-20.13 and SC-20.14 leave these out.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["SC-20.13", "SC-20.14"]
+      },
+      {
+        "words": "`files` has no server handler for the card. `apps/server/src/pullRequest/PullRequestService.ts` (`preview`) holds the read of the pull request card, and `apps/server/src/issue/IssueService.ts` holds the read of the issue card.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["SC-20"]
+      }
+    ]
+  }
+]

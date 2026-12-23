@@ -1,0 +1,252 @@
+[
+  {
+    "area": "settings-frame",
+    "round": 1,
+    "feature": "ST-01",
+    "read": "01b41ee0",
+    "listed": 199,
+    "covered": 168,
+    "items": [
+      {
+        "words": "SP-FR-102: the number field has the accessible name \"<label of the row> in <unit>\", for example \"Delete inactive worktrees in days\". No line has it.",
+        "source": "SP-FR-102",
+        "verdict": "not-covered",
+        "rows": ["ST-01.113"]
+      },
+      {
+        "words": "SP-FR-98: the accessible name of a select is the label of its row. ST-01.112 names switches only.",
+        "source": "SP-FR-98",
+        "verdict": "not-covered",
+        "rows": ["ST-01.110", "ST-01.112"]
+      },
+      {
+        "words": "SP-FR-104: the accessible name of the on/off switch of a number row is the label of the row. No line has it.",
+        "source": "SP-FR-104",
+        "verdict": "not-covered",
+        "rows": ["ST-01.114"]
+      },
+      {
+        "words": "SP-FR-106: the accessible name of a text field is the label of its row. No line has it.",
+        "source": "SP-FR-106",
+        "verdict": "not-covered",
+        "rows": ["ST-01.121"]
+      },
+      {
+        "words": "SP-FR-106: a text field gets no capital letter from the system and has no spell check. No line or assumption has it.",
+        "source": "SP-FR-106",
+        "verdict": "not-covered",
+        "rows": ["ST-01.121"]
+      },
+      {
+        "words": "SP-FR-19: the navigation of the sidebar has the accessible name \"Settings sections\". No line has it.",
+        "source": "SP-FR-19",
+        "verdict": "not-covered",
+        "rows": ["ST-01.58"]
+      },
+      {
+        "words": "SP-FR-20: the first and the last group show no heading but have the accessible names \"Preferences\" and \"More\". No line has them.",
+        "source": "SP-FR-20",
+        "verdict": "not-covered",
+        "rows": ["ST-01.43"]
+      },
+      {
+        "words": "SP-FR-45: the result list has the accessible name \"Settings search results\". No line has it.",
+        "source": "SP-FR-45",
+        "verdict": "not-covered",
+        "rows": ["ST-01.73"]
+      },
+      {
+        "words": "SP-FR-4: the main view has the accessible name \"Settings\". No line has it.",
+        "source": "SP-FR-4",
+        "verdict": "not-covered",
+        "rows": ["ST-01.2"]
+      },
+      {
+        "words": "SP-FR-3: the gear button has the tooltip \"Settings\". ST-01.1 only clicks it, and a picture does not show a tooltip.",
+        "source": "SP-FR-3",
+        "verdict": "in-part",
+        "rows": ["ST-01.1"]
+      },
+      {
+        "words": "SP-FR-234: AS-3223: a click on \"Back to app\" puts the focus on the control that opened Settings, with no focus ring. No line has it.",
+        "source": "SP-FR-234",
+        "verdict": "not-covered",
+        "rows": ["ST-01.37", "ST-01.38", "AS-3223"]
+      },
+      {
+        "words": "SP-FR-234: AS-3223: when a key closes Settings and the control that opened it is not there, the focus goes to the composer. ST-01.38 starts in the composer, so no line has the missing opener.",
+        "source": "SP-FR-234",
+        "verdict": "not-covered",
+        "rows": ["ST-01.38", "AS-3223"]
+      },
+      {
+        "words": "SP-FR-39: the text of the search field is not kept when Settings closes. No line closes and opens Settings with a text in the field.",
+        "source": "SP-FR-39",
+        "verdict": "not-covered",
+        "rows": ["ST-01.15"]
+      },
+      {
+        "words": "SP-FR-46: a search result is not in the tab order. The row is layout, and a picture does not prove it. No line has it.",
+        "source": "SP-FR-46",
+        "verdict": "not-covered",
+        "rows": ["ST-01.99"]
+      },
+      {
+        "words": "SP-FR-208: a number field with a draft keeps it while the file has the same value, and drops it for a different value. Both lines use a text field only.",
+        "source": "SP-FR-208",
+        "verdict": "not-covered",
+        "rows": ["ST-01.127", "ST-01.128", "AS-3224"]
+      },
+      {
+        "words": "SP-FR-102: a number below the minimum becomes the minimum, and Cogwork writes it. Only the maximum has a line.",
+        "source": "SP-FR-102",
+        "verdict": "not-covered",
+        "rows": ["ST-01.119", "AS-3211"]
+      },
+      {
+        "words": "SP-FR-102: a value that is not a number is ignored. No line has it.",
+        "source": "SP-FR-102",
+        "verdict": "not-covered",
+        "rows": ["ST-01.118"]
+      },
+      {
+        "words": "SP-FR-115: the control of a read-only row shows at 50 % strength. ST-01.142 to .144 do not state it; ST-01.145 states it only for content below a row.",
+        "source": "SP-FR-115",
+        "verdict": "not-covered",
+        "rows": ["ST-01.142", "ST-01.145"]
+      },
+      {
+        "words": "SP-FR-118: the content below a read-only row has no tooltip. No line has it.",
+        "source": "SP-FR-118",
+        "verdict": "not-covered",
+        "rows": ["ST-01.145"]
+      },
+      {
+        "words": "SP-FR-217: the dialog \"Restore default settings?\" has the destructive form. ST-01.151 does not state it.",
+        "source": "SP-FR-217",
+        "verdict": "not-covered",
+        "rows": ["ST-01.151"]
+      },
+      {
+        "words": "SP-FR-36: the arrow, Home and End keys do nothing with Ctrl or Cmd held. ST-01.55 has Alt only.",
+        "source": "SP-FR-36",
+        "verdict": "not-covered",
+        "rows": ["ST-01.55"]
+      },
+      {
+        "words": "SP-FR-42: \"/\" does not move the focus to the search field with Cmd, Ctrl or Alt held. No line has the condition.",
+        "source": "SP-FR-42",
+        "verdict": "not-covered",
+        "rows": ["ST-01.64"]
+      },
+      {
+        "words": "SP-FR-44: Mod+F and \"/\" do not act while an input method composes a character. No line and no assumption (module-test) names it.",
+        "source": "SP-FR-44",
+        "verdict": "not-covered",
+        "rows": ["ST-01.70"]
+      },
+      {
+        "words": "SP-FR-48: the arrow keys and Enter of the results do nothing while an input method composes. No line and no assumption names it.",
+        "source": "SP-FR-48",
+        "verdict": "not-covered",
+        "rows": ["ST-01.79", "ST-01.83"]
+      },
+      {
+        "words": "SP-FR-49: the list does not scroll when the pointer gives a result the highlight. ST-01.84 does not state it.",
+        "source": "SP-FR-49",
+        "verdict": "not-covered",
+        "rows": ["ST-01.84"]
+      },
+      {
+        "words": "SP-FR-57: the search does not search values or descriptions. ST-01.91 has an option label only.",
+        "source": "SP-FR-57",
+        "verdict": "not-covered",
+        "rows": ["ST-01.91"]
+      },
+      {
+        "words": "SP-FR-53: rank 5 (title equal to the text) comes before rank 4 (title starts with it), and rank 1 (one field has the full text) before rank 0. No line separates these pairs.",
+        "source": "SP-FR-53",
+        "verdict": "in-part",
+        "rows": ["ST-01.85", "ST-01.86", "ST-01.87"]
+      },
+      {
+        "words": "SP-D7: the open list of \"Permissions\" shows for each option an icon, a label and a description. ST-01.111 checks only the closed trigger, and no line opens the list.",
+        "source": "SP-D7",
+        "verdict": "in-part",
+        "rows": ["ST-01.111"]
+      },
+      {
+        "words": "SP-FR-256: the text \"Project file\" is plain: no icon, no tooltip and no popover. ST-01.136 states only the text and no reset.",
+        "source": "SP-FR-256",
+        "verdict": "in-part",
+        "rows": ["ST-01.136"]
+      },
+      {
+        "words": "SP-FR-260: a row of a thing that is not a setting (Name of a Project) also has no read-only state of the frame and no problem text. ST-01.140 states only that it has no reset button.",
+        "source": "SP-FR-260",
+        "verdict": "in-part",
+        "rows": ["ST-01.140"]
+      },
+      {
+        "words": "SP-FR-266: a new thing (a Harness account, an MCP server, a Repository) gives a new row and a new search result while the page is open. ST-01 has only the removal. PJ-05.66 has the Repository case; no ST-01 line has the rule.",
+        "source": "SP-FR-266",
+        "verdict": "not-covered",
+        "rows": ["ST-01.78"]
+      },
+      {
+        "words": "SP-FR-266: ST-01.78 says that the search result of a Repository goes while the search is open when its folder is deleted. SP-FR-266 and SP-FR-47 do not say it: the row leaves open what a key with no thing does.",
+        "source": "SP-FR-266",
+        "verdict": "wrong",
+        "rows": ["ST-01.78"]
+      },
+      {
+        "words": "SP-FR-18: ST-01.19 starts with \"chooses Reload in the menu of the app\". That menu is native and not in the window, and \"What a Scenario can do\" has no such act (read in source, not run).",
+        "source": "SP-FR-18",
+        "verdict": "wrong",
+        "rows": ["ST-01.19"]
+      },
+      {
+        "words": "SP-WT-31: ST-01.119 states the maximum 3650. No cited row has the number; SP-WT-31 has it and is neither cited nor in bears.",
+        "source": "SP-WT-31",
+        "verdict": "wrong",
+        "rows": ["ST-01.119"]
+      },
+      {
+        "words": "SP-WT-50: ST-01.115 states that the switch turns on with 7. SP-FR-104 gives no 7; SP-WT-50 has it and is neither cited nor in bears.",
+        "source": "SP-WT-50",
+        "verdict": "wrong",
+        "rows": ["ST-01.115"]
+      },
+      {
+        "words": "SP-WT-53: ST-01.125 quotes the label \"Keep worktrees with local changes\", the option \"Any local files\" and a description that the one cited row SP-FR-94 does not have. SP-WT-52 and SP-WT-53 have them and are not cited.",
+        "source": "SP-WT-53",
+        "verdict": "wrong",
+        "rows": ["ST-01.125"]
+      },
+      {
+        "words": "SP-WT-14: ST-01.126 quotes \"Worktree branch naming\", \"Semantic prefix\" and a status text that the one cited row SP-FR-95 does not have. SP-WT-12 to SP-WT-14 have them and are not cited.",
+        "source": "SP-WT-14",
+        "verdict": "wrong",
+        "rows": ["ST-01.126"]
+      },
+      {
+        "words": "SP-FR-116: ST-01.145 makes a row read-only because settings.jsonc does not parse. Its one cited row SP-FR-118 has no such condition; SP-FR-116 has it, is not cited and is not in bears of ST-01.",
+        "source": "SP-FR-116",
+        "verdict": "wrong",
+        "rows": ["ST-01.145", "SP-FR-116"]
+      },
+      {
+        "words": "SP-FR-261: ST-01.106 puts a problem of \"Time format\" (a General setting) in the banner of the page Worktrees. The one cited row SP-FR-63 does not say it; SP-FR-261 does, is not cited and is not in bears of ST-01.",
+        "source": "SP-FR-261",
+        "verdict": "wrong",
+        "rows": ["ST-01.106", "SP-FR-261"]
+      },
+      {
+        "words": "ST-01: files has apps/web/src/components/settings/IntervalSecondsField.tsx. It is an interval field that only the background activity settings and the provider panel of t3code use. It holds no part of the frame of Settings.",
+        "source": "ST-01",
+        "verdict": "wrong",
+        "rows": ["ST-01"]
+      }
+    ]
+  }
+]

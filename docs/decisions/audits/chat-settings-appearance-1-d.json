@@ -1,0 +1,112 @@
+[
+  {
+    "area": "settings-appearance",
+    "round": 1,
+    "feature": "ST-26",
+    "read": "e5f5ec67",
+    "listed": 87,
+    "covered": 80,
+    "items": [
+      {
+        "words": "Line ST-26.25 moves the keyboard focus to the slider \"Contrast\" of a settings.jsonc that does not parse. SP-FR-117 says that the control takes no pointer and no key, and that a wrapper around it is in the tab order and shows a focus ring. A Scenario cannot focus the slider. Start: the focus on the wrapper of the control with Tab; result: the focus ring, the tooltip, and Arrow Right changes nothing.",
+        "source": "SP-FR-117",
+        "verdict": "wrong",
+        "rows": ["ST-26.25", "SP-FR-117"]
+      },
+      {
+        "words": "Line ST-26.19 gives the accessible name \"Reset Contrast to default\". Its cites (SP-AP-195, SP-FR-110) do not give this label. SP-FR-109 gives it (\"Reset <title> to default\", a click removes the key, the row shows the next value, no dialog). SP-FR-109 is not in the bears of ST-26. Add it to the bears and to the cites.",
+        "source": "SP-FR-109",
+        "verdict": "wrong",
+        "rows": ["ST-26.19", "SP-FR-109"]
+      },
+      {
+        "words": "SP-AP-153 (the \"Advanced\" fold of \"Typography\" holds \"Separate fonts\" and, on macOS, \"Font smoothing\") is not in the bears of ST-26. Lines ST-26.16 and ST-26.29 depend on it. Add it to the bears and to the cites of ST-26.16.",
+        "source": "SP-AP-153",
+        "verdict": "not-covered",
+        "rows": ["ST-26.16", "ST-26.29", "SP-AP-153"]
+      },
+      {
+        "words": "SP-AP-26 gives the search words \"colors borders interface\" for \"Contrast\". No line searches for \"Contrast\" by one of them (ST-26.27 to ST-26.29 do this for the three other rows). A picture does not show search words.",
+        "source": "SP-AP-26",
+        "verdict": "not-covered",
+        "rows": ["SP-AP-26"]
+      },
+      {
+        "words": "SP-AP-169: \"Contrast\" changes the colors and the borders. ST-26.4 checks only the borders. No line checks a color, and no line checks a value below 100%.",
+        "source": "SP-AP-169",
+        "verdict": "in-part",
+        "rows": ["ST-26.4", "SP-AP-169"]
+      },
+      {
+        "words": "AS-3306: each key writes the value to the file. ST-26.2, ST-26.3 and ST-26.7 use keys and check only the value box. No line checks the file after a key.",
+        "source": "AS-3306",
+        "verdict": "in-part",
+        "rows": ["ST-26.2", "ST-26.3", "ST-26.7", "AS-3306"]
+      },
+      {
+        "words": "SP-FR-110: the reset button shows also when the value in the file is not valid (and SP-FR-138: it removes the key). ST-26.22 and ST-26.23 show the warning and do not check the reset button.",
+        "source": "SP-FR-110",
+        "verdict": "in-part",
+        "rows": ["ST-26.22", "ST-26.23", "SP-FR-110"]
+      },
+      {
+        "words": "SP-FR-112: a read-only row has no reset button. ST-26.25 does not say that a row whose key is in the file (the file then stops parsing) has no reset button.",
+        "source": "SP-FR-112",
+        "verdict": "in-part",
+        "rows": ["ST-26.25", "SP-FR-112"]
+      },
+      {
+        "words": "files of ST-26 does not have apps/web/src/components/chat/TimelineAssistantRows.tsx, which puts the class html-preview-lane on the HTML preview (line 395), so it applies \"HTML preview width\". It also does not have packages/contracts/src/settings.ts, which holds the range and the default of contrast, glass opacity, preview width and font smoothing (ST-26.24 cites it as a source).",
+        "source": "ST-26",
+        "verdict": "wrong",
+        "rows": ["ST-26"]
+      }
+    ]
+  },
+  {
+    "area": "settings-appearance",
+    "round": 1,
+    "feature": "ST-28",
+    "read": "0c3fe320",
+    "listed": 50,
+    "covered": 45,
+    "items": [
+      {
+        "words": "Lines ST-28.4 and ST-28.5 hold the turn open and say that the timeline does not show the unfinished paragraph or code block. No row says what happens when the agent is idle. t3code (assistantStreaming.ts:289-291 and takeIdleFlushes) shows the whole held text, also a half paragraph or an open code block, after 800 ms with no new text. That file is in files of ST-28 and CD-07 tells the builder to do as t3code does, so such a build fails the two lines, or passes them only by the timing of the check. Decide the idle flush (one assumption), then give the two lines the matching condition. TC-01.8 has the same condition as ST-28.4.",
+        "source": "SP-TH-76",
+        "verdict": "wrong",
+        "rows": ["ST-28.4", "ST-28.5", "SP-TH-76", "LP-235"]
+      },
+      {
+        "words": "SP-FR-111: the reset of a Project removes the key from the Settings file of the Project. ST-28.11 does not say that the value of the Project differs from the value of the machine, and does not check the file or that the button goes. So it can pass with no reset. ST-28.12 also does not check that the key is gone from the machine file.",
+        "source": "SP-FR-111",
+        "verdict": "in-part",
+        "rows": ["ST-28.11", "ST-28.12", "SP-FR-111", "SP-FR-110"]
+      },
+      {
+        "words": "SP-TH-102 and SP-TH-128: a threads.responseStreaming key in the Project file is ignored. ST-28.13 checks only the warning text. It does not check that the select (or the timeline) keeps the value of the machine. The line needs a Project-file value that differs from the machine value.",
+        "source": "SP-TH-102",
+        "verdict": "in-part",
+        "rows": ["ST-28.13", "SP-TH-128", "SP-TH-102"]
+      },
+      {
+        "words": "SP-FR-116: when the Settings file of the Project does not parse, the tooltip has the path \"projects/<ProjectId>/settings.jsonc\"; a machine file that does not parse does not make the rows of a Project read-only. ST-28.14 has only the machine case with no Project. Lower severity: PJ-10.47, PJ-10.49 and ST-32.42 state this for the row \"Workspace\".",
+        "source": "SP-FR-116",
+        "verdict": "in-part",
+        "rows": ["ST-28.14", "SP-FR-116"]
+      },
+      {
+        "words": "SP-FR-117: the wrapper of a read-only control is in the tab order, shows a focus ring, and opens the tooltip from the keyboard. ST-28.14 cites the row and checks only a click.",
+        "source": "SP-FR-117",
+        "verdict": "in-part",
+        "rows": ["ST-28.14", "SP-FR-117"]
+      },
+      {
+        "words": "SP-TH-5: a problem of a Settings file shows in the banner at the top of the page and at the row. ST-28.13 and ST-28.15 check only the row. No line of ST-28 has the banner.",
+        "source": "SP-TH-5",
+        "verdict": "in-part",
+        "rows": ["ST-28.13", "ST-28.15", "SP-TH-5"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,198 @@
+[
+  {
+    "area": "projects-add",
+    "round": 1,
+    "feature": "PJ-01",
+    "read": "31c9122e",
+    "listed": 46,
+    "covered": 40,
+    "items": [
+      {
+        "words": "AS-3702: a person adds the folder of a Project that has no open thread (all settled or none). The window shows the home screen with that Project. Line PJ-01.23 covers only the case with an open last thread. Add one line.",
+        "source": "AS-3702",
+        "verdict": "not-covered",
+        "rows": ["PJ-01.23"]
+      },
+      {
+        "words": "AS-3702: a person adds the folder of an archived Project with the Add Project browser. The Project is no longer archived, shows in the Projects menu, and no second Project is made. No line of the window has it (AU-13.19 is the command line only).",
+        "source": "AS-3702",
+        "verdict": "not-covered",
+        "rows": ["PJ-01.23"]
+      },
+      {
+        "words": "AS-7304 is not in bears. The Tool `projects` takes `action: add` and `folder`; the builder of the lines PJ-01.30 and PJ-01.31 needs this input form. Add AS-7304 to bears.",
+        "source": "AS-7304",
+        "verdict": "not-covered",
+        "rows": ["PJ-01.30", "PJ-01.31", "AS-7304"]
+      },
+      {
+        "words": "CD-04: no line states what the keys do when a folder row has the highlight. In t3code, Enter opens that folder, and Cmd+Enter (Ctrl+Enter) adds the folder of the text field. PJ-01.13 states only the labels.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-01.13"]
+      },
+      {
+        "words": "CD-04: a dropped folder that Cogwork refuses or cannot add gives a toast `Could not add \"<folder name>\"` with the message (SidebarFolderDrop.tsx of t3code). No line has it. It differs from the title \"Failed to add project\" of PJ-01.24.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-01.24", "PJ-01.27"]
+      },
+      {
+        "words": "CD-04: the folder list does not show a folder whose name starts with \".\" until the person types \".\" (filterFilesystemBrowseEntries, packages/client-runtime/src/state/filesystem.ts). No line has it, and that file is not in files.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-01.5", "PJ-01.7"]
+      },
+      {
+        "words": "PM-38 is in bears and does not bear on the add of a Project: it says how the stored Workspaces move with no migration code (a one-time procedure).",
+        "source": "PM-38",
+        "verdict": "wrong",
+        "rows": ["PM-38"]
+      }
+    ]
+  },
+  {
+    "area": "projects-add",
+    "round": 1,
+    "feature": "PJ-02",
+    "read": "19a624e8",
+    "listed": 29,
+    "covered": 24,
+    "items": [
+      {
+        "words": "MA-Q6: the suffix goes \"-2\", then \"-3\". PJ-02.7 tests only \"-2\", so a build that always adds \"-2\" passes. Start with `my-app` and `my-app-2` on the disk and expect `my-app-3`.",
+        "source": "MA-Q6",
+        "verdict": "in-part",
+        "rows": ["PJ-02.7"]
+      },
+      {
+        "words": "CD-04/CD-08: the toast of PJ-02.10 has a description that no line quotes: \"<error> The project is in <path>.\", with the error \"Git has no name or email on this machine. Set user.name and user.email, then commit.\"",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["PJ-02.10"]
+      },
+      {
+        "words": "CD-04/CD-08: the toast of PJ-02.13 has a description that no line quotes: \"<error> Use Publish Repository in the Git menu to try again.\" (useNewProject.ts).",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["PJ-02.13"]
+      },
+      {
+        "words": "CD-04: a New project that fails gives the toast \"Could not create the project\" with the error. No line has it. A start: the folder of \"Add project starts in\" cannot be written, or is a file.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-02.5"]
+      },
+      {
+        "words": "CD-04: with the row \"Create private repository on GitHub\" highlighted, Enter toggles the box (footer \"Toggle\"), and the button label shows \"Cmd Enter\" (Ctrl Enter), which creates. No line has the keys or the footer hints.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-02.11", "PJ-02.12"]
+      }
+    ]
+  },
+  {
+    "area": "projects-add",
+    "round": 1,
+    "feature": "PJ-03",
+    "read": "c3054e6e",
+    "listed": 50,
+    "covered": 41,
+    "items": [
+      {
+        "words": "PJ-03.17 removes the Project on one click with no confirmation. PM-12: a remove deletes the record and the threads after a confirmation; SP-PR-241: that confirmation is a dialog of the app. t3code asks nothing in this banner. The line or an assumption has to decide; the row wins (CD-06). PM-12 and SP-PR-241 are not in bears, and the notHere reason of PM-12 (\"No feature of the area removes a Project\") is false for PJ-03.",
+        "source": "PM-12",
+        "verdict": "wrong",
+        "rows": ["PJ-03.17", "PM-12", "SP-PR-241"]
+      },
+      {
+        "words": "PM-12: a remove never deletes files. No line of PJ-03 says that the folder stays on the disk after \"Remove project\", and PM-12 is not in bears.",
+        "source": "PM-12",
+        "verdict": "not-covered",
+        "rows": ["PJ-03.17", "PM-12"]
+      },
+      {
+        "words": "AS-7304 is not in bears. The Tool `projects` takes `action: clone` with `repository` and `folder` (the path of the new folder). PJ-03.28 and PJ-03.29 give no folder.",
+        "source": "AS-7304",
+        "verdict": "not-covered",
+        "rows": ["PJ-03.28", "PJ-03.29", "AS-7304"]
+      },
+      {
+        "words": "Lines PJ-03.11, .12, .13, .14, .18, .19 and .21 need a clone that stays in progress until the Scenario lets it go. \"What a Scenario can do\" has no such ability, and no row of verification-proof gives it. Add the ability (the fake GitHub holds a clone) as a row or an assumption.",
+        "source": "CD-04",
+        "verdict": "wrong",
+        "rows": ["PJ-03.11", "PJ-03.12", "PJ-03.13", "PJ-03.14", "PJ-03.18", "PJ-03.19", "PJ-03.21"]
+      },
+      {
+        "words": "CD-04: after a clone failed or was cancelled, the send button is disabled with the reason \"Repository not cloned\" (useProjectCloneBanner.tsx). No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-03.12", "PJ-03.14", "PJ-03.15"]
+      },
+      {
+        "words": "CD-04: the banner and the toast of a running clone show the progress: stage, percent, and the detail or \"Stalled\", joined with \" · \" (projectCloneProgressSummary). No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-03.11", "PJ-03.18"]
+      },
+      {
+        "words": "CD-04: a clone that cannot start gives the toast \"Clone failed\" with the reason, for example \"Destination path already exists and is not empty.\" No line has a destination that holds files.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-03.9"]
+      },
+      {
+        "words": "CD-04: a clone that a person cancels while they look at a different thread gives a toast \"Cancelled cloning <name>\" with the destination path, \"Retry\" and \"Remove project\". PJ-03.21 has only the failure.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-03.18", "PJ-03.21"]
+      },
+      {
+        "words": "CD-04: the button at the end of the destination field shows \"Clone\" when the folder exists, and \"Create & Clone\" when it does not. Only \"Create & Clone\" has a line.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-03.8"]
+      },
+      {
+        "words": "CD-04: the button \"Setup Required\" has a tooltip (the hint of the provider, or \"Open Settings -> Source control & issues to configure this provider.\"). No line quotes it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-03.24"]
+      }
+    ]
+  },
+  {
+    "area": "projects-add",
+    "round": 1,
+    "feature": "PJ-04",
+    "read": "07d94ba4",
+    "listed": 30,
+    "covered": 26,
+    "items": [
+      {
+        "words": "CD-04: \"Advanced\" has default values that PJ-04.7 states only in part: \"Protocol\" starts at \"SSH\".",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["PJ-04.7"]
+      },
+      {
+        "words": "CD-04: when the Git action of the card is \"Publish repository\", a click on it opens the dialog \"Publish repository\". PJ-04.1 states only the label, and PJ-04.2 opens the dialog only from the menu.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-04.1", "PJ-04.2"]
+      },
+      {
+        "words": "CD-04: Enter in the repository field publishes, as a click on \"Publish\" does. No line has the key.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-04.9"]
+      },
+      {
+        "words": "CD-04: the button \"Setup Required\" of the card \"GitHub\" has a tooltip (the hint, or \"Open Settings -> Source control & issues to configure this provider.\"). No line quotes it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["PJ-04.17"]
+      }
+    ]
+  }
+]

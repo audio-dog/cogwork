@@ -1,0 +1,18 @@
+[
+  {
+    "area": "composer-send",
+    "round": 1,
+    "feature": "CO-31",
+    "read": "15707467",
+    "listed": 4,
+    "covered": 4,
+    "items": [
+      {
+        "words": "CO-31.4 does not say if the question takes one option or more, or how many questions the request has. With one question that takes one option, a press of 2 sends the answer and the drawer goes (AQ-04.5; t3code `ComposerPendingUserInputPanel.tsx` moves on 200 ms after the choice). Then a Scenario cannot check \"The second option is selected\", and the line contradicts AQ-04.5. The line needs a start in which the choice stays on screen: a question with three options that takes more than one answer, so that the checkbox of the second option is checked.",
+        "source": "LP-261",
+        "verdict": "wrong",
+        "rows": ["CO-31.4", "AQ-04.5"]
+      }
+    ]
+  }
+]

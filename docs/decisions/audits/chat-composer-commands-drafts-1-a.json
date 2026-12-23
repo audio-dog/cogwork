@@ -1,0 +1,142 @@
+[
+  {
+    "area": "composer-commands-drafts",
+    "round": 1,
+    "feature": "CO-10",
+    "read": "02e1df69",
+    "listed": 30,
+    "covered": 26,
+    "items": [
+      {
+        "words": "AS-313 is not in the bears of CO-10. It decides what a pick of /side or /btw does in the menu of CO-10: the composer gets the command and a space as text, with no chip, and no side chat starts. No CO-10 line has it (TH-27.52 has /side only, and no line has a pick of /btw).",
+        "source": "AS-313",
+        "verdict": "not-covered",
+        "rows": ["AS-313", "CO-10.1"]
+      },
+      {
+        "words": "AS-6002 is not in the bears of CO-10, and no line of CO-10 or TC-13 has it: in the thread of an active Run the menu of the composer has no /clear, and after the Run ended it has /clear again.",
+        "source": "AS-6002",
+        "verdict": "not-covered",
+        "rows": ["AS-6002"]
+      },
+      {
+        "words": "AS-5903 is not in the bears of CO-10. It is an exception to HI-A1, which CO-10 lists: /goal clear and /goal pause that a person sends during a turn go to the Harness at once and are not queued. A builder of the queue rule for slash commands needs it.",
+        "source": "AS-5903",
+        "verdict": "not-covered",
+        "rows": ["AS-5903", "CO-10.12"]
+      },
+      {
+        "words": "CO-10.17 says that /clear shows with the text \"Wait for them to finish, or press Stop, then try again.\". That is only the last sentence of the cause. MO-14.13 and DI-09.11 give the full text \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\", and TC-13.11 says \"a cause that ends with\". Quote the full cause, or say that the cause ends with the sentence.",
+        "source": "PO-04",
+        "verdict": "wrong",
+        "rows": ["CO-10.17", "TC-13.11", "MO-14.13"]
+      },
+      {
+        "words": "CO-10.1 says \"each with its description\" and quotes no description. The prototype menu gives them: /model \"Switch response model for this thread\", /side \"Ask a side question in a new side chat\", /btw \"Same as /side\", /clear \"Start a fresh session; earlier messages stay visible\". No line quotes the text of /model.",
+        "source": "LP-289",
+        "verdict": "wrong",
+        "rows": ["CO-10.1"]
+      },
+      {
+        "words": "Two lines contradict on the row above the composer after a pick of /clear. CO-10.6 says that it shows \"Your next message starts a fresh session\" and \"Keep the current session\" (LP-270). TC-13.2 says that it shows \"Your next message starts a fresh session\" \"and no other text\". TC-13.2 is the wrong one.",
+        "source": "LP-270",
+        "verdict": "wrong",
+        "rows": ["CO-10.6", "TC-13.2"]
+      }
+    ]
+  },
+  {
+    "area": "composer-commands-drafts",
+    "round": 1,
+    "feature": "CO-11",
+    "read": "dca37858",
+    "listed": 23,
+    "covered": 21,
+    "items": [
+      {
+        "words": "LP-289: the arrow keys move the highlight in the Skills menu that \"$\" opens. No CO-11 line has it: CO-10.2 is the / menu, and MS-06.6 is a Skill in the / menu.",
+        "source": "LP-289",
+        "verdict": "not-covered",
+        "rows": ["CO-11.2", "CO-11.3"]
+      },
+      {
+        "words": "LP-253 gives the chip and its popover the name \"Skill {name}\" (the accessible name of the chip in the prototype and in t3code). CO-11.5 and CO-11.6 click a chip \"deploy\" and do not state the name \"Skill deploy\". A picture compare cannot show it.",
+        "source": "LP-253",
+        "verdict": "in-part",
+        "rows": ["CO-11.5", "CO-11.6"]
+      },
+      {
+        "words": "CO-11.6 says that the popover shows \"the description of the Skill\": the start gives no description and the line quotes none. Give the Skill the description \"Deploy the app\" in the start and quote it.",
+        "source": "LP-253",
+        "verdict": "wrong",
+        "rows": ["CO-11.6"]
+      }
+    ]
+  },
+  {
+    "area": "composer-commands-drafts",
+    "round": 1,
+    "feature": "CO-12",
+    "read": "da810107",
+    "listed": 20,
+    "covered": 18,
+    "items": [
+      {
+        "words": "AS-4202 says \"Images and files that a person attaches stay above the text (LP-286)\". AS-4102 says that only an attached image is a tile above the text, and that a different attached file or a dropped folder is a chip in the text with the button \"Remove {name}\". The two assumptions contradict. AS-4102 follows the later row MA-621: correct AS-4202 to say images only, and link AS-4102 to CO-12.",
+        "source": "AS-4102",
+        "verdict": "wrong",
+        "rows": ["AS-4202", "AS-4102"]
+      },
+      {
+        "words": "CO-12.10 says \"A tooltip shows.\" and gives no text, so a Scenario has no result to check and LP-233 is not stated for the Skill chip. The prototype gives a Skill chip no detail text, so the words of the tooltip are open: state them.",
+        "source": "LP-233",
+        "verdict": "wrong",
+        "rows": ["CO-12.10"]
+      }
+    ]
+  },
+  {
+    "area": "composer-commands-drafts",
+    "round": 1,
+    "feature": "CO-13",
+    "read": "25175eaf",
+    "listed": 13,
+    "covered": 10,
+    "items": [
+      {
+        "words": "AS-4202: a quote chip goes into the text at the place of the cursor. No CO-13 line has it: CO-13.2 says only that the composer shows the chip and keeps \"Next step\", which passes with the row of chips above the text that the assumption rejects.",
+        "source": "AS-4202",
+        "verdict": "not-covered",
+        "rows": ["CO-13.2", "AS-4202"]
+      },
+      {
+        "words": "AS-4202: a quote chip is one unit, and Backspace immediately after it removes it. No CO-13 line has it (CO-12.4 uses a file chip).",
+        "source": "AS-4202",
+        "verdict": "not-covered",
+        "rows": ["CO-13.9", "AS-4202"]
+      },
+      {
+        "words": "MA-434: the bubble shows the quotes also in a second client. CO-13.10 and CO-13.11 have the send and the restart only. CO-12.12 does a message of a second client with a file chip, not with a quote.",
+        "source": "MA-434",
+        "verdict": "in-part",
+        "rows": ["CO-13.10", "CO-13.11"]
+      }
+    ]
+  },
+  {
+    "area": "composer-commands-drafts",
+    "round": 1,
+    "feature": "CO-14",
+    "read": "28be004a",
+    "listed": 5,
+    "covered": 5,
+    "items": [
+      {
+        "words": "CO-14.3 says that one press of the down arrow key after two presses of the up arrow key shows \"Second\". In the prototype a recall puts the cursor at the start of the text, and the down arrow recalls only with the cursor at the end, so the first press only moves the cursor (layout-prototype-composer.tsx, useHistoryRecall). t3code puts the cursor at the end. The prototype wins (CD-06): write the line from it, or write an assumption for the place of the cursor. No line or row states the place of the cursor after a recall.",
+        "source": "LP-289",
+        "verdict": "wrong",
+        "rows": ["CO-14.3", "CO-14.2"]
+      }
+    ]
+  }
+]

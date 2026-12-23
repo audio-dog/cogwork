@@ -1,0 +1,89 @@
+[
+  {
+    "area": "harness-test-cases",
+    "round": 1,
+    "read": "27c356b5",
+    "listed": 66,
+    "covered": 55,
+    "items": [
+      {
+        "words": "AS-7708 says that HT-11-04 is about the thread of a Run and that \"A turn of a chat thread has none of the three\" (developerInstructions, the text in the first message, systemPrompt). AS-6503 (area mcp-project-skills) puts the text of AS-6502 into the first message of a native conversation of each Cursor chat thread, and again after a compaction or a rewind. The two contradict: the statement of AS-7708 can hold only for the instructions of a Workflow. A builder who follows AS-7708 removes the Cogwork text of a Cursor chat thread.",
+        "source": "AS-7708",
+        "verdict": "wrong",
+        "rows": ["AS-7708", "AS-6503", "AS-6502", "HT-1104"]
+      },
+      {
+        "words": "AS-7706 changes what HT-6-04, HT-6-05 and HT-6-07 check in a replay. It is handed to TC-06, TC-07, SA-04 and AQ-12 only. HT-604 also goes to TC-16, HT-605 to SA-06 and TC-08 (and TC-09 lists it), and HT-607 to TC-09. Without AS-7706, the builder of TC-08, TC-09, TC-16 or SA-06 writes a replay check for OS processes of commands that the fake never starts (FK-20), and the check passes with no proof. Hand AS-7706 to TC-08, TC-09, TC-16 and SA-06.",
+        "source": "AS-7706",
+        "verdict": "not-covered",
+        "rows": ["AS-7706", "HT-604", "HT-605", "HT-607"]
+      },
+      {
+        "words": "HT-6-07 asks that no process of the old daemon is alive after SIGKILL of the daemon during a turn with a background command, on each pull request. AS-7706 removes the process check from the replay, and its module test covers only SIGKILL of the Harness process (PO-41). No assumption gives a pull request test for the stop of the command processes after a kill of the daemon.",
+        "source": "HT-607",
+        "verdict": "in-part",
+        "rows": ["AS-7706", "HT-607", "PO-41"]
+      },
+      {
+        "words": "HT-6-01 says that the two turns use one address and one token of the endpoint, and it ran on Cursor. HT-8-23 (AS-7704) says that a request with the token from before the stop gets 401. The build gives Cursor no entry and no token (EN-02, PO-50). No assumption says what HT-6-01 and HT-8-23 check on Cursor, or that they do not apply there.",
+        "source": "HT-601",
+        "verdict": "not-covered",
+        "rows": ["HT-601", "AS-7704", "EN-02", "PO-50"]
+      },
+      {
+        "words": "AS-7704 form of HT-8-22: \"the daemon stops during a call, and the call ends with an error\". The same assumption says that the stop of the daemon also stops each Harness process, so it does not say which party sees the call end, or where the case reads the error. It also does not say if the limit of HT-822, less than 1 second, stays. A builder cannot write the check from these words.",
+        "source": "AS-7704",
+        "verdict": "in-part",
+        "rows": ["AS-7704", "HT-822", "PO-42"]
+      },
+      {
+        "words": "AS-7710 says that on Cursor \"the adapter itself calls the Tool endpoint\". EN-02 says that the callback sends the call to the adapter and the adapter calls the Tool host, and that the adapter needs no token (PO-50). The endpoint refuses a request with no token (HT-802). Say \"Tool host\".",
+        "source": "EN-02",
+        "verdict": "wrong",
+        "rows": ["AS-7710", "EN-02", "PO-50"]
+      },
+      {
+        "words": "AS-7701 gives the form of the title of each case of the Harness test set, and the title is the proof of the HT row and of the HC row. It is a rule for each ticket that builds a case. It has no toOthers entry and no feature lists it, so no ticket gets it: the CI job then finds no proof for a capability row, or each builder uses its own form.",
+        "source": "AS-7701",
+        "verdict": "not-covered",
+        "rows": ["AS-7701", "MA-813", "TS-10"]
+      },
+      {
+        "words": "AS-7712 says how a measurement runs (a file with the row in its title, run only by name, 5 runs, no Recording, exit 0, not in CI). It has no toOthers entry. HM-32 goes to MS-06, HM-33 to MS-04, and HM-34 is in SH-09 and DI-09. Without AS-7712, such a builder writes the measurement as a case that can fail, which TS-08 forbids, or as no file.",
+        "source": "AS-7712",
+        "verdict": "not-covered",
+        "rows": ["AS-7712", "HM-32", "HM-33", "HM-34"]
+      },
+      {
+        "words": "HM-35 (the memory of each live process and its children) is in a `rows` part with no toOthers entry, so no ticket builds the measurement. TC-01 lists PO-32, the gauge of the live processes, and makes the process of each Session. Hand HM-35 and AS-7712 to TC-01.",
+        "source": "HM-35",
+        "verdict": "not-covered",
+        "rows": ["HM-35", "PO-32", "AS-7712"]
+      },
+      {
+        "words": "MA-127 (a case that stops the daemon with SIGKILL or SIGTERM starts it as the direct child of the case runner, or it tests nothing) is handed to TC-09 only. HT-6-10 also goes to SA-01, and HT-8-22 to HT-8-24, which stop the daemon, go to MS-04. It is a rule for each case that stops the daemon. Hand MA-127 to MS-04 and SA-01.",
+        "source": "MA-127",
+        "verdict": "not-covered",
+        "rows": ["MA-127", "HT-610", "HT-822", "HT-823", "HT-824"]
+      },
+      {
+        "words": "MS-04 lists HT-1104, and AS-7708 says what HT-11-04 is (the thread of a Run) and where each adapter puts the instructions. AS-7708 is handed to AU-05 only. The builder of MS-04 has the case with a path for Codex only, and can give the instructions to a chat thread, which CD-03 forbids on Claude Code.",
+        "source": "AS-7708",
+        "verdict": "not-covered",
+        "rows": ["AS-7708", "HT-1104", "CD-03"]
+      },
+      {
+        "words": "AS-7703 removes HT-4-08 and says that PO-05 applies. It does not name PO-A6, which decides the other case: when a Harness cannot keep a request open and no turn runs, Cogwork declines it and shows a row that says so (AS-6105 proves this with a module test). The builder of AQ-01 or SA-09 gets AS-7703 and can conclude that no decline path exists.",
+        "source": "PO-A6",
+        "verdict": "in-part",
+        "rows": ["AS-7703", "HT-408", "PO-A6", "AS-6105"]
+      },
+      {
+        "words": "The prose of harness-test-cases-5.md says \"A measurement counts how often a model does a thing\". HM-35 measures the memory of each live process, and its reason says that it is a number of the Harness and not a rate of the model.",
+        "source": "HM-35",
+        "verdict": "wrong",
+        "rows": ["HM-35"]
+      }
+    ]
+  }
+]

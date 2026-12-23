@@ -1,0 +1,172 @@
+[
+  {
+    "area": "diffs-files",
+    "round": 1,
+    "feature": "DI-07a",
+    "read": "e9c3464a",
+    "listed": 61,
+    "covered": 41,
+    "items": [
+      {
+        "words": "CD-04: the choice of source or rendered view for HTML, CSV/TSV and Mermaid applies to the next file of the same kind (t3code stores each choice apart; HTML, table and Mermaid default to rendered).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: each view choice stays after a restart of the app.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: a file link with a line number opens the source at that line, also when the rendered view is the choice.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: the task check boxes are read-only for a file outside the working folder, a file that is not writable or a cut file.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: the rendered view does not show the front matter block at the start of a Markdown file (maskMarkdownFrontmatter).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: a Mermaid file with a URL, markup, node metadata or configuration shows \"This diagram contains resource URLs, markup, node metadata, or custom configuration. Show Mermaid source to inspect it safely.\" and no diagram (MermaidViewer.tsx).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: a rendered Mermaid file over 1 MB shows \"Preview limited to the first 1 MB of a {size} byte file.\" above the diagram.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: an HTML page that shows reloads when its file changes, and keeps its scroll position (BrowserDocumentFrame.tsx, FileDocument). Only the CSV table has a line for a live change.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: the line above a table is \"3 rows · 2 columns · {size}\" (\"0 bytes\" for an empty file): t3code adds the size of the file as a third part (LargeTextViewer.tsx). Lines .13 and .14 leave it out.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["DI-07a.13", "DI-07a.14"]
+      },
+      {
+        "words": "CD-04: a table with more than 1,024 columns shows \"Showing the first 1,024 columns. Source and Save retain every column.\".",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: a table that cannot show has its message: \"A line or record exceeds the 1 MB preview limit.\", \"This file contains binary data.\", \"This file is not UTF-8 text. Open it in another app to view its contents.\".",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: the picture zoom stops at 5% and 800%, and \"Zoom out\" or \"Zoom in\" is then disabled.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: a right click on a picture of the file viewer opens a media menu: \"Copy full path\", \"Copy relative path\", \"Save image\", \"Copy image\" and the other items of components/media/MediaActions.tsx.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: \"Next page\" is disabled on the last page.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: a click on \"Zoom out\" makes the PDF page smaller, and \"Zoom out\" and \"Zoom in\" are disabled at the limits. No line clicks \"Zoom out\" on a PDF.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: a click on a link to a page inside the PDF scrolls to that page.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: a damaged PDF shows \"Unable to open PDF.\" with \"Try again\".",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: a PDF with more than 2,000 pages shows \"Preview limited to 2,000 pages. Save this PDF to read it in full.\".",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "CD-04: a PDF that a person opens again shows the same page and zoom as before (PdfViewer.tsx, positions). DI-05.27 is about the lines of a text file.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-4404: a notebook (.ipynb) is a text file and shows its source; no line says so, and a builder who copies t3code builds the notebook view of DI-07b.",
+        "source": "AS-4404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "Line DI-07a.30 says \"a password field\" and does not quote its name. The field has the accessible name \"File password\" (FilePasswordPrompt.tsx).",
+        "source": "CD-04",
+        "verdict": "wrong",
+        "rows": ["DI-07a.30"]
+      },
+      {
+        "words": "Line DI-07a.8 needs a picture at a real https address. \"What a Scenario can do\" has no web server, so a Scenario has nothing to load without the network. The line needs an ability of the area verification-proof, or a different proof.",
+        "source": "MA-628",
+        "verdict": "wrong",
+        "rows": ["DI-07a.8"]
+      },
+      {
+        "words": "files of DI-07a: DelimitedTablePreview.tsx only passes to LargeTextViewer. Files with a large part of the feature are not listed: apps/web/src/components/files/largeText.worker.ts (rows, columns, limits, encodings of a table), packages/shared/src/delimitedPreview.ts (CSV and TSV parse, semicolon detection), packages/shared/src/markdownTaskEdits.ts (the write of a task check box), apps/web/src/components/media/MediaActions.tsx (the menu of a picture).",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": []
+      }
+    ]
+  },
+  {
+    "area": "diffs-files",
+    "round": 1,
+    "feature": "DI-08",
+    "read": "2b6be078",
+    "listed": 27,
+    "covered": 26,
+    "items": [
+      {
+        "words": "GC-43 \"the turn says so\" has two different texts and places. DI-01.48 (AS-4401): a notice above the files, \"Another thread worked in this folder during this turn. The diff can include its changes.\" DI-12.9 (AS-4506): a note above the diff, \"This turn can include changes of another thread in the same folder.\" A builder makes two notes or breaks one line. AS-4401 and AS-4506 answer the same question: keep one.",
+        "source": "GC-43",
+        "verdict": "wrong",
+        "rows": ["DI-01.48", "DI-12.9", "AS-4401", "AS-4506"]
+      },
+      {
+        "words": "Line DI-08.10 uses the Repository picker. No cited row has it: MA-905 decides it, and MA-905 is not in cites and not in the bears of DI-08.",
+        "source": "MA-905",
+        "verdict": "wrong",
+        "rows": ["DI-08.10", "MA-905"]
+      }
+    ]
+  }
+]

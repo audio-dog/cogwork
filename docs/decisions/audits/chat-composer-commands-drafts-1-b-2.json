@@ -1,0 +1,78 @@
+[
+  {
+    "area": "composer-commands-drafts",
+    "round": 1,
+    "feature": "CO-20",
+    "read": "057d19e8",
+    "listed": 26,
+    "covered": 16,
+    "items": [
+      {
+        "words": "After a restart only the text has a line. No line keeps the attached image, the attached file, the context chips and the quote over a restart. t3code stores them with the draft (composerImagePersistence.ts).",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["CO-20.3", "CO-20.2"]
+      },
+      {
+        "words": "\"Undo\" after a discard, when the person typed a new text in that composer, keeps the new text and shows \"Failed to restore draft\" with \"The draft has new content.\" (discardComposerDraft.ts). No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["CO-20.13", "AS-4205"]
+      },
+      {
+        "words": "AS-219 gives a row to each new thread with unsent text. No line has two drafts: a second row, the newest first (SidebarDraftBlock.tsx).",
+        "source": "AS-219",
+        "verdict": "not-covered",
+        "rows": ["CO-20.6"]
+      },
+      {
+        "words": "No line says what the row of a draft shows: the Project icon and name, and the first line of the text (SidebarDraftBlock.tsx). CO-20.9 names only the text.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["CO-20.4", "CO-20.9"]
+      },
+      {
+        "words": "A new thread with only an attachment and no text has a row that shows \"1 attachment\" or \"{n} attachments\" in t3code. No line has it, and AS-219 says \"with text\", which a builder reads as no row.",
+        "source": "AS-219",
+        "verdict": "not-covered",
+        "rows": ["CO-20.7", "AS-219"]
+      },
+      {
+        "words": "A right-click on the row of a draft opens a menu with \"Copy\" and its items \"Path\" and \"Branch\" (threadActionMenu.logic.ts). No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["CO-20.8"]
+      },
+      {
+        "words": "The menu of the draft row has \"Project settings\" for a draft of a Project. No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["CO-20.8"]
+      },
+      {
+        "words": "The menu of the draft row has \"Discard draft\". No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["CO-20.8"]
+      },
+      {
+        "words": "With a Project scope in the sidebar, only the draft rows of that Project show (useSidebarDrafts). No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["CO-20.4"]
+      },
+      {
+        "words": "While the person searches in the sidebar, no draft row shows (Sidebar.tsx, listedDraftIds). No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["CO-20.4"]
+      },
+      {
+        "words": "The files of CO-20 do not hold apps/web/src/components/Sidebar.tsx (the menu of a draft row, drafts during a search) or apps/web/src/components/threadActionMenu.logic.ts (the items of that menu).",
+        "source": "CO-20",
+        "verdict": "wrong",
+        "rows": ["CO-20"]
+      }
+    ]
+  }
+]

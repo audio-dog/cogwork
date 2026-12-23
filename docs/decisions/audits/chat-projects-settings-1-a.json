@@ -1,0 +1,160 @@
+[
+  {
+    "area": "projects-settings",
+    "round": 1,
+    "feature": "PJ-10",
+    "read": "e3416266",
+    "listed": 122,
+    "covered": 109,
+    "items": [
+      {
+        "words": "SP-PR-223: \"Open\" of \"Project file\" or \"Project settings\" shows an error when the open fails. No line has the failure for these two rows. ST-32.9 has only the row \"Settings file\", with the toast \"Unable to open settings file\".",
+        "source": "SP-PR-223",
+        "verdict": "not-covered",
+        "rows": ["PJ-10.79", "PJ-10.80"]
+      },
+      {
+        "words": "SP-PR-186: after \"Open\" the page shows \"Opened .cogwork/settings.jsonc\" or \"Opened projects/{ProjectId}/settings.jsonc\" for 4 seconds. PJ-10.79 and PJ-10.80 cite the row and say nothing on the notice. SP-FR-65 and ST-32.4 say that the build shows no notice. State it: after the click, no text \"Opened ...\" shows.",
+        "source": "SP-PR-186",
+        "verdict": "not-covered",
+        "rows": ["PJ-10.79", "PJ-10.80"]
+      },
+      {
+        "words": "SP-PR-185, SP-PR-188: the two \"Open\" buttons have the accessible names \"Open .cogwork/settings.jsonc\" and \"Open projects/{ProjectId}/settings.jsonc\". No line states them, and a picture does not show them.",
+        "source": "SP-PR-185",
+        "verdict": "in-part",
+        "rows": ["PJ-10.78", "PJ-10.79", "PJ-10.80"]
+      },
+      {
+        "words": "SP-FR-116: when a Project is selected, its Settings file does not parse and the row is machine-only (for example \"Fallback model\"), the tooltip is \"Saved on this machine. Select All projects to change it.\" and not the parse text. No line has the two causes together.",
+        "source": "SP-FR-116",
+        "verdict": "not-covered",
+        "rows": ["PJ-10.43", "PJ-10.47"]
+      },
+      {
+        "words": "SP-PR-280: with a Project that has no Repository, or a folder inside a Repository, the option \"New worktree\" of \"Workspace\" is disabled with its reason (AS-3808) also on the page Threads with that Project selected. It is the same setting (SP-TH-23). PJ-10.70 and PJ-10.71 have only the page Projects.",
+        "source": "SP-PR-280",
+        "verdict": "in-part",
+        "rows": ["PJ-10.70", "PJ-10.71"]
+      },
+      {
+        "words": "SP-SC-2: with a Project selected on \"Source control & issues\", the sections \"Version Control\" and \"Source control providers\" show the same content and stay active. No line has it. IS-04.48 has only \"Issue trackers\".",
+        "source": "SP-SC-2",
+        "verdict": "in-part",
+        "rows": ["PJ-10.41"]
+      },
+      {
+        "words": "SP-PR-250: with a Settings file of the Project that does not parse, the effort button of the row \"Model\" on the page Projects is read-only too, and the row \"Workspace\" has no reset button. PJ-10.72 names only the model button and the select; MO-01.55 has the reset of \"Model\" only.",
+        "source": "SP-PR-250",
+        "verdict": "in-part",
+        "rows": ["PJ-10.72"]
+      },
+      {
+        "words": "SP-FR-257: each option of the Project picker shows the icon of the Project. PJ-10.3 and PJ-10.4 check only the icon on the closed button.",
+        "source": "SP-FR-257",
+        "verdict": "not-covered",
+        "rows": ["PJ-10.3"]
+      },
+      {
+        "words": "SP-FR-257, LP-25: the pin button of the picker is as in the Projects menu, with the accessible name \"Pin {project}\" or \"Unpin {project}\". PJ-10.11 names no button, and no line of the picker unpins.",
+        "source": "LP-25",
+        "verdict": "in-part",
+        "rows": ["PJ-10.11"]
+      },
+      {
+        "words": "SP-FR-264: a Settings file that a person deletes or makes while the page is open changes the rows and the banner at once. PJ-10.61 has only a change of a key in a file.",
+        "source": "SP-FR-264",
+        "verdict": "in-part",
+        "rows": ["PJ-10.56", "PJ-10.61"]
+      },
+      {
+        "words": "SP-FR-263: a reset by the Tool `settings`, and a set for the machine by the Tool, show at once in the open page. PJ-10.57 has only a set for a Project.",
+        "source": "SP-FR-263",
+        "verdict": "in-part",
+        "rows": ["PJ-10.57"]
+      },
+      {
+        "words": "SP-FR-71: a click outside closes the menu of the Project picker. PJ-10.9 has only Escape, and a picture does not show the behaviour.",
+        "source": "SP-FR-71",
+        "verdict": "not-covered",
+        "rows": ["PJ-10.9"]
+      },
+      {
+        "words": "PJ-10.38 says that a write keeps the comment of the file. Its cites SP-FR-197 and SP-FR-202 say nothing on comments. The rows are SP-FR-206 and SET-14, which are not in the bears of PJ-10. Add them to bears and cites.",
+        "source": "SP-FR-206",
+        "verdict": "wrong",
+        "rows": ["PJ-10.38", "SP-FR-206", "SET-14"]
+      },
+      {
+        "words": "PJ-10.52 quotes the banner title \"3 problems\". No cited row has it. The row is SP-FR-144, which is not in the bears of PJ-10. Add it to bears and cites.",
+        "source": "SP-FR-144",
+        "verdict": "wrong",
+        "rows": ["PJ-10.52", "SP-FR-144"]
+      },
+      {
+        "words": "PJ-10.34 has no act and no selected Project: it says only that \"docs-site\" has its own value and then names the button. With \"All projects\" the row can have no reset button. Start the line with: A person selects \"docs-site\" on the page Threads.",
+        "source": "SP-FR-109",
+        "verdict": "wrong",
+        "rows": ["PJ-10.34"]
+      },
+      {
+        "words": "PJ-10.73 quotes \"Import projects and their threads\". No cited row has these words (SP-PR-1 names SP-PR-3 only by ID). Add SP-PR-3 to bears and cites.",
+        "source": "SP-PR-3",
+        "verdict": "wrong",
+        "rows": ["PJ-10.73", "SP-PR-3"]
+      },
+      {
+        "words": "files: apps/web/src/components/settings/useScopedSettings.ts holds the read, the write and the reset of the selected level (useUpdateScopedSettings, useClearScopedSettings) and is not listed. apps/web/src/components/settings/ProjectsSettings.tsx holds the state \"All projects\" of the page Projects (PJ-10.73) and is not listed.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": []
+      }
+    ]
+  },
+  {
+    "area": "projects-settings",
+    "round": 1,
+    "feature": "PJ-11",
+    "read": "fa8a63a9",
+    "listed": 37,
+    "covered": 34,
+    "items": [
+      {
+        "words": "SP-HA-324: a thread that has a model of an account that is now off for its Project shows the state of SP-MP-32; in a different Project it does not. No line of PJ-11 or of a different feature opens such a thread: not the model button, not what a send does (t3code starts no new turn on a disabled provider, and a turn that runs finishes: docs/user/project-settings.md).",
+        "source": "SP-HA-324",
+        "verdict": "not-covered",
+        "rows": ["PJ-11.6", "PJ-11.9"]
+      },
+      {
+        "words": "PJ-11.6 says only \"The person cannot select a model of Codex\". AS-3902 gives the state: the rail has no button \"Codex\", and the search does not find its models. A builder can show disabled models and pass. AS-3902 is not in the bears of PJ-11. State the rail and cite AS-3902.",
+        "source": "AS-3902",
+        "verdict": "wrong",
+        "rows": ["PJ-11.6", "AS-3902"]
+      },
+      {
+        "words": "SP-HA-324: the model of a Project shows the state too. With Codex off for \"docs-site\" only, the row \"Model\" of the page Projects, and the row \"Text generation model\" of the page Threads, show \"Codex is turned off.\". PJ-11.9 has only \"Model\" on the page Threads.",
+        "source": "SP-HA-324",
+        "verdict": "in-part",
+        "rows": ["PJ-11.9"]
+      },
+      {
+        "words": "PJ-11.16 quotes \"This file cannot hold this setting. The key is ignored.\" No cited row has these words. The row is SP-FR-134, which is not in the bears of PJ-11.",
+        "source": "SP-FR-134",
+        "verdict": "wrong",
+        "rows": ["PJ-11.16", "SP-FR-134"]
+      },
+      {
+        "words": "PJ-11.17 quotes \"\"no\" is not valid. Expected true or false. The value is ignored.\" and the form \"<path> <message>\". No cited row has them. The rows are SP-FR-132 and SP-FR-146, which are not in the bears of PJ-11.",
+        "source": "SP-FR-132",
+        "verdict": "wrong",
+        "rows": ["PJ-11.17", "SP-FR-132", "SP-FR-146"]
+      },
+      {
+        "words": "PJ-11.18 quotes \"Unknown key. Cogwork has no setting with this key. The key is ignored.\" SP-HA-323 gives only \"Unknown key\". The message is in SP-FR-133, which is not cited and not in the bears of PJ-11.",
+        "source": "SP-FR-133",
+        "verdict": "wrong",
+        "rows": ["PJ-11.18", "SP-FR-133"]
+      }
+    ]
+  }
+]

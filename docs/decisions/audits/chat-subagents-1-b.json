@@ -1,0 +1,132 @@
+[
+  {
+    "area": "subagents",
+    "round": 1,
+    "feature": "SA-06",
+    "read": "e4ff15d1",
+    "listed": 30,
+    "covered": 27,
+    "items": [
+      {
+        "words": "SA-06.9 says the line \"Running · npm run dev\" has no \"Details\" whenever it is not cut off. LP-273 has no such condition. t3code (BackgroundWorkDetails.tsx, repeatsLine) hides \"Details\" only while the dialog would repeat the line; once the running command has printed output, \"Details\" shows. A dev server prints output, so the line is false for its own example. Add the condition \"the command printed nothing\" or drop the claim.",
+        "source": "LP-273",
+        "verdict": "wrong",
+        "rows": ["SA-06.9", "LP-273"]
+      },
+      {
+        "words": "SA-06.22 says \"a note about the lost command\" and does not quote it. TC-09.19 and TC-09.20 quote \"Note: ... and this background work was cancelled before it finished.\" with a cause: \"the agent runtime process exited\" or \"the Cogwork server restarted\". SA-06.22 follows the restart of SA-06.21. t3code (RestartBackgroundNote.ts) also lists \"- command: npm run dev\". Quote the words.",
+        "source": "PO-41",
+        "verdict": "wrong",
+        "rows": ["SA-06.22", "TC-09.19", "TC-09.20"]
+      },
+      {
+        "words": "For Codex and Cursor, Cogwork sends the report of background work as a message (HI-63). AS-5706 says such a message shows \"Sent by Cogwork\" above its bubble. AS-5706 is not in the bears of SA-06, and no line shows the report message of a wake turn (TL-9.16 has only the continuation message). SA-06.16 and SA-06.17 show only \"the reply\". The same holds for the wake turn of a marked thread in SA-06b.",
+        "source": "AS-5706",
+        "verdict": "not-covered",
+        "rows": ["SA-06.16", "SA-06.17", "AS-5706", "SA-06b.7"]
+      },
+      {
+        "words": "The prose of the part \"Background work\" says the line shows \"what continues when no turn runs\". SA-06.11 shows the line while a new turn runs (with \"Stop\" disabled). The prose states a behaviour, and the statement is not complete.",
+        "source": "SA-06",
+        "verdict": "wrong",
+        "rows": ["SA-06.11"]
+      }
+    ]
+  },
+  {
+    "area": "subagents",
+    "round": 1,
+    "feature": "SA-06b",
+    "read": "f8738658",
+    "listed": 15,
+    "covered": 13,
+    "items": [
+      {
+        "words": "SA-06b.5 and SA-06b.6 show \"Waiting · {thread title}\" in the line at the end of the timeline for a marked thread or fork. No cited row (TO-A5, AS-5302, AS-5305) says that a thread is an item of that line or gives its words; LP-273 speaks of commands and Subagents only, and t3code cannot mark a thread. It needs an assumption: the item, its label, its count word in \"Waiting on ...\", its entry in the dialog, and what \"Stop\" does to it.",
+        "source": "TO-A5",
+        "verdict": "wrong",
+        "rows": ["SA-06b.5", "SA-06b.6"]
+      },
+      {
+        "words": "TO-60: the end of a child or waited thread starts a wake turn \"with the result\". SA-06b.7 shows only that a new turn starts; no line says that the fake Harness gets the result of \"Fix the login\" (SA-02.8 has it for a Subagent only). A builder can wake with no result and pass.",
+        "source": "TO-60",
+        "verdict": "in-part",
+        "rows": ["SA-06b.7"]
+      },
+      {
+        "words": "MA-Q3 (and EN-18): on Claude Code in plan mode the adapter accepts the call of a Cogwork Tool at once, and the person sees no card; MA-Q3 names \"mark\". No line of SA-06b calls \"mark\" in plan mode. Also TL-10.6 (approval request shows for tell-person in plan mode) contradicts PL-01.8 and MS-04.24 (no approval request), so a builder cannot take the rule from the neighbours.",
+        "source": "MA-Q3",
+        "verdict": "not-covered",
+        "rows": ["MA-Q3", "EN-18", "TL-10.6", "MS-04.24", "PL-01.8"]
+      }
+    ]
+  },
+  {
+    "area": "subagents",
+    "round": 1,
+    "feature": "SA-08",
+    "read": "c9801efb",
+    "listed": 21,
+    "covered": 19,
+    "items": [
+      {
+        "words": "SA-08.6 says the row shows \"Stopped\" after the Stop. No cited row (LP-151, SL-40) has this label, and the t3code panel row (ThreadSubagentsPanel.tsx, SubagentRowTrailing) shows no status text for an ended, not failed Subagent with an elapsed time: only the icon, the time and the tooltip. SA-08.3 follows that form for \"completed\". Decide by assumption (AS-5308) or change the result. SA-04.3 and SA-04.11 assert the same \"Stopped\" text in this tab.",
+        "source": "LP-151",
+        "verdict": "wrong",
+        "rows": ["SA-08.6", "SA-04.3", "SA-04.11", "AS-5308"]
+      },
+      {
+        "words": "SA-08.2 says each row shows \"its status\" and quotes no status word. No line of the tab quotes \"Running\" (t3code: \"Running\", \"Waiting\", \"Failed\", then only the time for an ended one).",
+        "source": "AS-5308",
+        "verdict": "wrong",
+        "rows": ["SA-08.2"]
+      },
+      {
+        "words": "SP-DI-10 and SP-DI-11: the panel opens for active Subagents only. No line (SA-08, TH-25, DI-03) has a Subagent that ended before the turn ends, where the panel does not open for it. t3code (useProactivePanels.ts) also opens the panel for settled Subagents, so a builder who copies t3code breaks the row and passes.",
+        "source": "SP-DI-11",
+        "verdict": "not-covered",
+        "rows": ["SA-08.11", "SP-DI-10", "SP-DI-11"]
+      },
+      {
+        "words": "files of SA-08 lack apps/web/src/components/ChatView.logic.ts (shouldOpenProactiveSubagents, resolveProactiveSubagentsOfferRevision) and apps/web/src/rightPanelStore.ts (openProactive for \"subagents\"), which hold a large part of the automatic opening.",
+        "source": "SA-08",
+        "verdict": "wrong",
+        "rows": ["SA-08"]
+      }
+    ]
+  },
+  {
+    "area": "subagents",
+    "round": 1,
+    "feature": "SA-09",
+    "read": "25546cd6",
+    "listed": 17,
+    "covered": 14,
+    "items": [
+      {
+        "words": "AM-10 and SL-21: with the mark \"needs the person\" during a Run, the Run waits and does not end. TH-23.64 shows only the row label; no line shows that the Run stays open (for example after the clock moves past the turn end). The twin lines exist for a question (AQ-04.48) and for push hooks (AQ-07.20), not for the mark.",
+        "source": "AM-10",
+        "verdict": "not-covered",
+        "rows": ["AM-10", "SL-21", "TH-23.64"]
+      },
+      {
+        "words": "AS-5310: the thread with a needs-person mark is in \"Needs you\" \"and the count has it\". SA-09.4 checks only the list, not the count on the filter \"Needs you\".",
+        "source": "AS-5310",
+        "verdict": "not-covered",
+        "rows": ["SA-09.4", "AS-5310"]
+      },
+      {
+        "words": "No line says what the line at the end of the timeline and the dialog \"Background work\" show for an item with the mark needs-person (\"Waiting · gh auth login\" and \"Stop\", as LP-273 and t3code give for an awaited item). LP-273 is not in the bears of SA-09. A sign-in link lives in this dialog or in the reply, so the builder needs it.",
+        "source": "LP-273",
+        "verdict": "not-covered",
+        "rows": ["SA-09.1", "LP-273"]
+      },
+      {
+        "words": "files of SA-09 lack packages/client-runtime/src/state/models.ts, where t3code turns the mark needsUserAction into \"input needed\" for a thread (lines 355 to 412).",
+        "source": "SA-09",
+        "verdict": "wrong",
+        "rows": ["SA-09"]
+      }
+    ]
+  }
+]

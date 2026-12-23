@@ -1,0 +1,200 @@
+[
+  {
+    "area": "usage",
+    "round": 1,
+    "feature": "US-01",
+    "read": "3f1979f9",
+    "listed": 44,
+    "covered": 37,
+    "items": [
+      {
+        "words": "AS-6802 gives the price order: custom price, then price list, then the cost of the Harness. t3code does a different order: custom price, then the cost that the Harness reports, then the price list; the list only splits the reported cost by type (priceUsageWithCacheSavings, apps/server/src/usage/usagePricing.ts). No row gives an order, so CD-07 decides it. Correct AS-6802. No line says which cost shows when the Harness gives a cost and the price list has a different one.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["AS-6802", "US-01.37", "US-01.38", "US-01.51", "US-01.57"]
+      },
+      {
+        "words": "US-01.5 selects \"Open usage\" in the command palette. AS-3201 and SP-KB-232: an App command shows in the palette with its label of the list, also when t3code has a different title. The row is \"Usage: Toggle\" (KB-77); the title \"Open usage\" only finds it by search. ST-04.23 shows \"Usage: Cost\" in the same way. US-01.5 cites no row, and AS-3201 and SP-KB-232 are not in bears.",
+        "source": "AS-3201",
+        "verdict": "wrong",
+        "rows": ["US-01.5", "KB-77", "SP-KB-232", "ST-04.23"]
+      },
+      {
+        "words": "US-01.54, US-01.55, US-01.59 show \"Unpriced\" for a model with no price in the list and no custom price. The condition that the Harness also gave no cost is missing. With a reported cost (Claude Code gives one) the model shows that cost, is not \"Unpriced\", and does not count as an unpriced record (t3code usagePricing.ts; AS-6802 also falls back to the Harness cost).",
+        "source": "AS-6802",
+        "verdict": "wrong",
+        "rows": ["US-01.54", "US-01.55", "US-01.59"]
+      },
+      {
+        "words": "US-01.54 does not say the view. \"Nothing in the column Share\" is true only in the view \"Cost\"; in the view \"Tokens\" an unpriced model has a token share (modelShare, apps/web/src/components/usage/usageBreakdown.ts).",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["US-01.54"]
+      },
+      {
+        "words": "US-01.52 says the day table has \"one column for each Harness\". t3code gives a column only to a Harness with usage in the window (activeProviders, apps/web/src/components/usage/UsagePage.tsx). With one Harness, the table has one Harness column.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["US-01.52"]
+      },
+      {
+        "words": "Lines US-01.49, US-01.54, US-01.55 and each line that needs a price of the list start from a price list that a Scenario cannot give. t3code fetches the list over the network, the proxy of the instance refuses a host with no fake (FG-02), and no row or ability of the run gives a fake price list. An ability or an assumption for verification-proof is missing.",
+        "source": "FG-02",
+        "verdict": "wrong",
+        "rows": ["US-01.49", "US-01.54", "US-01.55", "US-03.26"]
+      },
+      {
+        "words": "US-01.43 expects the header to show \"Nov 17 to Dec 16\" in a window of 1600 pixels. In t3code the label shows only when the header container is 80rem or more (@7xl), and the modal is at most 80rem with a border, so the header is narrower and the label stays hidden (read in source, not run; UsagePage.tsx line 425, AppRouteModal.tsx line 155). Verify, or add an assumption that the label shows.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["US-01.43"]
+      },
+      {
+        "words": "US-01.45 starts from a custom price with input and cache read only. A custom price needs input and output (US-03.10), so this start does not exist. Give an output price.",
+        "source": "CD-04",
+        "verdict": "wrong",
+        "rows": ["US-01.45"]
+      },
+      {
+        "words": "LP-9: each footer button has a tooltip with its name. US-01.1 does not state the tooltip \"Usage\"; a picture compare does not prove it.",
+        "source": "LP-9",
+        "verdict": "in-part",
+        "rows": ["US-01.1", "LP-9"]
+      },
+      {
+        "words": "Each of the four choices of \"Usage period\" has a tooltip with its key, for example \"7 days (key)\" (shortcutTitle, UsagePage.tsx line 443). US-01.21 has only the tooltip of \"Cost\".",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-01.21", "KB-81", "KB-82", "KB-83", "KB-84"]
+      },
+      {
+        "words": "\"Past 24h\": no line has the content of the hourly views. The chart tooltip labels an hour \"{hour} today\" or \"{hour} yesterday\", and the choice \"Hour\" gives a table with the column \"Hour\", newest first. US-01.41 and US-01.53 have only the heading and the two choices.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-01.41", "US-01.53"]
+      },
+      {
+        "words": "The order of the model table has no line: in the view \"Cost\" the model with the highest cost is first, in the view \"Tokens\" the model with the most tokens is first (sortModelsByTokens), and \"#\" is the rank.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-01.51"]
+      },
+      {
+        "words": "\"Cost by type\" also has the parts \"Cache read\", \"Cache write\" and \"Other\" (cost that the Harness reports with no split, from 0.005 USD). US-01.47 has only \"Input\" and \"Output\".",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["US-01.47"]
+      },
+      {
+        "words": "Model dialog states are missing: \"Cost by speed\" with \"Premium\" for a model that ran fast; for an unpriced model the description is only the Harness name (no \"of cost\") and the chart shows tokens also in the view \"Cost\" (UsageModelDialog.tsx lines 89-141).",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["US-01.58", "US-01.59"]
+      }
+    ]
+  },
+  {
+    "area": "usage",
+    "round": 1,
+    "feature": "US-02",
+    "read": "0517f1b0",
+    "listed": 33,
+    "covered": 24,
+    "items": [
+      {
+        "words": "US-02.3, US-02.4, US-02.5 put the long descriptions of the Settings row into the question \"Show agent usage?\". The question of t3code shows short texts (usageAccessReadsLabel, packages/client-runtime/src/state/usageAccess.ts, used by UsageAccessDialog.tsx line 176): \"Session history\" (Codex), \"Session history and sign-in\" (Claude), \"Account usage from Cursor\" (Cursor). SP-HA-88 to SP-HA-90 are words of the Settings row only, so CD-08 gives the t3code texts.",
+        "source": "CD-08",
+        "verdict": "wrong",
+        "rows": ["US-02.3", "US-02.4", "US-02.5", "SP-HA-88", "SP-HA-89", "SP-HA-90"]
+      },
+      {
+        "words": "While an account has no answer, the question takes the place of each view: \"Cost\", \"Tokens\" and also \"Limits\" (UsagePage.tsx line 545). US-02.1 only says that the page shows the heading; no line says that a click on \"Cost\" still shows the question.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-02.1", "SP-HA-302"]
+      },
+      {
+        "words": "An account that is off gets no row in the question and no answer is saved for it (usageAccess.ts unansweredUsageAccessRequests; UsageService.accessRequests). No line has the state.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-02.2", "US-02.12"]
+      },
+      {
+        "words": "AS-6803 and SP-HA-250: with \"Usage access\" off, or with no answer, Cogwork makes no limit read. US-02.23 only says that the view shows no limit, which also passes when Cogwork still reads and hides the result. Check what the fake Harness got (no limit read), and have the case with no answer.",
+        "source": "AS-6803",
+        "verdict": "in-part",
+        "rows": ["US-02.23", "SP-HA-250", "AS-6803"]
+      },
+      {
+        "words": "AS-6803: the check of the sign-in still runs with \"Usage access\" off. No line shows that an account with the switch off still shows its signed-in or signed-out state.",
+        "source": "AS-6803",
+        "verdict": "not-covered",
+        "rows": ["AS-6803"]
+      },
+      {
+        "words": "AS-6803: after a limit stop the fallback model applies until the reset time also with \"Usage access\" off, and before the first stop it does not know that the account is at its limit. US-08.19 has only the banner. No line of this feature has the fallback; give it to TC-14 or PJ-17 if no line there has it.",
+        "source": "AS-6803",
+        "verdict": "in-part",
+        "rows": ["AS-6803", "US-08.19"]
+      }
+    ]
+  },
+  {
+    "area": "usage",
+    "round": 1,
+    "feature": "US-03",
+    "read": "c0203d8d",
+    "listed": 22,
+    "covered": 15,
+    "items": [
+      {
+        "words": "AS-6802 (in bears) puts the price list above the cost of the Harness; t3code puts the reported cost above the list, and a custom price above both. No line of this feature shows that a custom price replaces a cost that the Harness reports, which is the usual case on Claude Code: US-03.6 does not say that the turn has a Harness cost.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["AS-6802", "US-03.6"]
+      },
+      {
+        "words": "US-03.26 shows \"Unpriced\" after a reset for a model with no price in the list. The condition that the Harness gave no cost for the turn is missing; with a reported cost the row shows that cost.",
+        "source": "AS-6802",
+        "verdict": "wrong",
+        "rows": ["US-03.26", "US-03.29", "US-03.30"]
+      },
+      {
+        "words": "The fields \"Model ID\" and \"Map to\" offer suggestions: the models of the usage, without the models that already have a custom row (for \"Map to\", without mapped models). No line has them (UsagePriceOverrides.tsx datalists).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-03.4", "US-03.5"]
+      },
+      {
+        "words": "A close of the dialog \"Custom model prices\" (Escape or its close button) with changes that are not saved drops them; the page Usage stays open and the dialog shows the saved prices the next time. No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-03.28"]
+      },
+      {
+        "words": "A price field accepts a decimal comma: \"2,5\" saves as 2.5 (usagePriceForm.ts, isUsagePriceEdit and parseUsagePriceForm). No line has it.",
+        "source": "CD-07",
+        "verdict": "not-covered",
+        "rows": ["US-03.12"]
+      },
+      {
+        "words": "A saved row shows placeholders: \"None\" in an empty \"Map to\", \"Input rate\" in an empty cache field of a custom price, \"Automatic\" in a price field of a row with a mapping only that is cleared (usagePriceTable.ts usagePriceCell, usageAliasCell). US-03.5 has only the new row.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-03.5", "US-03.21"]
+      },
+      {
+        "words": "A new row with only a model ID shows no error, and \"Save changes\" is disabled until a price or a mapping is typed (awaitingPrice, UsagePriceOverrides.tsx line 174). This is the state after \"Set price\". No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["US-03.30"]
+      },
+      {
+        "words": "Accessible names of the inputs are not stated: \"Map {model} to model\" and \"{field} price for {model}\", with \"new model\" for an empty new row. Only \"New model ID\" and the three buttons have their names.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["US-03.4", "US-03.5"]
+      }
+    ]
+  }
+]

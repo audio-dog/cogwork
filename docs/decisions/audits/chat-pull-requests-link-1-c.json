@@ -1,0 +1,88 @@
+[
+  {
+    "area": "pull-requests-link",
+    "round": 1,
+    "feature": "SC-10",
+    "read": "c05dc653",
+    "listed": 28,
+    "covered": 27,
+    "items": [
+      {
+        "words": "No line has the watch on a settled or archived thread. t3code shows no \"Watch for changes\" there and refuses the watch of the agent (`threadPullRequestCompatibility.ts` `canStartThreadPullRequestWatch`, `Orchestrator.ts` \"is settled or archived and cannot watch pull requests\"). GC-73 gives only the stop at a settle or an archive. SC-10.26 and SC-10.27 have the Subagent and the merged pull request only. Add a line for the menu of a settled thread and one for the Tool call.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["SC-10.26", "SC-10.27"]
+      },
+      {
+        "words": "SC-10.12 says that passed required checks wake the agent, with the timeline row \"#12: checks passed\". The cited row GC-73 and `does` of SC-10 give no such wake (failed check, new review, conflict, merge or close). The behaviour is that of t3code (`pullRequestWatch.ts`). Keep it only with a row or an assumption that holds it, and cite it.",
+        "source": "GC-73",
+        "verdict": "wrong",
+        "rows": ["SC-10.12"]
+      },
+      {
+        "words": "SC-10.15 says that a removal from the merge queue wakes the agent, with \"#12: removed from merge queue\". No cited row holds this cause. The behaviour is that of t3code (`pullRequestWatch.ts`). Keep it only with a row or an assumption that holds it, and cite it.",
+        "source": "GC-73",
+        "verdict": "wrong",
+        "rows": ["SC-10.15"]
+      }
+    ]
+  },
+  {
+    "area": "pull-requests-link",
+    "round": 1,
+    "feature": "SC-11a",
+    "read": "e4bff0b4",
+    "listed": 36,
+    "covered": 32,
+    "items": [
+      {
+        "words": "No line has the main act \"the agent reads a pull request\". SC-11a.2 is a person in the terminal, and SC-11a.10 reads a stack only. Add a line: the agent reads pull request #12 with `gh`, and the fake GitHub got the read or the fake Harness got its title.",
+        "source": "SC-11a",
+        "verdict": "not-covered",
+        "rows": ["SC-11a.2", "SC-11a.10"]
+      },
+      {
+        "words": "No line has \"reads CI logs\", which is in the words and `does` of the feature. NW-52 gives only the run of a job again (`gh run rerun`).",
+        "source": "SC-11a",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "MA-1024 is not in `bears`: when a Harness ends a call, a later call with the same id runs the Tool again, so `publish-pull-request` and `restack-pull-request` make each step complete or safe to do again. SC-11a specifies both Tools with lines. Only MS-04, SA-02, AU-05 and AU-14 list the row.",
+        "source": "MA-1024",
+        "verdict": "not-covered",
+        "rows": ["SC-11a.3", "SC-11a.8"]
+      },
+      {
+        "words": "AS-6504 is not in `bears`: `stack-state` only reads; `publish-pull-request` and `restack-pull-request` can destroy and reach an outside system. On Codex these values decide if a call asks the person. It is handed to MS-04, MS-10a and MO-05 only.",
+        "source": "AS-6504",
+        "verdict": "not-covered",
+        "rows": ["SC-11a.3", "SC-11a.8", "SC-11a.10"]
+      },
+      {
+        "words": "AS-7024 is not in `bears` and contradicts the area: it says that no feature of the inventory has the three stack Tools and that AU-05 builds them, but SC-11a has SC-11a.3 to SC-11a.10 for them. It holds the input of `stack-state` (none) and of `restack-pull-request` (`pullRequest`, `base`, `reason`), which SC-11a.8 and SC-11a.10 use with no citation. Link it to SC-11a, and correct its sentence on who builds the Tools.",
+        "source": "AS-7024",
+        "verdict": "wrong",
+        "rows": ["SC-11a.8", "SC-11a.10"]
+      },
+      {
+        "words": "SC-11a.1 cites TO-01 and NW-52, and neither states a comment with `gh` (TO-02 does). Its result, the command in the activity log, shows only the replayed Tool call: it passes when the comment does not reach GitHub and when `gh` has no sign-in (SP-17). The result has to be the comment on the fake GitHub, with `gh` on the PATH of the instance (MA-807).",
+        "source": "TO-02",
+        "verdict": "wrong",
+        "rows": ["SC-11a.1"]
+      },
+      {
+        "words": "SC-11a.2 is a person who runs `gh pr view 12` in the terminal of a thread. SC-11a is what the agent does with the sign-in of the person, and MA-807 is about the `gh` of the agent. The line passes with an agent that cannot use `gh`, and no cited row states a behaviour of the terminal.",
+        "source": "MA-807",
+        "verdict": "wrong",
+        "rows": ["SC-11a.2"]
+      },
+      {
+        "words": "`files` of SC-11a does not list `apps/server/src/git/GitManager.ts` (`createPullRequest`, the push and the push hooks question, which `pull_request_create` in `handlers.ts` calls) or `apps/server/src/pullRequest/PullRequestService.ts` (the reads, the writes and the CI logs behind the handlers).",
+        "source": "SC-11a",
+        "verdict": "wrong",
+        "rows": []
+      }
+    ]
+  }
+]

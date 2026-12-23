@@ -1,0 +1,102 @@
+[
+  {
+    "area": "app-control",
+    "round": 1,
+    "feature": "AU-22",
+    "read": "fb800b06",
+    "listed": 54,
+    "covered": 43,
+    "items": [
+      {
+        "words": "SS-02: \"When a thread that is not deleted shows the conversation of a removed thread through a chain of forks, Cogwork hides the removed thread and keeps its log and its attachments.\" AS-7316 says that the row of the removed thread stays in the list in the two cases, and that \"Hides\" is the rule of SS-03 only. But SS-02 itself has the sentence. AU-22.22 keeps the thread of the Run open and shows the line of the removal in it. Correct AS-7316 and AU-22.22: with a fork that shows the conversation, the removed thread is not in the list and the fork shows the conversation. If the row is wrong, the maintainer decides.",
+        "source": "SS-02",
+        "verdict": "wrong",
+        "rows": ["AU-22.22", "AS-7316"]
+      },
+      {
+        "words": "AU-22.4 says that an empty field \"Keep conversations of Runs in days\" shows 1 after the focus moves out. AS-3211 gives the rule for each number field of Settings: an empty field shows the stored number again and Cogwork writes nothing. ST-01.120 states that rule. AS-3211 is not in the bears of AU-22. With AU-22.4, an emptied field sets 1 day, and Cogwork then removes conversations after 1 day. The line states the stored number (30) and no write. AS-7315 also points at SP-FR-102, which gives the minimum; it names AS-3211 for the empty field.",
+        "source": "AS-3211",
+        "verdict": "wrong",
+        "rows": ["AU-22.4", "AS-7315"]
+      },
+      {
+        "words": "AU-22.18 says that the Usage page \"shows the same tokens for the Run\". No row gives the Usage page a number for one Run. The line gives no view, no period and no number, and a person cannot do the act \"Cogwork removes the conversation\". Write it as US-01.30: one Run with 400,000 tokens, no other turn, the clock moves 31 days, the view \"Tokens\" with the period \"90 days\" shows \"400K\". US-01.30 is this same case, so the line can cite it or go.",
+        "source": "SS-33",
+        "verdict": "wrong",
+        "rows": ["AU-22.18"]
+      },
+      {
+        "words": "AU-22.19 and AU-22.23 start from \"The conversation of a Run has an image\" and do not say how the image gets there. A message of a person keeps the conversation (AU-22.12), and no row puts an image into the Work context. State a start that keeps the Run thread removable, for example an image that the agent of a chat thread sent with `thread-send` (AS-7305), or an image that the agent of the Run read, if the build stores it as an attachment.",
+        "source": "SS-22",
+        "verdict": "wrong",
+        "rows": ["AU-22.19", "AU-22.23"]
+      },
+      {
+        "words": "AU-22.23 has two behaviours: the file stays while a fork shows the image, and the delete of the fork removes the file. Make two lines.",
+        "source": "SS-02",
+        "verdict": "wrong",
+        "rows": ["AU-22.23"]
+      },
+      {
+        "words": "AU-22.24 has two checks at two times: on day 35 the messages of the two Runs show, and on day 51 none shows. Make two lines. The second line quotes the line of the removal, not \"it shows none\".",
+        "source": "AS-7316",
+        "verdict": "wrong",
+        "rows": ["AU-22.24"]
+      },
+      {
+        "words": "SET-22 and SS-A1: the setting is for the machine only. The page \"Workflows\" has a Project picker (AU-05.308). With a selected Project, the row \"Keep conversations of Runs\" shows the machine value, is read-only, and has the tooltip \"Saved on this machine. Select All projects to change it.\" No line has it, SP-FR-115 is not in the bears, and AU-05.308 names only two read-only rows.",
+        "source": "SP-FR-115",
+        "verdict": "not-covered",
+        "rows": ["SP-FR-115", "AU-05.308"]
+      },
+      {
+        "words": "AS-7315 gives the range 1 to 3650, and SP-FR-102 puts a number inside the range. No line has the upper limit: a person types 5000 and presses Enter, the field shows 3650, and the machine Settings file has 3650.",
+        "source": "SP-FR-102",
+        "verdict": "not-covered",
+        "rows": ["AS-7315", "SP-FR-102"]
+      },
+      {
+        "words": "SP-FR-102: \"The number is made a whole number.\" No line of AU-22 types a number with a fraction into \"Keep conversations of Runs in days\".",
+        "source": "SP-FR-102",
+        "verdict": "not-covered",
+        "rows": ["SP-FR-102"]
+      },
+      {
+        "words": "SP-FR-102: the field writes when the cursor leaves it. AU-22.3 has only Enter, and AU-22.4 has only the empty field. No line types a number, moves the focus out and reads the machine Settings file.",
+        "source": "SP-FR-102",
+        "verdict": "not-covered",
+        "rows": ["SP-FR-102"]
+      },
+      {
+        "words": "SP-FR-102: \"A value that is not a number is ignored.\" No line of AU-22 types \"e\": the field shows the stored number again, and the file does not change.",
+        "source": "SP-FR-102",
+        "verdict": "not-covered",
+        "rows": ["SP-FR-102"]
+      },
+      {
+        "words": "SP-FR-105 with AS-7315: while the switch is off, \"Never\" shows in the place of the field and the unit. AU-22.5 says \"in place of the number\" and does not say that the unit \"days\" goes.",
+        "source": "SP-FR-105",
+        "verdict": "in-part",
+        "rows": ["AU-22.5"]
+      },
+      {
+        "words": "AS-7317: an answer to an agent question does not count as a message. AU-22.15 has only the approval request.",
+        "source": "AS-7317",
+        "verdict": "not-covered",
+        "rows": ["AS-7317", "AU-22.15"]
+      },
+      {
+        "words": "WM-07 and CM-08: \"Try again\" continues the thread of the Run that ended. A Park can be older than the number of days, so \"Try again\" can start a Run in a thread whose conversation Cogwork removed. AS-7316 covers only a message of a person, no line has this case, and WM-07 is not in the bears. The expected form: the Run starts in the same thread, in a new Session with no earlier conversation, and the timeline keeps the line of the removal above it.",
+        "source": "WM-07",
+        "verdict": "not-covered",
+        "rows": ["AS-7316", "WM-07"]
+      },
+      {
+        "words": "A Run can have more than one thread (CM-01, AU-05, WR-Q3), and the Run record has its threads (CM-14). SS-02 says \"the thread of a Run\". No line and no assumption says if the threads that the agent of a Run started also lose their conversation, or if a message or a pin in one of them keeps only that thread.",
+        "source": "WR-Q3",
+        "verdict": "not-covered",
+        "rows": ["WR-Q3", "CM-14", "SS-02"]
+      }
+    ]
+  }
+]

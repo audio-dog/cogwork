@@ -1,0 +1,256 @@
+[
+  {
+    "area": "composer-send",
+    "round": 1,
+    "feature": "CO-21",
+    "read": "fd950d7d",
+    "listed": 38,
+    "covered": 29,
+    "items": [
+      {
+        "words": "KB-60: the command is a toggle. CO-21.13 has only the open. No CO-21 line says that a second Mod+Shift+M closes the picker (MO-01.67 has it).",
+        "source": "KB-60",
+        "verdict": "in-part",
+        "rows": ["CO-21.13"]
+      },
+      {
+        "words": "KB-60: the row 'Model Picker: Toggle' in the group 'Composer' of the Keybindings page with Mod+Shift+M. No line of CO-21 or of a different feature has it (ST-04.22 is the palette only).",
+        "source": "KB-60",
+        "verdict": "not-covered",
+        "rows": ["CO-21"]
+      },
+      {
+        "words": "KB-39: the condition !terminalFocus. No CO-21 line (MO-03.13 has it).",
+        "source": "KB-39",
+        "verdict": "in-part",
+        "rows": ["CO-21.14"]
+      },
+      {
+        "words": "KB-39: the row 'Composer: Effort' in the group 'Composer' of the Keybindings page with Mod+Shift+E. No line of any feature has it.",
+        "source": "KB-39",
+        "verdict": "not-covered",
+        "rows": ["CO-21"]
+      },
+      {
+        "words": "KB-41: with no Permission chip, the command opens the model picker AND its Permissions popover. CO-21.16 states only that the picker opens and that 'Full access' is selected. MO-05.16 says that the popover is open; t3code also opens it (ChatComposer.tsx, markOpenToPermissions).",
+        "source": "KB-41",
+        "verdict": "in-part",
+        "rows": ["CO-21.16"]
+      },
+      {
+        "words": "KB-41: the condition !terminalFocus. No CO-21 line (MO-05.18 has it).",
+        "source": "KB-41",
+        "verdict": "in-part",
+        "rows": ["CO-21"]
+      },
+      {
+        "words": "KB-41: the row 'Composer: Mode' in the group 'Composer' of the Keybindings page with Mod+Shift+A. No line of any feature has it.",
+        "source": "KB-41",
+        "verdict": "not-covered",
+        "rows": ["CO-21"]
+      },
+      {
+        "words": "KB-48: the command does nothing while the focus is in the terminal. No line of CO-21 or GI-01 has it.",
+        "source": "KB-48",
+        "verdict": "not-covered",
+        "rows": ["CO-21"]
+      },
+      {
+        "words": "KB-37: the command does nothing while the focus is in the terminal. No line of CO-21 or GI-02 has it.",
+        "source": "KB-37",
+        "verdict": "not-covered",
+        "rows": ["CO-21"]
+      }
+    ]
+  },
+  {
+    "area": "composer-send",
+    "round": 1,
+    "feature": "CO-22",
+    "read": "f78321c0",
+    "listed": 26,
+    "covered": 22,
+    "items": [
+      {
+        "words": "SP-CH-3: the settings search finds the row 'Send shortcut' with the words 'enter return command ctrl multiline prompt new line composer'. No line of any feature has it.",
+        "source": "SP-CH-3",
+        "verdict": "not-covered",
+        "rows": ["CO-22"]
+      },
+      {
+        "words": "LP-282 and SP-CH-14: with 'Follow-up behavior' 'Queue', Enter queues and Mod+Enter steers. Each CO-22 line with a working thread uses 'Steer', so a key that always queues on Mod+Enter passes CO-22 (TC-04.6 and TC-04.7 have the case).",
+        "source": "LP-282",
+        "verdict": "in-part",
+        "rows": ["CO-22.22", "CO-22.23"]
+      },
+      {
+        "words": "KB-43: the row is in the group 'Composer' of the Keybindings page. CO-22.29 names the row and not its group.",
+        "source": "KB-43",
+        "verdict": "in-part",
+        "rows": ["CO-22.29"]
+      },
+      {
+        "words": "LP-283 is not in the bears of CO-22 and no line cites it, but CO-22.23, .24, .26 and .27 state its place for a queued message ('at the end of the timeline'). Add LP-283 to bears and to the cites of the four lines.",
+        "source": "LP-283",
+        "verdict": "not-covered",
+        "rows": ["CO-22.23", "CO-22.24", "CO-22.26", "CO-22.27"]
+      },
+      {
+        "words": "CO-22.22 and CO-22.25 check the mark 'Steer' immediately after the key, while the thread works. LP-229 gives 'Steer · waiting to be read' until the agent reads the steer (TC-03.1, TL-9.7). The lines cite no row with a mark, and LP-229 is not in the bears of CO-22.",
+        "source": "LP-229",
+        "verdict": "wrong",
+        "rows": ["CO-22.22", "CO-22.25"]
+      }
+    ]
+  },
+  {
+    "area": "composer-send",
+    "round": 1,
+    "feature": "CO-23",
+    "read": "ed0b49b7",
+    "listed": 38,
+    "covered": 25,
+    "items": [
+      {
+        "words": "'does' of CO-23 names 'Copy prompt link', and t3code TimelineUserMessageRow.tsx (in files) has the button. CO-23b is 'Out (map)'. No line or row of CO-23 says that the button does not show (ST-04.43 covers only the palette), so a builder can copy it (CD-07).",
+        "source": "CO-23b",
+        "verdict": "not-covered",
+        "rows": ["CO-23"]
+      },
+      {
+        "words": "LP-231: the time below a sent message has a tooltip with the full date ('5:02 PM, 14th December 2026'). No CO-23 line (TL-12.5 has it).",
+        "source": "LP-231",
+        "verdict": "not-covered",
+        "rows": ["CO-23"]
+      },
+      {
+        "words": "LP-233: the bubble shows file, thread, skill and pull request chips, each with an icon and a tooltip. CO-23.13 and .14 have only a file chip and no icon and no tooltip (CO-12.6 to .10 have them).",
+        "source": "LP-233",
+        "verdict": "in-part",
+        "rows": ["CO-23.13"]
+      },
+      {
+        "words": "MA-434: a sent message keeps its quotes and its reply target also, and shows them in a second client. CO-23 lines have only a file chip, live and after a restart (CO-13.10, CO-28.7 and CO-12.12 have the rest).",
+        "source": "MA-434",
+        "verdict": "in-part",
+        "rows": ["CO-23.13"]
+      },
+      {
+        "words": "LP-234: the folded message shows a calendar icon, 'Automation' and its first line, and opens to the full text (at most 384px) and 'Open automation'. CO-23.15 says only 'opens the folded message' (TL-9.12, TL-9.13 and AU-03.7 have the fold, with the Workflow name in place of 'Automation').",
+        "source": "LP-234",
+        "verdict": "in-part",
+        "rows": ["CO-23.15"]
+      },
+      {
+        "words": "GC-50: 'Revert files too' is not available in Local mode or when a different thread that is not deleted uses the folder; an idle side chat with no changed file and an ended Subagent thread are exceptions. CO-23.7 has only the permitted case (DI-09.19 to .28 have the rest).",
+        "source": "GC-50",
+        "verdict": "in-part",
+        "rows": ["CO-23.7"]
+      },
+      {
+        "words": "GC-51: the Stop before the rewind ends the Run as cancelled. CO-23.18 opens the dialog after 'Stop run' and checks no end of the Run.",
+        "source": "GC-51",
+        "verdict": "in-part",
+        "rows": ["CO-23.18"]
+      },
+      {
+        "words": "GC-53: after 'Revert files too' nothing is staged, and the branch, the commits and the pushes stay. No CO-23 line (DI-09.17 and .18 have it).",
+        "source": "GC-53",
+        "verdict": "in-part",
+        "rows": ["CO-23.7"]
+      },
+      {
+        "words": "GC-53 and AS-4501: the dialog 'Edit from here?' shows 'Rewind chat to before this message. Your prompt and attachments return to the composer. “Revert files too” also undoes your own edits. Staged changes do not stay staged. Commits and pushes after this message stay. You cannot undo this.' CO-23.2 has only the title and the buttons, and AS-4501 is not in the bears of CO-23, so a builder of CO-23 builds the text of the prototype, without the last three sentences (DI-09.5 has the full text).",
+        "source": "GC-53",
+        "verdict": "not-covered",
+        "rows": ["CO-23.2"]
+      },
+      {
+        "words": "AS-4501 (not in the bears): when the Project folder is not a Repository, the dialog has 'Revert repositories too' and the t3code text in place of 'Revert files too'. CO-23.2 gives 'Revert files too' for each idle thread (DI-10.8 and .9 have the case).",
+        "source": "AS-4501",
+        "verdict": "not-covered",
+        "rows": ["CO-23.2"]
+      },
+      {
+        "words": "HM-26: a rewind with an open request is refused. CO-23.10 has only an approval request. No CO-23 line has an open agent question.",
+        "source": "HM-26",
+        "verdict": "in-part",
+        "rows": ["CO-23.10"]
+      },
+      {
+        "words": "LP-265 and MA-334 are not in the bears of CO-23: 'Revert files too' in a folder that a different thread uses shows the alert at the top of the timeline with the reason, and no file changes. No CO-23 line (DI-09.21 and .22 have it).",
+        "source": "LP-265",
+        "verdict": "not-covered",
+        "rows": ["CO-23"]
+      },
+      {
+        "words": "GC-41 is not in the bears of CO-23: a folder that is not a Repository (a thread with no Project) has no checkpoint and no file restore. No CO-23 line, and DI-09.20 ('Revert files too' is disabled) and TH-02.14 ('no choice') disagree on what the dialog shows.",
+        "source": "GC-41",
+        "verdict": "not-covered",
+        "rows": ["CO-23"]
+      },
+      {
+        "words": "CO-23.15 says 'A Run ended as succeeded'. The end of a Run is done, not done, failed or cancelled (contracts GLOSSARY-runs.md, ADR 0065); DI-09.40 says 'ended as done'.",
+        "source": "GC-51",
+        "verdict": "wrong",
+        "rows": ["CO-23.15"]
+      }
+    ]
+  },
+  {
+    "area": "composer-send",
+    "round": 1,
+    "feature": "CO-27",
+    "read": "e1674bca",
+    "listed": 8,
+    "covered": 5,
+    "items": [
+      {
+        "words": "KB-44: the command works only in an existing thread (condition 'composerFocus && !draftThreadRoute'). No CO-27 line says that on the home screen Mod+Alt+Enter is not this command (there it is 'send in background': TH-04.4).",
+        "source": "KB-44",
+        "verdict": "not-covered",
+        "rows": ["CO-27"]
+      },
+      {
+        "words": "SP-KB-217: when 'Send shortcut' uses Mod+Enter, a binding of Mod+Enter for 'composer.sendAndNewThread' works as Mod+Shift+Enter; the file does not change, the key caps of the 'Command' menu show the result, the row shows the stored key. CO-27.5 cites the row but presses the default Mod+Alt+Enter, which the rule does not touch, so a build with no remap passes. No line of any feature has this command.",
+        "source": "SP-KB-217",
+        "verdict": "not-covered",
+        "rows": ["CO-27.5"]
+      },
+      {
+        "words": "LP-282 is not in the bears of CO-27: CO-27.3 (cites only KB-44) depends on it, and no line has the case 'Queue', in which the message goes to the queue and the home screen opens.",
+        "source": "LP-282",
+        "verdict": "not-covered",
+        "rows": ["CO-27.3"]
+      }
+    ]
+  },
+  {
+    "area": "composer-send",
+    "round": 1,
+    "feature": "CO-28",
+    "read": "347d39c9",
+    "listed": 13,
+    "covered": 11,
+    "items": [
+      {
+        "words": "LP-236: 'Reply to this response' shows below the last reply of a turn only. No CO-28 line checks a text before a Tool call of the same turn, so a button on each text passes (TH-28.23 has the case for Fork).",
+        "source": "LP-236",
+        "verdict": "in-part",
+        "rows": ["CO-28.1"]
+      },
+      {
+        "words": "MA-434: the reply target shows in a second client also, as data in the log. No CO-28 line sends a reply from the client of the Scenario and checks the bubble in the window (CO-12.12 does this for a chip).",
+        "source": "MA-434",
+        "verdict": "in-part",
+        "rows": ["CO-28.7", "CO-28.8"]
+      },
+      {
+        "words": "files of CO-28 lacks apps/web/src/composerDraftStore.ts, which holds the reply target of the draft (replyTo, setReplyTo) that the banner reads; ChatView.tsx (replyToResponseStable, toast 'The composer is not ready') is also not listed.",
+        "source": "CO-28",
+        "verdict": "in-part",
+        "rows": ["CO-28"]
+      }
+    ]
+  }
+]

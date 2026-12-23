@@ -1,0 +1,180 @@
+[
+  {
+    "area": "git-branches-commit",
+    "round": 1,
+    "feature": "GI-15",
+    "read": "d667d374",
+    "listed": 19,
+    "covered": 17,
+    "items": [
+      {
+        "words": "GC-01: the working folder of a thread with no Project is its Scratch folder. No line says whether the details card of such a thread has \"Open in <editor>\" and \"Choose editor\", or what Mod+O does there. GI-15.1 and GI-15.2 cover only the Project folder and the worktree folder. t3code hides the picker with no project name, but t3code gives such a thread a hidden project, so it shows there. No assumption names the case.",
+        "source": "GC-01",
+        "verdict": "not-covered",
+        "rows": ["GI-15.1", "GI-15.2"]
+      },
+      {
+        "words": "The feature is \"A picker opens the folder or a file\". In t3code the header of the file viewer has the same split control for the open file: the button \"Open file in preferred editor\", the menu \"Choose editor\", and for a file the file manager reveals it (apps/web/src/components/files/FilePreviewPanel.tsx, about line 1759). While it shows, Mod+O opens the file and not the folder (the command clicks the last marked button). No line of GI-15 or DI-05 states any of this, and FilePreviewPanel.tsx is not in the files of GI-15.",
+        "source": "GI-15",
+        "verdict": "not-covered",
+        "rows": ["GI-15", "DI-05"]
+      }
+    ]
+  },
+  {
+    "area": "git-branches-commit",
+    "round": 1,
+    "feature": "GI-16",
+    "read": "3b548474",
+    "listed": 28,
+    "covered": 24,
+    "items": [
+      {
+        "words": "SP-WT-7: the row \"Start from remote\" on the page Worktrees has the description \"Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.\" No line states it for the row in Settings; GI-16.13 has the text only as the tooltip in the picker.",
+        "source": "SP-WT-7",
+        "verdict": "in-part",
+        "rows": ["GI-16.1", "GI-16.13"]
+      },
+      {
+        "words": "SP-WT-7: the accessible name of the switch in Settings is \"Start new worktrees from remote by default\". No line has it, and a picture compare does not show it.",
+        "source": "SP-WT-7",
+        "verdict": "not-covered",
+        "rows": ["GI-16.1"]
+      },
+      {
+        "words": "SP-WT-7: the Settings search finds the row by the hidden words \"new worktrees start remote origin latest fetched branch local\". No line searches Settings for this row.",
+        "source": "SP-WT-7",
+        "verdict": "not-covered",
+        "rows": ["GI-16.1"]
+      },
+      {
+        "words": "The switch in the base branch picker has the accessible name \"Start worktree from remote\" in t3code (apps/web/src/components/BranchPicker.tsx, about line 182). This surface has no prototype (CD-04), and no line has the name.",
+        "source": "GI-16",
+        "verdict": "not-covered",
+        "rows": ["GI-16.11", "GI-16.12"]
+      }
+    ]
+  },
+  {
+    "area": "git-branches-commit",
+    "round": 1,
+    "feature": "GI-17",
+    "read": "fa635035",
+    "listed": 22,
+    "covered": 15,
+    "items": [
+      {
+        "words": "GC-18 and AS-4801: a branch that a Git action of a Local thread makes becomes the recorded branch of the thread, so no banner \"Branch changed from\" shows after \"Create new ref\". No line checks this: GI-17.2 checks only the details card and the folder. AS-4801 is not in the bears of GI-17.",
+        "source": "AS-4801",
+        "verdict": "not-covered",
+        "rows": ["GI-17.2", "AS-4801", "GC-18"]
+      },
+      {
+        "words": "GC-02 and AS-4603: when \"Create new ref\" moves a worktree folder to the new branch, the record of the folder and each thread on the folder take the new name. GI-17.6 has one thread and checks only the folders. GI-02.24 and GI-02.25 cover only the selection of a branch that exists. GC-02 and AS-4603 are not in the bears of GI-17.",
+        "source": "AS-4603",
+        "verdict": "not-covered",
+        "rows": ["GI-17.6", "GC-02", "AS-4603"]
+      },
+      {
+        "words": "MA-905: each Git action of a working folder with more than one Repository works on one Repository, and GC-60 counts create a branch as a Git action. No line and no assumption says whether such a thread has a branch picker with \"Create new ref\", or in which Repository it makes the branch. In t3code a folder that is not a Repository and holds Repositories has no branch row (ThreadDetailsPanel.tsx, about line 195). MA-905 is not in the bears of GI-17.",
+        "source": "MA-905",
+        "verdict": "not-covered",
+        "rows": ["MA-905", "AS-4605"]
+      },
+      {
+        "words": "In t3code \"Checkout pull request\" shows only in the picker of a thread that is not sent yet (ChatView.tsx line 1223, isLocalDraftThread). No line says that the picker in the details card of a thread with messages has no such item for \"#42\".",
+        "source": "GI-17",
+        "verdict": "not-covered",
+        "rows": ["GI-17.9", "GI-17.10"]
+      },
+      {
+        "words": "In t3code a right-click on the branch control itself gives \"Copy branch name\" in the row below the composer also, not only in the details card (BranchToolbarBranchSelector.tsx, about line 971). GI-17.14 covers only the details card, and GI-17.15 only a row of the list.",
+        "source": "GI-17",
+        "verdict": "not-covered",
+        "rows": ["GI-17.14", "GI-17.15"]
+      },
+      {
+        "words": "In t3code Enter in the field \"Search refs...\" selects the highlighted item, so Enter after a new name creates the branch and Enter after \"#42\" opens the pull request checkout (BranchPicker.tsx, about line 140). No line of GI-17 uses a key.",
+        "source": "GI-17",
+        "verdict": "not-covered",
+        "rows": ["GI-17.2", "GI-17.11"]
+      },
+      {
+        "words": "In t3code \"Create new ref\" closes the picker and puts the keyboard focus in the composer (BranchToolbarBranchSelector.tsx, about line 647). GI-17.2 states that the picker closes, and not the focus.",
+        "source": "GI-17",
+        "verdict": "in-part",
+        "rows": ["GI-17.2"]
+      }
+    ]
+  },
+  {
+    "area": "git-branches-commit",
+    "round": 1,
+    "feature": "GI-18",
+    "read": "f16c6082",
+    "listed": 36,
+    "covered": 26,
+    "items": [
+      {
+        "words": "GC-18 and AS-4801: the branch that \"Commit on new branch\" makes becomes the recorded branch of a Local thread, so no banner \"Branch changed from\" shows. GI-18.15 checks only that the details card shows the new branch. AS-4801 is not in the bears of GI-18.",
+        "source": "AS-4801",
+        "verdict": "not-covered",
+        "rows": ["GI-18.15", "AS-4801", "GC-18"]
+      },
+      {
+        "words": "GC-02 and AS-4603: \"Commit on new branch\" in a worktree folder moves that folder to the new branch, and the record of the folder and each thread on it take the new name. No line of GI-18 starts from a worktree folder with two threads. GC-02 and AS-4603 are not in the bears of GI-18.",
+        "source": "AS-4603",
+        "verdict": "not-covered",
+        "rows": ["GI-18.15", "GC-02", "AS-4603"]
+      },
+      {
+        "words": "The check box of each file has the accessible name \"Include {path}\" (GitActionsControl.tsx, about line 1951). GI-18.7 and GI-18.8 use the check box and do not give the name.",
+        "source": "GI-18",
+        "verdict": "in-part",
+        "rows": ["GI-18.7", "GI-18.8"]
+      },
+      {
+        "words": "With some files excluded, \"Include all files\" shows the mixed state, and a click includes each file again. A click with all included excludes each file (GitActionsControl.tsx, about line 1877). GI-18.10 covers only the second case.",
+        "source": "GI-18",
+        "verdict": "not-covered",
+        "rows": ["GI-18.10"]
+      },
+      {
+        "words": "The row of a file has the accessible name \"Open {path} in editor\" and, when it is included, the description \"{additions} additions, {deletions} deletions\" (GitActionsControl.tsx, about line 1963). No line has them.",
+        "source": "GI-18",
+        "verdict": "not-covered",
+        "rows": ["GI-18.17"]
+      },
+      {
+        "words": "A click on a file that no editor can open shows the toast \"Unable to open file\"; with no root of the working tree it shows \"Editor opening is unavailable.\" (GitActionsControl.tsx, about line 1469). No line has a failure of this click. A machine with no editor is a start that a Scenario can reach.",
+        "source": "GI-18",
+        "verdict": "not-covered",
+        "rows": ["GI-18.17"]
+      },
+      {
+        "words": "With no changed file the dialog shows \"none\" below \"Files\" and no \"Edit\" (GitActionsControl.tsx, about line 1933). A Scenario reaches it: open the dialog, then remove the changes on the disk. No line has it.",
+        "source": "GI-18",
+        "verdict": "not-covered",
+        "rows": ["GI-18.6"]
+      },
+      {
+        "words": "When Git cannot give the files, the dialog shows the error text with the button \"Retry\", which reads again (GitActionsControl.tsx, about line 1915). No line and no assumption has this state.",
+        "source": "GI-18",
+        "verdict": "not-covered",
+        "rows": ["GI-18.6"]
+      },
+      {
+        "words": "After \"Commit\" the Git action shows \"Generating commit message...\" (empty message only) and \"Committing...\", and then the result \"Committed {short sha}\" (apps/server/src/git/GitManager.ts, lines 706, 2908 and 2926). No line of GI-18 or GI-05 states any of the three; \"Commit on new branch\" also shows \"Preparing feature branch...\" (line 4796).",
+        "source": "GI-18",
+        "verdict": "not-covered",
+        "rows": ["GI-18.11", "GI-18.12", "GI-18.15", "GI-05"]
+      },
+      {
+        "words": "The total below the list has the accessible name \"{additions} additions, {deletions} deletions\" (GitActionsControl.tsx, about line 2000). GI-18.6 gives only the visible text.",
+        "source": "GI-18",
+        "verdict": "not-covered",
+        "rows": ["GI-18.6"]
+      }
+    ]
+  }
+]

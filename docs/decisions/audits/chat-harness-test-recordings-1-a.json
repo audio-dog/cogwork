@@ -1,0 +1,131 @@
+[
+  {
+    "area": "harness-test-recordings",
+    "round": 1,
+    "read": "2e46dac1",
+    "listed": 134,
+    "covered": 115,
+    "items": [
+      {
+        "words": "Rule for each adapter and each control of a capability: TS-05 (an adapter declares a capability only when its case passed on the real Harness; until then the app does not show the control) is in no feature and no `toOthers`. MA-102 asks only for a Recording; no rule says to hide the control. A builder declares a capability from a read of source and shows a control that fails. Hand it to each feature that builds such a control (TC-01, TC-03, SA-04, SA-06, TH-28, DI-09 and the others that the capability rows HC-* name).",
+        "source": "TS-05",
+        "verdict": "not-covered",
+        "rows": ["TS-05"]
+      },
+      {
+        "words": "Rule for each ticket with a `harness-case` proof: TS-01 (one list of cases, each Harness adapter runs it) is handed to no feature. A builder of an adapter feature can write a test for one Harness in place of a case that the three run. Hand it over, or make it a rule with the scope `harness-case`.",
+        "source": "TS-01",
+        "verdict": "not-covered",
+        "rows": ["TS-01"]
+      },
+      {
+        "words": "Rule for each ticket with a case: TS-02 (a case goes through the interface of the Harness interaction module, through one call of the adapter contract, or through a stop and a start of the daemon) is handed to no feature. A builder can write a case that reads the internals of an adapter.",
+        "source": "TS-02",
+        "verdict": "not-covered",
+        "rows": ["TS-02"]
+      },
+      {
+        "words": "HI-12 (in SA-04, SA-06, TC-03) says that each declared capability has a case. TS-04 also says that a check fails when a declared capability has no case, and that a Harness without the capability runs the form of the case for that state. Neither part is handed to a feature. It is a rule for each ticket that declares a capability.",
+        "source": "TS-04",
+        "verdict": "in-part",
+        "rows": ["TS-04", "HI-12"]
+      },
+      {
+        "words": "Rule for each ticket with a case: TS-07 (a check reads an event, a process, a file or a call; a case about what the agent knows asks for one word and looks only for that word) is handed to no feature. A builder can check the text of the model, which changes from run to run.",
+        "source": "TS-07",
+        "verdict": "not-covered",
+        "rows": ["TS-07"]
+      },
+      {
+        "words": "29 cases have a `?`. MA-101 says that the ticket that builds one of them runs it on the real Harness and then records that the Harness has the behaviour, or runs the absent form, or that the case does not apply. No feature of those cases (for example SH-04, PL-04, TL-8) gets MA-101, so its ticket has no instruction for a case that the Harness cannot pass.",
+        "source": "MA-101",
+        "verdict": "not-covered",
+        "rows": ["MA-101"]
+      },
+      {
+        "words": "Rule for each adapter: TS-32 (an unknown message or field does not fail the turn; it becomes one diagnostic event) and AS-7802, which says what that is, are in no feature and no `toOthers`. All three adapters are built in TC-01, whose ticket prints neither. A strict decoder there fails the turn.",
+        "source": "TS-32",
+        "verdict": "not-covered",
+        "rows": ["TS-32", "AS-7802"]
+      },
+      {
+        "words": "TS-32 says that the unknown message becomes one diagnostic event. AS-7802 makes it a warning in the daemon log and no event in the thread log. A log line is not an event: a case reads a fact through the interface (TS-02, TS-07: an event, a process, a file, a call). Make it an event that the timeline does not show (the kind that ES-18 and HE-02 give), or state in the assumption that it reads `event` of TS-32 as a log line and how a case checks it.",
+        "source": "TS-32",
+        "verdict": "wrong",
+        "rows": ["AS-7802"]
+      },
+      {
+        "words": "MA-115 gives the operations of the Harness interaction module (`steer` answers when the Harness took the steer, `archive`, `boot`, `view`, `changes`, `feed`, `request` fails with `no-live-session`, no operation names a process). TH-17 and TC-09 list it. TC-01, which builds the module (PO-10, PO-11), and TC-03, which builds `steer`, do not, and the record does not hand it over.",
+        "source": "MA-115",
+        "verdict": "not-covered",
+        "rows": ["MA-115"]
+      },
+      {
+        "words": "The adapter part of MA-413 is handed only to TL-11 (and TC-06 lists it). TC-01 builds the three adapters and does not get it: a Codex `error` with `willRetry: true` is not the end of the turn and gives no `RUN_ERROR`; a Claude Code stop and a failure differ only by `terminal_reason`; `[ede_diagnostic]` text is never shown. Without it a retry ends the turn.",
+        "source": "MA-413",
+        "verdict": "not-covered",
+        "rows": ["MA-413"]
+      },
+      {
+        "words": "Rule for each call of `@cursor/sdk`: CU-01 says that the daemon never loads the SDK; a Cogwork program does. Only TC-01 lists it. The features that call the SDK outside a turn (sign-in `Cursor.auth.login` of HC-35 in PS-03, the provider check in PS-01, the model list of MA-734 in MO-01) do not get it, and the record does not hand it over. A builder imports the SDK in the daemon.",
+        "source": "CU-01",
+        "verdict": "not-covered",
+        "rows": ["CU-01"]
+      },
+      {
+        "words": "AS-7801 (the SDK store is `cursor-agents/` in the Data folder, one store for each working folder, the path goes in `open`) is handed only to TC-08. TC-01 builds the program and its `open` request and lists MA-1109, so it needs AS-7801 too. Without it TC-01 uses the default state root of the SDK, outside the Data folder.",
+        "source": "MA-1109",
+        "verdict": "in-part",
+        "rows": ["AS-7801", "MA-1109"]
+      },
+      {
+        "words": "When an edit of the `@cursor/sdk` patch does not apply, case HT-13-16 fails with a message that names the patch and the edit (`spawn`, `adopt`, `dispose`), not only by a time limit. SA-06 has HT-1316 and BG-01 work, and MA-120 is in no feature and no `toOthers`.",
+        "source": "MA-120",
+        "verdict": "not-covered",
+        "rows": ["MA-120"]
+      },
+      {
+        "words": "The Thread store has no worker thread in the first build; each call runs on the event loop through the `SqlClient` of the engine. In no feature and no `toOthers`. TC-01 builds the store (SS-11, SS-13); t3code has reader and writer workers, so a builder who follows CD-07 adds them.",
+        "source": "TM-02",
+        "verdict": "not-covered",
+        "rows": ["TM-02"]
+      },
+      {
+        "words": "`synchronous=NORMAL` for `threads.db` is in no feature and no `toOthers`. TC-01 lists SS-13 (WAL) only, so the store keeps the default of the driver.",
+        "source": "TM-03",
+        "verdict": "not-covered",
+        "rows": ["TM-03"]
+      },
+      {
+        "words": "`checkpoint_fullfsync=ON` for `threads.db` is in no feature and no `toOthers`. TC-01 builds the store and does not get it; without it macOS can report a sync before the drive has the data.",
+        "source": "TM-04",
+        "verdict": "not-covered",
+        "rows": ["TM-04"]
+      },
+      {
+        "words": "`auto_vacuum=INCREMENTAL`, a page count of about 2,000 on each vacuum call, and the default `wal_autocheckpoint`. Only AU-13 lists TM-05; TC-01, which creates `threads.db`, does not. `auto_vacuum` is set when the file is made, so a later ticket cannot add it for free.",
+        "source": "TM-05",
+        "verdict": "not-covered",
+        "rows": ["TM-05"]
+      },
+      {
+        "words": "The ticket that builds the projector measures `append` again with eight threads (under 2 ms at the 95th percentile, no block above 50 ms). TC-01 builds the projector (SS-30) and does not get MA-1207; this record does not hand it over, and a different area gives it to SH-01, which does not build the projector.",
+        "source": "MA-1207",
+        "verdict": "not-covered",
+        "rows": ["MA-1207"]
+      },
+      {
+        "words": "Rule for each picture compare: the Scenario harness sets no locale, so the two pictures of a compare are taken on one machine or CI workflow, or the harness sets the locale first; a Scenario checks a time as exact text only when it sets the time format. Only TH-46 and TL-12 list it. Each screen ticket with a time in a picture needs it: make it a rule with the scope `prototype-item`.",
+        "source": "MA-627",
+        "verdict": "not-covered",
+        "rows": ["MA-627"]
+      },
+      {
+        "words": "The prose of `harness-test-recordings.md` says of the rows of the area: \"A person who uses the app sees none of them.\" No row holds this, and rows of the area decide what a person sees (TS-05: the control does not show; MA-435: the turn shows as running; MA-427: the place of a steer). Remove the sentence.",
+        "source": "TS-05",
+        "verdict": "wrong",
+        "rows": ["TS-05", "MA-435"]
+      }
+    ]
+  }
+]

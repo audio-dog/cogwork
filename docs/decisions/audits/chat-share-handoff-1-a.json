@@ -1,0 +1,256 @@
+[
+  {
+    "area": "share-handoff",
+    "round": 1,
+    "feature": "SH-07",
+    "read": "21ca84da",
+    "listed": 21,
+    "covered": 18,
+    "items": [
+      {
+        "words": "LP-231: \"Copy message\" and the time are always shown on a touch screen. No line and no assumption with the proof module-test has this, and a Scenario has no touch screen.",
+        "source": "LP-231",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "LP-236: the actions below the last reply show on hover after 200 ms. No line and no assumption has the delay, and a Scenario cannot check a time of this size.",
+        "source": "LP-236",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "LP-238: a message that the agent sends before its turn ends has no actions, so no \"Copy message\". LP-238 is not in bears. A builder of the copy button can add it to that row. TL-10.3 has the behaviour.",
+        "source": "LP-238",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "SH-07.11 and SH-07.12 give the copied TeX as `x^2`. No row gives the form, and t3code (CD-07) puts `\\(x^2\\)` for an inline formula, in a selection and in a CSV cell (apps/web/src/markdown/wordsHast.ts, dataMarkdownCopy). The lines give no exact clipboard text, so a check of the exact value fails or a builder drops the delimiters.",
+        "source": "SH-07",
+        "verdict": "wrong",
+        "rows": ["SH-07.11", "SH-07.12"]
+      }
+    ]
+  },
+  {
+    "area": "share-handoff",
+    "round": 1,
+    "feature": "SH-09",
+    "read": "1cdd2318",
+    "listed": 106,
+    "covered": 98,
+    "items": [
+      {
+        "words": "SH-09.45 ends in \"The composer continues to show 'Full access'\". The thread is on \"Full access\", the default for a new thread (SP-03), and the footer has no Permission chip for the default (LP-280, MO-05.4). A Scenario cannot see this text. Use a mode that is not the default, for example \"Auto\".",
+        "source": "LP-280",
+        "verdict": "wrong",
+        "rows": ["SH-09.45"]
+      },
+      {
+        "words": "SH-09.19 says that the model \"is disabled and shows the cause\" and does not quote the cause. MO-02.16 has the words: \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+        "source": "PO-04",
+        "verdict": "wrong",
+        "rows": ["SH-09.19", "MO-02.16"]
+      },
+      {
+        "words": "SH-09.28 describes the text of the send failure (\"names two actions\") and does not quote it. By CD-08 the words are those of t3code (packages/provider-core/src/server/failure.ts): \"The request leaves too little context for a provider handoff. Shorten the request or use a larger-context model; the current request has not been truncated.\"",
+        "source": "PH-33",
+        "verdict": "wrong",
+        "rows": ["SH-09.28"]
+      },
+      {
+        "words": "SH-09.31 expects the exit code 1 in the handoff and does not name the Harness of the turn. On Claude Code no field gives the exit code of a command in the foreground (MA-411). The start has to be a turn on Codex or Cursor.",
+        "source": "MA-411",
+        "verdict": "wrong",
+        "rows": ["SH-09.31"]
+      },
+      {
+        "words": "AS-6402: the setting has the title \"Portable handoff size\" and the description \"About how many tokens of the earlier conversation the agent gets when a thread continues on a different Harness.\" No line shows them, for example in the result of the Tool `settings`.",
+        "source": "AS-6402",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6402: the setting is \"file only\", so no Settings page has a row for it. No line has this.",
+        "source": "AS-6402",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6403: with no `view`, `thread-read` gives the messages view. SH-09.38 passes `view: \"messages\"`, so it passes also with `activity` as the default.",
+        "source": "AS-6403",
+        "verdict": "not-covered",
+        "rows": ["SH-09.38"]
+      },
+      {
+        "words": "AS-6403: `thread-read` reads a range with `after` and `before` (PH-91: before or after a position). No line has a range.",
+        "source": "AS-6403",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6403: `limit` is 100 items at most and `maxCharsPerItem` is 20,000 at most. No line has a limit (PH-91: a limit, and a limit of characters for each item).",
+        "source": "AS-6403",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-3906: under background work, the model button and the picker stay usable, each model of a different account and each other model of Cursor is disabled, and a model of the same account of Claude Code or Codex stays selectable. It decides what \"the control is disabled\" of PH-05 means, and it is not in bears.",
+        "source": "AS-3906",
+        "verdict": "not-covered",
+        "rows": ["SH-09.19"]
+      },
+      {
+        "words": "AS-7305 also gives the input of `thread-read`. It is not in bears of SH-09, which builds the Tool, and it names no `search` and no `attachment` (AS-6403 has both). A builder of one assumption does not see the other.",
+        "source": "AS-7305",
+        "verdict": "not-covered",
+        "rows": ["AS-6403"]
+      },
+      {
+        "words": "AS-6504: `thread-read` says that it only reads. It is the value of TO-23 and IN-03 for this Tool, and it is not in bears.",
+        "source": "AS-6504",
+        "verdict": "not-covered",
+        "rows": ["SH-09.39"]
+      }
+    ]
+  },
+  {
+    "area": "share-handoff",
+    "round": 1,
+    "feature": "SH-10",
+    "read": "0c567c2d",
+    "listed": 24,
+    "covered": 23,
+    "items": [
+      {
+        "words": "AS-6405: when a different app opens a `cogwork://thread/` link, Cogwork opens the thread. No line has it, and no assumption with the proof module-test covers it. A Scenario step for this act is not in the list of what a Scenario can do.",
+        "source": "AS-6405",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "files does not list apps/web/src/components/chat/MarkdownThreadLink.tsx, which holds the thread link chip and its text for an unknown thread (LP-252), or packages/shared/src/composerContextClipboard.ts, which holds the clipboard format that makes a pasted thread a chip (lib/copyThreadReference.ts and threadReference.ts write it).",
+        "source": "SH-10",
+        "verdict": "wrong",
+        "rows": []
+      }
+    ]
+  },
+  {
+    "area": "share-handoff",
+    "round": 1,
+    "feature": "SH-13",
+    "read": "1366ac1f",
+    "listed": 16,
+    "covered": 15,
+    "items": [
+      {
+        "words": "AS-304: the tab \"Linked\" always shows and does not close. It is not in bears of SH-13. TH-25 lines have it.",
+        "source": "AS-304",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "SH-13.7 (a click on a pull request row opens the system browser) cites only FS-A2. FS-A2 is about a URL in the terminal, a dev server, a link in a reply and a Project action, not about a row of the panel, so it does not bear on SH-13. The behaviour comes from t3code (CD-07) and from AS-5001 for the details card and the thread row. Correct the cites and take FS-A2 out of bears, or keep the behaviour in an assumption.",
+        "source": "FS-A2",
+        "verdict": "wrong",
+        "rows": ["SH-13.7"]
+      }
+    ]
+  },
+  {
+    "area": "share-handoff",
+    "round": 1,
+    "feature": "SH-15",
+    "read": "e1c752a0",
+    "listed": 38,
+    "covered": 25,
+    "items": [
+      {
+        "words": "AS-6404: `search` is a text of 2 to 200 characters. No line has a text of 1 character or of more than 200 (a Tool failure, or a cut as in t3code: the assumption does not say which).",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6404: with no `project`, an agent in a thread with no Project gets the threads of each Project. SH-15.8 has only a thread with a Project.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6404: the input `status`, a list of states, filters the result. No line uses it.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6404: the inputs `settled` and `snoozed` (true or false) filter the result. No line uses them.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6404: `cursor` and `limit` page the result, with 100 threads at most. No line has a second page or the limit.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6404: each thread of the result has its Project. No line checks it.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6404: each thread of the result has its state, its Harness and its model. No line checks them.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6404: each thread of the result has its branch and its linked pull requests. SH-15.2 and SH-15.3 check only that the thread is found.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6404: each thread of the result says if it is snoozed. SH-15.12 has only `settled: true`.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6404: for the thread of a Run, the Work item matches the search. SH-15.13 has only the Workflow.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": ["SH-15.13"]
+      },
+      {
+        "words": "AS-6404: a side chat is not in the result. No line has it.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6404: the thread of a Subagent is not in the result. No line has it.",
+        "source": "AS-6404",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-6504: `thread-list` says that it only reads. It is not in bears of SH-15, which builds the Tool.",
+        "source": "AS-6504",
+        "verdict": "not-covered",
+        "rows": ["SH-15.16"]
+      },
+      {
+        "words": "files does not list packages/shared/src/paletteSearch.ts, which holds the score and the order of the matches (scoreThreadSearch, rankMessageMatches), or apps/server/src/orchestration-v2/messageSearchIndex.ts, which holds the index that ThreadSearch.ts reads (SS-34).",
+        "source": "SH-15",
+        "verdict": "wrong",
+        "rows": []
+      }
+    ]
+  }
+]
