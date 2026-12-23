@@ -60,7 +60,7 @@
     ],
     "proof": "scenario",
     "feature": "AU-01",
-    "cites": ["WE-16", "WM-35"]
+    "cites": ["WE-16", "WM-35", "AS-7009"]
   },
   {
     "id": "AU-01.37",

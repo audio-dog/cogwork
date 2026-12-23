@@ -313,13 +313,13 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Morning summary\" sends to the thread \"Fix the layout\". The agent of a different thread calls the Tool `runs` to start \"Morning summary\" now. The timeline of \"Fix the layout\" shows the message.",
+    "words": "The Workflow \"Morning summary\" sends to the thread \"Fix the layout\", which is in Supervised. The agent of a different thread in Supervised calls the Tool `runs` to start \"Morning summary\" now. The timeline of \"Fix the layout\" shows the message.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L22"
     ],
     "proof": "scenario",
     "feature": "AU-04",
-    "cites": ["WM-35", "WM-70", "TO-11"]
+    "cites": ["WM-35", "WM-70", "TO-11", "AS-7302"]
   },
   {
     "id": "AU-07a.1",
