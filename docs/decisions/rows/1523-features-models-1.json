@@ -200,7 +200,17 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The person hides models from the picker and changes their order.",
-    "files": ["apps/web/src/modelPickerVisibility.ts", "apps/web/src/modelOrdering.ts"],
+    "files": [
+      "apps/web/src/components/settings/ProviderModelsSection.tsx",
+      "apps/web/src/components/settings/ProviderInstanceCard.tsx",
+      "apps/web/src/components/settings/ProviderSettingsPanel.tsx",
+      "apps/web/src/modelOrdering.ts",
+      "apps/web/src/modelSelection.ts",
+      "apps/web/src/hooks/useSettings.ts",
+      "apps/web/src/components/chat/ModelPickerContent.tsx",
+      "packages/shared/src/serverSettings.ts",
+      "packages/contracts/src/settings.ts"
+    ],
     "bears": [
       "SET-06",
       "HA-04",
@@ -225,7 +235,15 @@
       "SP-HA-167",
       "SP-HA-168",
       "SP-HA-300",
-      "SP-MP-62"
+      "SP-MP-62",
+      "SP-HA-263",
+      "SP-HA-262",
+      "SP-HA-264",
+      "SP-HA-308",
+      "SP-HA-60",
+      "SP-HA-3",
+      "AS-4002",
+      "AS-4008"
     ]
   },
   {
@@ -240,8 +258,34 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The thread details show how much of the context window is in use. Changed: Cursor SDK does not declare `reportsContextWindow`, and the web has no reader of the flag. I could not confirm if the meter shows for Cursor SDK.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/chat/ThreadDetailsUsage.tsx"],
-    "bears": ["HE-10", "PH-34", "LP-293"]
+    "files": [
+      "apps/web/src/components/chat/ThreadDetailsUsage.tsx",
+      "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
+      "apps/web/src/components/chat/compaction.logic.ts",
+      "apps/web/src/lib/contextWindow.ts",
+      "packages/client-runtime/src/state/contextWindow.ts",
+      "apps/web/src/components/ChatView.tsx",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "apps/server/src/provider/ClaudeTurnTokenUsage.ts",
+      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
+      "packages/provider-cursor/src/server/adapter.ts",
+      "docs/user/composer.md"
+    ],
+    "bears": [
+      "HE-10",
+      "PH-34",
+      "LP-293",
+      "IN-01",
+      "IN-04",
+      "ET-17",
+      "MA-207",
+      "MA-250",
+      "MA-726",
+      "MA-1027",
+      "MA-1026",
+      "HE-14",
+      "SP-AP-50"
+    ]
   },
   {
     "id": "MO-11a",
@@ -255,7 +299,21 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A second model writes thread titles, branch names, commit messages, and pull request text. It is a coding agent, or a \"text generator\" API (OpenAI, Anthropic, OpenRouter, OpenAI-compatible).",
-    "files": ["docs/user/text-generation.md", "apps/web/src/components/settings/TextGeneratorsSettings.tsx"],
+    "files": [
+      "docs/user/text-generation.md",
+      "apps/web/src/components/settings/SourceControlWritingSettings.tsx",
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "apps/server/src/textGeneration/TextGeneration.ts",
+      "apps/server/src/textGeneration/TextGenerationPresets.ts",
+      "apps/server/src/textGeneration/ClaudeTextGeneration.ts",
+      "apps/server/src/textGeneration/CodexTextGeneration.ts",
+      "packages/provider-cursor/src/server/textGeneration.ts",
+      "packages/provider-core/src/server/textGenerationOperations.ts",
+      "packages/provider-core/src/server/textGenerationPrompts.ts",
+      "packages/shared/src/serverSettings.ts",
+      "apps/server/src/git/GitManager.ts",
+      "apps/server/src/orchestration-v2/ThreadLaunchService.ts"
+    ],
     "bears": [
       "DL-01",
       "GC-14",
@@ -271,7 +329,36 @@
       "SP-TH-121",
       "SP-TH-67",
       "SP-TH-68",
-      "SP-TH-69"
+      "SP-TH-69",
+      "SP-TH-89",
+      "SP-TH-114",
+      "SP-TH-118",
+      "SP-SC-94",
+      "SP-SC-96",
+      "SP-SC-97",
+      "SP-SC-110",
+      "SP-SC-111",
+      "SP-SC-115",
+      "SP-SC-120",
+      "SP-SC-121",
+      "SP-MP-36",
+      "SP-MP-37",
+      "SP-MP-48",
+      "SP-MP-64",
+      "SP-MP-71",
+      "SP-HA-320",
+      "MA-718",
+      "MA-733",
+      "MA-760",
+      "MA-1145",
+      "LO-30",
+      "LO-41",
+      "GC-A2",
+      "AS-2313",
+      "AS-211",
+      "AS-212",
+      "AS-4006",
+      "AS-4007"
     ]
   },
   {
@@ -290,6 +377,6 @@
     "answer": "Out (map)",
     "does": "A second model writes thread titles, branch names, commit messages, and pull request text. It is a coding agent, or a \"text generator\" API (OpenAI, Anthropic, OpenRouter, OpenAI-compatible).",
     "files": ["docs/user/text-generation.md", "apps/web/src/components/settings/TextGeneratorsSettings.tsx"],
-    "bears": ["DL-01"]
+    "bears": ["DL-01", "SP-TH-114"]
   }
 ]

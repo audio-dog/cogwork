@@ -1,0 +1,413 @@
+[
+  {
+    "id": "MO-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Models\" of the account \"Claude\" on the page Harnesses shows the built-in models \"Opus 5\", \"Sonnet 5.5\" and \"Haiku 5\". A person turns off the switch \"Show Haiku 5 in the model picker\". The row \"Haiku 5\" is below the group label \"Hidden from picker\", at the end of the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-165", "SP-HA-155", "SP-HA-152"]
+  },
+  {
+    "id": "MO-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person changed the models of the account \"Claude\". A person moves the pointer to the switch of \"Haiku 5\". The switch is on, and its tooltip is \"Shown in picker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-165"]
+  },
+  {
+    "id": "MO-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hid \"Haiku 5\" and moves the pointer to its switch. The switch is off, and its tooltip is \"Hidden from picker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-165"]
+  },
+  {
+    "id": "MO-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hid \"Haiku 5\" of the account \"Claude\" on the page Harnesses. The person opens the model picker of the composer and the tab \"Claude\". The list has \"Opus 5\" and \"Sonnet 5.5\", and it does not have \"Haiku 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-MP-62", "SP-HA-263"]
+  },
+  {
+    "id": "MO-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hid \"Haiku 5\" of the account \"Claude\" on the page Harnesses. The person types \"haiku\" in the search field of the model picker of the composer. The list shows \"No models found\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-MP-62", "SP-HA-263"]
+  },
+  {
+    "id": "MO-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hid \"Haiku 5\" of the account \"Claude\" on the page Harnesses. The person opens the model picker of the row \"Model\" on the page Threads of Settings. The tab \"Claude\" does not have \"Haiku 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-MP-62"]
+  },
+  {
+    "id": "MO-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Haiku 5\" is hidden. A person turns on the switch \"Show Haiku 5 in the model picker\". The row leaves the group \"Hidden from picker\", and the model picker of the composer has \"Haiku 5\" in the tab \"Claude\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-165", "SP-HA-263"]
+  },
+  {
+    "id": "MO-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hides \"Haiku 5\". Its row shows at 50% opacity, and it has no button \"Move Haiku 5 up\" and no button \"Move Haiku 5 down\". Its star and its switch react to a click.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-166", "SP-HA-163"]
+  },
+  {
+    "id": "MO-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" has three built-in models that are shown and the custom model \"my-model\". A person clicks \"Disable all\" in the section \"Models\". The three built-in models are in the group \"Hidden from picker\", and \"my-model\" is not.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-147", "SP-HA-312"]
+  },
+  {
+    "id": "MO-09.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One of the three built-in models of the account \"Claude\" is hidden. The button of the section \"Models\" is \"Disable all\", and it is not \"Enable all\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-147"]
+  },
+  {
+    "id": "MO-09.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Each built-in model of the account \"Claude\" is hidden, and the custom model \"my-model\" is shown. The button of the section \"Models\" is \"Enable all\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-148", "SP-HA-312"]
+  },
+  {
+    "id": "MO-09.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Each built-in model of the account \"Claude\" is hidden. A person clicks \"Enable all\". Each built-in model is shown again, and the list has no label \"Hidden from picker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-148", "SP-HA-155"]
+  },
+  {
+    "id": "MO-09.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person changed the models of the account \"Claude\". A person clicks \"Move Sonnet 5.5 up\". The list shows \"Sonnet 5.5\", then \"Opus 5\", then \"Haiku 5\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-163", "SP-HA-152"]
+  },
+  {
+    "id": "MO-09.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person changed the models of the account \"Claude\". A person clicks \"Move Opus 5 down\". The list shows \"Sonnet 5.5\", then \"Opus 5\", then \"Haiku 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-164", "SP-HA-152"]
+  },
+  {
+    "id": "MO-09.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Opus 5\" of the account \"Claude\" is a favourite, and \"Sonnet 5.5\" and \"Haiku 5\" are not. The button \"Move Sonnet 5.5 up\" is disabled, because \"Sonnet 5.5\" is the first model of its group.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-163"]
+  },
+  {
+    "id": "MO-09.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Opus 5\" of the account \"Claude\" is the only favourite. The button \"Move Opus 5 down\" is disabled, because \"Opus 5\" is the last model of its group.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-164"]
+  },
+  {
+    "id": "MO-09.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the two arrow buttons of \"Sonnet 5.5\". The tooltips are \"Move up\" and \"Move down\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-163", "SP-HA-164"]
+  },
+  {
+    "id": "MO-09.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moved \"Haiku 5\" above \"Opus 5\" on the page Harnesses. The person opens the model picker of the composer and the tab \"Claude\". The first model of the list is \"Haiku 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-263"]
+  },
+  {
+    "id": "MO-09.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" has the built-in models \"Opus 5\" and \"Haiku 5\" and the custom models \"model-b\" and \"model-a\", which a person added in this order. No person changed the order. The list shows \"Opus 5\", \"Haiku 5\", \"model-b\", \"model-a\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-152"]
+  },
+  {
+    "id": "MO-09.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" has the custom model \"my-model\" at the end of its shown models. A person clicks \"Move my-model up\". The row \"my-model\" is one place higher.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-312", "SP-HA-163"]
+  },
+  {
+    "id": "MO-09.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An account has 7 built-in models and 1 custom model. The section \"Models\" shows a field with the placeholder \"Filter models\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-146"]
+  },
+  {
+    "id": "MO-09.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An account has 7 models. The section \"Models\" has no field \"Filter models\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-146"]
+  },
+  {
+    "id": "MO-09.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An account has 8 models, and one has the name \"GPT-5.2 Codex\" and the slug \"gpt-5.2-codex\". A person types \"CODEX\" in \"Filter models\". The list shows only the models whose name or slug has \"codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-146"]
+  },
+  {
+    "id": "MO-09.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An account has 8 models, and one is a custom model with the name \"Team model\" and the slug \"acme-large\". A person types \"acme\" in \"Filter models\". The list shows \"Team model\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-146", "SP-HA-312"]
+  },
+  {
+    "id": "MO-09.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An account has 8 models, and one is a custom model with the name \"Team model\" and the slug \"acme-large\". A person types \"team\" in \"Filter models\". The list shows \"Team model\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-146", "SP-HA-312"]
+  },
+  {
+    "id": "MO-09.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Filter models\" has a text. A person presses Escape in the field. The field is empty, the list shows each model, and Settings stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-146"]
+  },
+  {
+    "id": "MO-09.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Filter models\" has a text, and the list shows a model that is not hidden. The row has no button \"Move up\" and no button \"Move down\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-146", "SP-HA-163"]
+  },
+  {
+    "id": "MO-09.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An account has 8 models, and none has \"zzz\" in its name or slug. A person types \"zzz\" in \"Filter models\". The list shows \"No models match.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-167"]
+  },
+  {
+    "id": "MO-09.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness gives no model for an account, and the account has no custom model. The section \"Models\" shows \"No models reported for this account yet.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-168"]
+  },
+  {
+    "id": "MO-09.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An account has 8 models, and 2 of them are hidden. A person types a filter text that matches one model. The count line shows \"8 models · 2 hidden\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-149"]
+  },
+  {
+    "id": "MO-09.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An account has 1 model, and the model is shown and is not a favourite. The count line shows \"1 model\" and no other part.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-149"]
+  },
+  {
+    "id": "MO-09.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" has the favourite \"Opus 5\" and two other shown models. The group label \"All\" is above the first of the two.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-154"]
+  },
+  {
+    "id": "MO-09.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" has no favourite and no hidden model. The list has no label \"All\" and no label \"Hidden from picker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-154", "SP-HA-155"]
+  },
+  {
+    "id": "MO-09.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An account has a model with a fast mode and no reasoning effort. Its row shows \"Fast mode · No reasoning\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-162"]
+  },
+  {
+    "id": "MO-09.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An account has the model \"GPT-5.2 Codex\" with the slug \"gpt-5.2-codex\", and a custom model whose name is the same as its slug. The first row shows the name and then the slug. The second row shows the text one time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-159", "SP-HA-160"]
+  },
+  {
+    "id": "MO-09.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The slug of a model is cut in its row, because it is longer than the space. A person moves the pointer to the name of the model. A tooltip shows the full slug.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-264"]
+  },
+  {
+    "id": "MO-09.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" get different lists of models from the Harness. A person selects the one and then the other on the page Harnesses. The section \"Models\" shows the models of the selected account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-262"]
+  }
+]

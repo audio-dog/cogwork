@@ -11,7 +11,16 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A star on a model, in the picker and in Settings → Providers → Models. The picker has a Favorites group.",
-    "files": ["apps/web/src/components/chat/ModelListRow.tsx", "packages/contracts/src/settings.ts"],
+    "files": [
+      "apps/web/src/components/chat/ModelListRow.tsx",
+      "apps/web/src/components/chat/ModelPickerContent.tsx",
+      "apps/web/src/components/chat/ModelPickerSidebar.tsx",
+      "apps/web/src/components/settings/ProviderModelsSection.tsx",
+      "apps/web/src/modelOrdering.ts",
+      "apps/web/src/hooks/useSettings.ts",
+      "packages/shared/src/serverSettings.ts",
+      "packages/contracts/src/settings.ts"
+    ],
     "bears": [
       "LP-284",
       "SP-HA-312",
@@ -20,7 +29,18 @@
       "SP-HA-153",
       "SP-HA-157",
       "SP-HA-158",
-      "SP-HA-300"
+      "SP-HA-300",
+      "SP-HA-263",
+      "SP-HA-320",
+      "SP-HA-60",
+      "SP-MP-12",
+      "SP-MP-19",
+      "SP-MP-20",
+      "SP-MP-21",
+      "SP-MP-34",
+      "SP-MP-56",
+      "SP-MP-60",
+      "AS-4008"
     ]
   },
   {
@@ -35,8 +55,37 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The picker shows a mode as unavailable and gives the cause: Claude settings turn auto mode off, or the managed policy limit.",
-    "files": [],
-    "bears": ["HI-01", "SP-15", "SP-16", "PO-04"]
+    "files": [
+      "docs/user/permission-modes.md",
+      "apps/web/src/components/chat/runtimeModeConfig.ts",
+      "apps/web/src/components/chat/ComposerFooterControls.tsx",
+      "apps/web/src/components/ComposerContextPermissions.tsx",
+      "apps/web/src/state/runtimeModeLimits.ts",
+      "packages/client-runtime/src/contractLabels.ts",
+      "apps/server/src/provider/ProviderRegistry.ts",
+      "apps/server/src/provider/Drivers/ClaudeDriver.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts"
+    ],
+    "bears": [
+      "HI-01",
+      "SP-15",
+      "SP-16",
+      "PO-04",
+      "HT-1322",
+      "LP-126",
+      "LP-285",
+      "SP-TH-83",
+      "SP-TH-138",
+      "MA-705",
+      "MA-1005",
+      "PO-22",
+      "HI-51",
+      "CU-04",
+      "AS-4003",
+      "AS-4004",
+      "AS-4005"
+    ]
   },
   {
     "id": "MO-15",
@@ -50,8 +99,14 @@
     "proof": "scenario",
     "answer": "In",
     "does": "An Appearance setting shows the effort as a label or as bars.",
-    "files": [],
-    "bears": ["MO-03", "CA-08", "LP-280", "SP-AP-56", "SP-AP-237"]
+    "files": [
+      "apps/web/src/components/settings/AppearanceSettingsPanel.tsx",
+      "apps/web/src/components/chat/ComposerModelEffort.tsx",
+      "apps/web/src/components/chat/EffortGlyph.tsx",
+      "apps/web/src/components/chat/ComposerControlsBar.tsx",
+      "packages/contracts/src/settings.ts"
+    ],
+    "bears": ["CA-08", "LP-280", "SP-AP-56", "SP-AP-237", "SP-AP-233", "SP-AP-169", "SP-AP-32", "LP-D10"]
   },
   {
     "id": "MO-16",
@@ -65,7 +120,15 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A new model has a badge. Older models are in a group that the person opens.",
-    "files": [],
-    "bears": []
+    "files": [
+      "apps/web/src/components/chat/ModelListRow.tsx",
+      "apps/web/src/components/chat/ModelPickerContent.tsx",
+      "apps/web/src/components/chat/modelPickerKeys.ts",
+      "apps/web/src/modelSelection.ts",
+      "packages/provider-core/src/server/ModelCatalog.ts",
+      "apps/server/src/provider/ModelManifest.ts",
+      "apps/server/src/provider/model-manifest.json"
+    ],
+    "bears": ["SP-Q409", "PH-34", "SP-MP-62", "SP-MP-40", "SP-MP-41", "AS-4001"]
   }
 ]
