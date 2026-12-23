@@ -92,7 +92,19 @@
       },
       { "row": "SS-22", "reason": "How Cogwork removes the conversation of an old Run. AU-22 lists it." },
       { "row": "SS-44", "reason": "The state of a steer. TC-03 lists it." },
-      { "row": "SS-A5", "reason": "The confirmation before a delete. TH-11, TH-18 and TH-44 list it." }
+      { "row": "SS-A5", "reason": "The confirmation before a delete. TH-11, TH-18 and TH-44 list it." },
+      {
+        "row": "AS-4504",
+        "reason": "Not SH-04: the button \"Open diff\" and the row of an edit are DI-11, which lists the row and has the line (DI-11.7)."
+      },
+      {
+        "row": "MA-1207",
+        "reason": "Not SH-01: the ticket that builds the projector measures the append, and TC-01 builds it (SS-30). SH-01 reads the index."
+      },
+      {
+        "row": "MA-701",
+        "reason": "Not SH-01: the row is a rule for the code that reads the stream of `chat()`, and TC-01 builds the projector and lists it. SH-01 reads the index."
+      }
     ],
     "toOthers": [
       { "row": "WR-Q1", "feature": "AU-06" },
@@ -163,7 +175,6 @@
       { "row": "SS-A6", "feature": "ST-28" },
       { "row": "MA-429", "feature": "TL-8" },
       { "row": "HE-09", "feature": "TL-8" },
-      { "row": "AS-6302", "feature": "TL-8" },
       { "row": "LP-224", "feature": "TL-1" },
       { "row": "LP-224", "feature": "TC-15" },
       { "row": "SP-CH-14", "feature": "ST-12" },

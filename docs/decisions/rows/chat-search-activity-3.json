@@ -341,7 +341,7 @@
     ],
     "proof": "scenario",
     "feature": "SH-04",
-    "cites": ["LP-210", "AS-6302"]
+    "cites": ["LP-210", "AS-5708"]
   },
   {
     "id": "SH-04.2",
@@ -352,7 +352,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SH-04",
-    "cites": ["LP-210", "AS-6302"]
+    "cites": ["LP-210", "AS-5708"]
   },
   {
     "id": "SH-04.3",

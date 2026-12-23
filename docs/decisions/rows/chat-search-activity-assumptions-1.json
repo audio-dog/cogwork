@@ -11,17 +11,6 @@
     "state": "open"
   },
   {
-    "id": "AS-6302",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "LP-210 gives the summary line \"Read 3 files, searched files\", and the component of the prototype writes \"Read 3 files and searched files\" for the same calls. The spec assumes the text of the component: two actions with \"and\"; three or more with commas and \"and\" before the last one; two named actions at most, and then \"performed {n} other actions\". The other choice: a comma between all actions.",
-    "reason": "The function `summarizeToolGroup` of `layout-prototype-work-log-summaries.ts`, which has the words of t3code. The row is a short form of it.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-6303",
     "ticket": 1537,
     "kind": "assumption",
@@ -61,6 +50,17 @@
     "system": "chat",
     "words": "A Project folder can hold many Repositories, an ignored Repository keeps its files in the folder (PM-20), and an External folder is outside the Project folder (PM-19). No row says which of them the search in the files reads. The spec assumes that the dialog searches each file below the working folder of the thread that Git does not ignore, in each Repository there, also in a Repository that the person ignored. It does not search an External folder that is outside the working folder. The other choice: it leaves out the ignored Repositories, or it adds the External folders.",
     "reason": "PM-20 lists what an ignore changes: the pickers, the worktrees and the Runs. It does not name the search. t3code searches one folder.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6307",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-CH-13 and SP-CH-14 say that approvals and questions always show. LP-217 puts an answered request into the fold of a completed turn, and \"Zen\" has no fold (LP-224). The spec assumes that with \"Zen\" the line of an answered request stays in the timeline after the turn ends, for example \"Command approval · Approved\" or \"Answered questions · Old name: No alias\". With the other three values, the line goes into the fold \"Worked for\". The other choice: with \"Zen\", the line goes when the turn ends, as in the prototype.",
+    "reason": "SP-CH-13 says \"always\" on the page of the setting. Without a fold, the person has no way to see the answered request in that view. t3code also keeps an answered question in Zen.",
     "sources": [],
     "proof": "scenario",
     "state": "open"

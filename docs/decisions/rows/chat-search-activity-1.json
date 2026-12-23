@@ -98,7 +98,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The thread A has the message \"Repair the login test\". The thread B has the message \"Test the new login page\". A person types \"login test\" with the quotation marks in the command palette. The group \"In messages\" shows A, and not B.",
+    "words": "The thread A has the message \"Repair the login test\". The thread B has the message \"Test the new login page\". The titles of the two threads have neither \"login\" nor \"test\". A person types \"login test\" with the quotation marks in the command palette. The group \"In messages\" shows A, and not B.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L12"
     ],

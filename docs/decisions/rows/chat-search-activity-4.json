@@ -26,7 +26,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent runs the command `pnpm test`, and the command has not ended. The person looks at the timeline. The row of the call shows \"Running pnpm\" with a shimmer.",
+    "words": "The agent runs the command `pnpm test`, and the command has not ended. The person looks at the timeline. The row of the call shows \"Running pnpm\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SH-04",
@@ -107,11 +107,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A command of a Claude Code thread failed, and no text of the Harness has its exit code. The person opens the row of the command. The row has the mark of a failed call and the output, and no text \"exit\".",
-    "sources": [],
+    "words": "A command of a Claude Code thread failed, and no text of the Harness has its exit code. The person opens the row of the command. The accessible name of the row ends with \", tool call failed\", and the row shows the output and no text \"exit\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log-tool-calls.tsx"
+    ],
     "proof": "scenario",
     "feature": "SH-04",
-    "cites": ["MA-411"]
+    "cites": ["MA-411", "LP-210"]
   },
   {
     "id": "SH-04.15",
@@ -378,8 +380,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Tool calls in chat\" is \"Zen\". The turn runs, and the agent gave no text. The preview line above \"Working for\" shows \"Thinking\".",
-    "sources": [],
+    "words": "\"Tool calls in chat\" is \"Zen\". The turn runs, and the agent gave no reply text and no reasoning text. The preview line above \"Working for\" shows \"Thinking\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log.tsx"
+    ],
     "proof": "scenario",
     "feature": "SH-05",
     "cites": ["LP-224", "LP-208"]

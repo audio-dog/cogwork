@@ -131,10 +131,258 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Claude Code turn has a reasoning block with no text and then a reply. The turn ends. The timeline has no row for the reasoning.",
+    "words": "A Claude Code turn has a reasoning block with no text and then a reply, and no Tool call. The turn ends. The timeline shows the reply, and it has no row for the reasoning and no line \"Worked for\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SH-06",
-    "cites": ["HE-12", "AS-6304"]
+    "cites": ["HE-12", "AS-6304", "LP-217"]
+  },
+  {
+    "id": "SH-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent the message \"Watch the tokenizer\" in the conversation beside the Workflow \"Nightly triage\", and no thread has the word \"tokenizer\". The person types \"tokenizer\" in the command palette. The palette does not show the conversation.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["AS-7005"]
+  },
+  {
+    "id": "SH-03.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has an External folder, and only a file of the External folder has the word \"tokenizer\". A person types \"tokenizer\" in the dialog \"Search file contents in cogwork\". The dialog shows \"No results found.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-03",
+    "cites": ["PM-19", "AS-6306"]
+  },
+  {
+    "id": "SH-04.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of a Claude Code thread runs, and the private output file of the CLI has the text \"test 1 passed\". The person opens the row of the command. The row shows \"test 1 passed\" before the command ends.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["MA-Q5", "HE-06"]
+  },
+  {
+    "id": "SH-04.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent on Claude Code calls the Cogwork Tool `thread-list`. The timeline shows the row of the call with the name `thread-list`, and no text \"mcp__\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["HE-09"]
+  },
+  {
+    "id": "SH-04.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent on Codex calls the Cogwork Tool `thread-list`. The timeline shows the row of the call with the name `thread-list`, and no text \"mcp__\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["HE-09"]
+  },
+  {
+    "id": "SH-04.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 400 px high, and a group has 40 calls. The person clicks the group. The list \"Tool calls\" is at most 200 px high, and it scrolls.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "SH-04.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls a tool of its Harness with the name `frobnicate`, which Cogwork does not know. The timeline shows a row for the call.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["MA-429"]
+  },
+  {
+    "id": "SH-04.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline has the row of a call of the tool `frobnicate`, which Cogwork does not know, and the call ended. The person opens the row. It shows the name `frobnicate`, the arguments, the state and the result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-04",
+    "cites": ["MA-429"]
+  },
+  {
+    "id": "SH-05.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\", and the thread works. The agent asks for the approval of a command, and the person clicks \"Approve\". The timeline shows the line \"Command approval · Approved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "SP-CH-14", "LP-255"]
+  },
+  {
+    "id": "SH-05.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide all\", and the thread works. The agent asks for the approval of a command, and the person clicks \"Approve\". The timeline shows the line \"Command approval · Approved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "SP-CH-14", "LP-255"]
+  },
+  {
+    "id": "SH-05.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\", and the thread works. The person answered \"No alias\" to the question \"Old name\" of the agent. The timeline shows the line \"Answered questions · Old name: No alias\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "SP-CH-14"]
+  },
+  {
+    "id": "SH-05.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide all\", and the thread works. The person answered \"No alias\" to the question \"Old name\" of the agent. The timeline shows the line \"Answered questions · Old name: No alias\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "SP-CH-14"]
+  },
+  {
+    "id": "SH-05.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\". A person approved the request of a command, and then the turn ended with a reply. The timeline shows the line \"Command approval · Approved\" and the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["AS-6307", "SP-CH-13", "LP-255"]
+  },
+  {
+    "id": "SH-05.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\". The person answered \"No alias\" to the question \"Old name\", and then the turn ended with a reply. The timeline shows the line \"Answered questions · Old name: No alias\" and the reply.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["AS-6307", "SP-CH-13"]
+  },
+  {
+    "id": "SH-05.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide all\", and the thread works. The agent changed `src/app.ts` with its edit tool and then wrote a text. The timeline shows no row for `src/app.ts` and no text \"Changed 1 file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "LP-224"]
+  },
+  {
+    "id": "SH-05.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\", and the thread works. The agent changed `src/app.ts` with its edit tool and then wrote a text. The timeline shows no row for `src/app.ts` and no text \"Changed 1 file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "LP-224"]
+  },
+  {
+    "id": "SH-05.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide all\", and the thread works. The agent searched the files, searched the web, and then wrote a text. The timeline shows no row and no group for the two searches.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "LP-224"]
+  },
+  {
+    "id": "SH-05.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"quiet chat\" in the search of Settings. The results have \"Tool calls in chat\" with \"Chat › Activity\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "SP-CH-12"]
+  },
+  {
+    "id": "SH-05.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The select of \"Tool calls in chat\" shows \"Zen\". A person clicks the reset button \"Reset Tool calls in chat to default\". The select shows \"Show all\", and the reset button does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-20", "SP-FR-109", "SP-FR-110"]
+  },
+  {
+    "id": "SH-05.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Zen\" and then \"Show all\" in the row \"Tool calls in chat\". The row shows the reset button \"Reset Tool calls in chat to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-20", "SP-FR-110"]
+  },
+  {
+    "id": "SH-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn has the reasoning text \"I read the parser first.\", then a command, and then a reply. The turn ends. The timeline shows the closed line \"Worked for\" with the time of the turn, and no row \"I read the parser first.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-06",
+    "cites": ["LP-217", "LP-209"]
+  },
+  {
+    "id": "SH-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The work of a completed turn is closed below \"Worked for\", and it has the reasoning text \"I read the parser first.\" The person clicks \"Worked for\". The timeline shows the row \"I read the parser first.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-06",
+    "cites": ["LP-217", "LP-209"]
   }
 ]
