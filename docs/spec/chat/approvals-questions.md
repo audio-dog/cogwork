@@ -59,9 +59,9 @@ The hooks of a Repository are code that runs on the machine of the person.
 <!-- decisions:features AQ-07 -->
 <!-- decisions:end -->
 
-## A rule for the cases of the Harness test set
+## A row that a later row replaced
 
-This row belongs to no feature. It is about how a case starts the daemon.
+This row belongs to no feature. Its words name the row that has its place.
 
-<!-- decisions:rows MA-127 -->
+<!-- decisions:rows HI-49 -->
 <!-- decisions:end -->

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "AQ-05.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Keep it\" for the answer to a question with options. A person clicks an option in the drawer, and a toast shows \"Your typed text was set aside\" and \"It will be back in the composer once the question is answered.\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/usePendingThreadRequests.ts#L580-L593"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Keep it\" for the answer to one question that takes one option. A person clicks an option in the drawer, and the fake Harness gets only the option, and the composer then shows \"Keep it\" in the draft of the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/usePendingThreadRequests.ts#L530-L593"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks two questions in one request, and the answers of a person have 100 files together. The person attaches one more file, and the composer does not take it, and the text \"You can attach up to 100 files per message.\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useComposerAttachmentIntake.ts#L212-L214"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The draft of the thread has 60 files, and the answer to a question has 50 files. A person clicks an option in the drawer, and a toast shows \"The attachment limit has been reached.\", and the drawer stays and the fake Harness got no answer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/usePendingThreadRequests.ts#L572-L579"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread calls the Tool `ask-person` with a question. A person answers it with \"See the log\" and `log.txt`, and the result of the call has \"See the log\" and the path of the saved `log.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": ["AS-6106", "SS-21"]
+  },
+  {
+    "id": "AQ-06.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question that does not block the turn shows. A person clicks \"Dismiss question without answering\", and the timeline shows the line \"Question dismissed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-06.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question \"Old name\" with the option \"No alias\" does not block the turn, and the turn runs. A person clicks \"No alias\", and the timeline shows the line \"Answered questions · Old name: No alias\", and no message of the person with the answer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/session-logic.ts#L618-L645"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["HI-46", "LP-261"]
+  },
+  {
+    "id": "AQ-06.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn ended, and its question \"Old name\" with the option \"No alias\" continues to show. A person clicks \"No alias\", and the timeline shows the line \"Answered questions · Old name: No alias\", and the new turn starts with a message of the person that has the question and \"No alias\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/session-logic.ts#L618-L645"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["HI-46", "LP-261"]
+  },
+  {
+    "id": "AQ-06.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread ended, and its question that does not block the turn waits. A person clicks \"Settle\" on the card of the thread, and the card leaves the open list, and the fake Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["WR-47", "AS-6104"]
+  },
+  {
+    "id": "AQ-06.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person settled a thread whose question did not block the turn. The person opens the thread, and no drawer shows above the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["AS-6104"]
+  },
+  {
+    "id": "AQ-07.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits in a Claude Code thread. A person sends \"Use a new branch\", and the Tool call gives the failure \"The person declined to run this repository's push hooks. Nothing was pushed and no PR was opened.\", and the fake Harness then gets \"Use a new branch\" as a steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["HI-45", "AS-6101", "MA-1001"]
+  },
+  {
+    "id": "AQ-07.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits. A person sends \"Use a new branch\", and the timeline shows \"Use a new branch\" one time, as a message of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["HI-45", "AS-6101"]
+  },
+  {
+    "id": "AQ-07.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits in a Claude Code thread, and the composer is empty. The placeholder of the composer is \"Send a message to decline and redirect the agent\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["AS-6101"]
+  },
+  {
+    "id": "AQ-07.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the hook `.husky/pre-push`, and the thread is in \"Supervised\" on Claude Code with the branch `fix/login`. Its Subagent \"Publish the fix\" calls the Tool `publish-pull-request`. A card above the composer shows \"Approval needed from Publish the fix\", \"Run this repository's push hooks?\", \"Branch\" with `fix/login`, and \"Hook file\" with `.husky/pre-push`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["HI-40", "LP-257", "LP-260"]
+  },
+  {
+    "id": "AQ-07.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the hook file `.husky/pre-push`, and its Git configuration has a hook for `pre-push` with the command `pnpm lint`. The agent of a thread in \"Supervised\" on Claude Code calls the Tool `publish-pull-request`, and the question shows \"Hook file\" with `.husky/pre-push` and \"Configured hook\" with `pnpm lint`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["MA-1001", "LP-257"]
+  },
+  {
+    "id": "AQ-07.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Run waits for the answer to \"Run this repository's push hooks?\". A person opens the thread of the Run, and the Run banner shows \"Needs approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["AM-10", "SL-19"]
+  }
+]

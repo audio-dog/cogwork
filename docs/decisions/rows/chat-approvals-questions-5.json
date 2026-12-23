@@ -44,9 +44,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The drawer shows the first of two questions, and the composer shows the tile of `log.txt`. A person goes to the second question, and the composer does not show the tile. The person clicks \"Previous\", and the composer shows the tile again.",
+    "words": "The drawer shows the first of two questions with checkboxes, no checkbox is selected, and the composer shows only the chip `log.txt`. A person presses Enter, and the drawer shows the second question and the composer does not show the chip. The person clicks \"Previous\", and the composer shows the chip again.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/pendingUserInput.ts#L86-L88"
     ],
     "proof": "scenario",
     "feature": "AQ-05",
@@ -57,7 +58,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The composer of a thread has the tile of `notes.txt` in its draft, and the agent asks a question. The composer does not show `notes.txt` while the question shows, and after the answer it shows `notes.txt` again.",
+    "words": "The composer of a thread has the chip `notes.txt` in its draft, and the agent asks a question. The composer does not show `notes.txt` while the question shows, and after the answer it shows `notes.txt` again.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"
     ],
@@ -70,7 +71,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The composer shows the tile of `log.txt` for the answer to a question. A person clicks an option in the drawer, and the fake Harness gets the option and no path, and the composer then shows `log.txt` in the draft of the thread.",
+    "words": "The composer shows the chip `log.txt` for the answer to a question. A person clicks an option in the drawer, and the fake Harness gets the option and no path, and the composer then shows `log.txt` in the draft of the thread.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/questionAttachments.ts#L336-L361"
     ],
@@ -157,11 +158,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A question that does not block the turn shows, and the turn runs. A person types \"Only the first one\" in the composer and presses Enter, and the fake Harness gets \"Only the first one\" as a steer of the turn.",
+    "words": "A question that does not block the turn shows, and the turn runs. A person types \"Only the first one\" in the composer and presses Enter, and the drawer goes and the fake Harness gets \"Only the first one\" as the answer to the question, in a steer of the turn.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-06",
-    "cites": ["HI-46"]
+    "cites": ["HI-46", "AS-6102"]
   },
   {
     "id": "AQ-06.5",

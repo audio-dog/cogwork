@@ -1,0 +1,184 @@
+[
+  {
+    "id": "AQ-01.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval of a command that has the control character U+001B in it. The box of the request shows \"U+001B\" at the place of the character.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-707"]
+  },
+  {
+    "id": "AQ-01.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval of a command of two lines, and the second line starts with a tab. The box of the request shows the two lines and the space of the tab, and it shows no name of a character.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-707"]
+  },
+  {
+    "id": "AQ-01.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits, and the clock moves 10 minutes forward. A person clicks \"Approve\", and the Harness process that asked gets the answer and continues the turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["PO-31", "PO-01"]
+  },
+  {
+    "id": "AQ-01.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is in dark mode, and the approval request of a command waits. The main view has a dark background, and the command and \"Waiting for approval\" are light.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "AQ-01.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide, and the approval request of a command of 300 characters with no line break waits. The command wraps, and \"Decline\", \"Approve\" and \"More approval options\" are inside the window, and no part of them is cut.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "AQ-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the approval request of a command, and the card of a Subagent also shows above the composer. A person sends \"Use a different folder\", and the request of the thread becomes the line \"Command approval · Declined\", and the card of the Subagent stays with its buttons.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["HI-45", "AS-6205"]
+  },
+  {
+    "id": "AQ-03.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Subagent waits. A person clicks \"More approval options\" on the card above the composer, then \"Always allow this session\", and the card goes and the fake Harness gets the answer that permits the command of the Subagent for the session.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["HI-41", "LP-260"]
+  },
+  {
+    "id": "AQ-03.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Subagent waits in a Claude Code thread. A person clicks \"More approval options\" on the card above the composer, then \"Cancel\", and the card goes and the fake Harness gets a deny with `interrupt` for the request of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["HI-41", "LP-260"]
+  },
+  {
+    "id": "AQ-03.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Subagent shows above the composer, the thread has no approval request of its own, and the composer is empty. The placeholder of the composer is \"Ask anything. @ files, $ skills, / commands\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["AS-6205"]
+  },
+  {
+    "id": "AQ-04.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows one question with checkboxes that takes an own answer. The checkbox \"Engine types\" is selected, and the text field of the drawer has \"Docs\". A person types \"Only the tests\" in the composer and presses Enter, and the fake Harness gets \"Only the tests\" as the full answer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["AS-6102"]
+  },
+  {
+    "id": "AQ-04.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows the last of three questions, which takes an own answer, and the first two have an answer. A person types \"Keep it\" in the composer and presses Enter, and the drawer goes and the fake Harness gets the three answers in one answer, with \"Keep it\" for the last question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["AS-6102", "HI-46"]
+  },
+  {
+    "id": "AQ-04.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is in dark mode, and the agent asks a question with two options. The drawer above the composer has a dark background, and the text of the question and the labels of the options are light.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "AQ-04.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide, and the agent asks three questions in one request. The header, \"1/3\", the options and \"Next question\" of the drawer are inside the window, and no part of them is cut.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "AQ-05.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows the first of two questions with checkboxes, and the question takes an own answer. No checkbox is selected, and a person attaches `log.txt` and types no text. The button \"Next question\" is enabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/pendingUserInput.ts#L86-L88"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows one question with checkboxes that takes an own answer. No checkbox is selected, and a person attaches `log.txt` and types no text. The person clicks \"Submit answer\", and the fake Harness gets the path of the saved `log.txt` as the answer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/pendingUserInput.ts#L86-L88"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer shows \"See the log\" and the chip `log.txt` for the answer to a question. A person clicks \"Stop generation\", and the drawer goes, and the composer shows \"See the log\" and the chip `log.txt` in the draft of the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/questionAttachments.ts#L378-L441"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  }
+]

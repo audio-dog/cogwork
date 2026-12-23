@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-01",
-    "cites": ["HI-44", "SP-12", "SL-19"]
+    "cites": ["HI-44", "SP-12", "SL-19", "PO-31"]
   },
   {
     "id": "AQ-01.31",
@@ -81,11 +81,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a Run asks for an approval. The clock moves 3 hours forward, and the Run did not end and the request continues to wait.",
+    "words": "The agent of a Run asks for an approval. The clock moves 3 hours forward, and the Run did not end, its banner does not show \"Done\", and the request continues to wait.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-01",
-    "cites": ["SL-19", "SP-12"]
+    "cites": ["SL-19", "SP-12", "SP-13"]
   },
   {
     "id": "AQ-01.38",
@@ -125,11 +125,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An approval request waits in a Claude Code thread, and the composer is empty. The placeholder of the composer is \"Send feedback to decline this request\".",
+    "words": "The approval request of a command waits in a Claude Code thread, and the composer is empty. The placeholder of the composer is \"Send feedback to decline this request\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-02",
-    "cites": ["LP-259", "LP-287"]
+    "cites": ["LP-259", "LP-287", "LP-D11"]
   },
   {
     "id": "AQ-02.2",
