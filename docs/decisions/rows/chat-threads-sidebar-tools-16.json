@@ -119,5 +119,16 @@
     "proof": "scenario",
     "feature": "TH-47",
     "cites": ["LP-109"]
+  },
+  {
+    "id": "TH-42.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor and has a Subagent that runs with the title \"Read the logs\", and the thread details card is open. The person puts the pointer on its row in the section \"Lineage\". The row shows no button \"Stop subagent Read the logs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["AS-5307"]
   }
 ]

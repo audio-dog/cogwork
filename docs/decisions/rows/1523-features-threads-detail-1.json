@@ -450,7 +450,7 @@
       "apps/web/src/components/chat/MessagesTimeline.logic.ts",
       "apps/web/src/components/chat/MessagesTimeline.tsx"
     ],
-    "bears": ["LP-138", "LP-225", "LP-D10", "LP-D3", "LP-D8", "LP-D9", "LP-171"]
+    "bears": ["LP-138", "LP-225", "LP-D10", "LP-D3", "LP-D8", "LP-D9", "LP-171", "RD-2102", "MA-328"]
   },
   {
     "id": "TH-33",
