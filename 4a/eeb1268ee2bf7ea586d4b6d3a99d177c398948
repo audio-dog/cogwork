@@ -1,0 +1,27 @@
+docs/decisions/areas/chat-mcp-settings-agent.json
+  s_c8d82926218d7d::t_fba8e076201ae9 7,158-165
+docs/decisions/rows/chat-mcp-settings-agent-5.json
+  s_c8d82926218d7d::t_9f4664d29c9fb3 174,178,360
+docs/decisions/rows/chat-mcp-settings-agent-6.json
+  s_c8d82926218d7d::t_8ccbaabb934025 7,18
+docs/decisions/rows/chat-mcp-settings-agent-7.json
+  s_c8d82926218d7d::t_066bbe6ca358ee 320-330
+docs/spec/chat/mcp-settings-agent.md
+  s_c8d82926218d7d::t_e12a213eb5a237 38-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4aeeb1268ee2bf7ea586d4b6d3a99d177c398948",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
