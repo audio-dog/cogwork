@@ -1,0 +1,21 @@
+apps/desktop/src/main/engine-command.test.ts
+  s_c8d82926218d7d::t_3bc3f138baac18 20,28,31-32,112,114
+apps/desktop/src/main/engine-command.ts
+  s_c8d82926218d7d::t_49806c98ae72df 32,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "13623543f2ad22c00d384c4287ef3964bd08b074",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
