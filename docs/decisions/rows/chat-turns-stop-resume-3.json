@@ -1,0 +1,399 @@
+[
+  {
+    "id": "TC-10.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Git cannot make the worktree of a Run, because a different worktree uses the branch. A person opens the thread of the Run. The thread shows the worktree setup card with the failure and \"Retry\", and the Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-10",
+    "cites": ["GC-06", "NW-06"]
+  },
+  {
+    "id": "TC-11.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is on Codex. A person sends `/goal All tests pass`. The end of the timeline shows \"Pursuing goal\", the objective \"All tests pass\" and the button \"Clear\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L59"
+    ],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["HI-55", "LP-275", "SL-15"]
+  },
+  {
+    "id": "TC-11.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is on Claude Code. A person sends `/goal All tests pass`. The end of the timeline shows \"Pursuing goal\", the objective \"All tests pass\" and the button \"Clear\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L59"
+    ],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["HI-55", "LP-275", "SL-15"]
+  },
+  {
+    "id": "TC-11.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the goal \"All tests pass\", and its turn ends before the goal is met. A new turn starts with no message of a person, and the end of the timeline shows \"Pursuing goal\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L59"
+    ],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["HE-05", "LP-275"]
+  },
+  {
+    "id": "TC-11.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The end of the timeline shows \"Pursuing goal\". A person clicks \"Pursuing goal\". A popover with the name \"Goal objective\" shows the full objective.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["LP-275"]
+  },
+  {
+    "id": "TC-11.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has a goal, and the agent works. A person clicks \"Stop generation\". The end of the timeline shows \"Goal paused\" with the buttons \"Resume\" and \"Clear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["LP-275"]
+  },
+  {
+    "id": "TC-11.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The end of the timeline of a thread on Codex shows \"Goal paused\". A person clicks \"Resume\". The agent works again, and the line shows \"Pursuing goal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["LP-275"]
+  },
+  {
+    "id": "TC-11.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The end of the timeline shows a goal. A person clicks \"Clear\". The goal line goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["LP-275"]
+  },
+  {
+    "id": "TC-11.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code has a goal, and the agent works. A person clicks \"Stop generation\". The goal line has the button \"Clear\" and no button \"Resume\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadExecution.ts#L954"
+    ],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["HI-01", "LP-275"]
+  },
+  {
+    "id": "TC-11.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is on Codex or on Claude Code. A person types `/` in the empty composer. The menu has `/goal`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["HI-55", "LP-289"]
+  },
+  {
+    "id": "TC-11.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is on Cursor. A person types `/` in the empty composer. The menu does not have `/goal`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["HI-55", "HI-01", "LP-289"]
+  },
+  {
+    "id": "TC-11.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread on Codex that has no goal. A person sends `/goal All tests pass`. The message shows as a queued message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["HI-A1"]
+  },
+  {
+    "id": "TC-11.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works on a goal in a thread on Claude Code. A person sends `/goal clear`. The goal line goes before the turn ends, and the message is not in the queue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["AS-5903"]
+  },
+  {
+    "id": "TC-11.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has a goal. A person selects a model of Claude Code and sends a message. The end of the timeline shows no goal, and no text about the goal shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-11",
+    "cites": ["PH-70", "PH-A6"]
+  },
+  {
+    "id": "TC-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code has a completed turn. A person sends `/compact`. While the Harness compacts, the timeline shows \"Compacting context\" between two rules.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L60"
+    ],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["HI-55", "LP-221", "SL-14"]
+  },
+  {
+    "id": "TC-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code has 182,000 tokens in its context. A person sends `/compact`, and the compaction ends with 24,000 tokens. The timeline shows \"Context compacted 182K → 24K tokens\" between two rules.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L60"
+    ],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["HI-55", "LP-221", "SL-14"]
+  },
+  {
+    "id": "TC-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has a completed turn. A person sends `/compact`. The timeline shows \"Compacting context\", and after the compaction a line that starts with \"Context compacted\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["HI-55", "LP-221", "SL-14"]
+  },
+  {
+    "id": "TC-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Cursor has a completed turn. A person sends `/compact`. The timeline shows \"Compacting context\", and after the compaction a line that starts with \"Context compacted\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["HI-55", "LP-221", "AS-5902"]
+  },
+  {
+    "id": "TC-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is on Cursor. A person types `/` in the empty composer. The menu has `/compact`, and it does not have `/summarize` or `/compress`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["AS-5902", "LP-289"]
+  },
+  {
+    "id": "TC-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness compacts the conversation of a thread. The working row at the end of the timeline shows \"Compacting for\" and the time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-208"]
+  },
+  {
+    "id": "TC-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness compacts the conversation by itself during a turn of a chat thread. The timeline shows \"Context compacted 182K → 24K tokens\", and the turn continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["SL-14", "LP-221"]
+  },
+  {
+    "id": "TC-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness compacts the conversation by itself during a turn in the thread of a Run. The timeline shows \"Context compacted 182K → 24K tokens\", and the turn continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["SL-14", "LP-221"]
+  },
+  {
+    "id": "TC-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The conversation was compacted during a turn, and the turn ended. The work of the turn is in the closed fold \"Worked for\", and the line \"Context compacted 182K → 24K tokens\" stays in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "TC-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread. A person sends `/compact`. The message shows as a queued message, and the compaction starts after the turn ends.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["HI-A1"]
+  },
+  {
+    "id": "TC-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness compacts the conversation of a thread on Cursor. A person sends a message. The message shows as a queued message, and no error shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["HI-23", "HC-2"]
+  },
+  {
+    "id": "TC-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code has 210,000 tokens in its context, and its last turn ended 70 minutes ago. A person opens the thread. The composer shows \"Compact\" and \"210k\" beside the send button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-288", "AS-5904", "SP-HA-211"]
+  },
+  {
+    "id": "TC-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code has 210,000 tokens in its context, and its last turn ended 70 minutes ago. A person opens the thread and types a message. The send button is \"Compact and send\", with the tooltip \"Summarize 210k tokens of history, then send\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-288", "AS-5904"]
+  },
+  {
+    "id": "TC-12.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The send button of a thread is \"Compact and send\". A person clicks it. The timeline shows a line that starts with \"Context compacted\", and the reply to the message comes after that line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-288"]
+  },
+  {
+    "id": "TC-12.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer shows \"Compact\" and \"210k\". A person clicks \"Compact\". The control shows \"Keep\", and the send button is \"Submit message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-288", "AS-5904"]
+  },
+  {
+    "id": "TC-12.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer shows \"Keep\" and \"210k\". A person sends a message. The agent replies, and the timeline shows no line \"Context compacted\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-288"]
+  },
+  {
+    "id": "TC-12.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code has 210,000 tokens in its context, and its last turn ended 69 minutes ago. A person opens the thread. The composer does not show \"Compact\" or \"Keep\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-288"]
+  },
+  {
+    "id": "TC-12.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code has 199,000 tokens in its context, and its last turn ended 70 minutes ago. A person opens the thread. The composer does not show \"Compact\" or \"Keep\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-288"]
+  },
+  {
+    "id": "TC-12.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has 210,000 tokens in its context, and its last turn ended 70 minutes ago. A person opens the thread. The composer does not show \"Compact\" or \"Keep\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-288"]
+  },
+  {
+    "id": "TC-12.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of a thread shows \"Compact\" and \"210k\". The agent starts to work in the thread. The composer does not show \"Compact\" or \"Keep\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["LP-288"]
+  },
+  {
+    "id": "TC-12.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Compact idle threads\" of the page Harnesses is \"Never\". A thread on Claude Code has 210,000 tokens in its context, and its last turn ended 70 minutes ago. A person opens the thread. The composer does not show \"Compact\" or \"Keep\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["SP-HA-229", "LP-288"]
+  }
+]

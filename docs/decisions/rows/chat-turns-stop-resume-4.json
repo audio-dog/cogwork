@@ -1,0 +1,13 @@
+[
+  {
+    "id": "TC-12.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Compact idle threads\" of the page Harnesses is \"Never\", and the Claude account of a thread has \"When you return\" for it. A thread on Claude Code has 210,000 tokens in its context, and its last turn ended 70 minutes ago. A person opens the thread. The composer shows \"Compact\" and \"210k\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-12",
+    "cites": ["SP-HA-229", "SP-HA-211"]
+  }
+]
