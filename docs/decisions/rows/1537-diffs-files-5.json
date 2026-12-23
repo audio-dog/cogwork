@@ -1,0 +1,368 @@
+[
+  {
+    "id": "DI-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person writes \"Use the helper\" in the comment field below the added line 12 of `src/a.ts` in the tab \"Diff\", and clicks \"Comment\". The field goes, \"Use the helper\" shows below line 12, and the composer has a chip \"a.ts L12\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L269",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/composerContextRecords.ts#L112"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person writes \"Use the helper\" in the comment field of a line in the tab \"Diff\", and presses `Mod+Enter`. The composer has a chip for the comment.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffCommentAnnotation.tsx#L172"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the added lines 12 to 15 of `src/a.ts` in the tab \"Diff\" and adds a comment. The composer has a chip \"a.ts L12 to L15\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/composerContextRecords.ts#L112"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a comment to the removed line 7 of `src/a.ts` in the tab \"Diff\". The composer has a chip \"a.ts L7 (before)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/composerContextRecords.ts#L101"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person writes a text in the comment field of a line in the tab \"Diff\", and clicks \"Cancel\". The field goes, no comment shows below the line, and the composer has no new chip.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffCommentAnnotation.tsx#L183"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person writes a text in the comment field of a line in the tab \"Diff\", and presses Escape. The field goes, the right panel stays open, and the composer has no new chip.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffCommentAnnotation.tsx#L136"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A comment field is open below line 12 of `src/a.ts` in the tab \"Diff\". A person puts the pointer on line 20. No plus button shows beside line 20.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L323"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The comment \"Use the helper\" shows below a line of the tab \"Diff\". A person clicks \"Delete comment\" on the comment. The comment goes from the diff, and its chip goes from the composer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffCommentAnnotation.tsx#L104"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the chip \"a.ts L12\" of a comment in the tab \"Diff\". A person removes the chip in the composer. The comment does not show in the diff.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L151"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "DI-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the chip \"a.ts L12\" of the comment \"Use the helper\". A person clicks the chip. A card shows `src/a.ts`, \"Changes · +12\", \"Use the helper\" and the text of line 12.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/composerContextPresentation.tsx#L437"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a comment to line 12 of `src/a.ts` and a comment to line 3 of `src/b.ts` in the tab \"Diff\", and clicks the send button of the composer. The Harness gets one message with the two texts, the two paths, the two line numbers and the lines that the comments quote.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L38",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has two comment chips and no other text. A person clicks the send button. The message goes, and the diff shows no comment.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L151"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the comment \"Use the helper\" on line 12 of `src/a.ts`. The bubble of the message has a chip with a message icon and \"a.ts L12\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/UserMessageContextChips.tsx#L475"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "DI-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bubble of a sent message has the chip \"a.ts L12\" of a comment. A person clicks the chip. A card shows `src/a.ts`, the text of the comment and the lines that it quotes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/UserMessageReviewCommentCard.tsx#L39"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "DI-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with a comment chip, and starts the app again. The bubble of the message still has the chip, and a click on it opens the card of the comment.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "DI-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a comment to a line in the tab \"Diff\", does not send it, and starts the app again. The composer of the thread has the chip, and the diff shows the comment below its line.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L151"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has a comment on line 12 of `src/a.ts`. A turn adds 5 lines above that line. The comment in the tab \"Diff\" shows below the same text at line 17, and the chip in the composer is \"a.ts L17\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L191"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person writes a text in the comment field below line 12 of `src/a.ts` in the tab \"Diff\", and a turn then adds 5 lines above that line. The field shows below the same text at line 17, with the text of the person in it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L182"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows \"Turn 1\". A person adds a comment to a line, and selects \"Changes\" in the source menu. The diff does not show the comment, and the composer still has its chip.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L217"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/a.ts` is open in the right panel as a file. A person drags over the line numbers 3 to 5. A comment field opens below line 5.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1154"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person writes \"Explain this\" in the comment field below line 5 of the open file `src/a.ts`, and clicks \"Comment\". \"Explain this\" shows below line 5, and the composer has a chip \"a.ts L3 to L5\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1070",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/composerContextRecords.ts#L112"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the chip \"a.ts L3 to L5\" of a comment in an open file. A person clicks the chip. A card shows \"File comment · L3 to L5\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/composerContextPresentation.tsx#L437"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open file has a comment below line 5, and its chip is in the composer. A person types a new line above line 1 of the file. The comment shows below line 6, and the chip has the new line numbers.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1037"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open file has a comment below line 5. A person clicks \"Delete comment\" on it. The comment goes from the file, and its chip goes from the composer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1059"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks `a.ts` in the tab \"Files\". The right panel shows the text of the file with line numbers and syntax colours, beside the conversation.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L39",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2057"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" has a row for `src/a.ts`. A person clicks the path in the header of the row. The right panel shows a tab \"a.ts\" with the text of the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1966",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/diffFileActions.ts#L107"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run works in a worktree folder. A person opens that thread and clicks `a.ts` in the tab \"Files\". The right panel shows the text that the file has in the worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": ["WR-67"]
+  },
+  {
+    "id": "DI-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/a.ts` is open in the right panel. A person types `// note` at the end of line 1 and waits for one second. The file on the disk has the new text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1018",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/fileSaveSessions.ts#L175"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  }
+]

@@ -1,0 +1,383 @@
+[
+  {
+    "id": "DI-06.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file picker is open. A person presses Escape. The command palette shows in place of the file picker, and no new tab shows in the right panel.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.tsx#L137",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L367"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file picker is open. A person clicks outside it. The file picker closes, and no new tab shows in the right panel.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L428"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen is open with no Project and no thread. A person presses `Mod+P`. The file picker shows \"Open a project to search its files.\", and its search field is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.tsx#L65"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens `README.md` in the right panel for the first time. The panel shows the source of the file, and the header has the button \"Show rendered markdown\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L41",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1305",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1440"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The source of `README.md` shows in the right panel. A person clicks \"Show rendered markdown\". The panel shows the headings, lists and links of the file as formatted text, and the button becomes \"Show markdown source\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1305",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2020"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected \"Show rendered markdown\" for `README.md`, and then opens `docs/b.md`. The panel shows the formatted text of `docs/b.md`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1440"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The formatted text of `README.md` shows an open item \"Write tests\" of a task list. A person clicks the check box of the item. The file on the disk has `- [x] Write tests`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1274"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The formatted text of `README.md` has a link to `https://example.com`. A person clicks the link. The system browser opens `https://example.com`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": ["FS-A2"]
+  },
+  {
+    "id": "DI-07a.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The formatted text of `README.md` has a relative link to `docs/b.md`. A person clicks the link. The right panel shows `docs/b.md`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2024"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `README.md` has a picture `logo.png` of the same folder. A person clicks \"Show rendered markdown\". The formatted text shows the picture.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2028"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": ["MA-624"]
+  },
+  {
+    "id": "DI-07a.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `README.md` has a picture with an `https:` address. A person clicks \"Show rendered markdown\". The formatted text shows the picture.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": ["MA-628"]
+  },
+  {
+    "id": "DI-07a.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Render math\" is on, and `README.md` has the text `$x^2$`. A person clicks \"Show rendered markdown\". The formatted text shows x² as a formula.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1273"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": ["SP-AP-57"]
+  },
+  {
+    "id": "DI-07a.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens `page.html` in the right panel. The panel shows the page as a browser shows it, and the header has the button \"Show HTML source\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1307",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1445"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page of `page.html` shows in the right panel. A person clicks \"Show HTML source\". The panel shows the source of the file, and the button becomes \"Show rendered page\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1307"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page of `page.html` has a script that writes \"Ready\" into the page. A person opens the file in the right panel. The page shows \"Ready\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/BrowserDocumentFrame.tsx#L284"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens `data.csv`, which has a header line, 3 rows and 2 columns. The panel shows a table with the header line at the top, and \"3 rows · 2 columns\" above it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2035",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/LargeTextViewer.tsx#L354"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens `data.tsv`, which has a header line, 3 rows and 2 columns. The panel shows a table with the header line at the top, and \"3 rows · 2 columns\" above it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2035",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/LargeTextViewer.tsx#L354"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The table of `data.csv` shows in the right panel. A person clicks \"Show source\". The panel shows the lines of the file with their commas, and the button becomes \"Show table\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1306"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens a CSV file with no text. The panel shows \"This file is empty.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/LargeTextViewer.tsx#L419"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens `logo.png`, which is 800 pixels wide and 600 pixels high. The panel shows the picture and \"800 × 600\", and the picture fits in the panel.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PreviewImageContent.tsx#L75"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": ["MA-624"]
+  },
+  {
+    "id": "DI-07a.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A picture of 800 × 600 pixels shows in the right panel. A person clicks \"Actual image size\". The panel shows \"100%\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PreviewImageContent.tsx#L104"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A picture shows at \"100%\" in the right panel. A person clicks \"Zoom in\". The panel shows \"125%\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PreviewImageContent.tsx#L90"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A picture shows at \"100%\" in the right panel. A person clicks \"Zoom out\". The panel shows \"80%\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PreviewImageContent.tsx#L82"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A picture shows at \"125%\" in the right panel. A person clicks \"Fit image\". The full picture shows in the panel, and the button \"Fit image\" has the pressed state.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PreviewImageContent.tsx#L97"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A picture shows in the right panel. A person clicks the picture (\"Zoom logo.png\"). A dialog shows the picture above the app.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PreviewImageContent.tsx#L122",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PreviewImageContent.tsx#L163"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `broken.png` holds no picture. A person opens it in the right panel. The panel shows \"Unable to load image.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PreviewImageContent.tsx#L148"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens `manual.pdf`, which has 3 pages. The panel shows the first page and \"1 / 3 pages\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L597"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The PDF `manual.pdf` shows page 1 of 3. A person clicks \"Next page\". The panel shows page 2 and \"2 / 3 pages\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L613"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The PDF `manual.pdf` shows page 2 of 3. A person clicks \"Previous page\". The panel shows page 1 and \"1 / 3 pages\", and \"Previous page\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L606"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  }
+]

@@ -1,0 +1,389 @@
+[
+  {
+    "id": "DI-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `packages` has only the folder `core`, and `core` has two files. A person clicks `packages` in the tab \"Files\". The tree shows one row `packages/core` with the two files below it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L346",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L432"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folders of the tab \"Files\" are closed. A person clicks \"Expand all folders\". The tree shows the files of each folder, and the button becomes \"Collapse all folders\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L690"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folders of the tab \"Files\" are open. A person clicks \"Collapse all folders\". The tree shows only the top folders and files.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L690"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Git ignores the folder `node_modules`. A person clicks \"Expand all folders\" in the tab \"Files\". The row `node_modules` stays closed, and its name has a muted colour.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L165",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L491"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the folder `src` in the tab \"Files\", opens a different thread, and goes back. The folder `src` is open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L417"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tree of the tab \"Files\" is closed at `src`, and a folder below it has `deep.ts`. A person types \"deep\" in the field \"Search files\". The tree shows `deep.ts` in its folders, and it does not show the files with a different name.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L120",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L141"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"zzzz\" in the field \"Search files\" of the tab \"Files\", and no file has this name. The tab shows \"No matching files.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L739"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Search files\" of the tab \"Files\" has the text \"deep\". A person presses Escape. The field is empty, and the tree shows all files again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L124"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the tree of the tab \"Files\". A person presses `Mod+F`. The focus goes to the field \"Search files\", and the field \"Find in thread\" does not open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L659"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["KB-12"]
+  },
+  {
+    "id": "DI-06.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "More than 200 files have \"test\" in their names. A person types \"test\" in the field \"Search files\" of the tab \"Files\". The tab shows \"More matches available. Refine your search.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L719",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L209"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Files\" is open. An editor outside Cogwork adds `new.ts` to the top of the folder. A person clicks \"Refresh workspace files\". The tree shows `new.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L86"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the refresh button of the tab \"Files\". The tooltip is \"Refresh files\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L90"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Files\" is open. A turn adds `new.ts` to the top of the working folder. The tree shows `new.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L530"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person double-clicks `a.ts` in the tab \"Files\", and then clicks `b.ts`. The right panel has a tab \"a.ts\" and a tab \"b.ts\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L771"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags `a.ts` from the tab \"Files\" to the composer. The composer has a file chip for `a.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L654"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A file is open beside its tree. A person drags the left edge of the tree (\"Resize file explorer\") 60 px to the left. The tree is 60 px wider.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L83"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person made the tree beside an open file 60 px wider, and starts the app again. The tree has the same width as before, and `settings.jsonc` has no key for it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L37"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["SET-07"]
+  },
+  {
+    "id": "DI-06.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the focus is not in the terminal. A person presses `Mod+P`. The file picker opens with the placeholder \"Search files…\", the name of the Project above the list, and the files of the working folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L40",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.tsx#L139",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.tsx#L155"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["KB-3"]
+  },
+  {
+    "id": "DI-06.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in the terminal. A person presses `Mod+P`. The file picker does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["KB-3"]
+  },
+  {
+    "id": "DI-06.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file picker is open. A person presses `Mod+P`. The file picker closes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["KB-3"]
+  },
+  {
+    "id": "DI-06.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Navigation\" has the row \"File Picker: Toggle\" with the key caps of `Mod+P`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["KB-3"]
+  },
+  {
+    "id": "DI-06.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"File\" in the menu of \"Add panel surface\". The file picker opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["AS-306"]
+  },
+  {
+    "id": "DI-06.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file picker opened from \"File\" in the menu of \"Add panel surface\". A person selects `README.md`. The right panel shows a tab \"README.md\" with the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["AS-306"]
+  },
+  {
+    "id": "DI-06.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the command palette and selects \"Go to file\". The file picker opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1804"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file picker is open. A person types \"read\". The list shows `README.md` with its path, and the letters \"READ\" of the name are bold.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.tsx#L27"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file picker is open. A person types \"srcapp\". The list shows `src/app.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.logic.ts#L102"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the file picker shows `README.md` as its first row. A person presses Enter. The file picker closes, and the right panel shows a tab \"README.md\" with the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.tsx#L121",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.tsx#L160"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file picker is open. A person types \"zzzz\", and no file has this name. The list shows \"No matching files.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.tsx#L62"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a folder with no file. A person presses `Mod+P`. The list of the file picker shows \"No files found.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.tsx#L62"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Git ignores the file `dist/out.js`. A person presses `Mod+P` and types \"out.js\". The list does not show `dist/out.js`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/ProjectFilePicker.tsx#L90"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  }
+]
