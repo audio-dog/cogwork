@@ -1,0 +1,35 @@
+docs/decisions/rows/1771-map-check-1.json
+  s_c8d82926218d7d::t_d24d3ce71f3b60 29-31
+docs/decisions/rows/1714-decisions-to-proof-1.json
+  s_c8d82926218d7d::t_d24d3ce71f3b60 149-151,160-162
+docs/decisions/rows/1770-map-check-1.json
+  s_c8d82926218d7d::t_d24d3ce71f3b60 46-48,60-62
+docs/decisions/rows/1714-map-check-1.json
+  s_c8d82926218d7d::t_d24d3ce71f3b60 14-16
+docs/decisions/rows/1768-map-check-1.json
+  s_c8d82926218d7d::t_d24d3ce71f3b60 37-39,51-53
+docs/decisions/rows/1531-map-check-1.json
+  s_c8d82926218d7d::t_d24d3ce71f3b60 25-27
+docs/decisions/areas/chat-threads-sidebar-tools.json
+  s_c8d82926218d7d::t_32c0897fffb72b 69-88,93-96,143-450
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_c7e48581d4d338 138-139
+docs/decisions/rows/workflows-automation-schedule-triggers-2.json
+  s_c8d82926218d7d::t_ffbc66e5e56963 370-380
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b6366ecc39d96a0d742a12b613deb6402278ec47",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
