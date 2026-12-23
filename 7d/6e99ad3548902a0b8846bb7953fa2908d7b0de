@@ -1,0 +1,47 @@
+docs/decisions/areas/workflows-workflow-editor.json
+  s_c8d82926218d7d::t_22bc72bd632e99 41-191
+docs/decisions/rows/1523-features-automation-workflow-editor.json
+  s_c8d82926218d7d::t_c9935806ba25c2 1-514
+docs/decisions/rows/workflows-workflow-editor-1.json
+  s_c8d82926218d7d::t_a0a02543d8d774 1-386
+docs/decisions/rows/workflows-workflow-editor-10.json
+  s_c8d82926218d7d::t_e30b8dc99e89f8 1-246
+docs/decisions/rows/workflows-workflow-editor-2.json
+  s_c8d82926218d7d::t_5e349cd4a35da1 1-397
+docs/decisions/rows/workflows-workflow-editor-3.json
+  s_c8d82926218d7d::t_c8e7dabbbda09c 1-395
+docs/decisions/rows/workflows-workflow-editor-4.json
+  s_c8d82926218d7d::t_09ce71a9d42b64 1-392
+docs/decisions/rows/workflows-workflow-editor-5.json
+  s_c8d82926218d7d::t_b954fe072dba54 1-388
+docs/decisions/rows/workflows-workflow-editor-6.json
+  s_c8d82926218d7d::t_b6f203142df344 1-379
+docs/decisions/rows/workflows-workflow-editor-7.json
+  s_c8d82926218d7d::t_9ffc3563789a6f 1-376
+docs/decisions/rows/workflows-workflow-editor-8.json
+  s_c8d82926218d7d::t_84f7724c60d54e 1-387
+docs/decisions/rows/workflows-workflow-editor-9.json
+  s_c8d82926218d7d::t_324e193477e127 1-398
+docs/decisions/rows/workflows-workflow-editor-assumptions-1.json
+  s_c8d82926218d7d::t_58202f003fc227 1-157
+docs/decisions/rows/workflows-workflow-editor-assumptions-2.json
+  s_c8d82926218d7d::t_d41b2ad7406af7 1-101
+docs/spec/workflows/workflow-editor.md
+  s_c8d82926218d7d::t_a67a7bab426688 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7d6e99ad3548902a0b8846bb7953fa2908d7b0de",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
