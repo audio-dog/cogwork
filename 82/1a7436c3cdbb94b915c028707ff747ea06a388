@@ -1,0 +1,293 @@
+docs/decisions/rows/1514-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-17
+docs/decisions/rows/1528-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-173
+docs/decisions/rows/1680-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-58
+docs/decisions/rows/1689-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-99
+docs/decisions/rows/1520-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-255
+docs/decisions/rows/1532-map-check-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-96
+docs/decisions/rows/1711-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-113
+docs/decisions/rows/1739-settings-harnesses-a-8.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 38
+docs/decisions/rows/1755-workflows-runs-catalog-3.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 226,242,258,274,290,306
+docs/decisions/rows/1712-portable-handoff-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 7,35-37,60-62,72-74,84-86,96-98
+docs/decisions/rows/1532-deletion-list-p18-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 48-50
+docs/decisions/rows/1530-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-145
+docs/decisions/rows/1739-settings-source-worktrees-7.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 97,173,218,263
+docs/decisions/rows/1698-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-60
+docs/decisions/rows/1520-map-check-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-42
+docs/decisions/rows/1739-settings-keybindings-9.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 8,23
+docs/decisions/rows/1526-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-75
+docs/decisions/rows/1513-data-folder-setting.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 7,23-25,35-37,47-49,58-60,82-84,93-95,104-106
+docs/decisions/rows/1535-chat-home-catalog-5.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 387,418,434
+docs/decisions/rows/1739-settings-frame-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 127,142,148,157,163,217,232
+docs/decisions/rows/1755-workflows-runs-catalog-4.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 7,71,102
+docs/decisions/rows/1525-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-30
+docs/decisions/rows/1532-deletion-list-p04-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 103,115
+docs/decisions/rows/1739-settings-tools-model-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 352
+docs/decisions/rows/1523-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-46
+docs/decisions/rows/1532-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-248
+docs/decisions/rows/1519-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-41
+docs/decisions/rows/1739-settings-source-worktrees-11.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 98,113
+docs/decisions/rows/1708-project-model-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 22-24,60-62,72-74,98-100,108,110-112,122,124-126,135-137,148-150,159-161,170-172
+docs/decisions/rows/1739-settings-keybindings-6.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 144
+docs/decisions/rows/1710-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-43
+docs/decisions/rows/1759-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-61
+docs/decisions/rows/1739-settings-tools-model-6.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 154
+docs/decisions/rows/1739-settings-source-worktrees-3.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 277
+docs/decisions/rows/1712-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-57
+docs/decisions/rows/1705-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-82
+docs/decisions/rows/1730-tool-endpoint-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 9-11,64-66,93-95,107-109,120-123,181-183,211-213,225-227,239-241
+docs/decisions/rows/1739-settings-appearance-8.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 245,260
+docs/decisions/rows/1524-what-an-agent-may-do-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 9-11,21-23,33-35,43,58-60,85-87,97-99,109-111,134-136,144,146-148,171-173
+docs/decisions/rows/1536-workflow-editor-catalog-3.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 277
+docs/decisions/rows/1739-settings-keybindings-8.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 226,241,256,271,286,301,316
+docs/decisions/rows/1748-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-186
+docs/decisions/rows/1536-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-84
+docs/decisions/rows/1720-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-28
+docs/decisions/rows/1512-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-54
+docs/decisions/rows/1697-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-123
+docs/decisions/rows/1531-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-219
+docs/decisions/rows/1517-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-16
+docs/decisions/rows/1728-map-check-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-28
+docs/decisions/rows/1739-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-28
+docs/decisions/rows/1739-settings-appearance-3.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 322
+docs/decisions/rows/1782-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-70
+docs/decisions/rows/1533-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-62
+docs/decisions/rows/1718-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-276
+docs/decisions/rows/1526-harness-interaction-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 23-25,48-50,60-62,72-74,84-86,111-113,138-140,148,164-166,176-178,201-203,213-215
+docs/decisions/rows/1744-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-59
+docs/decisions/rows/1783-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-53
+docs/decisions/rows/1739-settings-source-worktrees-6.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 156
+docs/decisions/rows/1527-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-118
+docs/decisions/rows/1755-workflows-runs-catalog-7.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-17
+docs/decisions/rows/1533-data-folder-by-kind-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 21,23-25,49-51,61-63,73-75,85-87
+docs/decisions/rows/1739-settings-rest-6.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 22,172,189-191
+docs/decisions/rows/1778-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-32
+docs/decisions/rows/1739-settings-frame-5.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 67
+docs/decisions/rows/1714-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-32
+docs/decisions/rows/1739-settings-tools-model-13.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-17
+docs/decisions/rows/1758-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-45
+docs/decisions/rows/1697-claude-agent-sdk-adapter.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 9-11,20-22,31-33,41-45,54-56,66-68,77-79,90-92,102-104,113-115,127-129,139-141,151-153,163-165,175-177,187-189,198-200,212-214,224-226,238-240
+docs/decisions/rows/1729-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-30
+docs/decisions/rows/1739-settings-tools-model-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 7
+docs/decisions/rows/1761-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-43
+docs/decisions/rows/1767-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-41
+docs/decisions/rows/1768-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-97
+docs/decisions/rows/1649-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-31
+docs/decisions/rows/1524-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-14
+docs/decisions/rows/1713-harness-events-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 9-11,53-55,67-69,81-83,95-97,109-111,123-125,137-139,149-153,163,165-167,179-181,193-195,207-209,221-223,235-237,249-251,263-265,277-279
+docs/decisions/rows/1739-settings-harnesses-a-3.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 52
+docs/decisions/rows/1739-settings-source-worktrees-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 52
+docs/decisions/rows/1739-settings-source-worktrees-10.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 7
+docs/decisions/rows/1739-settings-source-worktrees-5.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 358
+docs/decisions/rows/1718-map-check-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-17
+docs/decisions/rows/1739-settings-frame-15.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 7
+docs/decisions/rows/1730-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-75
+docs/decisions/rows/1520-codex-app-server.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 9-11,21-23,31,47-49,58-60,69-71,81-83,92-94,102-105,115-117,126-128
+docs/decisions/rows/1531-map-check-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-18
+docs/decisions/rows/1738-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-251
+docs/decisions/rows/1739-settings-frame-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 157
+docs/decisions/rows/1739-settings-frame-7.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 37
+docs/decisions/rows/1739-settings-threads-general-4.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 97
+docs/decisions/rows/1747-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-113
+docs/decisions/rows/1739-settings-tools-model-6b.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 215,230
+docs/decisions/rows/1739-settings-harnesses-a-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 232
+docs/decisions/rows/1735-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-70
+docs/decisions/rows/1755-workflows-runs-catalog-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 314
+docs/decisions/rows/1713-map-check-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-92
+docs/decisions/rows/1770-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-90
+docs/decisions/rows/1694-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-72
+docs/decisions/rows/1713-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-209
+docs/decisions/rows/1755-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-15
+docs/decisions/rows/1741-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-17
+docs/decisions/rows/1755-workflows-runs-catalog-5.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 22,38,53,68,98,113,128,157-158,188,203,233,248
+docs/decisions/rows/1772-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-69
+docs/decisions/rows/1513-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-17
+docs/decisions/rows/1522-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-159
+docs/decisions/rows/1750-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-51
+docs/decisions/rows/1728-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-252
+docs/decisions/rows/1739-settings-rest-4.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 137,152
+docs/decisions/rows/1705-cursor-sdk-child-process.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 9-11,19,21-23,33-35,46-48,59-61,71-73,82-84
+docs/decisions/rows/1530-git-in-the-chat-3.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 7,22-24,47-49,59-61,71-73,83-85,95-97,134-136
+docs/decisions/rows/1739-settings-source-worktrees-4.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 37,97,112,142
+docs/decisions/rows/1739-settings-threads-general-6.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 82
+docs/decisions/rows/1739-settings-frame-9.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 35,310,326,371
+docs/decisions/rows/1771-deletion-list-prototypes-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 31
+docs/decisions/rows/1535-map-check-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-103
+docs/decisions/rows/1529-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-55
+docs/decisions/rows/1739-settings-projects-5.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 202
+docs/decisions/rows/1739-settings-tools-model-9.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 82,247-248
+docs/decisions/rows/1525-conversation-model-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 9-11,21-23,31,74,82,91-93,131-133,143-145,155-157,179
+docs/decisions/rows/1521-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-118
+docs/decisions/rows/1709-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-17
+docs/decisions/rows/1681-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-101
+docs/decisions/rows/1739-settings-projects-10.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 107
+docs/decisions/rows/1776-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-32
+docs/decisions/rows/1521-cursor-sdk.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 7,22-24,33-35,71-73
+docs/decisions/rows/1739-settings-projects-11.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 158,188,203,218
+docs/decisions/rows/1739-settings-tools-model-7.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 23
+docs/decisions/rows/1523-rules-decisions-inferences-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 251
+docs/decisions/rows/1532-deletion-list-p14-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 271
+docs/decisions/rows/1535-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-219
+docs/decisions/rows/1771-map-check-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-101
+docs/decisions/rows/1528-map-check-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 1-104
+docs/decisions/rows/1681-checks-3.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 9-11,21-23,33-35,43,59-61,71-73,83-85,95-97,121-123,132-134,143-145,154-156,165-167
+docs/decisions/rows/1739-settings-harnesses-a-6.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 218,264,279,294,309,324
+docs/decisions/rows/1739-settings-frame-6.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 22,472,487
+docs/decisions/rows/1750-skill-to-each-harness-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 9-11,38-40,52-54,66-68,111-113,123
+docs/decisions/rows/1739-settings-harnesses-b-1.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 397
+docs/decisions/rows/1739-settings-threads-general-2.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 24
+docs/decisions/rows/1739-settings-tools-model-8.json
+  s_c8d82926218d7d::t_ae57b3065fdeeb 303-304,349
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "821a7436c3cdbb94b915c028707ff747ea06a388",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
