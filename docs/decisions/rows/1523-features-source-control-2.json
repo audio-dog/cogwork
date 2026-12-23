@@ -56,7 +56,8 @@
       "apps/web/src/state/sourceControlActions.ts",
       "packages/client-runtime/src/pullRequestLinkInput.ts",
       "apps/server/src/git/GitManager.ts",
-      "apps/server/src/git/sharedCheckoutGuard.ts"
+      "apps/server/src/git/sharedCheckoutGuard.ts",
+      "apps/web/src/components/BranchToolbar.tsx"
     ],
     "bears": [
       "GC-03",
@@ -84,7 +85,9 @@
       "MA-905",
       "AS-5002",
       "AS-5003",
-      "AS-5004"
+      "AS-5004",
+      "PM-28",
+      "SP-PR-180"
     ]
   },
   {
@@ -122,7 +125,10 @@
       "GC-71",
       "GC-70",
       "PM-24",
-      "AS-5001"
+      "AS-5001",
+      "RD-1801",
+      "RD-1445",
+      "RD-1446"
     ]
   },
   {
@@ -226,19 +232,7 @@
       "apps/server/src/pullRequest/PullRequestService.ts",
       "apps/server/src/orchestration-v2/PullRequestWatchReactor.ts"
     ],
-    "bears": [
-      "GC-72",
-      "GC-A1",
-      "LP-139",
-      "LP-293",
-      "CM-42",
-      "GC-15",
-      "GC-70",
-      "GC-73",
-      "TO-11",
-      "LP-290",
-      "SC-18b"
-    ]
+    "bears": ["GC-72", "GC-A1", "LP-293", "CM-42", "GC-15", "GC-70", "GC-73", "TO-11", "LP-290", "SC-18b"]
   },
   {
     "id": "SC-18b",
@@ -307,9 +301,11 @@
       "apps/web/src/state/pullRequests.ts",
       "packages/client-runtime/src/changeRequestLinks.ts",
       "packages/client-runtime/src/issueLinks.ts",
-      "packages/shared/src/pullRequestAnchor.ts"
+      "packages/shared/src/pullRequestAnchor.ts",
+      "apps/server/src/pullRequest/PullRequestService.ts",
+      "apps/server/src/issue/IssueService.ts"
     ],
-    "bears": ["GC-A1", "FS-A2", "LP-250", "LP-254", "GC-70", "GC-72", "PM-22"]
+    "bears": ["GC-A1", "FS-A2", "LP-250", "LP-254", "GC-70", "GC-72", "PM-22", "MA-614"]
   },
   {
     "id": "SC-21",

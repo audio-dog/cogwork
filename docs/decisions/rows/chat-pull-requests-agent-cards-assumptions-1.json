@@ -37,8 +37,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "MA-905 says that each pull request works on one Repository at a time, and that the person selects the Repository with a picker. No row says how the dialog \"Checkout pull request\" finds the Repository in a Project with two or more Repositories. A number names a pull request of the Repository that the Repository picker of the Git actions shows. A URL names its own Repository, which is one of the Project. The worktree folder has the layout of GC-11 with only that Repository. The other choice: the dialog has a Repository picker of its own.",
-    "reason": "MA-905 has one picker for the Git actions, and a URL holds its Repository. A thread can add a different Repository later (GC-22).",
+    "words": "MA-905 says that each pull request works on one Repository at a time, and that the person selects it with a Repository picker. That picker is in the details card of a thread (AS-4605), and the home screen has none. No row says which Repository the dialog \"Checkout pull request\" uses in a Project with two or more Repositories. The dialog uses the Repository of the Project folder. When the Project folder is not a Repository, the home screen has no branch picker, so the dialog does not open there. \"Worktree\" makes a worktree only of the Repository of the Project folder, and the Repositories that the person selected for \"New worktree\" (GC-02, PM-28) do not change this. The person adds a different Repository in the details card later (GI-11). The other choice: the dialog has a Repository picker of its own, and each Project with a Repository offers the dialog.",
+    "reason": "GC-A1 says that SC-12 copies t3code. The dialog of t3code works on the Project folder, and t3code shows no branch picker for a Project folder that is not a Repository. The branch of the pull request is in one Repository only.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
