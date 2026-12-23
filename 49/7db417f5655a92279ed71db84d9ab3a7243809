@@ -1,0 +1,23 @@
+docs/decisions/areas/chat-settings-appearance-2.json
+  s_c8d82926218d7d::t_c2cfd3950a3085 46-61
+docs/decisions/rows/1523-features-appearance-1.json
+  s_c8d82926218d7d::t_5d1624f7e42a6b 104-105,256-257
+docs/decisions/rows/chat-settings-appearance-7.json
+  s_c8d82926218d7d::t_afa660df0e2e23 87,177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "497db417f5655a92279ed71db84d9ab3a7243809",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
