@@ -1,0 +1,57 @@
+[
+  {
+    "id": "SH-15.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" has the thread \"Fix the login\". The agent calls the Tool `thread-list` with `search: \"login\"`. The result has that thread with `settled: true`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run of the Workflow \"Review\" has a thread, and the title of the thread does not have \"Review\". The agent calls the Tool `thread-list` with `search: \"Review\"`. The result has the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["WR-Q4", "AS-6404"]
+  },
+  {
+    "id": "SH-15.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The result of the Tool `thread-list` gives the link of the thread \"Fix the login\", and the agent writes the link in its reply. The reply shows a chip with \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404", "AS-6405"]
+  },
+  {
+    "id": "SH-15.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No thread has the text \"zzzz\". The agent calls the Tool `thread-list` with `search: \"zzzz\"`. The result is an empty list, and it is not a failure.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the Permission mode \"Supervised\". The agent calls the Tool `thread-list`. No approval request shows, and the fake Harness gets the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["IN-03", "TO-23"]
+  }
+]

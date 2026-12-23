@@ -27,7 +27,265 @@
       "https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662",
       "https://github.com/audio-dog/cogwork/issues/1758#issuecomment-7847430531"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "LP-147",
+        "reason": "The place and the width of the right panel, which TH-25 builds, and no feature of the area draws the panel."
+      },
+      {
+        "row": "LP-149",
+        "reason": "The \"+\" button of the tabs and its menu, which TH-25 to TH-27 build, and the menu does not have \"Linked\"."
+      },
+      {
+        "row": "LP-151",
+        "reason": "The tab \"Subagents\", which SA-08 builds, and no feature of the area shows a Subagent."
+      },
+      {
+        "row": "LP-153",
+        "reason": "The tabs \"Files\" and \"Terminal\", which TE-03 and the diff area build, and no feature of the area has one of them."
+      },
+      {
+        "row": "LP-154",
+        "reason": "WE-D8 replaces it, and its subject is the Workflows page, which AU-06 builds."
+      },
+      {
+        "row": "LP-155",
+        "reason": "WE-D5 replaces it, and its subject is the Workflows page, which AU-06 builds."
+      },
+      {
+        "row": "LP-156",
+        "reason": "WE-D8 replaces it, and its subject is an inbox of the Runs, which AU-06 builds."
+      },
+      {
+        "row": "LP-157",
+        "reason": "WR-D2 replaces it, and its subject is an inbox of the Runs, which AU-06 builds."
+      },
+      {
+        "row": "LP-158",
+        "reason": "WR-D2 replaces it, and its subject is a list of the Runs, which AU-06 builds."
+      },
+      {
+        "row": "LP-159",
+        "reason": "WR-D7 replaces it, and its subject is the view of a Run, which AU-06 builds."
+      },
+      {
+        "row": "LP-160",
+        "reason": "The catalog of the Workflow editor replaces it, and its subject is the editor, which AU-05 builds."
+      },
+      {
+        "row": "LP-161",
+        "reason": "WE-D5 replaces it, and its subject is the Workflows page, which AU-06 builds."
+      },
+      {
+        "row": "MA-1025",
+        "reason": "The environment of a script that starts a live run, which no feature of the area builds."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "LP-150",
+        "feature": "DI-01"
+      },
+      {
+        "row": "MA-1301",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-1301",
+        "feature": "TL-11"
+      },
+      {
+        "row": "IN-01",
+        "feature": "MO-10"
+      },
+      {
+        "row": "IN-04",
+        "feature": "MO-10"
+      },
+      {
+        "row": "MA-250",
+        "feature": "MO-10"
+      },
+      {
+        "row": "MA-1027",
+        "feature": "MO-10"
+      },
+      {
+        "row": "MA-1027",
+        "feature": "MO-08"
+      },
+      {
+        "row": "MA-929",
+        "feature": "DI-09"
+      },
+      {
+        "row": "MA-929",
+        "feature": "DI-10"
+      },
+      {
+        "row": "AS-6406",
+        "feature": "DI-09"
+      },
+      {
+        "row": "MA-246",
+        "feature": "DI-09"
+      },
+      {
+        "row": "MA-316",
+        "feature": "TC-08"
+      },
+      {
+        "row": "MA-251",
+        "feature": "TC-08"
+      },
+      {
+        "row": "PH-03",
+        "feature": "TC-08"
+      },
+      {
+        "row": "PH-51",
+        "feature": "TC-08"
+      },
+      {
+        "row": "IN-02",
+        "feature": "TC-08"
+      },
+      {
+        "row": "PH-62",
+        "feature": "TL-11"
+      },
+      {
+        "row": "CM-22",
+        "feature": "MO-02"
+      },
+      {
+        "row": "CM-05",
+        "feature": "MO-02"
+      },
+      {
+        "row": "PO-04",
+        "feature": "MO-02"
+      },
+      {
+        "row": "AS-6401",
+        "feature": "TL-7"
+      },
+      {
+        "row": "AS-6401",
+        "feature": "MO-02"
+      },
+      {
+        "row": "AS-6403",
+        "feature": "SA-02"
+      },
+      {
+        "row": "PH-91",
+        "feature": "SA-02"
+      },
+      {
+        "row": "AS-6405",
+        "feature": "CO-06"
+      },
+      {
+        "row": "AS-6405",
+        "feature": "TL-5"
+      },
+      {
+        "row": "LP-292",
+        "feature": "SH-02"
+      },
+      {
+        "row": "LP-152",
+        "feature": "SC-09"
+      },
+      {
+        "row": "LP-152",
+        "feature": "IS-06"
+      },
+      {
+        "row": "KB-17",
+        "feature": "ST-03"
+      },
+      {
+        "row": "LO-54",
+        "feature": "ST-03"
+      },
+      {
+        "row": "KB-17",
+        "feature": "ST-04"
+      },
+      {
+        "row": "LP-236",
+        "feature": "TL-12"
+      },
+      {
+        "row": "LP-267",
+        "feature": "MO-02"
+      },
+      {
+        "row": "PH-60",
+        "feature": "MO-01"
+      },
+      {
+        "row": "PH-30",
+        "feature": "ST-32"
+      },
+      {
+        "row": "AS-6402",
+        "feature": "ST-32"
+      },
+      {
+        "row": "IN-03",
+        "feature": "MS-04"
+      },
+      {
+        "row": "HT-711",
+        "feature": "MO-02"
+      },
+      {
+        "row": "HT-712",
+        "feature": "MO-02"
+      },
+      {
+        "row": "HT-713",
+        "feature": "TC-08"
+      },
+      {
+        "row": "HT-715",
+        "feature": "CO-10"
+      },
+      {
+        "row": "HC-20",
+        "feature": "CO-10"
+      },
+      {
+        "row": "MA-107",
+        "feature": "TC-08"
+      },
+      {
+        "row": "MA-105",
+        "feature": "TC-08"
+      },
+      {
+        "row": "MA-106",
+        "feature": "TC-08"
+      },
+      {
+        "row": "CM-42",
+        "feature": "SC-10"
+      },
+      {
+        "row": "AS-6402",
+        "feature": "TH-27"
+      },
+      {
+        "row": "AS-6406",
+        "feature": "TH-27"
+      },
+      {
+        "row": "AS-6406",
+        "feature": "TH-28"
+      }
+    ]
   }
 ]
