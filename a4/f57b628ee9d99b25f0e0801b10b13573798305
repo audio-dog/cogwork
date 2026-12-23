@@ -1,0 +1,39 @@
+docs/decisions/areas/chat-harness-test-recordings-2.json
+  s_c8d82926218d7d::t_d11fab37d1b5d5 1-279
+docs/decisions/areas/chat-harness-test-recordings.json
+  s_c8d82926218d7d::t_98c6a394491014 7-139,188-364
+docs/decisions/rows/chat-harness-test-recordings-assumptions-1.json
+  s_c8d82926218d7d::t_404bb3cfb883e3 1-49
+docs/spec/chat/harness-test-recordings-2.md
+  s_c8d82926218d7d::t_1182c27b3a4648 1-35
+docs/spec/chat/harness-test-recordings-3.md
+  s_c8d82926218d7d::t_e910e41baa6e9d 1-31
+docs/spec/chat/harness-test-recordings-4.md
+  s_c8d82926218d7d::t_4993cb51401feb 1-32
+docs/spec/chat/harness-test-recordings-5.md
+  s_c8d82926218d7d::t_6524acf27633a4 1-30
+docs/spec/chat/harness-test-recordings-6.md
+  s_c8d82926218d7d::t_c4e1a4dc18272b 1-33
+docs/spec/chat/harness-test-recordings-7.md
+  s_c8d82926218d7d::t_548236eec5eb45 1-26
+docs/spec/chat/harness-test-recordings-8.md
+  s_c8d82926218d7d::t_7806a8fd2ebb93 1-68
+docs/spec/chat/harness-test-recordings.md
+  s_c8d82926218d7d::t_2b591d1911d9d7 1-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a4f57b628ee9d99b25f0e0801b10b13573798305",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
