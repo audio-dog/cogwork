@@ -13,9 +13,15 @@
     "does": "File tree menu: Open preview, Copy path, Copy mention, Add to chat. Viewer: word wrap, copy contents, save a copy, open in the browser panel.",
     "files": [
       "apps/web/src/components/files/FileBrowserPanel.tsx",
-      "apps/web/src/components/files/FilePreviewPanel.tsx"
+      "apps/web/src/components/files/FilePreviewPanel.tsx",
+      "apps/web/src/components/files/fileSurfaceChrome.tsx",
+      "apps/web/src/components/files/LargeTextViewer.tsx",
+      "apps/web/src/components/files/useFileDownload.ts",
+      "apps/web/src/fileContextMenu.ts",
+      "apps/web/src/browser/openFileInPreview.ts",
+      "packages/shared/src/composerTrigger.ts"
     ],
-    "bears": ["GC-A1"]
+    "bears": ["GC-A1", "SP-AP-152", "FS-A2", "AS-4505"]
   },
   {
     "id": "DI-16",
@@ -29,8 +35,17 @@
     "proof": "scenario",
     "answer": "In",
     "does": "`mod+f` searches a rendered Markdown file and a PDF.",
-    "files": ["apps/web/src/components/files/RenderedMarkdownFind.tsx", "docs/user/keybindings.md"],
-    "bears": ["GC-A1"]
+    "files": [
+      "apps/web/src/components/files/RenderedMarkdownFind.tsx",
+      "apps/web/src/components/files/RenderedMarkdownFind.logic.ts",
+      "apps/web/src/components/files/ChunkedMarkdown.tsx",
+      "apps/web/src/components/chat/threadFindHighlights.ts",
+      "apps/web/src/components/files/PdfViewer.tsx",
+      "apps/web/src/components/files/pdfLayout.ts",
+      "packages/shared/src/keybindings.ts",
+      "docs/user/keybindings.md"
+    ],
+    "bears": ["GC-A1", "KB-12", "SP-Q505", "AS-4503"]
   },
   {
     "id": "DI-17",

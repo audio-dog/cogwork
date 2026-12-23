@@ -1,0 +1,74 @@
+[
+  {
+    "id": "DI-16.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Find in PDF\" is open. A person types \"zzz\", and the PDF does not have it. The bar shows \"0/0\", and \"Next matching page\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L685"
+    ],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-16.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Find in PDF\" is open. A person presses Escape. The bar closes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L574"
+    ],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-16.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Find in PDF\" is open for a PDF that has more than 4 MB of text. A person types \"zzz\", and no page has it. A message below the field shows \"This PDF has too much text to search. Save it to search in another app.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L528"
+    ],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-16.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file viewer shows `README.md` in the right panel, and the focus is in the composer. A person presses `Mod+F`. The bar \"Find in thread\" opens, and the bar \"Find in file\" does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["KB-12"]
+  },
+  {
+    "id": "DI-16.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file viewer shows `README.md` in the right panel, and the focus is in the viewer. A person presses `Mod+F`. The bar \"Find in thread\" does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["KB-12", "AS-4503"]
+  },
+  {
+    "id": "DI-16.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person gives \"Chat: Find\" the key `Mod+Shift+F` on the page Keybindings of Settings, and then opens `README.md` in the file viewer. The person presses `Mod+F` with the focus in the viewer. The bar \"Find in file\" opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-16",
+    "cites": ["AS-4503"]
+  }
+]
