@@ -11,8 +11,26 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A palette command starts the provider session again, so new Skills and MCP servers load.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/CommandPalette.tsx"],
-    "bears": ["HI-55", "PO-04", "PO-33", "SL-15"]
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/CommandPalette.tsx",
+      "packages/client-runtime/src/operations/commands.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts",
+      "apps/server/src/orchestration-v2/ProviderSessionManager.ts"
+    ],
+    "bears": [
+      "HI-55",
+      "PO-04",
+      "PO-33",
+      "SL-15",
+      "HI-06",
+      "HI-42",
+      "HI-53",
+      "PO-A3",
+      "PO-01",
+      "TO-24",
+      "AS-6002"
+    ]
   },
   {
     "id": "TC-17",
@@ -29,10 +47,36 @@
     "does": "An agent lists, edits, cancels, reorders, and promotes queued messages with the `t3_queue` tool. `mod+Enter` in an idle thread sends, then opens the next thread.",
     "files": [
       "apps/server/src/mcp/toolkits/thread/tools.ts",
-      "docs/user/keybindings.md",
-      "packages/contracts/src/keybindings.ts"
+      "apps/server/src/mcp/toolkits/thread/handlers.ts",
+      "apps/server/src/mcp/McpToolAccess.ts",
+      "apps/server/src/mcp/threadAccess.ts",
+      "apps/server/src/orchestration-v2/QueuedRunOrder.ts",
+      "apps/server/src/orchestration-v2/ThreadMessageIntake.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts"
     ],
-    "bears": ["HI-24", "TO-11", "FS-R2", "SL-09"]
+    "bears": [
+      "HI-24",
+      "TO-11",
+      "FS-R2",
+      "SL-09",
+      "TO-10",
+      "TO-22",
+      "TO-23",
+      "TO-30",
+      "TO-40",
+      "AM-03",
+      "HI-01",
+      "HI-02",
+      "HI-23",
+      "HI-26",
+      "HI-A8",
+      "LP-229",
+      "LP-283",
+      "SS-43",
+      "CM-11",
+      "AS-6005",
+      "AS-6006"
+    ]
   },
   {
     "id": "RM-01",

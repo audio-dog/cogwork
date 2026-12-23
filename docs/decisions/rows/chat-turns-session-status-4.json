@@ -1,0 +1,134 @@
+[
+  {
+    "id": "TC-17.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread works and has the queued messages \"First\" and \"Second\". The agent calls the Tool `thread-queue` with that thread, the action `reorder`, the message \"First\" and `before: null`. The cards in the second thread are, from the top: \"Second\", \"First\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "AS-6005"]
+  },
+  {
+    "id": "TC-17.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent moved the queued message \"Third\" before \"First\" in a second thread that works. The turn of the second thread ends. The next turn starts with \"Third\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "HI-24"]
+  },
+  {
+    "id": "TC-17.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread works and has the queued message \"First\". The agent calls the Tool `thread-queue` with that thread, the action `steer` and the message. The message goes from the queue into the turn that runs, and shows in the timeline with the mark \"Steer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "HI-24", "LP-229", "AS-6005"]
+  },
+  {
+    "id": "TC-17.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread works and has the queued message \"First\". The agent calls the Tool `thread-queue` with that thread, the action `send-now` and the message. The message goes from the queue into the turn that runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "HI-24", "LP-283", "AS-6005"]
+  },
+  {
+    "id": "TC-17.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person queued the message \"First\" in the thread of the agent, and the agent works. The agent calls the Tool `thread-queue` with the action `steer`, the message and no thread. The message goes from the queue into the turn of the agent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "AS-6005"]
+  },
+  {
+    "id": "TC-17.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread works on a Claude Code CLI that cannot take a steer, and it has the queued message \"First\". The agent calls the Tool `thread-queue` with that thread, the action `steer` and the message. The message stays in the queue, and the turn continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["HI-23", "HI-01"]
+  },
+  {
+    "id": "TC-17.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person pressed Stop in a second thread, and its queue is held with \"First\" and \"Second\". The agent calls the Tool `thread-queue` with that thread, the action `send-now` and the message \"Second\". A turn starts in the second thread with \"Second\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "AS-6006", "HI-02"]
+  },
+  {
+    "id": "TC-17.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The queue of a second thread is held with \"First\" and \"Second\", and the agent started a turn with \"Second\" by the action `send-now`. The turn ends. \"First\" stays in the queue, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["AS-6006", "HI-A8", "HI-26"]
+  },
+  {
+    "id": "TC-17.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The queue of a second thread is held with \"First\" and \"Second\". The agent calls the Tool `thread-queue` with that thread, the action `reorder`, the message \"Second\" and `before` with the message \"First\". The cards change their order, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["HI-A8", "HI-02"]
+  },
+  {
+    "id": "TC-17.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of the agent has the Permission mode \"Supervised\", and a second thread has \"Full access\" and the queued message \"First\". The agent calls the Tool `thread-queue` with that thread, the action `edit`, the message and the text \"Changed\". The Tool call gives a failure, and the card in the second thread still shows \"First\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["AM-03", "TO-40", "AS-6005"]
+  },
+  {
+    "id": "TC-17.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of the agent has the Permission mode \"Supervised\", and a second thread has \"Full access\" and the held message \"First\". The agent calls the Tool `thread-queue` with that thread, the action `send-now` and the message. The Tool call gives a failure, and no turn starts in the second thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["AM-03", "TO-40", "AS-6005"]
+  },
+  {
+    "id": "TC-17.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A queued message of a second thread started its turn. The agent calls the Tool `thread-queue` with that thread, the action `edit`, that message and a new text. The Tool call gives a failure, and the message in the timeline has its first text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-40", "AS-6005"]
+  }
+]
