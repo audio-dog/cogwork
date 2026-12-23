@@ -28,7 +28,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A \"Command approval\" waits in a Codex thread. A person writes \"Use pnpm\" in the composer and presses Enter. The timeline shows the message \"Use pnpm\" with the mark \"Steer\" above it.",
+    "words": "A \"Command approval\" waits in a Codex thread. A person writes \"Use pnpm\" in the composer and presses Enter, and the agent reads the message. The timeline shows the message \"Use pnpm\" with the mark \"Steer\" above it.",
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-10",
@@ -76,7 +76,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-10",
-    "cites": ["HI-45", "LP-259", "AS-6204"]
+    "cites": ["HI-45", "LP-259", "AS-6101"]
   },
   {
     "id": "AQ-10.8",
@@ -87,7 +87,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AQ-10",
-    "cites": ["AS-6204"]
+    "cites": ["AS-6101"]
   },
   {
     "id": "AQ-10.9",
@@ -184,5 +184,71 @@
     "proof": "scenario",
     "feature": "AQ-10",
     "cites": ["AM-05", "HI-45"]
+  },
+  {
+    "id": "AQ-10.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A \"Command approval\" waits in a Codex thread. A person writes \"Use pnpm\" in the composer and presses Enter, and the agent did not read the message yet. The timeline shows the message \"Use pnpm\" with the mark \"Steer · waiting to be read\" above it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-10",
+    "cites": ["HI-45", "LP-229", "HI-20"]
+  },
+  {
+    "id": "AQ-10.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and a \"Command approval\" waits in a Codex thread. A person writes \"Use pnpm\" in the composer and presses ⌘ and Enter. The row of the approval becomes \"Command approval · Declined\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-10",
+    "cites": ["LP-259", "LP-282", "AS-6209"]
+  },
+  {
+    "id": "AQ-10.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and a \"Command approval\" waits in a Codex thread. A person writes \"Use pnpm\" in the composer and presses ⌘ and Enter, and the turn continues. \"Use pnpm\" shows as a dashed card in the queue, and the fake Harness gets no steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-10",
+    "cites": ["LP-282", "AS-6209"]
+  },
+  {
+    "id": "AQ-10.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A \"Command approval\" waits in a Codex thread. A person writes \"Use pnpm\" in the composer and clicks the primary button of the composer. The row of the approval becomes \"Command approval · Declined\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-10",
+    "cites": ["LP-259", "HI-45"]
+  },
+  {
+    "id": "AQ-10.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card \"Approval needed from Check the tests\" of a Subagent shows above the composer, and the thread has no approval of its own. The composer is empty. Its placeholder is \"Ask anything. @ files, $ skills, / commands\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-10",
+    "cites": ["AS-6205", "LP-287"]
+  },
+  {
+    "id": "AQ-10.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No turn runs in a thread, and the card \"Approval needed from Read the logs\" of a Subagent that works in the background shows above the composer. A person writes \"Use pnpm\" in the composer and presses Enter. A turn starts with the message, and the card stays with \"Decline\" and \"Approve\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-10",
+    "cites": ["PO-05", "AS-6205"]
   }
 ]

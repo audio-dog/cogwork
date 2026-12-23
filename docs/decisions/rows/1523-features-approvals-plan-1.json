@@ -243,7 +243,12 @@
       "MA-1206",
       "CP-03",
       "BG-18",
-      "AS-6201"
+      "AS-6201",
+      "LP-262",
+      "HI-02",
+      "MA-Q3",
+      "EN-18",
+      "AS-6504"
     ]
   },
   {
@@ -260,7 +265,6 @@
     "does": "An MCP server needs OAuth. The thread shows Sign in. The person approves in the browser and pastes the redirect URL.",
     "files": [
       "docs/user/tools.md",
-      "docs/user/providers-codex.md",
       "apps/web/src/components/chat/McpSignInAction.tsx",
       "apps/web/src/components/chat/McpSignInCard.tsx",
       "apps/web/src/components/chat/McpSignInDialog.tsx",
@@ -327,8 +331,10 @@
       "HT-402",
       "HT-1303",
       "LP-D11",
-      "AS-6204",
-      "AS-6205"
+      "AS-6205",
+      "PO-05",
+      "AS-6101",
+      "AS-6209"
     ]
   },
   {
@@ -395,7 +401,12 @@
       "SS-45",
       "BG-20",
       "HT-606",
-      "AS-6207"
+      "AS-6207",
+      "LP-255",
+      "PO-61",
+      "MA-406",
+      "AS-7706",
+      "NW-41"
     ]
   },
   {
@@ -432,8 +443,15 @@
       "CM-30",
       "LP-62",
       "LP-261",
-      "LP-274",
-      "AS-6208"
+      "AS-6208",
+      "AS-6701",
+      "LP-255",
+      "MA-407",
+      "AS-6103",
+      "HI-46",
+      "HI-63",
+      "HI-02",
+      "LP-33"
     ],
     "files": [
       "apps/server/src/mcp/toolkits/thread/tools.ts",

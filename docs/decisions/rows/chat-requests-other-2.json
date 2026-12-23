@@ -142,9 +142,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Sign in to linear\" is open with its field \"Address of the page your browser opened\". A person pastes an address, clicks \"Finish sign-in\", and the sign-in fails. The dialog stays open with the text of the failure below the field.",
+    "words": "The dialog \"Sign in to linear\" of a Codex thread is open with its field \"Address of the page your browser opened\". A person pastes \"https://example.com/\", which is not an address of this sign-in, and clicks \"Finish sign-in\". The dialog stays open, and it shows \"That address isn't from this sign-in. Paste the address your browser went to after you approved.\" below the field.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/McpSignInDialog.tsx#L146"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/McpSignInDialog.tsx#L146",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts#L10009"
     ],
     "proof": "scenario",
     "feature": "AQ-09",
@@ -155,9 +156,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The timeline of a thread has the card \"Sign in to linear\". A person clicks \"Sign in\", and the Harness gives a failure and no address. The dialog shows the text of the failure, and the button \"Try again\" is in the place of \"Finish sign-in\".",
+    "words": "The timeline of a thread has the card \"Sign in to linear\". A person clicks \"Sign in\", and the Harness gives a failure and no address. The dialog shows \"Couldn't start the sign-in to linear.\", and the button \"Try again\" is in the place of \"Finish sign-in\".",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/McpSignInDialog.tsx#L156"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/McpSignInDialog.tsx#L156",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcpApps/McpSignIn.ts#L348"
     ],
     "proof": "scenario",
     "feature": "AQ-09",
@@ -236,5 +238,58 @@
     "proof": "scenario",
     "feature": "AQ-09",
     "cites": ["AS-6203", "SL-21"]
+  },
+  {
+    "id": "AQ-09.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sign in to linear\" of a Claude Code thread is open with its field \"Address of the page your browser opened\". A person pastes an address and clicks \"Finish sign-in\", and the sign-in fails. The dialog stays open, and it shows \"Couldn't finish the sign-in to linear.\" below the field.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/McpSignInDialog.tsx#L146",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcpApps/McpSignIn.ts#L431"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-09",
+    "cites": ["SP-TO-128"]
+  },
+  {
+    "id": "AQ-09.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sign in to linear\" shows \"Couldn't start the sign-in to linear.\" and \"Try again\". A person clicks \"Try again\", and the Harness gives an address. The dialog shows \"Open sign-in page\", \"Copy link\", the empty field \"Address of the page your browser opened\" and \"Finish sign-in\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/McpSignInDialog.tsx#L156"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-09",
+    "cites": ["SP-TO-128"]
+  },
+  {
+    "id": "AQ-09.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sign in to linear\" is open with its field \"Address of the page your browser opened\". A person pastes an address into the field and presses Enter. The fake Harness gets that address.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/McpSignInDialog.tsx#L112"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-09",
+    "cites": ["SP-TO-128"]
+  },
+  {
+    "id": "AQ-09.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline of a thread has the card \"Sign in to linear\", and the server has a sign-in from a different place. A person clicks \"Sign in\", and the Harness gives no address because the server is signed in. The dialog is closed, and a toast shows \"Signed in to linear\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/McpSignInDialog.tsx#L65"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-09",
+    "cites": ["SP-TO-128"]
   }
 ]
