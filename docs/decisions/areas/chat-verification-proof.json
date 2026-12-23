@@ -66,7 +66,50 @@
       "MA-808",
       "MA-809",
       "MA-810",
-      "MA-825"
+      "MA-825",
+      "MA-329",
+      "LJ-01",
+      "LJ-02",
+      "LJ-03",
+      "LJ-04",
+      "LJ-05",
+      "LJ-06",
+      "LJ-07",
+      "LJ-08",
+      "LJ-09",
+      "LJ-10",
+      "LJ-11",
+      "LJ-12",
+      "LJ-13",
+      "LJ-14",
+      "LJ-15",
+      "LJ-16",
+      "LJ-17",
+      "FG-01",
+      "FG-02",
+      "FG-03",
+      "FG-04",
+      "FG-05",
+      "FG-06",
+      "FG-07",
+      "FG-08",
+      "OI-01",
+      "OI-02",
+      "OI-03",
+      "OI-04",
+      "OI-05",
+      "OI-06",
+      "TS-17",
+      "TS-20",
+      "TS-21",
+      "TS-22",
+      "TS-23",
+      "TS-24",
+      "MV-05",
+      "MV-06",
+      "MV-07",
+      "MV-08",
+      "MA-131"
     ],
     "assumptionIds": {
       "prefix": "AS",
@@ -98,7 +141,61 @@
       "https://github.com/audio-dog/cogwork/issues/1776",
       "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7922061227"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "HT-102",
+        "reason": "The case of one message and one reply is work of the Harness test set and of TC-01. This area only uses its Recording as the default turn of a Scenario."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "HT-102",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-Q14",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-801",
+        "feature": "NO-01"
+      },
+      {
+        "row": "MA-803",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-805",
+        "feature": "PS-03"
+      },
+      {
+        "row": "MA-806",
+        "feature": "MO-01"
+      },
+      {
+        "row": "MA-807",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "MA-1114",
+        "feature": "AU-16"
+      },
+      {
+        "row": "MA-1114",
+        "feature": "RM-10a"
+      },
+      {
+        "row": "LJ-09",
+        "feature": "TC-14"
+      },
+      {
+        "row": "RC-01",
+        "feature": "ST-33"
+      },
+      {
+        "row": "RC-02",
+        "feature": "ST-33"
+      }
+    ]
   }
 ]
