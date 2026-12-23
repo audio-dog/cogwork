@@ -1,0 +1,29 @@
+docs/decisions/areas/workflows-automation-schedule-triggers.json
+  s_c8d82926218d7d::t_8c259b7a43b70b 31-85
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_50a771b3dd040e 95-100,232-234
+docs/decisions/rows/1523-features-automation-model-4.json
+  s_c8d82926218d7d::t_e62ac89b7048b6 1-221
+docs/decisions/rows/workflows-automation-schedule-triggers-10.json
+  s_c8d82926218d7d::t_76af072151a384 95-252
+docs/decisions/rows/workflows-automation-schedule-triggers-2.json
+  s_c8d82926218d7d::t_0a3c1e6998fa83 63
+docs/decisions/rows/workflows-automation-schedule-triggers-3.json
+  s_c8d82926218d7d::t_83c42e2a3464a1 316,322
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "210cf18b0998b5f379e705f8d8eb606f2ec537e0",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
