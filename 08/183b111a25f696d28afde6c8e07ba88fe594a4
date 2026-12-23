@@ -1,0 +1,39 @@
+docs/decisions/areas/chat-models-list-meter.json
+  s_c8d82926218d7d::t_0e72f20652c9ed 17-184
+docs/decisions/rows/1523-features-models-1.json
+  s_c8d82926218d7d::t_9ea9fcdedd789e 203-213,238-246,261-288,302-316,332-361,380
+docs/decisions/rows/1523-features-models-2.json
+  s_c8d82926218d7d::t_0e051ca42e39a3 14-23,32-43,58-88,102-109,123-132
+docs/decisions/rows/chat-models-list-meter-1.json
+  s_c8d82926218d7d::t_032c1dc3d04387 1-413
+docs/decisions/rows/chat-models-list-meter-2.json
+  s_c8d82926218d7d::t_13de7fbf3bfdfd 1-360
+docs/decisions/rows/chat-models-list-meter-3.json
+  s_c8d82926218d7d::t_5aff2b6cb08e0b 1-387
+docs/decisions/rows/chat-models-list-meter-4.json
+  s_c8d82926218d7d::t_0befd388a4a3df 1-358
+docs/decisions/rows/chat-models-list-meter-5.json
+  s_c8d82926218d7d::t_0ceaf1eb834493 1-355
+docs/decisions/rows/chat-models-list-meter-6.json
+  s_c8d82926218d7d::t_9df98e334474d0 1-48
+docs/decisions/rows/chat-models-list-meter-assumptions-1.json
+  s_c8d82926218d7d::t_cf1cbfc8209934 1-91
+docs/spec/chat/models-list-meter.md
+  s_c8d82926218d7d::t_85e0a49cc74854 1-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "08183b111a25f696d28afde6c8e07ba88fe594a4",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
