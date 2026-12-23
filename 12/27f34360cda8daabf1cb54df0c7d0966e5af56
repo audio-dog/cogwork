@@ -1,0 +1,47 @@
+docs/decisions/areas/workflows-workflow-editor.json
+  s_c8d82926218d7d::t_bf805404ec8b41 100-131,205-206
+docs/decisions/audits/workflows-workflow-editor-1-a-2.json
+  s_c8d82926218d7d::t_65eb5817f9ffd4 10-209,214-218,224-228,234-238,244-248,254-258,264-268,274-278,284-288,294-298,304-308,314-318
+docs/decisions/audits/workflows-workflow-editor-1-a.json
+  s_c8d82926218d7d::t_a0a918911078b3 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258,264-268,274-278,284-288,294-298,304-308,314-318,324-328,334-338,344-348,354-358,364-368,374-378,384-388,394-398,404-408
+docs/decisions/rows/1523-features-automation-workflow-editor.json
+  s_c8d82926218d7d::t_e79100c81388fd 512-707
+docs/decisions/rows/workflows-workflow-editor-1.json
+  s_c8d82926218d7d::t_faa5b506fdf308 24,198,362
+docs/decisions/rows/workflows-workflow-editor-10.json
+  s_c8d82926218d7d::t_cf3224fd74befd 7,11,18,29,95,99,150
+docs/decisions/rows/workflows-workflow-editor-11.json
+  s_c8d82926218d7d::t_909e2190cb03e4 1-365
+docs/decisions/rows/workflows-workflow-editor-12.json
+  s_c8d82926218d7d::t_f0965736f8221d 1-321
+docs/decisions/rows/workflows-workflow-editor-2.json
+  s_c8d82926218d7d::t_b9ac103b6cc833 88,204
+docs/decisions/rows/workflows-workflow-editor-3.json
+  s_c8d82926218d7d::t_2ca867d4b44269 73,84
+docs/decisions/rows/workflows-workflow-editor-7.json
+  s_c8d82926218d7d::t_3fc6ad27501357 128,227,363
+docs/decisions/rows/workflows-workflow-editor-8.json
+  s_c8d82926218d7d::t_0c6d7f853c0c28 7,18,44,55,66,88,238,253
+docs/decisions/rows/workflows-workflow-editor-9.json
+  s_c8d82926218d7d::t_37cff064406e72 84,315,319
+docs/decisions/rows/workflows-workflow-editor-assumptions-1.json
+  s_c8d82926218d7d::t_05046ecd5594f1 84-85,106,117-118
+docs/decisions/rows/workflows-workflow-editor-assumptions-2.json
+  s_c8d82926218d7d::t_6270dea50d571c 7,95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1227f34360cda8daabf1cb54df0c7d0966e5af56",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
