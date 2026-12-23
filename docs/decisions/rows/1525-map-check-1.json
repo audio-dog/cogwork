@@ -1,0 +1,30 @@
+[
+  {
+    "id": "MA-1202",
+    "ticket": 1525,
+    "kind": "finding",
+    "system": "shared",
+    "words": "In `@tanstack/ai-harness`, one session log holds one session tree: the root thread and its child threads. The log id is the id of the root thread. Read in the docs of the package. A Cogwork thread is always a root thread of the package (CM-31), so each Cogwork thread has a log of its own, and the id of that log is the id of the thread. The last sentence is an inference.",
+    "reason": "A builder of the `LogStore` or of `deleteLog` must know what one log holds.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7599389513",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1203",
+    "ticket": 1525,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The `harness` field of `@tanstack/ai-harness` holds the name of a `defineHarness` definition. It does not hold a Cogwork Harness (Claude Code, Codex, Cursor). Do not read the Harness of a thread from that field: the Session record names the Harness (CM-22).",
+    "reason": "One word has two meanings. The log store prototype found it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7599389513",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md"
+    ],
+    "proof": {
+      "none": "a fact about a name of the package; CM-22 has the proof of the Session record"
+    }
+  }
+]

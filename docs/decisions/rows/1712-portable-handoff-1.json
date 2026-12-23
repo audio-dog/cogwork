@@ -4,7 +4,7 @@
     "ticket": 1712,
     "kind": "decision",
     "system": "shared",
-    "words": "**One rule for the trigger.** A Session gets a portable handoff when a turn must start and no call of the Harness can give the Session the conversation that it needs. The cases: (a) the Harness of the thread changed; (b) the Harness account changed, and the new one cannot read the native conversation; (c) a fork or a side chat with no native fork, or to a different Harness; (d) a rewind with no native rewind (GC-52); (e) a native resume that fails (PH-03). A change of the model inside one Harness uses no handoff. **Which accounts share a native conversation (HA-07, HA-10):** for a second account of Claude Code or Codex, Cogwork makes a folder that holds only the sign-in, and each other entry is a link to the folder of the first account. Such an account shares the native conversations, so a change to it continues the same Session with no handoff. An account with a folder of the person's own, and each Cursor account, gets a handoff. This did not run: [Prototype a second Harness account](https://github.com/audio-dog/cogwork/issues/1747) proves it.",
+    "words": "**One rule for the trigger.** A Session gets a portable handoff when a turn must start and no call of the Harness can give the Session the conversation that it needs. The cases: (a) the Harness of the thread changed; (b) the Harness account changed, and the new one cannot read the native conversation; (c) a fork or a side chat with no native fork, or to a different Harness; (d) a rewind with no native rewind (GC-52); (e) a native resume that fails (PH-03). A change of the model inside one Harness uses no handoff. **Which accounts share a native conversation (HA-07, HA-10):** for a second account of Claude Code or Codex, Cogwork makes a folder in the Data folder. It holds the sign-in and the private entries that HA-07 names, and each other entry is a link to the folder of the first account. Such an account shares the native conversations. The Cursor accounts share the native conversations also: the native conversation of a local agent is in the local store that the Cursor SDK uses on this machine, and the accounts use one store. A change to an account that shares the native conversations continues the same Session with no handoff. An account with a folder of the person's own gets a handoff. Ran on 2026-12-18: a second account continued the native conversation on Claude Code, on Codex, and on Cursor (`Agent.resume` with a second key of the same user). Not run: two accounts of two different users; for Cursor this case is an inference.",
     "reason": "ADR 0051. t3code has one delivery path for these causes [S], and it uses no handoff between two provider instances with the same `continuation.groupKey` [S, `client-runtime/src/handoff.ts`]. Each Harness changes the model in one native conversation: Claude `setModel`, Codex `thread/settings/update`, Cursor `send({ model })` [S, not run]. **Fix the class, not the instance.** Change (2026-12-16): the maintainer rejected \"Harness instance\" (HA-01).",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
@@ -32,7 +32,9 @@
     "system": "shared",
     "words": "**A lost native conversation recovers with no action of the person,** in a chat thread and in the thread of a Run. Cogwork opens a new Session in the same turn and gives it a handoff (PH-10). Two cases do not recover, and the turn fails with an error row (row 30): the result of the resume is unknown or a different client uses the native conversation; and the Session has background work that runs (PO-04).",
     "reason": "The maintainer: copy t3code. t3code [S, `ProviderTurnStartService.ts` 2219–2366 and 2826–2875]: \"A fresh session would split the conversation.\" A thread has no end (CM-01), and a native conversation can go: Cursor refuses the resume of an agent that it does not have [D].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
+    ],
     "proof": "harness-case"
   },
   {
@@ -55,7 +57,9 @@
     "system": "shared",
     "words": "**The Harness of a thread changes only between turns.** A selection in the model picker applies to the next message, and the queue of the thread runs on the new Session. While background work runs, the control is disabled and shows the cause.",
     "reason": "PO-04, PO-33. t3code holds the queue while the old session is busy [S].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
+    ],
     "proof": "scenario"
   },
   {
@@ -65,7 +69,9 @@
     "system": "shared",
     "words": "**A handoff covers the part of the conversation that the target Session did not see.** A new Session after a Harness change or after a lost native conversation: each turn after the last `/clear`. A fork or a side chat: the conversation of the parent up to the point of the fork. A rewind: the conversation that stays. A return to an earlier Harness: only the turns after the last turn of the earlier Session.",
     "reason": "The strategies `full_thread_summary` and `delta_since_target_last_seen` of t3code are one mechanism with two coverages [S]. One rule serves each cause of PH-01.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
+    ],
     "proof": "module-test"
   },
   {
@@ -75,7 +81,9 @@
     "system": "shared",
     "words": "**A thread can go back to an earlier Session.** When a person selects a Harness that the thread used before, Cogwork resumes the latest Session of that Harness and gives it the later turns. Cogwork opens a new Session with the full coverage when: the earlier Session is before the last `/clear`; a rewind removed a turn that the Session saw; the resume fails (PH-03); or the later turns do not fit in the free room of the Session (PH-31). This changes the wording of CM-05 and CM-22: a thread has one Session at a time, but it does not always get a new one.",
     "reason": "t3code [S, fact 2]. It serves the fallback model: after Claude, then Codex, then Claude again, the first Session keeps all of its own work. With a new Session each time, it would know 16,000 tokens of it. The cost is the cost of each resume.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
+    ],
     "proof": "module-test"
   },
   {
@@ -85,7 +93,9 @@
     "system": "shared",
     "words": "**`/clear` is a limit.** A handoff never holds conversation from before the last `/clear`. `thread-read` can read that part when the person asks for it.",
     "reason": "The person asked for an empty context (TC-13). t3code [S]: the boundary of the context, and no pending row after `/clear`.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
+    ],
     "proof": "module-test"
   }
 ]

@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Commit and pull request writing\"\nTitle: \"Commit and pull request writing\". The description follows the value (SP-SC-64 to SP-SC-66).\nThe control is the select SP-SC-63. When the value is \"Custom instructions\", the text area SP-SC-67 shows below the title and the control, inside the same row. Hidden search words: \"repository conventions conventional commits custom instructions commit messages change pr pull request merge request titles descriptions body style prompt write my own\".\nSetting: `sourceControl.writingStyle`, default `\"repository\"`, machine+Project+Project file (the Project file part is open: SP-SC-115)",
+    "words": "Row \"Commit and pull request writing\"\nTitle: \"Commit and pull request writing\". The description follows the value (SP-SC-64 to SP-SC-66).\nThe control is the select SP-SC-63. When the value is \"Custom instructions\", the text area SP-SC-67 shows below the title and the control, inside the same row. Hidden search words: \"repository conventions conventional commits custom instructions commit messages change pr pull request merge request titles descriptions body style prompt write my own\".\nSetting: `sourceControl.writingStyle`, default `\"repository\"`, machine+Project. The Project file cannot hold it (PF-05)",
     "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control.tsx` `WritingStyleRow`)\nW for the value. S for the effect on the text that a model writes.\nServes: MO-11a, SC-02, GC-61, SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"

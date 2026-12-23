@@ -274,7 +274,7 @@
     "ticket": 1536,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "A choice of a model writes `harness` and `model`. A choice of an effort writes `model-options`. With no value in the document, the picker shows the default.",
+    "words": "A choice of a model writes `account` and `model`. A choice of an effort writes `model-options`. With no value in the document, the picker shows the default.",
     "reason": "`variant-a-chips.tsx` | W | Serves: WM-20, WM-28",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"

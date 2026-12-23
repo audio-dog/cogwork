@@ -95,7 +95,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Where are the rows for the cleanup of Scratch folders (GC-33), and which rules do they have?\nTwo rows in \"Cleanup\", below the rules of worktree folders, with a small heading \"Scratch folders\": \"Delete inactive scratch folders\" (a number of days) and \"Delete settled scratch folders\" (a number of days). The two are off by default. Each is a setting for the machine, and a Project cannot override it, because a Scratch folder has no Project. Each description ends \"Scratch files are not in Git, so deleted files cannot be recovered.\" A Scratch folder with a Git repository inside, or with an active turn, Run or terminal, stays.",
-    "reason": "GC-33: the rules of Scratch folders are their own settings, off by default. t3code applies its \"inactive\" and \"settled\" rules to scratch folders (`docs/user/project-settings.md:44`, `storageCleanup.ts:1652-1657`); the merge rule needs Git. GC-30: a delete of a thread does not remove a Scratch folder, so there is no third row. The titles are an inference.",
+    "reason": "GC-33: the rules of Scratch folders are their own settings, off by default. t3code applies its \"inactive\" and \"settled\" rules to scratch folders (`docs/user/project-settings.md:44`, `storageCleanup.ts:1652-1657`); the merge rule needs Git. GC-30: a delete of a thread does not remove a Scratch folder, so there is no third row. The titles are an inference. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -110,7 +110,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Does the sparse pattern file (PF-05) get a row, on this page (near \"Submodules\") or on Projects, or is it only a key of the Project file?\nNo row. It is a key of the Project file only, with the mark \"file only\" (ADR 0062). Its description in the JSON Schema is its documentation.",
-    "reason": "PF-05. t3code has no row.",
+    "reason": "PF-05. t3code has no row. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"

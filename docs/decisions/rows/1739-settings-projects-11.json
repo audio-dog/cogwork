@@ -155,7 +155,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "The words of the page are \"Approve\" and \"Revoke\", with the badges \"Approved\" and \"Needs approval\", and the prompt button \"Approve and continue\" (SP-D17). \"On\" in PF-11 to PF-15 is the same state as \"Approved\".",
-    "reason": "SP-D17. The glossary term \"approval request\" is a different thing (an agent asks the person): a spec must not mix the two. Change (2026-12-18): SP-D17. The words of a decision table are not the words of the UI.",
+    "reason": "SP-D17. The glossary term \"approval request\" is a different thing (an agent asks the person): a spec must not mix the two. Change (2026-12-18): SP-D17. The words of a decision table are not the words of the UI. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -185,7 +185,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "The last good values stay, for each thing the file holds: the settings keys, the actions that it offers, the icon path and the two commands. The banner says so. The row of the section \"Actions\" changes its words to those of the banner: it does not say \"ignored\". An approval of a command stays for the last good text.",
-    "reason": "A Project file that does not parse: are its actions, its icon and its commands ignored (the words of SP-PR-86, from t3code), or do the last good values stay in use (SET-24, SP-FR-131, SP-FR-251)? The words of SP-PR-86 and the banner line \"Cogwork uses the last values that it read\" say opposite things on one page. Change (2026-12-18): PF-16: a file that does not parse follows SET-24. The t3code words describe t3code, which drops the full file.",
+    "reason": "A Project file that does not parse: are its actions, its icon and its commands ignored (the words of SP-PR-86, from t3code), or do the last good values stay in use (SET-24, SP-FR-131, SP-FR-251)? The words of SP-PR-86 and the banner line \"Cogwork uses the last values that it read\" say opposite things on one page. Change (2026-12-18): PF-16: a file that does not parse follows SET-24. The t3code words describe t3code, which drops the full file. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -200,7 +200,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Yes. When a Workflow lists the Project, the confirmation has one more line with the count and the names of those Workflows.",
-    "reason": "Does the confirmation of \"Remove project\" say that the Project goes out of each Workflow that lists it (PM-12)? Change (2026-12-18): PM-12. A person must see what a removal changes before it occurs.",
+    "reason": "Does the confirmation of \"Remove project\" say that the Project goes out of each Workflow that lists it (PM-12)? Change (2026-12-18): PM-12. A person must see what a removal changes before it occurs. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -215,7 +215,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Yes. For a Project with no Repository (PM-21), and for a Project folder that is inside a Repository and is not its root (PM-10), the option \"New worktree\" of the row \"Workspace\" is disabled, with the reason as its description.",
-    "reason": "A Project folder that is inside a Repository and is not its root gets no worktree (PM-10), and a Project with no Repository has no worktree (PM-21). Does the row \"Workspace\" or the section \"Repositories\" say this? Change (2026-12-18): PM-10, PM-21. A control that cannot work says why.",
+    "reason": "A Project folder that is inside a Repository and is not its root gets no worktree (PM-10), and a Project with no Repository has no worktree (PM-21). Does the row \"Workspace\" or the section \"Repositories\" say this? Change (2026-12-18): PM-10, PM-21. A control that cannot work says why. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"

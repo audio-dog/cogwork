@@ -1,0 +1,70 @@
+[
+  {
+    "id": "MA-128",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Harness test set was made before CU-04, so its Cursor cells for the approval request are not correct. They say \"absent form\" for HT-4-01, HT-4-02 and HT-4-03. HT-4-10 says \"the sandbox blocks, and no request comes\". The note of HT-3-04 and Appendix D say that Cursor has no approval request in the first build. Now Cursor runs HT-4-01 (ran, FK-13) and HT-4-02, and HT-3-04 runs with an approval request. Not verified on Cursor: a decline (HT-4-02), \"Always allow this session\" (HT-4-03), a Stop while the request waits (HT-3-04), and a request from a Subagent (HT-4-09).",
+    "reason": "The maintainer decided CU-04 on 2026-12-21. The list is of 2026-12-18.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-129",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Cursor: which action causes an approval request in each Permission mode. Two forms ran with `@cursor/sdk` 1.6.1. With the callback `local.onToolApproval`, the SDK asked before a shell command. With no callback, the SDK asked for nothing: this is Full access. No run had the callback together with the sandbox of the SDK or with `autoReview`. With one of these and no callback, the SDK denies the action with the text \"Local SDK runs cannot request interactive approval\" (#1521). The Cursor build ticket finds the settings for Supervised, Auto-accept edits and Auto, and proves them with HT-4-10.",
+    "reason": "The table of #1526 says that on Cursor the sandbox blocks and no request comes. CU-04 replaced that.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883",
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7562503062",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1693-harness-recording/packages/engine/prototype/harness-interaction/cursor/cursor-program.mjs"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-118",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Cursor with `@cursor/sdk` 1.6.1: the stop of a kept background shell while it runs, through the Cursor program. The call `backgroundShells.stopAll` ran only at the end of the program, when no shell ran. The Cursor driver of the prototype had no stop of the items: it returned an empty list. The build ticket proves it with HT-3-01 (Stop), HT-5-06 (the stop of one item) and HT-6-04 (the release of the process).",
+    "reason": "The SDK does not stop a kept shell itself, so a shell that is not stopped continues after the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1693-harness-recording/packages/engine/prototype/harness-interaction/cursor/sdk-background-patch.mjs"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-119",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Linux and on Windows: the command that records, and the strict replay of a Recording. Each live run and each replay of the prototype was on macOS. CI runs on Linux, so the first build ticket with a Recording proves that a Recording from macOS replays strictly on Linux. A path in what Cogwork sends must be the same after the fixed values are put in: macOS has two forms of a temporary folder (RC-02), and Linux has one.",
+    "reason": "A replay fails when one value that Cogwork sends is different (TS-19).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-130",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "In the build, a steer goes through the session of `@tanstack/ai-harness`, and the adapter gets it from the live turn (`liveTurn.onSteer`). The module that made the Recordings of #1782 sent the steer past the session (FK-10). Not verified: a Recording and a strict replay of a steer that goes through the session. HT-2-01 proves it.",
+    "reason": "HI-32 needs `cancelInput` of the session to give up a steer. HE-01 needs `harness.input.applied`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883",
+      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922471538"
+    ],
+    "proof": "harness-case"
+  }
+]

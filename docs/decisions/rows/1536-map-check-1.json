@@ -1,0 +1,84 @@
+[
+  {
+    "id": "MA-322",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The Workflow editor takes the Trigger catalog from the engine, through the call `GetWorkflowCatalog` (RD-521). The menu \"+ Trigger\" (WE-35), the sentences and the filters of a Trigger read its entries. The build does not keep the list of the prototype (`workflow-editor-prototype-catalog.ts`): it is fixture data.",
+    "reason": "One list, in the engine module `workflows` (RD-1243). WM-32 gives its entries.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md",
+      "https://github.com/audio-dog/cogwork/issues/1769#issuecomment-7926943080"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-518",
+    "ticket": 1536,
+    "kind": "inference",
+    "system": "afk",
+    "words": "**The text view completes a value in the front matter.** A menu opens at the caret after one of these keys and a space: `when` (the Trigger entries, in their groups; only the schedule entries in a Workflow that sends a message), `workflow` (the other Workflows that start a Run), `account` (the Harness accounts), `model` (the models of the selected account), `permission-mode` (the four modes), `works-in` (`worktree`, `project`) and `sends-to` (the chat threads: the menu shows the title and writes the id). The text after the key filters the menu: a name that starts with the text is first, then a name that has it, then a description that has it. A value that is complete opens no menu, so Enter makes a new line. A name that YAML does not read as a plain text goes in with quotes. Not verified: no person and no check used it.",
+    "reason": "WE-D2: the text view is the text editor of variant B, and `workflow-editor-prototype-variant-b-completion.ts` is a part of it (read in source). The prototype has the key `harness`; the document has `account` since 2026-12-16 (WM-20). The catalog has it only in \"What did not run\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-completion.ts"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-519",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The editor view of a Workflow is a composer. It has no form with rows and labels, and it shows no YAML.** The instructions are a message to an agent, in the card of the chat composer. Each setting is a chip in that card. The Triggers are sentences in the section \"When\", which is above the card. The YAML shows only in the text view.",
+    "reason": "The maintainer: \"The actual view should be A, the composer.\" A person who knows the chat knows this editor. The editor on `main` is a form.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-520",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The header of the Workflow editor stays above the two views.** The name row, the save control, the switch \"Editor / Text\" and the notice of a change by the chat agent are in the same place in the editor view and in the text view. The header is the same for a Workflow that starts a Run and for one that sends a message.",
+    "reason": "A person can save, discard, and read the notice in each view. WE-D2: the text is a second view of one document.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-539",
+    "ticket": 1536,
+    "kind": "finding",
+    "system": "afk",
+    "words": "**Not verified in the prototype of the Workflow editor:** the dark theme; a narrow window (at 1100 by 760 px the editor column is about 460 px wide); undo with Cmd+Z after a choice in the `@` menu; input with an IME in the instructions field; an import by a file drop and by a paste (WE-110). The pictures are in the light theme at 1876 by 908 px. The build proves each one in the built app.",
+    "reason": "The prototype has a small instructions field of its own, and the build uses Tiptap (WE-G1), so undo and IME input are new behaviour of the build.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-540",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The Workflow editor has no inspector and no reading view.** No form column is beside the text in the text view (the inspector of variant B). No page shows the Workflow as sentences to read (the reading view of variant C). The build takes no code of the two.",
+    "reason": "The maintainer rejected them on 2026-12-17. Only the text column of variant B and the conversation of variant C stay.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "a scope line, nothing to build"
+    }
+  }
+]

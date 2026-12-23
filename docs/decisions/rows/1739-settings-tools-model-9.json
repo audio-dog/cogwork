@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Tooltips of the rail and of the star\nThey have the timing of SP-FR-15. The star tooltip shows at the default side (above).\nSetting: not a setting",
+    "words": "Tooltips of the rail and of the star\nThe words are those of SP-MP-12, SP-MP-14 and SP-MP-20.\nThey have the timing of SP-FR-15. The star tooltip shows at the default side (above).\nSetting: not a setting",
     "reason": "Cogwork (composer-model)\nW\nSP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
@@ -244,8 +244,8 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "Does the writer model of Source control & issues get an effort control? Change (2026-12-18): SP-D6. t3code `settings/SourceControlWritingSettings.tsx:590-610`. Yes. It shows beside the model picker while the separate writer model is on.",
-    "reason": "Does the writer model of Source control & issues get an effort control? Change (2026-12-18): SP-D6. t3code `settings/SourceControlWritingSettings.tsx:590-610`.",
+    "words": "Does the writer model of Source control & issues get an effort control? Yes. It shows beside the model picker while the separate writer model is on.",
+    "reason": "Does the writer model of Source control & issues get an effort control? Change (2026-12-18): SP-D6. t3code `settings/SourceControlWritingSettings.tsx:590-610`. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"

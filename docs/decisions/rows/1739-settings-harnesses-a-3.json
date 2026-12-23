@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Usage line: one group of models\n\"Has usage\"; \"No usage left until {time}\"; \"No usage left\" (no reset time is known); \"Not known\"\nOne line. A line with no usage left has the normal text colour, and each other line is muted.\nSetting: Live",
+    "words": "Usage line: one group of models\n\"Has usage\"; \"No usage left until {time}\"; \"Not known\" (also for a limit at 100 % with no reset time, HA-20)\nOne line. A line with no usage left has the normal text colour, and each other line is muted.\nSetting: Live",
     "reason": "Cogwork (additions, accounts)\nS: fixture data.\nServes: HA-18, HA-19, HA-20",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"

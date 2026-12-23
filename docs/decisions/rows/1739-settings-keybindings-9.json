@@ -5,7 +5,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Does a row with a draft get a \"Cancel\" control, and does the app warn before a draft is lost? (SP-KB-212, SP-KB-213)\nEscape discards the full draft of a row: the key and the \"When\". No more control, and no warning. A Project change does not lose a draft, because it does not make the page again (SP-KB-202).",
-    "reason": "Change (2026-12-18): t3code has no control. The gap was that Escape kept a \"When\" draft that nothing could discard.",
+    "reason": "Change (2026-12-18): t3code has no control. The gap was that Escape kept a \"When\" draft that nothing could discard. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -20,7 +20,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "What are the limits of a key text, a `when` text and the number of rules? (SP-KB-210)\n64 characters for a key, 256 for a `when`, 64 levels of `when` nesting, 256 rules, and 24 characters for an action id with the pattern `^[a-z0-9][a-z0-9-]*$`. A rule past a limit is a problem of the file.",
-    "reason": "Change (2026-12-18): t3code `contracts/src/keybindings.ts:4-8`. **Bound the resource, not the axis.**",
+    "reason": "Change (2026-12-18): t3code `contracts/src/keybindings.ts:4-8`. **Bound the resource, not the axis.** Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"

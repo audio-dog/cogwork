@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset of the width\nA double-click on the handle removes the saved width. The width goes back to 256 px.\nSetting: not a setting: window state",
+    "words": "Reset of the width\nThe native title of the handle names it: \"Drag to resize · double-click to reset\" (SP-FR-10).\nA double-click on the handle removes the saved width. The width goes back to 256 px.\nSetting: not a setting: window state",
     "reason": "Cogwork (`sidebar-resize.tsx`) | W | Serves: SP-D9",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md"

@@ -394,7 +394,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Select \"Sign-in method\"\naria-label \"Sign-in method\"\nThe methods that the sign-in of the CLI offers for that Harness, given by its adapter. Cogwork keeps no list of its own. A Harness with one method has no select.\nShows only when no sign-in waits and the Harness has two or more methods. Small, 11rem wide. The menu opens with its right edge at the right edge of the select, and it is as wide as the select or wider. The choice is page state: it starts again when the account changes.",
+    "words": "Select \"Sign-in method\"\naria-label \"Sign-in method\"\nThe first option is \"Harness default\", and it is the default (SP-HA-283). After it: the methods that the sign-in of the CLI offers for that Harness, given by its adapter. Cogwork keeps no list of its own. A Harness with one method has no select.\nShows only when no sign-in waits and the Harness has two or more methods. Small, 11rem wide. The menu opens with its right edge at the right edge of the select, and it is as wide as the select or wider. The choice is page state: it starts again when the account changes.",
     "reason": "`PAS` (\"Provider default\") (sign-in, data) | S: the methods are fixture text and the choice has no effect. The build must list the real methods and start the sign-in with the one selected. | Serves: PS-03 Change (2026-12-18): HA-08: Cogwork starts the sign-in of the CLI itself. **Name the authority; derive the rest.** The words in the prototype are fixture text.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md",

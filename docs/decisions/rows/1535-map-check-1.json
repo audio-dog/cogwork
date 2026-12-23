@@ -1,0 +1,219 @@
+[
+  {
+    "id": "MA-604",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The base colours of Cogwork are the shadcn `neutral` preset, code `b183k`.** The primary is near-black in light mode and near-white in dark mode. The grays have no tint. The chart colours are gray. `--destructive` does not change. The build changes `packages/ui/src/styles/globals.css`; the old preset there is `b1s91X9jE` (theme `cyan`, chart colour `cyan`, primary cyan-700). `packages/ui/components.json` does not change: `baseColor` is already `neutral`, and the file does not store the theme or the chart colour. The preset is `style: nova`, `baseColor: neutral`, `theme: neutral`, `chartColor: neutral`, `iconLibrary: remixicon`, `font: public-sans`, `radius: default`, `menuAccent: subtle`, `menuColor: default`. `pnpm dlx shadcn@latest preset decode b183k` shows it. `shadcn apply` does not work here: the CLI cannot detect electron-vite. Use the exact values of the rows for `:root` and `.dark`. Do not choose new values, and do not round them.",
+    "reason": "The maintainer approved the result in the running app (2026-12-14). `main` does not have the change: it was in the working tree of a different session and on no branch. To get the values of the preset again: `pnpm dlx shadcn@latest init --name scratch --template vite --preset b183k --base base --no-monorepo --yes` in a scratch folder, then read its `src/index.css`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/ui/src/styles/globals.css"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-605",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Each status has two tokens.** `warning`, `success` and `info` are the bright colours for dots, fills, tints and borders. As text they are under 3:1, so do not use them for text. `warning-foreground`, `success-foreground` and `info-foreground` are the status as text and as icons. Each one has a contrast of 4.5:1 or more on the background, the card, the sidebar, muted, and the 10% tint of its own status. A `-foreground` token of a status is not the text on a solid fill such as `bg-warning`: this is the model of t3code, and not the rule of shadcn. No place in the app puts text on a solid status fill.",
+    "reason": "The maintainer rejected one colour for the two uses: the dots and the tint looked muddy. Measured in light mode: `warning-foreground` 5.00 on the background, 4.79 on the sidebar, 4.59 on muted; `success-foreground` 5.37, 5.14, 4.92, and 4.88 on its tint; `info-foreground` 5.28, 5.05, 4.84, and 4.82 on its tint. In dark mode each one is 7.5:1 or more on the background, the card and muted. Before, the old `warning` was 1.91 and `success` 2.46 as text. The model comes from `apps/web/src/index.css` of t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-606",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The colours of light mode.** The `:root` block of `packages/ui/src/styles/globals.css` has these exact values: `:root { --background: oklch(1 0 0); --foreground: oklch(0.145 0 0); --card: oklch(1 0 0); --card-foreground: oklch(0.145 0 0); --popover: oklch(1 0 0); --popover-foreground: oklch(0.145 0 0); --primary: oklch(0.205 0 0); --primary-foreground: oklch(0.985 0 0); --secondary: oklch(0.97 0 0); --secondary-foreground: oklch(0.205 0 0); --muted: oklch(0.97 0 0); --muted-foreground: oklch(0.556 0 0); --accent: oklch(0.97 0 0); --accent-foreground: oklch(0.205 0 0); --destructive: oklch(0.577 0.245 27.325); --warning: oklch(0.769 0.188 70.08); --warning-foreground: oklch(0.545 0.111 85); --success: oklch(0.696 0.17 162.48); --success-foreground: oklch(0.508 0.118 165.612); --info: oklch(0.715 0.143 215.221); --info-foreground: oklch(0.52 0.105 223.128); --border: oklch(0.922 0 0); --input: oklch(0.922 0 0); --ring: oklch(0.708 0 0); --chart-1: oklch(0.87 0 0); --chart-2: oklch(0.556 0 0); --chart-3: oklch(0.439 0 0); --chart-4: oklch(0.371 0 0); --chart-5: oklch(0.269 0 0); --radius: 0.625rem; --sidebar: oklch(0.985 0 0); --sidebar-foreground: oklch(0.145 0 0); --sidebar-primary: oklch(0.205 0 0); --sidebar-primary-foreground: oklch(0.985 0 0); --sidebar-accent: oklch(0.97 0 0); --sidebar-accent-foreground: oklch(0.205 0 0); --sidebar-border: oklch(0.922 0 0); --sidebar-ring: oklch(0.708 0 0); }`",
+    "reason": "The maintainer approved the values in the running app (2026-12-14). `--warning` is Tailwind amber-500, `--success` emerald-500, `--success-foreground` emerald-700, `--info` cyan-500, `--info-foreground` cyan-700, `--destructive` red-600. `--warning-foreground` is not a Tailwind shade: it is the olive gold that the sidebar had before (yellow-500 mixed 58% with the text colour, `oklch(0.55 0.111 85)`), 0.005 darker so that it has 4.59:1 on muted. The maintainer wanted that colour again; yellow-700 and amber-700 are more orange.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-607",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The colours of dark mode.** The `.dark` block of `packages/ui/src/styles/globals.css` has these exact values: `.dark { --background: oklch(0.145 0 0); --foreground: oklch(0.985 0 0); --card: oklch(0.205 0 0); --card-foreground: oklch(0.985 0 0); --popover: oklch(0.205 0 0); --popover-foreground: oklch(0.985 0 0); --primary: oklch(0.922 0 0); --primary-foreground: oklch(0.205 0 0); --secondary: oklch(0.269 0 0); --secondary-foreground: oklch(0.985 0 0); --muted: oklch(0.269 0 0); --muted-foreground: oklch(0.708 0 0); --accent: oklch(0.269 0 0); --accent-foreground: oklch(0.985 0 0); --destructive: oklch(0.704 0.191 22.216); --warning: oklch(0.769 0.188 70.08); --warning-foreground: oklch(0.879 0.169 91.605); --success: oklch(0.765 0.177 163.223); --success-foreground: oklch(0.845 0.143 164.978); --info: oklch(0.715 0.143 215.221); --info-foreground: oklch(0.789 0.154 211.53); --border: oklch(1 0 0 / 10%); --input: oklch(1 0 0 / 15%); --ring: oklch(0.556 0 0); --chart-1: oklch(0.87 0 0); --chart-2: oklch(0.556 0 0); --chart-3: oklch(0.439 0 0); --chart-4: oklch(0.371 0 0); --chart-5: oklch(0.269 0 0); --sidebar: oklch(0.205 0 0); --sidebar-foreground: oklch(0.985 0 0); --sidebar-primary: oklch(0.488 0.243 264.376); --sidebar-primary-foreground: oklch(0.985 0 0); --sidebar-accent: oklch(0.269 0 0); --sidebar-accent-foreground: oklch(0.985 0 0); --sidebar-border: oklch(1 0 0 / 10%); --sidebar-ring: oklch(0.556 0 0); }`",
+    "reason": "The maintainer approved the values (2026-12-14). `--warning` is Tailwind amber-500, `--warning-foreground` amber-300, `--success` emerald-400, `--success-foreground` emerald-300, `--info` cyan-500, `--info-foreground` cyan-400, `--destructive` red-400.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-608",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The `@theme inline` block of `packages/ui/src/styles/globals.css` has these six lines,** so that Tailwind makes the classes of the status tokens: `--color-warning: var(--warning); --color-warning-foreground: var(--warning-foreground); --color-success: var(--success); --color-success-foreground: var(--success-foreground); --color-info: var(--info); --color-info-foreground: var(--info-foreground);` The other lines of the block stay. `main` has only `--color-warning` and `--color-success`.",
+    "reason": "With no such line, a class such as `text-info-foreground` makes no colour, and the text shows in the text colour. The prototypes on `main` have this gap (#1771).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-609",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The syntax colours use the text tokens of a status.** In `packages/ui/src/styles/globals.css`, `.th-string, .th-inserted, .th-selector` have `color: var(--success-foreground)`. `.th-number, .th-literal, .th-type, .th-attr, .th-property, .th-variable, .th-code-inline` have `color: var(--warning-foreground)`. They replace the `color-mix()` of `--success` or `--warning` with `--foreground`. The other `.th-*` rules do not change.",
+    "reason": "Part of the colours that the maintainer approved (2026-12-14). `main` has the `color-mix()` rules (read in source).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/ui/src/styles/globals.css"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-610",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**How to use the status tokens.** Status text and status icons: `text-warning-foreground`, `text-success-foreground`, `text-info-foreground`; for a failure, `text-destructive`. Dots, bars and glows: `bg-warning`, `bg-success`, `bg-info`, and a shadow such as `shadow-success/60`. A tinted surface: `bg-warning/10` with `border-warning/30` or `border-warning/40`, and the `-foreground` token for its text. Keep the tint at 10%. Do not use `text-warning`, `text-success` or `text-info` for text. Do not use a raw palette class such as `text-amber-700` or `bg-emerald-500` for a status. Do not mix a token with `--foreground` to get contrast. When a prototype component breaks one of these rules, the build corrects the class.",
+    "reason": "Amber text is 4.49:1 on a 15% tint, and 4.5:1 or more on a 10% tint. Files of the Settings prototype and of the Workflow editor prototype on `main` have `text-warning`, `text-success` or a `color-mix()` for text (read in source): those branches did not have the new tokens.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-611",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The class changes for the status tokens outside the prototypes.** `packages/ui/src/components/alert.tsx`: the `warning` variant has `text-warning-foreground` in place of `text-warning`. `scheduler-gauges.tsx`, in the part that replaces it: the pause toggle has `border-warning/40` while paused; its dot has `bg-warning shadow-warning/60` while paused and `bg-success shadow-success/60` while live; the Paused banner has `border-warning/30 bg-warning/10 text-warning-foreground`. `workspace-settings.tsx`, in the part that replaces it: a health dot has `bg-success shadow-success/60`. `item-tab.tsx`, `workflows-list.tsx`, `attention-rail.tsx` and `attention-board-parked.tsx`: status text has the `-foreground` tokens; the rework deletes these four files, so a ticket changes them only if they still exist when the tokens go in.",
+    "reason": "`main` has raw amber and emerald classes in `scheduler-gauges.tsx` and `workspace-settings.tsx`, and `text-warning` in `alert.tsx` (read in source). RD-711 and RD-732: Reworked. RD-642, RD-726, RD-612 and RD-608: Deleted.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-612",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The status colours that the maintainer rejected. Do not bring them back.** A red-orange warning text, `oklch(0.54 0.16 50)`: too red. One dark amber for text and fills, `oklch(0.53 0.112 70)`: the dots, the glow and the banner tint looked muddy. Tailwind amber-700, `oklch(0.555 0.163 48.998)`, as the text of \"Approval\" in the sidebar: too orange in small text. Blue (blue-700, blue-400) for \"Working\" and \"Input\": the maintainer wanted the cyan of before. Cyan-800 for text in dark mode: it is 2.4:1 on the dark sidebar, and cyan-400 replaces it.",
+    "reason": "The maintainer, in the running app (2026-12-14).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-613",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The text of the banner \"Paused\" (Scheduling is paused) has the colour `text-warning-foreground`, the olive gold in light mode. There is one text token for warning. Do not add a second one, for example to give the banner its earlier amber-700 text. Ask the maintainer before you add one.",
+    "reason": "Before, the maintainer approved amber-700 text on that banner. To keep the two colours needs a second warning text token. The comment leaves that open (2026-12-14), and the approved result has the olive gold.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-614",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The links and the file chips in the messages of a thread have `text-info-foreground`: cyan, and not blue.",
+    "reason": "The prototype that the maintainer approved has it. `layout-prototype-markdown-blocks.tsx`, `layout-prototype-markdown-chips.tsx` and `layout-prototype-messages-context-chips.tsx` on `main` have the class (read in source). On `main` the token does not exist, so a picture of the prototype shows them in the text colour.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-615",
+    "ticket": 1535,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`text-destructive` on a 10% tint of `destructive` has a contrast of 3.99:1 (measured), which is under 4.5:1. It is the default of shadcn, and the prototype did not change it. The build keeps `--destructive`. The approved `:root` and `.dark` blocks have no `--destructive-foreground`.",
+    "reason": "The contrast rule of 4.5:1 applies to `warning-foreground`, `success-foreground` and `info-foreground`. `--destructive` did not change (2026-12-14). The `error` variant of `alert.tsx` has this pair (read in source).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
+    ],
+    "proof": {
+      "none": "a fact for the build"
+    }
+  },
+  {
+    "id": "MA-616",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The rows LP-147 to LP-153 (the right panel) are a first pass. The maintainer did not review them. Their words are words of t3code, and nobody compared their layout with the t3code source. Each of these rows says what must exist. It is not an accepted design of the layout: for the layout of the right panel, read the t3code source (`apps/web/src/components/RightPanelTabs.tsx`, `apps/web/src/components/chat/ChatRightPanel.tsx`).",
+    "reason": "Part \"How to read a row\" of the catalog. LP-D3: t3code is the baseline for layout. LP-D9 defers the right panel to its own work. So the rule that a prototype wins over t3code (CD-06) does not make the sizes of these rows a decision. Parts 1 to 12 of the catalog are refined: the maintainer asked for corrections, and their sizes and words were compared with the source.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7710780773",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-617",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The sidebar has no line with the numbers of the scheduler, such as \"1 running · 2 queued · 26 / 200 Runs today\". The maintainer cut it. Do not bring it back.",
+    "reason": "Part 16 of the catalog. `scheduler-gauges.tsx` on `main` shows such numbers (\"runs today\"), and RD-711 reworks that file: its place is not the sidebar of the chat.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7710780773",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a thing that the build does not make"
+    }
+  },
+  {
+    "id": "MA-618",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No menu item and no other text of the app shows the ID of a feature or of a row, such as \"TH-12\". The maintainer cut the feature IDs from the menu items of the prototype. Do not bring them back.",
+    "reason": "Part 16 of the catalog. The statement of the maintainer is about menu items; the rest of the app follows from LP-D4 (no helper text, no secondary label).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7710780773",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a thing that the build does not make"
+    }
+  }
+]

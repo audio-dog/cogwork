@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Read-only reason for a row of a page\nA page gets the reason for a key (`useSettingReadOnlyReason`) and uses the same wrapper on a row of its own. Harnesses, Projects and Threads do this.\nSetting: not a setting",
+    "words": "Read-only reason for a row of a page\nThe words of SP-FR-115 or SP-FR-116, by the cause.\nA page gets the reason for a key (`useSettingReadOnlyReason`) and uses the same wrapper on a row of its own. Harnesses, Projects and Threads do this.\nSetting: not a setting",
     "reason": "Cogwork (row) | W | Serves: SET-19",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"

@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Line of a parse problem\nOne sentence group. No link.\nSetting: not a setting",
+    "words": "Line of a parse problem\nThe words are the line of SP-FR-131.\nOne sentence group. No link.\nSetting: not a setting",
     "reason": "Cogwork (problems: `ParseProblemLine`) | W | Serves: SET-24",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
@@ -469,7 +469,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Setting definition: `descriptionByValue`, `statusByValue`\nOptional. A description or a status line for one value. The key of the map is the value as text.\nSetting: (itself)",
+    "words": "Setting definition: `descriptionByValue`, `statusByValue`\nOptional. A description or a status line for one value. The key of the map is the value as text. SP-FR-94 and SP-FR-95 say what the row shows.\nSetting: (itself)",
     "reason": "Cogwork (definitions) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
@@ -484,7 +484,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Setting definition: `ariaLabel`\nOptional. The name of the control for a screen reader, when the title is not sufficient.\nSetting: (itself)",
+    "words": "Setting definition: `ariaLabel`\nOptional. The name of the control for a screen reader, when the title is not sufficient. SP-FR-96 says what the control does with it.\nSetting: (itself)",
     "reason": "Cogwork (definitions) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"

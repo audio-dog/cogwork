@@ -104,7 +104,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Yes. See SP-FR-257 above.",
-    "reason": "\"Archive\" hides a Project from the Project pickers. Does the Project picker of Settings still list an archived Project, so that a person can open it and press \"Unarchive\"? Change (2026-12-18): t3code `settings/SettingsScopeSentence.tsx:646-647`.",
+    "reason": "\"Archive\" hides a Project from the Project pickers. Does the Project picker of Settings still list an archived Project, so that a person can open it and press \"Unarchive\"? Change (2026-12-18): t3code `settings/SettingsScopeSentence.tsx:646-647`. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"

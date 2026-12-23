@@ -1,0 +1,97 @@
+[
+  {
+    "id": "MA-802",
+    "ticket": 1768,
+    "kind": "rule",
+    "system": "shared",
+    "words": "The body of a pull request that builds a ticket must have \"Closes #<ticket>\" when the pull request opens, or before its last push. The CI job `decisions` reads the tickets that the pull request closes. The workflow starts on `opened`, on `synchronize` and in the merge queue, and not on a change of the body. With no closed ticket, the job passes and tests no row. If \"Closes #<ticket>\" comes after the last push, only the run of the merge group reads it, and a missing proof then shows for the first time in the merge queue. Read in source.",
+    "reason": "From \"Not done\" of the resolution. The job ran on merge groups after the resolution (seen on 2026-12-22, run 51176072960).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505",
+      "https://github.com/audio-dog/cogwork/blob/main/.github/workflows/pull-request.yml"
+    ],
+    "proof": {
+      "none": "a fact of the CI workflow"
+    }
+  },
+  {
+    "id": "MA-811",
+    "ticket": 1768,
+    "kind": "rule",
+    "system": "shared",
+    "words": "A build ticket serves each ID of its `Serves:` line. For each feature of that line it also serves each acceptance line of the feature and each row in the `bears` of the feature. The pull request that closes the ticket needs the proof of each of these rows, in the pull request or on `main`. A row that bears on more than one feature is proved with the first of them, and its proof is then on `main` for the others.",
+    "reason": "DC-03 and DC-12. The served rows are the rows that `pnpm decisions print` writes into the ticket.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-812",
+    "ticket": 1768,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Scenario names a row in one of two ways. (1) A tag names a feature or a journey that the full Scenario proves: `{ tag: [\"@TH-27\"] }`. (2) A declared step names one acceptance line: `annotation: [{ type: \"step\", description: \"TH-27.1\" }]` in the details of the test, and `await cogwork.step(\"TH-27.1\", async () => { … })` in its body. `cogwork.step` runs the step and saves a picture with the ID as its label. A Scenario fails when its declared steps and the steps that ran are not the same, or when it names a row and skips.",
+    "reason": "Playwright lists tags and annotations with no start of the app, and it does not list a step (ran). The check at run time makes the list true.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/AGENTS.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-813",
+    "ticket": 1768,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A test names the rows that it proves in its title: `[CM-12]` or `[CM-12, CM-13]`. This is the form for a test of a module (`*.test.ts`, `*.test.tsx` in `apps` and `packages`), for a case of the Harness test set (`packages/harness-testing/src/**/*.ts`) and for a structure check (`configs/lint/tests/*.test.mjs`). A document (`docs/**/*.md`) names them in a line `Proves: SP-01, SP-08`. The script does not count a title on a line with `.skip`, `.todo` or `.fixme`, a title in a comment, or a line in a code fence of a document. Limit: it does not see a skip on a different line, for example `describe.skip` above the test. Do not put a proof below one.",
+    "reason": "The script reads text and needs no run: 1 s for the full checkout (ran). The last sentence is an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/AGENTS.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-814",
+    "ticket": 1768,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A merged pull request counts for a row only when its base is `main`. A pull request of a stack that merges into the branch of a different pull request does not make its rows \"merged\". Its rows count when a pull request that closes the ticket merges into `main`.",
+    "reason": "A pull request of a stack merges into a branch first, and the row is not on `main` then. The last sentence is an inference from the chain of the report.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-815",
+    "ticket": 1768,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`packages/decisions` is temporary. One change removes it when the chat spec and the Workflows spec are fully built: `pnpm decisions report` shows no gap, and each journey passed its live runs (DC-10). The last build ticket of the rework makes that change. It removes together: (1) `packages/decisions`, the script `decisions` of the root `package.json`, and its entry in `knip.json`; (2) the job `decisions` of `.github/workflows/pull-request.yml`; (3) the section \"Decisions\" of the root `AGENTS.md`, and the lines on rows in `packages/scenarios/AGENTS.md`; (4) the fixture `ranSteps` and `declared-steps.ts` of `packages/scenarios`; (5) `resultEntryOf` and `withResultEntry` of `packages/scenarios/src/live-run.ts`, their call in `live.mjs`, and `tags` of `ReportTest` in `proof.ts` and of the report of `prove-reporter.mjs`.",
+    "reason": "The script serves the rework and is not a part of the product. A check that stays after its work is done is a cost on each pull request. The row stays open until its own change merges, so it is the one gap that the report can show before the removal [I].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/AGENTS.md"
+    ],
+    "proof": {
+      "none": "the script that reads a proof goes in the same change"
+    }
+  },
+  {
+    "id": "MA-816",
+    "ticket": 1768,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The data files of `docs/decisions` and the spec folders `docs/spec/chat` and `docs/spec/workflows` stay when `packages/decisions` goes. The marks in the spec files stay as they are.",
+    "reason": "The maintainer decided this. The files are the record of what was decided.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/AGENTS.md"
+    ],
+    "proof": {
+      "none": "a thing that the removal leaves in place"
+    }
+  }
+]

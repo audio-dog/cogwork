@@ -1,0 +1,17 @@
+[
+  {
+    "id": "MA-801",
+    "ticket": 1514,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Each start of the desktop app calls `app.setAsDefaultProtocolClient(\"cogwork\")`, in `bootstrap` of `apps/desktop/src/main/index.ts`. An instance of a Scenario or of `pnpm scenarios:open` makes the same call. This is a registration in the operating system and not data, so an own Data folder (`COGWORK_HOME`) does not separate it: the app that started last receives each `cogwork://` link of the machine, also when a different instance made the link, and a link of the person can go to an instance. Read in source. No decision changes it, and no ticket solves it.",
+    "reason": "A fact that later tickets depend on, from the ticket that built the Scenarios (2026-12-09).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/main/index.ts"
+    ],
+    "proof": {
+      "none": "a finding; no decision changes the call"
+    }
+  }
+]

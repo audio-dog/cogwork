@@ -1,0 +1,32 @@
+[
+  {
+    "id": "MA-821",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A build ticket can write a component of a prototype again when the component does not meet the coding standards. The picture compare of DC-15 then guards the words and the layout. About half of the prototype files do not import `@cogwork/ui` (163 of 307 do), and 42 contain a raw `<button>`, `<input>`, `<select>` or `<textarea>`, so expect this often.",
+    "reason": "It explains \"with judgement\" in DC-16. The counts are from the correction of 2026-12-18 (ran).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138",
+      "https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7853528227"
+    ],
+    "proof": {
+      "none": "a permission; DC-15 guards the result"
+    }
+  },
+  {
+    "id": "MA-822",
+    "ticket": 1714,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: that a Run can start a Scenario inside its sandbox. An instance starts a daemon that listens on a local socket, and the native sandbox of Claude Code refused a local socket in many Runs (`listen EPERM`). The first build ticket whose Run uses `pnpm scenarios` or `pnpm scenarios:prove` proves it. The CI jobs `scenarios` and `decisions` run each Scenario in each case.",
+    "reason": "The resolution of #1714 did not run it. The link with `listen EPERM` (the research of #1517) is an inference. SP-06 removes that sandbox.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138",
+      "https://github.com/audio-dog/cogwork/issues/1517"
+    ],
+    "proof": {
+      "none": "a finding; the CI jobs run each Scenario"
+    }
+  }
+]

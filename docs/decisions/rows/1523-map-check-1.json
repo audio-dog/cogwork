@@ -1,0 +1,46 @@
+[
+  {
+    "id": "MA-601",
+    "ticket": 1523,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The feature GI-12 (the agent moves its thread into a new worktree) has no merge back. `merge_back` is not a worktree operation: it puts the conversation of a fork into its parent thread. That is the feature TH-43, and its answer is Later. The build of GI-12 makes no `merge_back` action and no Git merge of the worktree branch.",
+    "reason": "The `does` of GI-12 names `merge_back` as a part of the feature of t3code. In t3code, `merge_back` is an action of the Tool `t3_thread_transfer` (`fork`, `merge_back`, `status`), and `apps/server/src/mcp/WorktreeMcpService.ts` does not have it (read in source at `61ee644f`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/toolkits/thread/tools.ts#L193"
+    ],
+    "proof": {
+      "none": "a thing that the build does not make"
+    }
+  },
+  {
+    "id": "MA-602",
+    "ticket": 1523,
+    "kind": "rule",
+    "system": "shared",
+    "words": "The commit of the reference of t3code is `61ee644f16f36903f3091cf118d42aaf550bf101` (2026-12-10). The features, the paths and the words of the rows come from it. Before you read `.repos/t3code`, check `git -C .repos/t3code rev-parse HEAD`. `pnpm vendor` clones the newest commit when `.repos/t3code/.vendored` is missing, so a new clone can have a different commit. In that case, get this commit first: `git -C .repos/t3code fetch --depth 1 origin 61ee644f16f36903f3091cf118d42aaf550bf101`, then check it out.",
+    "reason": "CD-07 tells the agent to do as t3code does \"at the commit of the reference\". Nine agents compared the 282 rows of the feature inventory with this commit on 2026-12-10. The inventory before that used `cb0bdcc00b8b` (2026-12-02), 1,959 commits earlier. The behaviour of `pnpm vendor` is read in source (`scripts/vendor.mjs`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7596685731",
+      "https://github.com/audio-dog/cogwork/blob/main/scripts/vendor.mjs"
+    ],
+    "proof": {
+      "none": "a fact that each build ticket uses (CD-07)"
+    }
+  },
+  {
+    "id": "MA-603",
+    "ticket": 1523,
+    "kind": "rule",
+    "system": "shared",
+    "words": "The answer Later means: Cogwork wants the feature. It is not in the spec and the build does not make it, and no design may block it. When a build ticket selects a data shape, a contract or a module limit, it checks that the Later features of the same area can come later with no change of that decision. It adds no code, no field and no setting for a Later feature.",
+    "reason": "The definition of the answers in the complete table of the feature decisions (2026-12-10). The answer Never means that Cogwork refuses the feature. The last sentence of `words` follows from \"It is not in the spec\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "a rule for each design: no test shows it"
+    }
+  }
+]

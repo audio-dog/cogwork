@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Banner body\nEach file with its problems, its open button, and the links \"Show the setting\".\nSetting: not a setting",
+    "words": "Banner body\nThe body is the file groups of SP-FR-139.\nEach file with its problems, its open button, and the links \"Show the setting\".\nSetting: not a setting",
     "reason": "Cogwork (problems) | W | Serves: SET-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"

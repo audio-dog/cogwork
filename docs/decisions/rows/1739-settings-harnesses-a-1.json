@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Usage line (HA-18)\n\"No usage left until {time}\", or \"No usage left\" when no reset time is known. With more than one group of models: \"{models}: No usage left until {time}\". Fixture: \"No usage left until 14:05\"; \"Claude Opus 4.5: No usage left until Mon 09:00\"\nA line after the expiry line, muted. It shows only when the account is on and one or more groups of models have no usage left. One line for each such group. \"Has usage\" and \"Not known\" never show in the list. It does not show when \"Usage access\" is off or the account is signed out.\nSetting: Live",
+    "words": "Usage line (HA-18)\n\"No usage left until {time}\". With no reset time the state is \"not known\" (HA-20), and the line does not show. With more than one group of models: \"{models}: No usage left until {time}\". Fixture: \"No usage left until 14:05\"; \"Claude Opus 4.5: No usage left until Mon 09:00\"\nA line after the expiry line, muted. It shows only when the account is on and one or more groups of models have no usage left. One line for each such group. \"Has usage\" and \"Not known\" never show in the list. It does not show when \"Usage access\" is off or the account is signed out.\nSetting: Live",
     "reason": "Cogwork (additions, accounts)\nS: fixture data. The build must read the limits (HA-16, HA-17).\nServes: HA-18, HA-19",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"

@@ -300,8 +300,8 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "Does a pick in the effort menu close the menu? Change (2026-12-18): t3code `chat/TraitsPicker.tsx:449-454` (`closeOnClick`). Yes.",
-    "reason": "Does a pick in the effort menu close the menu? Change (2026-12-18): t3code `chat/TraitsPicker.tsx:449-454` (`closeOnClick`).",
+    "words": "Does a pick in the effort menu close the menu? Yes.",
+    "reason": "Does a pick in the effort menu close the menu? Change (2026-12-18): t3code `chat/TraitsPicker.tsx:449-454` (`closeOnClick`). Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-47.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -346,7 +346,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The parts of the composer picker that Settings does not show\nThese texts are in `composer-model` and are NOT in Settings: the effort column (header \"Effort\" with the model name, one line for each level, the text \"Default\", a check mark, the empty text \"No effort levels\"); the Permissions button of the footer (aria label \"Permissions: {mode}\"); the Permissions popover and chip (title \"Permissions\"; \"Supervised\" / \"Ask before commands and file changes.\"; \"Auto-accept edits\" / \"Auto-approve edits, ask before other actions.\"; \"Auto\" / \"Supported providers approve routine actions; others still ask.\"; \"Full access\" / \"Allow commands and edits without prompts.\"; the disabled reason \"Cursor doesn't support approvals yet.\"; the chip tooltip \"Permissions: {mode}. {description}\")\nThey belong to the chat composer (#1535, #1536) and to its catalog. A build of Settings does not make them. The \"Permissions\" select of the Threads page is a different control (the Threads catalog, SP-D7). The context of the picker gets fixed values for the effort (\"medium\") and the Permission mode (\"supervised\") from Settings, and nothing shows them.\nSetting: not a setting",
+    "words": "The parts of the composer picker that Settings does not show\nThese texts are in `composer-model` and are NOT in Settings: the effort column (header \"Effort\" with the model name, one line for each level, the text \"Default\", a check mark, the empty text \"No effort levels\"); the Permissions button of the footer (aria label \"Permissions: {mode}\"); the Permissions popover and chip (title \"Permissions\"; \"Supervised\" / \"Ask before commands and file changes.\"; \"Auto-accept edits\" / \"Auto-approve edits, ask before other actions.\"; \"Auto\" / \"Supported providers approve routine actions; others still ask.\"; \"Full access\" / \"Allow commands and edits without prompts.\"; the disabled reason \"Cursor doesn't support approvals yet.\", which does not go into the build, because Cursor gets the approval request in the first build (CU-04); the chip tooltip \"Permissions: {mode}. {description}\")\nThey belong to the chat composer (#1535, #1536) and to its catalog. A build of Settings does not make them. The \"Permissions\" select of the Threads page is a different control (the Threads catalog, SP-D7). The context of the picker gets fixed values for the effort (\"medium\") and the Permission mode (\"supervised\") from Settings, and nothing shows them.\nSetting: not a setting",
     "reason": "Cogwork (composer-model)\nnot in Settings\nSP-D6, SP-D7",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
@@ -400,20 +400,5 @@
       "none": "an acceptance line must cite it (DC-15)"
     },
     "aspect": "behaviour"
-  },
-  {
-    "id": "SP-MP-54",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "The effort menu when the stored level is not a level of the Harness\nButton: \"Effort\"\nNo item of the menu is checked. In the prototype this state cannot occur: Claude and Codex each have the four values.\nSetting: the effort setting",
-    "reason": "Cogwork (model-picker)\nW (no fixture)\nMO-07",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
-    ],
-    "proof": {
-      "none": "an acceptance line must cite it (DC-15)"
-    },
-    "aspect": "state"
   }
 ]

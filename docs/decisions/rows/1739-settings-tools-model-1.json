@@ -349,7 +349,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "No \"Sign in\" button. The row stays in the group \"Needs sign-in\" with the text \"Sign in from a thread when an agent uses this server.\"\nSetting: not a setting",
+    "words": "No note\nA server in the group \"Needs sign-in\" has no status note. No \"Sign in\" button. The row stays in the group \"Needs sign-in\" with the text \"Sign in from a thread when an agent uses this server.\"\nSetting: not a setting",
     "reason": "the same\nW\nMS-07 Change (2026-12-18): The sign-in is in the thread (AQ-09). The sign-in of t3code on this page needs the MCP gateway, which is Later.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md",

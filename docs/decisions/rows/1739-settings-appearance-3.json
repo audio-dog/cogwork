@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Handle \"Preview width\", on the end edge of the panel\nAria label: \"Preview width\"\nA vertical separator (`role=\"separator\"`, `aria-valuenow` = the width in px) with a thin line. The pointer is a column-resize pointer. The line gets the primary color on hover and on keyboard focus. Drag: the width changes by two times the pointer distance, because the panel stays in the centre. Arrow Left and Arrow Right change the width by 16px. A double click sets 256px. Minimum 208px. Maximum: the width of the box less 32px. The width is not stored (SP-AP-235).\nSetting: not a setting: window state of the dialog",
+    "words": "Handle \"Preview width\", on the end edge of the panel\nAria label: \"Preview width\"\nA `<button>`, as the other resize handles of the product, with a thin vertical line. It has no `role=\"separator\"` and no `aria-valuenow`. The pointer is a column-resize pointer. The line gets the primary color on hover and on keyboard focus. Drag: the width changes by two times the pointer distance, because the panel stays in the centre. Arrow Left and Arrow Right change the width by 16px. A double click sets 256px. Minimum 208px. Maximum: the width of the box less 32px. The width is not stored (SP-AP-235).\nSetting: not a setting: window state of the dialog",
     "reason": "`SR:647` (`P:rows-preview` `PreviewWidthHandle`) | W | Serves: TH-40",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"

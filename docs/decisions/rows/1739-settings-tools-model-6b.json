@@ -212,7 +212,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "A server record is for the machine. \"For one Project\" (MS-02) is its switch: off for the machine, on for that Project. A server that an agent adds from a thread of a Project (MS-10b) is added this way. With \"All projects\" the row shows \"Turned off\"; with the Project selected its switch is on.",
-    "reason": "Can a server exist for one Project only (added by an agent from a thread, MS-10b with MS-02)? If yes, how does this page show it? Change (2026-12-18): SET-06: the record is not a setting, and the switch is a setting for the machine and for a Project. **Complexity is earned by depth:** a second list for each Project gives no new ability. This is an inference.",
+    "reason": "Can a server exist for one Project only (added by an agent from a thread, MS-10b with MS-02)? If yes, how does this page show it? Change (2026-12-18): SET-06: the record is not a setting, and the switch is a setting for the machine and for a Project. **Complexity is earned by depth:** a second list for each Project gives no new ability. This is an inference. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-153-to-sp-q324.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -227,7 +227,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Nowhere in Cogwork. A plugin of a Harness loads from the configuration of that Harness, and its Skills show in the `/` menu. Settings has no row for plugins.",
-    "reason": "Where does a person see or change the plugins of a Harness (MS-05, In)? Change (2026-12-18): t3code: \"Claude plugins and Cursor plugins load from the config of the provider. t3code does not manage them\" (the feature inventory); no plugin UI and no plugin setting in the source. MS-05 In is this behaviour.",
+    "reason": "Where does a person see or change the plugins of a Harness (MS-05, In)? Change (2026-12-18): t3code: \"Claude plugins and Cursor plugins load from the config of the provider. t3code does not manage them\" (the feature inventory); no plugin UI and no plugin setting in the source. MS-05 In is this behaviour. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-153-to-sp-q324.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"

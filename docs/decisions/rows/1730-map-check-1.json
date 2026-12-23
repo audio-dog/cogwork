@@ -1,0 +1,75 @@
+[
+  {
+    "id": "MA-1021",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The entry that the Codex adapter writes in the `config` of each `thread/start` and each `thread/resume`: `\"mcp_servers.cogwork\": { \"url\": \"<origin>/mcp\", \"http_headers\": { \"Authorization\": \"Bearer <token>\" }, \"tool_timeout_sec\": 3900, \"omit_tools_from\": [\"deferred\"] }`. The adapter does not use `bearer_token_env_var`. With that key, a shell command of the agent read the token, and Codex wrote the token to a file in `~/.codex/shell_snapshots/`. Each key ran, and with `http_headers` the token was in no file below `~/.codex`.",
+    "reason": "TO-20: the token is in memory only. The value 3900 is the value of t3code. The longest call that ran is 330 seconds (MA-910).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1022",
+    "ticket": 1730,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The Cursor program gets the environment of the daemon, as each other Harness process does (SP-06), and the agent can read all of it with a shell command (ran). So the adapter removes `CURSOR_API_KEY` from it and puts no secret of Cogwork in it: the API key goes on stdin (CP-06), and the program gets no token of the Tool endpoint (EN-02). The adapter makes no list of permitted variables.",
+    "reason": "The prototype advised a small environment. The maintainer deleted the Environment allow list (SP-06), because it broke `gh`, Git and other tools. The shell of the agent needs the sign-in of the person (SP-17).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-reach.md",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1023",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Tool host refuses a call of a Tool that is not in the Tool list of the thread. The answer is a Tool failure, and the handler does not run. For example, a chat thread that calls `result`, or a Claude Code thread that calls `ask-person`. The list and the check use the same function, so they cannot differ. Ran with a scripted MCP client. No Harness sent such a call.",
+    "reason": "The Tool list differs for each thread (TO-24, TO-A1, HI-48). A list with no check is only a hint.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-test-set.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1024",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "When a Harness ends a call, for example at its time limit, the endpoint interrupts the handler, and the Tool host forgets the call id. So a later call with the same id runs the Tool again. A handler that must not stop in the middle needs its own guard: `thread-start`, `thread-send`, `publish-pull-request` and `restack-pull-request` make each step complete or safe to do again. Ran for the interrupt on each Harness. The list of Tools is an inference.",
+    "reason": "TO-31 drops only a repeated id of a call that ended or that still runs. TO-30 makes a second call of a Tool that sets a state safe.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-owner-and-next.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1033",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The options that the Claude Code adapter gives to the Claude Agent SDK for the Cogwork Tools, at each start and each resume: `mcpServers: { cogwork: { type: \"http\", url: \"<origin>/mcp\", headers: { Authorization: \"Bearer <token>\" }, timeout: 3900000 } }` and `allowedTools: [\"mcp__cogwork\"]`. `timeout` is in milliseconds. With no `timeout`, Claude Code ends a call after 60 seconds, and no error shows the missing key. `alwaysLoad` is not necessary (EN-13). The entry, the header, the rule and `timeout: 600000` ran. The value 3900000 is the value of t3code and did not run.",
+    "reason": "A Tool that waits for a person has no timer (SP-12, PO-60).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/issues/1759#issuecomment-7824030507",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821444556",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md"
+    ],
+    "proof": "harness-case"
+  }
+]

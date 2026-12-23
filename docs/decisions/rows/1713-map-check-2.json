@@ -1,0 +1,92 @@
+[
+  {
+    "id": "MA-419",
+    "ticket": 1713,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The build chooses the carrier of two facts: the structure of a tool result (HE-07) and the task list (PL-04). The candidates: a `CUSTOM` chunk beside the tool result, JSON in the tool result, or, for the task list, an `ACTIVITY_SNAPSHOT` chunk. It is one carrier for the three Harnesses, so that the fold reads one form (inference).",
+    "reason": "The research calls it a technical decision of the build (2026-12-16). A `CUSTOM` chunk needs a case in the Cogwork reducer (HE-02).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-follow-up.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-shared.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-420",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Claude Code (no log of a real run has it; the shape is from the types or from t3code): `compact_boundary` and the frames of a compaction; `rate_limit_event` in a turn that the service permits; `api_retry`; the `tool_use_result` of each built-in tool but `Bash`; `gitOperation`; the image blocks of a tool result; `terminal_reason` of a turn that the person stopped; reasoning text with `display: \"summarized\"`; the frames of a Subagent with `forwardSubagentText: true`; the texts of a goal; `TodoWrite`; `get_task_output`. Later runs proved these: `background_tasks_changed`, `task_progress`, the child frames with `parent_tool_use_id`, the wake turn, `rate_limit_event` with `rejected`, and `ExitPlanMode` with `plan` in its input.",
+    "reason": "The adapter depends on these shapes. A live run of the case proves each one (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-follow-up.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-claude.md",
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/issues/1748"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-421",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Codex (no log of a real run has it; the shape is from the schema or from t3code): an `error` notification and a turn with `status: \"failed\"`; a stop at a usage limit; the item `plan` and `item/plan/delta`; `turn/plan/updated`; a goal that is set; a compaction; the items `webSearch`, `imageView` and `imageGeneration`; `request_user_input_async`; and if `aggregatedOutput` of a long command is cut. Later runs proved these: a Subagent and its approval request, the late `item/completed` of a background command, the item `fileChange`, `item/reasoning/summaryTextDelta`, and `thread/settings/updated`.",
+    "reason": "The adapter depends on these shapes. A live run of the case proves each one (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-follow-up.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-codex.md",
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/codex/FINDINGS.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-422",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Cursor (no log of a real run has it; the shape is from the types or from t3code): the tool call `createPlan`; the tool call `updateTodos`, and if its arguments are the full list; `summary-started` and `summary-completed`; an error at a usage limit and its `code`; the result of `read` for an image file; when the SDK sets `truncated` on a tool call; and if `shell-output-delta` comes, and can give the same output as `shell-tool-call-delta`. Later runs proved these: `thinking-delta`, `tool-call-delta` of a Subagent, `shell-tool-call-delta`, and `diffString` of an `edit` call.",
+    "reason": "The adapter depends on these shapes. A live run of the case proves each one (TS-05).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-follow-up.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-cursor.md",
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/issues/1782"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-439",
+    "ticket": 1713,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each Harness adapter, and the Cogwork plugin, set `timestamp` on each chunk that they emit. A thread event has no time of its own: its time is the `timestamp` of its chunk. A chunk with no `timestamp` gives a message with the time of the fold, so a thread that opens again shows the time of the open.",
+    "reason": "The fold takes the time of a message from its event (SS-52), and the projector takes the start and the end of a turn from it (SS-31).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-shared.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-Q5",
+    "ticket": 1713,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Do as t3code does: read the private file. When the file is not there or its layout changed, show no live output and keep the final result. The file is read only, and a failure loses nothing, so the reason against the private store of Cursor (GC-52) does not apply.",
+    "reason": "The question for the maintainer: Where does the live output of a command on Claude Code come from (the open decision HE-06 of the Harness event research)? The CLI sends no output while a command runs; t3code reads a private file of the CLI (`<tmp>/claude-<uid>/<project>/<session id>/tasks/<task id>.output`) each 250 ms. The other choices are the control request `get_task_output` of the SDK (the last 8 KiB, never run) and no live output on Claude Code. What the answer changes: Private file: the Claude Code adapter gets a reader with a poll and a limit of 256 KiB for each read, and a live run proves the path. `get_task_output`: the adapter polls a control request, a live run must prove it first, and a person sees at most the last 8 KiB. No live output: the feature \"live output of a command\" (SH-04) works on Codex and Cursor only, and a command on Claude Code shows its output when it ends.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1713"
+    ],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  }
+]

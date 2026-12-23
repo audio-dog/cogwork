@@ -6,7 +6,9 @@
     "system": "shared",
     "words": "**The filter of the Tool gate and its six tool lists go.** An MCP server that is on gives all its tools. The person sets a limit: the server off (app or Project), a permission rule of the Harness, the token at the vendor, or an instruction. Cogwork has no filter and no exception list in code.",
     "reason": "The maintainer: Cogwork is a general tool, as t3code and the Harnesses are; the person sets this up, and the code does not hold \"a million exceptions\". SP-18. t3code has no list of tools for a server [S]. The lists stopped no useful work and no harmful action ([#1517](https://github.com/audio-dog/cogwork/issues/1517)).",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
     "proof": "structure-check"
   },
   {
@@ -16,7 +18,9 @@
     "system": "shared",
     "words": "**MS-10b is In.** A Cogwork Tool that changes settings of Cogwork works only for a thread in Full access that is not in plan mode.",
     "reason": "Exact copy [S]. Below Full access the person chose to see each action, and a new MCP server is a command that runs in each later session.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
     "proof": "module-test"
   },
   {
@@ -26,7 +30,9 @@
     "system": "shared",
     "words": "**No Cogwork Tool gives an agent more than the Permission mode of its thread.** A Tool that starts a thread, sends it a message, or answers its agent question refuses a broader mode. No Tool changes a Permission mode or the default mode. This is an exception to R2.",
     "reason": "Exact copy [S]. It makes SA-05 and SP-11 one rule.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
     "proof": "module-test"
   },
   {
@@ -34,7 +40,7 @@
     "ticket": 1524,
     "kind": "decision",
     "system": "shared",
-    "words": "**Each Harness applies its own rule to a call of a Cogwork Tool.** Claude gets an allow rule for the Cogwork Tools, so a call does not ask in any mode. On Codex, the rule of Codex for an MCP tool applies. One Tool asks by itself: a push that runs local Git hooks, below Full access (AQ-07). In Full access the expected result was \"no approval request\". Codex sends one for each Tool that is not read-only, because the granular policy of ADR 0052 has `mcp_elicitations: true`. The adapter must accept it, as t3code does [S]. **A Tool with no MCP annotation counts as destructive and open-world** [S]. So each Cogwork Tool must send its annotations, or a read-only Tool asks the person below Full access.",
+    "words": "**Each Harness applies its own rule to a call of a Cogwork Tool.** On Claude Code, the adapter gives the allow rule `mcp__cogwork`, so a call does not ask in the four Permission modes. In plan mode, this rule does not stop the request: Claude Code sends an approval request for each Cogwork Tool with `readOnlyHint: false` (for example `mark`, `tell-person` and `thread-start`), and a Tool that only reads runs with no request (EN-18). On Codex, the rule of Codex for an MCP tool applies (EN-17). In Full access the expected result was \"no approval request\", but Codex also sends a request there for each Tool that is not read-only and that is destructive or open-world, because the granular policy of ADR 0052 has `mcp_elicitations: true`. The adapter must accept it with no person, as t3code does [S]. On Cursor, nobody asks about a Cogwork Tool, in each mode (EN-19). One Tool asks by itself: a push that runs local Git hooks, below Full access (AQ-07). **A Tool with no MCP annotation counts as destructive and open-world** [S]. So each Cogwork Tool must send its annotations, or a read-only Tool asks the person below Full access.",
     "reason": "Exact copy [S]. Cogwork does not emulate a mode (SP-02).",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332",
@@ -49,7 +55,9 @@
     "system": "shared",
     "words": "**AQ-14 is Never.** An agent cannot answer the approval request of a second thread.",
     "reason": "Exact copy [S]. The person chose a mode that asks the person; with an agent answer, the mode means nothing.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
     "proof": {
       "none": "an answer of Never"
     }
@@ -74,7 +82,9 @@
     "system": "shared",
     "words": "**An agent cannot turn an offer on** (ADR 0050). An agent in Full access can save its own Project action with the settings Tool (AM-02).",
     "reason": "Exact copy of the agent rule [S]: \"only a person may give one: nothing an agent can call imports this\".",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
     "proof": "module-test"
   },
   {
@@ -84,7 +94,9 @@
     "system": "shared",
     "words": "**A thread that an agent starts gets the same Cogwork Tools as its parent.** Its only limit is AM-03. The depth and count limits of `main` go. Work that an agent starts is the choice of the person who started that agent (R6): no confirmation, no cap. A child thread also gets `result`, to return its value to its parent, also below a chat thread.",
     "reason": "Exact copy [S]. The controls of the person are Stop (HI-02), the Subagents tab, and the Usage page.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
     "proof": "module-test"
   },
   {
@@ -94,7 +106,9 @@
     "system": "afk",
     "words": "**Before the start.** The Workflow author marks the MCP servers that an agent step requires. A required server that is not ready stops the start, and the person sees the cause. A server that is on but not required does not stop the Run.",
     "reason": "The maintainer: an AFK Run that must use a server must not continue without it. `main` does this today (`requires`, **MCP server readiness**) [S].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
     "proof": "module-test"
   },
   {
@@ -117,7 +131,9 @@
     "system": "afk",
     "words": "**During a Run, a required server fails.** The Engine does not stop the Run. The agent sees the failure and reports it with the result Tool.",
     "reason": "ADR 0048: the agent sees a failure and can correct it. HI-05.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
     "proof": "module-test"
   },
   {
@@ -125,9 +141,11 @@
     "ticket": 1524,
     "kind": "decision",
     "system": "chat",
-    "words": "**What the person sees and changes:** the Permission mode picker, the default mode, and the Settings page for MCP servers (MS-07, MS-08, MS-02). A switch for an MCP server on one thread, and a list of the tools of a server, are Later.",
+    "words": "**What the person sees and changes:** the Permission mode picker, the default mode, the Settings page for MCP servers (MS-07), and the MCP servers for one Project (MS-02). \"Found in your agents\" (MS-08) is Later: DL-08 removes the scan that it reads. A switch for an MCP server on one thread, and a list of the tools of a server, are also Later.",
     "reason": "t3code has the page [S]. It has no view of the servers of one thread [R].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
     "proof": "scenario"
   },
   {
@@ -150,7 +168,9 @@
     "system": "shared",
     "words": "**Cogwork reads the Harness configuration of the person and never writes it. The CLI that Cogwork starts for a second account writes its sign-in into the person's own folder (HA-08).**",
     "reason": "Exact copy [D]. HI-43.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
     "proof": "structure-check"
   }
 ]

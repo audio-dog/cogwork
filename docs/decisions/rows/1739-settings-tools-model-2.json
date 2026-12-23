@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch of a server row\nAria label: \"Use ${server}\"\nOn each row, at each level. Default: on. A click saves the value at the selected level. When the server goes off: the name and the icon dim, the note is \"Turned off\", the state button goes, and the row moves to the end of \"Other servers\". When it goes on, the row gets the note and the group of its state again.\nSetting: The on and off value of one server. Key: not named in the prototype (ADR 0062: a key with the identity of the server). Default `true`. Scope: machine+Project+Project file.",
+    "words": "Switch of a server row\nAria label: \"Use ${server}\"\nOn each row, at each level. Default: on. A click saves the value at the selected level. When the server goes off: the name and the icon dim, the note is \"Turned off\", the state button goes, and the row moves to the end of \"Other servers\". When it goes on, the row gets the note and the group of its state again.\nSetting: The on and off value of one server. Key: `mcp.servers.<name>.enabled` (SP-Q324). Default `true`. Scope: machine+Project. The Project file cannot hold it (PF-05).",
     "reason": "Cogwork; t3code stores `mcpServers.<name>.enabled` and has no switch (`tools-enabled.tsx` `McpEnabledSwitch`)\nW (page state)\nMS-07, MS-02, SET-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"

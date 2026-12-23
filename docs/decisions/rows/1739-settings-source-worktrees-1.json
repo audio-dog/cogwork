@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row with a switch\nTitle: \"Automatically pull\". Description: \"Keeps the default branch current when the checkout has no local changes or commits.\" Aria label of the switch: \"Default automatic pull\".\nDefault: off. A click changes the value at the selected level. The description is the same at the machine level and for a Project. For a Project the switch shows the value that applies to the Project. Reset button as in \"Facts for each setting row\". Hidden search words: \"automatic pull default branch current fetch update checkout\".\nSetting: `sourceControl.autoPull`, default `false`, machine+Project+Project file (the Project file part is open: SP-SC-115)",
+    "words": "Row with a switch\nTitle: \"Automatically pull\". Description: \"Keeps the default branch current when the checkout has no local changes or commits.\" Aria label of the switch: \"Default automatic pull\".\nDefault: off. A click changes the value at the selected level. The description is the same at the machine level and for a Project. For a Project the switch shows the value that applies to the Project. Reset button as in \"Facts for each setting row\". Hidden search words: \"automatic pull default branch current fetch update checkout\".\nSetting: `sourceControl.autoPull`, default `false`, machine+Project. The Project file cannot hold it (PF-05)",
     "reason": "`settings/ProjectDefaultsSettings.tsx` (`source-control-data.ts`)\nW for the value. S for the effect: the build must make the pull real.\nServes: GI-13, GC-A1, SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"

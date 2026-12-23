@@ -1,0 +1,42 @@
+[
+  {
+    "id": "MA-752",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Codex adapter starts each thread with no `ephemeral: true`. Codex writes a thread that is not ephemeral below `sessions` in `CODEX_HOME`, and a later process can resume only such a thread (read in source; a resume in a new process ran). An ephemeral thread is lost when the process stops, and Cogwork stops an idle process after 2 minutes.",
+    "reason": "PO-01, HI-53. Most cases of the probe used `ephemeral: true`, so do not copy that setting.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-proof.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-753",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A Codex thread gets an MCP server as a key `mcp_servers.<name>` in the `config` of `thread/start` and of `thread/resume`. The value is one JSON object, for example with `url` and `http_headers` (ran). The bearer token is in `http_headers`, so it goes over stdin, and it is not on the command line and not in the environment of the process. The adapter does not use `--config` arguments, TOML text or `bearer_token_env_var`, as `main` does.",
+    "reason": "`codex exec` had only the command line. TO-21 has the other keys of the `cogwork` entry.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-cost.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-754",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Codex asks for the approval of an MCP tool call with the server request `mcpServer/elicitation/request`. Its `_meta` has `codex_approval_kind: \"mcp_tool_call\"`, the tool name, its description, its parameters, and `persist: [\"session\", \"always\"]` (ran). The answer is `{ \"action\": \"accept\", \"content\": {} }`, or the action `decline` or `cancel` (`accept` ran). The answer does not have the field `decision`. Cogwork never answers with `persist: \"always\"`. The same request also carries a form or a link of an MCP server, with no such `codex_approval_kind` (read in source); that form did not run.",
+    "reason": "AM-04: in Full access the adapter accepts the request for a Cogwork Tool. HI-43: no answer that writes a lasting rule.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "MA-1105",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "The baseline and the method for the check of NW-64. The Control store of 37 days (2026-11-04 to 2026-12-11) had 803 Work items, 1,005 Runs and 543 Parks: 424 Parks in one event of 26 minutes (`PlanRejected`, 2026-11-17), and 119 others, 80 of them in the last 14 days. A person handed an item back 83 times. How each number was made is in `docs/research/work-items-that-waited-with-no-run-method.md` on the branch `research/work-items-that-waited`, which is not merged. The method opens a copy of the store, never the live file. Ran.",
+    "reason": "NW-64 runs the queries of this research again after 14 days of use of the rework. The rework changes the tables, so the queries change; the method stays.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785",
+      "https://github.com/audio-dog/cogwork/blob/research/work-items-that-waited/docs/research/work-items-that-waited-with-no-run-method.md"
+    ],
+    "proof": {
+      "none": "the baseline of a check after the build (NW-64)"
+    }
+  },
+  {
+    "id": "MA-1106",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "On `main`, three classes of Park do not show the real cause to the person. A dependency install that failed (16 Parks) and a Harness that stopped (4 Parks) show the raw error text. A Harness that was signed out, or that the check could not reach (10 Parks), shows \"The published Workflow no longer has this Operation\", which is not the cause. The closed set of reasons (NW-22) thus needs a value of its own for each of the three, with the thing that failed. Ran, and read in source.",
+    "reason": "The research on Work items that waited, classes W-03, W-04 and W-11. NW-04 and NW-06 decide what Cogwork does with each one.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785",
+      "https://github.com/audio-dog/cogwork/blob/research/work-items-that-waited/docs/research/work-items-that-waited-with-no-run.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1107",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "A slow poll is not solved by the rework. On pull request 1677 the check `test` failed at 18:01 UTC and the Run started at 18:59, with no Run in flight: a wait of 58 minutes. The probable cause is a poll that did not report the failed check (an inference). No decision of the \"no Work item waits\" rule (#1681) prevents that: until a poll reports the fact, the item does not match, and Cogwork shows no wait and no reason. The generated test of NW-60 also starts after the provider reports a fact. On `main` metrics measure the polls, and nothing reads them (read in source). The cause is not verified. The check after 14 days of use (NW-64) can show such an item. A builder must not say that the rework solves the class \"a Run that started late\" (W-13 of the research of #1680).",
+    "reason": "The store has no reason, and the telemetry of that hour is gone. #1681 lists \"a slow poll\" under \"Not solved\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785",
+      "https://github.com/audio-dog/cogwork/issues/1681"
+    ],
+    "proof": {
+      "none": "a known gap: the cause is not known"
+    }
+  },
+  {
+    "id": "MA-1108",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "Not verified: why the assignee gate of `main` passed Colony pull request 31839 on 2026-12-07 and did not pass it after 2026-12-09. Two more Colony pull requests (33326 and 33327) had no row in the store for 10 and 11 days, with the assignee gate as the probable cause. The build of the Assignee allowlist (NW-23) must have a test in which an item that passed before still passes when its assignees did not change.",
+    "reason": "A gate that drops an item leaves no record on `main`, so the research could not find the cause.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785",
+      "https://github.com/audio-dog/cogwork/blob/research/work-items-that-waited/docs/research/work-items-that-waited-with-no-run-no-record.md"
+    ],
+    "proof": "module-test"
+  }
+]

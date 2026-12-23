@@ -1,0 +1,17 @@
+[
+  {
+    "id": "WR-Q18",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The icon \"Running\" in a Run row is still; the spinner of the banner turns. Which one? The icon is still, in the row and in the banner. The row shows the time that the Run works, as the card does (LP-59).",
+    "reason": "t3code: the icon of a working row is still, the row shows the time, and the thread view has no spinner [S]. LP-D3. Who decided: the agent. The maintainer saw the complete table and accepted it (#1767).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

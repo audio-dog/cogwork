@@ -1,0 +1,113 @@
+[
+  {
+    "id": "MA-212",
+    "ticket": 1747,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The browser sign-in of Cursor is `Cursor.auth.login({ openBrowser: false, store: new InMemoryCredentialStore(), apiKeyName, onLoginUrl })`. It gives the address to `onLoginUrl` and opens no browser. After the approval it returns `apiKey`, `apiKeyExpiresAtMs` and `email`. With the store in memory, the SDK wrote no file: `~/.cursor/sdk/auth.json` did not exist before or after. The call has no time limit of its own in 20 minutes, and it takes an `AbortSignal` for the cancel and the time limit. Ran with `@cursor/sdk` 1.5.5.",
+    "reason": "HA-09: the key is in the Credential store, and Cogwork gives it to the SDK explicitly. Without the store in memory, the SDK keeps a second copy of the key.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1747#issuecomment-7846247830",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype-cursor.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-213",
+    "ticket": 1747,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor, `Agent.resume` needs an explicit `model` for a local agent. With no `model` it fails with \"Local SDK agents require an explicit `model`\". So the adapter passes the model of the thread on each resume. Ran with `@cursor/sdk` 1.5.5.",
+    "reason": "Case 14: `Agent.resume(agentId, { apiKey, model, local })` with the same store continued the conversation.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1747#issuecomment-7846247830",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype-cursor.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-218",
+    "ticket": 1747,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The folder function of a second Harness account does these steps. (1) It makes the account folder with the mode `0700`. (2) It makes each shared directory of the layout in the first folder, if it is not there. (3) For each entry of the first folder that is not private and not local, it makes a link in the account folder. A link with a wrong target is replaced. (4) It fails when a private entry of the account folder is a link. The layout has four lists. Private entries hold the sign-in, and the account folder keeps its own file. Local entries hold no sign-in, and each folder keeps its own. Shared directories are made before the Harness can make them in one folder only. Replaceable entries can exist as a file or a directory in the account folder before the link: the function replaces them with the link, and their content is lost. A second call brings the folder up to date.",
+    "reason": "Ran in the prototype. HA-07b has the time of the call and the failure for an entry that the two folders have as a file and that no list names.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1747#issuecomment-7846247830",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/packages/harness-account-prototype/src/account-folder.ts"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-219",
+    "ticket": 1747,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The layout of the account folder of Claude Code, as it ran on macOS with the CLI 2.1.351. Private: `.claude.json`, each name that starts with `.credentials.json`, and `.oauth_refresh.lock`. Local: `.DS_Store`, `backups`, `mcp-needs-auth-cache.json`, and each name that starts with `policy-limits.json` or `remote-settings.json`. Shared directory: `projects`. Replaceable: none. Each other entry is a link, for example `settings.json`, `CLAUDE.md`, `skills`, `agents`, `commands`, `plugins`, `sessions`, `session-env`, `cache` and `state`. On macOS the sign-in is not a file: it is the Keychain entry `Claude Code-credentials-<the first 8 hex characters of the SHA-256 of the folder path>`. On Linux it is `.credentials.json` with the mode `0600` (read in docs, not run). The `.claude.json` of the first account is `~/.claude.json`, outside `~/.claude`, because the first account has no `CLAUDE_CONFIG_DIR`: `--mcp-config` (HA-07a) gets that path.",
+    "reason": "HA-07 names the main entries. The lock file, the prefixes and the shared directory are only in the code of the prototype. A wrong path of the first `.claude.json` gives the second account no MCP servers and no error.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1747#issuecomment-7846247830",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype-claude-code.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/packages/harness-account-prototype/src/account-folder.ts"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-220",
+    "ticket": 1747,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The layout of the account folder of Codex, as it ran on macOS with codex-cli 0.178.0. Private: `auth.json`, `auth.lock`, `auth.json.lock`, `models_cache.json`, and each `models_cache.<name>.json`. Local: `log`, `memories`, `tmp` and `.DS_Store`. Shared directories: `sessions`, `archived_sessions`, `sqlite`, `shell_snapshots`, `worktrees`, `skills`, `plugins`, `cache`, `logs`, `mcp-oauth-locks` and `thread-writer-locks`. Replaceable: `mcp-oauth-locks`, `thread-writer-locks` and `.sqlite-maintenance.lock`. Each other entry is a link, for example `config.toml` and the `*.sqlite` files. In the keyring mode (`cli_auth_credentials_store = \"keyring\"`) there is no `auth.json`: each folder gets its own Keychain entry of the service `Codex Auth` (ran).",
+    "reason": "The layout is `CodexHomeLayout.ts` of t3code at `61ee644f` with one more private entry, `auth.json.lock`, which Codex 0.178.0 makes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1747#issuecomment-7846247830",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype-codex.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/packages/harness-account-prototype/src/account-folder.ts"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-221",
+    "ticket": 1747,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Claude Code keeps a sign-in with a Claude Console account and no API key in `~/.config/anthropic`, outside the folder of the account. So two Harness accounts cannot hold two such sign-ins. Read in docs, not run. The sign-in that Cogwork starts is `claude auth login --claudeai`, which does not make such a sign-in (inference).",
+    "reason": "HA-07 depends on the fact that `CLAUDE_CONFIG_DIR` separates the sign-ins. This kind of sign-in is the exception.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1747#issuecomment-7846247830",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype-claude-code.md"
+    ],
+    "proof": {
+      "none": "a known limit of Claude Code, read in docs: no Claude Console account was available to run it"
+    }
+  },
+  {
+    "id": "MA-244",
+    "ticket": 1747,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The sign-in of Claude Code is `claude auth login --claudeai` with `CLAUDE_CONFIG_DIR` on the account folder. The CLI gives two addresses. It passes the first one to the program of the variable `BROWSER`: `https://claude.com/cai/oauth/authorize` with `redirect_uri=http://localhost:<port>/callback`. The browser returns to that local port, and no code goes in. It prints the second one, `https://claude.ai/oauth/authorize?…`, for a browser on a different machine: that page shows a code that the person pastes. At the end the CLI prints \"Login successful.\" and ends with the exit code 0. The port is new for each sign-in. The CLI has no time limit of its own in 20 minutes. Ran with the CLI 2.1.351 and the first address; the second address did not run to its end.",
+    "reason": "HA-08: Cogwork starts the sign-in and shows the link. The field \"Paste the code\" (SP-HA-110) applies to the second address only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1747#issuecomment-7846247830",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype-claude-code.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-245",
+    "ticket": 1747,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The messages of a Codex sign-in on the app-server. `account/login/start` with `type: \"chatgpt\"` gives `authUrl` and `loginId`, and the page returns to `http://127.0.0.1:1455/auth/callback` on this machine. With `type: \"chatgptDeviceCode\"` it gives `verificationUrl`, `userCode` (10 characters) and `loginId`, for a browser on each machine. The end is the notification `account/login/completed`; at the time limit it has `success: false` with \"Login timed out\", or \"device auth timed out after 15 minutes\" for a device code. `account/login/cancel` stops a sign-in. A device code sign-in can start while a `chatgpt` sign-in waits. Ran with codex-cli 0.178.0; the device code did not run to its end.",
+    "reason": "HA-08a: a sign-in ends as signed in, cancelled, or timed out.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1747#issuecomment-7846247830",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype-codex.md"
+    ],
+    "proof": "harness-case"
+  }
+]

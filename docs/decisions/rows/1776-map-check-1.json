@@ -1,0 +1,32 @@
+[
+  {
+    "id": "MA-808",
+    "ticket": 1776,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`scenarios` is a required check of the ruleset `main` (id `21052931`), and it stays required after the job `decisions` goes. The script of the decisions runs no proof. It takes a Scenario or a test in the checkout as a proof that passes, because the CI jobs `scenarios` and `test` run it. This is true only while the two jobs are required checks.",
+    "reason": "Before 2026-12-21 `scenarios` was not required, so a Scenario that failed did not stop a merge. The second half is DS-13 of #1768.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1776",
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505"
+    ],
+    "proof": {
+      "none": "a setting of the repository on GitHub"
+    }
+  },
+  {
+    "id": "MA-809",
+    "ticket": 1776,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A person with the admin role takes `decisions` out of the required checks of the ruleset `main` (id `21052931`) before the pull request that deletes the CI job `decisions` merges. An agent does not change the ruleset alone. A required check that no job reports blocks each pull request.",
+    "reason": "DS-22 of #1768, and \"Later\" of #1776.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1776",
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505"
+    ],
+    "proof": {
+      "none": "an act of a person on GitHub"
+    }
+  }
+]

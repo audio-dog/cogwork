@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The switch when the Project file sets the value\nThe person can change it: the app value for the Project wins over the file.\nWith a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title.\nSetting: as SP-PR-127",
+    "words": "The switch when the Project file sets the value\nThe switch shows the value of the Project file. The person can change it: the app value for the Project wins over the file.\nWith a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title.\nSetting: as SP-PR-127",
     "reason": "Cogwork | W | Serves: PF-08, SP-D1 Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\". This keeps the part of PF-14 that says the row shows \"Project file\". It changes SP-D1 for this one source.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md",

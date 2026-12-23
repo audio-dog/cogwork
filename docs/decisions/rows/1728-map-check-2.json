@@ -1,0 +1,28 @@
+[
+  {
+    "id": "MA-443",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified for the thread stream: the fold on the feed of the Codex adapter and of the Cursor adapter (only Claude Code ran); a `Gap` item; more than one thread that streams in the window; a thread with a large log in the window; a request in a turn that continues after a daemon stop; and \"live equals reload\" for a thread that has a request or an attachment. The property test of SS-60 thus includes a request and an attachment.",
+    "reason": "The open points of the thread stream prototype (2026-12-17).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-cases.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-444",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "chat",
+    "words": "The composer keeps the `File` of an attached image until the send. An image that the composer holds only as a blob URL cannot be sent: the content security policy of the window does not let the window read a blob URL back. Ran.",
+    "reason": "W3 of the result note of the thread stream prototype.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md"
+    ],
+    "proof": "scenario"
+  }
+]

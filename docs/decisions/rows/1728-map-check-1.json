@@ -1,0 +1,252 @@
+[
+  {
+    "id": "MA-423",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`ACTIVITY_SNAPSHOT` chunks with the same `messageId` give one message with the role `activity`, and the content of the next chunk replaces the content of the one before. The chunk of an adapter is in the log and on the feed. Ran. So it fits a list that the Harness sends as a full copy, for example the task list (PL-04).",
+    "reason": "It is a candidate for the carrier of the task list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7784762824",
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7822989350",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-shared.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-424",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The events of a child thread of `@tanstack/ai-harness` are not on the feed of its root thread: the reader gives only the events of the thread that the caller named. Read in source (`log.ts`). `docs/harness/protocol.md` of TanStack AI says the opposite, and it is not correct. So Cogwork makes no child thread of the package. A Subagent that the Harness starts goes into the turn of its parent as `SUBAGENT_*` chunks (HE-03; ran through a session: the log, the feed and a `subagent` part). A delegated thread is a root thread of the package (CM-31).",
+    "reason": "A builder who reads the docs of the package would put a Subagent into a child thread, and the timeline would show nothing.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-cases.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-425",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "What the daemon holds for one reader of a thread (SS-54): one page of the log, at most 500 records, and one chunk that waits for the acknowledgement of the client. `@tanstack/ai-harness` also keeps the newest 8,000,000 bytes of events of an open thread in memory (its default `maxEventBytesInMemory`), one time for all readers of that thread. Read in source. A reader that waits 15 ms for each item got each event, in the order of the log (ran).",
+    "reason": "This is the limit that SS-54 asks for. It needs no second limit in Cogwork (inference).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-interface.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-426",
+    "ticket": 1728,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The build writes the fold rule for a turn that continues after a daemon stop from what the Harness interaction module puts into the log (PO-42 to PO-44). The rule of SS-52, \"remove the messages of an operation that `harness.operation.resumed` names\", is for a turn that runs again from its input: then the reply starts again at its first word. That is correct only when the first input goes again (the Harness did not take it before the stop). When the continuation message replaces the input, the Harness continues and does not write the first text again, so the messages of the first operation stay, and the messages of the new operation come after them (inference). The adapter event \"the Harness took the input\" (PO-44) says which of the two it is. The proof: the reply has no lost and no repeated text in each of the two cases (SS-60).",
+    "reason": "The prototype ran the recovery of `@tanstack/ai-harness`, which gives the model only the user message again (ran). The Harness interaction module continues in a different way.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-cases.md",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-427",
+    "ticket": 1728,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When a steer is applied, the fold closes the assistant message that is open, so that the steer shows at the place where the agent read it, and the text after it is a new message. The event is `harness.input.applied` with the operation of the turn that runs (SS-44). `StreamProcessor` does not do this: it keeps one assistant message open for a run, so the steer shows after the reply that it changed (ran). The other possible form is to give the row of the steer its place by its cursor.",
+    "reason": "The feed order was: tool call, steer applied, tool result, text. The timeline order was: one message with the tool call, the result and the text, and then the steer. LP-220 needs the cut.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-cases.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-428",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The tokens of an operation that a host stop cut are not in the row of the turn: the row has only the tokens of the operation that ran after it (ran, real Claude Code CLI). The package writes `harness.usage` only at the end of a model call, so a cut operation writes none (inference). The provider counted the tokens of the two (inference). So the Usage page and the tokens of a Run (SS-33) are too low for a turn that a daemon stop cut. No decision accepts this and no decision asks for a correction.",
+    "reason": "Reported for the chat spec in the resolution of #1728 (2026-12-17).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md"
+    ],
+    "proof": {
+      "none": "a known gap of the numbers of SS-30 and SS-33, not a build"
+    }
+  },
+  {
+    "id": "MA-429",
+    "ticket": 1728,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The timeline has a card for a tool call that it does not know: a tool of an MCP server, or a tool with a new name. The timeline never drops a tool call with no sign. The card shows the name, the arguments, the state and the result.",
+    "reason": "The components of the layout prototype accept only the 18 tool names of its scripts and drop each other call with no error (read in source). A `Bash` call of Claude Code did not show. The parts of the card are those of the generic tool row of t3code (inference).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-430",
+    "ticket": 1728,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The projector (SS-30) and the read of a range of the log read the field `thread` of each record. A record that has `thread` belongs to a child thread in the same log: the projector makes no turn row and no input row of the root from it, and a range does not give it. A record with no `thread` belongs to the root thread. The mark \"end of the history\" compares with the last event of the root thread, not with the last record of the log.",
+    "reason": "A record of a child thread would be in a range and not on the feed, and \"the end of the history\" would not come. Read in source, by a review of the prototype; it did not run, because the Harness of the prototype makes no child thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-cases.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-431",
+    "ticket": 1728,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The control \"Load earlier turns\" (TL-2) shows when the daemon says that earlier turns exist: the value `hasEarlier`, at the start of the follow call and in the answer of each read of earlier turns. It does not come from a count of the turns that the window has. For a fork, `hasEarlier` stays true until the first turn of the parent.",
+    "reason": "The control of the layout prototype hides turns of a list that it has. A real thread does not have the earlier turns yet (ran: the prototype had to add a hidden first message).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-interface.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-432",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "chat",
+    "words": "A thread needs a state for the time between its open and the end of its history. In the prototype, the thread showed the text of an empty thread (LP-206, \"Send a message to start the conversation.\") until its history came. That text shows only when the history ended and the thread has no message. t3code shows no text while the thread loads (`hideEmptyPlaceholder` in `MessagesTimeline.tsx`, set by `threadDetailLoading`).",
+    "reason": "The time to the first paint of the last 10 turns was 233 to 248 ms, so a person sees a wrong text for a moment.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-433",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The thread stream of the prototype did not give these values, and the UI shows each one: how long a turn worked (LP-217), the mark of a stopped reply or of a reply that a steer cut (LP-218, LP-220, LP-237), and the model of the thread. It also had no command for retry, rename, pin, snooze and settle. The build must give each value through the fold, the state of the thread (SS-56) or the list of threads (SS-51), and it must add the commands.",
+    "reason": "The provider of the prototype gave them as empty values.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-434",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "chat",
+    "words": "A sent message must keep its context chips (CO-12), its quotes of a reply (CO-13) and its reply target (CO-28) in the log, as data and not only as text, so that the bubble (LP-233) shows them live, after a reload and in a second client. In the prototype, the send command had no place for them, and a message lost them when it was sent.",
+    "reason": "W5 of the result note of the thread stream prototype.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-435",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A message that no turn took yet (a steer that waits) is not a message of the fold: the fold gives it in a separate list of pending inputs. In the prototype it showed after the reply that streams, and the turn that runs then looked complete. The timeline must show the turn as running while its operation runs, also when a pending message is below it: the working row stays (LP-208), and the turn does not fold (LP-217).",
+    "reason": "W6 of the result note of the thread stream prototype.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-436",
+    "ticket": 1728,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The projector also ends the row of a turn at `harness.input.settled`, when the row still has the status `running`: the status is then the `outcome` of that event. The recovery of the package can end an input and start no operation for it, and then no `harness.operation.finished` comes (read in source). This is an addition to SS-31. The end time of a turn that failed after an earlier model call is the time of the failure.",
+    "reason": "Without the rule, the row of the turn stays `running` for ever.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-cases.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-437",
+    "ticket": 1728,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The fold gives a `RUN_ERROR` chunk to `StreamProcessor` first, and then it makes its own row for the error. Without this, the run stays open in `StreamProcessor`, and a tool call of the next turn with no parent message goes into the message of the failed turn (ran).",
+    "reason": "A fault of the first fold of the prototype that a review found and that the branch corrects.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-cases.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-438",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The model of the turn row (SS-31) is the name that the adapter gives to `harness.usage`. With the adapter of TanStack AI it was `claude-code/haiku`; the model id of the provider (`claude-haiku-5-5`) was only in an event of the adapter, `claude-code.session-id` (ran). A Model price is for a model id (US-03), so the Cogwork adapter must also give the model id of the provider to the turn row, when the Harness reports it (inference).",
+    "reason": "The Usage page counts by the turn row, and an alias such as `haiku` changes its model with time (inference).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-440",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The follow call and the read of earlier turns, as they ran in the prototype (the names are proposed). The start of a follow is `After` with a cursor, or `LastTurns` with a number. `After` is exclusive: the first event is the next one, so a client gets no event twice and loses none. The items: `Start` (with the cursor `after` for the first read of earlier turns, and `hasEarlier`), `Carried`, `Event`, `State`, `HistoryEnd`, `Gap`. `State` comes one time at the start and after each event that can change it. `HistoryEnd` comes one time, after the last event that the log had when the call started. The package has no such mark: the daemon reads the head of the log first and compares the positions. `Gap` ends the stream; the client drops its fold and opens the thread again. The stream does not continue after a lost socket: the client calls again with `After`. The read of earlier turns gives the events, the carried events, `after` and `hasEarlier`. The list of threads gives `Snapshot`, `Changed` and `Removed`.",
+    "reason": "The rules of the interface that ran in six Scenarios and in the daemon tests. `Gap` is read in source only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-interface.md",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7822988875",
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-441",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The fold as it ran in the prototype (the names are proposed). `makeThreadFold()` has `carry(event)` for an event before the window, `apply(event)` for the next event of the log, and `timeline()`. A caller gives each carried event first. The timeline has: `messages`, `pendingInputs`, `failedInputs`, `steerMessageIds`, `requests`, `facts` (each fact of Cogwork with its cursor), `runningOperations` and `cursor`. A message that no event changed keeps its object, so a view compares by identity. After a read of earlier turns, the client makes the fold again from all the events that it holds: 1 MB of events takes 6.9 ms, so it needs no fold that adds turns at the front. Ran.",
+    "reason": "The rules of the interface that ran. A builder needs no optimization of the fold.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-interface.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype.md",
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-442",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: a fork in the window (the read of earlier turns in the log of the parent ran in the daemon only), and a chain of forks (the same code; it did not run). The build ticket of the fork proves the two.",
+    "reason": "The open points of the thread stream prototype (2026-12-17).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7822988875",
+      "https://github.com/audio-dog/cogwork/issues/1728#issuecomment-7822974740",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-interface.md"
+    ],
+    "proof": "scenario"
+  }
+]

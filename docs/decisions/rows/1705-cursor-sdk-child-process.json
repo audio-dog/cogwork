@@ -6,7 +6,9 @@
     "system": "shared",
     "words": "Yes. The adapter starts a program of 247 lines with `ChildProcessSpawner`. The adapter and the program exchange JSON-RPC 2.0 messages, one on each line of stdio.",
     "reason": "The local runtime of `@cursor/sdk` has no agent process. It runs the agent loop and its tools in the process that loads the SDK. In Cogwork, the engine starts each Harness process through the sandbox of `@tanstack/ai-sandbox`, and the sandbox sets the working folder and the environment. So the Cursor adapter must start a small program through the sandbox, and that program loads the SDK.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"
+    ],
     "proof": "harness-case"
   },
   {
@@ -14,9 +16,11 @@
     "ticket": 1705,
     "kind": "decision",
     "system": "shared",
-    "words": "No new patch, and no change to a patch. The patch state of the map stays: 194 source lines in two patches.",
+    "words": "No new patch of a TanStack AI package, and no change to one. The patch state of the TanStack AI packages stays: 194 source lines in two patches (`@tanstack/ai` and `@tanstack/ai-harness`). `@cursor/sdk` gets one patch, for the background shell (BG-01, CU-05).",
     "reason": "13 cases ran on the published package, which does not have the option [R]. **The claim of the note is confirmed:** the `onStdin` option of the `@tanstack/ai-sandbox` patch has no user after the three moves. The Cursor adapter and the Codex adapter ran without it [R].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"
+    ],
     "proof": "structure-check"
   },
   {
@@ -26,7 +30,9 @@
     "system": "shared",
     "words": "**With the sandbox of the SDK on, the SDK refuses each call to an MCP server** [R, 4 of 4 calls]: \"Local SDK runs cannot request interactive approval for this MCP tool call\". A custom tool ran with the sandbox on [R].",
     "reason": "The types say the same for Auto-review [S]. t3code turns the sandbox on in each mode but full access [S]. So the one MCP endpoint of ADR 0058 does not reach a Cursor agent in a Permission mode below Full access, and the route that works there is a custom tool in the child.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"
+    ],
     "proof": {
       "none": "a finding for CP-08"
     }
@@ -37,7 +43,9 @@
     "kind": "finding",
     "system": "shared",
     "words": "**A kill of the child does not stop a command of the agent** [R]. The SDK starts the shell of the agent in its own process group. After a SIGKILL of the child, or of its process group as the sandbox does it, the command continued and wrote its file. `cancel`, the end of stdin, and SIGTERM stopped the command, because the program then calls `run.cancel()`. A SIGKILL of the process that started the child also stopped the command: the child saw the end of stdin. So a crash of the engine leaves no command, and a crash of the child leaves one.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"
+    ],
     "proof": {
       "none": "a finding for CP-07"
     }
@@ -48,7 +56,9 @@
     "kind": "decision",
     "system": "shared",
     "words": "A program that loads the SDK, started with `ChildProcessSpawner`, and JSON-RPC lines on its stdio. stdout carries the lines only.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"
+    ],
     "proof": "structure-check"
   },
   {
@@ -58,7 +68,9 @@
     "system": "shared",
     "words": "The secrets in the `open` request on stdin, and in no log.",
     "reason": "**The API key.** It goes to the child in one line on stdin, as an option, as in t3code. It was not in the environment of the child, not on its command line, not in the environment of the shell of the agent, and not in a file (8 runs measured).",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"
+    ],
     "proof": "harness-case"
   },
   {
@@ -67,7 +79,9 @@
     "kind": "decision",
     "system": "shared",
     "words": "The stop order: `cancel`, `close`, the end of stdin, SIGTERM, then SIGKILL.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"
+    ],
     "proof": "harness-case"
   },
   {

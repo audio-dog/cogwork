@@ -1,0 +1,255 @@
+[
+  {
+    "id": "MA-708",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "When a steer reaches Codex while it writes its reply and no tool call runs, Codex drops the partial reply and writes a new one in the same turn (ran, codex-cli 0.175.0). On the wire, the first `agentMessage` item has `item/started` and some `item/agentMessage/delta`, and it never gets `item/completed`. Then the `userMessage` item of the steer comes, and then a new `agentMessage` item with its own id. The adapter must end the first message itself and must not join the text of the two items. In the first probe the reply started with \"1\", \"1\", \"2\", because the two texts were joined.",
+    "reason": "The probe ran the case `late-steer`: \"write the numbers 1 to 40\". It is not verified how the timeline shows the dropped text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-proof.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-709",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The wire of `codex app-server` on stdio is one JSON object on each line, with no `jsonrpc` field (ran, codex-cli 0.175.0). A request has `id`, `method` and `params`. A response has the `id` and `result` or `error`. A notification has no `id`. The server also sends requests, and the adapter answers them with the same `id`. The adapter must not require the field `jsonrpc` in a message that it reads.",
+    "reason": "The Codex documents call the protocol JSON-RPC.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-710",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The start sequence of `codex app-server` (ran, codex-cli 0.175.0): (1) the request `initialize` with `clientInfo` and `capabilities: { \"experimentalApi\": true }`; (2) the notification `initialized`; (3) `thread/start` for a new thread, or `thread/resume` for a thread that this process does not have in memory; (4) `turn/start` with `threadId` and `input`. The response of `turn/start` has the turn id (`turn.id`), so the adapter can send a steer from that moment. A process that stays does steps 1 and 2 one time, step 3 one time for a thread, and step 4 for each turn.",
+    "reason": "The start of a later turn is about 15 ms in a process that stays, and 244 ms to 556 ms in a new process (ran).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-711",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A steer on Codex is the request `turn/steer` with `threadId`, `expectedTurnId`, `input` and `clientUserMessageId` (ran). The response comes immediately and has the turn id: it says that Codex has the steer in its queue, and not that the model got it. With no active turn, the server answers an error with the code `-32600` and the message `no active turn to steer` (ran). With a different active turn, the message is \"expected active turn id `<a>` but found `<b>`\" with the same code (read in source). A turn that compacts or reviews also refuses a steer (read in source). After each of these errors the steer was not taken, so Cogwork must not show it as delivered.",
+    "reason": "HI-20 has the event that confirms a steer: the `userMessage` item with the `clientId` of the steer. HI-21 and HI-23 say where a steer goes that the Harness did not take.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-712",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Codex asks for the approval of a command with the server request `item/commandExecution/requestApproval`. The answer is `{ \"decision\": \"accept\" }`, `\"acceptForSession\"`, `\"decline\"` or `\"cancel\"` (ran for the four values). `cancel` also stops the turn (read in the schema of the CLI). After each answer the server sends the notification `serverRequest/resolved` with the request id and no decision (ran).",
+    "reason": "The four values are the four answers of HI-41: Approve, Always allow this session, Decline, Cancel.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-713",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Codex asks a question with the server request `item/tool/requestUserInput`. It has `questions`, a list of 1 to 3 entries; each entry has `id`, `header`, `question`, `isOther`, `isSecret`, and `options` with `label` and `description`. With `isOther`, the answer can be free text. The adapter answers all questions in one answer: `{ \"answers\": { \"<question id>\": { \"answers\": [\"blue\"] } } }`, with one key for each question (ran with one question and with two questions in one request, codex-cli 0.175.0). The limit of 3 is read in docs and in the Codex source. An adapter that reads only the first question loses the others, and the turn waits for them.",
+    "reason": "HI-48: Codex sends this request itself in plan mode.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-proof.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-714",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The request shape of the `LiveTurn` contract has no field for the description of an option of a question, for \"Always allow this session\", or for the reason of a denial (ran; the probe put some of them into `schema`). So the request of the Harness interaction module must not copy that shape. It holds the `label` and the `description` of each option, and each answer that the Harness offers.",
+    "reason": "The live Session holds each request, and the module does not use `liveTurn.request` (PO-60, PO-62). LP-261 shows the description of each option. HI-41 has the answers.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-decision.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-716",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A Codex process that does not have the thread in memory gets it with `thread/resume`, with `threadId` and `excludeTurns: true`, and then `turn/start` (ran). `excludeTurns: true` keeps the old turns out of the response. `thread/resume` takes the same settings as `thread/start`: `approvalPolicy`, `sandbox`, `approvalsReviewer`, `model`, `developerInstructions` and `config`. The adapter gives them again, because a new process has none of them.",
+    "reason": "t3code uses `excludeTurns: true` in each resume (read in source, `CodexAdapterV2.ts`). HI-53 has the resume.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562576111",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-717",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "t3code starts Codex with `codex app-server -c thread_unload_delay_secs=0` (read in source, `codexLaunchArgs.ts`). It does this because one process serves many threads, and an idle thread must end its MCP servers. In Cogwork one Codex process serves one Session and stops itself (PO-12, PO-01), so the adapter does not need this argument (inference). A Codex CLI older than 0.154 refuses the key when it also gets `--strict-config`.",
+    "reason": "PO-12: one Harness process for one Session.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562576111",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "MA-718",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Codex takes a JSON Schema in the field `outputSchema` of `turn/start`, and the last reply of that turn is then JSON text of that schema (ran). The adapter writes no schema file. Cogwork uses this only where it asks a Harness for a short structured text, such as a title or a commit message. The result of a Run does not use it: the agent gives that result with the Tool `result`.",
+    "reason": "CX-09 drops the schema file. MO-11a: a Harness writes titles, branch names, commit text and pull request text. HI-05 and WM-34: nothing forces a result at the end of a turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-proof.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-719",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The lower limit of the Codex CLI is not proven. `main` requires `>=0.149.0`. The schema of 0.149.0, 0.156.0 and 0.159.0 has each method and field that the probe used: `thread/start`, `thread/resume` with `excludeTurns`, `turn/start` with `outputSchema`, `turn/steer` with `clientUserMessageId`, `turn/interrupt`, `approvalsReviewer`, `developerInstructions` and the five server requests (ran). No turn ran on a CLI older than 0.175.0. Later decisions use more methods, for example `thread/backgroundTerminals/clean`, `skills/extraRoots/set` and `thread/revert`; nobody checked them in an older schema. The build ticket of the adapter runs `codex app-server generate-json-schema --experimental` on the lowest version that the adapter accepts. That command needs no sign-in and no model call. The adapter refuses an older CLI with a clear text.",
+    "reason": "t3code supports `>=0.156.0`, recommends `>=0.159.0`, and refuses a CLI older than 0.149.0 (read in source, `model-manifest.json`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-720",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The response of `initialize` has the version of the Codex CLI. It is in the text `userAgent`, after the client name and a slash, for example `cogwork_live_turn_probe/0.175.0 (Mac OS 26.5.2; arm64) …` (ran). So the adapter checks the version with no second process.",
+    "reason": "On `main`, the check starts `codex --version` as its own process.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-721",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: a Codex turn with the ChatGPT sign-in as the model provider. Each run used the model provider `ramp-router` of the Codex configuration of the machine. Host login is the normal mode of the Codex Harness, so the first build ticket of the Codex adapter runs one turn with the ChatGPT sign-in.",
+    "reason": "CX-06: Host login stays the mode of the Codex Harness. The later live runs also used the model provider of the person (RC-07).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-722",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: the approval of a file change on Codex. The server request is `item/fileChange/requestApproval`, and its answers are `{ \"decision\": … }` with `accept`, `acceptForSession`, `decline` or `cancel` (read in docs and in the schema of the CLI). No run got this request: the agent of that machine wrote each file with a shell command, and that is a command approval. The adapter must handle the request, and it shows as \"File change approval\".",
+    "reason": "LP-255 has the words. The agent had only `exec_command` and no tool that edits a file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-proof.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-723",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: the Codex server request `item/permissions/requestApproval`. Codex uses it to ask for more permissions for the turn or for the session. The answer holds the permissions that the person gave, and `scope: \"turn\"` or `scope: \"session\"` (read in source). It does not have the field `decision`. No run got this request. The adapter must handle it, because the turn waits for the answer of a server request.",
+    "reason": "It is one of the five server requests of the app-server.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-724",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: the key `bypass_hook_trust: true` in the `config` of `thread/start` and `thread/resume`. It is the form of the app-server for the flag `--dangerously-bypass-hook-trust` of `codex exec` (read in source, `app-server/src/config_manager.rs`). `main` sets that flag with a shell wrapper, and the wrapper goes. The build ticket of the Codex adapter runs a thread in a Project with a hook, and it uses the key only if the hook does not run without it.",
+    "reason": "SP-05: the hooks of the person apply. RD-1910: the Codex adapter build decides the hook trust flag. #1689: the flag stays only if Codex still needs it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-cost.md",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-725",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: the field `effort` of `turn/start`, which sets the reasoning effort of a Codex turn. No run sent a value. t3code sends it with each turn, because Codex without it takes the value of `config.toml`, and the selected model can refuse that value (read in source, `CodexAdapterV2.ts`).",
+    "reason": "MO-03 is the feature. `codexNativeEffort` stays (RD-1912).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-cost.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-726",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Codex gives no token count for one turn. The notification `thread/tokenUsage/updated` has the total of the thread and the count of the last model request (ran). A turn can have more than one model request. So the adapter must calculate the tokens of the turn, for example from the thread total at the start and at the end of the turn. The probe reported the thread total as the usage of the turn, which is wrong. The calculation did not run.",
+    "reason": "The projector takes the tokens of a turn from `harness.usage` (SS-31), and the Usage page and the Run add the turns.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-751",
+    "ticket": 1520,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The adapter does not use the list `availableDecisions` of a Codex command approval to select the answers that Cogwork shows. For `echo hi > made.txt` the list had only `accept`, `acceptWithExecpolicyAmendment` and `cancel`, and Codex also accepted `acceptForSession` and `decline` (ran). Cogwork shows its four answers for each command approval: Approve, Always allow this session, Decline, Cancel.",
+    "reason": "HI-41 has the four answers. HI-43 removes `acceptWithExecpolicyAmendment`. t3code does not read the list (read in source).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  }
+]

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "MA-619",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The thread row (LP-G1), the card on hover (LP-G4), the Project mark (LP-G6) and the one `TooltipProvider` (LP-G8) are not gaps of `@cogwork/ui`. The build composes them in `apps/desktop` from smaller primitives. The prototype changes the colours of a primitive with classes: `SidebarMenuButton` for the thread row, and `TooltipContent` for the card on hover. The build must not copy that. It makes the composite from primitives that do not have the wrong colours.",
+    "reason": "The maintainer decided that only three of the eight gaps are gaps of the package (LP-G2, LP-G3, LP-G5). This is an exception to DC-16 (a build ticket starts from the component of the prototype).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7710780773",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-620",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A thing that the chat home prototype does not have is not a decision to leave it out. The feature rows decide. The prototype does not have: the search of threads and the recent searches (TH-38); Add project, Project settings, rename, regenerate title, copy, custom snooze, turn into a Project; the confirmations before unpin, archive and delete (TH-44) and the Archive list (TH-17); the drag to reorder and to pin (TH-10), and the section labels that t3code shows during a drag; the editor for what a row shows (TH-40); automatic settlement (TH-19), early wake by an event (TH-16), and the line for new content (TH-21); the command palette (ST-04) and the Usage page (US-01); a second thread and a side chat as a panel tab (TH-26, TH-27), and the terminal drawer (TE-01); a change of the width of the right panel, and the panel as a sheet in a narrow window; the fade out of the undo notice.",
+    "reason": "Part 19 of the catalog: \"A build ticket must not read the absence of these as a decision.\" Later prototypes have some of these things: the row editor and the confirmations are in the Settings prototype (#1739).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7710780773",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-621",
+    "ticket": 1535,
+    "kind": "finding",
+    "system": "chat",
+    "words": "The chat home prototype does not show the names of attached files, the time of a tool call, and the time of an item of background work. That is a limit of the prototype and not a decision: its helper drops the file names. The build shows what t3code shows for each one: the name of a file attachment on its chip and as the label of its preview, and the times.",
+    "reason": "Part 30 of the catalog, \"Not built, or shown only\". The file names in `apps/web/src/components/chat/TimelineUserMessageRow.tsx` of t3code are read in source. The places of the times are not verified: read the files that the feature names.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread.md"
+    ],
+    "proof": {
+      "none": "a fact for the build"
+    }
+  },
+  {
+    "id": "MA-622",
+    "ticket": 1535,
+    "kind": "finding",
+    "system": "chat",
+    "words": "Not verified: the chat home and the open thread in dark mode and in a narrow window. The dark colours got only a check of the contrast numbers, and nobody looked at them in the running app. The prototype has no form of the right panel for a narrow window. The build ticket that makes a screen of the chat opens it in dark mode and in a narrow window, saves a picture of each, and corrects what does not fit.",
+    "reason": "The resolution of #1535: \"Not checked: the dark theme and a narrow window.\" The pictures of the prototype Scenarios are in light mode only (UP-14), so a picture compare does not find a fault in dark mode.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-623",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The open thread does not have these four things of t3code. The maintainer rejected them: (1) the feedback card \"Feedback for the T3 team\" (`FeedbackRequestCard.tsx`); (2) the banners above the composer for an environment and for an update of the server (`useSystemComposerBanners.tsx`, `ComposerServerUpdateStatus.tsx`); (3) the request to a ChatGPT workspace admin, \"Copy request for admin\" (`ThreadErrorBanner.tsx`): the usage limit shows with no such button; (4) the composer that folds in a mobile window (`isComposerCollapsedMobile` in `ChatComposer.tsx`, `CollapsedComposerPromptPreview.tsx`). Do not copy them when you build from these files.",
+    "reason": "The maintainer decided Add, Defer or Reject for each UI feature of the open thread. The reason of a reject: the feature decisions say Later or Out. The files are in `apps/web/src/components/chat/` of t3code (read in source at `61ee644f`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"
+    ],
+    "proof": {
+      "none": "a thing that the build does not make"
+    }
+  },
+  {
+    "id": "MA-629",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The classes of the thread status in the sidebar.** \"Working\", \"Input\" and the time of a snoozed thread: `text-info-foreground`. \"Approval\" and \"Stopped\": `text-warning-foreground`. \"Done\": `text-success-foreground`. \"Failed\": `text-destructive`. A dot: `bg-warning` for \"needs you\", `bg-success` for done, `bg-info` for working. Where LP-52, LP-59 to LP-65 or WR-50 to WR-56 name the colour `info`, `warning` or `success` for a word or an icon, the class is the `-foreground` token.",
+    "reason": "The maintainer approved these colours in the running app (2026-12-14). In light mode they are cyan-700, the olive gold `oklch(0.545 0.111 85)`, emerald-700 and red-600; the dots are amber-500, emerald-500 and cyan-500. The last sentence follows from the rule that `info`, `warning` and `success` are not for text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "MA-630",
+    "ticket": 1535,
+    "kind": "finding",
+    "system": "chat",
+    "words": "`MessageScroller` of `@cogwork/ui` has two behaviours that move the view to a wrong place (ran in the prototype). (1) When a change leaves the count of items the same, it scrolls to the first turn start that it has not anchored, which is the oldest one. A Stop that replaces the working row with a fold row does this, and the view goes to the top. So keep the working row inside the footer item, and not in an item of its own. (2) `preserveScrollOnPrepend` takes a fold that opens above the view for a prepend. So set `preserveScrollOnPrepend={false}` on `MessageScrollerViewport`, and for \"Load earlier turns\" keep the place yourself: note the first turn in view, then scroll to it after the turns go in.",
+    "reason": "The prototype met the two faults and has the two answers in `layout-prototype-timeline.tsx` (read in source on `main`). LP-202 and LP-205 need them.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread.md"
+    ],
+    "proof": "scenario"
+  }
+]

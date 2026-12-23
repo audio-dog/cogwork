@@ -1,0 +1,16 @@
+[
+  {
+    "id": "MA-901",
+    "ticket": 1517,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On `main`, `disallowedToolsFor` in `packages/claude-code/src/harness.ts` removes these tools from Claude Code in each profile: `Write`, `Edit`, `MultiEdit`, `NotebookEdit`, `ScheduleWakeup`, `CronCreate`, `CronDelete` and `CronList`. In the profile `read-only` it also removes `Bash`. Read in source. The new Claude Code adapter does not take this list: the agent has each of these tools, and the Permission mode decides if a call asks the person.",
+    "reason": "SP-A7 says that the removed tools come back, and it names only `Bash`, `Write` and the wakeup and cron tools. t3code passes no list of removed tools (#1689). All 524 `full` Claude Code Runs of the research had no `Write` and no `Edit`, so the agent wrote each file through the shell. That caused three false matches of the hard-deny rules.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1517#issuecomment-7385843911",
+      "https://github.com/audio-dog/cogwork/blob/research/runs-stopped-by-restrictions/docs/research/runs-stopped-by-cogwork-restrictions-cases.md",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "proof": "harness-case"
+  }
+]

@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search field (the `InputGroup` of `@cogwork/ui`, below \"Back to app\")\nPlaceholder: \"Search\". Aria label: \"Search settings\"\nA text field with a magnifier icon at its start. It is a combobox for the result list (`role=\"combobox\"`, `aria-autocomplete=\"list\"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`). Each key press searches: there is no delay and no submit. A change of the text puts the highlight on the first result.\nSetting: not a setting: the text is not kept when Settings closes",
+    "words": "Search field (`Command` and `CommandInput` of `@cogwork/ui`, `packages/ui/src/components/command.tsx`, below \"Back to app\")\nPlaceholder: \"Search\". Aria label: \"Search settings\" (the `label` of the Command part)\nA text field with a magnifier icon at its start. The field and the result list are in the Command part (UP-10), and the Command part gives them the roles and the ARIA attributes of a combobox and its list. The field has no focus ring, no key hint and no clear button. The Command part does not filter or order the results (`shouldFilter={false}`): SP-FR-52 and SP-FR-53 do. Each key press searches: there is no delay and no submit. A change of the text puts the highlight on the first result.\nSetting: not a setting: the text is not kept when Settings closes",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01, SET-09, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
@@ -139,13 +139,13 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Key hint in the field\n\"/\"\nA `Kbd` at the end of the field. It shows while the field has no text.\nSetting: not a setting",
+    "words": "Replaced by UP-10. The search field has no key hint. The \"/\" key still puts the cursor in the field (SP-FR-42).",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
     "proof": {
-      "none": "an acceptance line must cite it (DC-15)"
+      "none": "replaced by UP-10"
     },
     "aspect": "state"
   },
@@ -154,13 +154,13 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Clear button in the field (icon button, X)\nAria label: \"Clear settings search\"\nIt replaces the key hint while the field has text that is not only spaces. A click removes the text and puts the cursor in the field.\nSetting: not a setting",
+    "words": "Replaced by UP-10. The search field has no clear button. Escape removes the text (SP-FR-50).",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
     ],
     "proof": {
-      "none": "an acceptance line must cite it (DC-15)"
+      "none": "replaced by UP-10"
     },
     "aspect": "behaviour"
   },
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Result list\nAria label: \"Settings search results\"\nWhile the field has text, the list replaces the nav groups in the sidebar. It is a listbox. It has no limit on the count of results, and it scrolls. A text of only spaces is the same as no text: the nav stays.\nSetting: not a setting",
+    "words": "Result list (`CommandList` of the Command part of `@cogwork/ui`, UP-10)\nAria label: \"Settings search results\"\nWhile the field has text, the list replaces the nav groups in the sidebar. It is a listbox. It has no limit on the count of results. It is at most 288 px high (`max-h-72`), and it scrolls. A text of only spaces is the same as no text: the nav stays.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx` (sidebar) | W | Serves: ST-01, SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One result (large sidebar menu button, `role=\"option\"`)\nLine 1: the title of the setting. Line 2: \"&lt;Page&gt; › &lt;Section&gt;\", for example \"Worktrees › Cleanup\"\nThe icon of the page, then two lines. Line 1 has medium weight. Line 2 is small and muted. Each line is cut with \"…\" when it is too long. The matched text has no highlight. A click opens the result (SP-FR-58). A result is not in the tab order: the keys of SP-FR-48 and the pointer choose it.\nSetting: not a setting",
+    "words": "One result (`CommandItem` of the Command part of `@cogwork/ui`, UP-10)\nLine 1: the title of the setting. Line 2: \"&lt;Page&gt; › &lt;Section&gt;\", for example \"Worktrees › Cleanup\"\nThe icon of the page, then two lines. Line 1 has medium weight. Line 2 is small and muted. Each line is cut with \"…\" when it is too long. The matched text has no highlight. A click opens the result (SP-FR-58). A result is not in the tab order: the keys of SP-FR-48 and the pointer choose it.\nSetting: not a setting",
     "reason": "`S/SettingsSidebarNav.tsx`; \"Page › Section\" is from ADR 0062 (sidebar, search: `searchResultBreadcrumb`) | W | Serves: ST-01, SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md"

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "MA-927",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: the patch of `@cursor/sdk` as a patch file of the package manager. Each run made the three edits in memory, on macOS: on the ESM build of 1.6.0 (#1718), and on the chunk `679.js` of 1.6.1 (FK-16). The patch file of t3code is for 1.5.5, where the code is in a different chunk (`977.js`), so it does not apply to a later version. The build ticket makes the patch file for the SDK version that the build pins.",
+    "reason": "BG-01 and CU-05: Cogwork patches the SDK and pins its version.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7784907215",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  }
+]

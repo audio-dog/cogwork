@@ -1,0 +1,173 @@
+[
+  {
+    "id": "MA-501",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The template Triage.** `projects: each`. Two Triggers: `github.issue-has-label` with `label: needs-triage` (a condition), and `github.new-comment-from-person` with `label: needs-info` (an occurrence: a new comment from a person on an issue that has the label `needs-info`). No filter. `works-in: project`: the Run works in the Project folder, with no worktree. The template sets no account, no model, no `requires`, no `time-limit`, no `runs-per-item` and no `result`, so the defaults apply. The work is done when the issue no longer has the label `needs-triage`: the agent removes the label with `gh`. The instructions: read the issue and the code, and change no file. Then do one of four things: write a comment with the plan and add `ready-for-agent`; ask one question in a comment and add `needs-info`; write the reason in a comment and add `ready-for-human`; or write the reason in a comment and close the issue. Remove `needs-triage` in each case. Do not post a comment that repeats one that is there. When the agent cannot decide, it calls `result` with a failure and the reason. The Linear form has the entries `linear.issue-has-label` and `linear.new-comment-from-person` with the same labels, and it writes with the Linear MCP server.",
+    "reason": "Triage only reads, and each worktree has a setup cost (WM-26). The Linear form differs only in the names of the entries and in the instructions (the research note). The text of the document is short: it is not the text that Cogwork ships, and the spec writes that text. The entry names are the names of the checked documents.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/triage-github.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/check.mjs"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-502",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The template Implement.** `projects: each`. One Trigger: `github.issue-has-label` with `label: ready-for-agent` (a condition) and two filters: `github.issue-not-blocked` and `github.issue-has-no-open-pull-request`. `works-in: worktree`. `result` is a JSON Schema: `type: object`, `required: [pull-request]`, with the properties `pull-request` (string) and `remaining-work` (string). The field `remaining-work` is only text: no Engine action files a ticket from it (WI-04). The work is done when the issue has an open pull request, because the item then no longer matches the Trigger. The instructions: implement the issue on the branch of the worktree, run the checks of the Project before the push, push, and open a pull request with `gh pr create`. The pull request body says `Closes` and the issue. The agent calls `result` with the URL of the pull request, or with a failure and the reason. The Linear form has `linear.issue-has-label`, `linear.issue-not-blocked` and `linear.issue-has-no-open-pull-request`.",
+    "reason": "The label `ready-for-agent` stays after the pull request opens, so the label alone would never become false (WM-31). The Linear form differs only in the names of the entries and in the instructions (the research note). The text that ships is longer, and the spec writes it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/implement-github.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/check.mjs"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-503",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The template Follow-up.** `projects: each`. Four Triggers, with no filter: `github.pull-request-checks-failed` (a condition), `github.pull-request-conflicts-with-base` (a condition), `github.new-review-comment-from-person` (an occurrence), and `github.new-finding-from-bot` with `bot: cursor[bot]` (an occurrence). `works-in: worktree`. No `result` schema. After a condition, the work is done when the check is not failed, or when the conflict is gone. After an occurrence, the work is done when the agent gives a result with a value. The instructions: correct the cause, push, and reply to each comment that the agent handled. When the cause is outside this pull request, the agent does not report success: it calls `result` with a failure and the reason. The Linear form has the same Triggers, because the pull request entries exist only for GitHub; only its instructions differ.",
+    "reason": "The bot `cursor[bot]` is also the value of the template on `main` (read in source). The Linear form differs only in the names of the entries and in the instructions (the research note). That the Linear form keeps the GitHub pull request entries is an inference from WM-32. The text that ships is longer, and the spec writes it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/follow-up-github.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/check.mjs"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-504",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The template Stacked implement.** `projects: each`. One Trigger: `github.issue-has-label` with `label: ready-for-agent` (a condition) and two filters: `github.blockers-have-open-pull-requests` and `github.issue-has-no-open-pull-request`. It does not have the filter `github.issue-not-blocked`. `works-in: worktree`. No `result` schema. The work is done when the issue has an open pull request: the one that the Tool `publish-pull-request` opened. The instructions: implement the issue on top of the open pull requests of its blockers, use the Skill for a stack, read the stack with `stack-state`, and publish with `publish-pull-request`. The agent calls `result` with the URL of the pull request, or with a failure and the reason. The Linear form has `linear.issue-has-label`, `linear.blockers-have-open-pull-requests` and `linear.issue-has-no-open-pull-request`.",
+    "reason": "It is the Implement template for an issue that is blocked by open pull requests. The Linear form differs only in the names of the entries and in the instructions (the research note).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/stacked-implement-github.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/check.mjs"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-505",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The template Stacked follow-up.** `projects: each`. Five Triggers, with no filter: `github.pull-request-checks-failed`, `github.pull-request-conflicts-with-base` and `github.pull-request-behind-merged-pull-request` (conditions), `github.new-review-comment-from-person` and `github.new-finding-from-bot` with `bot: cursor[bot]` (occurrences). `works-in: worktree`. No `result` schema. The work is done as for Follow-up: the condition is false, or, after an occurrence, the agent gives a result with a value. The instructions: use the Skill for a stack. When the pull request below this one merged, change the base with `restack-pull-request`. Publish with `publish-pull-request`, and reply to each comment that the agent handled. The Linear form has the same Triggers; only its instructions differ.",
+    "reason": "It is the Follow-up template with one more condition. That the Linear form keeps the GitHub pull request entries is an inference from WM-32.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/stacked-follow-up-github.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/check.mjs"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-506",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The example Workflow \"Verify a pull request\".** Cogwork does not ship it as a template: the spec shows it as an example. `projects: [cogwork]`. Two Triggers: `github.new-pull-request` and `github.new-commit` (occurrences). `works-in: worktree`. It has its own limits: `time-limit: 1h` and `runs-per-item: 20`. `result` is a JSON Schema: `type: object`, `required: [passed]`, with the properties `passed` (boolean) and `evidence` (string). The work is done when the agent gives a result with a value. The instructions: read the ticket that the pull request closes, find its Scenario, build the app, and run `pnpm scenarios:prove` for that Scenario. Post one comment on the pull request with the result and the evidence. Call `result` with `passed` and the path of the evidence.",
+    "reason": "Each new commit starts a Run, so the default of 5 Runs for one Work item in 24 hours (WM-45) is too low for it. The example shows that a Workflow can set the two limits.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/verify-a-pull-request.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-507",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The template Granola to Issue.** `projects: each`. One Trigger: `granola.note-generated` (an occurrence), with no filter. The Run works in a Scratch folder, with no worktree: a note names no Project, and the document has no `works-in`. One Run starts for one note. One agent makes each issue itself: there is no Fan-out and no second Run for each issue. The work is done when the agent gives a result with a value: the list of the issues that it made or changed. The Linear form has `requires: [linear]`. The instructions: find each commitment to do engineering work in the note, and search the tracker for it. When no issue has it, create an issue with the label `needs-triage`, in the team of the Project that the commitment is about. When an issue has it, write one comment on that issue with what the meeting added. When the agent is not sure, it makes no issue. The GitHub form writes with `gh` and has no `requires`.",
+    "reason": "A wrong issue costs more trust than a missed one (the example document). The selection `each` gives the Projects from which the agent chooses. The branch has only the Linear form: that the GitHub form has no `requires` is an inference from TO-02.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/granola-to-issue-linear.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-508",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The example documents of #1528 are the start of the Scenarios of the Workflows.** They are on the branch `research/workflow-model-examples`, in `docs/research/workflow-model-examples/`. The folder `valid/` has 10 documents that the model accepts: `triage-github.md`, `implement-github.md`, `follow-up-github.md`, `stacked-implement-github.md`, `stacked-follow-up-github.md`, `granola-to-issue-linear.md`, `verify-a-pull-request.md`, `review.md`, `correct-the-findings.md` and `morning-summary.md`. The folder `refused/` has 8 documents that the model refuses. `check.mjs` has the Effect schema that decodes them: 0 wrong verdicts (ran, 2026-12-15). The documents are older than WM-20 of 2026-12-16: where a document has `harness: codex`, the build writes `account: codex`.",
+    "reason": "The judge is not the design: each document was written to test the model. `review.md` and `correct-the-findings.md` are the pair that shows a chain with a match (`where: { verdict: changes-requested }`). `morning-summary.md` shows the form that sends a message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/check.mjs",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7785144239"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-509",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A Harness case shows a Run in plan mode that waits, on each Harness that has plan mode.** The case: a Run starts in plan mode, and the agent gives its plan. The turn ends, and the Run does not end: it waits for the person, and it gets no reminder for a missing result (TO-08). The person sends a message that accepts the plan. The agent then works in the default mode, in the same thread and in the same Run, and it gives its result.",
+    "reason": "#1528 passed the case to the Harness test set, and the resolution of #1531 leaves the end and the result of a Run to the Workflows spec (TS-12). HI-50, HI-51 and HI-52 prove the parts for a chat thread. That no reminder goes out is an inference from WM-06: the thread has no active turn and no result, which is also the case of TO-08.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1531"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-510",
+    "ticket": 1528,
+    "kind": "finding",
+    "system": "afk",
+    "words": "**The agent mark (WM-38) is an instruction, and no Harness ran with it.** Not verified: that an agent of Claude Code, Codex or Cursor puts the hidden line at the end of each comment that it posts with `gh`. Not verified: the hidden form in a comment on Linear; it is only read in source (`packages/engine/src/linear/host.ts`). The case for each Harness: the agent of a Run posts a comment, and the comment ends with the mark. The count to watch in use: the comments of the account of the person, posted during a Run for the same Work item, that have no mark.",
+    "reason": "Cogwork cannot make an agent write the line. A comment with no mark starts a Trigger \"from a person\", so the reply of a triage agent starts Triage again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1531"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-511",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The decoder of a Workflow document selects the form first, from the key `sends-to`, and then decodes only that form.** With the key, the form is \"sends a message\". With no such key, the form is \"starts a Run\". The message of a refusal then names the wrong key. Do not decode with a union of the two forms: a document with `sends-to` and `harness` then got the message \"Expected no excess property at `sends-to`\", and the wrong key was `harness` (ran, 2026-12-15).",
+    "reason": "The decoder of a union reports the first form. WM-22 shows the path of the problem to the person, so the path must be the correct one. The remedy itself did not run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-512",
+    "ticket": 1528,
+    "kind": "finding",
+    "system": "afk",
+    "words": "`SchemaRepresentation.fromJsonSchemaDocument(JsonSchema.fromSchemaDraft2020_12(<the result schema>))` makes the check for the `result` of a Workflow. Ran on Effect 4.2.1 with these keywords only: `type`, `required`, `properties`, `enum` and `items`. Read in source (`node_modules/effect/src/SchemaRepresentation.ts`): it translates a subset of JSON Schema Draft 2020-12. It gives an error for a keyword that it does not support, for example `contains`, `dependentRequired`, `if` / `then` / `else`, and most uses of `not`. It gives an error for a `pattern` by default. It ignores a keyword that it does not know. It does not check that the input is a correct JSON Schema document. So a save must catch this error and show it as a refusal with its path. Not verified: each keyword outside the five.",
+    "reason": "The author of a Workflow, or an agent, writes the schema, so it can have each keyword. That the save refuses such a schema is an inference: `check.mjs` treats it in this way.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/check.mjs"
+    ],
+    "proof": "module-test"
+  }
+]

@@ -20,7 +20,9 @@
     "system": "shared",
     "words": "**The answers to an approval request** (AQ-01): Approve, Always allow this session, Decline, Cancel. Cancel also stops the turn (Claude: a deny with `interrupt`; Codex: `abort`) [S]. Decline with a reason exists on Claude only (AQ-02).",
     "reason": "t3code [S], and the Codex prototype: a denial has no reason [R].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "harness-case"
   },
   {
@@ -43,7 +45,9 @@
     "system": "shared",
     "words": "**Cogwork offers no answer that writes a lasting rule** into the Harness configuration of the person (Codex `acceptWithExecpolicyAmendment`, and `persist: \"always\"` of an MCP tool).",
     "reason": "AQ-01 is the decided set. t3code maps \"always\" to the session [S]. **A rule lives in the system that owns the thing** (SP-18).",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "module-test"
   },
   {
@@ -53,7 +57,9 @@
     "system": "shared",
     "words": "**A request has no timer.**",
     "reason": "t3code [S]; SP-12.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "module-test"
   },
   {
@@ -63,7 +69,9 @@
     "system": "chat",
     "words": "**A message typed while an approval request waits** declines the approval requests that show, and goes to the agent as a steer. On Claude the text is the reason of the decline (AQ-10, AQ-02).",
     "reason": "t3code [S].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "scenario"
   },
   {
@@ -73,7 +81,9 @@
     "system": "chat",
     "words": "**An agent question that blocks the turn** takes the send of the composer: the text is the answer. **A question that does not block** (Codex, AQ-06) gets its answer as a message.",
     "reason": "t3code [S]: a message that is steered into that turn does not reach Claude before the question has an answer.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "scenario"
   },
   {
@@ -98,7 +108,9 @@
     "system": "shared",
     "words": "**Where the agent question comes from:** Claude: its own tool, through `canUseTool`, also in Full access [R]. Codex: its own tool in plan mode, and the Cogwork question Tool in other threads (HI-03). Cursor: the Cogwork question Tool [R, [#1521](https://github.com/audio-dog/cogwork/issues/1521)]. The Codex flags `default_mode_request_user_input` and `send_message_to_user_async` stay off.",
     "reason": "The two flags are `UnderDevelopment` [S]. **Declared is not reachable.** Cogwork still shows a question that Codex sends itself.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "harness-case"
   },
   {
@@ -123,7 +135,9 @@
     "system": "shared",
     "words": "**Plan mode is an input of each turn,** on a second axis beside the Permission mode: Claude `permissionMode: \"plan\"`, Codex `collaborationMode`, Cursor `mode: \"plan\"` [S]. Only an agent Tool or a Workflow step sets it (D6, PL-05).",
     "reason": "t3code [S].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "harness-case"
   },
   {
@@ -131,7 +145,7 @@
     "ticket": 1526,
     "kind": "decision",
     "system": "chat",
-    "words": "**A message of the person to a thread in plan mode runs in the default mode.** On Claude, the end of plan mode does not need a new process: t3code changes the mode in the live session with `setPermissionMode` (read in source, `ClaudeAdapterV2.ts` 15086–15101). A new process is for a change of the Permission mode, the Harness instance or the working folder. PO-22 and PO-23 give the rule: each adapter declares what it can change in a live process.",
+    "words": "**A message of the person to a thread in plan mode runs in the default mode.** On Claude Code, `setPermissionMode` changes the mode in the live process: plan mode, and each Permission mode when the process started with the permission to skip (ran for `default`, `plan` and `bypassPermissions`). So on Claude Code the end of plan mode and a change of the Permission mode need no new process. Codex takes the mode on each turn. Each adapter declares what it can change in a live process (PO-22). A change that the adapter cannot make in the live process, such as the working folder, gets a new process that resumes the Session (PO-23).",
     "reason": "t3code [S]. Change (2026-12-16): **`setPermissionMode` of the Claude Agent SDK changes each mode in the live process** (PO-22) [R].",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
@@ -147,7 +161,9 @@
     "system": "shared",
     "words": "**A proposed plan is one event kind.** Claude: the `ExitPlanMode` call; the adapter emits the plan and denies the call with a text that waits for the person [S]. Codex: a plan item. Cursor: a plan from the tool stream. \"Plan Ready\" (PL-03): plan mode, no turn runs, a plan that the person did not act on, and no request waits.",
     "reason": "t3code [S].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "harness-case"
   },
   {
@@ -157,7 +173,9 @@
     "system": "chat",
     "words": "**Resume** (TC-08) continues an interrupted turn on the session of the Harness: Claude by session id (2.3 s to 2.9 s) [R], Codex with `thread/resume` (0.2 s to 0.6 s) [R], Cursor through the SDK [S].",
     "reason": "The three prototypes.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "harness-case"
   },
   {
@@ -180,7 +198,9 @@
     "system": "chat",
     "words": "**Compaction** (TC-12): Claude `/compact`, Codex `thread/compact/start`, Cursor `/compress` [S]. **Goals** (TC-11): Claude and Codex; the command does not show on Cursor. **`/clear`** (TC-13) starts a new session of the Harness in the same thread. **Restart the session** (TC-16) ends the process; the next message resumes.",
     "reason": "t3code [S].",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "harness-case"
   },
   {
@@ -190,7 +210,9 @@
     "system": "chat",
     "words": "**TC-10:** when the preparation of the working folder fails, the thread shows the failure with Retry, and no turn starts. **TC-14** goes to [Grill: Harness instances, usage limits, and the fallback model](https://github.com/audio-dog/cogwork/issues/1711).",
     "reason": "The limits belong to that ticket.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
+    ],
     "proof": "scenario"
   }
 ]

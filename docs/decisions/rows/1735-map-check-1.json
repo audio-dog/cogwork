@@ -1,0 +1,70 @@
+[
+  {
+    "id": "MA-115",
+    "ticket": 1735,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The interface of the Harness interaction module as it ran in the prototype has more operations than PO-11 lists. `steer`: it answers when the Harness took the steer (added in #1782). `archive`: it archives the thread in `@tanstack/ai-harness`, then it releases the process (PO-03). `boot`: it stops the recorded processes, writes the event of PO-40, and starts the threads that continue (PO-35, PO-42, PO-43). `setContinueAfterRestart`: in the build this is the setting of HI-06. `view` and `changes`: the state of one thread and a stream of its changes. `feed`: the events. `request` fails with the reason `no-live-session` when the thread has no process. No operation names a process, as PO-11 decided. The prototype also had `liveThreads` and `markArchived` for its cases: the build does not need them.",
+    "reason": "The cases of the prototype needed these operations. PO-11 stays the decision on the interface.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1735#issuecomment-7820566301",
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/docs/research/harness-interaction-prototype-results.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-116",
+    "ticket": 1735,
+    "kind": "finding",
+    "system": "shared",
+    "words": "At boot, the Harness interaction module lists the threads with `host.sessions.list({ withArchived: true })`. Without this option, `@tanstack/ai-harness` leaves out the archived threads. The boot must see an archived thread that had a process: it writes the event \"the Harness process ended\" for it (PO-40, PO-42), and it does not continue it (PO-43). Ran on Codex and Claude Code (case 19).",
+    "reason": "A list with no archived threads leaves the state \"has a process\" on an archived thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1735#issuecomment-7820566301",
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/docs/research/harness-interaction-prototype-results.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-117",
+    "ticket": 1735,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The translator of `@tanstack/ai-claude-code` (`translateSdkStream`) emits `RUN_STARTED` one time in its life. One Claude Code process serves more than one turn (PO-12), and Claude Code starts a wake turn itself. So the adapter makes a new translator for each turn, or it makes the `RUN_STARTED` chunk of each later turn itself. Read in source (1.2.0, `src/stream/translate.ts`).",
+    "reason": "SS-31 reads the id and the start of a turn from `RUN_STARTED`. A turn with no such chunk is not in the projection.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1735#issuecomment-7784762196",
+      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-126",
+    "ticket": 1735,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Claude Code: if the CLI asks again for a command after \"Always allow this session\", a new process and a resume. HI-42 and PO-01 say that the answer ends with the process. This ran on Codex. On Claude Code, case 15 of the prototype ran, but it only logged the result, and no note gives it. HT-4-03 proves it.",
+    "reason": "If Claude Code keeps the answer in its conversation, PO-01 is not true for it, and the person gets no question that Cogwork expects.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1735",
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/docs/research/harness-interaction-prototype-results.md",
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/packages/engine/prototype/harness-interaction/cases-crash.ts",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-127",
+    "ticket": 1735,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A case that stops the daemon with `SIGKILL` or `SIGTERM` must start the daemon as the direct child of the case runner: `node --import tsx/esm <file>`, not `node_modules/.bin/tsx <file>`. The `tsx` command starts a second process, so the signal does not reach the daemon, and the case then tests nothing. Ran (case 21).",
+    "reason": "HT-6-07 to HT-6-10 go through a stop and a start of the daemon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1735#issuecomment-7820566301",
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/docs/research/harness-interaction-prototype-results.md"
+    ],
+    "proof": "harness-case"
+  }
+]

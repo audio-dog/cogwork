@@ -32,7 +32,7 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "Each control is a component of `@cogwork/ui`: the search field is an `InputGroup`, and each select item is in a `SelectGroup`.",
+    "words": "Each control is a component of `@cogwork/ui`: the search field is the `CommandInput` of the Command part (UP-10), and each select item is in a `SelectGroup`.",
     "reason": "SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
@@ -307,7 +307,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Yes. Each option and the trigger show the icon of the Project. An archived Project is in the list, with a second line \"Archived · {folder}\". The order is by name. A Project has a pin button, as in the Projects menu of the chat (LP-25).",
-    "reason": "Does the Project picker show the icon of the Project (the Projects page lets a person choose one)? Change (2026-12-18): t3code `settings/SettingsScopeSentence.tsx:614-653`, `useSettingsProjectGroups.ts:23`. This answers SP-PR-248 also.",
+    "reason": "Does the Project picker show the icon of the Project (the Projects page lets a person choose one)? Change (2026-12-18): t3code `settings/SettingsScopeSentence.tsx:614-653`, `useSettingsProjectGroups.ts:23`. This answers SP-PR-248 also. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-256-to-sp-fr-258.md",
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-open-questions-answers-sp-fr-256-to-sp-kb-q3.md",
@@ -323,7 +323,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Settings opens on General with \"All projects\". \"Project settings\" of a Project (LP-25, LP-85) opens the Projects page with that Project selected. The selected Project stays while a person moves between the pages. It is not kept after Settings closes.",
-    "reason": "Which page opens when Settings opens, and is the selected Project kept after Settings closes? Change (2026-12-18): t3code `routes/_chat.settings.tsx:224-226`, `settingsScopeNavigation.ts:24-31`. The selection is in the URL, so it needs no stored state.",
+    "reason": "Which page opens when Settings opens, and is the selected Project kept after Settings closes? Change (2026-12-18): t3code `routes/_chat.settings.tsx:224-226`, `settingsScopeNavigation.ts:24-31`. The selection is in the URL, so it needs no stored state. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-256-to-sp-fr-258.md",
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-open-questions-answers-sp-fr-256-to-sp-kb-q3.md",
@@ -368,7 +368,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The banner lists the problems of each page\nThe banner of a page has each problem of the files of its level, also for a setting of a different page. \"Show the setting\" then opens that page. When that page has no Project picker, it shows the machine level: the row of a setting with a problem in a file of the Project shows no warning text there. Example: `confirmations.threadDelete` in the Project file of \"billing-api\" jumps to General, where the row has no warning text.\nSetting: not a setting",
+    "words": "The banner lists the problems of each page\nThe words are those of SP-FR-141 and SP-FR-142.\nThe banner of a page has each problem of the files of its level, also for a setting of a different page. \"Show the setting\" then opens that page. When that page has no Project picker, it shows the machine level: the row of a setting with a problem in a file of the Project shows no warning text there. Example: `confirmations.threadDelete` in the Project file of \"billing-api\" jumps to General, where the row has no warning text.\nSetting: not a setting",
     "reason": "Cogwork (problems, provider: `levelProjectId`) | W | Serves: SET-08, SP-D16",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
