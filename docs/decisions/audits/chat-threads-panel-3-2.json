@@ -1,0 +1,120 @@
+[
+  {
+    "area": "threads-panel",
+    "round": 3,
+    "feature": "TH-27",
+    "read": "0efae263",
+    "listed": 42,
+    "covered": 40,
+    "items": [
+      {
+        "words": "TH-27.34 is false against t3code. It says that in the main view of a side chat the menu \"Add panel surface\" shows \"Side chat\" disabled with \"Side chats cannot start side chats.\". t3code does not show the item there: ChatView.tsx#L4717 passes onAddSideChat only when sideChatsOffered, which is false for a side chat (ChatView.tsx#L3319-L3324), and RightPanelTabs.tsx#L1432 then leaves the item out. LP-149 gives no disabled state, so CD-07 decides: the menu of a side chat has no \"Side chat\". The reason text shows only as the toast of TH-27.36.",
+        "source": "LP-149",
+        "verdict": "wrong",
+        "rows": ["TH-27.34"]
+      },
+      {
+        "words": "TH-27.35 is false against t3code, for the same cause as TH-27.34: in the main view of a Subagent thread the menu \"Add panel surface\" has no item \"Side chat\" (ChatView.tsx#L3319-L3324 and #L4717). The line says that the item is disabled with \"Subagent threads cannot start side chats.\".",
+        "source": "LP-149",
+        "verdict": "wrong",
+        "rows": ["TH-27.35"]
+      },
+      {
+        "words": "No line has the delete of a side chat with \"Delete confirmation\" off. SP-GE-23 (default on) says \"Ask before deleting a thread and its chat history.\" t3code reads that setting here (SideThreadPane.tsx, confirmThreadDelete): with it off, \"Delete side chat\" deletes at once with no dialog. SP-GE-23 is not in the bears of TH-27, and TH-27.27 does not state that the setting is on. TH-44.18 covers only the row menu of the sidebar.",
+        "source": "SP-GE-23",
+        "verdict": "not-covered",
+        "rows": ["TH-27.27", "TH-27.28"]
+      },
+      {
+        "words": "A state of the side chat tab has no line: a tab whose side chat was deleted shows \"This side chat was deleted.\" (SideThreadPane.tsx, renderState \"missing\"). The side chat surface has lines from t3code (CD-04), and this text of its pane is not one of them. Read in source; not verified that a Scenario reaches it (inference: a delete of the side chat from its own main view leaves the tab of the parent).",
+        "source": "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "TH-27.28 says \"a person confirms\" and does not quote the button. The dialog of t3code has the buttons \"Cancel\" and \"Confirm\" (ConfirmDialogHost.tsx#L92-L108). No line has \"Cancel\", which keeps the side chat and its tab.",
+        "source": "SP-GE-23",
+        "verdict": "wrong",
+        "rows": ["TH-27.28"]
+      },
+      {
+        "words": "PH-A5 says that \"Add to chat\" is not a portable handoff and that the agent reads that thread with thread-read. TH-27.24 ends at the chip in the composer. No line sends the message and checks what the Harness gets (a reference to the side chat, and not its conversation).",
+        "source": "PH-A5",
+        "verdict": "in-part",
+        "rows": ["TH-27.24"]
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 3,
+    "feature": "TH-37",
+    "read": "3b7ccd4d",
+    "listed": 16,
+    "covered": 15,
+    "items": [
+      {
+        "words": "MA-434: the bubble shows a quote of a reply live, when the message is sent, and after a reload. The row says that a message lost it when it was sent. TH-37.10 checks the bubble only after a restart, and TH-37.5 checks only what the Harness gets.",
+        "source": "MA-434",
+        "verdict": "in-part",
+        "rows": ["TH-37.5", "TH-37.10"]
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 3,
+    "feature": "TH-28",
+    "read": "12dc9efd",
+    "listed": 44,
+    "covered": 43,
+    "items": [
+      {
+        "words": "LP-236 gives the buttons below the LAST reply of a turn. No line checks that an earlier reply in the same turn (text, then a Tool call, then the last text) has no \"Fork from this response\". TH-28.1 uses only the last reply, and TH-28.17 only a turn that still runs.",
+        "source": "LP-236",
+        "verdict": "in-part",
+        "rows": ["TH-28.1"]
+      },
+      {
+        "words": "files: apps/web/src/components/ChatView.tsx is not listed. It connects the fork action to the timeline and holds the rule that a side chat or Subagent tab of the right panel has no \"Fork from this response\" (#L4143-L4144, \"A fork would promote the side chat.\"). No row and no line states it, so under CD-07 the agent that builds TH-28 learns it only from that file.",
+        "source": "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L4143",
+        "verdict": "wrong",
+        "rows": ["TH-28"]
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 3,
+    "feature": "TH-29",
+    "read": "2ba5c60a",
+    "listed": 26,
+    "covered": 23,
+    "items": [
+      {
+        "words": "TH-29.6 has no start state that can fail: it names no threads and not which one is open. With one thread, or with the second thread open, it passes also when Mod+2 jumps while the model picker is open. It needs two threads or more, with a thread open that is not the second.",
+        "source": "KB-20",
+        "verdict": "in-part",
+        "rows": ["TH-29.6"]
+      },
+      {
+        "words": "TH-29.7 passes also when the jump ignores the filter: no start state says that the list with no filter has a different second thread than \"B\". It needs a thread that the filter \"Needs you\" hides above \"B\".",
+        "source": "WR-Q11",
+        "verdict": "in-part",
+        "rows": ["TH-29.7"]
+      },
+      {
+        "words": "TH-29.8 passes also when next and previous ignore the filter: no start state says that a thread that the filter hides is between \"A\" and \"B\" in the list with no filter.",
+        "source": "WR-Q11",
+        "verdict": "in-part",
+        "rows": ["TH-29.8"]
+      },
+      {
+        "words": "files: apps/desktop/src/window/DesktopWindow.ts is not listed. It holds Back and Forward from a mouse whose driver sends a macOS swipe gesture (window.on(\"swipe\"), about #L991-L999). No row and no line states it, so under CD-07 it is lost without the file.",
+        "source": "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L993",
+        "verdict": "wrong",
+        "rows": ["TH-29"]
+      }
+    ]
+  }
+]

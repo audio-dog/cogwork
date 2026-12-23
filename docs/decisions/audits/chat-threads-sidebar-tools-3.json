@@ -1,0 +1,177 @@
+[
+  {
+    "area": "threads-sidebar-tools",
+    "round": 3,
+    "feature": "TH-34a",
+    "read": "02894ed4",
+    "listed": 17,
+    "covered": 17,
+    "items": []
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 3,
+    "feature": "TH-36",
+    "read": "e65ce19d",
+    "listed": 12,
+    "covered": 11,
+    "items": [
+      {
+        "words": "KB-45: the condition has \"!draftThreadRoute\". On the screen of a new thread, Mod+Enter does not send and go to the next thread (there it is \"Start in Background\", KB-46). No line of TH-36, and no line of a different feature, starts on that screen. TH-36.4 and TH-36.13 show the two other parts of the condition.",
+        "source": "KB-45",
+        "verdict": "not-covered",
+        "rows": ["TH-36.1"]
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 3,
+    "feature": "TH-38",
+    "read": "2089c280",
+    "listed": 31,
+    "covered": 18,
+    "items": [
+      {
+        "words": "TH-38.14 starts with \"opened a result, and the search field is empty again\". In t3code, to open a result does not empty the field (selectThreadSearchResult, https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1628). Only the clear button, Escape and \"Clear search history\" empty it, and no row says a different thing (CD-07). The line can make a builder empty the field on open. State the act that empties the field (click \"Clear thread search\").",
+        "source": "TH-38",
+        "verdict": "wrong",
+        "rows": ["TH-38.14"]
+      },
+      {
+        "words": "No line for the button \"Clear thread search\" that shows while the field has text: a click empties the field, the thread list comes back, and the focus stays in the field. Surface with no prototype (CD-04). https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L119",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "No line for Escape in the search field with text: it empties the field and the thread list comes back. https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1643",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "No line for the keys in the results: the first result is highlighted, ArrowDown and ArrowUp move the highlight (it goes around at the ends), and Enter opens the highlighted thread. https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1649",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "No line for the empty result: a query with no match shows \"No threads found\". https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L3621",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "No line for the excerpt of a message match: the result row has a second line \"You:\" or \"Agent:\" with the text around the match, and the matched words are bold. TH-38.5 only says that the sidebar shows the thread. https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadSearchMatch.tsx",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": ["TH-38.5"]
+      },
+      {
+        "words": "No line says that a click on a result of a message match opens the find bar of the thread on the query. https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1632",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": ["TH-38.5"]
+      },
+      {
+        "words": "No line says that the results have the threads of the closed shelves: a settled thread and a snoozed thread whose title matches show as results. An archived thread does not (TH-17.2). A search of the open list only passes each line now. https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L636",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "No line for the content of a result row: the Project icon, the title, the number of the pull request when the query matches it, and the relative time. https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L2370",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "No line for a right-click on a result: the thread menu opens, with no rename item. https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L3367 and #L3112",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "A search goes into \"Recent searches\" at four acts: open a result, the clear button, Escape, and Enter with no result. Only the first has a line (TH-38.14). https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1622",
+        "source": "TH-38",
+        "verdict": "in-part",
+        "rows": ["TH-38.14"]
+      },
+      {
+        "words": "No line for the order and the limit of \"Recent searches\": the newest is first, a search that a person makes again moves to the top and is not there two times, and the menu has 10 searches at most. https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/searchQueryHistory.ts",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "No line says that the threads with a match in the title come before the threads with a match only in a message. https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1493",
+        "source": "TH-38",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "No line gives the accessible name of the field, \"Search threads\" (the prototype component layout-prototype-sidebar-header.tsx and t3code have it), or of the result list, \"Thread search results\". A picture does not show these. https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L74",
+        "source": "LP-14",
+        "verdict": "not-covered",
+        "rows": []
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 3,
+    "feature": "TH-39",
+    "read": "15cdee90",
+    "listed": 44,
+    "covered": 43,
+    "items": [
+      {
+        "words": "LP-28: with a scope the accessible name is \"Projects: a, b\". TH-39.20 has one Project only, and TH-39.21 has three Projects with no name. No line shows the list of two names with the comma. A picture does not show an accessible name.",
+        "source": "LP-28",
+        "verdict": "in-part",
+        "rows": ["TH-39.20", "TH-39.21"]
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 3,
+    "feature": "TH-44",
+    "read": "f89ab185",
+    "listed": 27,
+    "covered": 22,
+    "items": [
+      {
+        "words": "The unpin confirmation has no words. TH-44.6 and TH-44.7 say \"A confirmation dialog shows\", and TH-44.8 and TH-44.9 say \"confirms\" and \"cancels\" with no button. No prototype has this dialog (CD-04, CD-08). t3code: title 'Unpin thread \"{title}\"?', text \"This will move the thread out of your pinned section.\", buttons \"Cancel\" and \"Confirm\". https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useThreadActions.ts#L953 and https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx",
+        "source": "SP-GE-21",
+        "verdict": "wrong",
+        "rows": ["TH-44.6", "TH-44.7", "TH-44.8", "TH-44.9"]
+      },
+      {
+        "words": "The archive confirmation has no words. TH-44.11 says \"A confirmation dialog shows\", and TH-44.12 and TH-44.13 name no button. t3code: title 'Archive thread \"{title}\"?', buttons \"Cancel\" and \"Confirm\". https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useThreadActionMenu.ts#L360",
+        "source": "SP-GE-22",
+        "verdict": "wrong",
+        "rows": ["TH-44.11", "TH-44.12", "TH-44.13"]
+      },
+      {
+        "words": "SP-GE-21: the accessible name of the switch, \"Confirm thread unpinning\", is in no line. A picture does not show it.",
+        "source": "SP-GE-21",
+        "verdict": "not-covered",
+        "rows": ["TH-44.1"]
+      },
+      {
+        "words": "SP-GE-22: the accessible name of the switch, \"Confirm thread archiving\", is in no line.",
+        "source": "SP-GE-22",
+        "verdict": "not-covered",
+        "rows": ["TH-44.1"]
+      },
+      {
+        "words": "SP-GE-23: the accessible name of the switch, \"Confirm thread deletion\", is in no line.",
+        "source": "SP-GE-23",
+        "verdict": "not-covered",
+        "rows": ["TH-44.1"]
+      }
+    ]
+  }
+]
