@@ -89,7 +89,7 @@ Write `docs/spec/<spec>/<slug>.md`:
 ## Check and commit
 
 ```sh
-pnpm exec oxfmt docs/decisions docs/spec
+pnpm exec oxfmt <each data file and each spec file that you changed>
 pnpm decisions area <slug> --stage write
 ```
 

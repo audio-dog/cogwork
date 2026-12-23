@@ -25,7 +25,7 @@ Read [common.md](common.md) first, then [write.md](write.md) for the form of a l
 ## Check and commit
 
 ```sh
-pnpm exec oxfmt docs/decisions docs/spec
+pnpm exec oxfmt <each data file and each spec file that you changed>
 pnpm decisions area <slug> --stage write
 pnpm decisions area <slug> --stage audit
 ```

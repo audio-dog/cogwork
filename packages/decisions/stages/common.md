@@ -10,7 +10,7 @@ Your work is not a copy of t3code. A ticket holds three things:
 2. **What the feature is:** `does` of the feature row, the sentence of the feature inventory. It is there already.
 3. **Where t3code has it:** `files` of the feature row. The agent that builds reads those files, and builds as they do where no row decides (CD-07). You name the files. You do not describe them.
 
-An **area** is a set of features. Its record is in `docs/decisions/areas/*.json`. Keep each entry of `notHere` and `toOthers` on one line of the file: the commit hook permits 20,000 bytes, and `oxfmt` keeps the form. Agents work on an area one after the other, each with its own brief in this folder: one writes, one audits, one fixes. The session that started you gives you your stage, the slug of your area, the path of your Git worktree, and the path of a scratch folder.
+An **area** is a set of features. Its record is in `docs/decisions/areas/*.json`. Keep each entry of `notHere` and `toOthers` on one line of the file: the commit hook permits 20,000 bytes, and `oxfmt` keeps the form. A record that grows above the limit continues in a second file, `<spec>-<slug>-2.json`: the same `slug`, `spec`, `about` and `assumptionIds`, and the next entries of the lists. The script reads the two as one record. Agents work on an area one after the other, each with its own brief in this folder: one writes, one audits, one fixes. The session that started you gives you your stage, the slug of your area, the path of your Git worktree, and the path of a scratch folder.
 
 ## Hard limits
 

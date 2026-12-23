@@ -28,6 +28,27 @@ export type Area = typeof Area.Type;
 
 export const AreaFile = Schema.fromJsonString(Schema.Array(Area));
 
+const headOf = ({ spec, assumptionIds: { prefix, from, to } }: Area) => `${spec} ${prefix} ${from} ${to}`;
+
+const joinOneSlug = (records: ReadonlyArray<Area>) => {
+  const [first] = records;
+  const haveOneHead = new Set(records.map(headOf)).size === 1;
+  if (first === undefined || !haveOneHead) return records;
+  return [
+    {
+      ...first,
+      features: records.flatMap(({ features }) => features),
+      rows: records.flatMap(({ rows }) => rows),
+      reads: records.flatMap(({ reads }) => reads),
+      notHere: records.flatMap(({ notHere }) => notHere),
+      toOthers: records.flatMap(({ toOthers }) => toOthers),
+    },
+  ];
+};
+
+export const joinAreaRecords = (records: ReadonlyArray<Area>) =>
+  [...Map.groupBy(records, ({ slug }) => slug).values()].flatMap(joinOneSlug);
+
 export const Resolution = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("fixed"), rows: Schema.Array(RowId) }),
   Schema.Struct({ kind: Schema.Literal("rejected"), reason: Schema.NonEmptyString }),

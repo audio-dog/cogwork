@@ -2,7 +2,7 @@ import { describe, expect, it } from "@effect/vitest";
 
 import { type AreaEvidence, areaCheckOf, type Stage, stopOf, textReadOf } from "./area-check.ts";
 import { planFindings } from "./area-plan.ts";
-import type { Area, Audit } from "./area.ts";
+import { type Area, type Audit, joinAreaRecords } from "./area.ts";
 import {
   completeEvidence,
   editItem,
@@ -144,11 +144,26 @@ describe("the plan of the areas", () => {
     ]);
   });
 
+  it("reads a record that continues in a second file as one record", () => {
+    const more = {
+      ...threads,
+      features: [],
+      reads: [],
+      notHere: [{ row: id("WR-12"), reason: "A rule of the Runs page." }],
+    };
+
+    expect(joinAreaRecords([threads, more, automation])).toEqual([
+      { ...threads, notHere: more.notHere },
+      automation,
+    ]);
+    expect(joinAreaRecords([threads, { ...more, assumptionIds: automation.assumptionIds }])).toHaveLength(2);
+  });
+
   it("reports two areas with one slug, and an audit record of no area", () => {
     const stray = { ...cleanAudit, area: "thread" };
 
     expect(plan(evidenceOf(areaRows, { areas: [threads, { ...automation, slug: "threads" }] }))).toContain(
-      "threads: 2 areas have this slug",
+      "threads: 2 records have this slug, and their spec or their IDs differ",
     );
     expect(plan(evidenceOf(areaRows, { audits: [stray] }))).toEqual([
       "thread: an audit record names this area, and no area has this slug",
