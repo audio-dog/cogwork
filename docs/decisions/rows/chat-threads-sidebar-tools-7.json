@@ -177,7 +177,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The first line of the timeline is \"Context from\" and the link \"Plan the parser\", with the name \"Open parent thread\". The person clicks the link. The chat column shows the thread \"Plan the parser\".",
+    "words": "The chat column shows a side chat of the thread \"Plan the parser\". The first line of its timeline is \"Context from\" and the link \"Plan the parser\", with the name \"Open parent thread\". The person clicks the link. The chat column shows the thread \"Plan the parser\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-42",
@@ -245,9 +245,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Unpin confirmation\" is on, and the open list has a pinned thread. The person clicks the pin icon \"Unpin thread\" of its row. A confirmation dialog shows, and the row still has the pin icon.",
+    "words": "\"Unpin confirmation\" is on, and the open list has the pinned thread \"Old plan\". The person clicks the pin icon \"Unpin thread\" of its row. A dialog shows with the title \"Unpin thread \"Old plan\"?\", the text \"This will move the thread out of your pinned section.\" and the buttons \"Cancel\" and \"Confirm\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useThreadActions.ts#L954",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L94"
     ],
     "proof": "scenario",
     "feature": "TH-44",
@@ -258,9 +260,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Unpin confirmation\" is on, and the open list has a pinned thread. The person clicks \"Unpin thread\" in the context menu of its row. A confirmation dialog shows, and the row still has the pin icon.",
+    "words": "\"Unpin confirmation\" is on, and the open list has the pinned thread \"Old plan\". The person clicks \"Unpin thread\" in the context menu of its row. The dialog \"Unpin thread \"Old plan\"?\" shows, and the row still has the pin icon.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useThreadActions.ts#L954"
     ],
     "proof": "scenario",
     "feature": "TH-44",
@@ -271,9 +274,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The confirmation dialog of an unpin shows. The person confirms. The row of the thread has no pin icon.",
+    "words": "The dialog \"Unpin thread \"Old plan\"?\" shows. The person clicks \"Confirm\". The row of the thread has no pin icon.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L102"
     ],
     "proof": "scenario",
     "feature": "TH-44",
@@ -284,9 +288,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The confirmation dialog of an unpin shows. The person cancels. The row of the thread has the pin icon.",
+    "words": "The dialog \"Unpin thread \"Old plan\"?\" shows. The person clicks \"Cancel\". The row of the thread has the pin icon.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L94"
     ],
     "proof": "scenario",
     "feature": "TH-44",
@@ -297,9 +302,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Archive confirmation\" is on, and the open list has an idle thread. The person clicks \"Archive thread\" in the context menu of its row. A confirmation dialog shows, and the row stays in the open list.",
+    "words": "\"Archive confirmation\" is on, and the open list has the idle thread \"Old plan\". The person clicks \"Archive thread\" in the context menu of its row. A dialog shows with the title \"Archive thread \"Old plan\"?\" and the buttons \"Cancel\" and \"Confirm\", and the row stays in the open list.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useThreadActionMenu.ts#L362",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L94"
     ],
     "proof": "scenario",
     "feature": "TH-44",
