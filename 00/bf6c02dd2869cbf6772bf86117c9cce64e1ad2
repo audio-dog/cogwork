@@ -1,0 +1,21 @@
+docs/decisions/rows/chat-threads-start-2.json
+  s_c8d82926218d7d::t_d18dc4159428d6 128,132
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_d6c14a70e46dd3 75-77,131-132,391-392
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "00bf6c02dd2869cbf6772bf86117c9cce64e1ad2",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
