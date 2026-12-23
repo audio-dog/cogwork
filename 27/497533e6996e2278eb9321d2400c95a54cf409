@@ -1,0 +1,27 @@
+docs/decisions/areas/chat-harness-setup-accounts-2.json
+  s_c8d82926218d7d::t_f40419db47cf9e 68-80
+docs/decisions/rows/1523-features-harness-setup-1.json
+  s_c8d82926218d7d::t_d16f291650e551 153-156,344-348,414-415,528-529
+docs/decisions/rows/1523-features-harness-setup-3.json
+  s_c8d82926218d7d::t_40ccaa7180c64a 172-177
+docs/decisions/rows/chat-harness-setup-accounts-13.json
+  s_c8d82926218d7d::t_1897aa1995b0fb 311-332
+docs/decisions/rows/chat-harness-setup-accounts-assumptions-2.json
+  s_c8d82926218d7d::t_4c4ef91c9d6917 128,133-144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "27497533e6996e2278eb9321d2400c95a54cf409",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
