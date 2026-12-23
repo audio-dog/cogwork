@@ -1,0 +1,68 @@
+[
+  {
+    "id": "AS-6501",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-33 and SP-TO-111 say that the Project file can turn an MCP server off, and SP-TO-33 shows the text \"Project file\" on its row. SP-TO-28, PF-05 and SP-FR-134 say that the Project file cannot hold this key. The Project file cannot hold `mcp.servers.<name>.enabled`. A key there is ignored and shows as a problem, the agents get the server as if the key did not exist, and no row of the Tools page shows \"Project file\". The other choice: the Project file can turn a server off, and the row shows the switch off, the note \"Turned off\" and the text \"Project file\".",
+    "reason": "SP-FR-134 has the later change (2026-12-18), which applies PF-05 and says that the prototype accepts more keys than the first build. SP-HA-277 decides the same for the switch of a Harness account.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6502",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "CD-03 says that a chat thread gets a short text that names the Cogwork Tools and the Skills, and that the spec holds the text. No row has the text. The text is the text below, with a line break at each \"/\" between two parts. A part names only the Tools that the Tool list of the thread has: `ask-person` is not in the text of a thread on Claude Code. The part about the Skills has one line for each Skill that Cogwork ships, with the name that the Harness gives it (MA-1205). The text: «You work in Cogwork, a desktop app in which a person talks to coding agents. Each conversation is a thread. The tools of the server cogwork control Cogwork itself. An ordinary coding task needs none of them. For each other thing, use the shell (git, gh) or a different MCP server. / Threads: find a thread with thread-list, and read it with thread-read before you answer about it. thread-start starts a thread for a second agent. thread-send, thread-queue, thread-answer and thread-stop control the work of a thread. thread-update changes the title, the pin, the snooze, the settled state, the archive state or the model of a thread. thread-move moves your thread into a new worktree. thread-link links a Work item or a pull request to a thread, and watches a pull request. / The person: tell-person shows a message before your turn ends. show-html shows a page as a reply. ask-person asks a question. request-secret asks for a secret in a card: do not ask for a secret in a message. mark says that you wait for background work, or that the work needs the person; then end your turn. / Cogwork: settings, mcp-servers, projects, workflows and runs read and change Cogwork. A change needs Full access outside plan mode. work-items reads the Work items of Cogwork. / Pull requests in a stack: stack-state, publish-pull-request and restack-pull-request. / Skills of Cogwork: <the name>: <when to load it>. / A tool can load late. Search for its name one time before you say that it is absent.» The other choice: a text with only the names of the Tools and the Skills.",
+    "reason": "t3code gives its agents a text with the same parts: when no tool is necessary, the threads, a secret, an MCP server, and a tool that loads late (`packages/provider-core/src/server/orchestrationInstructions.ts`). Each sentence follows the catalog of TO-11, AM-02 and TO-01.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-6503",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "CD-03 sends the text of Cogwork through the `instructions` field of the Tool endpoint. EN-02 says that the Cursor adapter writes no entry for the endpoint, so a Cursor agent never gets that field, and SK-10 says that the system prompt is not a path on Cursor. The Cursor adapter puts the text of AS-6502 after the text of the person in the first message of a native conversation, so a message that starts with `/` keeps its start (SK-07), and again after a compaction or a rewind. The timeline shows only the text of the person. The other choice: a Cursor agent gets no text, and it knows the Cogwork Tools only from their descriptions.",
+    "reason": "t3code does this on Cursor: its adapter adds the text to the prompt of a new, compacted or rewound conversation (`packages/provider-cursor/src/server/adapter.ts`). CD-03 asks for the text in each chat thread.",
+    "sources": [],
+    "proof": "harness-case",
+    "state": "open"
+  },
+  {
+    "id": "AS-6504",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-23 says that each Cogwork Tool says truly if it only reads, if it can destroy, and if it reaches an outside system. No row gives the three values of each Tool, and on Codex they decide if a call asks the person (EN-17). `thread-list`, `thread-read` and `stack-state` only read. `publish-pull-request` and `restack-pull-request` can destroy and reach an outside system. Each other Tool of TO-11, `projects` and `thread-add-repository` does not only read, cannot destroy, and does not reach an outside system. This is also so for a Tool that reads and changes Cogwork (`settings`, `mcp-servers`, `projects`, `workflows`, `runs`, `work-items`): below Full access the Tool host refuses the change (AM-02), so an approval request guards nothing and only stops a read. The other choice: a Tool that can remove a thing says that it can destroy, and then a Codex agent in Supervised asks the person before it lists the MCP servers.",
+    "reason": "t3code has one tool for the read and one for the change, and it marks the change as destructive. TO-11 has one Tool for the two, and MCP has one set of annotations for each Tool. EN-18 names `mark`, `tell-person` and `thread-start` as Tools that do not only read.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-6505",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-154 says that the Skills of a plugin of a Harness show in the `/` menu. On Cursor no call lists the Skills, so the adapter reads the skill folders (DL-08), and t3code does not read the folders of the plugins there. The Cursor adapter also reads the skill folders of the plugins in `~/.cursor/plugins`, in each Permission mode, and their Skills show in the `/` menu and in the `$` menu. The other choice: the Skills of a Cursor plugin do not show in the menus, as in t3code, and only the agent finds them.",
+    "reason": "SP-TO-154 makes no exception for Cursor, and a row wins over t3code (CD-06). t3code loads the source `\"plugins\"` in each Permission mode.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6506",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "CS-19 keeps the Skills that Cogwork ships as files in the engine package. SK-17 says that a Cursor agent can change the folder that it gets, so it is a folder that Cogwork can make again, and not a folder of the engine package that other code reads. At each start of the daemon, Cogwork copies the Skills from the engine package to `cache/skills/cogwork` in the Data folder, and each Harness adapter gets that folder. A file there that is not equal to the file of the package goes back to it. The other choice: each Harness gets the folder of the engine package itself, and a change by an agent stays until the next update of the app.",
+    "reason": "SK-17 has the condition, and SK-13 needs real files outside the archive of the app. DF-03 puts data that is safe to delete in `cache/`.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
