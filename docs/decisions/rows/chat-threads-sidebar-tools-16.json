@@ -130,5 +130,16 @@
     "proof": "scenario",
     "feature": "TH-42",
     "cites": ["AS-5307"]
+  },
+  {
+    "id": "TH-34a.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a second thread ended, and its question that does not block the turn waits. The agent of the first thread calls the Tool `thread-update` with the second thread and `settled: true`. The row of the second thread leaves the open list, and the shelf \"Settled\" has the count 1.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-6104", "WR-47", "AS-401"]
   }
 ]

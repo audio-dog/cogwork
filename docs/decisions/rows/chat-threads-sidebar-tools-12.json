@@ -15,11 +15,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A second thread has a question of its agent with no answer. The agent calls the Tool `thread-update` with that thread and `settled: true`. The Tool call gives a failure, and the row of the second thread stays in the open list with \"Input\".",
+    "words": "A second thread waits for the answer to a question that blocks the turn. The agent calls the Tool `thread-update` with that thread and `settled: true`. The Tool call gives a failure, and the row of the second thread stays in the open list with \"Input\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-34a",
-    "cites": ["WR-47", "WR-Q6", "TO-40", "LP-62"]
+    "cites": ["WR-47", "WR-Q6", "TO-40", "LP-62", "AS-6104"]
   },
   {
     "id": "TH-34a.21",
