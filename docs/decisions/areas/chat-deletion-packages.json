@@ -70,7 +70,24 @@
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md",
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
     ],
-    "notHere": [],
+    "notHere": [
+      {
+        "row": "RD-116",
+        "reason": "The limits of the daemon in the CLI: AU-13 of the area cli-commands lists it."
+      },
+      {
+        "row": "RD-138",
+        "reason": "The command `cogwork scheduling`: AU-13 of the area cli-commands lists it."
+      },
+      {
+        "row": "RD-321",
+        "reason": "The default values of the store: ST-32 of the area settings-frame lists it."
+      },
+      {
+        "row": "RD-503",
+        "reason": "The settings in the call `GetControlStore`: ST-32 of the area settings-frame lists it."
+      }
+    ],
     "toOthers": [
       { "row": "RD-101", "feature": "AU-08" },
       { "row": "RD-102", "feature": "AU-08" },
@@ -89,7 +106,6 @@
       { "row": "RD-113", "feature": "PS-01" },
       { "row": "RD-114", "feature": "AU-05" },
       { "row": "RD-115", "feature": "AU-05" },
-      { "row": "RD-116", "feature": "AU-08" },
       { "row": "RD-117", "feature": "TC-01" },
       { "row": "RD-118", "feature": "TC-01" },
       { "row": "RD-118", "feature": "IS-04" },
@@ -114,8 +130,6 @@
       { "row": "RD-136", "feature": "TC-01" },
       { "row": "RD-136", "feature": "AU-05" },
       { "row": "RD-137", "feature": "AU-08" },
-      { "row": "RD-138", "feature": "AU-08" },
-      { "row": "RD-139", "feature": "SE-05" },
       { "row": "RD-139", "feature": "AU-07a" },
       { "row": "RD-140", "feature": "AU-08" },
       { "row": "RD-141", "feature": "AU-13" },
@@ -178,7 +192,6 @@
       { "row": "RD-306", "feature": "AU-07a" },
       { "row": "RD-307", "feature": "PJ-01" },
       { "row": "RD-307", "feature": "AU-05" },
-      { "row": "RD-308", "feature": "ST-01" },
       { "row": "RD-308", "feature": "PJ-01" },
       { "row": "RD-309", "feature": "TC-01" },
       { "row": "RD-309", "feature": "TH-02" },
@@ -192,8 +205,6 @@
       { "row": "RD-318", "feature": "AU-05" },
       { "row": "RD-319", "feature": "AU-05" },
       { "row": "RD-320", "feature": "AU-05" },
-      { "row": "RD-321", "feature": "ST-01" },
-      { "row": "RD-322", "feature": "ST-01" },
       { "row": "RD-322", "feature": "AU-05" },
       { "row": "RD-324", "feature": "AU-07a" },
       { "row": "RD-325", "feature": "AU-05" },
@@ -224,7 +235,6 @@
       { "row": "RD-405", "feature": "PJ-01" },
       { "row": "RD-405", "feature": "AU-05" },
       { "row": "RD-406", "feature": "MS-07" },
-      { "row": "RD-406", "feature": "ST-01" },
       { "row": "RD-406", "feature": "PJ-10" },
       { "row": "RD-406", "feature": "AU-05" },
       { "row": "RD-407", "feature": "MS-06" },
@@ -245,7 +255,6 @@
       { "row": "RD-411", "feature": "AU-05" },
       { "row": "RD-412", "feature": "MS-02" },
       { "row": "RD-501", "feature": "AU-13" },
-      { "row": "RD-503", "feature": "ST-01" },
       { "row": "RD-504", "feature": "MS-07" },
       { "row": "RD-505", "feature": "SC-01a" },
       { "row": "RD-505", "feature": "IS-04" },
@@ -261,13 +270,13 @@
       { "row": "RD-513", "feature": "AU-08" },
       { "row": "RD-514", "feature": "AU-05" },
       { "row": "RD-515", "feature": "AU-05" },
-      { "row": "RD-516", "feature": "AU-06" },
+      { "row": "RD-516", "feature": "AU-05" },
       { "row": "RD-517", "feature": "AU-06" },
       { "row": "RD-518", "feature": "AU-06" },
       { "row": "RD-519", "feature": "AU-05" },
       { "row": "RD-520", "feature": "AU-05" },
       { "row": "RD-521", "feature": "AU-07a" },
-      { "row": "RD-522", "feature": "AU-07a" },
+      { "row": "RD-522", "feature": "AU-05" },
       { "row": "RD-523", "feature": "AU-05" },
       { "row": "RD-524", "feature": "AU-06" },
       { "row": "RD-525", "feature": "AU-06" },
@@ -311,8 +320,7 @@
       { "row": "RD-561", "feature": "TL-2" },
       { "row": "RD-561", "feature": "TH-08" },
       { "row": "RD-562", "feature": "AU-05" },
-      { "row": "RD-563", "feature": "AU-06" },
-      { "row": "RD-563", "feature": "AU-14" },
+      { "row": "RD-563", "feature": "AU-05" },
       { "row": "RD-1901", "feature": "TC-01" },
       { "row": "RD-1902", "feature": "TC-01" },
       { "row": "RD-1903", "feature": "TC-01" },
