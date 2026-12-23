@@ -74,7 +74,7 @@
         "rows": ["AS-5901", "TC-14.14"],
         "resolution": {
           "kind": "fixed",
-          "rows": ["TC-14.52", "AS-5901"]
+          "rows": ["TC-14.52", "AS-5906"]
         }
       },
       {

@@ -71,6 +71,10 @@
       {
         "row": "MA-1304",
         "reason": "Not TC-17: the row names scenarios of t3code that the build does not add as Harness cases. The queue module and its test are for TC-02."
+      },
+      {
+        "row": "AS-5311",
+        "reason": "Not TC-15: the row is about a marked thread in the line of the background work and in the dialog \"Background work\", which SA-06b builds. TC-15 builds the working row, and LP-273 tells it that the line shows after the turn."
       }
     ],
     "toOthers": [
@@ -114,7 +118,6 @@
       { "row": "HA-30", "feature": "AU-05" },
       { "row": "MA-332", "feature": "AU-05" },
       { "row": "HA-31", "feature": "SA-02" },
-      { "row": "AS-6004", "feature": "AU-05" },
       { "row": "MA-228", "feature": "US-04" },
       { "row": "MA-312", "feature": "US-08" },
       { "row": "MA-1301", "feature": "US-08" },

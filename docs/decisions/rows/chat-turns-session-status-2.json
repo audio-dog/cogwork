@@ -32,7 +32,7 @@
     ],
     "proof": "scenario",
     "feature": "TC-14",
-    "cites": ["AS-5901"]
+    "cites": ["AS-5906"]
   },
   {
     "id": "TC-14.15",
@@ -74,11 +74,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Time format\" is \"24-hour\". A turn of Codex stops at a usage limit with no reset time, and the check after the stop gives 14:05 today. The banner shows \"Resets 14:05\".",
+    "words": "\"Time format\" is \"24-hour\". \"Usage access\" is on for the account of Codex. A turn of the account stops at a usage limit with no reset time, and the check after the stop gives 14:05 today. The banner shows \"Resets 14:05\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-14",
-    "cites": ["HA-20", "HA-13", "HT-1313"]
+    "cites": ["HA-20", "HA-13", "HT-1313", "AS-6803", "SP-HA-91"]
   },
   {
     "id": "TC-14.19",
@@ -206,11 +206,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Fallback model\" is \"GPT-5.6\", and its account also has no usage left. A turn of \"Opus 5\" stops at a usage limit. The banner has no button that starts with \"Continue on\".",
+    "words": "\"Fallback model\" is \"GPT-5.6\", \"Usage access\" is on for its account, and the account also has no usage left. A turn of \"Opus 5\" stops at a usage limit. The banner has no button that starts with \"Continue on\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-14",
-    "cites": ["HA-25", "HA-22"]
+    "cites": ["HA-25", "HA-22", "AS-6803"]
   },
   {
     "id": "TC-14.31",
