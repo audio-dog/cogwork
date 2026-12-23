@@ -1,0 +1,31 @@
+docs/decisions/areas/chat-models-picker-permissions.json
+  s_c8d82926218d7d::t_b9d039113fce10 72-79
+docs/decisions/rows/1523-features-models-1.json
+  s_c8d82926218d7d::t_e121a16985f9dd 161-166,228-229,407-408
+docs/decisions/rows/1523-features-models-picker-1.json
+  s_c8d82926218d7d::t_13bd13b3d32bb5 132-133
+docs/decisions/rows/chat-models-picker-permissions-12.json
+  s_c8d82926218d7d::t_713311a62c4a6c 241-284
+docs/decisions/rows/chat-models-picker-permissions-6.json
+  s_c8d82926218d7d::t_4c106969a77e83 53-56,59,116
+docs/decisions/rows/chat-models-picker-permissions-7.json
+  s_c8d82926218d7d::t_f9ad48e48f5528 51-54,57
+docs/decisions/rows/chat-models-picker-permissions-assumptions-1.json
+  s_c8d82926218d7d::t_db7387d3b5a3f3 29,84-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d759f255e6534e8a5ec5bdb6fe919dfbff74425b",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
