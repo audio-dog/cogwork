@@ -1,0 +1,39 @@
+docs/decisions/areas/chat-git-branches-commit.json
+  s_c8d82926218d7d::t_1fb20a3325b2eb 18-62
+docs/decisions/rows/1523-features-git-1.json
+  s_c8d82926218d7d::t_6c6842ee97c931 246-254,284-324
+docs/decisions/rows/1523-features-git-2.json
+  s_c8d82926218d7d::t_0dd687e48ede0e 14-49,65-96,112-115,117-129,143-150,164-175,191-197,199,213-224,238-246
+docs/decisions/rows/chat-git-branches-commit-1.json
+  s_c8d82926218d7d::t_3b2d466b5fa57f 1-371
+docs/decisions/rows/chat-git-branches-commit-2.json
+  s_c8d82926218d7d::t_78fb2a1ebedc85 1-344
+docs/decisions/rows/chat-git-branches-commit-3.json
+  s_c8d82926218d7d::t_3182cf8f2a3daa 1-394
+docs/decisions/rows/chat-git-branches-commit-4.json
+  s_c8d82926218d7d::t_73ccf3dfb14300 1-378
+docs/decisions/rows/chat-git-branches-commit-5.json
+  s_c8d82926218d7d::t_c2028608531065 1-337
+docs/decisions/rows/chat-git-branches-commit-6.json
+  s_c8d82926218d7d::t_e84bcb9a6aea32 1-199
+docs/decisions/rows/chat-git-branches-commit-assumptions-1.json
+  s_c8d82926218d7d::t_21fe45d58512aa 1-47
+docs/spec/chat/git-branches-commit.md
+  s_c8d82926218d7d::t_a491bfef147e36 1-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "42dc095da7e81f39a0e197ba3c3f244418dfc206",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
