@@ -94,7 +94,7 @@ const renderChildren = (index: RowIndex, rowsFiles: RowsFiles, ids: ReadonlyArra
     .filter((id) => !rowsFiles.has(id))
     .map((id) => `    - ${renderId(index, id)}`),
   ...[...new Set(ids.flatMap((id) => rowsFiles.get(id) ?? []))].map(
-    (file) => `    - In [${file}](${file}): ${ids.filter((id) => rowsFiles.get(id) === file).join(", ")}`,
+    (place) => `    - In ${place}: ${ids.filter((id) => rowsFiles.get(id) === place).join(", ")}`,
   ),
 ];
 
@@ -124,6 +124,20 @@ const renderWithChildren = (index: RowIndex, rowsFiles: RowsFiles, id: string) =
   ];
 };
 
+const featureOfLine = (index: RowIndex) => (id: string) => {
+  const row = index.byId.get(id);
+  return row !== undefined && Row.guards["acceptance-line"](row) ? [row.feature] : [];
+};
+
+// A ticket that names lines and not their feature builds a part of the feature.
+const renderFeaturesOfLines = (index: RowIndex, ids: ReadonlyArray<string>) =>
+  [...new Set(ids.flatMap(featureOfLine(index)))]
+    .filter((feature) => !ids.includes(feature))
+    .flatMap((feature) => [
+      `- A part of ${renderId(index, feature)}`,
+      ...renderReference(index.byId.get(feature)),
+    ]);
+
 const renderRules = (index: RowIndex) => {
   const rules = index.rows.filter(Row.guards.rule);
   if (rules.length === 0) return [];
@@ -140,19 +154,22 @@ const renderBlock = (
   [
     `<!-- decisions:${part}${mark}-->`,
     notice,
+    ...(part === "serves" ? renderFeaturesOfLines(index, ids) : []),
     ...ids.flatMap((id) => renderWithChildren(index, rowsFiles, id)),
     ...(part === "serves" ? renderRules(index) : []),
     "<!-- decisions:end -->",
   ].join("\n");
 
-const fileNameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
+export const fileNameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
+
+const linkTo = (file: string) => `[${file}](${file})`;
 
 const rowsPartFiles = (specFiles: ReadonlyArray<SpecFile>) =>
   new Map(
     specFiles.flatMap(({ path, text }) =>
       blocksOf(text)
         .filter(({ part }) => part === "rows")
-        .flatMap(({ ids }) => ids.map((id) => [id, fileNameOf(path)] as const)),
+        .flatMap(({ ids }) => ids.map((id) => [id, linkTo(fileNameOf(path))] as const)),
     ),
   );
 
@@ -170,12 +187,25 @@ export const printSpecFiles = (index: RowIndex, specFiles: ReadonlyArray<SpecFil
   }));
 };
 
-export const printTicketBody = (index: RowIndex, body: string) => {
+export interface NamedTicket {
+  readonly label: string;
+  readonly body: string;
+}
+
+// A row that a different ticket names in its `Serves:` line has its words there.
+export const namedInOtherTickets = (tickets: ReadonlyArray<NamedTicket>) => {
+  const named = tickets.flatMap(({ label, body }) =>
+    (servedIds(body) ?? []).map((id) => [id, label] as const),
+  );
+  return (label: string): RowsFiles => new Map(named.filter(([, other]) => other !== label));
+};
+
+export const printTicketBody = (index: RowIndex, body: string, elsewhere: RowsFiles = noRowsFiles) => {
   const ids = servedIds(body);
   if (ids === undefined) return body;
   const hasPart = blocksOf(body).some(({ part }) => part === "serves");
-  if (!hasPart) return `${body.trimEnd()}\n\n${renderBlock(index, "serves", " ", ids)}\n`;
+  if (!hasPart) return `${body.trimEnd()}\n\n${renderBlock(index, "serves", " ", ids, elsewhere)}\n`;
   return body.replaceAll(blockPattern, (block, part: string, mark: string) =>
-    part === "serves" ? renderBlock(index, part, mark, ids) : block,
+    part === "serves" ? renderBlock(index, part, mark, ids, elsewhere) : block,
   );
 };
