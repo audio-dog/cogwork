@@ -28,9 +28,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread uses the model \"Opus 5\" with the effort \"Medium\" and has one turn. A person selects the effort \"High\" and sends a message. The new turn starts with a line between two rules that shows \"Medium\" and \"High\".",
+    "words": "The open thread uses the model \"Opus 5\" with the effort \"Medium\" and has one turn. A person selects the effort \"High\" and sends a message. The new turn starts with the line \"Medium → High\" between two rules.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L26",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/V2LifecycleRow.tsx#L702"
     ],
     "proof": "scenario",
     "feature": "TL-7",
@@ -58,7 +59,7 @@
     ],
     "proof": "scenario",
     "feature": "TL-7",
-    "cites": ["PH-61", "AS-5701"]
+    "cites": ["PH-61", "AS-3905"]
   },
   {
     "id": "TL-7.6",
@@ -109,7 +110,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Time format\" is \"24-hour\", and the fallback model is \"GPT-5.2\" on Codex. The open thread uses the account \"Claude · Work\", and its last turn stopped at a usage limit that resets at 14:05. A person clicks \"Continue on GPT-5.2\" in the banner. The timeline shows the line \"Changed to GPT-5.2 on Codex. Claude · Work has no usage left until 14:05.\"",
+    "words": "\"Time format\" is \"24-hour\", and the fallback model is \"GPT-5.2\" on Codex. The open thread uses the account \"Claude · Work\", and its last turn stopped at a usage limit that resets at 14:05. A person clicks \"Continue on GPT-5.2 (Codex)\" in the banner. The timeline shows the line \"Changed to GPT-5.2 on Codex. Claude · Work has no usage left until 14:05.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-7",
@@ -120,33 +121,33 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The fallback model is \"GPT-5.2\" on Codex, and the last turn of the open thread stopped at a usage limit of the model \"Opus 5\" on Claude Code. A person clicks \"Continue on GPT-5.2\" in the banner. The new turn also shows the line \"Context handoff\" with \"Opus 5\" and \"GPT-5.2\".",
+    "words": "The fallback model is \"GPT-5.2\" on Codex, and the last turn of the open thread stopped at a usage limit of the model \"Opus 5\" on Claude Code. A person clicks \"Continue on GPT-5.2 (Codex)\" in the banner. The new turn also shows the line \"Context handoff\" with \"Opus 5\" and \"GPT-5.2\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-7",
-    "cites": ["PH-60", "PH-61", "HA-32"]
+    "cites": ["PH-60", "PH-61", "HA-32", "HA-25"]
   },
   {
     "id": "TL-7.12",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The fallback model is \"GPT-5.2\" on Codex. The open thread uses the account \"Cursor · Work\", and its last turn stopped at a usage limit with no reset time. A person clicks \"Continue on GPT-5.2\" in the banner. The timeline shows the line \"Changed to GPT-5.2 on Codex. Cursor · Work has no usage left.\"",
+    "words": "The fallback model is \"GPT-5.2\" on Codex. The open thread uses the account \"Cursor · Work\", and its last turn stopped at a usage limit with no reset time. A person clicks \"Continue on GPT-5.2 (Codex)\" in the banner. The timeline shows the line \"Changed to GPT-5.2 on Codex. Cursor · Work has no usage left.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-7",
-    "cites": ["HA-32", "AS-5707"]
+    "cites": ["HA-32", "AS-5707", "HA-25"]
   },
   {
     "id": "TL-7.13",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The last turn of the open thread stopped at a usage limit. A person clicks \"Continue on GPT-5.2\" in the banner and goes to a different app. The model of the thread changes, and Cogwork shows no system notification about the change of the model.",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the fallback model is \"GPT-5.2\" on Codex. The last turn of the open thread stopped at a usage limit. A person clicks \"Continue on GPT-5.2 (Codex)\" in the banner and closes the window, and the agent works. No system notification shows.",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-7",
-    "cites": ["HA-32"]
+    "cites": ["HA-32", "HA-25"]
   },
   {
     "id": "TL-7.14",
@@ -267,64 +268,14 @@
     "cites": ["AS-5705"]
   },
   {
-    "id": "TL-8.1",
+    "id": "TL-7.23",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent on Claude Code read the lines 10 to 20 of `src/app.ts`, and a person clicks the row of the call. The row opens and shows \"L10-20\" and the panel \"File contents\" with the text of the lines.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
-    ],
-    "proof": "scenario",
-    "feature": "TL-8",
-    "cites": ["LP-212", "HE-07"]
-  },
-  {
-    "id": "TL-8.2",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The row of a file read of the lines 10 to 20 of `src/app.ts` is open. Each line of the panel \"File contents\" has its line number, from 10 to 20, and the code has syntax colours.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
-    ],
-    "proof": "scenario",
-    "feature": "TL-8",
-    "cites": ["MA-609", "LP-212"]
-  },
-  {
-    "id": "TL-8.3",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The agent searched the text \"port\" and got three matches in `src/a.ts` and one match in `src/b.ts`. A person clicks the row of the call. The row opens and shows the three matches below `src/a.ts` and the one match below `src/b.ts`.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
-    ],
-    "proof": "scenario",
-    "feature": "TL-8",
-    "cites": ["LP-213"]
-  },
-  {
-    "id": "TL-8.4",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The row of a search with three matches in `src/a.ts` is open. The line of `src/a.ts` shows \"3 matches\".",
+    "words": "The Harness completed an automatic compaction from 182,000 tokens to 24,000 tokens during a turn, and the agent then called three tools and ended the turn. The work of the turn folds into the line \"Worked for {time}\". The line \"Context compacted 182K → 24K tokens\" stays in view.",
     "sources": [],
     "proof": "scenario",
-    "feature": "TL-8",
-    "cites": ["LP-213"]
-  },
-  {
-    "id": "TL-8.5",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The row of a search for the text \"port\" is open. Each \"port\" in the lines of the matches is highlighted.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TL-8",
-    "cites": ["LP-213"]
+    "feature": "TL-7",
+    "cites": ["LP-217", "LP-221"]
   }
 ]

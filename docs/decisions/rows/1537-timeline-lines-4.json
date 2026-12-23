@@ -1,122 +1,329 @@
 [
   {
-    "id": "TL-12.3",
+    "id": "TL-10.1",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The window is 2,000 px wide. A person selects \"Full\" in the row \"Chat width\" on the page \"Appearance\" and opens a thread. The messages and the composer can be wider than with \"Wide\".",
+    "words": "The agent calls the Tool `tell-person` with \"**Draft:** the port is 9334\", and the turn continues. Before the turn ends, the timeline shows \"Draft: the port is 9334\" as a reply, and \"Draft:\" is bold.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L29"
     ],
     "proof": "scenario",
-    "feature": "TL-12",
-    "cites": ["SP-AP-169", "SP-AP-32"]
+    "feature": "TL-10",
+    "cites": ["LP-238", "TO-11", "FS-R2"]
   },
   {
-    "id": "TL-12.4",
+    "id": "TL-10.2",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Time format\" is \"12-hour\". A person sent a message on 14 December 2026 at 17:02, and puts the pointer on the message on the same day. The time \"5:02 PM\" shows below the message.",
+    "words": "The agent called the Tool `tell-person` with \"The port is 9334\", and then ended its turn with the reply \"Done\". A person clicks the line \"Worked for {time}\". The timeline shows \"The port is 9334\" and \"Done\" as two reply rows, in that order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-10",
+    "cites": ["LP-238", "LP-217"]
+  },
+  {
+    "id": "TL-10.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows a message of `tell-person`, and a person puts the pointer on it. No \"Copy message\", no \"Fork from this response\", no \"Reply to this response\" and no time show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-10",
+    "cites": ["LP-238"]
+  },
+  {
+    "id": "TL-10.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent on Cursor calls the Tool `tell-person` with \"The port is 9334\". The timeline shows the text as a reply, and it shows no row of a Tool call for it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-10",
+    "cites": ["HE-09", "LP-238"]
+  },
+  {
+    "id": "TL-10.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Permission mode of a Claude Code thread is \"Supervised\". The agent calls the Tool `tell-person` with \"The port is 9334\". The timeline shows the text, and no approval request shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-10",
+    "cites": ["AM-04"]
+  },
+  {
+    "id": "TL-10.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Claude Code thread is in plan mode. The agent calls the Tool `tell-person` with \"The port is 9334\". The timeline shows the text as a reply, and no approval request shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-10",
+    "cites": ["AM-04", "EN-18", "MA-Q3"]
+  },
+  {
+    "id": "TL-10.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent called the Tool `tell-person` with \"The port is 9334\", and then ended its turn with the reply \"Done\". The timeline shows \"Done\" below the closed line \"Worked for {time}\", and it does not show \"The port is 9334\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-10",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "TL-10.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and a person has a different thread open. The agent of a chat thread calls the Tool `tell-person` with \"The port is 9334\" and continues to work. No toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-10",
+    "cites": ["AS-5203"]
+  },
+  {
+    "id": "TL-11.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn fails, and the Harness gives the message \"The model is overloaded\". The timeline shows an error row with \"The model is overloaded\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L30"
     ],
     "proof": "scenario",
-    "feature": "TL-12",
-    "cites": ["LP-231", "SP-GE-35"]
+    "feature": "TL-11",
+    "cites": ["SL-30", "MA-413"]
   },
   {
-    "id": "TL-12.5",
+    "id": "TL-11.2",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A message shows the time \"5:02 PM\". A person puts the pointer on the time. A tooltip shows \"5:02 PM, 14th December 2026\".",
+    "words": "The app starts again four times during one turn, each time less than 5 minutes after the time before, and the thread continued by itself after each of the first three. After the fourth start, the agent does not continue, and the timeline shows an error row with \"Cogwork continued this turn 3 times in a row and stopped.\" and the button \"Resume\".",
     "sources": [],
     "proof": "scenario",
-    "feature": "TL-12",
-    "cites": ["LP-231"]
+    "feature": "TL-11",
+    "cites": ["PO-06", "AS-5905"]
   },
   {
-    "id": "TL-12.6",
+    "id": "TL-11.3",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A message of 17:02 shows the time \"5:02 PM\". A person selects \"24-hour\" in the row \"Time format\" on the page \"General\" and opens the thread again. A person puts the pointer on the message, and its time is \"17:02\".",
+    "words": "The timeline ends with an error row that has \"Resume\". A person clicks \"Resume\". The agent continues the turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["PO-06", "SL-30"]
+  },
+  {
+    "id": "TL-11.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app started again three times during one turn, and the thread continued by itself after each start. The app starts again 6 minutes after the third continuation. The agent continues, and no error row shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["PO-06"]
+  },
+  {
+    "id": "TL-11.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last turn of the open thread failed with an error text of 40 lines. A glass alert at the top of the timeline shows the error with \"Show full error\" and the button \"Dismiss error\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L30"
     ],
     "proof": "scenario",
-    "feature": "TL-12",
-    "cites": ["SP-GE-35", "SP-GE-27"]
+    "feature": "TL-11",
+    "cites": ["LP-265"]
   },
   {
-    "id": "TL-12.7",
+    "id": "TL-11.6",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Time format\" is \"System default\", and the system uses the 12-hour clock. A person puts the pointer on a message of 17:02. The time \"5:02 PM\" shows below the message.",
+    "words": "The alert at the top of the timeline shows \"Show full error\". A person clicks it. The alert shows the full error text.",
     "sources": [],
     "proof": "scenario",
-    "feature": "TL-12",
-    "cites": ["SP-GE-27", "SP-GE-55"]
+    "feature": "TL-11",
+    "cites": ["LP-265"]
   },
   {
-    "id": "TL-12.8",
+    "id": "TL-11.7",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Settings file has the value \"military\" for `display.timestampFormat`. A person opens the page \"General\". The select of \"Time format\" shows \"System default\", and the row shows its reset button.",
+    "words": "The alert at the top of the timeline shows an error. A person clicks \"Dismiss error\". The alert goes.",
     "sources": [],
     "proof": "scenario",
-    "feature": "TL-12",
-    "cites": ["SP-GE-27"]
+    "feature": "TL-11",
+    "cites": ["LP-265"]
   },
   {
-    "id": "TL-12.9",
+    "id": "TL-11.8",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Word wrap\" is on. The agent writes a code block with a line of 300 characters. The line wraps in the block, and the block has the button \"Disable line wrap\".",
+    "words": "\"Time format\" is \"24-hour\". A turn on Claude Code stopped at a usage limit that resets at 14:05 of the same day. A person selects a model of Codex and sends a message, and the agent works. Above the new message, the timeline shows the row \"Usage limit reached. Retry after 14:05 (UTC).\"",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L30",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineWorkEntryRow.tsx#L492",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadExecution.ts#L605"
     ],
     "proof": "scenario",
-    "feature": "TL-12",
-    "cites": ["SP-AP-180", "SP-AP-152", "LP-245"]
+    "feature": "TL-11",
+    "cites": ["HA-19", "MA-312"]
   },
   {
-    "id": "TL-12.10",
+    "id": "TL-11.9",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person turns \"Word wrap\" off on the page \"Appearance\" and opens a thread with a code block that has a line of 300 characters. The line does not wrap, the block scrolls to the side, and the block has the button \"Wrap lines\".",
+    "words": "A turn on Cursor stopped at a usage limit with no reset time. A person selects a model of Codex and sends a message, and the agent works. Above the new message, the timeline shows the row \"Usage limit reached.\"",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineWorkEntryRow.tsx#L492",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadExecution.ts#L605"
     ],
     "proof": "scenario",
-    "feature": "TL-12",
-    "cites": ["SP-AP-180", "SP-AP-152", "LP-245"]
+    "feature": "TL-11",
+    "cites": ["HA-19", "HE-11"]
   },
   {
-    "id": "TL-12.11",
+    "id": "TL-11.10",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Word wrap\" is off, and a changed file has a line of 300 characters. A person opens the Diff tab. The line does not wrap in the diff.",
+    "words": "A turn on Codex stops at a usage limit. The banner \"Usage limit reached\" shows above the composer, and the window has no button \"Copy request for admin\".",
     "sources": [],
     "proof": "scenario",
-    "feature": "TL-12",
-    "cites": ["SP-AP-180", "SP-AP-152"]
+    "feature": "TL-11",
+    "cites": ["MA-623"]
   },
   {
-    "id": "TL-12.12",
+    "id": "TL-11.11",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Word wrap\" is off, and `src/app.ts` has a line of 300 characters. A person opens the file in the Files tab. The line does not wrap in the preview.",
+    "words": "Codex gives a short rate limit and tries the request again by itself, for the first time of five. The timeline shows the row \"Retrying provider (1/5)\", and it shows no error row and no usage limit row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/session-logic.ts#L354"
+    ],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["MA-414", "HA-19"]
+  },
+  {
+    "id": "TL-11.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account of the open thread on Claude Code is signed out when a turn starts, and Claude Code gives the message \"Not logged in · Please run /login\". The timeline shows an error row with \"Not logged in · Please run /login\".",
     "sources": [],
     "proof": "scenario",
-    "feature": "TL-12",
-    "cites": ["SP-AP-180", "SP-AP-152"]
+    "feature": "TL-11",
+    "cites": ["HT-1015"]
+  },
+  {
+    "id": "TL-11.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows an error row about the sign-in, and the account is signed in again. A person sends a message. The timeline shows the reply of the agent below the error row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["HT-1015"]
+  },
+  {
+    "id": "TL-11.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person starts the app again and sends a message in a thread on Claude Code. The answer of Claude Code to the resume of the conversation is an error that Cogwork does not know. The timeline shows an error row, and it does not show \"Recovered context\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["PH-03", "PH-62", "MA-106"]
+  },
+  {
+    "id": "TL-11.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, and a person clicks \"Stop generation\". The turn stops, and the timeline shows no error row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["MA-413"]
+  },
+  {
+    "id": "TL-11.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code fails with an internal text that starts with \"[ede_diagnostic]\". The timeline shows an error row, and the text \"[ede_diagnostic]\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["MA-413"]
+  },
+  {
+    "id": "TL-11.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn failed while a tool call was open. A person sends a new message, and the agent reads a file. The row of the file read is below the new message, and the error row is above it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["MA-437"]
+  },
+  {
+    "id": "TL-11.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, and its Harness process ends with the exit code 1. The timeline shows the line \"Run interrupted\" and its cause, and it shows no error row for the turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["AS-5703", "PO-41"]
+  },
+  {
+    "id": "TL-11.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the row \"Retrying provider (1/5)\". The Harness gets an answer to the request, and the turn continues. The row shows \"Provider recovered (1/5 retries)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/session-logic.ts#L354"
+    ],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["MA-414"]
+  },
+  {
+    "id": "TL-11.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code stops at a usage limit, and the Harness gives the text \"You've hit your session limit · resets 3pm\". While the banner \"Usage limit reached\" shows above the composer, the timeline shows this text, and it shows no row that starts with \"Usage limit reached\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadExecution.ts#L605"
+    ],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["AS-6807"]
   }
 ]
