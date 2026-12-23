@@ -1,0 +1,35 @@
+docs/decisions/areas/chat-terminal-drawer.json
+  s_c8d82926218d7d::t_8b2a132c26cd64 14-56
+docs/decisions/rows/1523-features-terminal-1.json
+  s_c8d82926218d7d::t_f461da196a509a 14-70,84-95,109-141,155-170,185-194,209-232,247
+docs/decisions/rows/chat-terminal-drawer-1.json
+  s_c8d82926218d7d::t_c32d44c22a91ae 1-417
+docs/decisions/rows/chat-terminal-drawer-2.json
+  s_c8d82926218d7d::t_a22d78909f44fb 1-421
+docs/decisions/rows/chat-terminal-drawer-3.json
+  s_c8d82926218d7d::t_533e6f220da34c 1-390
+docs/decisions/rows/chat-terminal-drawer-4.json
+  s_c8d82926218d7d::t_b45afda9f66b34 1-412
+docs/decisions/rows/chat-terminal-drawer-5.json
+  s_c8d82926218d7d::t_26d26cf0fb5002 1-91
+docs/decisions/rows/chat-terminal-drawer-assumptions-1.json
+  s_c8d82926218d7d::t_2a57dcede822ee 1-102
+docs/spec/chat/terminal-drawer.md
+  s_c8d82926218d7d::t_e5de243603bf99 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9a62002361c9afd9808440f74420599ad2d62556",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
