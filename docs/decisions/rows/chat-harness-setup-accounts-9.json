@@ -4,11 +4,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The default model of the machine is a model of \"Claude · Work\", and a person removes the account. The row \"Model\" on the page Threads of Settings shows that the account does not exist.",
+    "words": "The key \"threads.defaultModel\" of \"settings.jsonc\" has \"claude-work:opus\", a model of \"Claude · Work\", and a person removes the account. The row \"Model\" on the page Threads of Settings shows \"settings.jsonc \"claude-work:opus\" is not valid. Expected a model of this machine. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
-    "cites": ["SP-HA-254"]
+    "cites": ["SP-HA-254", "AS-3903"]
   },
   {
     "id": "PS-05.78",
@@ -30,7 +30,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
-    "cites": ["SP-HA-326"]
+    "cites": ["SP-HA-326", "SP-HA-101"]
   },
   {
     "id": "PS-05.80",
@@ -70,7 +70,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The folder of the first Claude account and the folder of \"Claude · Work\" each have a file \"notes.txt\", and a thread on \"Claude · Work\" starts a turn. No turn starts, and the row \"Claude · Work\" shows \"Unavailable\" and \"notes.txt is in the folder of this account and in the folder of the first account. Remove one of the two.\"",
+    "words": "The folder of the first Claude account and the folder of \"Claude · Work\" each have a file \"notes.txt\", and a thread on \"Claude · Work\" starts a turn. No turn starts, and the row \"Claude · Work\" of the list shows a red dot and \"Unavailable · notes.txt is in the folder of this account and in the folder of the first account. Remove one of the two.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
@@ -210,11 +210,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Codex\" has no colour, and a person clicks \"Add accent color for Codex\". A popover opens with the hue slider, a hex field with \"#3b82f6\" and the button \"Add color\".",
+    "words": "\"Codex\" has no colour, and a person clicks \"Add accent color for Codex\". A popover opens with the slider \"Accent color hue\" at 217, a hex field with \"#3b82f6\" and the button \"Add color\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-06",
-    "cites": ["SP-HA-79", "SP-HA-86", "SP-HA-84"]
+    "cites": ["SP-HA-79", "SP-HA-86", "SP-HA-84", "SP-HA-83"]
   },
   {
     "id": "PS-06.13",
@@ -287,11 +287,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Codex\" has a colour, and a person clicks \"Clear color\". The dot goes from the icon in the list, and the button is \"Add accent color for Codex\".",
+    "words": "\"Codex\" has a colour, and a person clicks \"Clear color\". The dot goes from the icon in the list, the popover stays open, and the colour button is \"Add accent color for Codex\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-06",
-    "cites": ["SP-HA-87", "SP-HA-79"]
+    "cites": ["SP-HA-87", "SP-HA-79", "SP-HA-81"]
   },
   {
     "id": "PS-06.20",

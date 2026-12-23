@@ -41,7 +41,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["SP-HA-31", "SP-HA-70"]
+    "cites": ["SP-HA-31", "SP-HA-70", "SP-HA-36"]
   },
   {
     "id": "PS-01.40",
@@ -74,40 +74,40 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["SP-HA-329", "SP-HA-29"]
+    "cites": ["SP-HA-329", "SP-HA-29", "SP-HA-240", "SP-HA-321"]
   },
   {
     "id": "PS-01.43",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Workflow that is on selects \"Claude · Work\", and the sign-in of the account ends in 7 days. The system gets one notification with the text \"The sign-in of Claude · Work expires on 22 Dec.\"",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A Workflow that is on selects \"Claude · Work\", and the sign-in of the account ends in 8 days, on 22 December. The clock moves 1 day forward. The system gets one notification with the text \"The sign-in of Claude · Work expires on 22 Dec.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["HA-14", "SP-HA-245", "AS-3518"]
+    "cites": ["HA-14", "SP-HA-245", "AS-3518", "NW-07", "AS-5204"]
   },
   {
     "id": "PS-01.44",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The system got the notification about the sign-in of \"Claude · Work\" 7 days before its end, and the clock moves 1 day forward. The system gets no second notification.",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The system got the notification about the sign-in of \"Claude · Work\" 7 days before its end, and the clock moves 1 day forward. The system gets no second notification.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["HA-14", "SP-HA-245", "AS-3518"]
+    "cites": ["HA-14", "SP-HA-245", "AS-3518", "AS-5204"]
   },
   {
     "id": "PS-01.45",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "No Workflow selects \"Claude · Work\", and the sign-in of the account ends in 7 days. The system gets no notification for the account.",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. No Workflow selects \"Claude · Work\", and the sign-in of the account ends in 8 days. The clock moves 1 day forward. The system gets no notification for the account.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["HA-14", "SP-HA-245"]
+    "cites": ["HA-14", "SP-HA-245", "NW-07", "AS-5204"]
   },
   {
     "id": "PS-01.46",
@@ -125,7 +125,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Claude\" has no usage left for one model family until Monday at 09:00, and usage for its other models. Its row in the list shows one line with the name of that model family and \"No usage left until Mon 09:00\", and no line for the other models.",
+    "words": "\"Claude\" has no usage left for the model family Opus until Monday at 09:00, and usage for its other models. Its row in the list shows the one usage line \"Opus: No usage left until Mon 09:00\", and no line for the other models.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
@@ -151,7 +151,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["SP-HA-32", "SP-HA-73"]
+    "cites": ["SP-HA-32", "SP-HA-73", "SP-HA-36"]
   },
   {
     "id": "PS-01.50",
@@ -169,7 +169,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selects \"Claude\", which has no usage left for one model family until Monday at 09:00, and usage for its other models. The row \"Usage\" shows one line for that model family with \"No usage left until Mon 09:00\", and the line \"Other models: Has usage\".",
+    "words": "A person selects \"Claude\", which has no usage left for the model family Opus until Monday at 09:00, and usage for its other models. The row \"Usage\" shows the line \"Opus: No usage left until Mon 09:00\" and the line \"Other models: Has usage\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
@@ -191,11 +191,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Claude\" is signed out with \"Usage access\" on, and a person selects the account. The row \"Usage\" shows \"Not known\".",
+    "words": "\"Claude\" is signed out with \"Usage access\" on, and a person selects the account. The row \"Usage\" shows \"Not known\", and the row in the list shows no usage line.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["SP-HA-75"]
+    "cites": ["SP-HA-75", "SP-HA-32"]
   },
   {
     "id": "PS-01.54",
@@ -279,7 +279,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Data folder is new, and a person starts the app. The Welcome page shows the title \"Set up your agents. Install, sign in, paste a code.\"",
+    "words": "The Data folder is new, and no Harness is ready. A person starts the app. The Welcome page shows the title \"Set up your agents. Install, sign in, paste a code.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/FirstRunGate.tsx#L168",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L410"

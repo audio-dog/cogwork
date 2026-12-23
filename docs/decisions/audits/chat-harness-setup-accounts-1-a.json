@@ -11,121 +11,201 @@
         "words": "PS-01.19 says \"Needs attention\" for a Cursor account with no paid plan. t3code reports this check with the status error (packages/provider-cursor/src/server/status.ts, planRequired), and providerStatus.ts then shows \"Unavailable\" with a red dot (SP-HA-220, CD-07). The message is correct.",
         "source": "MA-755",
         "verdict": "wrong",
-        "rows": ["PS-01.19"]
+        "rows": ["PS-01.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.19"]
+        }
       },
       {
         "words": "Two assumptions and their lines contradict for the notification of a sign-in that ends. PS-01.43 (AS-3518) gives \"The sign-in of Claude · Work expires on 22 Dec.\" NO-01.50 (AS-5211) gives the title \"{account} sign-in expires on {day} {month}\" and the text \"1 Workflow uses it.\". AS-3518 also gives the action \"Set up\" for not installed, and AS-5211 gives the button \"Open\". Keep one set.",
         "source": "HA-14",
         "verdict": "wrong",
-        "rows": ["PS-01.43", "NO-01.50", "AS-3518", "AS-5211"]
+        "rows": ["PS-01.43", "NO-01.50", "AS-3518", "AS-5211"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-3518 stays, because it has a lower number than AS-5211, and it gives one full text and the action \"Set up\". HA-15 also gives one full text. PS-01.43 has the words of AS-3518. The area notifications removed AS-5211."
+        }
       },
       {
         "words": "The main act of PS-01 (\"enables, disables\") has no row in the bears: the switch \"Enable {name}\", default on, that writes the machine value or the Project value. PS-05 has the lines.",
         "source": "SP-HA-35",
         "verdict": "not-covered",
-        "rows": ["SP-HA-35", "SP-HA-252", "PS-05.10", "PS-05.12"]
+        "rows": ["SP-HA-35", "SP-HA-252", "PS-05.10", "PS-05.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.61", "PS-01.62"]
+        }
       },
       {
         "words": "The reset button \"Reset {name} enablement to default\" of each row is not in the bears of PS-01. PS-05 has the lines.",
         "source": "SP-HA-37",
         "verdict": "not-covered",
-        "rows": ["SP-HA-37", "PS-05.13", "PS-05.16"]
+        "rows": ["SP-HA-37", "PS-05.13", "PS-05.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.63"]
+        }
       },
       {
         "words": "What an account that is off changes on the page (usage and expiry lines hide, sign-in buttons disabled, record fields usable) is not in the bears of PS-01.",
         "source": "SP-HA-36",
         "verdict": "not-covered",
-        "rows": ["SP-HA-36", "PS-05.24"]
+        "rows": ["SP-HA-36", "PS-05.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.21", "PS-01.39", "PS-01.49"]
+        }
       },
       {
         "words": "The read-only switch with the tooltip \"{path} does not parse. Repair the file to change this setting.\" is not in the bears of PS-01.",
         "source": "SP-HA-39",
         "verdict": "not-covered",
-        "rows": ["SP-HA-39", "PS-05.19"]
+        "rows": ["SP-HA-39", "PS-05.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.64"]
+        }
       },
       {
         "words": "The tooltip \"Refresh account status\" above the refresh button has no line. PS-01.29 uses the text only as the name of the button.",
         "source": "SP-HA-16",
         "verdict": "not-covered",
-        "rows": ["PS-01.29"]
+        "rows": ["PS-01.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.65"]
+        }
       },
       {
         "words": "The busy state of the refresh button while a check runs has no line, and AS-3508 does not name it or cite SP-HA-218.",
         "source": "SP-HA-218",
         "verdict": "not-covered",
-        "rows": ["SP-HA-218", "AS-3508"]
+        "rows": ["SP-HA-218", "AS-3508"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3508"]
+        }
       },
       {
         "words": "The screen reader text while a check runs, \"Refreshing accounts\" (AS-3507), has no line and is not in the list of AS-3508.",
         "source": "SP-HA-313",
         "verdict": "not-covered",
-        "rows": ["SP-HA-313", "AS-3507"]
+        "rows": ["SP-HA-313", "AS-3507"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3508"]
+        }
       },
       {
         "words": "The status region of a list row has aria-live=\"polite\". No line has it, and a picture does not show it.",
         "source": "SP-HA-25",
         "verdict": "not-covered",
-        "rows": ["SP-HA-25"]
+        "rows": ["SP-HA-25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.66"]
+        }
       },
       {
         "words": "The status line has at most two lines, and a long word can break. No line has a long message.",
         "source": "SP-HA-25",
         "verdict": "not-covered",
-        "rows": ["SP-HA-25"]
+        "rows": ["SP-HA-25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.67"]
+        }
       },
       {
         "words": "The list row shows no usage line when the account is signed out. PS-01.53 checks only the row \"Usage\" of the editor.",
         "source": "SP-HA-32",
         "verdict": "not-covered",
-        "rows": ["PS-01.53"]
+        "rows": ["PS-01.53"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.53"]
+        }
       },
       {
         "words": "The usage line of the list is after the expiry line. No line has an account with the two lines.",
         "source": "SP-HA-32",
         "verdict": "not-covered",
-        "rows": ["SP-HA-32"]
+        "rows": ["SP-HA-32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.68"]
+        }
       },
       {
         "words": "In the row \"Usage\" a line with no usage left has the normal text colour, and each other line is muted. No line has it.",
         "source": "SP-HA-73",
         "verdict": "not-covered",
-        "rows": ["SP-HA-73"]
+        "rows": ["SP-HA-73"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.69"]
+        }
       },
       {
         "words": "The form \"{models}: No usage left until {time}\" for more than one group is not quoted. PS-01.47 gives the name and the text as two parts with no \": \".",
         "source": "SP-HA-32",
         "verdict": "in-part",
-        "rows": ["PS-01.47"]
+        "rows": ["PS-01.47"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.47"]
+        }
       },
       {
         "words": "The form \"{models}: {state}\" is not quoted for the group with no usage left, for example \"Claude Opus 4.5: No usage left until Mon 09:00\".",
         "source": "SP-HA-74",
         "verdict": "in-part",
-        "rows": ["PS-01.51"]
+        "rows": ["PS-01.51"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.51"]
+        }
       },
       {
         "words": "The fixed detail of \"Needs attention\" for a check with no message (\"... is installed, but the server could not fully verify it.\", with Cogwork words for \"provider\" and \"server\") has no line and no assumption.",
         "source": "SP-HA-220",
         "verdict": "in-part",
-        "rows": ["PS-01.18", "AS-3508"]
+        "rows": ["PS-01.18", "AS-3508"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3508"]
+        }
       },
       {
         "words": "A signed-out account whose plan is known shows \"Signed out · {plan}\". No line has this case.",
         "source": "SP-HA-316",
         "verdict": "not-covered",
-        "rows": ["PS-01.14"]
+        "rows": ["PS-01.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.70"]
+        }
       },
       {
         "words": "A pasted Cursor key with no paid plan has no words. t3code has a second text for this case (\"... Upgrade the account that owns CURSOR_API_KEY or use a key from a paid account.\"). PS-01.19 and AS-3507 have only the browser sign-in.",
         "source": "MA-755",
         "verdict": "not-covered",
-        "rows": ["PS-01.19", "AS-3507"]
+        "rows": ["PS-01.19", "AS-3507"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-01.71", "AS-3507"]
+        }
       },
       {
         "words": "AS-3508 says that no Scenario can reach \"Unavailable\" with a red dot, but PS-05.83 shows it, and a binary path with a program that fails also reaches it. AS-3508 also gives \"No accounts configured.\" for an empty list, and HA-02 says that the first account of each Harness always exists.",
         "source": "AS-3508",
         "verdict": "wrong",
-        "rows": ["AS-3508", "PS-05.83", "PS-03.10", "HA-02"]
+        "rows": ["AS-3508", "PS-05.83", "PS-03.10", "HA-02"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3508"]
+        }
       }
     ]
   },
@@ -141,109 +221,181 @@
         "words": "PS-02.1 expects \"Set up your agents. Install, sign in, paste a code.\" from a new Data folder only. The default of the fake Harness is signed in (AS-2314), so the title is \"You're set. 3 agents ready.\". The line needs the start \"no Harness is ready\".",
         "source": "AS-2314",
         "verdict": "wrong",
-        "rows": ["PS-02.1"]
+        "rows": ["PS-02.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.1"]
+        }
       },
       {
         "words": "A first row (Claude, Codex, Cursor) with no setup step left and not ready (a failed check, no paid plan, a broken version, a custom binary path) shows the message of the check and the button \"Details\" or \"Update\", which opens the page Harnesses with the account (WelcomeAgentSetup.tsx SetupAgentRow, phase done). No line and no assumption has this row state.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["AS-3503", "PS-02.4"]
+        "rows": ["AS-3503", "PS-02.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.45", "PS-02.46", "PS-02.47", "PS-02.48"]
+        }
       },
       {
         "words": "A closed row whose check is not complete shows \"Checking…\" and no button. No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PS-02.4"]
+        "rows": ["PS-02.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3524"]
+        }
       },
       {
         "words": "A queued row that is not at its sign-in step shows \"Up next\" and no button, also after a click on \"Set up\" of a second row while one row is open. Only \"Installed · up next\" and \"Installing…\" have lines.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PS-02.29", "PS-02.28"]
+        "rows": ["PS-02.29", "PS-02.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.49", "PS-02.50", "AS-3502"]
+        }
       },
       {
         "words": "The install step has the texts \"Starting the official installer…\" and \"Installs with the official installer.\" and the button \"Install\" (WelcomeAgentSetup.tsx, case install). No line has them.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PS-02.10", "PS-02.14"]
+        "rows": ["PS-02.10", "PS-02.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3524"]
+        }
       },
       {
         "words": "The title of the sign-in step, \"Sign in to {agent}\", is in no line.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PS-02.16", "PS-02.21"]
+        "rows": ["PS-02.16", "PS-02.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.52", "PS-02.21"]
+        }
       },
       {
         "words": "The sign-in step before its address shows \"Getting the sign-in page ready…\", then \"Checking your sign-in…\", \"Sign-in stopped.\" or \"Could not sign in.\". No line has them.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PS-02.17", "PS-02.22"]
+        "rows": ["PS-02.17", "PS-02.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3524"]
+        }
       },
       {
         "words": "After a click on \"Open {host}\" in the step \"Enter it at {host}\", the text is \"Finish at {host}. This page updates when you are done.\" with \"Open again\". PS-02.27 has only the text before the click.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PS-02.27"]
+        "rows": ["PS-02.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.53"]
+        }
       },
       {
         "words": "A failed turn-on shows the toast \"Could not turn on {agent}\" with the cause. No line and no assumption has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PS-02.31"]
+        "rows": ["PS-02.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3524"]
+        }
       },
       {
         "words": "The first-run gate has the pages \"Could not read settings\" with \"Retry\" and \"Still connecting\" with \"Reload\" (FirstRunGate.tsx). No line, assumption or cut has them.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PS-02.1"]
+        "rows": ["PS-02.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3524"]
+        }
       },
       {
         "words": "A person who closes the app on the Welcome page, with no click on \"Start\" or \"Start without an agent\", sees the Welcome page again at the next start. No line has it, so a build that marks it done on first show passes.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PS-02.39"]
+        "rows": ["PS-02.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.55"]
+        }
       },
       {
         "words": "\"Set up all\" is disabled while each agent to set up is in the queue. No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["PS-02.8"]
+        "rows": ["PS-02.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.51"]
+        }
       },
       {
         "words": "\"Set up\" and \"Turn on\" on the Welcome page write the switch of the account (harnesses.accounts.<id>.enabled, machine level). SP-HA-35 and SP-HA-252 are not in the bears of PS-02.",
         "source": "SP-HA-35",
         "verdict": "not-covered",
-        "rows": ["SP-HA-35", "SP-HA-252", "PS-02.31"]
+        "rows": ["SP-HA-35", "SP-HA-252", "PS-02.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.31"]
+        }
       },
       {
         "words": "An added account that is off shows the button \"Turn on\", which turns it on. No line has it. PS-02.31 is a first row with \"Set up\".",
         "source": "AS-3503",
         "verdict": "not-covered",
-        "rows": ["AS-3503", "PS-02.33"]
+        "rows": ["AS-3503", "PS-02.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.57", "PS-02.58"]
+        }
       },
       {
         "words": "An added account that is ready shows \"Ready\" in its row below the three rows. No line has it.",
         "source": "AS-3503",
         "verdict": "not-covered",
-        "rows": ["AS-3503", "PS-02.33"]
+        "rows": ["AS-3503", "PS-02.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.56"]
+        }
       },
       {
         "words": "PS-02.11 says \"the install command of the vendor\" and does not quote it: \"curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh\" (packages/shared/src/vendorCliInstall.ts).",
         "source": "CD-04",
         "verdict": "in-part",
-        "rows": ["PS-02.11"]
+        "rows": ["PS-02.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.11"]
+        }
       },
       {
         "words": "PS-02.24 and PS-02.25 do not quote the method buttons. For Codex the other button is \"Device code\", and for Claude it is \"Single sign-on\". Claude has no line.",
         "source": "AS-3505",
         "verdict": "in-part",
-        "rows": ["PS-02.24", "PS-02.25"]
+        "rows": ["PS-02.24", "PS-02.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.24", "PS-02.25", "PS-02.54"]
+        }
       },
       {
         "words": "The sign-in step of Cursor has no field for an API key and no \"Other ways to sign in\" (one method). PS-02.32 states neither.",
         "source": "AS-3502",
         "verdict": "in-part",
-        "rows": ["PS-02.32", "AS-3505"]
+        "rows": ["PS-02.32", "AS-3505"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-02.32"]
+        }
       }
     ]
   }

@@ -184,25 +184,14 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
-    "cites": ["SP-HA-311"]
-  },
-  {
-    "id": "PS-05.55",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The field \"Auto-compact after\" of the step \"Config\" has \"5\", and a person clicks \"Add account\". The field shows \"Enter a valid value. It was not saved.\", the dialog stays open, and the list has no new account.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "PS-05",
-    "cites": ["SP-HA-267", "AS-3515"]
+    "cites": ["SP-HA-311", "SP-HA-287"]
   },
   {
     "id": "PS-05.56",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person adds a Codex account with the label \"Team\" and \"Add account\". The dialog closes, \"Codex · Team\" is on and selected, and \"Usage access\" in its editor is off.",
+    "words": "A person adds a Codex account with the label \"Team\" and \"Add account\". The dialog closes, \"Codex · Team\" is on and selected with no usage line in its row, and \"Usage access\" in its editor is off.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
@@ -213,7 +202,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person adds an account. A toast shows \"Account added\".",
+    "words": "A person adds a Claude account with the label \"Work\". A toast shows \"Account added\" and \"Claude · Work was added.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
@@ -228,7 +217,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
-    "cites": ["SP-HA-202", "SP-HA-205"]
+    "cites": ["SP-HA-202", "SP-HA-205", "SP-HA-287"]
   },
   {
     "id": "PS-05.59",
@@ -246,7 +235,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person typed the label \"Team\" for \"Codex\", goes back to the step \"Harness\", and clicks \"Sign in to Codex\". The list shows \"Codex · Team\".",
+    "words": "A person typed the label \"Team\" and the colour \"#d97706\" for \"Codex\", and \"/opt/codex/bin/codex\" in \"Binary path\". The person goes back to the step \"Harness\" and clicks \"Sign in to Codex\". The list shows \"Codex · Team\" with a dot in that colour, and \"Binary path\" of its editor has that path.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
@@ -301,7 +290,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Add account\" opens. The keyboard focus is in the dialog, and in the step \"Identity\" it is in the field \"Label\".",
+    "words": "A person opens the dialog \"Add account\". The keyboard focus is on the card \"Codex\" of the step \"Harness\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
@@ -400,7 +389,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread selects \"Claude · Work\", and a person removes the account. The thread shows the banner \"The account claude-work was removed\".",
+    "words": "A thread selects \"Claude · Work\", and a person removes the account. The thread shows the banner \"The account claude-work was removed\" with \"Pick a model to continue.\" and the button \"Pick a model\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
@@ -416,16 +405,5 @@
     "proof": "scenario",
     "feature": "PS-05",
     "cites": ["AS-3517"]
-  },
-  {
-    "id": "PS-05.76",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Workflow that is on names \"claude-work\", and a person removes the account. The Workflow shows a Diagnostic, and it starts no Run.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "PS-05",
-    "cites": ["HA-11", "SP-HA-254"]
   }
 ]

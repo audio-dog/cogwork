@@ -15,7 +15,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "Cogwork uses the Cursor SDK and not a CLI (SP-HA-286), so a Cursor account has nothing to install. No row gives the steps of Cursor on the Welcome page. The spec assumes that Cursor has one step: the person opens the sign-in page of Cursor. The page has no field for a Cursor API key: that field is on the page Harnesses. The other choice: \"Other ways to sign in\" of Cursor also has a field for the API key.",
+    "words": "Cogwork uses the Cursor SDK and not a CLI (SP-HA-286), so a Cursor account has nothing to install. No row gives the steps of Cursor on the Welcome page. The spec assumes that Cursor has one step: the person opens the sign-in page of Cursor. The page has no field for a Cursor API key: that field is on the page Harnesses. While a different row is open, the row \"Cursor\" shows \"Up next\", and not \"Installed · up next\". The other choice: \"Other ways to sign in\" of Cursor also has a field for the API key.",
     "reason": "The steps of t3code follow the sign-in that the Harness gives, and the browser sign-in of Cursor gives one address with no code (MA-212).",
     "sources": [],
     "proof": "scenario",
@@ -70,8 +70,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-HA-313 and SP-HA-266 ask for Cogwork words in texts of t3code that say \"provider\" or \"provider instance\". The spec assumes \"account\" in each one (SP-HA-271), and the name of the Harness where the text is about the program. The texts: \"Refreshing accounts\"; \"Account added\" with the description \"{name} was added.\"; \"Cursor needs a paid plan to run in Cogwork. Upgrade this account or sign in with a different one.\". The other choice: the texts say \"Harness account\".",
-    "reason": "HA-01 gives the word \"account\" for the UI. The rest of each text is of t3code (CD-08).",
+    "words": "SP-HA-313 and SP-HA-266 ask for Cogwork words in texts of t3code that say \"provider\" or \"provider instance\". The spec assumes \"account\" in each one (SP-HA-271), and the name of the Harness where the text is about the program. The texts: \"Refreshing accounts\"; \"Account added\" with the description \"{name} was added.\"; \"Cursor needs a paid plan to run in Cogwork. Upgrade this account or sign in with a different one.\" for a browser sign-in; \"Cursor needs a paid plan to run in Cogwork. Upgrade the account that owns this API key or use a key from a paid account.\" for a pasted key. The other choice: the texts say \"Harness account\".",
+    "reason": "HA-01 gives the word \"account\" for the UI. The rest of each text is of t3code (CD-08). The text for a pasted key names no variable, because the key is a field of the account (SP-HA-285).",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -81,22 +81,27 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "The page Harnesses has states that no Scenario can reach: a fault inside Cogwork, or a state between a click and its result. The spec assumes a test of the module for each. Before the first check: \"Checking account status\" with \"Waiting for the installation and sign-in state.\" and a yellow dot, and \"Checked unavailable\". \"Unavailable\" with \"The account failed its startup checks.\" and a red dot. \"Available\" for an account that is ready with a sign-in state that is not known. \"Starting sign-in…\", \"Checking your account…\" and \"Discovering sign-in methods…\" with a disabled \"Sign in\". \"This sign-in link is not a web address, so it was not opened.\", \"Could not open the sign-in page. Copy the link and open it in your browser.\" and \"Could not copy the sign-in link.\". \"Setup failed. Try again.\", \"Retry setup status\" and \"Sign-in failed. Try again.\", when the failure has no text. \"Automatic installation unavailable. Set a binary path.\" on a platform with no install script. \"Adding…\" on the button of the dialog, and the toasts \"Could not add the account\", \"Could not update the account\", \"Could not delete the account\" and \"Could not reset the account\", each with the error or \"The update failed.\". After a failed delete, the account stays in the list. \"No accounts configured.\" for an empty list. The other choice: no proof for these states.",
+    "words": "The page Harnesses has states that no Scenario can reach: a fault inside Cogwork, or a state between a click and its result. The spec assumes a test of the module for each. Before the first check: \"Checking account status\" with \"Waiting for the installation and sign-in state.\" and a yellow dot, and \"Checked unavailable\". When the check gives no message, \"Needs attention\" has the detail \"{Harness} is installed, but Cogwork could not fully verify it.\", and \"Unavailable\" has the detail \"The account failed its startup checks.\". While a check runs, the refresh button has a busy state and the text for a screen reader \"Refreshing accounts\". \"Available\" for an account that is ready with a sign-in state that is not known. \"Starting sign-in…\", \"Checking your account…\" and \"Discovering sign-in methods…\" with a disabled \"Sign in\". \"This sign-in link is not a web address, so it was not opened.\", \"Could not open the sign-in page. Copy the link and open it in your browser.\" and \"Could not copy the sign-in link.\". \"Setup failed. Try again.\", \"Retry setup status\" and \"Sign-in failed. Try again.\", when the failure has no text. \"Checking {Harness}.\" after the install script ends. \"Automatic installation unavailable. Set a binary path.\" on a platform with no install script. For an installation that misses files, the row \"Runtime\" has no button \"Reinstall {Harness}\", because the install script cannot reinstall. \"Sign in again\" is disabled for an account whose CLI is not installed. \"Adding…\" on the button of the dialog, and the toasts \"Could not add the account\", \"Could not update the account\", \"Could not delete the account\" and \"Could not reset the account\", each with the error or \"The update failed.\". After a failed delete, the account stays in the list. \"No accounts configured.\" for an empty list, which only a test of the module can make, because the first account of each Harness always exists (HA-02). The other choice: no proof for these states.",
     "reason": "The rows of the catalog ask for these states, and give the texts of t3code. The word \"account\" is that of AS-3507.",
     "sources": [],
     "proof": "module-test",
     "state": "open",
     "cites": [
       "SP-HA-53",
+      "SP-HA-218",
       "SP-HA-219",
       "SP-HA-220",
       "SP-HA-227",
+      "SP-HA-230",
       "SP-HA-232",
       "SP-HA-234",
       "SP-HA-235",
       "SP-HA-242",
       "SP-HA-251",
-      "SP-HA-266"
+      "SP-HA-266",
+      "SP-HA-307",
+      "SP-HA-313",
+      "SP-HA-317"
     ]
   },
   {
@@ -143,60 +148,5 @@
     "proof": "module-test",
     "state": "open",
     "cites": ["SP-HA-258"]
-  },
-  {
-    "id": "AS-3513",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "SP-HA-136 says that no error text shows for a name of a variable that is not valid, and SP-HA-259 says that such a name stops the save and shows why. The spec assumes the text \"Start with a letter or \"_\", then use only letters, digits and \"_\". The variable was not saved.\" below the name. For a name that a box above has, the text is \"This name is already used above.\". An empty value field of a plain variable keeps the saved value (SP-HA-138), and a person removes the variable to clear it. The other choice: only the mark of the field shows, and an empty text clears a plain value.",
-    "reason": "SP-HA-259 is in the list of what the build must also make. The second text is that of the MCP server dialog (SP-TO-85).",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
-    "id": "AS-3514",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "SP-HA-327 lets the build show an error or not save a variable whose name has a field of its own. The spec assumes that the box shows an error, and that Cogwork does not save the variable. The names and the texts: \"CODEX_HOME\" with \"Use the field \"CODEX_HOME path\" for this value.\", \"CLAUDE_CONFIG_DIR\" with \"Use the field \"CLAUDE_CONFIG_DIR path\" for this value.\", and \"CURSOR_API_KEY\" with \"Use the field \"Cursor API key\" for this value.\". The other choice: the variable disappears with no text.",
-    "reason": "A person who types a value and sees no effect cannot find the cause. The text names the place that works.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
-    "id": "AS-3515",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "SP-HA-311 lets \"Add account\" make the account without a value of \"Auto-compact after\" that is not valid. SP-HA-267 asks for a check for each field that has a rule. The spec assumes that \"Add account\" makes no account while the field has a value that is not valid, and that the error text shows. The other steps have no field with a rule, so they open with no check. The other choice: Cogwork makes the account and drops the value.",
-    "reason": "SP-HA-267 is in the list of what the build must also make. An account that has no value that the person typed is a silent loss.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
-    "id": "AS-3516",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "HA-07b and MA-110 stop the start of an account and show a problem of the account, with no words. The spec assumes that the row of the account shows \"Unavailable\" with a red dot and one of two details. An entry that is a file in the two folders: \"{entry} is in the folder of this account and in the folder of the first account. Remove one of the two.\". An entry of the sign-in that is a link: \"{entry} of this account is a link. Remove it, and sign in again.\". The thread that started the turn shows the same text as its error. The other choice: the text shows only in the thread.",
-    "reason": "SP-HA-220 has the state \"Unavailable\" for an account that fails its start, and a message has priority over the fixed detail (SP-HA-316).",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
-    "id": "AS-3517",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "HA-11 shows a banner in a thread that selects a deleted account, with no words, and t3code has no such banner. The spec assumes the title \"The account {id} was removed\", the text \"Pick a model to continue.\" and the button \"Pick a model\", which opens the model picker of the composer. The banner has no dismiss button, and the send button is disabled until the person picks a model. No row says what a delete does to a turn that works: the turn stops, as with \"Sign out\" (SP-HA-63). The other choice: the turn continues to its end, and the banner shows after it.",
-    "reason": "The record is gone, so only the id of the thread's Model selection is left. A delete removes the folder and the sign-in that the turn uses.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
   }
 ]

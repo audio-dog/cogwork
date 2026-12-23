@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "harness-setup-accounts",
+    "spec": "chat",
+    "about": "the Harnesses page, the Welcome page, install and sign-in, and accounts of a Harness",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3501,
+      "to": 3599
+    },
+    "reads": [],
+    "notHere": [
+      {
+        "row": "FS-A4",
+        "reason": "Not PS-02: the import in the section \"Projects\" of the Welcome page, which PJ-12 builds."
+      },
+      {
+        "row": "SP-PR-205",
+        "reason": "Not PS-02: the import in the section \"Projects\" of the Welcome page, which PJ-12 builds."
+      },
+      {
+        "row": "SP-Q234",
+        "reason": "Not PS-02: the import in the section \"Projects\" of the Welcome page, which PJ-12 builds."
+      },
+      {
+        "row": "SP-HA-230",
+        "reason": "Not PS-02: the row \"Runtime\" or \"Account\" of the editor, in PS-03. AS-3524 has the states of the Welcome page."
+      },
+      {
+        "row": "SP-HA-231",
+        "reason": "Not PS-02: the row \"Runtime\" or \"Account\" of the editor, in PS-03. AS-3524 has the states of the Welcome page."
+      },
+      {
+        "row": "SP-HA-233",
+        "reason": "Not PS-02: the row \"Runtime\" or \"Account\" of the editor, in PS-03. AS-3524 has the states of the Welcome page."
+      },
+      {
+        "row": "SP-HA-234",
+        "reason": "Not PS-02: the row \"Runtime\" or \"Account\" of the editor, in PS-03. AS-3524 has the states of the Welcome page."
+      },
+      {
+        "row": "SP-HA-235",
+        "reason": "Not PS-02: the row \"Runtime\" or \"Account\" of the editor, in PS-03. AS-3524 has the states of the Welcome page."
+      },
+      { "row": "SP-AB-31", "reason": "Not PS-02: the page About as a whole. ST-29 lists it." },
+      { "row": "RD-2106", "reason": "Not PS-02: the page About as a whole. ST-29 lists it." },
+      {
+        "row": "SP-HA-241",
+        "reason": "Not PS-01: the end date comes at the sign-in, and PS-03.22 has the line. PS-01 has MA-243."
+      },
+      { "row": "SP-HA-326", "reason": "Not PS-03: an account that an agent adds. PS-05.79 has its sign-in." },
+      { "row": "SP-HA-253", "reason": "Not PS-06: the delete of an account, which is in PS-05." },
+      { "row": "SP-HA-258", "reason": "Not PS-06: the id of an account. PS-05.61 shows it in the editor." },
+      {
+        "row": "SP-HA-215",
+        "reason": "Not PS-05: the two rows of the section \"Advanced\", which PS-07 and PS-10a build."
+      },
+      { "row": "AS-3901", "reason": "Not PS-05: the rail of the model picker, which MO-01 builds." },
+      {
+        "row": "AS-7013",
+        "reason": "Not PS-05: the Diagnostic of a Workflow. AU-05 lists it and has the lines."
+      },
+      {
+        "row": "AS-5211",
+        "reason": "Not PS-01 and not PS-04: AS-3518 decides the texts of these notifications, and it has the lower number."
+      },
+      {
+        "row": "MA-805",
+        "reason": "Not PS-03: the sign-in of a live run of the Scenarios. The spec of verification-proof has it in a `rows` part."
+      }
+    ],
+    "toOthers": [
+      { "row": "SP-Q302", "feature": "PJ-04" },
+      { "row": "SP-Q303", "feature": "SC-01a" },
+      { "row": "SP-Q304", "feature": "IS-04" },
+      { "row": "SP-Q306", "feature": "MO-11a" },
+      { "row": "SP-Q102", "feature": "AU-16" },
+      { "row": "SP-Q205", "feature": "MO-06" },
+      { "row": "SP-Q206", "feature": "MO-06" },
+      { "row": "SP-Q208", "feature": "GI-01" },
+      { "row": "SP-Q203", "feature": "PJ-17" },
+      { "row": "SP-Q203", "feature": "TC-14" },
+      { "row": "SP-Q321", "feature": "MS-02" },
+      { "row": "SP-Q322", "feature": "MS-02" },
+      { "row": "SP-Q323", "feature": "MS-02" },
+      { "row": "SP-Q325", "feature": "MS-07" },
+      { "row": "SP-Q326", "feature": "MS-07" },
+      { "row": "SP-Q327", "feature": "MS-07" },
+      { "row": "SP-Q329", "feature": "MS-07" },
+      { "row": "SP-Q204", "feature": "MO-01" },
+      { "row": "SP-Q207", "feature": "MO-03" },
+      { "row": "SP-HA-35", "feature": "PJ-11" },
+      { "row": "SP-HA-37", "feature": "PJ-11" },
+      { "row": "SP-HA-38", "feature": "PJ-11" },
+      { "row": "SP-HA-39", "feature": "PJ-11" },
+      { "row": "SP-HA-252", "feature": "PJ-11" },
+      { "row": "SP-HA-275", "feature": "PJ-11" },
+      { "row": "SP-HA-276", "feature": "PJ-11" },
+      { "row": "SP-HA-324", "feature": "PJ-11" },
+      { "row": "SP-HA-324", "feature": "MO-01" },
+      { "row": "SP-HA-245", "feature": "MO-01" },
+      { "row": "SP-HA-245", "feature": "NO-01" },
+      { "row": "SP-HA-246", "feature": "MO-01" },
+      { "row": "SP-HA-246", "feature": "AU-06" },
+      { "row": "SP-HA-246", "feature": "NO-01" },
+      { "row": "HA-14", "feature": "NO-01" },
+      { "row": "HA-15", "feature": "NO-01" },
+      { "row": "HA-15", "feature": "AU-06" },
+      { "row": "NW-07", "feature": "NO-01" },
+      { "row": "NW-07", "feature": "AU-06" },
+      { "row": "SP-HA-328", "feature": "AU-06" },
+      { "row": "HA-12", "feature": "AU-14" },
+      { "row": "HA-11", "feature": "AU-05" },
+      { "row": "SP-HA-254", "feature": "AU-05" },
+      { "row": "SP-HA-254", "feature": "PJ-17" },
+      { "row": "SP-HA-183", "feature": "PS-13" },
+      { "row": "SP-HA-32", "feature": "US-04" },
+      { "row": "SP-HA-73", "feature": "US-04" },
+      { "row": "SP-HA-74", "feature": "US-04" },
+      { "row": "SP-HA-76", "feature": "US-04" },
+      { "row": "SP-HA-247", "feature": "US-04" },
+      { "row": "SP-HA-248", "feature": "US-04" },
+      { "row": "SP-HA-249", "feature": "US-04" },
+      { "row": "SP-HA-290", "feature": "US-04" },
+      { "row": "SP-HA-259", "feature": "SE-04" },
+      { "row": "SP-HA-327", "feature": "SE-04" },
+      { "row": "SP-HA-240", "feature": "SE-04" },
+      { "row": "SP-HA-5", "feature": "ST-01" },
+      { "row": "SP-HA-3", "feature": "PJ-10" },
+      { "row": "SP-HA-322", "feature": "ST-32" },
+      { "row": "SP-HA-323", "feature": "ST-32" },
+      { "row": "AS-2331", "feature": "PS-07" },
+      { "row": "AS-2331", "feature": "ST-14a" }
+    ]
+  }
+]

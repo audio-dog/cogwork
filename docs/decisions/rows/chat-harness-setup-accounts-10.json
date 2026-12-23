@@ -30,14 +30,14 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-06",
-    "cites": ["SP-HA-121"]
+    "cites": ["SP-HA-121", "SP-HA-123"]
   },
   {
     "id": "PS-06.32",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person types a folder of a different sign-in into \"CLAUDE_CONFIG_DIR path\" of \"Claude · Work\" and leaves the field. The row in the list shows the state of the sign-in in that folder.",
+    "words": "\"Claude · Work\" is signed in, and a person types \"/tmp/empty-claude\", a folder with no sign-in, into its \"CLAUDE_CONFIG_DIR path\" and leaves the field. The row \"Claude · Work\" in the list shows \"Signed out\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-06",
@@ -52,7 +52,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-06",
-    "cites": ["SP-Q404"]
+    "cites": ["SP-Q404", "SP-HA-125"]
   },
   {
     "id": "PS-06.34",
@@ -63,7 +63,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-06",
-    "cites": ["SP-Q404"]
+    "cites": ["SP-Q404", "SP-HA-125"]
   },
   {
     "id": "PS-06.35",
@@ -81,18 +81,18 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicks \"Add variable\". An empty box shows with the placeholder \"VARIABLE_NAME\", and its value is sensitive.",
+    "words": "A person clicks \"Add variable\" in the editor of \"Codex\", which has no variable. An empty box shows with the fields \"Environment variable name 1\", with the placeholder \"VARIABLE_NAME\", and \"Environment variable value 1\", an empty password field with the placeholder \"value\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-06",
-    "cites": ["SP-HA-134"]
+    "cites": ["SP-HA-134", "SP-HA-136", "SP-HA-139", "SP-D12"]
   },
   {
     "id": "PS-06.37",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person types \"1BAD\" into the name of a variable and leaves the field. The field shows the text \"Start with a letter or \"_\", then use only letters, digits and \"_\". The variable was not saved.\", and the next process of the Harness gets no variable \"1BAD\".",
+    "words": "A person types \"1BAD\" into the name of a variable and leaves the field. The field has the attribute \"aria-invalid\" and shows the text \"Start with a letter or \"_\", then use only letters, digits and \"_\". The variable was not saved.\", and the next process of the Harness gets no variable \"1BAD\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-06",
@@ -169,10 +169,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Codex\" is installed and signed in, and a person adds the variable \"OPENAI_BASE_URL\" and leaves the value field. The refresh button of the section \"Accounts\" shows \"Checked just now\".",
+    "words": "\"Codex\" is signed in, and the refresh button of the section \"Accounts\" shows \"Checked 2m ago\". A person adds the variable \"OPENAI_BASE_URL\" to \"Codex\" and leaves its value field. The refresh button shows \"Checked just now\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-06",
-    "cites": ["SP-HA-325"]
+    "cites": ["SP-HA-325", "SP-HA-15"]
   }
 ]

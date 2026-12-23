@@ -1,5 +1,49 @@
 [
   {
+    "id": "AS-3513",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-136 says that no error text shows for a name of a variable that is not valid, and SP-HA-259 says that such a name stops the save and shows why. The spec assumes the text \"Start with a letter or \"_\", then use only letters, digits and \"_\". The variable was not saved.\" below the name. For a name that a box above has, the text is \"This name is already used above.\". An empty value field of a plain variable keeps the saved value (SP-HA-138), and a person removes the variable to clear it. The other choice: only the mark of the field shows, and an empty text clears a plain value.",
+    "reason": "SP-HA-259 is in the list of what the build must also make. The second text is that of the MCP server dialog (SP-TO-85).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3514",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-327 lets the build show an error or not save a variable whose name has a field of its own. The spec assumes that the box shows an error, and that Cogwork does not save the variable. The names and the texts: \"CODEX_HOME\" with \"Use the field \"CODEX_HOME path\" for this value.\", \"CLAUDE_CONFIG_DIR\" with \"Use the field \"CLAUDE_CONFIG_DIR path\" for this value.\", and \"CURSOR_API_KEY\" with \"Use the field \"Cursor API key\" for this value.\". The other choice: the variable disappears with no text.",
+    "reason": "A person who types a value and sees no effect cannot find the cause. The text names the place that works.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3516",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-07b and MA-110 stop the start of an account and show a problem of the account, with no words. The spec assumes that the row of the account shows \"Unavailable\" with a red dot and one of two details. An entry that is a file in the two folders: \"{entry} is in the folder of this account and in the folder of the first account. Remove one of the two.\". An entry of the sign-in that is a link: \"{entry} of this account is a link. Remove it, and sign in again.\". The thread that started the turn shows the same text as its error. The other choice: the text shows only in the thread.",
+    "reason": "SP-HA-220 has the state \"Unavailable\" for an account that fails its start, and a message has priority over the fixed detail (SP-HA-316).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3517",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-11 shows a banner in a thread that selects a deleted account, with no words, and t3code has no such banner. The spec assumes the title \"The account {id} was removed\", the text \"Pick a model to continue.\" and the button \"Pick a model\", which opens the model picker of the composer. The banner has no dismiss button, and the send button is disabled until the person picks a model. No row says what a delete does to a turn that works: the turn stops, as with \"Sign out\" (SP-HA-63). The other choice: the turn continues to its end, and the banner shows after it.",
+    "reason": "The record is gone, so only the id of the thread's Model selection is left. A delete removes the folder and the sign-in that the turn uses.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
     "id": "AS-3518",
     "ticket": 1537,
     "kind": "assumption",
@@ -50,6 +94,39 @@
     "system": "chat",
     "words": "SP-HA-230 shows the count of the megabytes of an install with a progress bar. The install scripts of Claude Code and Codex give no count, and Cogwork installs no other program. The spec assumes that the row \"Runtime\" shows \"Running the {Harness} installer.\" while the script works, \"Checking {Harness}.\" after it, and no progress bar. The other choice: the row shows \"Downloading 0 MB.\".",
     "reason": "t3code sends this text with the install of these two programs, but its row shows the count (read in source, `VendorCliInstallation.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3523",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-267 asks for a check before a later step of the dialog \"Add account\" opens, for each field that has a rule. SP-HA-185 opens each step with no check. \"Auto-compact after\" is the only field with a rule. It is in the last step, and SP-HA-311 makes the account without a value that is not valid. The dialog has no field for the id (SP-HA-204), and an empty label gives the default label (SP-HA-194). The spec assumes that no step of the dialog stops the person. The other choice: an empty label stops the person at the step \"Identity\".",
+    "reason": "SP-HA-311 is the exact row for the one field that has a rule. In t3code the check is about the id that a person types (`resolveWizardNavigation`), and Cogwork has no such field.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3524",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The Welcome page has no UI prototype (CD-04), and its t3code UI has states that no Scenario can reach: each one lasts for an instant, or needs a fault inside Cogwork. The spec assumes a test of the module for each. A closed row before the first check: \"Checking…\" and no button. The install step: \"Starting the official installer…\"; \"Installs with the official installer.\" with the button \"Install\"; \"Could not install.\" when the failure has no text. The step \"Sign in to {agent}\": \"Getting the sign-in page ready…\", \"Checking your sign-in…\", \"Sign-in stopped.\" with \"Start again\", and \"Could not sign in.\" when the failure has no text. \"Could not open the sign-in page. Copy the link and open it in your browser.\" with the button \"Copy link\". The toast \"Could not turn on {agent}\" with the error. Before the page: \"Could not read settings\" with \"Your saved settings could not be loaded.\" and \"Retry\", and \"Still connecting\" with \"Cogwork could not get its Projects and threads.\" and \"Reload\". The other choice: no proof for these states.",
+    "reason": "The words are those of t3code (`WelcomeAgentSetup.tsx`, `WelcomePage.tsx`, `FirstRunGate.tsx`, CD-08). The text of \"Still connecting\" in t3code says \"this workspace\", which is not a term of Cogwork.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3525",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-324 says that a thread whose account is off shows the state of SP-MP-32, and AS-3902 gives that state only for the model picker. t3code selects a different account for the next message and shows nothing. The spec assumes a banner in the thread, in the form of AS-3517: the title \"{account} is turned off\", the text \"Pick a model to continue.\" and the button \"Pick a model\", which opens the model picker of the composer. The banner has no dismiss button, and the send button is disabled. The banner goes when the person picks a model of a different account, or turns the account on. The other choice: Cogwork selects a different account by itself, as t3code does.",
+    "reason": "SP-HA-324 asks for a state that a person sees, and a change of the account with no text can use the wrong sign-in. The words \"is turned off\" are those of SP-TH-91.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
