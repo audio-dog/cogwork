@@ -1,0 +1,298 @@
+[
+  {
+    "id": "NO-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on. A person clicks the button \"Reset In-app notifications to default\". The switch is off, and the row has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-50"]
+  },
+  {
+    "id": "NO-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on. A person clicks its switch, and the switch is off. The row still shows the button \"Reset In-app notifications to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-45", "SP-GE-51"]
+  },
+  {
+    "id": "NO-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Off\", \"In-app notifications\" is on, and the window has the focus. The main view shows a different thread. The agent finishes its turn in the thread \"Fix the login\". A toast shows with the title \"Thread completed\", the text \"Fix the login\" and the button \"Open thread\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L20",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L245"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-35", "SP-GE-57", "SP-FR-215", "SL-24", "AS-5204"]
+  },
+  {
+    "id": "NO-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The page \"General\" of Settings is open. The agent finishes its turn in the thread \"Fix the login\". A toast shows with the title \"Thread completed\" and the text \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-57"]
+  },
+  {
+    "id": "NO-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The agent of the thread \"Fix the login\", which is not open, asks for an approval. A toast shows with the title \"Approval needed\" and the text \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L198"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "NO-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The agent of the thread \"Fix the login\", which is not open, asks a question. A toast shows with the title \"Input needed\" and the text \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L205"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "NO-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The turn of the thread \"Fix the login\", which is not open, fails. A toast shows with the title \"Thread failed\" and the text \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L202"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "NO-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The turn of the thread \"Fix the login\", which is not open, stops at a usage limit. A toast shows with the title \"Usage limit reached\" and the text \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L200"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": []
+  },
+  {
+    "id": "NO-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is off, and the window has the focus. The agent finishes its turn in a thread that is not open. No toast shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "NO-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The agent finishes its turn in the thread that is open in the main view. No toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-57"]
+  },
+  {
+    "id": "NO-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on. The window of Cogwork is open, and a different app has the focus. The agent finishes its turn in a thread that is not open. No toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-57"]
+  },
+  {
+    "id": "NO-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A toast shows for the thread \"Fix the login\", and a different thread is open. A person clicks \"Open thread\" in the toast. The main view shows the thread \"Fix the login\", and the toast is gone.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L246"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": []
+  },
+  {
+    "id": "NO-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A toast shows for the thread \"Fix the login\", and a different thread is open. A person clicks the button \"Dismiss notification\" of the toast. The toast is gone, and the main view shows the same thread as before.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ui/toast.tsx#L698"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": []
+  },
+  {
+    "id": "NO-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A toast shows for the thread \"Fix the login\". A person clicks the card of \"Fix the login\" in the sidebar. The toast is gone.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L142"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": []
+  },
+  {
+    "id": "NO-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A toast shows for a thread, the pointer is not on the toast, and the window has the focus. The clock moves 6 seconds forward. The toast is gone.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L158"
+    ],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": []
+  },
+  {
+    "id": "NO-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The turn of a thread that is not open ends while a Subagent of the thread continues to work. No toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SL-24", "HI-04", "HI-61"]
+  },
+  {
+    "id": "NO-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The Projects menu of the sidebar shows only the Project \"docs\". The agent of a thread of the Project \"cogwork\" asks for an approval. A toast shows with the title \"Approval needed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["AS-5206"]
+  },
+  {
+    "id": "NO-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The thread \"Triage issue 12\" of an active Run is not open, and it asks for an approval. A toast shows with the title \"Approval needed\" and the text \"Triage issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SL-37", "WM-51", "AS-5201"]
+  },
+  {
+    "id": "NO-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The thread of an active Run is not open. The Run ends as done. No toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SL-37", "WM-51"]
+  },
+  {
+    "id": "NO-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The thread of an active Run is not open. A person stops the Run with a command of the CLI, and the Run ends as cancelled. No toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["AS-5205"]
+  },
+  {
+    "id": "NO-04.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The thread \"Triage issue 12\" of a Run is not open. Its agent calls the Tool `tell-person` with \"The build is green.\". A toast shows with the title \"Triage issue 12\" and the text \"The build is green.\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["TO-A6", "WM-51", "AS-5203"]
+  },
+  {
+    "id": "NO-04.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The Workflow \"Triage\" has the Work item \"cogwork #12\" with no thread, and the item goes to \"Needs you\". A toast shows with the title \"Cogwork needs you\", the text \"Triage · cogwork #12: {reason}\" with the reason that \"Needs you\" shows for the item, and the button \"Open\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["WM-51", "AS-5202"]
+  },
+  {
+    "id": "NO-04.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. Cogwork changes a thread that is not open to the fallback model, because its account has no usage left. No toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["HA-32"]
+  },
+  {
+    "id": "NO-04.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"In-app notifications\" is on, and the window has the focus. Three Workflows that are on select the account \"Claude · Work\". The account is signed out. A toast shows with the title \"Claude · Work is signed out\", the text \"3 Workflows wait for it.\" and the button \"Sign in\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["HA-15", "NW-07", "AS-5204", "AS-5211"]
+  },
+  {
+    "id": "NO-04.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A toast shows that the account \"Claude · Work\" is signed out. A person clicks \"Sign in\" in the toast. The window shows the page \"Harnesses\" of Settings with the account \"Claude · Work\" selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-HA-246", "AS-5211"]
+  }
+]

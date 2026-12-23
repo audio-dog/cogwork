@@ -1,0 +1,371 @@
+[
+  {
+    "id": "NO-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new. A person opens the page \"General\" of Settings. The section \"Notifications\" has the row \"Thread notifications\" with the text \"System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Cogwork is open.\", and its select shows \"Off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-14", "SP-GE-15", "SP-GE-49"]
+  },
+  {
+    "id": "NO-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the select of the row \"Thread notifications\" on the page \"General\" of Settings. The menu shows \"Off\", \"Notifications only\", \"Sound only\" and \"Notifications with sound\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-15"]
+  },
+  {
+    "id": "NO-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The system permits notifications. A person chooses \"Notifications only\" in the row \"Thread notifications\". The select shows \"Notifications only\", and `settings.jsonc` in the Data folder has `notifications.threads` with the value `notifications`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-15"]
+  },
+  {
+    "id": "NO-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses \"Sound only\" in the row \"Thread notifications\". `settings.jsonc` in the Data folder has `notifications.threads` with the value `sound`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-15"]
+  },
+  {
+    "id": "NO-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The system permits notifications. A person chooses \"Notifications with sound\" in the row \"Thread notifications\". `settings.jsonc` in the Data folder has `notifications.threads` with the value `notifications-and-sound`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-15"]
+  },
+  {
+    "id": "NO-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"sound alert\" in the search field of Settings. The results show \"Thread notifications\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-15"]
+  },
+  {
+    "id": "NO-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No setting of the page \"General\" was changed. A person chooses \"Sound only\" in the row \"Thread notifications\". The button \"Reset Thread notifications to default\" shows after the title of the row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-50", "SP-GE-51"]
+  },
+  {
+    "id": "NO-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Sound only\". A person clicks the button \"Reset Thread notifications to default\". The select shows \"Off\", and the row has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-50"]
+  },
+  {
+    "id": "NO-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Sound only\". A person chooses \"Off\" in its select. The row still shows the button \"Reset Thread notifications to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-45", "SP-GE-51"]
+  },
+  {
+    "id": "NO-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent finishes its turn in the thread \"Fix the login\". A system notification shows with the title \"Thread completed\" and the text \"Fix the login\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L42",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L196"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-35", "SP-GE-60", "SL-24", "AS-5209"]
+  },
+  {
+    "id": "NO-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\". The window of Cogwork is open, and a different app has the focus. The agent finishes its turn in the thread \"Fix the login\", which is open in the window. A system notification shows with the title \"Thread completed\" and the text \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L261"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "NO-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of the thread \"Fix the login\" asks for an approval. A system notification shows with the title \"Approval needed\" and the text \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L198"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "NO-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of the thread \"Fix the login\" asks a question. A system notification shows with the title \"Input needed\" and the text \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L205"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "NO-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The turn of the thread \"Fix the login\" fails. A system notification shows with the title \"Thread failed\" and the text \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L202"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "NO-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The turn of the chat thread \"Fix the login\" stops at a usage limit. A system notification shows with the title \"Usage limit reached\" and the text \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L200"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": []
+  },
+  {
+    "id": "NO-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is closed, and a system notification shows for the thread \"Fix the login\". A person clicks the notification. The window shows, and its main view has the thread \"Fix the login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L279"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["AS-5209"]
+  },
+  {
+    "id": "NO-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Off\", and the window is closed. The agent finishes its turn in a thread. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-35", "AS-5204"]
+  },
+  {
+    "id": "NO-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Sound only\", and the window is closed. The agent finishes its turn in a thread. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "NO-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications with sound\", and the window is closed. The agent finishes its turn in the thread \"Fix the login\". A system notification shows with the title \"Thread completed\" and the text \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "NO-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and \"In-app notifications\" is off. The window has the focus, and it shows a different thread. The agent finishes its turn in the thread \"Fix the login\". No system notification shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L261"
+    ],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": []
+  },
+  {
+    "id": "NO-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The turn of a thread ends while a Subagent of the thread continues to work. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SL-24", "HI-04", "HI-61"]
+  },
+  {
+    "id": "NO-01.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The turn of the thread \"Fix the login\" ended, and its Subagent works. The Subagent ends, and then the agent ends its last turn. A system notification shows with the title \"Thread completed\" and the text \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SL-24", "HI-04", "HI-61"]
+  },
+  {
+    "id": "NO-01.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent ends its turn in the thread \"Fix the login\" while a command that it did not mark continues to run. A system notification shows with the title \"Thread completed\" and the text \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HI-61"]
+  },
+  {
+    "id": "NO-01.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of the thread \"Fix the login\" marks a background command as \"this needs the person\" and ends its turn. A system notification shows with the title \"Input needed\" and the text \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HI-62", "SL-24"]
+  },
+  {
+    "id": "NO-01.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The turn of the thread \"Fix the login\" ended, and a Subagent of the thread asks for an approval. A system notification shows with the title \"Approval needed\" and the text \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["PO-05", "HI-40"]
+  },
+  {
+    "id": "NO-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent started a second thread with the Tool `thread-start`, and that second thread asks a question. No system notification shows for the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["AM-13"]
+  },
+  {
+    "id": "NO-01.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\". The Projects menu of the sidebar shows only the Project \"docs\", and the window is closed. The agent of a thread of the Project \"cogwork\" asks for an approval. A system notification shows with the title \"Approval needed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["AS-5206"]
+  },
+  {
+    "id": "NO-01.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the last turn of a thread failed. A person quits the app and starts it again on the same Data folder. No system notification shows for that thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["AS-5209"]
+  },
+  {
+    "id": "NO-01.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The thread \"Triage issue 12\" of an active Run asks for an approval. A system notification shows with the title \"Approval needed\" and the text \"Triage issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-12", "SL-37", "WM-51", "AM-10", "AS-5201"]
+  },
+  {
+    "id": "NO-01.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The thread \"Triage issue 12\" of an active Run asks a question. A system notification shows with the title \"Input needed\" and the text \"Triage issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SL-37", "WM-51", "AM-10", "AS-5201"]
+  },
+  {
+    "id": "NO-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The Run of the thread \"Triage issue 12\" is in plan mode, and the agent gives its plan. A system notification shows with the title \"Plan ready\" and the text \"Triage issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["WM-06", "WM-51", "AS-5201"]
+  },
+  {
+    "id": "NO-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of the thread \"Triage issue 12\" gives a failed result, and its Run ends as not done. A system notification shows with the title \"Run not done\" and the text \"Triage issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SL-37", "WM-51", "WM-41", "AS-5201"]
+  }
+]
