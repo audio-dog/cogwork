@@ -195,7 +195,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-92", "LO-43"]
+    "cites": ["SP-TH-92", "LO-43", "SP-MP-64", "LO-30"]
   },
   {
     "id": "TH-12.23",
@@ -283,7 +283,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-71"]
+    "cites": ["SP-TH-71", "SP-FR-62"]
   },
   {
     "id": "TH-12.32",

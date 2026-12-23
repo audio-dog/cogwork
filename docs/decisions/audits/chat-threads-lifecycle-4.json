@@ -11,7 +11,11 @@
         "words": "TH-10.21 starts on a pinned thread, presses Cmd+Shift+P and expects the confirmation to unpin. No cited row says that the pin key unpins: KB-29 has only \"Thread: Pin\". The toggle is what t3code does (useThreadLifecycle.tsx, \"thread.pin\"), and the line has no source for it. Either give the source, or start the line from the menu item, or record the toggle in an assumption.",
         "source": "KB-29",
         "verdict": "wrong",
-        "rows": ["TH-10.21"]
+        "rows": ["TH-10.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-10.21"]
+        }
       }
     ]
   },
@@ -36,31 +40,61 @@
         "words": "SP-TH-121 says that the effort of the text generation model is as SP-TH-119: the effort menu shows the levels of the Harness of the model, not the four values of the definition (Claude \"Low\", \"Medium\", \"High\", \"Max\"; Codex \"Low\", \"Medium\", \"High\", \"Extra High\"; SP-MP-27). No line opens the menu. SP-TH-119 and SP-MP-27 are not in bears; the notHere entry of SP-TH-119 (\"MO-07\") does not name TH-12.",
         "source": "SP-TH-119",
         "verdict": "not-covered",
-        "rows": ["SP-TH-121", "SP-TH-119", "SP-MP-27"]
+        "rows": ["SP-TH-121", "SP-TH-119", "SP-MP-27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-TH-119", "SP-MP-27", "TH-12.64", "TH-12.65"]
+        }
       },
       {
         "words": "SP-MP-28: the effort menu has the badge \"Default\" after the default level of the Harness. For \"Text generation model\" the default of the setting is \"Low\", and the badge is on \"Medium\". The row is not in bears and no line has it.",
         "source": "SP-MP-28",
         "verdict": "not-covered",
-        "rows": ["SP-MP-28", "SP-TH-69"]
+        "rows": ["SP-MP-28", "SP-TH-69"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-MP-28", "TH-12.66"]
+        }
       },
       {
         "words": "SP-TH-130: an effort key in a file can hold only `low`, `medium`, `high`, `max`. No line puts a different value (for example \"extreme\") into `threads.textGenerationEffort` and shows the problem \"... is not valid. Expected ... The value is ignored.\" at the row (SP-FR-132). TH-12.24 and 12.53 have only a permitted value that the Harness does not have.",
         "source": "SP-TH-130",
         "verdict": "not-covered",
-        "rows": ["SP-TH-130", "TH-12.24"]
+        "rows": ["SP-TH-130", "TH-12.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-227", "TH-12.67", "TH-12.68"]
+        }
       },
       {
         "words": "The fold \"Advanced\" with the keyboard: a focus ring shows (SP-TH-70), and Enter or Space opens and closes it (SP-FR-120, to which SP-TH-70 points; not in bears). TH-12.26 to 12.29 use only a click.",
         "source": "SP-TH-70",
         "verdict": "not-covered",
-        "rows": ["SP-TH-70", "SP-FR-120", "TH-12.27"]
+        "rows": ["SP-TH-70", "SP-FR-120", "TH-12.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-FR-120", "TH-12.69", "TH-12.70", "TH-12.71", "TH-12.72"]
+        }
       },
       {
         "words": "Rows that bear on TH-12 and are not in bears; the lines already have most of their content: SP-MP-6 (trigger name \"Text generation model: {shown name}\", TH-12.47), SP-MP-25 (effort button name \"Text generation model effort: {label}\", TH-12.47), SP-MP-64 (empty picker text, TH-12.22), LO-30 (do not build \"Connect an environment to choose its text generation model.\", twin of LO-43), SP-FR-62 (a search jump into a closed fold opens it, then scroll, focus and pulse; TH-12.46, 12.60, 12.61).",
         "source": "SP-MP-6",
         "verdict": "not-covered",
-        "rows": ["SP-MP-6", "SP-MP-25", "SP-MP-64", "LO-30", "SP-FR-62"]
+        "rows": ["SP-MP-6", "SP-MP-25", "SP-MP-64", "LO-30", "SP-FR-62"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": [
+            "SP-MP-6",
+            "SP-MP-25",
+            "SP-MP-64",
+            "LO-30",
+            "SP-FR-62",
+            "TH-12.22",
+            "TH-12.31",
+            "TH-12.47",
+            "TH-12.61"
+          ]
+        }
       }
     ]
   },
@@ -76,7 +110,11 @@
         "words": "LP-106: a row that goes into or out of a shelf fades out at its old place and in at its new place, and does not slide (its reason names `crossesWorking`, the Working shelf). It is not in bears of TH-13; only TH-08 and TH-15 list it (TH-08.45 writes the state after the move).",
         "source": "LP-106",
         "verdict": "not-covered",
-        "rows": ["LP-106", "TH-08.45"]
+        "rows": ["LP-106", "TH-08.45"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["LP-106", "TH-13.23"]
+        }
       }
     ]
   },
@@ -92,13 +130,21 @@
         "words": "SP-TH-88: \"New activity un-settles a thread\" (SP-TH-63: \"Any new activity un-settles a thread automatically.\"). The row is not in bears. For a thread that a person settled, TH-15.14 has only a message of the person: no line has new activity from a different source (for example a `thread-send` of an agent; TH-19.43 has that only for the automatic settlement).",
         "source": "SP-TH-88",
         "verdict": "not-covered",
-        "rows": ["SP-TH-88", "TH-15.14", "TH-19.43"]
+        "rows": ["SP-TH-88", "TH-15.14", "TH-19.43"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-TH-88", "TH-15.14", "TH-15.40"]
+        }
       },
       {
         "words": "TH-15.39 states that an un-settled older thread is the first card of the open list. LP-71 (the only cited row) gives only the button. No row gives the place of an un-settled thread: the line states what t3code does (threadSort.ts, `unsettledAt`), which the brief leaves to the agent who builds. Remove it, or record the order in an assumption.",
         "source": "LP-71",
         "verdict": "wrong",
-        "rows": ["TH-15.39"]
+        "rows": ["TH-15.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-225", "TH-15.39"]
+        }
       }
     ]
   }

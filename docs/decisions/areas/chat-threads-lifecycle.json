@@ -264,7 +264,6 @@
       { "row": "LP-65", "reason": "TH-23: Look of a thread row." },
       { "row": "LP-66", "reason": "TH-23: Look of a thread row." },
       { "row": "SP-TH-123", "reason": "PJ-10: Settings for the machine and for one Project." },
-      { "row": "SP-TH-119", "reason": "MO-07: Default model." },
       { "row": "SP-TH-120", "reason": "PJ-17: Fallback model." },
       { "row": "SP-TH-125", "reason": "TH-46: Snooze editor." },
       { "row": "SP-TH-126", "reason": "TH-46: Snooze editor." },

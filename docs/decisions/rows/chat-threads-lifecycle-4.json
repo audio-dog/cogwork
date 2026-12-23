@@ -10,7 +10,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-15",
-    "cites": []
+    "cites": ["SP-TH-88"]
   },
   {
     "id": "TH-15.15",
