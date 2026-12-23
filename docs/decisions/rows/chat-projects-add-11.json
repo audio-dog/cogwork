@@ -1,0 +1,362 @@
+[
+  {
+    "id": "PJ-08.78",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" and the machine have no action, and \"docs\" has no Project file. A person opens the details card of a thread of \"docs\". The card has the button \"Add project script\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectScriptsControl.tsx#L468"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709"]
+  },
+  {
+    "id": "PJ-08.79",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" offers the action \"Build\", and the list of \"docs\" has only \"Test\". A person opens the menu \"Script actions\" in the details card of a thread of \"docs\". The menu has no item \"Build\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3715"]
+  },
+  {
+    "id": "PJ-08.80",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action \"Test\" has the shortcut Cmd+Shift+T, and a thread of its Project is open. A person presses Cmd+Shift+T. The terminal drawer of the thread opens and shows the command of \"Test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-208", "SP-KB-Q1"]
+  },
+  {
+    "id": "PJ-08.81",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"docs\" and \"cogwork\" each have an action with the ID `test` and a different command. A thread of \"cogwork\" is open, and a person presses the shortcut of the action. The terminal drawer shows the command of \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-KB-Q1"]
+  },
+  {
+    "id": "PJ-08.82",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the action \"Test\", and a thread of \"docs\" is open. A person opens the command palette, types \"test\", and clicks \"Run Script: Test\". The terminal drawer of the thread shows the command of \"Test\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L63"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": []
+  },
+  {
+    "id": "PJ-08.83",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has an action whose command writes the environment variables `COGWORK_PROJECT_ROOT` and `COGWORK_WORKTREE_PATH` into a file. A person runs the action in a thread with a worktree folder. The file has the path of the Project folder and the path of the worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-266", "PF-18"]
+  },
+  {
+    "id": "PJ-08.84",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has an action with \"Run automatically on worktree creation\" on, whose command writes the file `setup.txt`. A person sends the first message of a thread with \"New worktree\". The file `setup.txt` is in the worktree folder of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-208", "SP-PR-105", "GC-17"]
+  },
+  {
+    "id": "PJ-08.85",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has an action with \"Run automatically on worktree creation\" on, whose command writes the file `setup.txt`. A person sends the first message of a thread with \"Current checkout\". The Project folder has no file `setup.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-208"]
+  },
+  {
+    "id": "PJ-08.86",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has a setup action with \"Wait for it to finish before the agent starts\" on, whose command waits for a file. A person sends the first message of a thread with \"New worktree\". The agent did not start while the file is not there.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-208", "SP-PR-106"]
+  },
+  {
+    "id": "PJ-08.87",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action of a new worktree thread waits for a file, and its switch \"Wait for it to finish before the agent starts\" is on. A person makes the file. The command ends, and the agent starts with the first message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-208", "SP-PR-106"]
+  },
+  {
+    "id": "PJ-08.88",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has a setup action with \"Wait for it to finish before the agent starts\" off, whose command waits for a file. A person sends the first message of a thread with \"New worktree\". The agent starts, and the command still waits.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-208", "SP-PR-106"]
+  },
+  {
+    "id": "PJ-08.89",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has a setup action that writes the file `setup.txt`. The agent of a thread below Full access moves its thread into a new worktree folder. The worktree folder has no file `setup.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-269", "PF-13", "SP-07"]
+  },
+  {
+    "id": "PJ-08.90",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action \"Dev\" has the preview URL \"http://localhost:5173\". A person clicks \"Dev\" in the details card of a thread. The browser of the system opens \"http://localhost:5173\", and no browser shows in the app.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["FS-A2", "SP-PR-208", "SP-PR-104", "SP-PR-235"]
+  },
+  {
+    "id": "PJ-08.91",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the action \"Test\" with a shortcut. A person opens the Keybindings page of Settings. The group \"Project scripts\" has the row \"Run Script: Test\" with the badge \"Project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-KB-24", "SP-KB-34", "SP-KB-73", "SP-KB-219", "SP-Q504", "KB-75"]
+  },
+  {
+    "id": "PJ-08.92",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the action \"Test\" with no shortcut. A person opens the Keybindings page of Settings. The page has no row \"Run Script: Test\", and the \"Command\" menu of \"Add keybinding\" has the item \"Run Script: Test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-KB-Q1", "SP-KB-103", "SP-KB-219", "SP-KB-316", "SP-Q510"]
+  },
+  {
+    "id": "PJ-08.93",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the action \"Lint\", and only the Project \"docs\" has the action \"Build\". A person opens the \"Command\" menu of \"Add keybinding\" on the Keybindings page. The menu has \"Run Script: Build\" and \"Run Script: Lint\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-KB-103", "SP-KB-219", "SP-Q510"]
+  },
+  {
+    "id": "PJ-08.94",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" offers the action \"Storybook\", and no person imported it. A person opens the \"Command\" menu of \"Add keybinding\" on the Keybindings page. The menu has no item \"Run Script: Storybook\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-KB-219"]
+  },
+  {
+    "id": "PJ-08.95",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Keybindings page shows the row \"Run Script: Test\". A person opens the menu of the row. The menu has only the item \"Remove\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-KB-74"]
+  },
+  {
+    "id": "PJ-08.96",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Keybindings page shows the row \"Run Script: Test\". A person clicks \"Remove\" in the menu of the row. The row goes, the \"Command\" menu of \"Add keybinding\" still has \"Run Script: Test\", and the row of the action on the page Projects shows no shortcut.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-KB-74", "SP-KB-103", "SP-KB-220"]
+  },
+  {
+    "id": "PJ-08.97",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Keybindings page shows the row \"Run Script: Test\". A person records a different key on the row and clicks \"Save\". The row of the action \"Test\" on the page Projects shows the new shortcut.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-KB-74", "SP-KB-220"]
+  },
+  {
+    "id": "PJ-08.98",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action \"Test\" has a shortcut, and no other list has an action with its ID. A person deletes the action. The Keybindings page has no row \"Run Script: Test\", and `keybindings.jsonc` has no rule for it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/useProjectScriptSettings.ts#L163"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-KB-219"]
+  },
+  {
+    "id": "PJ-08.99",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of a Project offers the action \"Build\", which the person does not have. A person opens the page Projects of Settings with the Project selected and imports \"Build\" with \"Import scripts\". The Project then has the action \"Build\" in the section \"Actions\" and in the menu \"Script actions\" of the details card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["PF-14", "PF-10"]
+  },
+  {
+    "id": "PJ-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" sets the default workspace mode to New worktree, and the person set no value. A person opens the home screen with the Project \"docs\". The row below the composer card shows \"New worktree\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L64"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-226", "SP-TH-128", "SP-TH-118", "PF-05"]
+  },
+  {
+    "id": "PJ-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" sets the default workspace mode to New worktree. A person selects \"docs\" on the page Projects of Settings. The row \"Workspace\" shows \"New worktree\" and the text \"Project file\" after its title, and no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["PF-14", "SP-D19", "SP-PR-277"]
+  },
+  {
+    "id": "PJ-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" sets the default workspace mode to New worktree. A person selects \"docs\" on the page Projects of Settings and selects \"Current checkout\" in the row \"Workspace\". The home screen with \"docs\" shows \"Current checkout\", and the row has no text \"Project file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-226", "SP-FR-199", "SP-D19"]
+  },
+  {
+    "id": "PJ-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has \"New worktree\" in the row \"Workspace\", and the Project file of \"docs\" has the mode Local. A person opens the home screen with the Project \"docs\". The row below the composer card shows \"Current checkout\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-FR-199", "SP-FR-242", "SET-20"]
+  },
+  {
+    "id": "PJ-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows \"docs\", and the Project file sets the default workspace mode to Local. A pull changes the value in the file to New worktree. The row \"Workspace\" of the open page shows \"New worktree\", and no toast and no dialog show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["PF-14", "SP-PR-267", "SP-PR-212", "SP-FR-264"]
+  },
+  {
+    "id": "PJ-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows \"docs\", which has no Project file. A person makes the file `.cogwork/settings.jsonc` in the Project folder with the action \"Build\". The section \"Actions\" of the open page shows the button \"Import scripts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-212", "SP-FR-264"]
+  },
+  {
+    "id": "PJ-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" sets the default workspace mode to New worktree, and the page Projects of Settings shows \"docs\". A person deletes the file. The row \"Workspace\" of the open page shows the value of the machine.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-FR-264", "SP-FR-199"]
+  },
+  {
+    "id": "PJ-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of \"docs\" has a worktree folder, and the Project folder has no Project file. A person makes the file `.cogwork/settings.jsonc` with an action in the worktree folder. The page Projects of Settings shows no button \"Import scripts\" for \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-264", "PF-02"]
+  },
+  {
+    "id": "PJ-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file has the action \"Build\" only on the branch `next`, and the Project folder has the branch `main`. A person switches the Project folder to the branch `next` with Git. The section \"Actions\" of the Project shows the button \"Import scripts\" after the switch, and not before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-264", "PF-02"]
+  },
+  {
+    "id": "PJ-09.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the Repository `api`, and the file `api/.cogwork/settings.jsonc` has an action. A person selects the Project on the page Projects of Settings. The section \"Actions\" shows no button \"Import scripts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["PF-02", "SP-PR-264"]
+  }
+]

@@ -1,0 +1,389 @@
+[
+  {
+    "id": "PJ-07.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file dialog of the icon lists \"logo.png\" and \"favicon.svg\". A person types \" FAVI \" in the search field. The list has only the row \"favicon.svg\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-50"]
+  },
+  {
+    "id": "PJ-07.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file dialog of the icon lists \"logo.png\" and \"favicon.svg\". A person clicks the row \"logo.png\". The dialog closes, and the row \"Project icon\" shows the path of the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-53", "SP-PR-11"]
+  },
+  {
+    "id": "PJ-07.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chose the file `assets/logo.png` as the icon of a Project. The preview in the row \"Project icon\" shows the picture of the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-202", "SP-PR-13"]
+  },
+  {
+    "id": "PJ-07.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file dialog of the icon is open, and its list has two or more files. A person presses Enter in the search field. The dialog closes, and the row \"Project icon\" shows the path of the first file of the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-51", "SP-PR-55"]
+  },
+  {
+    "id": "PJ-07.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file dialog of the icon is open, and its list has two or more files. A person presses Arrow Down one time and presses Enter. The row \"Project icon\" shows the path of the second file of the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-204", "SP-PR-51"]
+  },
+  {
+    "id": "PJ-07.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file dialog of the icon is open. A person types \"zzzz\" in the search field. The list shows \"No matching image files.\", and Enter does not close the dialog.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ProjectFaviconPickerDialog.tsx#L26"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-54", "SP-PR-204", "SP-PR-51"]
+  },
+  {
+    "id": "PJ-07.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file dialog of the icon is open on macOS. A person clicks \"Open in Finder\" and chooses `~/Pictures/mark.png` in the file dialog of the system. The dialog closes, and the row \"Project icon\" shows the picture of that file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-56", "SP-PR-204", "SP-PR-202"]
+  },
+  {
+    "id": "PJ-07.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file dialog of the icon is open. A person clicks \"Close\" in its footer. The dialog closes, and the row \"Project icon\" shows the same icon as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-57"]
+  },
+  {
+    "id": "PJ-07.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file dialog of the icon is open. A person presses Escape. The dialog closes, Settings stays open, and the row \"Project icon\" shows the same icon as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-58", "SP-PR-258"]
+  },
+  {
+    "id": "PJ-07.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file dialog of the icon is open. A person clicks outside the dialog. The dialog closes, and the row \"Project icon\" shows the same icon as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-58"]
+  },
+  {
+    "id": "PJ-07.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file dialog of the icon opened from the button \"Choose file\". A person presses Escape. The keyboard focus is on the button \"Choose file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-260"]
+  },
+  {
+    "id": "PJ-07.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of a Project gives the icon path \"assets/logo.png\", and the person chose no icon. A person selects the Project on the page Projects of Settings. The row \"Project icon\" shows the picture of the file and \"assets/logo.png · .cogwork/settings.jsonc\", and no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-12", "SP-PR-202", "SP-PR-239", "SP-Q233", "SP-PR-14"]
+  },
+  {
+    "id": "PJ-07.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of a Project gives the icon path \"assets/logo.png\". A person chooses the icon \"rocket\" with the colour \"blue\" in the app. The row \"Project icon\" shows a blue rocket and \"rocket · blue\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-12", "SP-PR-202"]
+  },
+  {
+    "id": "PJ-07.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file gives the icon path \"assets/logo.png\", and the person chose \"rocket · blue\" in the app. The person clicks the button \"Reset project icon to default\". The row \"Project icon\" shows \"assets/logo.png · .cogwork/settings.jsonc\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-14", "SP-PR-12", "SP-PR-202"]
+  },
+  {
+    "id": "PJ-07.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has no icon from the person and no icon path in a Project file, and its folder has the file `public/favicon.svg`. A person selects the Project on the page Projects of Settings. The preview in the row \"Project icon\" shows the picture of that file, and the description is \"Automatic\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-202"]
+  },
+  {
+    "id": "PJ-07.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has no icon from the person, no icon path in a Project file, and no icon file in its folder. A person selects it on the page Projects of Settings. The preview in the row \"Project icon\" shows the letters \"CK\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-202", "SP-PR-13", "AS-3705"]
+  },
+  {
+    "id": "PJ-07.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs site\" has no icon of its own and no icon file. A person opens the Projects menu of the sidebar. The mark of the Project in the menu shows \"DS\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["AS-3705", "LP-30"]
+  },
+  {
+    "id": "PJ-07.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file gives the icon path \"assets/logo.png\", and Cogwork read it. A person changes the Project file so that it does not parse. The row \"Project icon\" still shows the picture and \"assets/logo.png · .cogwork/settings.jsonc\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-262"]
+  },
+  {
+    "id": "PJ-07.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows a Project whose Project file gives the icon path \"assets/logo.png\". A person changes the path in the file to \"assets/mark.png\". The row \"Project icon\" of the open page shows \"assets/mark.png · .cogwork/settings.jsonc\", and no toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-267"]
+  },
+  {
+    "id": "PJ-07.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a worktree folder. A person changes the icon path in the copy of the Project file in that worktree folder. The row \"Project icon\" of the Project does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-264", "PF-02"]
+  },
+  {
+    "id": "PJ-07.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has a thread in the open list. A person changes its icon to a red leaf on the page Projects of Settings. The card of the thread shows the red leaf before the name \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-199"]
+  },
+  {
+    "id": "PJ-07.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has an archived thread. A person changes the icon of \"cogwork\" to a red leaf and opens the page Archive of Settings. The heading of the section \"cogwork\" shows the red leaf.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-199", "SP-AR-31", "SP-AR-56"]
+  },
+  {
+    "id": "PJ-07.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chose the icon \"rocket · blue\" for a Project. The app starts again. The row \"Project icon\" shows \"rocket · blue\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-199"]
+  },
+  {
+    "id": "PJ-07.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of the Project in the Data folder does not parse. A person chooses the icon \"rocket\" with the colour \"blue\" and clicks \"Save icon\". The row \"Project icon\" shows \"rocket · blue\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-250"]
+  },
+  {
+    "id": "PJ-07.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows the Project \"cogwork\". The agent of a thread with Full access calls the Tool `projects` to set its icon to the emoji \"🧪\". The row \"Project icon\" on the open page shows \"🧪\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-273", "PM-35", "FS-R2"]
+  },
+  {
+    "id": "PJ-07.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page General of Settings is open with the Project \"docs\" selected. A person types \"project icon\" in the search field of Settings and clicks the result \"Project icon\". The page Projects shows the row \"Project icon\" of \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["SP-PR-7"]
+  },
+  {
+    "id": "PJ-07.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page General of Settings is open with \"All projects\" selected. A person types \"project icon\" in the search field of Settings and clicks the result \"Project icon\". The page Projects opens and shows \"Choose a project to manage its name, icon, repositories and actions.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-07",
+    "cites": ["AS-3707", "SP-PR-7"]
+  },
+  {
+    "id": "PJ-08.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open with \"All projects\" selected. A person opens the page Projects. The page shows, in this order: the row \"Import projects and their threads\", the section \"Actions\", and \"Choose a project to manage its name, icon, repositories and actions.\", and no other section.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-1", "SP-PR-5"]
+  },
+  {
+    "id": "PJ-08.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts for the first time on a new Data folder. A person opens the page Projects of Settings. The section \"Actions\" shows \"No actions configured.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-75", "SP-PR-74", "SP-PR-60"]
+  },
+  {
+    "id": "PJ-08.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings is open with \"All projects\" selected. A person looks at the section \"Actions\". Its first row has the title \"Actions\", the description \"Commands that run in this project's checkout or its worktree, with optional shortcuts.\" and the button \"Add action\", and no button \"Import scripts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-61", "SP-PR-64"]
+  },
+  {
+    "id": "PJ-08.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows the section \"Actions\". A person clicks \"Add action\". The dialog \"Add Action\" opens with \"Actions are project-scoped commands you can run from the top bar or keybindings.\", empty fields, the play icon, and each of its four switches off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": [
+      "SP-PR-64",
+      "SP-PR-90",
+      "SP-PR-91",
+      "SP-PR-92",
+      "SP-PR-105",
+      "SP-PR-106",
+      "SP-PR-107",
+      "SP-PR-108"
+    ]
+  },
+  {
+    "id": "PJ-08.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add Action\" is open. A person types \"Test\" in the field \"Name\" and \"pnpm test\" in the field \"Command\", and clicks \"Save action\". The dialog closes, and the last row of the section \"Actions\" shows \"Test\" and \"pnpm test\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L63"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-112", "SP-PR-113", "SP-PR-65", "SP-PR-67", "SP-PR-71"]
+  },
+  {
+    "id": "PJ-08.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add action\". The keyboard focus is in the field \"Name\", which has the placeholder \"Test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-97", "SP-PR-93"]
+  },
+  {
+    "id": "PJ-08.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Name\" of the action editor has the text \"  Lint  \" and the field \"Command\" has the text \"  pnpm lint  \". A person clicks \"Save action\". The row shows \"Lint\" and \"pnpm lint\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-97", "SP-PR-102", "SP-PR-113"]
+  }
+]
