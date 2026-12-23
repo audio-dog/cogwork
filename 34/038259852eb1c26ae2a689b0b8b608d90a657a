@@ -1,0 +1,35 @@
+docs/decisions/areas/chat-turns-session-status.json
+  s_c8d82926218d7d::t_d51fe22b1320f4 8,10-125
+docs/decisions/rows/1523-features-turn-control-1.json
+  s_c8d82926218d7d::t_381f297ec3b711 213-251,266-277,297-332,347-368
+docs/decisions/rows/1523-features-turn-control-2.json
+  s_c8d82926218d7d::t_e2234e124dcc57 14-33,50-55,57-79
+docs/decisions/rows/chat-turns-session-status-1.json
+  s_c8d82926218d7d::t_1e0ce85ee8b07f 1-424
+docs/decisions/rows/chat-turns-session-status-2.json
+  s_c8d82926218d7d::t_dfb59935d298b0 1-391
+docs/decisions/rows/chat-turns-session-status-3.json
+  s_c8d82926218d7d::t_40f860b61d495d 1-405
+docs/decisions/rows/chat-turns-session-status-4.json
+  s_c8d82926218d7d::t_72431e2910bead 1-134
+docs/decisions/rows/chat-turns-session-status-assumptions-1.json
+  s_c8d82926218d7d::t_aff7e7be96a64c 1-68
+docs/spec/chat/turns-session-status.md
+  s_c8d82926218d7d::t_5af242da16a3c0 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "34038259852eb1c26ae2a689b0b8b608d90a657a",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
