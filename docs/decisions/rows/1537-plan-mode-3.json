@@ -125,20 +125,20 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent calls the Tool `thread-start` with a message and with `planMode: true`. The fake Harness gets the first turn of the new thread in plan mode.",
+    "words": "The agent of a thread that is not in plan mode calls the Tool `thread-start` with a message and asks for plan mode. The fake Harness gets the first turn of the new thread in plan mode.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md#L99"
     ],
     "proof": "scenario",
     "feature": "PL-05",
-    "cites": ["HI-50", "TO-11", "AS-3001"]
+    "cites": ["HI-50", "TO-11"]
   },
   {
     "id": "PL-05.2",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent calls the Tool `thread-start` with a fork of its own thread and with `planMode: true`. The fake Harness gets the first turn of the fork in plan mode.",
+    "words": "The agent calls the Tool `thread-start` with a message, and in the same call it asks for a fork of its own thread and for plan mode. The fake Harness gets the first turn of the fork in plan mode.",
     "sources": [],
     "proof": "scenario",
     "feature": "PL-05",
@@ -149,7 +149,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An agent started a Subagent in plan mode with the Tool `thread-start`, and the turn of the first agent ended. The Subagent gives the plan \"Split the parser\". The fake Harness gets a message in the thread of the first agent with the full text of the plan.",
+    "words": "An agent started a Subagent in plan mode with the Tool `thread-start`, and the turn of the first agent ended. The Subagent gives the plan \"Split the parser\". The fake Harness gets a message in the thread of the first agent with the plan \"Split the parser\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PL-05",
@@ -242,5 +242,64 @@
     "proof": "scenario",
     "feature": "PL-05",
     "cites": ["WM-06", "MA-509", "NW-40"]
+  },
+  {
+    "id": "PL-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent started a fork of its thread in plan mode with the Tool `thread-start`, and the turn of the agent ended. The fork gives the plan \"Split the parser\". The fake Harness gets a message in the thread of the agent with the plan \"Split the parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["WM-06", "SL-16", "TO-60"]
+  },
+  {
+    "id": "PL-05.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The plan of a Run waits for the person. A person sends \"Go ahead\" in the thread of the Run. The agent gives the value \"The parser is split\" with the Tool `result`, and its turn ends. The Run banner shows \"Done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["MA-509", "WM-06", "WR-Q2"]
+  },
+  {
+    "id": "PL-05.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Workflow has one Run, and the plan of the Run waits for the person. A person sends \"Go ahead\", the agent of the Run gives the value \"The parser is split\" with the Tool `result`, and its turn ends. The agent of a different thread calls the Tool `runs` to list the Runs of the Workflow. The fake Harness gets a Tool result with one Run, and the result of that Run is \"The parser is split\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["MA-509", "WM-06", "SL-16", "TO-11"]
+  },
+  {
+    "id": "PL-05.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in plan mode calls the Tool `thread-start` with a message, and it gives no value for plan mode. The fake Harness gets the first turn of the new thread in plan mode.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/delegatedTaskModes.ts#L76"
+    ],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["SL-05"]
+  },
+  {
+    "id": "PL-05.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in plan mode calls the Tool `thread-start` with a message, and it asks for the default mode. The call fails, and the fake Harness gets no turn of a new thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/delegatedTaskModes.ts#L76"
+    ],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["SL-05"]
   }
 ]

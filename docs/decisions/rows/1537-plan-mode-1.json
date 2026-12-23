@@ -114,6 +114,28 @@
     "cites": ["HI-52"]
   },
   {
+    "id": "PL-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Full access is in plan mode, and it calls the Tool `projects` to add the folder \"parser\" as a Project. The call fails, and a list of the Projects from the same Tool does not have \"parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["PM-35", "AM-02"]
+  },
+  {
+    "id": "PL-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Work item has a worktree folder on the disk. The agent of a thread in Full access is in plan mode, and it calls the Tool `work-items` with the action \"Start over\" for that Work item. The call fails, and the worktree folder stays on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["DL-06"]
+  },
+  {
     "id": "PL-03.1",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -202,5 +224,16 @@
     "proof": "scenario",
     "feature": "PL-03",
     "cites": ["WR-39", "WR-A4"]
+  },
+  {
+    "id": "PL-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread that is not in plan mode started a fork of its thread in plan mode, and the row of the fork in the list shows \"Plan\". The agent calls the Tool `thread-send` with \"Go ahead\" for the fork, and the turn of that message ends with a reply. The row of the fork does not show \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-03",
+    "cites": ["HI-52", "AS-308", "AS-3003"]
   }
 ]

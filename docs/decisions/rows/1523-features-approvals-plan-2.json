@@ -49,7 +49,9 @@
       "EN-17",
       "EN-18",
       "MA-Q3",
-      "AS-3003"
+      "AS-3003",
+      "PM-35",
+      "DL-06"
     ]
   },
   {
@@ -76,7 +78,8 @@
       "apps/web/src/session-logic.ts",
       "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
       "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
-      "packages/provider-cursor/src/server/adapter.ts"
+      "packages/provider-cursor/src/server/adapter.ts",
+      "apps/web/src/components/chat/AssistantSelectionToolbar.tsx"
     ],
     "bears": [
       "HI-52",
@@ -124,7 +127,8 @@
       "WR-A4",
       "MA-323",
       "MA-325",
-      "AS-3001"
+      "AS-3001",
+      "AS-3003"
     ]
   },
   {
@@ -187,7 +191,9 @@
       "apps/server/src/orchestration-v2/DispatchModeLimit.ts",
       "apps/server/src/orchestration-v2/ThreadLaunchService.ts",
       "apps/server/src/workflows/workflowAgent.ts",
-      "apps/server/src/workflows/WorkflowAgentThreads.ts"
+      "apps/server/src/workflows/WorkflowAgentThreads.ts",
+      "packages/contracts/src/orchestratorMcp.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts"
     ],
     "bears": [
       "HI-50",

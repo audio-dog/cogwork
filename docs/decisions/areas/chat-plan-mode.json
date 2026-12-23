@@ -232,7 +232,9 @@
       { "row": "MA-421", "feature": "TC-12" },
       { "row": "MA-421", "feature": "TL-8" },
       { "row": "MA-422", "feature": "TC-12" },
-      { "row": "MA-422", "feature": "TL-8" }
+      { "row": "MA-422", "feature": "TL-8" },
+      { "row": "PM-35", "feature": "AU-14" },
+      { "row": "DL-06", "feature": "IS-07" }
     ]
   }
 ]

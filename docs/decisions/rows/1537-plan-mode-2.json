@@ -6,7 +6,8 @@
     "system": "chat",
     "words": "The agent of a thread in plan mode gives a plan with the first heading \"Split the parser\". The timeline shows a card with the badge \"Plan\" and the title \"Split the parser\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L37"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L37",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-plan.tsx"
     ],
     "proof": "scenario",
     "feature": "PL-02",
@@ -107,8 +108,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The menu \"Plan actions\" of a plan card is open. A person clicks \"Download as markdown\". The computer gets a Markdown file with the full text of the plan.",
-    "sources": [],
+    "words": "The menu \"Plan actions\" of the plan card \"Split the parser\" is open. A person clicks \"Download as markdown\". The app downloads the file `split-the-parser.md` with the full text of the plan.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-plan.tsx"
+    ],
     "proof": "scenario",
     "feature": "PL-02",
     "cites": ["LP-240"]
@@ -168,9 +171,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The timeline shows a plan card. A person selects \"split the lexer\" in the text of the plan. A toolbar with the name \"Selection actions\" shows, and it has the button \"Cite\".",
+    "words": "The timeline shows a plan card. A person selects \"split the lexer\" in the text of the plan. A toolbar with the name \"Selection actions\" shows with the buttons \"Cite\" and \"Ask in side chat\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L37"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L37",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-messages-selection-toolbar.tsx"
     ],
     "proof": "scenario",
     "feature": "PL-02",
@@ -199,5 +203,31 @@
     "proof": "scenario",
     "feature": "PL-02",
     "cites": ["LP-217"]
+  },
+  {
+    "id": "PL-02.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Cite\" for \"split the lexer\" in the text of a plan card. The chip with the quote in the composer has the button \"Add comment to citation\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-parts-chips.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "PL-02.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected \"split the lexer\" in the text of a plan card and clicks \"Ask in side chat\". The right panel shows a new tab with a side chat, and the composer of the side chat has a chip with the quote \"split the lexer\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L37"
+    ],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-239", "LP-290"]
   }
 ]

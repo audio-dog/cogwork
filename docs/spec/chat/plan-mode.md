@@ -1,44 +1,44 @@
 # Plan mode, the plan card and the task list of the agent
 
-This area is about work that an agent plans before it does the work. A thread can start in plan mode,
-and its agent then writes a plan for the one who started the thread. The plan shows as a card in the
-timeline, and the row of the thread shows that the plan waits. The area also has the task list that
-an agent keeps while it works, which is a part of the thread details card.
+This area is about work that an agent plans before it does the work, and about the task list that it
+keeps during the work. Its parts are plan mode of a thread, the plan card in the timeline, the status
+of a plan that waits, the task list in the thread details card, and the start of a thread in plan mode
+by an agent or by a Workflow step.
 
 The other statuses of a thread row, and the thread details card itself, are in the file of the area
 "threads-panel" of this folder.
 
 ## Plan mode
 
-A person or a parent agent reads what the agent intends to do, before the agent changes a file.
+This feature is for work that needs a check before the agent starts it.
 
 <!-- decisions:features PL-01 -->
 <!-- decisions:end -->
 
 ## The plan card
 
-A person reads the plan in the timeline and takes it out of the thread.
+This feature is for the person who reads a plan or uses its text in a different place.
 
 <!-- decisions:features PL-02 -->
 <!-- decisions:end -->
 
 ## The status of a plan that waits
 
-A person sees in the sidebar which thread has a plan for them.
+This feature is for the person who looks for the threads that need them.
 
 <!-- decisions:features PL-03 -->
 <!-- decisions:end -->
 
 ## The task list of the agent
 
-A person follows the progress of the agent in a long turn.
+This feature is for the person who follows the progress of a long turn.
 
 <!-- decisions:features PL-04 -->
 <!-- decisions:end -->
 
 ## A thread that starts in plan mode
 
-An agent asks a second agent for a plan, and an author of a Workflow gets a plan before the work.
+This feature is for an agent, or the author of a Workflow, that needs a plan before the work.
 
 <!-- decisions:features PL-05 -->
 <!-- decisions:end -->
