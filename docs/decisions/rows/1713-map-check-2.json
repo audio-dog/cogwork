@@ -81,9 +81,7 @@
     "system": "shared",
     "words": "Do as t3code does: read the private file. When the file is not there or its layout changed, show no live output and keep the final result. The file is read only, and a failure loses nothing, so the reason against the private store of Cursor (GC-52) does not apply.",
     "reason": "The question for the maintainer: Where does the live output of a command on Claude Code come from (the open decision HE-06 of the Harness event research)? The CLI sends no output while a command runs; t3code reads a private file of the CLI (`<tmp>/claude-<uid>/<project>/<session id>/tasks/<task id>.output`) each 250 ms. The other choices are the control request `get_task_output` of the SDK (the last 8 KiB, never run) and no live output on Claude Code. What the answer changes: Private file: the Claude Code adapter gets a reader with a poll and a limit of 256 KiB for each read, and a live run proves the path. `get_task_output`: the adapter polls a control request, a live run must prove it first, and a person sees at most the last 8 KiB. No live output: the feature \"live output of a command\" (SH-04) works on Codex and Cursor only, and a command on Claude Code shows its output when it ends.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },

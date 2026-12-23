@@ -63,9 +63,7 @@
     "system": "shared",
     "words": "In the Settings files, as each other setting. The table `daemon_limits`, the call `SetDaemonLimit` and the command `cogwork limits` go. The Scheduler reads the values through the one function for settings (SET-03), so a change applies with no restart, and the `settings` Tool can change them.",
     "reason": "The question for the maintainer: Three limits of the Runs (how many Runs at the same time on the machine, how many in one Project, and how many in one day) are settings by the Workflow model decision WM-28, so their values are in a Settings file. The deletion list keeps their table in the Control store (`daemon_limits`) and the command `cogwork limits`, and it leaves the choice to this ticket. Where do the three values live? What the answer changes: Settings files: RD-1501, RD-116 and RD-321 change to \"Deleted\" or \"Reworked\", and three Setting definitions come. The table: WM-28 loses the three limits, they are not in the search of Settings or in the `settings` Tool, and `cogwork limits` stays the one way to change them until a page has them.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1538"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1538"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },
@@ -78,9 +76,7 @@
     "system": "shared",
     "words": "A new Settings page \"Workflows\", after \"Threads\", with the six settings in the row parts of the other pages. \"Start Cogwork at login\" goes to General, in the section \"Background activity\", next to \"Keep awake while agents work\".",
     "reason": "The question for the maintainer: The accepted Settings pages have no place for the settings of the Runs: the default account and model of a Run, the time limit, the limit of Runs for one Work item, the Runs at the same time, the Runs in one day, and the days that Cogwork keeps the conversation of a Run. \"Start Cogwork at login\" has no place either. Where does a person find them? What the answer changes: New page: the list of pages in SP-FR-2 gets `workflows`, and one build ticket makes the page from the rows that exist. In \"Threads\": one more section there, and no new page. \"File only\": no screen, and a person changes them by hand or asks the agent.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1538"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1538"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },

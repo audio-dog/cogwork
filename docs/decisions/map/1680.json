@@ -6,9 +6,7 @@
     "items": [
       {
         "words": "The engine made 543 Parks: 424 in one event of 26 minutes, and 119 others (80 in the last 14 days).",
-        "rows": [
-          "MA-1105"
-        ]
+        "rows": ["MA-1105"]
       },
       {
         "words": "19 classes (W-01 to W-19). 11 make a Park. 8 leave no record for a person. The tickets add three mor",
@@ -17,9 +15,7 @@
       },
       {
         "words": "With a Park, yes, but three classes show a raw error or a wrong reason. With no Park, no.",
-        "rows": [
-          "MA-1106"
-        ]
+        "rows": ["MA-1106"]
       },
       {
         "words": "The `MissingOperation` Parks are a readiness failure with a wrong reason (#892, #935), not a change",
@@ -28,10 +24,7 @@
       },
       {
         "words": "Not answered: The cause of the wait of 58 minutes on pull request 1677. ... Why the assignee gate pa",
-        "rows": [
-          "MA-1107",
-          "MA-1108"
-        ]
+        "rows": ["MA-1107", "MA-1108"]
       }
     ]
   }

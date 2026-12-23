@@ -34,9 +34,7 @@
     "system": "shared",
     "words": "A real agent that uses `gh` cannot reach the fake GitHub in the instance of a live run. `gh` is not on the `PATH` of an instance. Not verified: that `gh` accepts the certificate authority of the Scenario through the HTTPS proxy. The first ticket that builds a journey where the agent must use `gh` (TO-01, TO-02) puts `gh` on the `PATH` of the instance, and proves with a run that `gh` reaches only the fake GitHub.",
     "reason": "The map left it as \"Not yet specified\". ADR 0057 makes `gh` the general tool of the agent for GitHub. The last sentence is an inference.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
     "proof": "scenario"
   },
   {
@@ -46,9 +44,7 @@
     "system": "shared",
     "words": "Not verified: a live run of a journey with more than one turn, with an agent question, or with an approval request. The live runs of 2026-12-18 had one turn (`failed-check-starts-a-run.scenario.mjs`). The first journey with such a step proves it on each Harness.",
     "reason": "From \"Not verified\" of the resolution.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
     "proof": "scenario"
   },
   {

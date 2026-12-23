@@ -67,9 +67,7 @@
     "system": "shared",
     "words": "Not verified: a steer with a file or an image on Claude Code and on Codex. No run sent one. t3code sends the attachments with the steer on the two Harnesses (read in source: `makeClaudeUserMessageWithAttachments` in `ClaudeAdapterV2.ts`, and the `input` of `turn/steer` in `CodexAdapterV2.ts`). On Claude Code, a steer is a user message of the Claude Agent SDK, so its content can have an image part. On Codex, the `input` of `turn/steer` is a list of the same parts as the `input` of `turn/start`. The build ticket for the steer runs the case on each of the two, before the adapter declares that capability. A Harness whose case does not pass gets the behaviour of Cursor (HI-A5): the turn stops and starts again with the message.",
     "reason": "TS-05: an adapter declares a capability only when its case passed on the real Harness. The last sentence is an inference from HI-01, part 3: a send never fails.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
     "proof": "harness-case"
   }
 ]

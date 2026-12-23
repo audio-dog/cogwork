@@ -88,9 +88,7 @@
     "system": "shared",
     "words": "The adapter makes the process options of a Harness account from the account record. No other code makes them, and no other module names a variable or an option of a Harness. Claude Code: `CLAUDE_CONFIG_DIR` with the folder of the account, `--mcp-config` (HA-07a), the empty `env` keys in `--settings` (HA-08), and `--allow-account-switch` on each resume (HA-10). Codex: `CODEX_HOME` with the folder of the account. Cursor: the key of the account.",
     "reason": "Only the adapter knows the options of its CLI (CS-02).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7846274062"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7846274062"],
     "proof": "harness-case"
   }
 ]

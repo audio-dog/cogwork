@@ -21,9 +21,7 @@
       },
       {
         "words": "The inference is that the `will-quit` hold in `apps/desktop/src/main/quit.ts` waits for a runtime sh",
-        "rows": [
-          "MA-1114"
-        ]
+        "rows": ["MA-1114"]
       },
       {
         "words": "When the port is busy, Electron writes \"Cannot start http server for devtools.\" and continues to run",
@@ -32,9 +30,7 @@
       },
       {
         "words": "`pnpm --filter <package> <script>` reports a failed script as exit code 1 ... The exit code table of",
-        "rows": [
-          "MA-1115"
-        ]
+        "rows": ["MA-1115"]
       }
     ]
   }

@@ -16,15 +16,11 @@
       },
       {
         "words": "The `cogwork://` URL scheme: each instance calls `setAsDefaultProtocolClient`, so the last one to st",
-        "rows": [
-          "MA-801"
-        ]
+        "rows": ["MA-801"]
       },
       {
         "words": "DA-08 against SP-06: a Harness does not get COGWORK_HOME",
-        "rows": [
-          "MA-Q14"
-        ]
+        "rows": ["MA-Q14"]
       }
     ]
   }

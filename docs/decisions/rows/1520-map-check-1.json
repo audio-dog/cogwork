@@ -167,9 +167,7 @@
     "system": "shared",
     "words": "Not verified: a Codex turn with the ChatGPT sign-in as the model provider. Each run used the model provider `ramp-router` of the Codex configuration of the machine. Host login is the normal mode of the Codex Harness, so the first build ticket of the Codex adapter runs one turn with the ChatGPT sign-in.",
     "reason": "CX-06: Host login stays the mode of the Codex Harness. The later live runs also used the model provider of the person (RC-07).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"],
     "proof": "harness-case"
   },
   {

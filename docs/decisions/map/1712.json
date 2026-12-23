@@ -6,15 +6,11 @@
     "items": [
       {
         "words": "PH-50. For a rewind, the event needs the cause \"rewind\", the two Sessions, the covered part, and the",
-        "rows": [
-          "MA-929"
-        ]
+        "rows": ["MA-929"]
       },
       {
         "words": "Not decided: how a rewind of the parent shows in the part before the fork point.",
-        "rows": [
-          "MA-404"
-        ]
+        "rows": ["MA-404"]
       },
       {
         "words": "Not verified: the error that each Harness gives for a lost native conversation, and how an adapter t",
@@ -23,36 +19,23 @@
       },
       {
         "words": "Passed to the test set: a case for each of the four capabilities (PH-02), for PH-03 and for PH-42.",
-        "rows": [
-          "PH-02",
-          "PH-03",
-          "PH-42",
-          "TS-04"
-        ]
+        "rows": ["PH-02", "PH-03", "PH-42", "TS-04"]
       },
       {
         "words": "The decision to turn the capability on stays with the chat spec: the text path serves each Harness",
-        "rows": [
-          "MA-Q4"
-        ]
+        "rows": ["MA-Q4"]
       },
       {
         "words": "In t3code, a setting above 16,000 tokens has no effect: one constant, 64,000, limits the setting and",
-        "rows": [
-          "MA-249"
-        ]
+        "rows": ["MA-249"]
       },
       {
         "words": "PH-34. Claude Code reports contextWindow in the modelUsage of each result message",
-        "rows": [
-          "MA-250"
-        ]
+        "rows": ["MA-250"]
       },
       {
         "words": "PH-01 against HA-07: the second account folder holds only the sign-in",
-        "rows": [
-          "PH-01"
-        ]
+        "rows": ["PH-01"]
       },
       {
         "words": "PH-01: each Cursor account gets a handoff",

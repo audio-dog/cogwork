@@ -186,9 +186,7 @@
     "system": "shared",
     "words": "Each other question of the first pass has the answer \"as the prototype does\".",
     "reason": "The maintainer accepted the prototype as a whole. Each question is in the table \"Accepted with the prototype\" of its catalog part.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"],
     "proof": {
       "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
     }

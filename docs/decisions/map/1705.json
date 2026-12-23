@@ -6,45 +6,31 @@
     "items": [
       {
         "words": "A second turn: It passed in the same child ... and in a new child (`Agent.resume` with the same stor",
-        "rows": [
-          "MA-1109"
-        ]
+        "rows": ["MA-1109"]
       },
       {
         "words": "The SDK starts `/bin/zsh`, and that shell reads `~/.zshrc`. So the sandbox decides the environment o",
-        "rows": [
-          "MA-1110"
-        ]
+        "rows": ["MA-1110"]
       },
       {
         "words": "Not verified: ... the Node.js program that starts the child in the built app",
-        "rows": [
-          "MA-1111"
-        ]
+        "rows": ["MA-1111"]
       },
       {
         "words": "The program: a request does not wait for the one before it. stdout carries the lines only.",
-        "rows": [
-          "MA-1133"
-        ]
+        "rows": ["MA-1133"]
       },
       {
         "words": "An SDK agent that a new child resumes needs its `mcpServers` again.",
-        "rows": [
-          "MA-1134"
-        ]
+        "rows": ["MA-1134"]
       },
       {
         "words": "Not verified: A steer that the service does not deliver, … Auto-review, … and Windows and Linux.",
-        "rows": [
-          "MA-1135"
-        ]
+        "rows": ["MA-1135"]
       },
       {
         "words": "CP-02 against CU-05 and BG-01: \"No new patch\"",
-        "rows": [
-          "CP-02"
-        ]
+        "rows": ["CP-02"]
       }
     ]
   }

@@ -6,33 +6,23 @@
     "items": [
       {
         "words": "UP-10: the search of the Settings sidebar uses the shadcn Command part. \"The field and the list sit",
-        "rows": [
-          "SP-FR-39"
-        ]
+        "rows": ["SP-FR-39"]
       },
       {
         "words": "The `/` key hint and the clear button of the field are gone.",
-        "rows": [
-          "SP-FR-40"
-        ]
+        "rows": ["SP-FR-40"]
       },
       {
         "words": "The width handle of the dialog \"Sidebar thread rows\" is a `<button>`, as the resize handles of the p",
-        "rows": [
-          "SP-AP-81"
-        ]
+        "rows": ["SP-AP-81"]
       },
       {
         "words": "The field has no focus ring. ... The result list is at most 288 px high.",
-        "rows": [
-          "SP-FR-45"
-        ]
+        "rows": ["SP-FR-45"]
       },
       {
         "words": "The built app blocks `blob:` images, so the image tile of an attachment has no picture.",
-        "rows": [
-          "MA-624"
-        ]
+        "rows": ["MA-624"]
       },
       {
         "words": "The preload script loads `effect` with `require`. ... It is a fault of Electron ... A person who rel",
@@ -41,21 +31,15 @@
       },
       {
         "words": "Before an update of Electron to 43.10.0 or later, either #56405 is fixed, or no size container is in",
-        "rows": [
-          "MA-625"
-        ]
+        "rows": ["MA-625"]
       },
       {
         "words": "No style reads the `@container` of the message of the person ... It can go with no change of a style",
-        "rows": [
-          "MA-626"
-        ]
+        "rows": ["MA-626"]
       },
       {
         "words": "The locale of a machine still shapes a time in a picture (\"10:00 AM\" or \"10:00\").",
-        "rows": [
-          "MA-627"
-        ]
+        "rows": ["MA-627"]
       },
       {
         "words": "A compare of two pictures needs a small tolerance: two runs of one build differ in some pixels at ro",
@@ -69,21 +53,15 @@
       },
       {
         "words": "The `/` key hint and the clear button of the field are gone. (the second row: the clear button)",
-        "rows": [
-          "SP-FR-41"
-        ]
+        "rows": ["SP-FR-41"]
       },
       {
         "words": "The catalog rows of the search describe the form of the prototype branch, not this one. (SP-FR-46)",
-        "rows": [
-          "SP-FR-46"
-        ]
+        "rows": ["SP-FR-46"]
       },
       {
         "words": "The built app blocks `blob:` images (the same policy and an image of a reply)",
-        "rows": [
-          "MA-628"
-        ]
+        "rows": ["MA-628"]
       }
     ]
   }

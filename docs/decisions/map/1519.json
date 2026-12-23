@@ -11,16 +11,11 @@
       },
       {
         "words": "The adapter starts claude with --setting-sources project by default. On a machine where the CLI reac",
-        "rows": [
-          "MA-705"
-        ]
+        "rows": ["MA-705"]
       },
       {
         "words": "The approval message cut a tool input at 500 characters and showed only the command of a Bash call,",
-        "rows": [
-          "MA-706",
-          "MA-707"
-        ]
+        "rows": ["MA-706", "MA-707"]
       }
     ]
   }

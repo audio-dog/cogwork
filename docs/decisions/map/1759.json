@@ -26,9 +26,7 @@
       },
       {
         "words": "When the adapter stops, the program ends, and a new program resumes the agent.",
-        "rows": [
-          "MA-1028"
-        ]
+        "rows": ["MA-1028"]
       },
       {
         "words": "What a host call had shown differently: ... no further request after a 401 (an agent call sends agai",
@@ -42,21 +40,15 @@
       },
       {
         "words": "Not verified: the Tool host in the process of the Cursor adapter.",
-        "rows": [
-          "MA-1029"
-        ]
+        "rows": ["MA-1029"]
       },
       {
         "words": "Not verified: a wait longer than 330 seconds, and a revoke of the token during a call that waits.",
-        "rows": [
-          "MA-1030"
-        ]
+        "rows": ["MA-1030"]
       },
       {
         "words": "Not verified: a model other than haiku, gpt-6-luna and default. TE-03 shows that a model can change",
-        "rows": [
-          "MA-1031"
-        ]
+        "rows": ["MA-1031"]
       }
     ]
   }

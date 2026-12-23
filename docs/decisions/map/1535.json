@@ -6,83 +6,55 @@
     "items": [
       {
         "words": "The base colors: the shadcn `neutral` preset, code `b183k` ... the primary is near-black in light mo",
-        "rows": [
-          "MA-604"
-        ]
+        "rows": ["MA-604"]
       },
       {
         "words": "Each status has two tokens: `warning`, `success`, `info` for dots, fills, tints and borders, not for",
-        "rows": [
-          "MA-605"
-        ]
+        "rows": ["MA-605"]
       },
       {
         "words": "When you build this layout, use these exact values. Do not choose new values, and do not round them.",
-        "rows": [
-          "MA-606",
-          "MA-607",
-          "MA-608"
-        ]
+        "rows": ["MA-606", "MA-607", "MA-608"]
       },
       {
         "words": "The syntax colors use the text tokens: .th-string, .th-inserted, .th-selector use var(--success-fore",
-        "rows": [
-          "MA-609"
-        ]
+        "rows": ["MA-609"]
       },
       {
         "words": "Tinted surfaces: bg-warning/10 with border and the -foreground token. Keep the tint at 10% (amber te",
-        "rows": [
-          "MA-610"
-        ]
+        "rows": ["MA-610"]
       },
       {
         "words": "Class changes outside the prototype: alert.tsx warning variant uses text-warning-foreground; schedul",
-        "rows": [
-          "MA-611"
-        ]
+        "rows": ["MA-611"]
       },
       {
         "words": "What the maintainer rejected: a red-orange warning text; one dark amber for text and fills; amber-70",
-        "rows": [
-          "MA-612"
-        ]
+        "rows": ["MA-612"]
       },
       {
         "words": "The Paused banner text is the olive gold now. Before, the maintainer approved amber-700 text on that",
-        "rows": [
-          "MA-613"
-        ]
+        "rows": ["MA-613"]
       },
       {
         "words": "Links and file chips in the prototype messages use `text-info-foreground`, so they are cyan, not blu",
-        "rows": [
-          "MA-614"
-        ]
+        "rows": ["MA-614"]
       },
       {
         "words": "`text-destructive` on a 10% destructive tint is 3.99:1. This is the shadcn default. The prototype di",
-        "rows": [
-          "MA-615"
-        ]
+        "rows": ["MA-615"]
       },
       {
         "words": "Parts 13 to 15 are a first pass. The maintainer did not review them ... their layout was not compare",
-        "rows": [
-          "MA-616"
-        ]
+        "rows": ["MA-616"]
       },
       {
         "words": "The scheduler line in the sidebar (\"1 running · 2 queued · 26 / 200 Runs today\"). [Words that the ma",
-        "rows": [
-          "MA-617"
-        ]
+        "rows": ["MA-617"]
       },
       {
         "words": "Feature IDs in menu items. [cut: do not bring them back]",
-        "rows": [
-          "MA-618"
-        ]
+        "rows": ["MA-618"]
       },
       {
         "words": "The label \"Run · {Workflow}\" on a sidebar row (the card on hover has it). [cut]",
@@ -91,63 +63,43 @@
       },
       {
         "words": "Not gaps of @cogwork/ui. The build composes these in apps/desktop from smaller primitives. Where the",
-        "rows": [
-          "MA-619"
-        ]
+        "rows": ["MA-619"]
       },
       {
         "words": "A build ticket must not read the absence of these as a decision. (part 19, Not in the prototype)",
-        "rows": [
-          "MA-620"
-        ]
+        "rows": ["MA-620"]
       },
       {
         "words": "Not built, or shown only: the names of attached files, the times of tool calls and of background wor",
-        "rows": [
-          "MA-621"
-        ]
+        "rows": ["MA-621"]
       },
       {
         "words": "Not checked: the dark theme and a narrow window.",
-        "rows": [
-          "MA-622"
-        ]
+        "rows": ["MA-622"]
       },
       {
         "words": "Rejected, because the feature decisions say Later or Out: ... the T3 feedback card, ... the environm",
-        "rows": [
-          "MA-623"
-        ]
+        "rows": ["MA-623"]
       },
       {
         "words": "LP-128: Top row, left: the breadcrumb. The Project (mark and name, muted), \"/\", the parent thread",
-        "rows": [
-          "LP-128"
-        ]
+        "rows": ["LP-128"]
       },
       {
         "words": "LP-129: Top row, right: three icon buttons, 28px, with a pressed state: \"Toggle thread details\"",
-        "rows": [
-          "LP-129"
-        ]
+        "rows": ["LP-129"]
       },
       {
         "words": "The thread-row statuses of the sidebar use these colors: Working, Input, snoozed time | text-info-fo",
-        "rows": [
-          "MA-629"
-        ]
+        "rows": ["MA-629"]
       },
       {
         "words": "`MessageScroller` and the item count. When a change leaves the count of items the same, the primitiv",
-        "rows": [
-          "MA-630"
-        ]
+        "rows": ["MA-630"]
       },
       {
         "words": "LP-126 against CU-04 and FK-13: \"Cursor doesn't support approvals yet.\"",
-        "rows": [
-          "LP-126"
-        ]
+        "rows": ["LP-126"]
       }
     ]
   }

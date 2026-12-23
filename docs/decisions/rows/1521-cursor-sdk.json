@@ -19,9 +19,7 @@
     "system": "shared",
     "words": "The Cursor Harness moves to an adapter that Cogwork owns, on the local runtime of `@cursor/sdk`. `packages/cursor-acp` and the dependency on `@tanstack/ai-acp` go.",
     "reason": "`@cursor/sdk` gives steer, and it can give a question and an approval wait.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"],
     "proof": "structure-check"
   },
   {
@@ -30,9 +28,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "The first build gives steer, cancel and a question. The question is a Tool that Cogwork gives to the agent.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"],
     "proof": "harness-case"
   },
   {
@@ -68,9 +64,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "**The answer of the maintainer, 2026-12-09:** the Cursor credential works as in t3code. A person signs in through the browser, or pastes a Cursor API key. The SDK does not use the sign-in of the Cursor CLI [R], so Host login is not possible for this Harness on the SDK.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"],
     "proof": "harness-case"
   }
 ]

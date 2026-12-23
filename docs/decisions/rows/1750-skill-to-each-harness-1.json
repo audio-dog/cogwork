@@ -6,9 +6,7 @@
     "system": "shared",
     "words": "**Each Harness has a native option** (the table above). Each one leaves the skills of the person in place, and each one takes an absolute folder path.",
     "reason": "[R]; Cursor to the request only Change (2026-12-18): The native option loaded the Skill on each one: Claude Code 4 of 4 turns, Cursor 8 of 8, Codex 5 of 7",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
     "proof": {
       "none": "research finding"
     }
@@ -35,9 +33,7 @@
     "system": "shared",
     "words": "**Codex reads the Plugin manifest of a folder above the extra root** and gives the Skill the prefix. With no manifest, the name has no prefix, and a skill of the person with the same name gives two entries that differ only in the path.",
     "reason": "[R] listing; [S]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
     "proof": {
       "none": "research finding"
     }
@@ -49,9 +45,7 @@
     "system": "chat",
     "words": "**The menus have a different source on each Harness.** Claude Code: `initializationResult().commands` and `reloadSkills().skills`, before the first turn, with no model call. Codex: `skills/list`. Cursor: the SDK has no call that lists skills or commands, so a client must read the skill folders itself. t3code reads the folders itself on Cursor and on Claude Code.",
     "reason": "[R] Claude Code, Codex; [S, D] Cursor",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
     "proof": {
       "none": "research finding"
     }
@@ -63,9 +57,7 @@
     "system": "shared",
     "words": "**The scope of the option differs.** Claude Code: one `query` call. Codex: one app-server process, for each thread and each working folder of it; each call replaces the full list; a process that only lists needs the call too. Cursor: one agent, and the folder becomes a second workspace folder that the model sees.",
     "reason": "[R]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
     "proof": {
       "none": "research finding"
     }
@@ -108,9 +100,7 @@
     "system": "shared",
     "words": "**A Cogwork Tool and a line with the path are the second path.** The two load the Skill on Claude Code and Codex, and they write nothing. The Skill is then in no list, so Cogwork must fill the menus itself. A read of a file outside the working folder made a permission request on Claude Code.",
     "reason": "[R]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
     "proof": {
       "none": "research finding"
     }

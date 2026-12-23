@@ -36,9 +36,7 @@
     "system": "shared",
     "words": "The answer Later means: Cogwork wants the feature. It is not in the spec and the build does not make it, and no design may block it. When a build ticket selects a data shape, a contract or a module limit, it checks that the Later features of the same area can come later with no change of that decision. It adds no code, no field and no setting for a Later feature.",
     "reason": "The definition of the answers in the complete table of the feature decisions (2026-12-10). The answer Never means that Cogwork refuses the feature. The last sentence of `words` follows from \"It is not in the spec\".",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"],
     "proof": {
       "none": "a rule for each design: no test shows it"
     }

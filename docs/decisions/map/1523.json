@@ -6,17 +6,11 @@
     "items": [
       {
         "words": "CO-10 Slash commands: `/model`, `/side`, `/btw`, `/clear`, and Harness commands. D6: plan mode has n",
-        "rows": [
-          "CO-10",
-          "LP-289",
-          "FS-D6"
-        ]
+        "rows": ["CO-10", "LP-289", "FS-D6"]
       },
       {
         "words": "`merge_back` in the old row GI-12 is not a worktree operation. It is TH-43 (Later).",
-        "rows": [
-          "MA-601"
-        ]
+        "rows": ["MA-601"]
       },
       {
         "words": "TH-14 Group threads in folders for each Project: Later (Labs. #1535 can try it).",
@@ -30,15 +24,11 @@
       },
       {
         "words": "nine agents compared the 282 rows with `61ee644f16f3` (2026-12-10)",
-        "rows": [
-          "MA-602"
-        ]
+        "rows": ["MA-602"]
       },
       {
         "words": "Later: Cogwork wants it. It is not in the spec, and no design may block it.",
-        "rows": [
-          "MA-603"
-        ]
+        "rows": ["MA-603"]
       },
       {
         "words": "A spec is complete when ... each Later and Never row is in its Out of scope section",

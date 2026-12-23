@@ -6,27 +6,19 @@
     "items": [
       {
         "words": "The rule 'the thread of a Run goes into the sidebar when a person sends a message in it or pins it'",
-        "rows": [
-          "CM-06"
-        ]
+        "rows": ["CM-06"]
       },
       {
         "words": "Catalog WR-63: 'Open workflow' opens the Workflows mode with that Workflow open and closes an open r",
-        "rows": [
-          "WR-63"
-        ]
+        "rows": ["WR-63"]
       },
       {
         "words": "Catalog WR-65: a queued Run opens a notice in place of the thread: the top bar with the breadcrumb,",
-        "rows": [
-          "WR-65"
-        ]
+        "rows": ["WR-65"]
       },
       {
         "words": "Catalog section 8: a Run whose turn ended while background work continues shows 'Waiting' with the t",
-        "rows": [
-          "MA-532"
-        ]
+        "rows": ["MA-532"]
       }
     ]
   }

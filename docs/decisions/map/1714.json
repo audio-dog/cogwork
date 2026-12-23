@@ -36,15 +36,11 @@
       },
       {
         "words": "DC-16 lets a build ticket write a component again when the component does not meet the coding standa",
-        "rows": [
-          "MA-821"
-        ]
+        "rows": ["MA-821"]
       },
       {
         "words": "No Run started a Scenario inside its sandbox in this session.",
-        "rows": [
-          "MA-822"
-        ]
+        "rows": ["MA-822"]
       }
     ]
   }

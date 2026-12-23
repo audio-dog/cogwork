@@ -32,9 +32,7 @@
     "system": "shared",
     "words": "Sandbox off and `local.onToolApproval` set for Supervised and Auto-accept edits. Sandbox on, Auto-review on and `local.onToolApproval` set for Auto. The picker or the documentation says that Cursor does not ask for an edit in the working folder, unless the build finds a way.",
     "reason": "The question for the maintainer: Which options of the Cursor SDK does the adapter use below Full access? Supervised says \"Ask before commands and file changes.\", but with the options of ADR 0052 (sandbox on) a Cursor agent runs commands and edits files in the working folder with no request (ran). With the sandbox of the SDK off and the approval callback `local.onToolApproval` set, each shell command asks, but an edit in the working folder still does not. What the answer changes: Sandbox off: the person sees a card for each command, and no sandbox holds a command that the person approves. Sandbox on: almost no card shows on Cursor, a command that writes outside the workspace fails with \"Operation not permitted\", and Supervised does not do what its text says. The new rows MA-1005 (the table of native values: it has sandbox off for Supervised and sandbox on for Auto-accept edits) and MA-1006 (which action asks in each mode) already give an answer for Cursor, as an inference; they wait for this answer. MA-129 is the \"not verified\" finding that the answer closes. These rows already state the recommended answer: MA-1005, MA-1006.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1761"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1761"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },

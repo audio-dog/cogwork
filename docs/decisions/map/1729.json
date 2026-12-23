@@ -6,9 +6,7 @@
     "items": [
       {
         "words": "No call of the store blocks the event loop for more than 50 ms.",
-        "rows": [
-          "MA-1204"
-        ]
+        "rows": ["MA-1204"]
       },
       {
         "words": "The log holds an input three times. It holds a tool result one time when the Harness runs the tool,",
@@ -17,9 +15,7 @@
       },
       {
         "words": "Not measured: the projector of SS-30 in the transaction of the `append`",
-        "rows": [
-          "MA-1207"
-        ]
+        "rows": ["MA-1207"]
       }
     ]
   }

@@ -64,9 +64,7 @@
     "system": "shared",
     "words": "Keep a size container (`@container`) out of each `MessageScrollerItem` of the timeline: the pair crashes the window on a newer Electron. The prototype has the pair at `layout-prototype-messages-person.tsx:192`, on the message of the person. No style reads that `@container` (read in source), so the build removes it with no change of a style rule. The `CardHeader` of `packages/ui` is a size container also (`@container/card-header`), and so is `FieldGroup` (`@container/field-group`): do not put them in a row of the timeline. The `@container` around the full timeline (`layout-prototype-timeline.tsx:327`) is outside the items and is safe.",
     "reason": "Ran in CI: with no `@container` on the message of the person, 0 crashes in the chat thread states on Electron 43.10.1 and 45.8.2. Not run: a picture compare after the removal, and the crash of the product pair, `SubagentRow` of `run-transcript.tsx` with a `Card` (RD-710 deletes that file). `FieldGroup` is read in source on `main`.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7926313094"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7926313094"],
     "proof": {
       "none": "a fact for the build"
     }
@@ -78,9 +76,7 @@
     "system": "shared",
     "words": "Not verified: the locale of the machine still changes the form of a time in a picture (\"10:00 AM\" or \"10:00\"). The harness of the Scenarios sets the clock and the time zone (UP-14), and not the locale. So take the two pictures of a compare on one machine or in one CI workflow, or set the locale in the harness first. A Scenario does not check the form of a time as an exact text, unless it sets the time format setting.",
     "reason": "The resolution of #1771, \"Not verified\". `packages/scenarios/src/instance.mjs` sets `TZ: \"UTC\"` and no locale (read in source on `main`). The last two sentences of `words` are the consequence, and they did not run.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
     "proof": {
       "none": "a fact for the picture compare (DC-15)"
     }

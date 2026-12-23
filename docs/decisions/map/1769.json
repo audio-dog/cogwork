@@ -6,9 +6,7 @@
     "items": [
       {
         "words": "RD-1836, RD-1849: proof none until the Knip check decides.",
-        "rows": [
-          "RD-1849"
-        ]
+        "rows": ["RD-1849"]
       },
       {
         "words": "GC-52: Additions of 1530#7822631340 are an agent proposal. None ran. Reading 1: The row as it is, wi",
@@ -17,9 +15,7 @@
       },
       {
         "words": "SK-09: A possible Cursor transcript change is not applied. Reading 2: Add the transcript path from #",
-        "rows": [
-          "SK-09"
-        ]
+        "rows": ["SK-09"]
       },
       {
         "words": "Item 4 of the ticket body stays: an In row of the automation area (AU) belongs to the Workflows spec",
@@ -58,23 +54,15 @@
       },
       {
         "words": "Trigger catalog: Prose: the build takes the Trigger catalog from the engine.",
-        "rows": [
-          "MA-322"
-        ]
+        "rows": ["MA-322"]
       },
       {
         "words": "Status \"Not done\" / \"Plan\": the status has no ID. Prose names it only. Two new Run-thread states hav",
-        "rows": [
-          "MA-323",
-          "MA-324",
-          "MA-325"
-        ]
+        "rows": ["MA-323", "MA-324", "MA-325"]
       },
       {
         "words": "Text cells name items A to D. The legend is not a row. (RD-1822 to RD-1827: the rows keep the letter",
-        "rows": [
-          "MA-326"
-        ]
+        "rows": ["MA-326"]
       },
       {
         "words": "Prose decisions, parts 18 and 19: Prose decides several files. No row. -- The two patches that stay",
@@ -83,9 +71,7 @@
       },
       {
         "words": "Prose decisions, part 19: The permissions block of pnpm-workspace.yaml loses @tanstack/ai-sandbox an",
-        "rows": [
-          "MA-327"
-        ]
+        "rows": ["MA-327"]
       },
       {
         "words": "Build this item 4: the rows of the deletion list. Index prose: The Activity session of the renderer",
@@ -94,27 +80,19 @@
       },
       {
         "words": "The rows of the deletion list (docs/spec/rework-deletion-list*.md). Prototypes: layout-prototype-nee",
-        "rows": [
-          "RD-2103"
-        ]
+        "rows": ["RD-2103"]
       },
       {
         "words": "Deletion list prototypes: pnpm knip shows what a build ticket must delete also, and a file that a di",
-        "rows": [
-          "MA-328"
-        ]
+        "rows": ["MA-328"]
       },
       {
         "words": "Deletion list prototypes: A pull request that deletes a prototype screen compares its pictures with",
-        "rows": [
-          "MA-329"
-        ]
+        "rows": ["MA-329"]
       },
       {
         "words": "WR-Q13: three variants behind the search param needsYou; the maintainer did not choose one yet.",
-        "rows": [
-          "MA-Q1"
-        ]
+        "rows": ["MA-Q1"]
       }
     ]
   }

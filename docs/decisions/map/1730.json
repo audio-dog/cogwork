@@ -6,9 +6,7 @@
     "items": [
       {
         "words": "TE-18 now: in plan mode on Claude Code \"An agent call gives an approval request,\" with the rule mcp_",
-        "rows": [
-          "AM-04"
-        ]
+        "rows": ["AM-04"]
       },
       {
         "words": "In plan mode a Claude thread asks before each Cogwork Tool that does not only read. \"The chat spec d",
@@ -17,15 +15,11 @@
       },
       {
         "words": "Codex entry gives the token in http_headers, not bearer_token_env_var: with it a shell command of th",
-        "rows": [
-          "MA-1021"
-        ]
+        "rows": ["MA-1021"]
       },
       {
         "words": "Cursor: the program gets the environment of the adapter, and the agent read it with a shell command.",
-        "rows": [
-          "MA-1022"
-        ]
+        "rows": ["MA-1022"]
       },
       {
         "words": "For the test set: the cases CT-01 to CT-62 (e.g. CT-27: no number in the Tool list has a string form",
@@ -34,15 +28,11 @@
       },
       {
         "words": "TE-12: a call of a Tool that the thread does not list gets a Tool failure and does not run.",
-        "rows": [
-          "MA-1023"
-        ]
+        "rows": ["MA-1023"]
       },
       {
         "words": "TE-23: when a Harness ends a call the Tool host forgets the call id. A Tool that must not stop in th",
-        "rows": [
-          "MA-1024"
-        ]
+        "rows": ["MA-1024"]
       },
       {
         "words": "TE-16: each agent corrects wrong input in the same turn, and reads the reason and the retry time of",
@@ -56,27 +46,19 @@
       },
       {
         "words": "Cursor: on a long Tool call the SDK sent tool-call-started a second time with the same callId after",
-        "rows": [
-          "MA-915"
-        ]
+        "rows": ["MA-915"]
       },
       {
         "words": "The time limits: Claude Code 60 seconds with no `timeout` key in the entry",
-        "rows": [
-          "MA-1033"
-        ]
+        "rows": ["MA-1033"]
       },
       {
         "words": "TE-17: Codex asks by the annotations, as this ticket says, and in Full access also.",
-        "rows": [
-          "EN-17"
-        ]
+        "rows": ["EN-17"]
       },
       {
         "words": "EN-18: who answers the approval request of Claude Code in plan mode for a Cogwork Tool",
-        "rows": [
-          "MA-Q3"
-        ]
+        "rows": ["MA-Q3"]
       }
     ]
   }

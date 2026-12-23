@@ -89,9 +89,7 @@
     "system": "shared",
     "words": "The removed turns. The checkpoints and the facts of a turn have the turn as their key, and `thread/revert` of Codex cuts at a turn.",
     "reason": "The question for the maintainer: What does the rewind event name, and what does the fold remove: the messages after the target message (the fold decision SS-52 today), or the removed turns (a proposal of the agent, as t3code does)? This is part 1 of 3 of one proposal for the form of a rewind: the unit, the record of the request, and the order. What the answer changes: Turns: the event holds the ids of the removed turns, the fold and the projector remove or mark these turns, and SS-52 and the rewind decision GC-52 get new words. A person cannot rewind to a steer inside a turn: the rewind goes to the start of its turn. Messages: SS-52 stays, and Cogwork must map a message to a turn for the checkpoint and for Codex; a rewind to a steer then has no equal native rewind on Codex.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1530"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },
@@ -104,9 +102,7 @@
     "system": "shared",
     "words": "Yes. A rewind has three steps (the native conversation, the files, the log), and with no record a daemon stop between two steps leaves them different.",
     "reason": "The question for the maintainer: Does Cogwork record the request for a rewind before it changes anything, run an open request again at the next daemon start, and start no turn of that thread while the request is open? This is part 2 of 3 of one proposal of the agent for the form of a rewind; none of it ran. What the answer changes: Yes: one durable record for each request, a step at the daemon start that runs it again, and a hold of the turns of the thread, which also gives the check of GC-53. Each step must then be safe to do two times (the new row MA-903 says what a second try gives on each Harness). No: SS-60 proves only a stop between the event and `replaceTranscript`, and a stop after the native rewind or after the file restore has no repair.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1530"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },
@@ -119,9 +115,7 @@
     "system": "shared",
     "words": "Last. Until the event, each client shows the turns, and a stop before the event leaves a log that is not changed.",
     "reason": "The question for the maintainer: Where is the event of the log in the order of a rewind: last, after the native conversation and the files (a proposal of the agent, as t3code does), or first? The rewind decision GC-52 says only \"the conversation first, then the files\", and the findings of the prototype gave the order log, native conversation, files. This is part 3 of 3 of one proposal for the form of a rewind. What the answer changes: Last: the event can hold the result of the file restore, and a failure of the native rewind leaves the timeline as it was; it needs the record of the request (part 2) to repair a stop. First: the timeline hides the turns before the Harness and the files agree with it, and a failure needs a second event. The new row MA-902 (\"the plugin writes the rewind event first and then calls `replaceTranscript`\") gets its order from this answer.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1530"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },
@@ -134,9 +128,7 @@
     "system": "shared",
     "words": "Yes, as t3code does (read in source at 61ee644f, `GitVcsDriver.ts`): the capture and the restore of a Repository also run in each of its submodules, under the same ref name. PM-18 stays for all other uses.",
     "reason": "The question for the maintainer: Does Cogwork take and restore a checkpoint of each submodule that is in the working folder? Each Repository gets a checkpoint (GC-41), a submodule is not a Repository of its own (PM-18), and the capture of the parent holds only the commit of the submodule (ran). The ticket lists this as a point for the maintainer, and it has no answer. What the answer changes: Yes: the capture and the restore find the submodules (`git submodule foreach`), a submodule that cannot be captured keeps its files at a restore, and the turn diff can show its files. No: the turn diff shows no file of a submodule, and \"Revert files too\" does not put its files back; the dialog must say this.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1530"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },

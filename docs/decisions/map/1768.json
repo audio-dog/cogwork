@@ -61,9 +61,7 @@
       },
       {
         "words": "A pull request body that gets \"Closes #N\" after its last push does not start the job again. The run",
-        "rows": [
-          "MA-802"
-        ]
+        "rows": ["MA-802"]
       },
       {
         "words": "The pictures of a proof are in the artifact `scenario-proofs` of the CI run; the map point \"how the",
@@ -107,9 +105,7 @@
       },
       {
         "words": "DS-08: A ticket serves the IDs of its `Serves:` line, the acceptance lines and the `bears` rows of a",
-        "rows": [
-          "MA-811"
-        ]
+        "rows": ["MA-811"]
       },
       {
         "words": "DS-09: The script reads all issues with one GraphQL query",
@@ -123,15 +119,11 @@
       },
       {
         "words": "DS-11: A Scenario names a row with a tag or with a declared step.",
-        "rows": [
-          "MA-812"
-        ]
+        "rows": ["MA-812"]
       },
       {
         "words": "DS-12: A test names a row as `[CM-12]` in its title. A document names it in a line `Proves: SP-01`.",
-        "rows": [
-          "MA-813"
-        ]
+        "rows": ["MA-813"]
       },
       {
         "words": "DS-13: \"Passes on `main`\" means: the proof is in the checkout, and the jobs `test` and `scenarios` r",
@@ -170,9 +162,7 @@
       },
       {
         "words": "DS-20: A merged pull request counts only when its base is `main`.",
-        "rows": [
-          "MA-814"
-        ]
+        "rows": ["MA-814"]
       },
       {
         "words": "DS-21: The script stops with an error when GitHub has more links than the query asks for",
@@ -181,10 +171,7 @@
       },
       {
         "words": "DS-22: The script is temporary.",
-        "rows": [
-          "MA-815",
-          "MA-816"
-        ]
+        "rows": ["MA-815", "MA-816"]
       }
     ]
   }

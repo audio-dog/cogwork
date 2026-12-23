@@ -6,9 +6,7 @@
     "system": "chat",
     "words": "The retention of the Usage page (US-11) is a rule of the display. It limits only which turns the Usage page shows. It deletes no turn row: the rows of the turns in the Thread store have no limit of age. t3code is different: its key `usageHistoryRetentionDays` (default 92, or `\"unlimited\"`) limits the usage history that its server keeps.",
     "reason": "The turn rows are the only record of the time, the model and the tokens after SS-02 or SS-03 removes a conversation. The resolution of #1529 states it (2026-12-14).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
     "proof": "module-test"
   },
   {

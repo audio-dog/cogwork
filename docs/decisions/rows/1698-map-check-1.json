@@ -49,9 +49,7 @@
     "system": "shared",
     "words": "Yes. PO-04 is a rule for \"a change that needs a new process\", and this change does not need one. The words of PO-04 become: \"the Permission mode on Cursor, the Harness, and `/clear`\", and on Claude Code only when the process did not start with the permission to skip.",
     "reason": "The question for the maintainer: While background work runs, Cogwork disables the Permission mode control on Claude Code and Cursor, because the change needed a new process (PO-04, 2026-12-15). A later run showed that Claude Code changes the mode in the live process, so the background work continues (PO-22, 2026-12-17). Is the control on Claude Code usable while background work runs? What the answer changes: Yes: a person can change the mode on Claude Code during background work, and only Cursor shows the disabled control. No: the control is disabled on the two, as in t3code, and PO-22 gives nothing to the person in this case. The decision list of #1769 (2026-12-21) kept PO-04 with no edit and gave no reason, so neither row is clearly the later one.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1698"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },
