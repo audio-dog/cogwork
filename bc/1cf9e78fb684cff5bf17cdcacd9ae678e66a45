@@ -1,0 +1,47 @@
+docs/decisions/areas/chat-composer-commands-drafts.json
+  s_c8d82926218d7d::t_620e2028a94a2d 26-47
+docs/decisions/audits/chat-composer-commands-drafts-1-a.json
+  s_c8d82926218d7d::t_fd78181eae5a5e 14-18,24-28,34-38,44-48,54-58,64-68,84-88,94-98,104-108,124-128,134-138,154-158,164-168,174-178,194-198
+docs/decisions/audits/chat-composer-commands-drafts-1-b-2.json
+  s_c8d82926218d7d::t_f7533287b31f5a 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118
+docs/decisions/audits/chat-composer-commands-drafts-1-b.json
+  s_c8d82926218d7d::t_8fe37e763b4286 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228
+docs/decisions/rows/1523-features-composer-1.json
+  s_c8d82926218d7d::t_7dbd229ae646d2 311-319,382-388,418-435,463
+docs/decisions/rows/1523-features-composer-2.json
+  s_c8d82926218d7d::t_26a001bf54524f 28-39,62-64,66
+docs/decisions/rows/1523-features-composer-3.json
+  s_c8d82926218d7d::t_ddd2382f229e5e 1-122
+docs/decisions/rows/chat-composer-commands-drafts-1.json
+  s_c8d82926218d7d::t_43f81bd09705b3 7,185,275,286
+docs/decisions/rows/chat-composer-commands-drafts-2.json
+  s_c8d82926218d7d::t_9396605b0a1816 66,77,99,174,178,222,391
+docs/decisions/rows/chat-composer-commands-drafts-3.json
+  s_c8d82926218d7d::t_4a0eee8bf8b42e 66,73,217,228,261,267,274,280
+docs/decisions/rows/chat-composer-commands-drafts-4.json
+  s_c8d82926218d7d::t_9feede9f8a3ab8 54,61,68,70-71,241
+docs/decisions/rows/chat-composer-commands-drafts-5.json
+  s_c8d82926218d7d::t_7da885b8948416 1-377
+docs/decisions/rows/chat-composer-commands-drafts-6.json
+  s_c8d82926218d7d::t_ca184fa0f8d619 1-354
+docs/decisions/rows/chat-composer-commands-drafts-7.json
+  s_c8d82926218d7d::t_932a6274bee831 1-15
+docs/decisions/rows/chat-composer-commands-drafts-assumptions-1.json
+  s_c8d82926218d7d::t_fa8ecfb1677a95 18,56-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bc1cf9e78fb684cff5bf17cdcacd9ae678e66a45",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
