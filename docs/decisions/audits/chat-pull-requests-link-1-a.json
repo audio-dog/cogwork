@@ -51,145 +51,241 @@
           "SC-01a.79",
           "SN-02",
           "MA-807"
-        ]
+        ],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The lines state SP-SC-18 to SP-SC-39, SP-SC-82 to SP-SC-84, SP-SC-117 and SP-SC-118, and these rows need the states of `gh`. The fault is only that no row of verification-proof gives the ability. It is in the list of the missing abilities for that area (a `gh` double, `GH_TOKEN` in the environment of the daemon, and the credential of each request)."
+        }
       },
       {
         "words": "SP-SC-100: the values of the page update when a file or a credential changes outside the page (the daemon watches the Settings files). No line of SC-01a has this. A line: with the page open, an editor changes a value of the GitHub row in the machine Settings file (for example the offered switch or the on value of github.com), and the switch changes with no click (as SC-02.56 and GI-25.23 do for their settings).",
         "source": "SP-SC-100",
         "verdict": "not-covered",
-        "rows": ["SP-SC-100"]
+        "rows": ["SP-SC-100"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.82"]
+        }
       },
       {
         "words": "SC-01a.68 cites SP-SC-100 and states that the row GitHub updates when a person goes to a different app and comes back. No cited row has this condition: SP-SC-100 is about a change of a file or a credential, with no act of a person. The rescan on return is t3code behaviour (useLiveRefresh in SourceControlSettings.tsx), which the ticket gets by CD-07. A Scenario also has no act that leaves the app and comes back.",
         "source": "SP-SC-100",
         "verdict": "wrong",
-        "rows": ["SC-01a.68", "SP-SC-100"]
+        "rows": ["SC-01a.68", "SP-SC-100"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.82"]
+        }
       },
       {
         "words": "SC-01a.39 passes also with the defect: it has no linked pull request (or other act that makes Cogwork call GitHub) before the clock moves, so \"no request with that token\" is true also when Remove keeps the token. Its siblings SC-01a.37, 50 and 57 to 59 name the linked pull request.",
         "source": "SP-SC-32",
         "verdict": "wrong",
-        "rows": ["SC-01a.39", "SP-SC-32", "SP-SC-85"]
+        "rows": ["SC-01a.39", "SP-SC-32", "SP-SC-85"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.39"]
+        }
       },
       {
         "words": "SC-01a.55 passes also with the defect: it has no linked pull request in a thread before the clock moves, so the fake GitHub gets no request also when the off switch has no effect. The line also needs a `gh` login on github.com in its start.",
         "source": "SP-SC-36",
         "verdict": "wrong",
-        "rows": ["SC-01a.55", "SP-SC-36", "SP-SC-87"]
+        "rows": ["SC-01a.55", "SP-SC-36", "SP-SC-87"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.55"]
+        }
       },
       {
         "words": "SC-01a.71 says \"GitHub is not authenticated on this machine. Sign in or configure credentials using the gh tool to enable pull request features.\" SP-SC-82 has \"Sign in or configure the gh tool on the server host to enable change request features.\" AS-4901 says that \"on the server host\" becomes \"on this machine\", but its sentence and the line drop the phrase after \"gh tool\" and take \"configure credentials using\" from t3code. By the row and the rule of AS-4901: \"GitHub is not authenticated on this machine. Sign in or configure the gh tool on this machine to enable pull request features.\", or AS-4901 says why it differs.",
         "source": "SP-SC-82",
         "verdict": "wrong",
-        "rows": ["SC-01a.71", "AS-4901", "SP-SC-82"]
+        "rows": ["SC-01a.71", "AS-4901", "SP-SC-82"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.71", "AS-4901"]
+        }
       },
       {
         "words": "Two assumptions give the states of one page and contradict. AS-4902 (SC-01a) has \"... credentials your Project needs, then rescan.\" and puts \"Nothing detected yet\" in the section \"Version Control\". AS-4607 (GI-05) has \"... credentials your workspace needs, then rescan.\" and puts it on \"the page\". AS-4901 says that \"workspace\" becomes \"Project\", so AS-4607 is the one to correct or remove.",
         "source": "SP-SC-80",
         "verdict": "wrong",
-        "rows": ["AS-4902", "AS-4607", "SP-SC-78", "SP-SC-80"]
+        "rows": ["AS-4902", "AS-4607", "SP-SC-78", "SP-SC-80"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4902", "AS-4607", "SC-01a"]
+        }
       },
       {
         "words": "SP-SC-82 lists the state \"Available\" of the row GitHub. No line and no assumption has it or says when it shows (in t3code it shows only with no auth answer at all).",
         "source": "SP-SC-82",
         "verdict": "not-covered",
-        "rows": ["SP-SC-82"]
+        "rows": ["SP-SC-82"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4902"]
+        }
       },
       {
         "words": "The accessible name of the token field is \"GitHub token\" (SP-SC-29). No line of SC-01a quotes it, and a picture does not show it. Only the lines SE-05.21 to SE-05.24 of a different feature have it.",
         "source": "SP-SC-29",
         "verdict": "not-covered",
-        "rows": ["SC-01a.24", "SC-01a.25", "SC-01a.26", "SP-SC-29"]
+        "rows": ["SC-01a.24", "SC-01a.25", "SC-01a.26", "SP-SC-29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.83"]
+        }
       },
       {
         "words": "`aria-expanded` of the button \"Toggle GitHub details\" follows the state of the details (SP-SC-23). Lines 8 to 10 check only that the details show or not.",
         "source": "SP-SC-23",
         "verdict": "not-covered",
-        "rows": ["SC-01a.8", "SC-01a.9", "SC-01a.10", "SP-SC-23"]
+        "rows": ["SC-01a.8", "SC-01a.9", "SC-01a.10", "SP-SC-23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.8", "SC-01a.9", "SC-01a.10"]
+        }
       },
       {
         "words": "For a host with two logins or more, a line with the label \"Account\" at the left holds the select (SP-SC-37). No line quotes \"Account\".",
         "source": "SP-SC-37",
         "verdict": "not-covered",
-        "rows": ["SC-01a.46", "SP-SC-37"]
+        "rows": ["SC-01a.46", "SP-SC-37"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.46"]
+        }
       },
       {
         "words": "A second click turns the switch \"Offer GitHub when adding or publishing a project\" on again, and GitHub comes back in the add and publish dialogs. No line turns it on again.",
         "source": "SP-SC-22",
         "verdict": "not-covered",
-        "rows": ["SC-01a.14", "SC-01a.15", "SP-SC-22", "SP-SC-86"]
+        "rows": ["SC-01a.14", "SC-01a.15", "SP-SC-22", "SP-SC-86"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.84", "SC-01a.85"]
+        }
       },
       {
         "words": "SP-SC-19: GitHub counts as authenticated, with a green dot, also when each host is off and a token is saved. SC-01a.6 has this start and cites SP-SC-19, but states nothing about the dot.",
         "source": "SP-SC-19",
         "verdict": "in-part",
-        "rows": ["SC-01a.3", "SC-01a.4", "SC-01a.6", "SP-SC-19"]
+        "rows": ["SC-01a.3", "SC-01a.4", "SC-01a.6", "SP-SC-19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.86"]
+        }
       },
       {
         "words": "\"Save\" is disabled when \"Host\" or \"Token\" is empty or has only spaces. The lines have an empty Token, a Token of spaces and an empty Host, but not a Host of spaces.",
         "source": "SP-SC-31",
         "verdict": "in-part",
-        "rows": ["SC-01a.31", "SC-01a.32", "SC-01a.33", "SP-SC-31"]
+        "rows": ["SC-01a.31", "SC-01a.32", "SC-01a.33", "SP-SC-31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.87"]
+        }
       },
       {
         "words": "\"Remove\" removes the token of the host in \"Host\" only. SC-01a.38 has one saved host, so it passes also when Remove clears the tokens of each host. The line needs two saved hosts and \"Saved for github.acme.dev.\" after the click.",
         "source": "SP-SC-32",
         "verdict": "in-part",
-        "rows": ["SC-01a.38", "SP-SC-32"]
+        "rows": ["SC-01a.38", "SP-SC-32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.88"]
+        }
       },
       {
         "words": "Off means that Cogwork does not use a `gh` login on that host. SC-01a.55 is the only line for the effect, and it cannot fail (see its own item).",
         "source": "SP-SC-36",
         "verdict": "in-part",
-        "rows": ["SC-01a.55", "SP-SC-36"]
+        "rows": ["SC-01a.55", "SP-SC-36"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.55"]
+        }
       },
       {
         "words": "AS-4903: with a host that is not valid, \"Save\" keeps the two texts. SC-01a.42 does not say that \"Host\" still has \"not a host\" and \"Token\" still has its text.",
         "source": "AS-4903",
         "verdict": "in-part",
-        "rows": ["SC-01a.42", "AS-4903"]
+        "rows": ["SC-01a.42", "AS-4903"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.89"]
+        }
       },
       {
         "words": "After a restart the status line AND the placeholder come from the store. SC-01a.44 has only \"Saved for github.com.\" and not the placeholder \"Stored secret, enter a new value to replace\".",
         "source": "SP-SC-85",
         "verdict": "in-part",
-        "rows": ["SC-01a.44", "SP-SC-85"]
+        "rows": ["SC-01a.44", "SP-SC-85"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.44"]
+        }
       },
       {
         "words": "AS-4904: the text of \"Token\" is not saved with no click on \"Save\"; Cogwork keeps it in memory until the app quits. SC-01a.45 checks that the text is there, but not that the status line still says \"No token saved; ...\" and not that the field is empty after a restart.",
         "source": "AS-4904",
         "verdict": "in-part",
-        "rows": ["SC-01a.45", "AS-4904"]
+        "rows": ["SC-01a.45", "AS-4904"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.45", "SC-01a.90"]
+        }
       },
       {
         "words": "SP-SC-116: the offered switch, the on value of a host and the picked login are settings for the machine in the Settings file, with the host in the key (`sourceControl.hosts.<host>.enabled`, `.login`). Lines 16, 49 and 54 check only that the values stay after a restart; no line reads them in `settings.jsonc`.",
         "source": "SP-SC-116",
         "verdict": "in-part",
-        "rows": ["SC-01a.16", "SC-01a.43", "SC-01a.49", "SC-01a.54", "SP-SC-116"]
+        "rows": ["SC-01a.16", "SC-01a.43", "SC-01a.49", "SC-01a.54", "SP-SC-116"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.91", "SC-01a.92", "SC-01a.93"]
+        }
       },
       {
         "words": "SP-SC-117 has two forms: \"Authenticated as ${account} · ${detail}\" and \"Authenticated · ${detail}\". Only the first has a line (SC-01a.79).",
         "source": "SP-SC-117",
         "verdict": "not-covered",
-        "rows": ["SC-01a.79", "SP-SC-117"]
+        "rows": ["SC-01a.79", "SP-SC-117"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "SP-SC-117 has the aspect `words`: a picture compare proves it, and it needs no line. No row says when the scan gives a detail with no account, and in t3code the detail of an authenticated GitHub comes only with the login (`GitHubSourceControlProvider.ts`, the probe), so a Scenario cannot reach the second form."
+        }
       },
       {
         "words": "SC-01a.14, 15, 17 and 18 describe the surfaces and do not name them: \"the list of the sources of a new Project\" (the Add Project browser, with the row \"GitHub repository\" of PJ-03.26), \"the dialog that publishes a Repository\" (\"Publish repository\", with the card \"GitHub\" of PJ-04.19), and \"no entry for GitHub\". Each line needs the quoted labels.",
         "source": "SP-SC-22",
         "verdict": "wrong",
-        "rows": ["SC-01a.14", "SC-01a.15", "SC-01a.17", "SC-01a.18", "SP-SC-22", "FS-A3"]
+        "rows": ["SC-01a.14", "SC-01a.15", "SC-01a.17", "SC-01a.18", "SP-SC-22", "FS-A3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a.14", "SC-01a.15", "SC-01a.17", "SC-01a.18"]
+        }
       },
       {
         "words": "Lines of other features that cite SP-SC-22 name the page \"Source control\" (PJ-02.15, PJ-03.26, PJ-03.27, PJ-04.19; also PJ-04.18). The page is \"Source control & issues\" (SP-SC-1), as the SC-01a lines say. The PJ lines are the ones to correct.",
         "source": "SP-SC-22",
         "verdict": "wrong",
-        "rows": ["PJ-02.15", "PJ-03.26", "PJ-03.27", "PJ-04.18", "PJ-04.19", "SP-SC-1"]
+        "rows": ["PJ-02.15", "PJ-03.26", "PJ-03.27", "PJ-04.18", "PJ-04.19", "SP-SC-1"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "SP-SC-1 gives the name \"Source control & issues\", and the lines of SC-01a have it. The fault is only in the lines PJ-02.15, PJ-03.26, PJ-03.27, PJ-04.18 and PJ-04.19 of projects-add, and that area has it in its list."
+        }
       },
       {
         "words": "`files` of SC-01a lack parts of the feature: apps/web/src/components/settings/settingsSearch.ts (the search entry of the row), packages/source-control-core/src/shared/definition.ts (the settings `hosts` and `tokens`), apps/server/src/sourceControl/sourceControlHostSecrets.ts (the token goes to the secret store) and packages/client-runtime/src/sourceControlClients.ts (the read of the two settings).",
         "source": "SP-SC-25",
         "verdict": "wrong",
-        "rows": ["SC-01a"]
+        "rows": ["SC-01a"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-01a"]
+        }
       }
     ]
   }

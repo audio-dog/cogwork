@@ -25,7 +25,11 @@
       "packages/source-control-github/src/shared/definition.ts",
       "packages/source-control-github/src/server/GitHubSourceControlProvider.ts",
       "packages/source-control-github/src/server/gitHubAuthStatus.ts",
-      "packages/source-control-github/src/server/GitHubCredentials.ts"
+      "packages/source-control-github/src/server/GitHubCredentials.ts",
+      "apps/web/src/components/settings/settingsSearch.ts",
+      "packages/source-control-core/src/shared/definition.ts",
+      "apps/server/src/sourceControl/sourceControlHostSecrets.ts",
+      "packages/client-runtime/src/sourceControlClients.ts"
     ],
     "bears": [
       "FS-A3",
@@ -91,7 +95,32 @@
       "AS-4901",
       "AS-4902",
       "AS-4903",
-      "AS-4904"
+      "AS-4904",
+      "AS-4607",
+      "AS-7402",
+      "LO-41",
+      "SP-Q303",
+      "MA-907",
+      "CS-12",
+      "MA-328",
+      "RD-2116",
+      "RD-104",
+      "RD-304",
+      "RD-332",
+      "RD-409",
+      "RD-505",
+      "RD-543",
+      "RD-548",
+      "RD-549",
+      "RD-1427",
+      "RD-1704",
+      "RD-1705",
+      "RD-1706",
+      "RD-1707",
+      "RD-1711",
+      "RD-1713",
+      "RD-1725",
+      "RD-1757"
     ]
   },
   {
@@ -134,7 +163,8 @@
       "apps/server/src/textGeneration/TextGeneration.ts",
       "apps/server/src/textGeneration/TextGenerationPresets.ts",
       "packages/provider-core/src/server/textGenerationPrompts.ts",
-      "packages/source-control-github/src/server/gitHubChangeRequestTemplate.ts"
+      "packages/source-control-github/src/server/gitHubChangeRequestTemplate.ts",
+      "packages/source-control-github/src/server/GitHubSourceControlProvider.ts"
     ],
     "bears": [
       "FS-R1",
@@ -176,7 +206,12 @@
       "SP-FR-146",
       "AS-4904",
       "AS-4905",
-      "AS-4906"
+      "AS-4906",
+      "AS-4605",
+      "AS-4803",
+      "AS-4804",
+      "MA-328",
+      "RD-2116"
     ]
   },
   {
@@ -321,7 +356,8 @@
       "packages/shared/src/threadPullRequests.ts",
       "packages/provider-core/src/server/runtimeInstructions.ts",
       "apps/server/src/mcp/toolkits/pullRequests/tools.ts",
-      "apps/server/src/mcp/toolkits/pullRequests/handlers.ts"
+      "apps/server/src/mcp/toolkits/pullRequests/handlers.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts"
     ],
     "bears": [
       "CM-07",
@@ -339,8 +375,12 @@
       "LP-148",
       "LP-152",
       "LP-250",
-      "AS-4901",
-      "AS-4907"
+      "AS-4907",
+      "MA-905",
+      "PM-33",
+      "SS-43",
+      "AS-4605",
+      "AS-4910"
     ]
   },
   {
@@ -384,7 +424,8 @@
       "AS-226",
       "AS-4907",
       "AS-4908",
-      "AS-4909"
+      "AS-4909",
+      "CM-42"
     ]
   },
   {
@@ -405,7 +446,9 @@
       "docs/user/source-control.md",
       "packages/provider-core/src/server/runtimeInstructions.ts",
       "apps/server/src/mcp/toolkits/pullRequests/handlers.ts",
-      "apps/server/src/mcp/toolkits/pullRequests/tools.ts"
+      "apps/server/src/mcp/toolkits/pullRequests/tools.ts",
+      "apps/server/src/git/GitManager.ts",
+      "apps/server/src/pullRequest/PullRequestService.ts"
     ],
     "bears": [
       "FS-R2",
@@ -425,7 +468,40 @@
       "GC-63",
       "MA-1006",
       "MA-1009",
-      "MA-807"
+      "MA-807",
+      "MA-1001",
+      "MA-1024",
+      "AS-6504",
+      "AS-7024",
+      "GC-71",
+      "TO-04",
+      "TO-A7",
+      "DL-11",
+      "DL-12",
+      "MA-1010",
+      "MA-1011",
+      "MA-1012",
+      "MA-1032",
+      "MA-306",
+      "RD-1224",
+      "RD-1248",
+      "RD-1249",
+      "RD-1250",
+      "RD-1251",
+      "RD-1252",
+      "RD-1253",
+      "RD-1254",
+      "RD-1256",
+      "RD-1257",
+      "RD-1444",
+      "RD-1512",
+      "RD-1515",
+      "RD-1640",
+      "RD-1712",
+      "RD-1720",
+      "RD-1758",
+      "RD-1827",
+      "RD-2024"
     ]
   }
 ]

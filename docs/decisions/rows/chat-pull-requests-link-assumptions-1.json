@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-SC-80 to SP-SC-84 take texts of t3code that name a server, and they ask for words of Cogwork. The dialog that links a pull request also has a text with \"environment\". No row gives the final words. The spec assumes that \"on this server\", \"on the server\", \"on the server host\" and \"in this environment\" become \"on this machine\", that \"change request\" becomes \"pull request\", and that \"workspace\" becomes \"Project\". So the texts are: \"Not available on this machine: {hint}\"; \"GitHub is not authenticated on this machine. Sign in or configure credentials using the gh tool to enable pull request features.\"; \"Sign in with `gh auth login` on this machine, then rescan to choose accounts here.\"; \"GH_TOKEN is set on this machine, so it overrides the account chosen here until it is unset.\"; \"Using GH_TOKEN from the environment of this machine; it overrides the account chosen in Settings.\"; and \"No project on this machine can read {host}/{repository}.\" The other choice: \"Cogwork\" in place of the server, as in SP-SC-129.",
+    "words": "SP-SC-80 to SP-SC-84 take texts of t3code that name a server, and they ask for words of Cogwork. No row gives the final words. The spec assumes that \"on this server\", \"on the server\" and \"on the server host\" become \"on this machine\", that \"change request\" becomes \"pull request\", and that \"workspace\" becomes \"Project\". So the texts are: \"Not available on this machine: {hint}\"; \"GitHub is not authenticated on this machine. Sign in or configure the gh tool on this machine to enable pull request features.\"; \"Sign in with `gh auth login` on this machine, then rescan to choose accounts here.\"; \"GH_TOKEN is set on this machine, so it overrides the account chosen here until it is unset.\"; and \"Using GH_TOKEN from the environment of this machine; it overrides the account chosen in Settings.\" The other choice: \"Cogwork\" in place of the server, as in SP-SC-129.",
     "reason": "SP-SC-80 gives \"this machine\" for \"the server\". The other words are those of t3code (CD-08).",
     "sources": [],
     "proof": "scenario",
@@ -15,12 +15,12 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-SC-78 to SP-SC-80 and SP-SC-85 ask for states of the page \"Source control & issues\" that no Scenario can reach: they last for an instant, or they start from a fault inside Cogwork. The spec assumes these states. While the first scan runs, the sections \"Version Control\" and \"Source control providers\" each show two skeleton rows. While a scan runs, the button \"Rescan Git and hosting integrations\" does not react, and its icon turns. When the scan gives no row, the section \"Version Control\" shows \"Nothing detected yet\" with \"Install Git on this machine, add optional hosting integrations or credentials your Project needs, then rescan.\" and the button \"Scan\". When the scan fails, it shows \"Could not scan this machine\" with the text of the error and the button \"Scan\". While a token is saved or removed, the fields and the two buttons do not react. When the save or the remove fails, the details show the text of the error below the fields, the field \"Token\" keeps its text, and the status line does not change. The other choice: an error shows only as a toast.",
-    "reason": "The states and the texts are those of t3code (`SourceControlSettings.tsx`, `SourceControlTokenSettings.tsx`), with the words of AS-4901. LO-37 rejects the section \"Server environment\", so the empty state is in \"Version Control\". SP-SC-85 asks for an error text, and it is at the fields, as the error line of SP-SC-88.",
+    "words": "SP-SC-79, SP-SC-82 and SP-SC-85 ask for states of the page \"Source control & issues\" that no Scenario can reach: they last for an instant, or they start from a fault inside Cogwork. AS-4607 has the other states of the scan. The spec assumes these states. While the first scan runs, the sections \"Version Control\" and \"Source control providers\" each show two skeleton rows. When the scan finds `gh` and gives no answer about the sign-in, the row \"GitHub\" shows \"Available\". While a token is saved or removed, the fields and the two buttons do not react. When the save or the remove fails, the details show the text of the error below the fields, the field \"Token\" keeps its text, and the status line does not change. The other choice: an error shows only as a toast.",
+    "reason": "The states and the texts are those of t3code (`SourceControlSettings.tsx`, `SourceControlTokenSettings.tsx`). SP-SC-85 asks for an error text, and it is at the fields, as the error line of SP-SC-88.",
     "sources": [],
     "proof": "module-test",
     "state": "open",
-    "cites": ["SP-SC-79", "SP-SC-80"]
+    "cites": ["SP-SC-79"]
   },
   {
     "id": "AS-4903",
@@ -95,6 +95,17 @@
     "system": "chat",
     "words": "MA-1004 gives three causes for the activity \"working\", and a watch of a pull request is not one of them. t3code keeps the thread in \"Working\" while the checks of the watched pull request run. The spec assumes that a watch does not change the activity: a thread that only watches is idle, its card is in the open list, and the person can settle it. The other choice: the thread is in the shelf \"Working\" while the checks run, as in t3code.",
     "reason": "MA-1004 is the newer row, and it says that each other case is idle. TH-19.63 already has such a thread in the open list. WR-47 refuses Settle while a thread works, and GC-73 says that a settle stops the watch.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4910",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-905 says that each pull request works on one Repository at a time. No row says which Repository a number names in the dialog \"Link pull request\" and in the Tool `thread-link` (AS-4907) when the working folder of a thread has two or more Repositories. In the dialog, a number names a pull request of the Repository that the Repository picker of the Git actions has selected (AS-4605). In the Tool, a number is a Tool failure that asks for the URL. A URL names its own Repository in the two. The other choice: the Tool also uses the Repository of the picker.",
+    "reason": "AS-4105 has the same rule for the menu of `#`. The agent does not see the picker, so with a number it could link the wrong pull request, and nothing shows it.",
     "sources": [],
     "proof": "scenario",
     "state": "open"

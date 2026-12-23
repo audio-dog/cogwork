@@ -11,91 +11,151 @@
         "words": "AS-4804 disables \"Create PR\" on the default branch (line GI-20.17 says the same, and t3code does it). SC-02.7 clicks \"Create PR\" on \"main\" and expects the dialog \"Push & create PR from default branch?\". The start is not reachable and two lines contradict. Rewrite: \"Create PR\" is disabled on the default branch, and the question of GC-62 covers \"Push\" and \"Commit & push\" (GI-20).",
         "source": "AS-4804",
         "verdict": "wrong",
-        "rows": ["SC-02.7", "GI-20.17"]
+        "rows": ["SC-02.7", "GI-20.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02.7"]
+        }
       },
       {
         "words": "SC-02.8 clicks \"Check out feature branch & continue\" in a state with a commit and no local change. GI-20.4 (and t3code) disable the button with no local change. It also starts from the dialog that AS-4804 makes unreachable.",
         "source": "GC-62",
         "verdict": "wrong",
-        "rows": ["SC-02.8", "GI-20.4"]
+        "rows": ["SC-02.8", "GI-20.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02.8"]
+        }
       },
       {
         "words": "SC-02.9 starts with the dialog \"Push & create PR from default branch?\" open. No control opens it (AS-4804, GI-20.17).",
         "source": "AS-4804",
         "verdict": "wrong",
-        "rows": ["SC-02.9", "GI-20.17"]
+        "rows": ["SC-02.9", "GI-20.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
       },
       {
         "words": "SC-02.27 expects that the request has no \"Repair the old login\" with empty Custom instructions. The request for a pull request text always has the commits of the range base..head in all styles (t3code GitManager.ts, commitSummary; textGenerationPrompts.ts \"Commits:\"). If the last commit is in the pull request, the line cannot pass. The subject that proves \"no repository style\" is that of a commit that is already on the base branch.",
         "source": "SP-SC-122",
         "verdict": "wrong",
-        "rows": ["SC-02.27", "SP-SC-94"]
+        "rows": ["SC-02.27", "SP-SC-94"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02.27"]
+        }
       },
       {
         "words": "SC-02.24 expects the subject of the last commit in the request with \"Repository conventions\". That commit is in the range of the pull request, so the request has it in each style, and the line passes when the style has no effect. Use a commit that is only on the base branch.",
         "source": "SP-SC-94",
         "verdict": "wrong",
-        "rows": ["SC-02.24"]
+        "rows": ["SC-02.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02.24"]
+        }
       },
       {
         "words": "SP-SC-67: for a Project the text area shows and saves the text of that Project. SC-02.22 does not give the style of \"All projects\": with the default \"Repository conventions\" no text area shows, and the line passes also when the text went to the machine. SC-02.52 proves the save only. No line selects a Project again and sees its own saved text in the area.",
         "source": "SP-SC-67",
         "verdict": "in-part",
-        "rows": ["SC-02.22", "SC-02.52"]
+        "rows": ["SC-02.22", "SC-02.52"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02.22", "SC-02.62"]
+        }
       },
       {
         "words": "SC-02.59 quotes \"This file cannot hold this setting. The key is ignored.\", and its only cited row SP-SC-115 does not give this text. Add the row that gives it (SP-FR-146, in the bears) to cites.",
         "source": "SP-SC-115",
         "verdict": "wrong",
-        "rows": ["SC-02.59", "SP-FR-146"]
+        "rows": ["SC-02.59", "SP-FR-146"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02.59"]
+        }
       },
       {
         "words": "GC-60: \"open a pull request\" alone. The action \"Create PR\" (branch is pushed, no pull request) has no line that clicks it and gets a pull request, here or in GI-05 (GI-05.7 shows the label only). SC-02.7 is the only line that clicks \"Create PR\".",
         "source": "GC-60",
         "verdict": "not-covered",
-        "rows": ["SC-02.1", "SC-02.7", "GI-05.7"]
+        "rows": ["SC-02.1", "SC-02.7", "GI-05.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02.63"]
+        }
       },
       {
         "words": "AS-4804 is not in the bears of SC-02: \"Create PR\" is disabled on the default branch, and each control that opens a pull request there asks first.",
         "source": "AS-4804",
         "verdict": "not-covered",
-        "rows": ["SC-02"]
+        "rows": ["SC-02"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02", "SC-02.7", "SC-02.8"]
+        }
       },
       {
         "words": "AS-4803 is not in the bears of SC-02: the texts of the default branch question say \"branch\" and not \"ref\". GI-05.23 has \"Commit & push to default ref?\", which contradicts AS-4803 and GI-20.9 (GI-05 is a different feature; the line is to correct there).",
         "source": "AS-4803",
         "verdict": "not-covered",
-        "rows": ["SC-02", "GI-05.23", "GI-20.9"]
+        "rows": ["SC-02", "GI-05.23", "GI-20.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02", "SC-02.8"]
+        }
       },
       {
         "words": "AS-4605 is not in the bears of SC-02: the Repository picker of the Git actions is the part \"Repositories\" of the thread details card. SC-02.10 says \"selects the second Repository for the Git actions\" and names no control.",
         "source": "AS-4605",
         "verdict": "not-covered",
-        "rows": ["SC-02.10"]
+        "rows": ["SC-02.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02", "SC-02.10"]
+        }
       },
       {
         "words": "SP-SC-62 gives the row hidden search words (\"repository conventions conventional commits custom instructions commit messages change pr pull request merge request titles descriptions body style prompt write my own\"). A picture does not show them, and no line searches one and gets the row \"Commit and pull request writing\".",
         "source": "SP-SC-62",
         "verdict": "not-covered",
-        "rows": ["SC-02"]
+        "rows": ["SC-02"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02.64"]
+        }
       },
       {
         "words": "SP-SC-71 gives the row \"Follow pull request templates\" hidden search words (\"repository pr pull request merge request change request description structure\"). SC-02.40 searches the title only.",
         "source": "SP-SC-71",
         "verdict": "not-covered",
-        "rows": ["SC-02.40"]
+        "rows": ["SC-02.40"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02.65"]
+        }
       },
       {
         "words": "SP-SC-115, SP-SC-67 and SP-SC-71: the Project file cannot hold sourceControl.writingInstructions or sourceControl.followPullRequestTemplates. SC-02.59 checks the writing style only.",
         "source": "SP-SC-115",
         "verdict": "not-covered",
-        "rows": ["SC-02.59"]
+        "rows": ["SC-02.59"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02.66", "SC-02.67"]
+        }
       },
       {
         "words": "files of SC-02 does not have packages/source-control-github/src/server/GitHubSourceControlProvider.ts, which makes the pull request (createChangeRequest, called from GitManager.ts). apps/server/src/textGeneration/TextGeneration.ts only passes the call on.",
         "source": "SC-02",
         "verdict": "wrong",
-        "rows": ["SC-02"]
+        "rows": ["SC-02"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-02"]
+        }
       }
     ]
   },
@@ -111,37 +171,61 @@
         "words": "SC-09.12 says that for a URL of a repository that no Project has, the dialog shows \"No project on this machine can read github.com/acme/other.\" and \"Link\" is disabled. No cited row has this condition: AS-4901 gives words only. t3code does not do it: hasProject is linking.canLink(url), which is true for each URL that parses (LinkPullRequestDialog.tsx, usePullRequestLinking.ts), and the docs say that a thread links pull requests across repositories. With CD-07 the dialog previews and links it.",
         "source": "AS-4901",
         "verdict": "wrong",
-        "rows": ["SC-09.12"]
+        "rows": ["SC-09.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-09.12", "AS-4901"]
+        }
       },
       {
         "words": "SC-09.37 needs a Workflow with a Trigger and a new Run. write.md puts such a step in an AU- feature of the Workflows spec. CM-07 has the proof module-test. Move the line to the automation feature or remove it.",
         "source": "CM-07",
         "verdict": "wrong",
-        "rows": ["SC-09.37"]
+        "rows": ["SC-09.37"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
       },
       {
         "words": "MA-905 is not in the bears of SC-09 and no line or assumption says which Repository a bare number means (\"12\" or \"#12\" in the dialog \"Link pull request\" and in thread-link) when the working folder has two Repositories. t3code uses the one repository of the Project of the thread. AS-4907 says \"the Repository of the thread\", which does not exist as one thing here. AS-4105 and AS-5004 answer the same question for two other places only.",
         "source": "MA-905",
         "verdict": "not-covered",
-        "rows": ["SC-09.6", "AS-4907"]
+        "rows": ["SC-09.6", "AS-4907"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-09", "SC-09.38", "SC-09.39", "AS-4910"]
+        }
       },
       {
         "words": "GC-71: Cogwork links the pull request of the branch only when it is open. No line has a branch whose pull request is merged or closed and is not linked (SC-09.22 passes also when each pull request of the branch is linked).",
         "source": "GC-71",
         "verdict": "not-covered",
-        "rows": ["SC-09.22"]
+        "rows": ["SC-09.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-09.40"]
+        }
       },
       {
         "words": "AS-4907: thread-link takes the number of a pull request in place of the URL. SC-09.29 to SC-09.33 use a URL or a bad text only.",
         "source": "AS-4907",
         "verdict": "not-covered",
-        "rows": ["SC-09.29"]
+        "rows": ["SC-09.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-09.41"]
+        }
       },
       {
         "words": "files of SC-09 does not have apps/server/src/orchestration-v2/Orchestrator.ts, which runs the commands thread.pull-request.link and unlink (with the record of a removed link).",
         "source": "SC-09",
         "verdict": "wrong",
-        "rows": ["SC-09"]
+        "rows": ["SC-09"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SC-09"]
+        }
       }
     ]
   }

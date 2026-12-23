@@ -26,7 +26,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person saves a token for github.com. The app starts again, and the line below the fields is \"Saved for github.com.\"",
+    "words": "A person saves a token for github.com. The app starts again, and the details of the row \"GitHub\" show \"Saved for github.com.\" and the placeholder \"Stored secret, enter a new value to replace\" in the field \"Token\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-01a",
@@ -37,7 +37,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person types a token in the field \"Token\", goes to the page \"General\" with no click on \"Save\", and comes back to the details of the row \"GitHub\". The field \"Token\" has a text, and the button \"Save\" is enabled.",
+    "words": "No token is saved. A person types a token in the field \"Token\", goes to the page \"General\" with no click on \"Save\", and comes back to the details of the row \"GitHub\". The field \"Token\" has a text, the button \"Save\" is enabled, and the line below the fields is \"No token saved; Cogwork uses GH_TOKEN or the gh login.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-01a",
@@ -48,7 +48,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "`gh` has the logins \"octocat\", which is active, and \"octo-work\" for github.com. A person opens the details of the row \"GitHub\". The select \"GitHub account for github.com\" shows \"Active gh account (octocat)\".",
+    "words": "`gh` has the logins \"octocat\", which is active, and \"octo-work\" for github.com. A person opens the details of the row \"GitHub\". Below \"github.com\", a line has the label \"Account\" and the select \"GitHub account for github.com\", which shows \"Active gh account (octocat)\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-01a",
@@ -147,7 +147,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "No token is saved, `GH_TOKEN` is not set, and \"Use GitHub on github.com\" is off. The clock moves 5 minutes forward. The fake GitHub gets no request with a token of `gh`.",
+    "words": "No token is saved, `GH_TOKEN` is not set, `gh` has the login \"octocat\" for github.com, and a thread has a linked pull request. A person turns off \"Use GitHub on github.com\", and the clock moves 5 minutes forward. After the click, the fake GitHub gets no request with the token that `gh` has for \"octocat\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-01a",
@@ -288,19 +288,6 @@
     "cites": ["SP-SC-13", "SP-SC-78"]
   },
   {
-    "id": "SC-01a.68",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The page \"Source control & issues\" is open, and `gh` has no login. \"octocat\" signs in with `gh`, and a person goes to a different app and comes back. The row \"GitHub\" shows \"Authenticated as octocat\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlSettings.tsx#L484"
-    ],
-    "proof": "scenario",
-    "feature": "SC-01a",
-    "cites": ["SP-SC-100"]
-  },
-  {
     "id": "SC-01a.69",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -329,7 +316,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "`gh` is on the machine with no login, and no token is saved. A person opens the page \"Source control & issues\". The row \"GitHub\" shows the badge \"Not authenticated\" and \"GitHub is not authenticated on this machine. Sign in or configure credentials using the gh tool to enable pull request features.\"",
+    "words": "`gh` is on the machine with no login, and no token is saved. A person opens the page \"Source control & issues\". The row \"GitHub\" shows the badge \"Not authenticated\" and \"GitHub is not authenticated on this machine. Sign in or configure the gh tool on this machine to enable pull request features.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlSettings.tsx#L241"
     ],

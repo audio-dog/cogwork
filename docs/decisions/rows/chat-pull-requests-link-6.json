@@ -55,17 +55,6 @@
     "cites": ["CM-42"]
   },
   {
-    "id": "SC-09.37",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Workflow with the Trigger \"The checks of a pull request failed\" is on, and the open pull request #12 of a person with write access is linked to a chat thread. A check of #12 fails on the fake GitHub. The thread list shows the thread of a new Run for #12.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "SC-09",
-    "cites": ["CM-07"]
-  },
-  {
     "id": "SC-10.1",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -88,7 +77,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SC-10",
-    "cites": ["TO-11", "AS-4907"]
+    "cites": ["TO-11", "AS-4907", "CM-42"]
   },
   {
     "id": "SC-10.3",
