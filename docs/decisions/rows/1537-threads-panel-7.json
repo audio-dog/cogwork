@@ -26,7 +26,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent asks a question in a thread that is not open. The title in the row of the thread in the list has medium weight and the full text colour.",
+    "words": "The agent asks a question in a thread that is not open, and it waits for the answer. The title in the row of the thread in the list has medium weight and the full text colour.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",

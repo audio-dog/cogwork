@@ -150,11 +150,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicks \"Terminal\" in the menu of \"Add panel surface\". The right panel shows a new tab with a new terminal.",
+    "words": "The tab \"Terminal\" of the right panel shows \"Terminal 1\". A person clicks \"Terminal\" in the menu of \"Add panel surface\". The right panel shows a new tab \"Terminal 2\" with a new terminal, and the tab \"Terminal\" stays.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["LP-149", "AS-304"]
+    "cites": ["LP-149", "AS-304", "AS-5401"]
   },
   {
     "id": "TH-25.15",
@@ -355,7 +355,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-26",
-    "cites": ["SP-CH-11", "SP-CH-14", "LP-294"]
+    "cites": ["SP-CH-11", "SP-CH-14", "LP-294", "SP-CH-22"]
   },
   {
     "id": "TH-26.3",
@@ -388,7 +388,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-26",
-    "cites": ["SP-CH-11", "SP-CH-14", "LP-294"]
+    "cites": ["SP-CH-11", "SP-CH-14", "LP-294", "SP-CH-22"]
   },
   {
     "id": "TH-26.6",

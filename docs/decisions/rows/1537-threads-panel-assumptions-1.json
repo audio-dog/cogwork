@@ -116,7 +116,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "`Mod+}` and `Mod+{` have no condition (KB-28, KB-30). With the focus in a terminal, macOS gives the same keys to the commands of the terminal (KB-64, KB-66), and Windows and Linux do not (KB-63, KB-65). A Scenario runs with the platform macOS only (UP-14). The spec assumes a test of the module for the other platforms: with the focus in a terminal on Windows and on Linux, `Mod+}` gives the command `thread.next`, and `Mod+{` gives the command `thread.previous`. The other choice: no proof for this case.",
+    "words": "KB-28 and KB-30 give `Mod+}` and `Mod+{` no condition, and AS-3405 gives them the condition `!terminalFocus || !isMac`. With the focus in a terminal, macOS gives the same keys to the commands of the terminal (KB-64, KB-66), and Windows and Linux do not (KB-63, KB-65). A Scenario runs with the platform macOS only (UP-14). The spec assumes a test of the module for the other platforms: with the focus in a terminal on Windows and on Linux, `Mod+}` gives the command `thread.next`, and `Mod+{` gives the command `thread.previous`. The other choice: no proof for this case.",
     "reason": "KB-28 and KB-30 say that the rule always applies, and AS-2322 gives no option of a Scenario that changes the platform.",
     "sources": [],
     "proof": "module-test",

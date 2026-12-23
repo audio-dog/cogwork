@@ -59,11 +59,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent calls the Tool `thread-start` with a fork of its own thread. The section \"Lineage\" of the details card shows the new thread.",
+    "words": "The agent calls the Tool `thread-start` with a message and `fork: true`. The section \"Lineage\" of the details card shows the new thread.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-28",
-    "cites": ["TO-11", "CM-30", "LP-294"]
+    "cites": ["TO-11", "CM-30", "LP-294", "AS-5301"]
   },
   {
     "id": "TH-29.1",
