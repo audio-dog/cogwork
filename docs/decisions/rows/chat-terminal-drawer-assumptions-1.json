@@ -55,17 +55,6 @@
     "state": "open"
   },
   {
-    "id": "AS-5406",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "GC-06 gives the setup card \"Open terminal\", also when Cogwork cannot make the worktree folder. In t3code the button opens the terminal of the setup script, and with no such terminal it does not show. The spec assumes: when a setup action ran, the button opens the terminal drawer with the terminal of that action. When there is no worktree folder, it opens a new terminal in the Project folder. The thread stays in Worktree mode, and the card stays. The other choice: the button shows only when a setup action ran.",
-    "reason": "GC-06 is the later decision, and it names the button for this failure. A person corrects a Git error in the Project folder. GC-06 forbids a different folder for the thread, and a terminal does not change the folder of the thread.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-5407",
     "ticket": 1537,
     "kind": "assumption",

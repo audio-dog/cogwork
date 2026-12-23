@@ -385,6 +385,6 @@
     ],
     "proof": "scenario",
     "feature": "TE-04",
-    "cites": ["LP-290"]
+    "cites": ["LP-290", "AS-4202"]
   }
 ]

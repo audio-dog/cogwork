@@ -127,7 +127,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TE-01",
-    "cites": ["GC-01"]
+    "cites": ["GC-01", "CM-41"]
   },
   {
     "id": "TE-01.12",
@@ -232,7 +232,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TE-01",
-    "cites": ["GC-06", "AS-5406"]
+    "cites": ["GC-06", "AS-4610"]
   },
   {
     "id": "TE-01.21",
@@ -245,7 +245,7 @@
     ],
     "proof": "scenario",
     "feature": "TE-01",
-    "cites": ["GC-06", "AS-5406"]
+    "cites": ["GC-06"]
   },
   {
     "id": "TE-01.22",

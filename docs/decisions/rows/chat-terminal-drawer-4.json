@@ -133,11 +133,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The composer has the chip \"Terminal 1 lines 2-4\" and the text \"Look at this\". A person removes the chip and sends the message. The Harness gets \"Look at this\" and no text of the terminal.",
+    "words": "The composer has the chip \"Terminal 1 lines 2-4\" and the text \"Look at this\". A person clicks \"Remove Terminal 1 lines 2-4\" on the chip and sends the message. The Harness gets \"Look at this\" and no text of the terminal.",
     "sources": [],
     "proof": "scenario",
     "feature": "TE-04",
-    "cites": ["LP-290"]
+    "cites": ["LP-290", "AS-4202"]
   },
   {
     "id": "TE-04.13",
@@ -270,14 +270,14 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The machine has no editor, and a terminal shows the path of a file that exists. A person clicks the path. The terminal shows a line that starts with \"[terminal] No available editor can open\".",
+    "words": "The machine has no editor other than the file manager of the system, and a terminal shows \"src/app.ts\", the path of a file that exists. A person clicks the path. The file manager gets the path of `src/app.ts`.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/editorPreferences.ts#L50",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L165"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/editorPreferences.ts#L70",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/editor.ts#L148"
     ],
     "proof": "scenario",
     "feature": "TE-05",
-    "cites": ["AS-5403"]
+    "cites": ["SP-Q511", "AS-5403"]
   },
   {
     "id": "TE-06.1",
@@ -362,9 +362,9 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The section \"Servers\" shows \"localhost:4173\", and a person puts the pointer on the row. The row shows a stop button with the tooltip \"Stop server\".",
+    "words": "The section \"Servers\" shows \"localhost:4173\", and a person puts the pointer on the row. The row shows the button \"Stop localhost:4173\".",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L309"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L302"
     ],
     "proof": "scenario",
     "feature": "TE-06",
@@ -375,9 +375,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A server on the port 4173 runs in a terminal, and a person clicks its button \"Stop server\" in the details card. The row \"localhost:4173\" goes, and the port 4173 does not answer.",
+    "words": "A server on the port 4173 runs in a terminal, and a person clicks the button \"Stop localhost:4173\" in the details card. The row \"localhost:4173\" goes, and the port 4173 does not answer.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L57"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L57",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L302"
     ],
     "proof": "scenario",
     "feature": "TE-06",
@@ -388,7 +389,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A server on the port 4173 runs in \"Terminal 1\", and a person clicks its button \"Stop server\". \"Terminal 1\" stays in the terminal drawer and takes a new command.",
+    "words": "A server on the port 4173 runs in \"Terminal 1\", and a person clicks the button \"Stop localhost:4173\". \"Terminal 1\" stays in the terminal drawer and takes a new command.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/preview/PortScanner.ts#L71"
     ],

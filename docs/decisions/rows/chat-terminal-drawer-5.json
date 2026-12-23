@@ -1,5 +1,132 @@
 [
   {
+    "id": "TE-01.77",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows with the Project \"docs\", and its terminal drawer is closed. A person presses `Mod+J`. The terminal drawer opens with a terminal.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["AS-5402", "KB-69"]
+  },
+  {
+    "id": "TE-01.78",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\". The buttons \"Split Terminal Horizontally\", \"Split Terminal Vertically\", \"New Terminal\" and \"Close Terminal\" show above the list of terminals, and no button shows at the top right of the terminal.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L2050",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1975"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.79",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\", and a person puts the pointer on the button \"Split Terminal Horizontally\" above the list. The tooltip shows \"Split Terminal Horizontally (⌘D)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L2063"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-67"]
+  },
+  {
+    "id": "TE-01.80",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\", and a person puts the pointer on the button \"Split Terminal Vertically\" above the list. The tooltip shows \"Split Terminal Vertically (⇧⌘D)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L2075"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-68"]
+  },
+  {
+    "id": "TE-01.81",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\", and a person puts the pointer on the button \"New Terminal\" above the list. The tooltip shows \"New Terminal (⌘N)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L2083"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-62"]
+  },
+  {
+    "id": "TE-01.82",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\", and a person puts the pointer on the button \"Close Terminal\" above the list. The tooltip shows \"Close Terminal (⌘W)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L2091"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-61"]
+  },
+  {
+    "id": "TE-01.83",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\", and \"Terminal 2\" is active. A person puts the pointer on the close button of the row \"Terminal 2\" in the list. The tooltip shows \"Close Terminal 2 (⌘W)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1560"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-61"]
+  },
+  {
+    "id": "TE-01.84",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\", and \"Terminal 2\" is active. A person puts the pointer on the close button of the row \"Terminal 1\" in the list. The tooltip shows \"Close Terminal 1\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1560"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Terminal close confirmation\" is off. The right panel has the added tab \"Terminal 2\" with one terminal. A person clicks the button \"Close Terminal 2\" of the tab. The tab \"Terminal 2\" goes, and the right panel stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L1144"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["AS-304"]
+  },
+  {
+    "id": "TE-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Look at\" and then the chip \"Terminal 1 line 3\", and the cursor is immediately after the chip. A person presses Backspace one time. The full chip goes, and the text \"Look at\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": ["AS-4202"]
+  },
+  {
     "id": "TE-06.11",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -48,6 +175,87 @@
     "proof": "scenario",
     "feature": "TE-06",
     "cites": ["SP-AP-44", "SP-AP-34", "SP-AP-171"]
+  },
+  {
+    "id": "TE-06.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"localhost:4173\" shows its button \"Stop localhost:4173\", and a person puts the pointer on the button. A tooltip at the left of the button shows \"Stop server\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L309"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  },
+  {
+    "id": "TE-06.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent serves a page on the port 4174 while its turn works, and a person clicks the button \"Stop localhost:4174\" in the details card. The row \"localhost:4174\" goes, and the port 4174 does not answer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L57",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L302"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": ["AS-5404"]
+  },
+  {
+    "id": "TE-06.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped the server of the agent on the port 4174 while the turn of the agent works. The turn continues, and the thread shows the reply of the agent at its end.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/preview/PortScanner.ts#L71"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": ["AS-5404"]
+  },
+  {
+    "id": "TE-06.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Nine servers run in the terminals of the thread. The section \"Servers\" shows four rows and the button \"Show 4 more\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L345"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  },
+  {
+    "id": "TE-06.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Nine servers run in the terminals of the thread, and a person clicks \"Show 4 more\". The section \"Servers\" shows eight rows and the button \"Show 1 more\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L332",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L345"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  },
+  {
+    "id": "TE-06.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person runs `exec python3 -m http.server 4173` in a terminal, so the server is the process of the terminal. The person clicks the button \"Stop localhost:4173\" in the details card. A toast shows \"Could not stop server\" and \"This server shares a process group with Cogwork, an agent, or a terminal shell, so it can't be stopped on its own.\", and the row \"localhost:4173\" stays.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L161",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/preview.ts#L372"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
   },
   {
     "id": "TE-07.1",
