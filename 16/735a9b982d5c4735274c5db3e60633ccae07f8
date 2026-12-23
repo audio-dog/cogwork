@@ -1,0 +1,21 @@
+docs/spec/chat/plan-mode.md
+  s_c8d82926218d7d::t_b32eecf6974e2d 45-52
+docs/decisions/rows/1537-plan-mode-assumptions-1.json
+  s_c8d82926218d7d::t_b32eecf6974e2d 34-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "16735a9b982d5c4735274c5db3e60633ccae07f8",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
