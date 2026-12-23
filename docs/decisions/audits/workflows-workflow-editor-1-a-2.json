@@ -1,0 +1,78 @@
+[
+  {
+    "area": "workflow-editor",
+    "round": 1,
+    "feature": "AU-05",
+    "read": "0a4d20c2",
+    "listed": 683,
+    "covered": 628,
+    "items": [
+      {
+        "words": "AS-7023 ends the Run as 'not done' with cause 'the agent reported done, and the condition is still true'; AS-7120 (AU-06.102) keeps the end 'done' in the Run record with cause e.g. 'The check is still red'. The Tool runs and a chain Trigger differ.",
+        "source": "AS-7023",
+        "verdict": "wrong",
+        "rows": ["AU-05.284"]
+      },
+      {
+        "words": "AS-7011 causes ('the time limit of {time}', '3 continuations in a row', 'usage limit', not done = reason of the agent; 'the group in Needs you has the cause as its name') contradict AS-7104 used by AU-06.100-105 ('The time limit of {n} hours', 'The Harness stopped', 'A usage limit', 'The agent did not do it').",
+        "source": "AS-7011",
+        "verdict": "wrong",
+        "rows": ["AU-05.287", "AU-05.288"]
+      },
+      {
+        "words": "AU-05.243 quotes 'No free slot'; no cited row has it. The words are in WR-65 (and AS-7111): cite one.",
+        "source": "WM-50",
+        "verdict": "wrong",
+        "rows": ["AU-05.243"]
+      },
+      {
+        "words": "AU-05.245 quotes 'a Run is active' and cites only WM-50, which does not have it. The words are in WM-37: cite it.",
+        "source": "WM-50",
+        "verdict": "wrong",
+        "rows": ["AU-05.245"]
+      },
+      {
+        "words": "AU-05.238/239 say 'The row of the issue shows ...' and name no list or filter. Say: with the filter 'Runs' on, in the group 'Queued'.",
+        "source": "HA-27",
+        "verdict": "wrong",
+        "rows": ["AU-05.238", "AU-05.239"]
+      },
+      {
+        "words": "AU-05.76 has two results ('@tdd' or the text before it), so a Scenario cannot check one; Cmd+Shift+Z redo is in no row.",
+        "source": "MA-539",
+        "verdict": "wrong",
+        "rows": ["AU-05.76"]
+      },
+      {
+        "words": "AU-05.77 needs an input method, which is not in 'What a Scenario can do' (add the ability to verification-proof or use a module-test assumption). 'No menu opens' is in no row, and the input has no '@'.",
+        "source": "MA-539",
+        "verdict": "wrong",
+        "rows": ["AU-05.77"]
+      },
+      {
+        "words": "AU-05.224 'The timeline shows that the setup action ran' describes a text and does not name the part or quote its words.",
+        "source": "SP-A2",
+        "verdict": "wrong",
+        "rows": ["AU-05.224"]
+      },
+      {
+        "words": "WR-65 (words of the queued row and its reasons, the notice of a queued entry) bears on these lines and is not in the bears of AU-05.",
+        "source": "WR-65",
+        "verdict": "not-covered",
+        "rows": ["AU-05.236", "AU-05.243"]
+      },
+      {
+        "words": "files: apps/server/src/mcp/toolkits/workflow/tools.ts and handlers.ts (the Tool t3_workflow) are not listed.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": []
+      },
+      {
+        "words": "files: apps/server/src/workflows/Workflows.ts (the service that starts and holds Runs) is not listed.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": []
+      }
+    ]
+  }
+]

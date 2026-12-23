@@ -1,0 +1,372 @@
+[
+  {
+    "area": "workflow-editor",
+    "round": 1,
+    "feature": "AU-05",
+    "read": "0a4d20c2",
+    "listed": 683,
+    "covered": 628,
+    "items": [
+      {
+        "words": "AU-05.18 says that the header and the menu '...' both have 'Save'. WE-16 gives the menu only 'Run now', 'Export', 'Delete' (AU-05.27, AU-01.13). Correct: each shows no 'Publish', and the header has 'Save'.",
+        "source": "WM-A1",
+        "verdict": "wrong",
+        "rows": ["AU-05.18"]
+      },
+      {
+        "words": "WR-76: the breadcrumb is a nav named 'Workflow breadcrumb'. A picture cannot show the name, and no line has it.",
+        "source": "WR-76",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-2922: relative forms 'just now', '1h ago', '3d ago'. A Run line shows only '12m ago'.",
+        "source": "AS-2922",
+        "verdict": "in-part",
+        "rows": ["AU-05.13"]
+      },
+      {
+        "words": "AS-2922: the time stays current while the Workflow is open. No line moves the clock with the Workflow open.",
+        "source": "AS-2922",
+        "verdict": "not-covered",
+        "rows": ["AU-05.13"]
+      },
+      {
+        "words": "AS-7018: a new Workflow with no save also stays after a restart. AU-05.51 has only a saved one.",
+        "source": "AS-7018",
+        "verdict": "not-covered",
+        "rows": ["AU-05.51"]
+      },
+      {
+        "words": "AS-7016: after a delete of a Workflow, the items that wait for it leave the group 'Queued'. No line.",
+        "source": "AS-7016",
+        "verdict": "not-covered",
+        "rows": ["AU-05.52"]
+      },
+      {
+        "words": "AS-7016: after a delete of a Workflow, its Parks leave 'Needs you'. No line (AU-06.89 is turn off, not delete).",
+        "source": "AS-7016",
+        "verdict": "not-covered",
+        "rows": ["AU-05.52"]
+      },
+      {
+        "words": "AS-7015: a new name of a Project goes into the text of each Workflow. AU-05.302 checks the chip, not the view 'Text'.",
+        "source": "AS-7015",
+        "verdict": "in-part",
+        "rows": ["AU-05.302"]
+      },
+      {
+        "words": "AS-7015: a name that no Project has, in a list with another Project, is advice 'No Project has the name \"{name}\"' and does not stop. No line.",
+        "source": "AS-7015",
+        "verdict": "not-covered",
+        "rows": ["AU-05.301"]
+      },
+      {
+        "words": "AS-7013: for a missing account the model button shows the id in place of the model. No line.",
+        "source": "AS-7013",
+        "verdict": "not-covered",
+        "rows": ["AU-05.41", "AU-05.42"]
+      },
+      {
+        "words": "AS-7004: 'Connect' for a server that this machine does not have opens Settings 'Tools' with no row marked. No line.",
+        "source": "AS-7004",
+        "verdict": "not-covered",
+        "rows": ["AU-05.84"]
+      },
+      {
+        "words": "AS-7019: group 'Skills' has the Skills of Cogwork and of the machine that the selected Harness finds. Lines 73 and 74 show only Project Skills.",
+        "source": "AS-7019",
+        "verdict": "in-part",
+        "rows": ["AU-05.73"]
+      },
+      {
+        "words": "AS-7019: group 'MCP servers' has each server that is on for the machine or for a listed Project, and no other. No line.",
+        "source": "AS-7019",
+        "verdict": "not-covered",
+        "rows": ["AU-05.62"]
+      },
+      {
+        "words": "AS-7019: with 'Each Project', the Skills and servers of a single Project are not in the menu. No line.",
+        "source": "AS-7019",
+        "verdict": "not-covered",
+        "rows": ["AU-05.73", "AU-05.74"]
+      },
+      {
+        "words": "AS-7019/WE-53: the same set decides which code span is a chip: the name of a Skill of an unlisted Project stays text. No line.",
+        "source": "AS-7019",
+        "verdict": "not-covered",
+        "rows": ["AU-05.55", "AU-05.57"]
+      },
+      {
+        "words": "AS-7022: with more than one Project (or 'Each Project'), the Permission chip and the other default chips show the default of the machine. AU-05.99 has only one Project.",
+        "source": "AS-7022",
+        "verdict": "not-covered",
+        "rows": ["AU-05.99"]
+      },
+      {
+        "words": "AS-7021: 'Fallback model' has 'On', 'Off', 'Use the default'. No line has 'Off' (writes 'fallback: off').",
+        "source": "AS-7021",
+        "verdict": "not-covered",
+        "rows": ["AU-05.127", "AU-05.128"]
+      },
+      {
+        "words": "WE-83: the status line shows 'Sends a message' for a Workflow that sends a message. No line of AU-05 or of another AU feature.",
+        "source": "WE-83",
+        "verdict": "not-covered",
+        "rows": ["AU-05.137"]
+      },
+      {
+        "words": "WE-92 request 'Send it at 8:30' for a Workflow that sends a message. No line has it.",
+        "source": "WE-92",
+        "verdict": "not-covered",
+        "rows": ["AU-05.148"]
+      },
+      {
+        "words": "AS-2924: the created Workflow takes the place of the new one also when a person changed its Trigger or a chip. No line.",
+        "source": "AS-2924",
+        "verdict": "not-covered",
+        "rows": ["AU-05.152"]
+      },
+      {
+        "words": "AS-7005: the conversation has no Project, so it works in a Scratch folder. No line.",
+        "source": "AS-7005",
+        "verdict": "not-covered",
+        "rows": ["AU-05.162"]
+      },
+      {
+        "words": "AS-7005: the conversation has the default model of a new thread. No line.",
+        "source": "AS-7005",
+        "verdict": "not-covered",
+        "rows": ["AU-05.162"]
+      },
+      {
+        "words": "AS-7005: when a created Workflow takes the place of a new one, it keeps the conversation. No line.",
+        "source": "AS-7005",
+        "verdict": "not-covered",
+        "rows": ["AU-05.152"]
+      },
+      {
+        "words": "AS-7005: a delete of the Workflow deletes a conversation that no person opened as a thread. No line.",
+        "source": "AS-7005",
+        "verdict": "not-covered",
+        "rows": ["AU-05.162"]
+      },
+      {
+        "words": "AS-2925: 'turn-on', 'turn-off' and 'delete' also fail while the open Workflow has a change that is not saved. AU-05.161 and AU-01.65/AU-04.49 have only replace and create.",
+        "source": "AS-2925",
+        "verdict": "in-part",
+        "rows": ["AU-05.161"]
+      },
+      {
+        "words": "AS-7005: the search does not show the conversation. AU-05.163 checks only the thread list.",
+        "source": "AS-7005",
+        "verdict": "in-part",
+        "rows": ["AU-05.163"]
+      },
+      {
+        "words": "AS-7001: when no Project has a tracker, 'From a template' shows both 'GitHub' and 'Linear'. No line.",
+        "source": "AS-7001",
+        "verdict": "not-covered",
+        "rows": ["AU-05.206"]
+      },
+      {
+        "words": "AS-7001: a template opens a Workflow with no save (the switch says 'Save the Workflow first.'). AU-05.207 says only 'Off'.",
+        "source": "AS-7001",
+        "verdict": "in-part",
+        "rows": ["AU-05.207"]
+      },
+      {
+        "words": "AS-2907: the folded message shows the calendar icon, '{Workflow} · {sentence}', 'then its first line'. AU-05.215 leaves out the first line.",
+        "source": "AS-2907",
+        "verdict": "in-part",
+        "rows": ["AU-05.215"]
+      },
+      {
+        "words": "AS-7010: wait reason 'The branch {branch} is in use by a different Run'. No line (AS-7111 words it 'A different Run holds the branch {branch}': choose one).",
+        "source": "AS-7010",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-7010: wait reason 'This Workflow does not run: {message}' for an item of a stopped Workflow. No line (AS-7111: '{Workflow} does not run: ...').",
+        "source": "AS-7010",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "WM-06: 'Needs you' shows 'a plan is ready'. No line has these words (lines show banner 'Plan ready', row 'Plan', group 'Waiting for your answer'). Add the line, or an assumption that MA-325 and AS-7102 replace the words.",
+        "source": "WM-06",
+        "verdict": "not-covered",
+        "rows": ["AU-05.262"]
+      },
+      {
+        "words": "AS-7011: cause '3 continuations in a row' from the Tool runs. AU-05.277 shows only the banner 'Failed'.",
+        "source": "AS-7011",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-7011: cause 'no worktree'. No line.",
+        "source": "AS-7011",
+        "verdict": "not-covered",
+        "rows": []
+      },
+      {
+        "words": "AS-7011: cause 'usage limit'. AU-05.279 shows only 'Failed'.",
+        "source": "AS-7011",
+        "verdict": "not-covered",
+        "rows": ["AU-05.279"]
+      },
+      {
+        "words": "AS-7011: cause of cancelled 'a person stopped it'. No line.",
+        "source": "AS-7011",
+        "verdict": "not-covered",
+        "rows": ["AU-05.254", "AU-05.255"]
+      },
+      {
+        "words": "AS-7011: cause 'the thread was deleted' (AS-221). No line reads it.",
+        "source": "AS-7011",
+        "verdict": "not-covered",
+        "rows": ["AU-05.299"]
+      },
+      {
+        "words": "AS-7011: the cause of 'not done' from the Tool runs is the reason of the agent. No line reads it.",
+        "source": "AS-7011",
+        "verdict": "not-covered",
+        "rows": ["AU-05.283"]
+      },
+      {
+        "words": "AS-7023: cause 'the agent reported done, and the condition is still true'. No line has it (AS-7120/AS-7104 show 'The check is still red').",
+        "source": "AS-7023",
+        "verdict": "not-covered",
+        "rows": ["AU-05.284"]
+      },
+      {
+        "words": "AS-7023: the value stays in the Run record, and a chain Trigger for a result with a value still fires. No line.",
+        "source": "AS-7023",
+        "verdict": "not-covered",
+        "rows": ["AU-05.284"]
+      },
+      {
+        "words": "WR-60: the top bar of a Run thread has the three panel controls (details, terminal, right panel). AU-05.311 leaves them out.",
+        "source": "WR-60",
+        "verdict": "in-part",
+        "rows": ["AU-05.311"]
+      },
+      {
+        "words": "HA-32: the line is 'Changed to {model} on {Harness}. {account} has no usage left until 14:05.' AU-05.280 quotes only the start and the end.",
+        "source": "HA-32",
+        "verdict": "in-part",
+        "rows": ["AU-05.280"]
+      },
+      {
+        "words": "AS-7007: 'Default model' description 'Model for a Run when its Workflow names none. Projects can override it.' and value 'Automatic'. No line (305 lists the five numbers only).",
+        "source": "AS-7007",
+        "verdict": "not-covered",
+        "rows": ["AU-05.304", "AU-05.305"]
+      },
+      {
+        "words": "AS-7007: 'Time limit' description 'Stop a Run after this time of work. The time in which it waits for you does not count.' is in no line.",
+        "source": "AS-7007",
+        "verdict": "in-part",
+        "rows": ["AU-05.304", "AU-05.305"]
+      },
+      {
+        "words": "AS-7007: 'Runs for one item' description 'At most this many Runs of one Workflow for one Work item in 24 hours.' is in no line.",
+        "source": "AS-7007",
+        "verdict": "in-part",
+        "rows": ["AU-05.304", "AU-05.305"]
+      },
+      {
+        "words": "AS-7007: 'Runs at the same time' description 'On this machine, for all Workflows.' is in no line.",
+        "source": "AS-7007",
+        "verdict": "in-part",
+        "rows": ["AU-05.304", "AU-05.305"]
+      },
+      {
+        "words": "AS-7007: 'Runs at the same time in one Project' description 'In each Project. Projects can override it.' is in no line.",
+        "source": "AS-7007",
+        "verdict": "in-part",
+        "rows": ["AU-05.304", "AU-05.305"]
+      },
+      {
+        "words": "AS-7007: 'Runs in one day' description 'On this machine, for all Workflows. More work waits for the next day.' is in no line.",
+        "source": "AS-7007",
+        "verdict": "in-part",
+        "rows": ["AU-05.304", "AU-05.305"]
+      },
+      {
+        "words": "AS-7007: each number is from 1 to 1,000. No line enters 0 or 1001.",
+        "source": "AS-7007",
+        "verdict": "not-covered",
+        "rows": ["AU-05.305"]
+      },
+      {
+        "words": "AS-7007: a Project file can hold none of these settings. No line.",
+        "source": "AS-7007",
+        "verdict": "not-covered",
+        "rows": ["AU-05.308"]
+      },
+      {
+        "words": "AS-7008: 'Pause Runs' is off at the start. No line (see also the conflict with AS-7113).",
+        "source": "AS-7008",
+        "verdict": "not-covered",
+        "rows": ["AU-05.304"]
+      },
+      {
+        "words": "AS-7008: description 'Start no new Run. A Run that works continues to its end.' No line.",
+        "source": "AS-7008",
+        "verdict": "not-covered",
+        "rows": ["AU-05.304"]
+      },
+      {
+        "words": "AS-7008: a Workflow that sends a message is not affected by the pause. No line.",
+        "source": "AS-7008",
+        "verdict": "not-covered",
+        "rows": ["AU-05.309"]
+      },
+      {
+        "words": "AS-7009: a Workflow with a chain Trigger takes the item kinds of the Workflow that the chain names. No line.",
+        "source": "AS-7009",
+        "verdict": "not-covered",
+        "rows": ["AU-05.249"]
+      },
+      {
+        "words": "AS-7009: a Workflow that also has a schedule can start with no item from the dialog. No line.",
+        "source": "AS-7009",
+        "verdict": "not-covered",
+        "rows": ["AU-05.247"]
+      },
+      {
+        "words": "Pause contradiction. AU-05.304/309/310 (AS-7008): Settings row 'Pause Runs', banner at the top of the Workflows main view. AU-06.178-181 (AS-7113): sidebar button 'Scheduling live'/'Paused', banner also above a thread. A builder makes two controls. Keep one assumption and its lines.",
+        "source": "AS-7008",
+        "verdict": "wrong",
+        "rows": ["AU-05.304", "AU-05.309", "AU-05.310"]
+      },
+      {
+        "words": "AU-05.309 row reason 'Runs are paused'; AU-06.179/180 and AS-7111 say 'Scheduling is paused' for the same wait.",
+        "source": "AS-7010",
+        "verdict": "wrong",
+        "rows": ["AU-05.309"]
+      },
+      {
+        "words": "AU-05.233/303 row reason 'The MCP server {name} is not ready'; AS-7111 (AU-06.217) says '{server} is not ready' and that the row, the notice and the Work item page show the same words.",
+        "source": "AS-7010",
+        "verdict": "wrong",
+        "rows": ["AU-05.233", "AU-05.303"]
+      },
+      {
+        "words": "AU-05.244 reason '1 of 1 Runs today'; AS-7111 gives 'The limit of Runs for today is used' for the same wait. AS-7010 and AS-7111 are two closed sets (NW-22): merge them.",
+        "source": "AS-7010",
+        "verdict": "wrong",
+        "rows": ["AU-05.244"]
+      },
+      {
+        "words": "AU-05.301 banner '... It lists no Project' and chip 'No Project'; PJ-13.24 (AS-3804) shows '... It has no project. Choose a project.' for the same act. AS-3804 and AS-7015 give two Diagnostics.",
+        "source": "AS-7015",
+        "verdict": "wrong",
+        "rows": ["AU-05.301"]
+      }
+    ]
+  }
+]
