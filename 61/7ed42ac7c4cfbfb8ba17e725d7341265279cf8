@@ -1,0 +1,39 @@
+docs/decisions/areas/chat-turns-send-queue.json
+  s_c8d82926218d7d::t_dced4844968c9d 19-22,31-46,59-66,75-78,91-94,99-114,123-138,143-154,167-174,179-202,205-420
+docs/decisions/audits/chat-turns-send-queue-1-a.json
+  s_c8d82926218d7d::t_a3a4ba641abbca 14-18,24-28,34-38,54-58,64-68,84-88,94-98,104-108,124-128,134-138,144-148,154-167,173-177,183-187,203-207,213-217,223-227,233-237,243-247,253-257,263-267,273-277,283-287
+docs/decisions/audits/chat-turns-send-queue-1-b.json
+  s_c8d82926218d7d::t_bea8af5abd2bd0 14-18,24-28,34-38,44-48,54-58,64-68
+docs/decisions/rows/1523-features-turn-control-send-queue.json
+  s_c8d82926218d7d::t_74e69b752a489f 1-695
+docs/decisions/rows/chat-turns-send-queue-1.json
+  s_c8d82926218d7d::t_303b7671ef13fc 55,57-58,220,277
+docs/decisions/rows/chat-turns-send-queue-2.json
+  s_c8d82926218d7d::t_42b2a1f56c64ec 11,121,125,147,165,268,334
+docs/decisions/rows/chat-turns-send-queue-3.json
+  s_c8d82926218d7d::t_27d2af080f09fa 7,11,18,22,29,33,51,73,128,132,139,143,271,345
+docs/decisions/rows/chat-turns-send-queue-4.json
+  s_c8d82926218d7d::t_8c56cee02a2794 21-24,35-38,49-52,63-66,203,255,286,312,356
+docs/decisions/rows/chat-turns-send-queue-5.json
+  s_c8d82926218d7d::t_954ca2f7df7d0b 1-197
+docs/decisions/rows/chat-turns-send-queue-6.json
+  s_c8d82926218d7d::t_4eb4e62121628d 1-103
+docs/decisions/rows/chat-turns-send-queue-assumptions-1.json
+  s_c8d82926218d7d::t_7f45525d4243af 7,14,18-19,25,29-30,34-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "617ed42ac7c4cfbfb8ba17e725d7341265279cf8",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
