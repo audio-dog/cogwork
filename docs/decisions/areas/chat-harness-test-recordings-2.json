@@ -507,6 +507,34 @@
       {
         "row": "RD-2015",
         "reason": "A row of the deletion list, which `deletion-packages` places."
+      },
+      {
+        "row": "MA-409",
+        "reason": "The reference of a timeline item. SH-09 has it in `bears`, and it gives the reference in a handoff."
+      },
+      {
+        "row": "MA-414",
+        "reason": "The retry notice of the Harness. TL-11 has it in `bears`: a retry is a row of an error, and not a lifecycle line."
+      },
+      {
+        "row": "MA-417",
+        "reason": "The option for the text of a Subagent on Claude Code. SA-01 has it in `bears`: its child thread shows the text."
+      },
+      {
+        "row": "MA-1204",
+        "reason": "The target for the time of a call of the Thread store. `process-rules` places it."
+      },
+      {
+        "row": "MA-1302",
+        "reason": "The check of the Thread store on the machine of the maintainer. `process-rules` places it."
+      },
+      {
+        "row": "IN-05",
+        "reason": "The open of a thread with no snapshot. `process-rules` places it with AS-7903."
+      },
+      {
+        "row": "IN-08",
+        "reason": "The size of the log of a session. `process-rules` places it."
       }
     ],
     "toOthers": []
