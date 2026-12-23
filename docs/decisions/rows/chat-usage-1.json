@@ -242,7 +242,7 @@
     ],
     "proof": "scenario",
     "feature": "US-01",
-    "cites": ["SP-KB-335"]
+    "cites": ["SP-KB-335", "AS-3420"]
   },
   {
     "id": "US-01.21",
