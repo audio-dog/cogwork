@@ -383,10 +383,76 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person types \"zoom in\" in the search field of the page Keybindings. The page shows \"No keybindings match your search.\", because no item of the menu bar has a row.",
+    "words": "A person types \"zoom in\" in the search field of the page Keybindings. The page shows \"No keybindings match your search.\", because the item \"Zoom In\" of the menu bar has a fixed key.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-24",
-    "cites": ["AS-3418", "SP-KB-224"]
+    "cites": ["AS-3421", "SP-KB-224"]
+  },
+  {
+    "id": "ST-24.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changes the key of \"Settings: Open\" to `Mod+Shift+J` on the page Keybindings and clicks \"Save\". The item \"Settings...\" of the menu bar shows the key of `Mod+Shift+J`, with no restart.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-KB-230", "AS-3215", "SET-11"]
+  },
+  {
+    "id": "ST-24.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a rule to the file `keybindings.jsonc` with an editor, which gives `settings.open` the key `Mod+Shift+J` with no condition. The item \"Settings...\" of the menu bar shows the key of `Mod+Shift+J`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-KB-230", "AS-3215"]
+  },
+  {
+    "id": "ST-24.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `keybindings.jsonc` has two rules for `settings.open`: `Mod+Shift+J` with no condition, and after it `Mod+Shift+K` with `rightPanelOpen`. The item \"Settings...\" shows the key of `Mod+Shift+J`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-KB-Q5", "SP-KB-230"]
+  },
+  {
+    "id": "ST-24.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `keybindings.jsonc` removes the default of `settings.open`, and has the rules `Mod+Shift+J` with `composerFocus` and after it `Mod+Shift+K` with `rightPanelOpen`. The item \"Settings...\" shows the key of `Mod+Shift+K`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-KB-Q5", "SP-KB-230"]
+  },
+  {
+    "id": "ST-24.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `keybindings.jsonc` has two rules with no condition for `settings.open`: `Mod+Shift+J`, and after it `Mod+Shift+K`. The item \"Settings...\" shows the key of `Mod+Shift+K`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-KB-Q5", "SP-KB-230"]
+  },
+  {
+    "id": "ST-24.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Unassign\" in the menu of the row \"Settings: Open\" on the page Keybindings. The item \"Settings...\" of the menu bar shows no key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["AS-3421", "SP-KB-230"]
   }
 ]

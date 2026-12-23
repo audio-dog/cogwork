@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "the Keybindings page, the desktop menu bar, the `cogwork` command, updates and the About page",
     "features": ["ST-03", "ST-14a", "ST-14b", "ST-15", "ST-16", "ST-17", "ST-18", "ST-19", "ST-24", "ST-29"],
-    "rows": [],
+    "rows": ["SP-KB-71", "SP-KB-72"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 3401,
@@ -70,14 +70,6 @@
         "reason": "It is the button of `keybindings.jsonc` in the toolbar, which ST-32 lists."
       },
       {
-        "row": "SP-KB-116",
-        "reason": "It is the fold \"Prototype: the file\", which SP-KB-320 leaves out of the product."
-      },
-      {
-        "row": "SP-KB-117",
-        "reason": "It is the fold \"Prototype: the file\", which SP-KB-320 leaves out of the product."
-      },
-      {
         "row": "SP-AB-1",
         "reason": "It is the heading and the sidebar entry of the page About, which ST-01 lists for each page of Settings."
       },
@@ -93,11 +85,7 @@
         "row": "SP-PR-209",
         "reason": "Not ST-03: it is the shortcut field of the action editor, which PJ-08 makes. SP-KB-220 gives ST-03 the shared rule."
       },
-      { "row": "SP-KB-Q5", "reason": "Not ST-03: it is the key of a menu item, and ST-24 lists it." },
-      {
-        "row": "AS-7118",
-        "reason": "Not ST-03: AS-3203 decides the same four commands and has the lower number, and ST-03 lists AS-3203."
-      }
+      { "row": "SP-KB-Q5", "reason": "Not ST-03: it is the key of a menu item, and ST-24 lists it." }
     ],
     "toOthers": [
       { "row": "KB-1", "feature": "ST-04" },
@@ -158,10 +146,6 @@
       { "row": "KB-87", "feature": "ST-05" },
       { "row": "KB-88", "feature": "ST-05" },
       { "row": "KB-89", "feature": "ST-05" },
-      { "row": "SP-KB-2", "feature": "PJ-10" },
-      { "row": "SP-KB-3", "feature": "PJ-10" },
-      { "row": "SP-KB-4", "feature": "PJ-10" },
-      { "row": "SP-KB-5", "feature": "PJ-10" },
       { "row": "SP-KB-6", "feature": "PJ-10" },
       { "row": "SP-KB-300", "feature": "PJ-10" },
       { "row": "SET-10", "feature": "PJ-10" },
@@ -169,26 +153,21 @@
       { "row": "SET-10", "feature": "ST-01" },
       { "row": "SET-18", "feature": "ST-01" },
       { "row": "SP-FR-229", "feature": "ST-01" },
-      { "row": "SP-KB-215", "feature": "ST-01" },
       { "row": "SP-KB-201", "feature": "ST-32" },
       { "row": "SP-KB-203", "feature": "ST-32" },
       { "row": "SP-KB-204", "feature": "ST-32" },
       { "row": "SP-KB-208", "feature": "ST-32" },
       { "row": "SP-KB-209", "feature": "ST-32" },
-      { "row": "SP-KB-221", "feature": "ST-32" },
       { "row": "SP-KB-312", "feature": "ST-32" },
       { "row": "SP-KB-332", "feature": "ST-32" },
       { "row": "SP-Q511", "feature": "ST-32" },
       { "row": "SP-Q512", "feature": "ST-32" },
       { "row": "SP-AB-32", "feature": "ST-32" },
-      { "row": "AS-3406", "feature": "ST-32" },
-      { "row": "AS-3407", "feature": "ST-32" },
       { "row": "SP-KB-222", "feature": "ST-31" },
       { "row": "SP-KB-224", "feature": "ST-04" },
       { "row": "SP-KB-232", "feature": "ST-04" },
       { "row": "SP-KB-Q1", "feature": "ST-04" },
       { "row": "SP-KB-334", "feature": "ST-05" },
-      { "row": "SP-KB-336", "feature": "ST-05" },
       { "row": "SP-Q507", "feature": "ST-05" },
       { "row": "SP-Q509", "feature": "ST-05" },
       { "row": "SP-KB-219", "feature": "PJ-08" },
@@ -211,9 +190,7 @@
       { "row": "SP-AB-15", "feature": "PS-02" },
       { "row": "SP-AB-26", "feature": "PS-02" },
       { "row": "SP-AB-28", "feature": "PS-02" },
-      { "row": "SP-AB-31", "feature": "PS-02" },
       { "row": "SP-Q312", "feature": "PS-02" },
-      { "row": "RD-2106", "feature": "PS-02" },
       { "row": "SP-HA-221", "feature": "PS-07" },
       { "row": "SP-HA-224", "feature": "PS-07" },
       { "row": "SP-HA-225", "feature": "PS-07" },
@@ -221,7 +198,6 @@
       { "row": "SP-HA-228", "feature": "PS-07" },
       { "row": "SP-HA-294", "feature": "PS-07" },
       { "row": "SP-HA-314", "feature": "PS-07" },
-      { "row": "AS-3401", "feature": "PS-07" },
       { "row": "SP-HA-224", "feature": "PS-14" },
       { "row": "SP-HA-226", "feature": "PS-14" },
       { "row": "SP-HA-228", "feature": "PS-14" },
