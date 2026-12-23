@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread is in plan mode, and its agent ends the turn with a plan. The timeline shows the plan card, and the fake Harness gets no new turn.",
+    "words": "A thread is in plan mode, and its agent ends the turn with a plan. The timeline shows the plan card.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L36"
     ],
@@ -101,6 +101,17 @@
     "proof": "scenario",
     "feature": "PL-01",
     "cites": ["AS-3003"]
+  },
+  {
+    "id": "PL-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in plan mode ended its turn with a plan, and no person sent a message after it. The fake Harness gets no new turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["HI-52"]
   },
   {
     "id": "PL-03.1",
