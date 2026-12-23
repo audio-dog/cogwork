@@ -38,10 +38,6 @@
         "reason": "Not AU-07b: the commands that the CLI does not have, for AU-08. It says only that a webhook is Later."
       },
       {
-        "row": "AS-7111",
-        "reason": "Not AU-07a: the texts of the reasons of a wait, for AU-06. AU-07a lists AS-7010, which has the lower number."
-      },
-      {
         "row": "GC-24",
         "reason": "Not AU-01: the Branch lease of each Run, also with no schedule, for AU-05."
       },
