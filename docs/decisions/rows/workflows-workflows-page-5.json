@@ -272,14 +272,14 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["AS-7118"]
+    "cites": ["AS-3203"]
   },
   {
     "id": "AU-06.179",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "Scheduling is paused in the row \"Pause Runs\" of Settings, and a person with write access opens an issue that a Workflow matches. A person opens the page of the Work item. The line of the Workflow shows \"Waits in the queue: Runs are paused\".",
+    "words": "The row \"Pause Runs\" of Settings has \"Paused\", and a person with write access opens an issue that a Workflow matches. A person opens the page of the Work item. The line of the Workflow shows \"Waits in the queue: Runs are paused\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
@@ -290,7 +290,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The page of a Work item shows \"Waits in the queue: Runs are paused\". The person opens Settings, ends the pause in the row \"Pause Runs\", and goes back. The Run of the Work item starts, and the line of the Workflow on its page shows \"A Run is active\".",
+    "words": "The page of a Work item shows \"Waits in the queue: Runs are paused\". The person opens Settings, clicks \"Paused\" in the row \"Pause Runs\", and goes back. The Run of the Work item starts, and the line of the Workflow on its page shows \"A Run is active\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",

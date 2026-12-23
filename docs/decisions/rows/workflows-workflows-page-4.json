@@ -4,7 +4,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow that is on selects a Cursor account, and Cursor is not installed. A person clicks \"Needs you\". The group \"Problems\" has \"Cursor is not installed. 1 Workflow waits for it.\" and the button \"Set up\".",
+    "words": "A Workflow that is on selects a Codex account, and Codex is not installed. A person clicks \"Needs you\". The group \"Problems\" has \"Codex is not installed. 1 Workflow waits for it.\" and the button \"Set up\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",

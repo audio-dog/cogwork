@@ -20,10 +20,17 @@ of the Workflows, and the page that says why a Work item gets no Run.
 <!-- decisions:features AU-06 -->
 <!-- decisions:end -->
 
-## The generated test and its tool
+## The tool for generated tests
 
-Two decisions are about when an agent uses the tool TanStack Oracles and which tickets need a generated
-test. They bear on no feature.
+One decision is about when an agent uses the tool TanStack Oracles. It bears on no feature.
 
-<!-- decisions:rows OS-04, OS-05 -->
+<!-- decisions:rows OS-04 -->
+<!-- decisions:end -->
+
+## The rows that a newer row replaced
+
+These rows are about the first prototype of the Workflows page and of the Run banner. They bear on no
+feature.
+
+<!-- decisions:rows LP-143, LP-144, LP-145, LP-146, LP-154, LP-155, LP-156, LP-157, LP-158, LP-159, LP-161, WE-D5, WE-G5, WE-1, WE-2 -->
 <!-- decisions:end -->
