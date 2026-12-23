@@ -12,6 +12,7 @@ import {
   renameFeature,
   rows,
   rowsWith,
+  triggerFeature,
   uiRule,
 } from "./report-fixtures.ts";
 import { indexRows } from "./row-index.ts";
@@ -206,6 +207,23 @@ describe("the printed view of a build ticket", () => {
 
     expect(printed).toContain("`.repos/t3code/docs/user/thread-sidebar.md` · Also of 7 other features\n");
     expect(printed).not.toContain("- **TH-31** (Later)");
+    expect(printed).toContain("Build from it only what the lines and the rows of this ticket need.");
+  });
+
+  it("names up to six other features of a row, and gives the count above six", () => {
+    const listing = (count: number) =>
+      Array.from({ length: count }, (_, position) => ({
+        ...pinFeature,
+        id: RowId.make(`TH-${40 + position}`),
+        bears: [nameDecision.id],
+      }));
+    const sixOthers = printTicketBody(indexRows([...rows, ...listing(6)]), body);
+    const sevenOthers = printTicketBody(indexRows([...rows, ...listing(7)]), body);
+
+    expect(sixOthers).toContain(" · Also of TH-40, TH-41, TH-42, TH-43, TH-44, TH-45\n");
+    expect(sixOthers).toContain("- **TH-45** (Later)");
+    expect(sevenOthers).toContain(" · Also of 7 other features\n");
+    expect(sevenOthers).not.toContain("- **TH-45** (Later)");
   });
 
   it("lists the proof that the ticket owes by its kind, with the picture compares", () => {
@@ -216,12 +234,20 @@ describe("the printed view of a build ticket", () => {
     expect(printed).toContain("- A picture compare of the built screen and the prototype agrees: LP-45\n");
   });
 
-  it("says for a picture compare of a row of two features that the last ticket writes the result", () => {
-    const shared = indexRows(rowsWith({ ...pinFeature, bears: [labelItem.id] }));
-    const printed = printTicketBody(shared, body);
+  it("says for a picture compare of a row that a second ticket builds a part of that the last ticket writes the result", () => {
+    const withABuiltTwin = indexRows(rowsWith({ ...triggerFeature, bears: [labelItem.id] }));
+    const withALaterTwin = indexRows(rowsWith({ ...pinFeature, bears: [labelItem.id] }));
+    const remark = "the ticket that builds the last part writes the result: LP-45\n";
+    const parts = [
+      { label: "#20", body: "Serves: TH-27.1, LP-45\n" },
+      { label: "#21", body: "Serves: TH-27, LP-45\n" },
+    ];
 
-    expect(printed).toContain("the ticket that builds the last part writes the result: LP-45\n");
-    expect(printed).not.toContain("the prototype agrees: LP-45");
+    expect(printTicketBody(withABuiltTwin, body)).toContain(remark);
+    expect(printTicketBody(withALaterTwin, body)).toContain("the prototype agrees: LP-45\n");
+    expect(printTicketBody(withABuiltTwin, "Serves: LP-45\n")).toContain("the prototype agrees: LP-45\n");
+    expect(printTicketBody(index, parts[0]?.body ?? "", namedInOtherTickets(parts)("#20"))).toContain(remark);
+    expect(printTicketBody(index, parts[1]?.body ?? "", namedInOtherTickets(parts)("#21"))).toContain(remark);
   });
 
   it("does not list the proof of a row that a different ticket names", () => {
@@ -274,6 +300,7 @@ describe("the printed view of a build ticket", () => {
     expect(printTicketBody(forFeatures, "Serves: TH-27.1\n")).toContain("- **R-01** (rule,");
     expect(printTicketBody(forFeatures, body)).toContain("- **R-01** (rule,");
     expect(printTicketBody(forFeatures, "Serves: CM-12\n")).not.toContain("**R-01**");
+    expect(printTicketBody(forFeatures, "Serves: JO-01\n")).not.toContain("**R-01**");
   });
 
   it("prints such a rule when the ticket has the row only because a line cites it, or when a feature lists the rule", () => {

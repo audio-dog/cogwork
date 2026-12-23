@@ -27,10 +27,13 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
      (`packages/scenarios/src/prototype-states.mjs`, `clockAfter`).
    - The prototype picture comes from a run of `pnpm scenarios:states` on the base commit. It is the
      artifact "Prototype States" of CI, kept 7 days, or a local run with `--output=<folder>`. Take it
-     from the base commit: the same pull request deletes the prototype.
+     from the base commit: the pull request of the deletion row deletes the prototype.
    - The reviewer of step 2 compares the two pictures of each state, with a small tolerance, and writes
      a result `{ "kind": "picture-compare", "row": "<ID>", "agrees": true|false }` into
      `docs/decisions/results/*.json`, in the pull request that holds the change.
+   - A row can be of more than one ticket: the proof list of the ticket says so. Then the reviewer
+     compares the part that this ticket builds, and says in the pull request which part agrees. The
+     ticket that builds the last part writes the result.
    - `agrees: false` means the row is not built. Fix the screen and compare again. A row whose compare
      does not agree stays open in the report.
 4. **A deletion row** is proved by its structure check, as [split-into-tickets.md](split-into-tickets.md)
@@ -44,7 +47,8 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   words of t3code (CD-08). Where a row decides it, the row wins (CD-06). Follow a call out of the named
   files when the feature needs it.
 - **Build the features of the ticket, and no other.** A row or a file with "Also of <IDs>" is also of
-  the features that the part "Features that this ticket does not build" lists. Build from it only the part that is
+  the features that the list below the rows names. Above six features, the mark gives the count and
+  the list does not name them. Build from it only the part that is
   about a feature of this ticket. Do not build a control, a state or a command of a different feature.
 - **Use what the blockers give.** The list "Blocked by" says what each blocker gives. When the ticket
   needs a thing that no blocker gives and the base commit does not have, do not build it: report that
