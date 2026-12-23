@@ -1,0 +1,313 @@
+[
+  {
+    "id": "TL-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has no value for \"Chat width\", and the window is 2,000 px wide. The select with the accessible name \"Chat width\" on the page \"Appearance\" shows \"Comfortable\", and the messages and the composer of a thread are at most 736 px wide.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-169", "SP-AP-32", "LP-120"]
+  },
+  {
+    "id": "TL-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 2,000 px wide, and a thread has a long reply. A person selects \"Wide\" in the row \"Chat width\" on the page \"Appearance\" and opens the thread. The reply and the composer are each wider than 736 px.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-169", "SP-AP-32"]
+  },
+  {
+    "id": "TL-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 2,000 px wide, \"Chat width\" is \"Wide\", and a thread has a long reply. A person selects \"Full\" in the row \"Chat width\" on the page \"Appearance\" and opens the thread. The reply and the composer are each wider than with \"Wide\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-169", "SP-AP-32"]
+  },
+  {
+    "id": "TL-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"12-hour\". A person sent a message on 14 December 2026 at 17:02, and puts the pointer on the message on the same day. The time \"5:02 PM\" shows below the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["LP-231", "SP-GE-35"]
+  },
+  {
+    "id": "TL-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"12-hour\". A person sent a message on 14 December 2026 at 17:02. On the same day, the person puts the pointer on the message, and then on the time below it. A tooltip shows \"5:02 PM, 14th December 2026\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["LP-231", "SP-GE-35"]
+  },
+  {
+    "id": "TL-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"12-hour\", and a message of 17:02 shows \"5:02 PM\" when the pointer is on it. A person selects \"24-hour\" in the row \"Time format\" on the page \"General\", opens the thread again, and puts the pointer on the message. The time of the message is \"17:02\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-35", "SP-GE-27"]
+  },
+  {
+    "id": "TL-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"System default\", and the locale of the instance is `en-US`, which has the 12-hour clock. A person puts the pointer on a message of 17:02. The time \"5:02 PM\" shows below the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-27", "SP-GE-55", "AS-2322"]
+  },
+  {
+    "id": "TL-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file has the value \"military\" for `display.timestampFormat`. A person opens the page \"General\". The select of \"Time format\" shows \"System default\", and the row shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-27"]
+  },
+  {
+    "id": "TL-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on. The agent writes a code block with a line of 300 characters. The line wraps in the block, and the block has the button \"Disable line wrap\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-180", "SP-AP-152", "LP-245"]
+  },
+  {
+    "id": "TL-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Word wrap\" off on the page \"Appearance\" and opens a thread with a code block that has a line of 300 characters. The line does not wrap, the block scrolls to the side, and the block has the button \"Wrap lines\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L31"
+    ],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-180", "SP-AP-152", "LP-245"]
+  },
+  {
+    "id": "TL-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is off, and a changed file has a line of 300 characters. A person opens the row of the file in the tab \"Diff\". The line stays on one line, and the row scrolls to the side.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-180", "SP-AP-152"]
+  },
+  {
+    "id": "TL-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is off, and `src/app.ts` has a line of 300 characters. A person opens the file in the tab \"Files\". The line stays on one line in the preview.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-180", "SP-AP-152"]
+  },
+  {
+    "id": "TL-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\". A person sent a message on 14 December 2026 at 17:02. On the same day, the person puts the pointer on the message, and then on the time below it. A tooltip shows \"17:02, 14th December 2026\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-35", "LP-231"]
+  },
+  {
+    "id": "TL-12.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\", and the last reply of a turn ended at 17:02 of the same day. A person puts the pointer on the reply. The time \"17:02\" shows below the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-35", "LP-236"]
+  },
+  {
+    "id": "TL-12.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new. A person opens the page \"General\". The section \"Display\" has the row \"Time format\", and its select has the accessible name \"Timestamp format\" and shows \"System default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-27", "SP-GE-25"]
+  },
+  {
+    "id": "TL-12.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"General\". The row \"Time format\" has the description \"System default follows your OS clock preference.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["AS-5709"]
+  },
+  {
+    "id": "TL-12.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"24-hour\" in the row \"Time format\" on the page \"General\", and starts the app again. The select shows \"24-hour\", and `settings.jsonc` in the Data folder has `display.timestampFormat` with the value `24-hour`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-27"]
+  },
+  {
+    "id": "TL-12.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Wide\" in the row \"Chat width\" on the page \"Appearance\", and starts the app again. The select shows \"Wide\", and `settings.jsonc` in the Data folder has `interface.chatWidth` with the value `wide`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-32"]
+  },
+  {
+    "id": "TL-12.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Chat width\" is \"Full\". A person clicks the button \"Reset Chat width to default\". The select shows \"Comfortable\", and the row has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-195", "SP-AP-32"]
+  },
+  {
+    "id": "TL-12.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new. A person opens the page \"Appearance\". The switch of the row \"Word wrap\" has the accessible name \"Wrap code, diffs, and file previews by default\", and it is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "TL-12.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Word wrap\" off on the page \"Appearance\", and starts the app again. The switch is off, and `settings.jsonc` in the Data folder has `typography.wordWrap` with the value `false`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "TL-12.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Typography\" of the page \"Appearance\" shows its previews. A person turns \"Word wrap\" off. Each preview shows its text on the same lines as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "TL-12.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on, and a changed file has a line of 300 characters. A person opens the row of the file in the tab \"Diff\". The line shows on two or more lines.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-180", "SP-AP-152"]
+  },
+  {
+    "id": "TL-12.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on, and `src/app.ts` has a line of 300 characters. A person opens the file in the tab \"Files\". The line shows on two or more lines in the preview.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-180", "SP-AP-152"]
+  },
+  {
+    "id": "TL-12.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"monitor\" in the search field of Settings. The results show \"Chat width\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-32"]
+  },
+  {
+    "id": "TL-12.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"timestamp\" in the search field of Settings. The results show \"Time format\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-GE-27"]
+  },
+  {
+    "id": "TL-12.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"long lines\" in the search field of Settings. The results show \"Word wrap\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-12",
+    "cites": ["SP-AP-152"]
+  }
+]

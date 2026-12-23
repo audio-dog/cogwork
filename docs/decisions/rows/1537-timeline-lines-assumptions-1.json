@@ -1,16 +1,5 @@
 [
   {
-    "id": "AS-5701",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "PH-61 gives the line of a Harness change the title \"Context handoff\" with the two models. LP-222 shows \"Continued on Claude · Portable handoff from Codex\" for the same change. The line has the title \"Context handoff\" and the two models. The other choice: the line has the words of LP-222.",
-    "reason": "PH-61 is newer than the prototype of LP-222, and it says that the maintainer wants only the line of t3code. TH-27.53 and TH-28.24 use the same line.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-5702",
     "ticket": 1537,
     "kind": "assumption",
@@ -59,7 +48,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "CM-11 gives a message one of three senders: a person, a Trigger, or an agent with its thread. Cogwork also sends messages by itself: the continuation message (HI-54, HA-25), the message after `thread-move` (GC-21), the reminder of a Run (TO-08), and the report of background work (HI-63). No row gives their sender. Cogwork is the fourth sender, and such a message shows \"Sent by Cogwork\" above its bubble. The other choice: these messages do not show in the timeline.",
+    "words": "CM-11 gives a message one of three senders: a person, a Trigger, or an agent with its thread. Cogwork also sends messages by itself: the continuation message (HI-54, HA-25), the reminder of a Run (TO-08), and the report of background work (HI-63). No row gives their sender. Cogwork is the fourth sender, and such a message shows \"Sent by Cogwork\" above its bubble. The message after `thread-move` is not one of them: it is a message of the agent (AS-4703). The other choice: these messages do not show in the timeline.",
     "reason": "A message of Cogwork with no sender looks like a message of the person. t3code shows \"Sent by T3 Code\" above such a message.",
     "sources": [],
     "proof": "scenario",
@@ -86,5 +75,28 @@
     "sources": [],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-5709",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-GE-27 gives the row \"Time format\" the description \"System default follows your browser or OS clock preference.\" SP-GE-55 asks if the words \"browser or\" stay, because Cogwork is a desktop app. The words go: \"System default follows your OS clock preference.\" The other choice: the description keeps the words \"browser or\".",
+    "reason": "SP-GE-55 gives the reason. The setting reads the preference of the operating system, and no person uses Cogwork in a browser.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5710",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-GE-55 says that \"System default\" reads the 12-hour or 24-hour preference of the operating system. LP-231 says that \"Copy message\" and the time of a message always show on a touch screen. A Scenario has one fixed locale (AS-2322) and no touch. The spec assumes two tests of the module. With \"System default\" and a system that uses the 24-hour clock, a message of 17:02 shows \"17:02\". On a device with no hover, \"Copy message\" and the time show with no pointer on the message. The other choice: no proof for the two cases.",
+    "reason": "The two rows name these cases as things that the build makes. AS-417 and AS-414 have the same form of proof for a locale and for touch.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-GE-55", "LP-231"]
   }
 ]

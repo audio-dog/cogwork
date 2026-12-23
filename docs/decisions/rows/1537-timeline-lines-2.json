@@ -1,5 +1,66 @@
 [
   {
+    "id": "TL-8.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent on Claude Code read the lines 10 to 20 of `src/app.ts`, and a person clicks the row of the call. The row opens and shows \"L10-20\" and the panel \"File contents\" with the text of the lines.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-212", "HE-07"]
+  },
+  {
+    "id": "TL-8.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a file read of the lines 10 to 20 of `src/app.ts` is open. Each line of the panel \"File contents\" has its line number, from 10 to 20, and the code has syntax colours.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["MA-609", "LP-212"]
+  },
+  {
+    "id": "TL-8.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent searched the text \"port\" and got three matches in `src/a.ts` and one match in `src/b.ts`. A person clicks the row of the call. The row opens and shows the three matches below `src/a.ts` and the one match below `src/b.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-213"]
+  },
+  {
+    "id": "TL-8.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a search with three matches in `src/a.ts` is open. The line of `src/a.ts` shows \"3 matches\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-213"]
+  },
+  {
+    "id": "TL-8.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a search for the text \"port\" is open. Each \"port\" in the lines of the matches is highlighted.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-213"]
+  },
+  {
     "id": "TL-8.6",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -109,7 +170,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent read two files, and a third call that runs `pnpm test` is open. The line of the work group shows the call that runs, and it does not show \"Read 2 files\".",
+    "words": "The agent read two files, and a third call that runs `pnpm test` is open. The line of the work group shows \"Running pnpm\", and it does not show \"Read 2 files\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-8",
@@ -120,7 +181,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The last call of a work group failed. The label of the group ends with \", tool call failed\".",
+    "words": "The last call of a work group is a command that failed. The accessible name of the line of the group ends with \", tool call failed\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TL-8",
@@ -193,182 +254,16 @@
     "cites": ["PH-62", "HE-09"]
   },
   {
-    "id": "TL-9.1",
+    "id": "TL-8.23",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sends \"**Fix** the port\". The message shows in a bubble at the right of the timeline, and \"Fix\" is bold.",
+    "words": "\"Time format\" is \"24-hour\", and the agent read `src/app.ts` at 16:30 of the same day. A person puts the pointer on the row of the call. The row shows \"16:30\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineRowParts.tsx#L14"
     ],
     "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["LP-228", "LP-227"]
-  },
-  {
-    "id": "TL-9.2",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person sends a message of 60 lines. The bubble shows the first 176 px of the text, and \"Show full message\" is below the text.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
-    ],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["LP-228"]
-  },
-  {
-    "id": "TL-9.3",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The bubble of a message of 60 lines is folded. A person clicks \"Show full message\". The bubble shows the full text and the button \"Show less\".",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
-    ],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["LP-228"]
-  },
-  {
-    "id": "TL-9.4",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The bubble of a message of 60 lines is open. A person clicks \"Show less\". The bubble is 176 px of text high again and shows \"Show full message\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["LP-228"]
-  },
-  {
-    "id": "TL-9.5",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person sends a message whose text is 20rem high. The bubble shows the full text and has no \"Show full message\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["LP-228"]
-  },
-  {
-    "id": "TL-9.6",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The agent runs a command, and a person sends a steer. The steer shows in the timeline with the mark \"Steer · waiting to be read\" above it.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
-    ],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["LP-229", "HI-20", "SS-44"]
-  },
-  {
-    "id": "TL-9.7",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A steer shows \"Steer · waiting to be read\", and the agent reads it. The mark above the steer is \"Steer\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["LP-229", "HI-20", "SS-44"]
-  },
-  {
-    "id": "TL-9.8",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The agent runs a command, and a person sends two steers, one directly after the other. The first steer has a mark above it, and the second steer has no mark.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["LP-229"]
-  },
-  {
-    "id": "TL-9.9",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The agent runs a command, reads a steer after the command, and then writes a text. The timeline shows the command, then the steer, then the text.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["MA-427"]
-  },
-  {
-    "id": "TL-9.10",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The agent runs a command, and a steer waits below the text of the agent. The working row stays in the timeline, and the work of the turn does not fold.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["MA-435"]
-  },
-  {
-    "id": "TL-9.11",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A steer shows \"Steer · waiting to be read\", and a person clicks \"Stop generation\". The message stays in the timeline and shows \"not delivered\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["HI-02", "HI-20"]
-  },
-  {
-    "id": "TL-9.12",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Time format\" is \"24-hour\". The Workflow \"Morning summary\" with the Trigger \"Each weekday at 09:00\" sent a message of three lines to the open thread. The timeline shows the message as one line: a calendar icon, \"Morning summary · Each weekday at 09:00\", and the first line of the message.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
-    ],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["LP-234", "WE-107", "AS-2907", "CM-11"]
-  },
-  {
-    "id": "TL-9.13",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The timeline shows the folded message of the Workflow \"Morning summary\". A person clicks it. The message opens and shows its full text and \"Open automation\".",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
-    ],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["LP-234"]
-  },
-  {
-    "id": "TL-9.14",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Workflow \"Fix bugs\" started a Run, and a person opens the thread of the Run. The first message shows as one line with a calendar icon and \"Fix bugs\", and not as a message of the person.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["CM-11", "WM-40", "AS-2907"]
-  },
-  {
-    "id": "TL-9.15",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The agent of the thread \"Plan the parser\" calls the Tool `thread-send` with \"Use the port 9334\" for a second thread, and a person opens the second thread. The message shows \"Plan the parser\" as its sender and \"Use the port 9334\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineUserMessageRow.tsx#L552"
-    ],
-    "proof": "scenario",
-    "feature": "TL-9",
-    "cites": ["CM-11"]
+    "feature": "TL-8",
+    "cites": ["MA-621"]
   }
 ]
