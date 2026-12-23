@@ -1,0 +1,33 @@
+docs/decisions/areas/chat-timeline-lines.json
+  s_c8d82926218d7d::t_7c582998bc9b69 23-402
+docs/decisions/rows/1523-features-timeline-1.json
+  s_c8d82926218d7d::t_f6b5e193f45ef7 125-135,137-166,182-192,194-219,235-242,244-264,281-285,287,301-332,346-371
+docs/decisions/rows/1537-timeline-lines-1.json
+  s_c8d82926218d7d::t_11a14c59c8290b 1-330
+docs/decisions/rows/1537-timeline-lines-2.json
+  s_c8d82926218d7d::t_1f2d47eba835ac 1-374
+docs/decisions/rows/1537-timeline-lines-3.json
+  s_c8d82926218d7d::t_95c59cb48d2016 1-360
+docs/decisions/rows/1537-timeline-lines-4.json
+  s_c8d82926218d7d::t_3ab495b9308df3 1-122
+docs/decisions/rows/1537-timeline-lines-assumptions-1.json
+  s_c8d82926218d7d::t_1ac15e2a788ca2 1-90
+docs/spec/chat/timeline-lines.md
+  s_c8d82926218d7d::t_f8cd0ea29fd401 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "21639e010d68ce3662535e36f69f8105443223d9",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
