@@ -1,0 +1,25 @@
+docs/decisions/audits/chat-projects-add-1-c.json
+  s_c8d82926218d7d::t_a72c2af8c6deeb 7
+docs/decisions/audits/chat-timeline-lines-1-a.json
+  s_c8d82926218d7d::t_649bc190d64c13 117,207
+docs/decisions/audits/chat-usage-1-a.json
+  s_c8d82926218d7d::t_21fc7e6d032ff5 157
+docs/decisions/audits/workflows-cli-commands-1-a.json
+  s_c8d82926218d7d::t_f4935a19c2cbfa 7,147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "39896fa20573842b1dbec524c8e4a6433e13bbbd",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
