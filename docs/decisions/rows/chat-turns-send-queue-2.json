@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-02",
-    "cites": ["CM-03"]
+    "cites": ["CM-03", "WR-61"]
   },
   {
     "id": "TC-02.17",
@@ -118,11 +118,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Harness of the thread is Codex, the agent wrote a part of a reply, and no command runs. The agent reads a steer and starts a new reply, and the timeline shows the first part in a closed bordered box with \"Attempt 1\" and \"Cut off by a steer\".",
+    "words": "The Harness of the thread is Cursor, and the agent wrote \"I start with the parser\". A person sends a steer with the file `notes.txt`, and the timeline shows that text in a closed bordered box with \"Attempt 1\" and \"Cut off by a steer\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-03",
-    "cites": ["LP-220", "AS-5803"]
+    "cites": ["LP-220", "AS-5602", "HI-A5"]
   },
   {
     "id": "TC-03.9",
@@ -144,7 +144,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-03",
-    "cites": ["AS-5803"]
+    "cites": ["AS-5602"]
   },
   {
     "id": "TC-03.11",
@@ -162,7 +162,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The primary button of the composer is \"Steer message\". A person puts the pointer on it, and the tooltip is \"Click to steer, ⌘-click to queue\".",
+    "words": "The app runs on macOS, and the primary button of the composer is \"Steer message\". A person puts the pointer on it, and the tooltip is \"Click to steer, ⌘-click to queue\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-03",
@@ -265,7 +265,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-03",
-    "cites": ["CM-03"]
+    "cites": ["CM-03", "WR-61"]
   },
   {
     "id": "TC-03.22",
@@ -331,7 +331,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Follow-up behavior\" is \"Queue\", the agent works, and the composer has a draft. A person puts the pointer on the primary button, and the tooltip is \"Click to queue, ⌘-click to steer\".",
+    "words": "The app runs on macOS, \"Follow-up behavior\" is \"Queue\", the agent works, and the composer has a draft. A person puts the pointer on the primary button, and the tooltip is \"Click to queue, ⌘-click to steer\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-04",
