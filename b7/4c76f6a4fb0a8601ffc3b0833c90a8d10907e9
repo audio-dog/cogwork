@@ -1,0 +1,25 @@
+docs/decisions/areas/chat-harness-test-recordings-2.json
+  s_c8d82926218d7d::t_95920d59b3888a 8-12,15-246,339-386,447-450,483-490,495-510
+docs/decisions/rows/1531-harness-test-set-1.json
+  s_c8d82926218d7d::t_b1e9df647a9024 5-6,16-17,37-38,68-69
+docs/decisions/areas/chat-harness-test-recordings-3.json
+  s_c8d82926218d7d::t_95920d59b3888a 16-287
+docs/decisions/areas/chat-harness-test-recordings.json
+  s_c8d82926218d7d::t_95920d59b3888a 139-143,193-892
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b74c76f6a4fb0a8601ffc3b0833c90a8d10907e9",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
