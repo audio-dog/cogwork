@@ -128,18 +128,6 @@
         "reason": "The confirmation of the delete of a thread (TH-18, TH-44). No feature of the area deletes a thread."
       },
       {
-        "row": "SP-PR-85",
-        "reason": "The actions of the Project files in the prototype: a fixture. The rows SP-PR-77 to SP-PR-84 hold the behaviour."
-      },
-      {
-        "row": "SP-PR-135",
-        "reason": "A control of the prototype that is not a part of the product. SP-PR-128 holds the state that it shows."
-      },
-      {
-        "row": "SP-PR-256",
-        "reason": "How long the fixture values of the prototype stay. The rows SP-PR-199, SP-PR-207 and SP-PR-214 hold the storage of the build."
-      },
-      {
         "row": "SP-PR-4",
         "reason": "The import of Projects and their threads (PJ-12). The lines of the area name the row only as a part of the page."
       },
@@ -254,10 +242,6 @@
       {
         "row": "PM-22",
         "reason": "Not PJ-05: the count of Issue trackers of a Project (IS-03a, IS-03b, IS-04). No feature of the area selects a tracker."
-      },
-      {
-        "row": "SP-PR-75",
-        "reason": "Not PJ-08: the actions of the machine at the start of the prototype, a fixture. SP-PR-61 gives the empty list of the build."
       },
       {
         "row": "SP-PR-212",
@@ -412,10 +396,6 @@
       {
         "row": "PM-37",
         "feature": "PJ-10"
-      },
-      {
-        "row": "PM-37",
-        "feature": "ST-32"
       },
       {
         "row": "PM-A2",

@@ -19,10 +19,6 @@
       },
       {
         "row": "SP-PR-7",
-        "feature": "ST-01"
-      },
-      {
-        "row": "SP-PR-7",
         "feature": "PJ-10"
       },
       {
@@ -40,10 +36,6 @@
       {
         "row": "SP-PR-7",
         "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-7",
-        "feature": "ST-32"
       },
       {
         "row": "SP-PR-105",
@@ -68,10 +60,6 @@
       {
         "row": "SP-PR-269",
         "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-209",
-        "feature": "ST-03"
       },
       {
         "row": "SP-KB-Q1",
@@ -138,20 +126,12 @@
         "feature": "GI-10"
       },
       {
-        "row": "SP-PR-263",
-        "feature": "GI-10"
-      },
-      {
         "row": "SP-PR-264",
         "feature": "GI-10"
       },
       {
         "row": "SP-PR-266",
         "feature": "GI-10"
-      },
-      {
-        "row": "SP-PR-263",
-        "feature": "ST-32"
       },
       {
         "row": "SP-PR-267",
@@ -163,14 +143,6 @@
       },
       {
         "row": "SP-PR-268",
-        "feature": "PJ-10"
-      },
-      {
-        "row": "SP-PR-268",
-        "feature": "GI-10"
-      },
-      {
-        "row": "SP-FR-268",
         "feature": "PJ-10"
       },
       {
