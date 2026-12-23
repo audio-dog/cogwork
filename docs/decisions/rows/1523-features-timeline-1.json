@@ -317,8 +317,15 @@
     "does": "A button copies a message. A table exports as an image. A formula copies as TeX.",
     "files": [
       "apps/web/src/components/chat/MessageCopyButton.tsx",
-      "apps/web/src/components/chat/tablePng.ts"
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "apps/web/src/components/chat/TimelineUserMessageRow.tsx",
+      "apps/web/src/components/chat/MarkdownTable.tsx",
+      "apps/web/src/components/chat/tablePng.ts",
+      "apps/web/src/markdown-clipboard.ts",
+      "apps/web/src/components/ChatMarkdown.tsx",
+      "apps/web/src/hooks/useCopyToClipboard.ts",
+      "apps/web/src/components/ui/anchoredCopyToast.ts"
     ],
-    "bears": ["LP-231", "LP-236", "LP-246"]
+    "bears": ["LP-231", "LP-236", "LP-246", "SP-AP-57"]
   }
 ]

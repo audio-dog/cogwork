@@ -319,8 +319,13 @@
     "does": "A panel lists the pull requests and issues that are linked to the thread.",
     "files": [
       "docs/user/source-control.md",
-      "apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx"
+      "apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx",
+      "apps/web/src/components/chat/ThreadDetailsIssueRows.tsx",
+      "apps/web/src/components/pullRequest/PullRequestListRow.tsx",
+      "apps/web/src/components/chat/RightPanelSurfaceContent.tsx",
+      "packages/source-control-core/src/shared/threadPullRequests.ts",
+      "apps/web/src/lib/openPullRequestLink.ts"
     ],
-    "bears": ["CM-07", "CM-42", "LP-148", "LP-152"]
+    "bears": ["CM-07", "CM-42", "LP-148", "LP-152", "WR-67", "FS-A2", "CM-43"]
   }
 ]
