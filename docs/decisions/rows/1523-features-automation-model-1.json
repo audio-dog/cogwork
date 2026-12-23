@@ -82,7 +82,17 @@
       "AS-2920",
       "AS-2921",
       "AS-2922",
-      "AS-2924"
+      "AS-2924",
+      "WE-10",
+      "WE-13",
+      "WE-15",
+      "WE-87",
+      "MA-520",
+      "MA-519",
+      "WE-5",
+      "WE-Q1",
+      "SP-GE-35",
+      "AS-2925"
     ]
   },
   {
@@ -142,7 +152,9 @@
       "AS-2908",
       "AS-2909",
       "SP-AP-45",
-      "AS-2920"
+      "AS-2920",
+      "AS-303",
+      "SP-GE-35"
     ]
   },
   {
@@ -205,7 +217,14 @@
       "WE-18",
       "WE-84",
       "WE-Q4",
-      "AS-2923"
+      "AS-2923",
+      "WE-95",
+      "WE-Q1",
+      "MA-520",
+      "SP-GE-35",
+      "AS-2921",
+      "AS-2924",
+      "AS-2925"
     ]
   },
   {
@@ -260,7 +279,8 @@
       "apps/server/src/workflows/triggers.ts",
       "apps/server/src/workflows/WorkflowEngine.ts",
       "apps/server/src/workflows/WorkflowForge.ts",
-      "apps/server/src/scheduledTasks/Schedule.ts"
+      "apps/server/src/scheduledTasks/Schedule.ts",
+      "apps/server/src/scheduledTasks/ScheduledTaskService.ts"
     ],
     "bears": [
       "WM-32",
@@ -389,7 +409,15 @@
       "MA-1308",
       "WE-26",
       "AS-2917",
-      "AS-2919"
+      "AS-2919",
+      "SP-GE-35",
+      "OS-02",
+      "MA-536",
+      "CM-08",
+      "WM-07",
+      "WM-20",
+      "NW-A1",
+      "NW-03"
     ]
   },
   {

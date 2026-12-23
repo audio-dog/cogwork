@@ -17,24 +17,24 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The agent creates a Workflow that sends the message \"List the open pull requests.\" to the thread \"Fix the layout\" each weekday at 09:00. The card shows \"Each weekday at 09:00\", \"Sends to Fix the layout\", and \"List the open pull requests.\"",
+    "words": "\"Time format\" is \"24-hour\". The agent creates a Workflow that sends the message \"List the open pull requests.\" to the thread \"Fix the layout\" each weekday at 09:00. The card shows \"Each weekday at 09:00\", \"Sends to Fix the layout\", and \"List the open pull requests.\"",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-words.ts"
     ],
     "proof": "scenario",
     "feature": "AU-04",
-    "cites": ["WE-100", "WM-60"]
+    "cites": ["WE-100", "WM-60", "SP-GE-35"]
   },
   {
     "id": "AU-04.3",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The agent creates a Workflow that starts a Run each day at 09:00 with Codex, in a worktree, for the Project \"cogwork\". The card shows \"Each day at 09:00\", the line \"Codex · In a worktree · cogwork\", and the first lines of the instructions.",
+    "words": "\"Time format\" is \"24-hour\". The agent creates a Workflow that starts a Run each day at 09:00 with Codex, in a worktree, for the Project \"cogwork\". The card shows \"Each day at 09:00\", the line \"Codex · In a worktree · cogwork\", and the first lines of the instructions.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-04",
-    "cites": ["WE-100"]
+    "cites": ["WE-100", "SP-GE-35"]
   },
   {
     "id": "AU-04.4",

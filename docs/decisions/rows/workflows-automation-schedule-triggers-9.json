@@ -1,0 +1,162 @@
+[
+  {
+    "id": "AU-01.67",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Send a message to a thread\". The person clicks the name in the header, types \"Morning summary\", and opens the view \"Text\". The front matter has the line \"name: Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-10", "WM-20"]
+  },
+  {
+    "id": "AU-01.68",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Send a message to a thread\". The person types the name \"Morning summary\" and the message \"List the open pull requests.\", chooses the thread \"Fix the layout\", and clicks \"Save\". The header shows \"Revision 1\" and \"Saved\", and the list of Workflows has the row \"Morning summary\" with \"Off\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-4", "WE-6", "WE-10", "WE-13"]
+  },
+  {
+    "id": "AU-01.69",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message, and it has the revision 1. A person opens it and changes nothing. The right of the header shows \"Revision 1\" and \"Saved\", and no \"Discard\" and no \"Save\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-13"]
+  },
+  {
+    "id": "AU-01.70",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message, and it has the revision 1. A person changes one word of the message. The right of the header shows \"Discard\" and the button \"Save\", and it does not show \"Saved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-13"]
+  },
+  {
+    "id": "AU-01.71",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message, and it has the revision 1. A person changes one word of the message and presses Cmd+S. The header shows \"Revision 2\" and \"Saved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-13"]
+  },
+  {
+    "id": "AU-01.72",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message, and it has the revision 1. A person changes one word of the message and clicks \"Discard\". The text field shows the earlier word, and the header shows \"Revision 1\" and \"Saved\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-header.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-13"]
+  },
+  {
+    "id": "AU-01.73",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message, and it has the revision 1. A person changes one word of the message and does not save it. The agent of a chat thread replaces the text of the Workflow. The person clicks \"Save\". In the place of \"Save\", the header shows \"A newer revision exists\" and the button \"Reload\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-15", "AS-2925"]
+  },
+  {
+    "id": "AU-01.74",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The header of \"Morning summary\" shows \"A newer revision exists\", because the agent of a chat thread saved revision 2. A person clicks \"Reload\". The editor shows the text of revision 2, the word that the person changed is not in it, and the header shows \"Revision 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-15"]
+  },
+  {
+    "id": "AU-01.75",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The front matter of \"Morning summary\" has the comment \"# Each morning\", and the key \"sends-to\" is before the key \"name\". A person clicks the chip \"Sends to Fix the layout\", clicks \"Fix the parser\", and opens the view \"Text\". Only the value of \"sends-to\" is different. The comment, the order of the keys and the message are as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-87", "WE-73"]
+  },
+  {
+    "id": "AU-01.76",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The switch \"New session\" of \"Morning summary\" is on. In the view \"Text\", a person changes \"new-session: true\" to \"new-session: false\", and does not save. The person opens the view \"Editor\". The switch \"New session\" is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-87", "WE-73"]
+  },
+  {
+    "id": "AU-01.77",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message, and it has the revision 1. A person changes one word of the message and opens the view \"Text\". Above the text, the header shows the name \"Morning summary\", \"Discard\" and \"Save\", with the switch \"Editor / Text\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["MA-520"]
+  },
+  {
+    "id": "AU-01.78",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Check the links\" starts a Run, and \"Morning summary\" sends a message. Each one has the revision 1. A person opens the two, one after the other. The header of each one shows its name, the switch for on and off, \"Revision 1\", \"Saved\" and the menu \"…\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["MA-520"]
+  },
+  {
+    "id": "AU-01.79",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Editor\" shows a Workflow that sends a message. The section \"When\" is above the card. The card has the text of the message, and the chips \"Sends to Fix the layout\" and \"New session\" in its footer. The view shows no front matter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["MA-519", "WE-72", "WE-73"]
+  },
+  {
+    "id": "AU-01.80",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Time format\" is \"24-hour\". The Workflow \"Morning summary\" has the Triggers \"Each weekday at 09:00\", \"Each hour\" and \"One time, at 2026-12-19 12:00\". Its row in the list of Workflows shows \"Morning summary\", and then \"Each weekday at 09:00 +2\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-list.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-5", "SP-GE-35"]
+  }
+]

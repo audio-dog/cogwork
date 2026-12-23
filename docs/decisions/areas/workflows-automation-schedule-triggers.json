@@ -24,13 +24,11 @@
       { "row": "CM-32", "reason": "A name in the documents: no control or Trigger uses it." },
       { "row": "CM-50", "reason": "A name in the documents: no control or Trigger uses it." },
       { "row": "CM-51", "reason": "A name in the documents: no control or Trigger uses it." },
-      { "row": "WM-55", "reason": "A name in the documents: no control or Trigger uses it." },
-      { "row": "WM-A16", "reason": "A name in the documents: no control or Trigger uses it." },
-      { "row": "NW-A1", "reason": "A name in the documents: no control or Trigger uses it." },
+      { "row": "WM-55", "reason": "The same four names as NW-A1, which AU-07a lists." },
+      { "row": "WM-A16", "reason": "The same four names as NW-A1, which AU-07a lists." },
       { "row": "WM-51", "reason": "Notifications: AU-06." },
       { "row": "WM-03", "reason": "The form of a Workflow, with no rule on a Trigger: AU-05." },
-      { "row": "WM-A9", "reason": "A Park in \"Needs you\": AU-06." },
-      { "row": "AS-303", "reason": "Not AU-03: it is the menu that hides the section, and TH-24 has it." }
+      { "row": "WM-A9", "reason": "A Park in \"Needs you\": AU-06." }
     ],
     "toOthers": [
       { "row": "MA-501", "feature": "AU-05" },
@@ -165,7 +163,21 @@
       { "row": "WE-27", "feature": "AU-05" },
       { "row": "WE-84", "feature": "AU-05" },
       { "row": "WE-97", "feature": "AU-05" },
-      { "row": "WE-Q4", "feature": "AU-05" }
+      { "row": "WE-Q4", "feature": "AU-05" },
+      { "row": "WE-10", "feature": "AU-05" },
+      { "row": "WE-13", "feature": "AU-05" },
+      { "row": "WE-15", "feature": "AU-05" },
+      { "row": "WE-20", "feature": "AU-05" },
+      { "row": "WE-83", "feature": "AU-05" },
+      { "row": "WE-87", "feature": "AU-05" },
+      { "row": "MA-520", "feature": "AU-05" },
+      { "row": "WE-93", "feature": "AU-05" },
+      { "row": "WE-94", "feature": "AU-05" },
+      { "row": "WE-95", "feature": "AU-05" },
+      { "row": "WE-Q1", "feature": "AU-05" },
+      { "row": "AS-2924", "feature": "AU-05" },
+      { "row": "AS-2925", "feature": "AU-05" },
+      { "row": "CM-08", "feature": "AU-05" }
     ]
   }
 ]

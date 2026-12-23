@@ -4,11 +4,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow has the Trigger \"A new issue\" and the Projects chip \"docs-site\". A person opens an issue in the Repository of the Project \"cogwork\". No Run starts for the issue.",
+    "words": "A Workflow has the Trigger \"A new issue\" and the Projects chip \"docs-site\". A person with write access opens an issue in the Repository of the Project \"cogwork\". No Run starts for the issue.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["PM-27", "PM-25"]
+    "cites": ["PM-27", "PM-25", "SP-08"]
   },
   {
     "id": "AU-07a.65",
@@ -43,7 +43,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-37", "NW-33"]
+    "cites": ["WM-37", "NW-33", "WM-07"]
   },
   {
     "id": "AU-07a.68",
@@ -87,7 +87,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["SP-08", "NW-50", "NW-01", "NW-08"]
+    "cites": ["SP-08", "NW-50", "NW-01", "NW-08", "NW-A1"]
   },
   {
     "id": "AU-07a.72",
@@ -355,7 +355,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-04",
-    "cites": ["WE-84", "WE-Q3"]
+    "cites": ["WE-84", "WE-Q3", "MA-520"]
   },
   {
     "id": "AU-04.35",
@@ -373,11 +373,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The agent wrote the first text of the new Workflow \"Morning summary\", and no person changed it. A person clicks \"Undo\" in the notice. The list of Workflows has no row \"Morning summary\".",
+    "words": "The editor shows a new Workflow with empty instructions. The agent of the conversation beside the editor creates \"Morning summary\", which takes its place. A person clicks \"Undo\" in the notice. The list of Workflows has no row \"Morning summary\" and no row of the new Workflow.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-04",
-    "cites": ["WE-Q4", "WE-18"]
+    "cites": ["WE-Q4", "WE-18", "AS-2924"]
   },
   {
     "id": "AU-04.37",

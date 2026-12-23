@@ -41,11 +41,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Check the links\" has the Trigger \"Each day at 09:00\". At 10:00 a person clicks \"Run now\" in the menu \"…\" and opens the thread of the new Run. The Run banner shows \"Check the links\", and it does not show \"Each day at 09:00\".",
+    "words": "\"Time format\" is \"24-hour\". The Workflow \"Check the links\" has the Trigger \"Each day at 09:00\". At 10:00 a person clicks \"Run now\" in the menu \"…\" and opens the thread of the new Run. The Run banner shows \"Check the links\", and it does not show \"Each day at 09:00\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-01",
-    "cites": ["AS-2920", "WM-35"]
+    "cites": ["AS-2920", "WM-35", "SP-GE-35"]
   },
   {
     "id": "AU-01.60",
@@ -111,11 +111,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person made a new Workflow, did not save it, and wrote the instructions \"Find the dead links.\" The agent of the conversation beside the editor creates the Workflow \"Triage\". The list of Workflows has the row \"Triage\", and the editor still shows the new Workflow with \"Find the dead links.\"",
+    "words": "A person made a new Workflow, did not save it, and wrote the instructions \"Find the dead links.\" The agent of the conversation beside the editor calls the Tool `workflows` to create the Workflow \"Triage\". The call fails with \"This Workflow has a change that is not saved. Save it or discard it, then ask again.\" The list of Workflows has no row \"Triage\", and the editor still shows \"Find the dead links.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-01",
-    "cites": ["AS-2924"]
+    "cites": ["AS-2924", "WE-Q1", "AS-2925"]
   },
   {
     "id": "AU-01.66",
@@ -135,24 +135,24 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Trigger of \"Morning summary\" sent a message to the open thread. A person changes the name of the Workflow to \"Daily summary\", saves it, and opens the thread again. The folded message shows \"Daily summary · Each weekday at 09:00\".",
+    "words": "\"Time format\" is \"24-hour\". A Trigger of \"Morning summary\" sent a message to the open thread. A person changes the name of the Workflow to \"Daily summary\", saves it, and opens the thread again. The folded message shows \"Daily summary · Each weekday at 09:00\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineUserMessageRow.tsx#L355"
     ],
     "proof": "scenario",
     "feature": "AU-03",
-    "cites": ["WE-107", "CM-11"]
+    "cites": ["WE-107", "CM-11", "SP-GE-35"]
   },
   {
     "id": "AU-03.17",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Morning summary\" has the Trigger \"Each weekday at 09:00\", and a person clicked its \"Run now\". The folded message in the timeline shows a calendar icon, \"Morning summary\" and the first line of the message, and it does not show \"Each weekday at 09:00\".",
+    "words": "\"Time format\" is \"24-hour\". The Workflow \"Morning summary\" has the Trigger \"Each weekday at 09:00\", and a person clicked its \"Run now\". The folded message in the timeline shows a calendar icon, \"Morning summary\" and the first line of the message, and it does not show \"Each weekday at 09:00\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-03",
-    "cites": ["AS-2920", "CM-11"]
+    "cites": ["AS-2920", "CM-11", "SP-GE-35"]
   },
   {
     "id": "AU-04.41",
@@ -315,12 +315,13 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "\"Time format\" of the General page is \"12-hour\", and a Workflow has the Trigger `schedule.daily` at \"09:00\" on the weekdays 1 to 5. A person opens the Workflow. The section \"When\" shows \"Each weekday at 09:00\".",
+    "words": "\"Time format\" of the General page is \"12-hour\", and a Workflow has the Trigger `schedule.daily` at \"09:00\" on the weekdays 1 to 5. A person opens the Workflow. The section \"When\" shows \"Each weekday at 9:00 AM\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/scheduledTasksSettings.logic.ts#L80"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WE-30", "MA-537"]
+    "cites": ["WE-30", "MA-537", "SP-GE-35"]
   }
 ]

@@ -344,11 +344,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow starts on an issue with the label \"ready-for-agent\" and the filter \"Has no open pull request\". An issue with an open pull request gets the label. No Run starts for the issue.",
+    "words": "A Workflow starts on an issue with the label \"ready-for-agent\" and the filter \"Has no open pull request\". A person with write access adds the label to an issue with an open pull request. No Run starts for the issue.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-32", "WM-31"]
+    "cites": ["WM-32", "WM-31", "SP-08"]
   },
   {
     "id": "AU-07a.63",

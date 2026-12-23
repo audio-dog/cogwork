@@ -111,13 +111,13 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The section \"When\" shows \"One time, at a date and a time\". A person clicks \"a date and a time\" and sets 19 December 2026, 12:00 in the field \"Date and time\". The row shows \"One time, at 2026-12-19 12:00\", and \"Save\" saves the Workflow.",
+    "words": "\"Time format\" is \"24-hour\". The section \"When\" shows \"One time, at a date and a time\". A person clicks \"a date and a time\" and sets 19 December 2026, 12:00 in the field \"Date and time\". The row shows \"One time, at 2026-12-19 12:00\", and \"Save\" saves the Workflow.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WE-G8", "WM-32"]
+    "cites": ["WE-G8", "WM-32", "SP-GE-35"]
   },
   {
     "id": "AU-07a.91",

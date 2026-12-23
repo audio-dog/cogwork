@@ -15,13 +15,13 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person clicks \"New\" and then \"Send a message to a thread\". The editor shows a new Workflow with one Trigger, \"Each weekday at 09:00\", and the switch has the word \"Off\".",
+    "words": "\"Time format\" is \"24-hour\". A person clicks \"New\" and then \"Send a message to a thread\". The editor shows a new Workflow with one Trigger, \"Each weekday at 09:00\", and the switch has the word \"Off\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-data.ts"
     ],
     "proof": "scenario",
     "feature": "AU-01",
-    "cites": ["WE-4", "WE-97"]
+    "cites": ["WE-4", "WE-97", "SP-GE-35"]
   },
   {
     "id": "AU-01.3",

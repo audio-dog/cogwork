@@ -1,0 +1,96 @@
+[
+  {
+    "id": "AU-04.49",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows \"Morning summary\" with a word that a person changed and did not save. The person asks for a change in the conversation beside the editor, and its agent calls the Tool `workflows` to replace the text. The call fails with \"This Workflow has a change that is not saved. Save it or discard it, then ask again.\" The editor still shows the word of the person.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-Q1", "AS-2925"]
+  },
+  {
+    "id": "AU-04.50",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows \"Morning summary\" with the revision 1. The agent of the conversation beside the editor calls the Tool `workflows` to replace the text. The header shows \"Revision 2\", and the notice below the switch \"Editor / Text\" shows \"The chat agent changed this Workflow\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-95", "WE-18", "WM-70"]
+  },
+  {
+    "id": "AU-04.51",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" shows \"Morning summary\". The agent of the conversation beside the editor replaces the text and changes one line. The view shows the new text, and the gutter has a mark at the changed line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-95", "WE-84"]
+  },
+  {
+    "id": "AU-04.52",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends to the thread \"Fix the layout\", and that thread is archived. The agent of a different thread calls the Tool `runs` to start \"Morning summary\" now. The call fails with \"That thread is archived. Unarchive it or pick another destination.\", and the timeline of \"Fix the layout\" has no new message.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/scheduledTasks/ScheduledTaskService.ts#L1671-L1679"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["AS-2921", "WM-22", "WM-35"]
+  },
+  {
+    "id": "AU-07a.116",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Trigger of a Workflow is \"A person wrote a comment on an issue\", and its Run for an issue ended. A person with write access writes a new comment on the issue. A new Run starts in a new thread, and the first message of that thread lists the earlier Run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-07", "CM-08"]
+  },
+  {
+    "id": "AU-07a.117",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts on an issue with the label \"ready-for-agent\". Its Run for an issue ends with a value, and the issue keeps the label. The time becomes one hour later. No second Run starts for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["NW-03"]
+  },
+  {
+    "id": "AU-07a.118",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" shows a Workflow that starts a Run. A person types \"account: \" in the front matter and chooses the first account of Claude Code in the menu at the caret. The text has \"account: claude\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518", "WM-20"]
+  },
+  {
+    "id": "AU-07a.119",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run of \"Implement\" works on an issue. The agent of a chat thread calls the Tool `work-items` for the issue. The agent gets the state \"A Run is active\" for \"Implement\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["NW-A1", "NW-08", "NW-01"]
+  }
+]

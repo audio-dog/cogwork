@@ -4,10 +4,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The section \"When\" shows \"Each hour\". A person clicks \"hour\" and sets 30 minutes. The row shows \"Each 30 minutes\".",
+    "words": "The section \"When\" shows \"Each hour\". A person clicks \"hour\", and a popover with the title \"Each\" opens. The person types 30 in the field \"Interval\" and chooses \"minutes\" in the select \"Unit of interval\". The row shows \"Each 30 minutes\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx",
-      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-duration.tsx"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
@@ -18,27 +19,27 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The section \"When\" shows \"Each weekday at 09:00\". A person clicks \"09:00\" and sets 08:30 in the field \"Time of day\". The row shows \"Each weekday at 08:30\".",
+    "words": "\"Time format\" is \"24-hour\". The section \"When\" shows \"Each weekday at 09:00\". A person clicks \"09:00\" and sets 08:30 in the field \"Time of day\". The row shows \"Each weekday at 08:30\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WE-31", "WM-32"]
+    "cites": ["WE-31", "WM-32", "SP-GE-35"]
   },
   {
     "id": "AU-07a.6",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The section \"When\" shows \"Each weekday at 09:00\". A person clicks \"Each weekday\" and turns off each day but Monday and Tuesday. The row shows \"Each Mon, Tue at 09:00\".",
+    "words": "\"Time format\" is \"24-hour\". The section \"When\" shows \"Each weekday at 09:00\". A person clicks \"Each weekday\" and turns off each day but Monday and Tuesday. The row shows \"Each Mon, Tue at 09:00\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx",
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WE-31", "WM-32"]
+    "cites": ["WE-31", "WM-32", "SP-GE-35"]
   },
   {
     "id": "AU-07a.7",
@@ -104,9 +105,10 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "An issue Trigger has no filter, and its row shows \"no filter\". A person clicks \"no filter\". A menu opens with the switches \"Not blocked\", \"The blockers have open pull requests\" and \"Has no open pull request\".",
+    "words": "An issue Trigger has no filter, and its row shows \"no filter\". A person clicks \"no filter\". A menu with the title \"Filters\" opens. It has the switches \"Not blocked\", \"The blockers have open pull requests\" and \"Has no open pull request\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts"
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-extras.tsx"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
@@ -152,8 +154,10 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person clicks the icon for who can start a Run at the end of the row of a GitHub Trigger. A popover opens with \"A person with write access\", which is selected, \"Each person\", and a field for named people.",
-    "sources": [],
+    "words": "A person clicks the icon for who can start a Run at the end of the row of a GitHub Trigger. A popover with the title \"Who can start a Run\" opens. It has \"A person with write access\", which is selected, \"Each person\", and a field with the placeholder \"Named people: octocat, hubot\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-extras.tsx"
+    ],
     "proof": "scenario",
     "feature": "AU-07a",
     "cites": ["WE-33", "WM-30"]
@@ -174,7 +178,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The popover for who can start a Run is open. A person types \"octocat, hubot\" in the field for named people. The end of the row shows the icon and \"octocat, hubot\".",
+    "words": "The popover for who can start a Run is open. A person types \"octocat, hubot\" in the field \"Named people\". The end of the row shows the icon and \"octocat, hubot\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-extras.tsx"
     ],
@@ -317,8 +321,10 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The row of a chain Trigger has the chip \"verdict is changes-requested\". A person clicks the remove control of the chip. The row shows \"A Run of Review ended\" and no chip.",
-    "sources": [],
+    "words": "The row of a chain Trigger has the chip \"verdict is changes-requested\". A person clicks the control \"Remove the match on verdict\" of the chip. The row shows \"A Run of Review ended\" and no chip.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-match.tsx"
+    ],
     "proof": "scenario",
     "feature": "AU-07a",
     "cites": ["WE-38"]

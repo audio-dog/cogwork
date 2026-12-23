@@ -71,12 +71,23 @@
     "ticket": 1538,
     "kind": "assumption",
     "system": "afk",
-    "words": "WE-97 says that a click on a request makes the agent write the whole document, and WE-Q4 calls it the first text that the agent wrote into a new Workflow. A new Workflow has no save (WE-4), so the agent has only `create` (WM-70), and no row connects the two. When the agent of the conversation beside a new Workflow with empty instructions calls `create`, the created Workflow takes the place of the new one: the editor shows it, and the new one goes, also when a person changed its Trigger or a chip. When the new Workflow has instructions, it stays with its text, and the created Workflow is one more row of the list. The other choice: the two Workflows stay in each case, and the person deletes the empty one.",
-    "reason": "The prototype writes the first text of the agent into the new Workflow when its instructions are empty (`isNew` in `workflow-editor-prototype-variant-c-provider.tsx`), and the script changes nothing when a person has other text that is not saved. The text of a person is not lost.",
+    "words": "WE-97 says that a click on a request makes the agent write the whole document, and WE-Q4 calls it the first text that the agent wrote into a new Workflow. A new Workflow has no save (WE-4), so the agent has only `create` (WM-70), and no row connects the two. When the agent of the conversation beside a new Workflow with empty instructions calls `create`, the created Workflow takes the place of the new one: the editor shows it, and the new one goes, also when a person changed its Trigger or a chip. When the new Workflow has instructions, it has a change that is not saved (WE-Q1): the call fails (AS-2925), no Workflow is created, and the new one stays with its text. The other choice: the created Workflow is one more row of the list in each case, and the person deletes the empty one.",
+    "reason": "The prototype writes the first text of the agent into the new Workflow when its instructions are empty (`isNew` in `workflow-editor-prototype-variant-c-provider.tsx`), and its agent declines when a new Workflow has instructions that are not saved (`hasDraft` in the same file). The text of a person is not lost.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-provider.tsx",
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent.ts"
     ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2925",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-Q1 says that the agent declines when a person asks for a change and the open Workflow has a change that is not saved. Only the window has that text, and no row says what makes the agent decline. The window sends this fact with each message of the conversation beside the editor. In that turn, each call of the Tool `workflows` that changes a Workflow (`create`, `replace`, `turn-on`, `turn-off`, `delete`) fails with the text of WE-Q1, and the agent gives this text to the person. A new Workflow with empty instructions has no such change (AS-2924). The call of an agent in a chat thread does not fail for this reason: it makes a newer revision, and the next save of the person shows \"A newer revision exists\" (WE-15). The other choice: only the instructions of the agent have the rule.",
+    "reason": "The agent of the prototype declines each request in this state (`hasDraft` in `workflow-editor-prototype-variant-c-agent.ts`). A model can ignore an instruction, and a Scenario replays the turn of the agent, so only a call that fails gives a proof. A person in a chat thread does not see the text that is not saved.",
+    "sources": [],
     "proof": "scenario",
     "state": "open"
   }
