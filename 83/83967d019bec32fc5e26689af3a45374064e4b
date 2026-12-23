@@ -1,0 +1,45 @@
+docs/decisions/rows/chat-threads-sidebar-tools-6.json
+  s_c8d82926218d7d::t_7c044173e9daf9 121,132,143,154
+docs/decisions/audits/chat-threads-sidebar-tools-2-2.json
+  s_c8d82926218d7d::t_7c044173e9daf9 14-18,24-28,44-48,64-68,84-88,94-98,104-108,114-118,124-128,144-148,154-158
+  s_c8d82926218d7d::t_0d1b8ad20b0424 1-13,19-23,29-43,49-63,69-83,89-93,99-103,109-113,119-123,129-143,149-153,159-162
+docs/decisions/rows/chat-threads-sidebar-tools-12.json
+  s_c8d82926218d7d::t_7c044173e9daf9 11,22,42
+docs/decisions/audits/chat-threads-sidebar-tools-2.json
+  s_c8d82926218d7d::t_7c044173e9daf9 23-107
+  s_c8d82926218d7d::t_3a16e0aed0219a 1-22,108-111
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_7c044173e9daf9 472-476
+docs/decisions/rows/chat-threads-sidebar-tools-8.json
+  s_c8d82926218d7d::t_7c044173e9daf9 76,382,386
+docs/decisions/rows/chat-threads-sidebar-tools-1.json
+  s_c8d82926218d7d::t_7c044173e9daf9 255,279,303,327,351,375,379
+docs/decisions/rows/chat-threads-sidebar-tools-2.json
+  s_c8d82926218d7d::t_7c044173e9daf9 11
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-1.json
+  s_c8d82926218d7d::t_7c044173e9daf9 51,62,178-189
+docs/decisions/rows/chat-threads-sidebar-tools-11.json
+  s_c8d82926218d7d::t_7c044173e9daf9 249-351
+docs/decisions/rows/chat-threads-sidebar-tools-3.json
+  s_c8d82926218d7d::t_7c044173e9daf9 231
+docs/decisions/rows/1523-features-threads-detail-2.json
+  s_c8d82926218d7d::t_7c044173e9daf9 282-283,349-351,414-415,536-538
+docs/decisions/areas/chat-threads-sidebar-tools.json
+  s_c8d82926218d7d::t_7c044173e9daf9 69-73,78,113-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8383967d019bec32fc5e26689af3a45374064e4b",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
