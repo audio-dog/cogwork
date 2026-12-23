@@ -14,7 +14,135 @@
       "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
       "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821003067"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "HI-40",
+        "reason": "AQ-01, AQ-04: the model of a request and its two kinds. No feature here makes a request."
+      },
+      {
+        "row": "HI-42",
+        "reason": "AQ-01: who keeps the answer \"Always allow this session\". No feature here shows that answer."
+      },
+      {
+        "row": "MA-1004",
+        "reason": "TH-23, TH-08: the three values of the activity of a thread. The features here use them as they are."
+      },
+      {
+        "row": "MA-1309",
+        "reason": "No feature: when the pull request to TanStack AI opens. It is an act of the maintainer, and no build ticket does it."
+      },
+      {
+        "row": "PO-03",
+        "reason": "TH-15, TH-17, TH-18: settle, archive and delete stop the process. PO-33 has the command that a force stop uses."
+      },
+      {
+        "row": "PO-04",
+        "reason": "TC-13, TC-16, MO-05: the changes that Cogwork refuses while background work runs. Force stop, Resume, a goal and a compaction are not in its list."
+      },
+      {
+        "row": "PO-31",
+        "reason": "SA-06, TE-06: what keeps a Harness process. The features here end a process or start one again."
+      },
+      {
+        "row": "PO-63",
+        "reason": "AQ-12: a request is not durable. TC-09 has the rule for a thread that waits in HI-47."
+      },
+      {
+        "row": "RD-1921",
+        "reason": "No feature here: the verdict on one patch file. The deletion list of the packages holds it."
+      },
+      { "row": "TO-20", "reason": "MS-04: the address and the token of the Tool endpoint." },
+      {
+        "row": "ET-6",
+        "reason": "TL-7: the events of the lifecycle lines. ET-20 has the frames of a compaction for TC-12."
+      },
+      {
+        "row": "AS-2319",
+        "reason": "Not TC-09: it is the ability of a Scenario to stop the daemon, and a ticket of the area verification-proof builds it."
+      }
+    ],
+    "toOthers": [
+      { "row": "CP-09", "feature": "TC-01" },
+      { "row": "HI-10", "feature": "TC-01" },
+      { "row": "HI-13", "feature": "TC-01" },
+      { "row": "HI-13", "feature": "SA-06b" },
+      { "row": "HI-65", "feature": "TL-11" },
+      { "row": "MA-1020", "feature": "AQ-01" },
+      { "row": "PO-01", "feature": "TC-01" },
+      { "row": "PO-01", "feature": "AQ-01" },
+      { "row": "PO-02", "feature": "SA-06" },
+      { "row": "PO-02", "feature": "TC-06" },
+      { "row": "PO-05", "feature": "AQ-01" },
+      { "row": "PO-05", "feature": "AQ-04" },
+      { "row": "PO-10", "feature": "TC-01" },
+      { "row": "PO-11", "feature": "TC-01" },
+      { "row": "PO-11", "feature": "TC-06" },
+      { "row": "PO-12", "feature": "TC-01" },
+      { "row": "PO-13", "feature": "TC-01" },
+      { "row": "PO-15", "feature": "TC-01" },
+      { "row": "PO-16", "feature": "TC-01" },
+      { "row": "PO-16", "feature": "SA-06b" },
+      { "row": "PO-20", "feature": "TC-01" },
+      { "row": "PO-21", "feature": "TC-01" },
+      { "row": "PO-22", "feature": "TC-01" },
+      { "row": "PO-22", "feature": "MO-01" },
+      { "row": "PO-22", "feature": "PL-01" },
+      { "row": "PO-23", "feature": "TC-01" },
+      { "row": "PO-30", "feature": "TC-01" },
+      { "row": "PO-32", "feature": "TC-01" },
+      { "row": "PO-33", "feature": "MO-02" },
+      { "row": "PO-34", "feature": "TC-06" },
+      { "row": "PO-35", "feature": "TC-01" },
+      { "row": "PO-40", "feature": "SA-06" },
+      { "row": "PO-40", "feature": "TL-11" },
+      { "row": "PO-41", "feature": "SA-06" },
+      { "row": "PO-41", "feature": "TC-03" },
+      { "row": "PO-41", "feature": "TL-11" },
+      { "row": "PO-50", "feature": "TC-01" },
+      { "row": "PO-50", "feature": "MS-04" },
+      { "row": "PO-51", "feature": "MS-04" },
+      { "row": "PO-52", "feature": "MS-02" },
+      { "row": "PO-52", "feature": "PS-12" },
+      { "row": "PO-60", "feature": "AQ-01" },
+      { "row": "PO-61", "feature": "AQ-01" },
+      { "row": "PO-61", "feature": "AQ-04" },
+      { "row": "PO-62", "feature": "TC-03" },
+      { "row": "PO-A1", "feature": "AQ-01" },
+      { "row": "PO-A2", "feature": "SA-06" },
+      { "row": "PO-A3", "feature": "MS-04" },
+      { "row": "PO-A3", "feature": "MS-07" },
+      { "row": "PO-A6", "feature": "AQ-01" },
+      { "row": "PO-A6", "feature": "AQ-03" },
+      { "row": "SL-25", "feature": "SA-06" },
+      { "row": "SL-12", "feature": "TC-06" },
+      { "row": "SL-13", "feature": "TC-06" },
+      { "row": "SL-30", "feature": "TL-11" },
+      { "row": "SL-34", "feature": "SA-06" },
+      { "row": "CM-03", "feature": "TC-06" },
+      { "row": "MA-740", "feature": "TC-06" },
+      { "row": "MA-426", "feature": "TC-01" },
+      { "row": "SS-60", "feature": "TC-01" },
+      { "row": "MA-711", "feature": "TC-03" },
+      { "row": "HC-2", "feature": "TC-03" },
+      { "row": "HT-207", "feature": "TC-03" },
+      { "row": "HI-A1", "feature": "TC-02" },
+      { "row": "MA-415", "feature": "TL-7" },
+      { "row": "MA-418", "feature": "PS-10a" },
+      { "row": "SP-HA-229", "feature": "PS-10a" },
+      { "row": "HE-05", "feature": "SA-06b" },
+      { "row": "LP-222", "feature": "TL-11" },
+      { "row": "LP-217", "feature": "TL-7" },
+      { "row": "HI-06", "feature": "SA-06" },
+      { "row": "HI-06", "feature": "RM-10a" },
+      { "row": "HI-54", "feature": "SH-09" },
+      { "row": "PH-03", "feature": "TL-11" },
+      { "row": "AS-5901", "feature": "TL-7" },
+      { "row": "AS-5901", "feature": "TL-11" },
+      { "row": "AS-5901", "feature": "GI-07" },
+      { "row": "AS-5902", "feature": "CO-10" },
+      { "row": "AS-5903", "feature": "TC-02" },
+      { "row": "AS-5904", "feature": "PS-10a" },
+      { "row": "AS-5905", "feature": "TL-11" }
+    ]
   }
 ]

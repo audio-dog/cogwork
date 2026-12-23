@@ -1,0 +1,57 @@
+[
+  {
+    "id": "AS-5901",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-222 puts \"Retry\" below the line \"Run interrupted\", and the prototype shows it after the Harness process ended in a turn. TC-10 permits Retry only when the preparation of the working folder fails, and GC-06 puts that Retry into the worktree setup card. SL-30 says that the person resumes after a failed turn, and PO-06 puts Resume into the error row. The spec assumes that the line \"Run interrupted\" has no \"Retry\". The worktree setup card has the only \"Retry\". The error row of each failed turn has \"Resume\", but not a turn that stopped at a usage limit, which has its own banner (LP-268). The empty composer then also has \"Resume thread\". The other choice: the line \"Run interrupted\" of a failed turn has \"Retry\", which sends the last message again.",
+    "reason": "TC-10 and SL-30 are decisions, and LP-222 gives only words. A second send of the message lets the agent do its work two times, which HI-54 prevents.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5902",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-55 names `/compress` as the call for a compaction on Cursor, ET-20 names `agent.summarize()`, and the prototype lists `/summarize` in the menu of a thread on Cursor. SL-14 names only `/compact` for the person. The spec assumes that the menu of the composer has `/compact` on each of the three Harnesses, and that the Cursor adapter makes the call that the SDK has. The menu has no `/compress` and no `/summarize`. The other choice: a thread on Cursor has `/summarize`, as in the prototype.",
+    "reason": "SL-14: one command for one act. The commands of the prototype menu are sample data.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5903",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-A1 queues each slash command that a person sends during a turn. On Claude Code the agent works on a goal in one turn until the goal is met, so a queued `/goal clear` has no effect before the goal is met. The spec assumes an exception for `/goal clear` and `/goal pause`, and for the button \"Clear\": each one goes to the Harness immediately, and it also stops the turn when the turn works on the goal. `/goal` with an objective and `/goal resume` stay in the queue, as HI-A1 says. The other choice: each goal command waits for the end of the turn, and a person stops the turn first.",
+    "reason": "t3code sends these two commands into the active turn (read in source, `goalCommandStopsActiveRun` in `CommandPolicy.ts`). The reason of HI-A1 is a command that can wait, and these cannot.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5904",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-D10 says that \"Compact\" and \"Keep\" follow the rule of t3code. In t3code the control starts as \"Compact\", and a click changes it to \"Keep\". In the component of the prototype it starts as \"Keep\". The spec assumes the start of t3code: when LP-288 offers the control, it shows \"Compact\", and the next send compacts the history first. A click changes it to \"Keep\", and a second click changes it back. The other choice: the control starts as \"Keep\", and a person clicks it to compact.",
+    "reason": "The setting \"Compact idle threads\" has the default \"When you return\" (SP-HA-211), which says that the compaction occurs after the return with no other act.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5905",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PO-06 shows an error row with Resume after 3 automatic continuations in a row. No row gives its words, and t3code shows nothing in this case. The spec assumes the text \"Cogwork continued this turn 3 times in a row and stopped.\" and the button \"Resume\". The other choice: the row has only the general text of an interrupted turn.",
+    "reason": "PO-06 has the number. The text says why the thread does not continue by itself.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
