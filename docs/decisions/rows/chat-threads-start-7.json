@@ -1,0 +1,161 @@
+[
+  {
+    "id": "TH-01.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has no Project, and the main view shows \"What should we work on?\" with no composer. A person clicks \"Add project\". The Add Project browser opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/NoProjectsHero.tsx#L42-L45"
+    ],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["AS-105"]
+  },
+  {
+    "id": "TH-01.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the keyboard focus is in a terminal of its terminal drawer. A person presses Cmd+N, then Cmd+Shift+O, then Cmd+Shift+N (Ctrl in the place of Cmd on Windows and Linux). The main view shows the same thread, and the home screen does not show.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-KB-224"]
+  },
+  {
+    "id": "TH-01.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Threads of Settings has \"Current checkout\" in the row \"Workspace\" for all Projects. The Project \"docs-site\" has a Repository, its Project file has the workspace \"New worktree\", and no person set a value for it in Settings. A person opens the home screen and chooses \"docs-site\" in the menu of the Project name. The row below the composer card shows \"New worktree\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-PR-226"]
+  },
+  {
+    "id": "TH-01.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has a Repository, its Project file has the workspace \"New worktree\", and a person set \"Current checkout\" for it in Settings. A person opens the home screen and chooses \"docs-site\" in the menu of the Project name. The row below the composer card shows \"Current checkout\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-PR-226"]
+  },
+  {
+    "id": "TH-02.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the keyboard focus is in a terminal of its terminal drawer. A person presses Cmd+Alt+N (Ctrl+Alt+N on Windows and Linux). The main view shows the same thread, and the home screen does not show.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["SP-KB-224"]
+  },
+  {
+    "id": "TH-02.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has no Project, and the main view shows \"What should we work on?\" with no composer. A person clicks \"Start without a project\". The home screen shows the headline \"What should we work on?\", the Project picker \"No project\" below it, and the composer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/NoProjectsHero.tsx#L46-L55"
+    ],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["AS-105", "LP-119"]
+  },
+  {
+    "id": "TH-02.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is inside a Repository, and the app has no Project. A person finished the Welcome page, and the app starts. The main view shows the text \"Add a project to start your first thread.\" and the button \"Add project\", and it has no button \"Start without a project\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/NoProjectsHero.tsx#L36-L46"
+    ],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["PM-16", "AS-105"]
+  },
+  {
+    "id": "TH-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project \"cogwork\", and a person selected a model and an effort that are not the defaults. The person types a message and presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The model button of the empty composer shows the same model and the same effort.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-224"]
+  },
+  {
+    "id": "TH-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The default Permission mode is \"Full access\", and a person selected \"Supervised\" in the composer of the home screen. The person types a message and presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The controls of the empty composer show \"Supervised\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-224"]
+  },
+  {
+    "id": "TH-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" on the page Chat of Settings is \"⌘ + Enter for multiline prompts\". A person types a message of one line in the composer of the home screen and presses Cmd+Enter. The main view shows the home screen with an empty composer, and the sidebar has a row for a new thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/composer-logic.ts#L58-L66"
+    ],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-CH-8", "SP-CH-3"]
+  },
+  {
+    "id": "TH-09.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide, and the sidebar is closed. A person presses Cmd+B (Ctrl+B on Windows and Linux). The sidebar shows over the main view, and its right edge has no resize handle.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10", "SP-FR-259", "AS-106"]
+  },
+  {
+    "id": "TH-09.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is open, and a thread with messages is open. A person presses the primary button on the right edge of the sidebar and moves the pointer over the text of the timeline with the button down. The pointer has the form `col-resize`, and no text is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
+  },
+  {
+    "id": "TH-09.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags the right edge of the sidebar to a width of 320 px, and then double-clicks the edge. The person closes the app and starts it again on the same Data folder. The sidebar is 256 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-11"]
+  }
+]

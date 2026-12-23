@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The app has no Project, and the home screen shows the Project picker \"No project\". A person clicks the Project picker. The Add Project browser opens.",
+    "words": "The app has no Project, and a person clicked \"Start without a project\". The person clicks the Project picker \"No project\" below the headline. The Add Project browser opens.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/DraftHeroHeadline.tsx#L203-L211"
     ],
@@ -44,33 +44,6 @@
     "proof": "scenario",
     "feature": "TH-02",
     "cites": ["AS-104", "LP-49"]
-  },
-  {
-    "id": "TH-04.7",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "An idle thread of the Project \"cogwork\" is open, and the composer has the text \"Fix the test\". A person presses Cmd+Alt+Enter (Ctrl+Alt+Enter on Windows and Linux) in the composer. The main view shows the home screen with an empty composer and the headline \"What should we build in cogwork?\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/composer-logic.ts#L108-L109",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1419-L1421"
-    ],
-    "proof": "scenario",
-    "feature": "TH-04",
-    "cites": ["SP-KB-224"]
-  },
-  {
-    "id": "TH-04.8",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "An idle thread is open, and the composer has the text \"Fix the test\". A person presses Cmd+Alt+Enter (Ctrl+Alt+Enter on Windows and Linux) in the composer. The agent of that thread gets the message \"Fix the test\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/composer-logic.ts#L108-L109"
-    ],
-    "proof": "scenario",
-    "feature": "TH-04",
-    "cites": ["SP-KB-224"]
   },
   {
     "id": "TH-04.9",

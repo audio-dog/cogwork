@@ -61,7 +61,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The app starts for the first time on a new Data folder. The sidebar is 256 px wide.",
+    "words": "The app has the Project \"cogwork\", and no person changed the width of the sidebar. The app starts. The sidebar is 256 px wide.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-09",
@@ -214,7 +214,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-09",
-    "cites": ["SP-FR-10", "SP-FR-9"]
+    "cites": ["SP-FR-11", "SP-FR-10", "SP-FR-9"]
   },
   {
     "id": "TH-09.17",

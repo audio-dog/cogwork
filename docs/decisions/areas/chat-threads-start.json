@@ -222,10 +222,6 @@
         "reason": "WR-D8 replaces it, and TH-08 lists WR-D8."
       },
       {
-        "row": "LP-46",
-        "reason": "It is about the choice between the views of the thread list, which TH-14 and TH-47 build."
-      },
-      {
         "row": "LP-50",
         "reason": "It is the one-line row of a folder, which TH-14 builds (threads-lifecycle)."
       },
@@ -582,6 +578,30 @@
       {
         "row": "AS-104",
         "feature": "TH-23"
+      },
+      {
+        "row": "SP-KB-224",
+        "feature": "CO-27"
+      },
+      {
+        "row": "SP-FR-11",
+        "feature": "ST-01"
+      },
+      {
+        "row": "AS-106",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-PR-226",
+        "feature": "GI-01"
+      },
+      {
+        "row": "SP-PR-226",
+        "feature": "PJ-09"
+      },
+      {
+        "row": "SP-CH-8",
+        "feature": "TH-36"
       }
     ]
   }

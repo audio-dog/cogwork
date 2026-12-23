@@ -15,12 +15,12 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "LP-6 says that the top row of the chat column moves the window, and that only a control in it does not. A Scenario cannot move a window through its drag region, because the operating system does the drag. A module test shows that the top row has the drag region, and that each control in it is outside the region. The other choice: a person checks the drag by hand.",
-    "reason": "LP-6 gives the behaviour. The input of a Scenario goes to the page, and not to the window frame.",
+    "words": "LP-6 says that the top row of the chat column moves the window, and that only a control in it does not. LP-8 says that the top row of the sidebar moves the window. A Scenario cannot move a window through its drag region, because the operating system does the drag. A module test shows that each of the two rows has the drag region, and that each control in them, with the sidebar toggle, \"Back\" and \"Forward\", is outside the region. The other choice: a person checks the drag by hand.",
+    "reason": "LP-6 and LP-8 give the behaviour. The input of a Scenario goes to the page, and not to the window frame.",
     "sources": [],
     "proof": "module-test",
     "state": "open",
-    "cites": ["LP-6"]
+    "cites": ["LP-6", "LP-8"]
   },
   {
     "id": "AS-104",
@@ -29,6 +29,28 @@
     "system": "chat",
     "words": "LP-49 gives the third line of each card a branch icon and the branch, with \"main\" for a thread with no worktree. A thread with no Project works in a Scratch folder, which is not a Repository (GC-41), so it has no branch. The third line of its card shows only the icon of the Harness at the right, with no branch icon and no branch. The other choice: the line shows a branch icon and \"main\".",
     "reason": "The feature TH-02 hides the Git controls of such a thread, and t3code shows the branch of a card only when the thread has one. The prototype has no open card of a thread with no Project.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-105",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-114 says that the home screen shows the composer when no thread is open, and LP-119 gives the home screen when a person chose no Project. The prototype always has a Project, and no row says what shows when the app has no Project at all. The main view then shows the screen of t3code: the title \"What should we work on?\", the text \"Add a project, or start without one.\", the buttons \"Add project\" and \"Start without a project\", and no composer. The other choice: the home screen of LP-119, with the Project picker \"No project\" and the composer.",
+    "reason": "CD-07 gives a state that no row has to t3code. LP-114 names the draft state of t3code as its source, and t3code shows that state only after a person starts a draft.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-106",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-259 leaves a choice to the build for a window less than 768 px wide: the sidebar of Settings stays open, or the window gets a minimum width. SP-FR-10 gives the narrow form of the sidebar no resize handle. The window has a minimum width of 400 px, as in t3code, so the chat sidebar has its narrow form, and the sidebar of Settings stays open at each width. The other choice: the window has a minimum width of 768 px, and no sidebar has a narrow form.",
+    "reason": "SP-FR-10 has a rule for the narrow form, and a minimum width of 768 px makes that rule empty. The window of t3code has a minimum width of 400 px (`apps/desktop/src/settings/DesktopAppSettings.ts`, `MIN_MAIN_WINDOW_SIZE`).",
     "sources": [],
     "proof": "scenario",
     "state": "open"
