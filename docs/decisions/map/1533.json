@@ -6,39 +6,27 @@
     "items": [
       {
         "words": "A deleted `cache/` sets the theme, the layout of the right panel and the dismissed alerts of the win",
-        "rows": [
-          "MA-1101"
-        ]
+        "rows": ["MA-1101"]
       },
       {
         "words": "The backup is a rename, so `cache/` must be on the volume of the Control store.",
-        "rows": [
-          "MA-1102"
-        ]
+        "rows": ["MA-1102"]
       },
       {
         "words": "Three entries of `cache/` have no limit: performance evidence, diagnostics, and the resources of a R",
-        "rows": [
-          "MA-1103"
-        ]
+        "rows": ["MA-1103"]
       },
       {
         "words": "The code cache has no Electron switch. It can grow to 320 MiB in a development session.",
-        "rows": [
-          "MA-1104"
-        ]
+        "rows": ["MA-1104"]
       },
       {
         "words": "Files that the person writes stay in `workspaces/<WorkspaceId>/`.",
-        "rows": [
-          "DF-02"
-        ]
+        "rows": ["DF-02"]
       },
       {
         "words": "DA-01: Files that the person writes stay in `workspaces/<WorkspaceId>/`. … `run-plans/`",
-        "rows": [
-          "DA-01"
-        ]
+        "rows": ["DA-01"]
       }
     ]
   }

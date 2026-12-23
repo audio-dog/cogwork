@@ -6,9 +6,7 @@
     "system": "shared",
     "words": "These go: the fields `linkPaths` and `setup` of the Workspace record (`packages/contracts/src/workspace.ts`), the columns `worktree_link_paths` and `worktree_setup` of the table `workspaces`, the code in `packages/engine/src/worktree.ts` that makes a link and that runs a setup command (`linkPath`, `runSetup`), and the two fields in the Workspace form of the desktop app. A Project action that starts when a worktree folder is made replaces the two.",
     "reason": "PF-07 and PF-10. The maintainer decided that the linked paths go.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
     "proof": "structure-check"
   },
   {

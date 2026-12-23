@@ -6,27 +6,19 @@
     "items": [
       {
         "words": "Two calls are not in the types of the SDK: cancelAsyncMessage and the cancelQueued option. The frame",
-        "rows": [
-          "MA-747"
-        ]
+        "rows": ["MA-747"]
       },
       {
         "words": "The SDK version follows the CLI version (0.3.337 with CLI 2.1.337).",
-        "rows": [
-          "MA-748"
-        ]
+        "rows": ["MA-748"]
       },
       {
         "words": "Not verified: ... Anthropic BYOK and Ramp Router on the SDK route.",
-        "rows": [
-          "MA-749"
-        ]
+        "rows": ["MA-749"]
       },
       {
         "words": "Not verified: ... images in a steer.",
-        "rows": [
-          "MA-1008"
-        ]
+        "rows": ["MA-1008"]
       },
       {
         "words": "Write again: ... the two security corrections of the approval message.",
@@ -35,51 +27,35 @@
       },
       {
         "words": "**Keep** (exports): the translator, `buildPrompt`, the session id event, and the Tool bridge and `re",
-        "rows": [
-          "CA-04"
-        ]
+        "rows": ["CA-04"]
       },
       {
         "words": "sends input messages with an id and a priority ... \"now\" makes Claude Code cancel the tool calls in",
-        "rows": [
-          "MA-756"
-        ]
+        "rows": ["MA-756"]
       },
       {
         "words": "A steer after the reply started: a first `result` that lists only the prompt. Then `started` for the",
-        "rows": [
-          "MA-757"
-        ]
+        "rows": ["MA-757"]
       },
       {
         "words": "`interrupt({ cancelQueued: true })` ... When the input then ends, the CLI exits with code 1 and the",
-        "rows": [
-          "MA-758"
-        ]
+        "rows": ["MA-758"]
       },
       {
         "words": "The sandbox starts the CLI (`spawnClaudeCodeProcess`) ... `pathToClaudeCodeExecutable`",
-        "rows": [
-          "MA-759"
-        ]
+        "rows": ["MA-759"]
       },
       {
         "words": "structured output ... the `outputFormat` option",
-        "rows": [
-          "MA-760"
-        ]
+        "rows": ["MA-760"]
       },
       {
         "words": "Not verified: What the SDK code does in the daemon process apart from the transport to the CLI.",
-        "rows": [
-          "MA-761"
-        ]
+        "rows": ["MA-761"]
       },
       {
         "words": "CA-04 against HE-04: keep the translator",
-        "rows": [
-          "CA-04"
-        ]
+        "rows": ["CA-04"]
       }
     ]
   }

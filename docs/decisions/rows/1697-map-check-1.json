@@ -34,9 +34,7 @@
     "system": "shared",
     "words": "Not verified: a Claude Code account that uses an Anthropic API key on the Claude Agent SDK. Such an account has `ANTHROPIC_API_KEY` in its environment variables. Host login and Claude Code through a gateway (Ramp Router) ran on the SDK; an API key did not. The build ticket of the Harness accounts runs one turn with an API key.",
     "reason": "HA-04: an account has environment variables. DL-17: an account with environment variables replaces the second Claude Code runner.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
     "proof": "harness-case"
   },
   {

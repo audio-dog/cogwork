@@ -66,9 +66,7 @@
     "system": "shared",
     "words": "Yes, as one group. Each one copies t3code or follows from a decision that you made. Read three of them before the answer, because a person can feel them: TM-A1 (a power loss can lose the last records of the active threads, about 0.4 MB), PO-A6 (Cogwork declines a request that a Harness cannot keep open when no turn runs), and SS-A5 (Delete has no undo).",
     "reason": "The question for the maintainer: Eight tickets of the map have a list \"Inferences for the accept-or-reject pass of the spec\": conclusions of an agent on what a person sees, which you did not answer one by one. They are rows (HI-A1 to HI-A8, SS-A1 to SS-A7, PO-A1 to PO-A6, PH-A1, PH-A2, PH-A4, PH-A6, PH-A7, NW-A1 to NW-A7, TM-A1, CM-A1, CM-A2, CM-A4, CM-A5 and HA-A2), but their kind is `inference`, which has no state, so no report asks you for the answer. Do you accept them as one group? What the answer changes: Yes: nothing changes in the build. The reason of each row gets \"accepted by the maintainer\" and the date. No for one of them: that row gets the words of your answer, and its features change with it.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1537"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },

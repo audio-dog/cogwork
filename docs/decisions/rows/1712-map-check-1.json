@@ -46,9 +46,7 @@
     "system": "shared",
     "words": "No. The first build uses the text on each Harness, and the capability \"history as messages\" stays off. The text ran on the three Harnesses, and one path has no state between the call and the turn.",
     "reason": "The question for the maintainer: On Codex, a portable handoff can go as text before the message, or as real messages with the call `thread/inject_items`. The test of `thread/inject_items` passed on 2026-12-17, and the decision on \"history as messages\" (PH-43) left the choice to the chat spec. Does the first build use `thread/inject_items` on Codex? What the answer changes: No: PH-43 gets the sentence \"The first build does not use it\", and no code for the items is built. Yes: the Codex adapter makes the items itself, a call with an unknown result needs a new native conversation, PH-44 gets a second state, and the Harness test set runs its case for history as messages.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1712"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },

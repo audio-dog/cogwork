@@ -16,15 +16,11 @@
       },
       {
         "words": "The sentence \"A headless run has no app to screenshot\" stays in the implement instructions (`INSTRUC",
-        "rows": [
-          "MA-803"
-        ]
+        "rows": ["MA-803"]
       },
       {
         "words": "The pictures of a proof: the CI job `decisions` uploads the proofs as `scenario-proofs`. Whether a r",
-        "rows": [
-          "MA-804"
-        ]
+        "rows": ["MA-804"]
       },
       {
         "words": "The spec also holds what the map Notes list: the domain model, the Out of scope part, the deletion l",
@@ -73,21 +69,15 @@
       },
       {
         "words": "LR-02: The fourth reviewer (DC-13) writes its answer for each acceptance line in the pull request bo",
-        "rows": [
-          "MA-817"
-        ]
+        "rows": ["MA-817"]
       },
       {
         "words": "LR-03: A picture compare (DC-15) is a `picture-compare` result in `docs/decisions/results/*.json`",
-        "rows": [
-          "MA-818"
-        ]
+        "rows": ["MA-818"]
       },
       {
         "words": "LR-04: A live run (DC-10) starts after the last feature of a journey merges.",
-        "rows": [
-          "MA-819"
-        ]
+        "rows": ["MA-819"]
       },
       {
         "words": "LR-05: One agent for each spec area, each in its own worktree. The agents do not run `print`.",
@@ -101,9 +91,7 @@
       },
       {
         "words": "The proof of a deletion row is a structure check that names the row and passes only when the paths a",
-        "rows": [
-          "MA-820"
-        ]
+        "rows": ["MA-820"]
       }
     ]
   }

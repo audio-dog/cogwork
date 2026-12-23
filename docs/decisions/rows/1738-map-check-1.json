@@ -240,9 +240,7 @@
     "system": "shared",
     "words": "The keys change: `harnessAccount.<id>.enabled`, `harnessAccount.<id>.hiddenModels` and `mcpServer.<name>.enabled`, in the form of `repository.<path>.ignored`. The rule ran in the prototype, and nothing is released.",
     "reason": "The question for the maintainer: A settings key with an identity divides at its first dot and its last dot, and the part before the first dot is the family (SF-01, ran in the settings files prototype). The accepted keys `harnesses.accounts.<id>.enabled`, `harnesses.accounts.<id>.models.hidden` and `mcp.servers.<name>.enabled` have more dots than that. Do the keys change, or does the rule change? What the answer changes: Keys change: SP-HA-35, SP-HA-252, SP-HA-300, SP-HA-322, SP-HA-323, SP-FR-193, SP-Q324 and SP-TO-28 get the new names, and the code of the prototype for the table, the JSON Schema and the lookup stays. Rule changes: the lookup must match the known family and field of each definition, the check \"no dot in a family\" goes, and SF-01, SP-Q324 and the new row MA-1119 get new words. These rows already state the recommended answer: MA-1119.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1738"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1738"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },

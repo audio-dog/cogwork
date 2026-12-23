@@ -19,9 +19,7 @@
     "system": "shared",
     "words": "The contract of a Harness adapter has one field for Skills: a list of folders. Each entry has the absolute path of a folder with the layout of SK-02, as real files, and a name that is the prefix. The prefix is `cogwork` for the Skills that Cogwork ships, and the name of the Plugin for the skills of a Plugin. Each adapter turns an entry into the option of its Harness: one more plugin on Claude Code, one more extra root on Codex, one more `dirs` folder on Cursor. No adapter copies a file. On Cursor below Full access the adapter gives the Skills through a custom tool in place of the folder (CD-02).",
     "reason": "The research concluded it from SK-01, SK-02 and SK-14. No run used the field.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
     "proof": "structure-check"
   },
   {
@@ -31,9 +29,7 @@
     "system": "shared",
     "words": "The name of a Skill that Cogwork ships says its task, and it is a name that a skill of the person probably does not have. On Cursor the Skill has no prefix, so an equal name is a clash. On Codex the model gets only the name and a path, not the description, so the name is all that tells the model when to load it.",
     "reason": "SK-03 and SK-06.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
     "proof": "document"
   },
   {
@@ -43,9 +39,7 @@
     "system": "afk",
     "words": "The short text that Cogwork adds to each Run (WM-23) also names the Skills that Cogwork ships, one line for each Skill. The Workflows spec has the list of these Skills, the name of each, the text of each `SKILL.md`, and this line. Today the list is the procedure for a stack and the procedure for relations (TO-11).",
     "reason": "On Codex the agent loaded the Skill in 5 of 7 turns with no help, and in 1 of 1 with one line that names it (SK-06). The ticket gives this work to \"Write the Workflows spec\" (#1538).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
     "proof": "document"
   }
 ]

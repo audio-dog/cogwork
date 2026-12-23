@@ -45,9 +45,7 @@
     "system": "shared",
     "words": "Open for the Cursor build ticket: how a Scenario instance tells the Cursor program of the app to load the replay module of `harness-testing` in place of `@cursor/sdk`. MV-05 makes the module a launch input of the program, and it does not say how the input goes from the Scenario through the desktop app and the daemon to the program. Claude Code and Codex do not need this, because the Scenario puts their fake into `PATH`. MV-05 applies: no source file of the adapter imports a file of `harness-testing`. Not verified: nothing ran.",
     "reason": "The resolution of #1783 gives this decision to the Cursor build ticket.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
     "proof": "scenario"
   }
 ]

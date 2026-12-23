@@ -11,75 +11,51 @@
       },
       {
         "words": "The same input id does not call the model again.",
-        "rows": [
-          "MA-735"
-        ]
+        "rows": ["MA-735"]
       },
       {
         "words": "The reply text is stored two times: in harness.event and in harness.transcript.",
-        "rows": [
-          "MA-736"
-        ]
+        "rows": ["MA-736"]
       },
       {
         "words": "The contract requires RangeError, TypeError, null and console.error. The lint forbids each of these",
-        "rows": [
-          "MA-737"
-        ]
+        "rows": ["MA-737"]
       },
       {
         "words": "The Reactivity service of SqlClient ... does not isolate a listener that throws, and it is marked un",
-        "rows": [
-          "MA-738"
-        ]
+        "rows": ["MA-738"]
       },
       {
         "words": "Three points for the TanStack AI maintainers: console.error is a conformance requirement, a refused",
-        "rows": [
-          "MA-739"
-        ]
+        "rows": ["MA-739"]
       },
       {
         "words": "host.open has 30 seconds. The caller gives the deadline of the turn. Each release and each cancel ha",
-        "rows": [
-          "MA-740"
-        ]
+        "rows": ["MA-740"]
       },
       {
         "words": "The stores use sql.withTransaction and not ControlStore.withWrite.",
-        "rows": [
-          "MA-741"
-        ]
+        "rows": ["MA-741"]
       },
       {
         "words": "Two bounds apply to one turn: the deadline that the caller gives runTurn, and durability.timeoutMs o",
-        "rows": [
-          "MA-742"
-        ]
+        "rows": ["MA-742"]
       },
       {
         "words": "A listener error uses Console.error, so the daemon log does not get this failure through the Effect",
-        "rows": [
-          "MA-743"
-        ]
+        "rows": ["MA-743"]
       },
       {
         "words": "The host uses real timers, so the host tests use it.live. TestClock cannot move the 100 ms buffer or",
-        "rows": [
-          "MA-744"
-        ]
+        "rows": ["MA-744"]
       },
       {
         "words": "The spans of the store methods do not nest below the span of the turn, because the host calls the st",
-        "rows": [
-          "MA-745"
-        ]
+        "rows": ["MA-745"]
       },
       {
         "words": "When a caller exists, the host needs an access rule, and ThreadHostError must not carry a raw except",
-        "rows": [
-          "MA-746"
-        ]
+        "rows": ["MA-746"]
       }
     ]
   }

@@ -6,21 +6,15 @@
     "items": [
       {
         "words": "Interface as it ran: send, stop, answer, markItem, stopItem, request, release, archive, view, feed,",
-        "rows": [
-          "MA-115"
-        ]
+        "rows": ["MA-115"]
       },
       {
         "words": "Fixes the cases needed: boot lists archived threads (withArchived: true).",
-        "rows": [
-          "MA-116"
-        ]
+        "rows": ["MA-116"]
       },
       {
         "words": "The translator emits RUN_STARTED one time for each process, so a second turn in the same process nee",
-        "rows": [
-          "MA-117"
-        ]
+        "rows": ["MA-117"]
       },
       {
         "words": "#1531 needs cases for F1 and F4.",
@@ -34,15 +28,11 @@
       },
       {
         "words": "15. Always allow this session, a new process, the same command: Report if Claude Code asks again",
-        "rows": [
-          "MA-126"
-        ]
+        "rows": ["MA-126"]
       },
       {
         "words": "the runner starts the daemon with no tsx wrapper, so a SIGKILL reaches it",
-        "rows": [
-          "MA-127"
-        ]
+        "rows": ["MA-127"]
       }
     ]
   }

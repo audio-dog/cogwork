@@ -20,9 +20,7 @@
     "system": "shared",
     "words": "**One environment variable, no flag.** It reaches every process in the tree (desktop main, the daemon, a CLI command in a terminal) without a relay at each hop.",
     "reason": "This is the `<TOOL>_HOME` convergence: `T3CODE_HOME`, `CARGO_HOME`, `GNUPGHOME`, `CODEX_HOME`, `CLAUDE_CONFIG_DIR`. _Heuristic: Name the authority; derive the rest._",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
     "proof": "module-test"
   },
   {
@@ -32,9 +30,7 @@
     "system": "shared",
     "words": "**The per-path flags `--socket`, `--control-store`, `--credentials` are removed.**",
     "reason": "A per-path flag splits one instance across two folders, and this already occurred: the telemetry store ignored `--control-store` (read in source). _Heuristic: Fix the class, not the instance._",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
     "proof": "structure-check"
   },
   {
@@ -44,9 +40,7 @@
     "system": "shared",
     "words": "**Electron's `userData` moves into the Data folder for every instance, also the default one.**",
     "reason": "t3code does not do this: it keeps `userData` in the platform folder, named by dev or packaged build (read in source, `DesktopUserData.ts`), so two t3code instances of one build share a lock. VS Code's `--user-data-dir` moves `userData`. One rule for the default and the override also means a scenario test runs the same code path as a person's app.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
     "proof": "module-test"
   },
   {
@@ -55,9 +49,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "**Electron facts (ran, Electron 43.3.0, throwaway scripts):** `setPath(\"userData\")` before `requestSingleInstanceLock()` gives one lock per folder: two processes on two folders both got the lock, a third on a shared folder did not. `sessionData` and `crashDumps` follow `userData`. `setPath` accepts a folder that does not exist yet.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
     "proof": "module-test"
   },
   {
@@ -79,9 +71,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "**The Credential store** is a plain `0600` JSON file, `credentials.json`, with no OS keychain and no Electron `safeStorage` (read in source, `apps/cli/src/credentials.ts`). It follows the setting.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
     "proof": "module-test"
   },
   {
@@ -90,9 +80,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "A test or an agent starts an isolated instance with `COGWORK_HOME=<short absolute temp path>`. The desktop app passes the folder to the daemon as `COGWORK_HOME`. A Harness does not get it, because the Harness environment is an allowlist without it, so an agent that runs Cogwork's own tests cannot reach the parent instance.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
     "proof": "module-test"
   },
   {
@@ -101,9 +89,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "### Not in the Data folder, and not solved here\n\n`~/.agents/` and each Harness CLI's own home (`~/.claude`, `~/.codex`, `~/.cursor`): the person's logins and authoring tree, shared on purpose.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
     "proof": {
       "none": "a scope line, nothing to build"
     }

@@ -19,9 +19,7 @@
     "system": "shared",
     "words": "When nobody named a Repository, one default applies: each Repository when the Project has 8 or fewer, and none when it has more. A Repository with no commit gets no worktree.",
     "reason": "t3code: the server applies it for each caller that gives no list, also a scheduled task [S, `TaskFolders.plan`, `TASK_FOLDER_DEFAULT_REPOSITORIES_MAX`].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": "module-test"
   },
   {
@@ -57,9 +55,7 @@
     "system": "afk",
     "words": "The concurrency limit stays on the Project. The rule \"write access to the Repository\" (SP-08) applies to the Repository of the event.",
     "reason": "Today [S].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": "module-test"
   },
   {
@@ -69,9 +65,7 @@
     "system": "shared",
     "words": "**One Cogwork Tool, `projects`.** It lists and reads Projects in each Permission mode. An add, a clone, a change and a remove need Full access outside plan mode.",
     "reason": "The maintainer. TO-01, rule 1. t3code: the four project tools that write need Full access [S, `McpToolAccess.writesEnvironment`]. AM-02.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": "harness-case"
   },
   {
@@ -95,9 +89,7 @@
     "system": "shared",
     "words": "**Workspace input** becomes **Project input**. **Private workspace overlay** becomes **Private project overlay**, in `~/.cogwork/projects/<ProjectId>/`.",
     "reason": "A rename.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": "document"
   },
   {
@@ -107,9 +99,7 @@
     "system": "shared",
     "words": "**The move of the stored Workspaces needs no migration code.** The build renames the tables. A rename makes the boot move the Control store to a backup in `cache/backups/` and make a new one (ADR 0015). Then the maintainer does two things one time: he adds the Projects again, and he sets the issue tracker of each Project. On 2026-12-15 the store had two Workspaces: `~/sites/cogwork` (GitHub Issues) and `~/sites/colony` (Linear). There is no GitHub Connection to set, because a Project holds none (PM-24). Cogwork reads no `operating-instructions` from the overlay folder, so nothing copies `~/.cogwork/workspaces/<id>/` to `~/.cogwork/projects/<ProjectId>/`: the instructions are the body of each Workflow document (WM-23).",
     "reason": "Nothing is released.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": {
       "none": "a one-time procedure, not a feature"
     }
@@ -121,9 +111,7 @@
     "system": "shared",
     "words": "**The build changes these glossary terms.** Renames: Workspace becomes **Project**; Workspace input becomes **Project input**; Private workspace overlay becomes **Private project overlay**; Workspace registry becomes **Project registry**; Workspace selection becomes **Project selection**; Workspaces (the settings page) becomes **Projects**; the CLI group `workspace` becomes `project`. The text changes, and the term stays: **Issue tracker**, **Source control provider**, **Authoring tree**, **Data folder**. New entries: **Project**, **Repository**, **Project folder**, **External folder**, **Scratch folder**. Do not use the term \"code host\": the term is **Source control provider**. Each entry has a dated note on `main`, and it describes the code on `main` until the build ticket that replaces that code changes the entry. The notes of 2026-12-15 on **Source control provider** and **Workspaces** say that a Project holds the GitHub Connection: PM-24 replaced that.",
     "reason": "ADR 0049: the entries change with the build.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": "document"
   },
   {
@@ -132,9 +120,7 @@
     "kind": "inference",
     "system": "shared",
     "words": "A6 of the feature decisions: the issue tracker and the Workflow and Operation settings stay on the Project, and pull requests come from each Repository.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": {
       "none": "restates PM-22 to PM-24"
     }
@@ -145,9 +131,7 @@
     "kind": "inference",
     "system": "shared",
     "words": "A remove of a Project takes it out of each Workflow that lists it.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": "module-test"
   },
   {
@@ -156,9 +140,7 @@
     "kind": "inference",
     "system": "shared",
     "words": "An agent can add a Repository to its thread, because a person can (R2). It was not found if t3code has a tool for this.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": "harness-case"
   },
   {
@@ -167,9 +149,7 @@
     "kind": "inference",
     "system": "shared",
     "words": "The interval of the read from the disk is a detail of the build. t3code uses 30 s.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": {
       "none": "a detail of the build"
     }

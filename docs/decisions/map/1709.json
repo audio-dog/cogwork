@@ -6,9 +6,7 @@
     "items": [
       {
         "words": "The folder for new and cloned Projects (PJ-18). ... In Cogwork, `~/.cogwork/projects/<ProjectId>/` i",
-        "rows": [
-          "MA-Q6"
-        ]
+        "rows": ["MA-Q6"]
       },
       {
         "words": "Export and import of the settings. The files make it possible. It has no row in the feature decision",

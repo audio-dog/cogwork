@@ -6,9 +6,7 @@
     "items": [
       {
         "words": "ACTIVITY_SNAPSHOT gives one message whose content the next chunk replaces.",
-        "rows": [
-          "MA-423"
-        ]
+        "rows": ["MA-423"]
       },
       {
         "words": "The events of an adapter: a request must carry its kind, and its end must carry the answer.",
@@ -22,39 +20,27 @@
       },
       {
         "words": "The events of a child thread are not on the feed of its root [S].",
-        "rows": [
-          "MA-424"
-        ]
+        "rows": ["MA-424"]
       },
       {
         "words": "A slow reader: the daemon holds one page of 500 records and one chunk for one reader.",
-        "rows": [
-          "MA-425"
-        ]
+        "rows": ["MA-425"]
       },
       {
         "words": "After a daemon stop, the reply starts again at its first word ... The Harness interaction module con",
-        "rows": [
-          "MA-426"
-        ]
+        "rows": ["MA-426"]
       },
       {
         "words": "A steer shows after the reply that it changed. StreamProcessor keeps one assistant message for a run",
-        "rows": [
-          "MA-427"
-        ]
+        "rows": ["MA-427"]
       },
       {
         "words": "The tokens of an operation that a host stop cut are not in the row of the turn [R, real CLI].",
-        "rows": [
-          "MA-428"
-        ]
+        "rows": ["MA-428"]
       },
       {
         "words": "A tool call of a real Harness does not show in the layout components: they accept only the 18 tool n",
-        "rows": [
-          "MA-429"
-        ]
+        "rows": ["MA-429"]
       },
       {
         "words": "The app has no control that opens a second window.",
@@ -73,72 +59,47 @@
       },
       {
         "words": "The projector must read the `thread` of a record.",
-        "rows": [
-          "MA-430"
-        ]
+        "rows": ["MA-430"]
       },
       {
         "words": "W2: \"Load earlier turns\" knows only a count of turns. The build must give the control the value hasE",
-        "rows": [
-          "MA-431"
-        ]
+        "rows": ["MA-431"]
       },
       {
         "words": "W4. No loading state. A thread shows the text of an empty timeline until its history comes.",
-        "rows": [
-          "MA-432"
-        ]
+        "rows": ["MA-432"]
       },
       {
         "words": "W5. Not on the stream, so empty: how long a turn worked, the mark of a stopped or steered reply, the",
-        "rows": [
-          "MA-433",
-          "MA-434"
-        ]
+        "rows": ["MA-433", "MA-434"]
       },
       {
         "words": "W6. A pending input shows after the reply that streams, because it is not a message of the fold yet.",
-        "rows": [
-          "MA-435"
-        ]
+        "rows": ["MA-435"]
       },
       {
         "words": "The recovery of the package can end an input and start no operation; then no harness.operation.finis",
-        "rows": [
-          "MA-436"
-        ]
+        "rows": ["MA-436"]
       },
       {
         "words": "A run that ended with RUN_ERROR stayed open in StreamProcessor ... The fold now gives the chunk to S",
-        "rows": [
-          "MA-437"
-        ]
+        "rows": ["MA-437"]
       },
       {
         "words": "The model of the row is the name that the adapter gives (claude-code/haiku). The model id of the pro",
-        "rows": [
-          "MA-438"
-        ]
+        "rows": ["MA-438"]
       },
       {
         "words": "The interface of the three calls and of the fold: the proposed interface (what a caller must know)",
-        "rows": [
-          "MA-440",
-          "MA-441"
-        ]
+        "rows": ["MA-440", "MA-441"]
       },
       {
         "words": "Not done: a gap; a fork in the window; a chain of forks; the Codex Harness and the Cursor Harness; m",
-        "rows": [
-          "MA-442",
-          "MA-443"
-        ]
+        "rows": ["MA-442", "MA-443"]
       },
       {
         "words": "W3. An image of the composer is a blob URL, and the window cannot read it back (the content security",
-        "rows": [
-          "MA-444"
-        ]
+        "rows": ["MA-444"]
       },
       {
         "words": "Each event that code of the prototype reads. An event that is not in this table changes nothing.",

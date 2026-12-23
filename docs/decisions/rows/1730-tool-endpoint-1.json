@@ -6,9 +6,7 @@
     "system": "shared",
     "words": "**A result has one text part, which is the JSON of the value or of the Tool failure, and one image part for each image. It has no `structuredContent`, and the Tool list has no `outputSchema`.**",
     "reason": "With structured content, the MCP client of `@cursor/sdk` checked a Tool failure against the output schema and gave the agent its own error [R]. Codex gave the model the structured content only, so an image did not reach the agent [R]. With text only, the Codex agent named the colours of the image [R]. **Fix the class, not the instance.** The MCP specification says the same for a server with an output schema [D].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": "module-test",
     "formerId": "TE-01"
   },
@@ -61,9 +59,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "A handler gets the thread of the caller as an Effect service. A request with no token, or with a revoked token, gets the HTTP status 401, and the Tool does not run [R].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": {
       "none": "a finding of the prototype"
     },
@@ -90,9 +86,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "The address stays, and no Harness keeps the entry: the adapter writes it at each start and each resume [R].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": {
       "none": "a finding of the prototype"
     },
@@ -104,9 +98,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "Protocol versions: Claude Code `2025-11-25`, Codex `2025-06-18`, `@cursor/sdk` `2025-11-25`. Wrong input is a result with `isError: true` on each version, because the Tool host checks the input [R].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": {
       "none": "a finding of the prototype"
     },
@@ -118,9 +110,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "Codex asks by the MCP annotations of a Cogwork Tool. A Tool with `readOnlyHint: true` does not ask. A Tool with `destructiveHint: false` and `openWorldHint: false` does not ask. A destructive, open-world Tool asks the person in Supervised and in Auto-accept edits; in Auto the reviewer agent of Codex answers; in Full access Codex also sends the request. A missing `destructiveHint` or `openWorldHint` counts as true. In Full access the adapter accepts the request with no person (BG-18). The key `default_tools_approval_mode: \"approve\"` in the entry also stops the request. Plan mode of Codex stops no Cogwork Tool. Ran.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": {
       "none": "a finding of the prototype"
     },
@@ -178,9 +168,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "No Harness sent one call id two times, and the next call of the Codex agent after a time limit had a new id [R]. The time key stops the usual duplicate, not the drop.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": {
       "none": "a finding of the prototype"
     },
@@ -208,9 +196,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "When a Harness ends a call, the endpoint interrupts the handler. A Tool that waits for a person must remove its question then (PO-60) [R].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": {
       "none": "a finding of the prototype"
     },
@@ -222,9 +208,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "The daemon stops during a call: the call fails in less than 1 second, and the Harness process lives. After the daemon starts again, each old token is unknown, and Codex does not connect again [R].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": {
       "none": "a finding of the prototype"
     },
@@ -236,9 +220,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "An image reaches the agent (PH-24): Codex [R], Cursor on the two routes [R], Claude Code as an image part for the model [R, host call]. A custom tool of Cursor gives `thread-read` below Full access (PH-92).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": {
       "none": "a finding of the prototype"
     },

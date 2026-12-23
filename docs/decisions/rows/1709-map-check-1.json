@@ -6,9 +6,7 @@
     "system": "shared",
     "words": "In the folder of the setting \"Add project starts in\" (`threads.addProjectBaseDirectory`), as `<that folder>/<slug>`, and `~/<slug>` when the setting is empty. If the folder exists, Cogwork adds `-2`, then `-3`, as t3code does. The code of a person then stays out of the Data folder, and a new Project and a clone have one place.",
     "reason": "The question for the maintainer: In which folder does Cogwork make a new Project (the feature PJ-02)? t3code makes it in its data folder, in `projects/<slug>`, but in Cogwork `~/.cogwork/projects/<ProjectId>/` holds the settings of a Project. A clone goes below the folder of the setting \"Add project starts in\". What the answer changes: The setting: one setting gives the place of a new Project and of a clone, and the description of the row \"Add project starts in\" (SP-TH-8) must name new Projects also. A folder in the Data folder (a new name, for example `repositories/<slug>`): the build adds a group to the layout of the Data folder, and Cogwork must never remove that group. A question to the person each time: the \"New project\" dialog gets a folder field that t3code does not have.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1709"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },

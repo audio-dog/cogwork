@@ -21,15 +21,11 @@
       },
       {
         "words": "`chat()` emits its own `RUN_STARTED`. `withSandbox` emits `sandbox.starting`, ... before the adapter",
-        "rows": [
-          "MA-701"
-        ]
+        "rows": ["MA-701"]
       },
       {
         "words": "On both versions, the redelivered event is admitted again and decided again, and `decided` is publis",
-        "rows": [
-          "MA-702"
-        ]
+        "rows": ["MA-702"]
       },
       {
         "words": "`ChatMiddlewareContext.emitActivity`, the deprecated `approval-requested` event, and the new `onFini",
@@ -43,10 +39,7 @@
       },
       {
         "words": "In 1.6, a string tool result stays a string. In 1.12, `text` excludes subagent text.",
-        "rows": [
-          "MA-703",
-          "MA-704"
-        ]
+        "rows": ["MA-703", "MA-704"]
       },
       {
         "words": "The `sandbox.*` lifecycle events now go into the Run ledger, also for subagents. The Run card shows",

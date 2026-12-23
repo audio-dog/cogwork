@@ -11,15 +11,11 @@
       },
       {
         "words": "29 cases have a `?` on one cell. Most of them are a Subagent form for which no source says if the Ha",
-        "rows": [
-          "MA-101"
-        ]
+        "rows": ["MA-101"]
       },
       {
         "words": "A feature on a Harness is not done until its case has a recording. The build ticket of a feature mak",
-        "rows": [
-          "MA-102"
-        ]
+        "rows": ["MA-102"]
       },
       {
         "words": "Appendix A: 31 tests of a module, not in the set",
@@ -33,21 +29,15 @@
       },
       {
         "words": "A loose replay, which does not check what the adapter sends: a second mode is a second thing to keep",
-        "rows": [
-          "MA-123"
-        ]
+        "rows": ["MA-123"]
       },
       {
         "words": "Live runs on a key that is paid for each token: rejected by the maintainer",
-        "rows": [
-          "MA-124"
-        ]
+        "rows": ["MA-124"]
       },
       {
         "words": "On a recording the fake must make the file changes (note of HT-9-01)",
-        "rows": [
-          "MA-125"
-        ]
+        "rows": ["MA-125"]
       },
       {
         "words": "Two cases of Claude Code have no Codex form: \"the CLI removes the steer\", and a denial with a reason",
@@ -61,11 +51,7 @@
       },
       {
         "words": "Chat-only cases: the queue, the rule for a capability that a Harness does not have (HI-01), and Stop",
-        "rows": [
-          "HI-01",
-          "HI-02",
-          "TS-11"
-        ]
+        "rows": ["HI-01", "HI-02", "TS-11"]
       },
       {
         "words": "Cases that the test set needs, for each Harness: changeable inputs (PO-22), the stop order (PO-34),",
@@ -119,18 +105,11 @@
       },
       {
         "words": "Cases 1-12 for the limit read: check sends no prompt, deadline gives \"not known\", API key/gateway to",
-        "rows": [
-          "MA-103",
-          "MA-104"
-        ]
+        "rows": ["MA-103", "MA-104"]
       },
       {
         "words": "\"Lost\" has no error code on Claude Code and Codex. The adapter tells it from the text of the error,",
-        "rows": [
-          "MA-105",
-          "MA-106",
-          "MA-107"
-        ]
+        "rows": ["MA-105", "MA-106", "MA-107"]
       },
       {
         "words": "The cases that each Harness passed in the prototype, as a list for the test set (20 cases).",
@@ -139,9 +118,7 @@
       },
       {
         "words": "the adapter of Claude Code refuses a rewind point that is a `tool_use` entry.",
-        "rows": [
-          "MA-108"
-        ]
+        "rows": ["MA-108"]
       },
       {
         "words": "The log of Cogwork (checks 27 to 34)... the fold from cursor 0, and the fold of a client that contin",
@@ -170,34 +147,23 @@
       },
       {
         "words": "The adapter writes no file in the working folder, and it changes no file that the person wrote (SK-0",
-        "rows": [
-          "MA-109"
-        ]
+        "rows": ["MA-109"]
       },
       {
         "words": "3. An entry of the sign-in that is a link stops the start with an error.",
-        "rows": [
-          "MA-110"
-        ]
+        "rows": ["MA-110"]
       },
       {
         "words": "Case 6 on Claude Code did not run to a reply of the model in the prototype. It is the first case to",
-        "rows": [
-          "MA-111"
-        ]
+        "rows": ["MA-111"]
       },
       {
         "words": "Three files are the output for cases 13, 14, 18 and 22. The Claude Code file is a record of the real",
-        "rows": [
-          "MA-112",
-          "MA-113"
-        ]
+        "rows": ["MA-112", "MA-113"]
       },
       {
         "words": "A runner note: Claude Code must start where its login is reachable. From a sandboxed agent shell it",
-        "rows": [
-          "MA-114"
-        ]
+        "rows": ["MA-114"]
       }
     ]
   }

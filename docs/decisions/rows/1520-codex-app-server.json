@@ -6,9 +6,7 @@
     "system": "shared",
     "words": "**Read the stream apart from the consumer.**",
     "reason": "On cancel the engine stops the stream at once, and `spawnNdjson` then stops the process before the answer to `turn/interrupt` arrives. The probe reads in a separate loop to get a clean interrupt [R].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468"],
     "proof": "harness-case"
   },
   {
@@ -18,9 +16,7 @@
     "system": "shared",
     "words": "**Send each new user message in `turn/start`.**",
     "reason": "A steer that comes before the model call joins as a second user message of the call, and does not go through `deliver` [R].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468"],
     "proof": "harness-case"
   },
   {
@@ -44,9 +40,7 @@
     "system": "shared",
     "words": "**Do not read a failure from the exit code of the sandbox.** The correction: a stream that ends with no terminal message (`turn/completed` for Codex) is a failed turn. The Codex probe already has that rule.",
     "reason": "`wait()` of the local-process sandbox resolves `code ?? 0`, so a process that a signal stopped reports exit code 0 [S], [R]. The first Claude probe then missed a `SIGKILL` of the CLI.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7567068297"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7567068297"],
     "proof": "harness-case"
   },
   {
@@ -55,9 +49,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "**Yes. The same `LiveTurn` capability, with no change, gives steer, an approval wait and a question on Codex through `codex app-server`.** The Codex Harness moves to an adapter that Cogwork owns. The adapter runs one turn on a connection, and an owner decides how long the process lives. The move needs no change to a patch and no new patch.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"],
     "proof": "harness-case"
   },
   {
@@ -66,9 +58,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "The maintainer answered the sign-in question on 2026-12-09: Host login stays the mode of the Codex Harness on the app-server, as t3code does for the installed Codex. Cogwork is a local application.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"],
     "proof": "harness-case"
   },
   {
@@ -78,9 +68,7 @@
     "system": "shared",
     "words": "So the lifetime is not a property of the adapter. The first build ticket can use one process for each turn. The chat build changes the owner, not the adapter. A new ticket holds the open part: [Grill: the owner of a Harness process that lives longer than one turn](https://github.com/audio-dog/cogwork/issues/1698).",
     "reason": "The two lifetimes work on the same contract [R]. The chat needs the process that lives longer: t3code has \"approve for the session\", background commands and Subagents on Codex, and each one is state of the process. A Run of today needs one turn.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"],
     "proof": "structure-check"
   },
   {
@@ -89,9 +77,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "**Which patches the adapter needs** ([the cost](https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-cost.md)).\n\n- `@tanstack/ai` and `@tanstack/ai-harness`, and only for a live turn [R]. No change to their contents.\n- Not `@tanstack/ai-sandbox`: the adapter does not use `onStdin` [R]. After the Claude Code move and the Codex move, that patch has no user in Cogwork apart from the patched `@tanstack/ai-claude-code` adapter, which the Claude Code decision ends.\n- Cogwork has no patch to `@tanstack/ai-codex`, and needs none.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"],
     "proof": "structure-check"
   },
   {
@@ -100,9 +86,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "**What Cogwork writes for the Codex adapter.** Cogwork keeps no export of `@tanstack/ai-codex` and no export of `@tanstack/ai-sandbox`: the two packages go (DL-02).\n\n- **Write**: the connection with JSON-RPC, the start of the thread and the turn, the translation of the app-server notifications into chunks (HE-04), the session id event with the Codex thread id, the live turn, the policy settings, and the error of a turn.\n- **Drop**: `translateThreadEvents` and its map to the events of `codex exec`, the Tool bridge of `@tanstack/ai-sandbox` (PO-51: the daemon serves the Cogwork Tools from one MCP endpoint, TO-12), the projection of Skills and MCP, the schema file for structured output, the journal, the TOML text for MCP servers, and the hook wrapper.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"],
     "proof": "structure-check"
   },
   {
@@ -112,9 +96,7 @@
     "system": "shared",
     "words": "**Send only the input that the Codex thread does not have.**",
     "reason": "After a failed turn, the rule \"each user message after the last message of the agent\" sends the prompt a second time [R].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"],
     "proof": "harness-case"
   },
   {
@@ -123,9 +105,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "**OpenAI names the Codex SDK for automated jobs** [D]. Cogwork uses the app-server for a Run also: one transport for one Harness.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"],
     "proof": "structure-check"
   }
 ]

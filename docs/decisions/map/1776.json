@@ -6,15 +6,11 @@
     "items": [
       {
         "words": "Make the CI job scenarios a required check of main; \"scenarios stays required\"",
-        "rows": [
-          "MA-808"
-        ]
+        "rows": ["MA-808"]
       },
       {
         "words": "\"Take decisions out of the required checks before the change that deletes the job.\"",
-        "rows": [
-          "MA-809"
-        ]
+        "rows": ["MA-809"]
       }
     ]
   }

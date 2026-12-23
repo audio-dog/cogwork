@@ -32,9 +32,7 @@
     "system": "shared",
     "words": "**A lost native conversation recovers with no action of the person,** in a chat thread and in the thread of a Run. Cogwork opens a new Session in the same turn and gives it a handoff (PH-10). Two cases do not recover, and the turn fails with an error row (row 30): the result of the resume is unknown or a different client uses the native conversation; and the Session has background work that runs (PO-04).",
     "reason": "The maintainer: copy t3code. t3code [S, `ProviderTurnStartService.ts` 2219–2366 and 2826–2875]: \"A fresh session would split the conversation.\" A thread has no end (CM-01), and a native conversation can go: Cursor refuses the resume of an agent that it does not have [D].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
     "proof": "harness-case"
   },
   {
@@ -57,9 +55,7 @@
     "system": "shared",
     "words": "**The Harness of a thread changes only between turns.** A selection in the model picker applies to the next message, and the queue of the thread runs on the new Session. While background work runs, the control is disabled and shows the cause.",
     "reason": "PO-04, PO-33. t3code holds the queue while the old session is busy [S].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
     "proof": "scenario"
   },
   {
@@ -69,9 +65,7 @@
     "system": "shared",
     "words": "**A handoff covers the part of the conversation that the target Session did not see.** A new Session after a Harness change or after a lost native conversation: each turn after the last `/clear`. A fork or a side chat: the conversation of the parent up to the point of the fork. A rewind: the conversation that stays. A return to an earlier Harness: only the turns after the last turn of the earlier Session.",
     "reason": "The strategies `full_thread_summary` and `delta_since_target_last_seen` of t3code are one mechanism with two coverages [S]. One rule serves each cause of PH-01.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
     "proof": "module-test"
   },
   {
@@ -81,9 +75,7 @@
     "system": "shared",
     "words": "**A thread can go back to an earlier Session.** When a person selects a Harness that the thread used before, Cogwork resumes the latest Session of that Harness and gives it the later turns. Cogwork opens a new Session with the full coverage when: the earlier Session is before the last `/clear`; a rewind removed a turn that the Session saw; the resume fails (PH-03); or the later turns do not fit in the free room of the Session (PH-31). This changes the wording of CM-05 and CM-22: a thread has one Session at a time, but it does not always get a new one.",
     "reason": "t3code [S, fact 2]. It serves the fallback model: after Claude, then Codex, then Claude again, the first Session keeps all of its own work. With a new Session each time, it would know 16,000 tokens of it. The cost is the cost of each resume.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
     "proof": "module-test"
   },
   {
@@ -93,9 +85,7 @@
     "system": "shared",
     "words": "**`/clear` is a limit.** A handoff never holds conversation from before the last `/clear`. `thread-read` can read that part when the person asks for it.",
     "reason": "The person asked for an empty context (TC-13). t3code [S]: the boundary of the context, and no pending row after `/clear`.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
     "proof": "module-test"
   }
 ]

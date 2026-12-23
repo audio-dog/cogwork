@@ -6,27 +6,19 @@
     "items": [
       {
         "words": "publish-pull-request (with the base that the agent chooses, and force with lease)",
-        "rows": [
-          "MA-1009"
-        ]
+        "rows": ["MA-1009"]
       },
       {
         "words": "The maintainer's rules: the agent can move its own pull request at any time, also with a force push",
-        "rows": [
-          "MA-1010"
-        ]
+        "rows": ["MA-1010"]
       },
       {
         "words": "a Run can join two stacks of the connected account's pull requests",
-        "rows": [
-          "MA-1011"
-        ]
+        "rows": ["MA-1011"]
       },
       {
         "words": "the Tool is the normal push path and the shell is the fallback (--force-with-lease)",
-        "rows": [
-          "MA-1012"
-        ]
+        "rows": ["MA-1012"]
       },
       {
         "words": "When the GitHub rate limit was used up, publish-pull-request reported \"Run gh auth login and retry\".",
@@ -35,27 +27,19 @@
       },
       {
         "words": "Deletion list, Terms: Output action, Action plan, Action entry, Agent input, Question, Approval, Cho",
-        "rows": [
-          "MA-1013"
-        ]
+        "rows": ["MA-1013"]
       },
       {
         "words": "The theme. The selected theme is a setting, so this Tool changes it (ST-08). The content of a custom",
-        "rows": [
-          "MA-Q11"
-        ]
+        "rows": ["MA-Q11"]
       },
       {
         "words": "In plan mode, Claude Code sends an approval request for each Tool with readOnlyHint: false (mark, te",
-        "rows": [
-          "MA-Q3"
-        ]
+        "rows": ["MA-Q3"]
       },
       {
         "words": "it never writes to another person's pull request",
-        "rows": [
-          "MA-1032"
-        ]
+        "rows": ["MA-1032"]
       }
     ]
   }

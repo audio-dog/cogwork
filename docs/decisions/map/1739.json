@@ -68,147 +68,99 @@
       },
       {
         "words": "Left out: rows of t3code with Defer or Reject (the maintainer accepted the prototype as a whole, SP-",
-        "rows": [
-          "MA-1144"
-        ]
+        "rows": ["MA-1144"]
       },
       {
         "words": "Setting scope of SP-SC-4: machine+Project+Project file",
-        "rows": [
-          "SP-SC-4"
-        ]
+        "rows": ["SP-SC-4"]
       },
       {
         "words": "Setting scope of SP-SC-62: machine+Project+Project file",
-        "rows": [
-          "SP-SC-62"
-        ]
+        "rows": ["SP-SC-62"]
       },
       {
         "words": "Setting scope of SP-SC-67: machine+Project+Project file",
-        "rows": [
-          "SP-SC-67"
-        ]
+        "rows": ["SP-SC-67"]
       },
       {
         "words": "Setting scope of SP-SC-71: machine+Project+Project file",
-        "rows": [
-          "SP-SC-71"
-        ]
+        "rows": ["SP-SC-71"]
       },
       {
         "words": "Setting scope of SP-SC-72: machine+Project+Project file",
-        "rows": [
-          "SP-SC-72"
-        ]
+        "rows": ["SP-SC-72"]
       },
       {
         "words": "Setting scope of SP-WT-7: machine+Project+Project file",
-        "rows": [
-          "SP-WT-7"
-        ]
+        "rows": ["SP-WT-7"]
       },
       {
         "words": "Setting scope of SP-WT-12: machine+Project+Project file",
-        "rows": [
-          "SP-WT-12"
-        ]
+        "rows": ["SP-WT-12"]
       },
       {
         "words": "Setting scope of SP-WT-15: machine+Project+Project file",
-        "rows": [
-          "SP-WT-15"
-        ]
+        "rows": ["SP-WT-15"]
       },
       {
         "words": "Setting scope of SP-WT-18: machine+Project+Project file",
-        "rows": [
-          "SP-WT-18"
-        ]
+        "rows": ["SP-WT-18"]
       },
       {
         "words": "Setting scope of SP-TO-28: machine+Project+Project file",
-        "rows": [
-          "SP-TO-28"
-        ]
+        "rows": ["SP-TO-28"]
       },
       {
         "words": "SP-SC-74: This row has no effort control. SP-SC-110: with no effort control.",
-        "rows": [
-          "SP-SC-74"
-        ]
+        "rows": ["SP-SC-74"]
       },
       {
         "words": "SP-SC-110: The writer model control is the model picker of the chat composer, with no effort control",
-        "rows": [
-          "SP-SC-110"
-        ]
+        "rows": ["SP-SC-110"]
       },
       {
         "words": "SP-MP-71: the writer model gets an effort control. The table of definitions has no key for it.",
-        "rows": [
-          "MA-1145"
-        ]
+        "rows": ["MA-1145"]
       },
       {
         "words": "SP-TH-83 against CU-04 and FK-13",
-        "rows": [
-          "SP-TH-83"
-        ]
+        "rows": ["SP-TH-83"]
       },
       {
         "words": "SP-TH-138 against CU-04 and FK-13",
-        "rows": [
-          "SP-TH-138"
-        ]
+        "rows": ["SP-TH-138"]
       },
       {
         "words": "SP-MP-50: the disabled reason \"Cursor doesn't support approvals yet.\"",
-        "rows": [
-          "SP-MP-50"
-        ]
+        "rows": ["SP-MP-50"]
       },
       {
         "words": "SP-FR-39 against UP-10: the search field",
-        "rows": [
-          "SP-FR-39"
-        ]
+        "rows": ["SP-FR-39"]
       },
       {
         "words": "SP-FR-40 against UP-10: the \"/\" key hint",
-        "rows": [
-          "SP-FR-40"
-        ]
+        "rows": ["SP-FR-40"]
       },
       {
         "words": "SP-FR-41 against UP-10: the clear button",
-        "rows": [
-          "SP-FR-41"
-        ]
+        "rows": ["SP-FR-41"]
       },
       {
         "words": "SP-FR-45 against UP-10: the result list",
-        "rows": [
-          "SP-FR-45"
-        ]
+        "rows": ["SP-FR-45"]
       },
       {
         "words": "SP-FR-46 against UP-10: one result",
-        "rows": [
-          "SP-FR-46"
-        ]
+        "rows": ["SP-FR-46"]
       },
       {
         "words": "SP-FR-254 against UP-10: \"the search field is an `InputGroup`\"",
-        "rows": [
-          "SP-FR-254"
-        ]
+        "rows": ["SP-FR-254"]
       },
       {
         "words": "SP-AP-81 against ticket 1771: `role=\"separator\"`",
-        "rows": [
-          "SP-AP-81"
-        ]
+        "rows": ["SP-AP-81"]
       }
     ]
   }

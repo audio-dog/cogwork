@@ -6,27 +6,19 @@
     "items": [
       {
         "words": "Cursor: what a full turn writes: One transcript in `~/.cursor/projects/<name of the working folder>/",
-        "rows": [
-          "SK-09"
-        ]
+        "rows": ["SK-09"]
       },
       {
         "words": "Cursor: the name of a Skill has no prefix",
-        "rows": [
-          "MA-1205"
-        ]
+        "rows": ["MA-1205"]
       },
       {
         "words": "Cursor: what makes an approval request in each Permission mode (SK-U-27)",
-        "rows": [
-          "MA-1206"
-        ]
+        "rows": ["MA-1206"]
       },
       {
         "words": "Cursor: the options of the SDK for Supervised and Auto-accept edits (SK-U-27 against ADR 0052 and CU-04)",
-        "rows": [
-          "MA-Q15"
-        ]
+        "rows": ["MA-Q15"]
       }
     ]
   }

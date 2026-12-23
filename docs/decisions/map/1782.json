@@ -6,57 +6,39 @@
     "items": [
       {
         "words": "Cursor can now ask for an approval (FK-13). ... The maintainer decides if the Cursor adapter declare",
-        "rows": [
-          "LP-126"
-        ]
+        "rows": ["LP-126"]
       },
       {
         "words": "Cursor can now ask for an approval (FK-13): SP-TH-83",
-        "rows": [
-          "SP-TH-83"
-        ]
+        "rows": ["SP-TH-83"]
       },
       {
         "words": "Cursor can now ask for an approval (FK-13): SP-TH-138",
-        "rows": [
-          "SP-TH-138"
-        ]
+        "rows": ["SP-TH-138"]
       },
       {
         "words": "Cursor can now ask for an approval (FK-13): SP-MP-50",
-        "rows": [
-          "SP-MP-50"
-        ]
+        "rows": ["SP-MP-50"]
       },
       {
         "words": "The test set says \"absent form\" for this cell (HT-4-01 on Cursor)",
-        "rows": [
-          "MA-128"
-        ]
+        "rows": ["MA-128"]
       },
       {
         "words": "HT-4-01 runs in the mode `default`; on Cursor `bypassPermissions` is \"no approval callback\"",
-        "rows": [
-          "MA-129"
-        ]
+        "rows": ["MA-129"]
       },
       {
         "words": "Not proven: The stop of a kept shell on Cursor while it runs. `backgroundShells.stopAll` ran only wi",
-        "rows": [
-          "MA-118"
-        ]
+        "rows": ["MA-118"]
       },
       {
         "words": "Not proven: Windows and Linux.",
-        "rows": [
-          "MA-119"
-        ]
+        "rows": ["MA-119"]
       },
       {
         "words": "Not proven: A steer through the session of `@tanstack/ai-harness` (`liveTurn.onSteer`)",
-        "rows": [
-          "MA-130"
-        ]
+        "rows": ["MA-130"]
       }
     ]
   }

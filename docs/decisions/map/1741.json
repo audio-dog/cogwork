@@ -41,15 +41,11 @@
       },
       {
         "words": "Not verified, a build ticket must know: where Cogwork keeps the rewind point of Claude Code across a",
-        "rows": [
-          "MA-928"
-        ]
+        "rows": ["MA-928"]
       },
       {
         "words": "The event of the portable handoff (PH-50) needs the cause 'rewind', the two Sessions, the covered pa",
-        "rows": [
-          "MA-929"
-        ]
+        "rows": ["MA-929"]
       }
     ]
   }

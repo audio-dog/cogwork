@@ -6,9 +6,7 @@
     "system": "shared",
     "words": "On Cursor, a second `agent.send` while a run is active throws `AgentBusyError` (read in source, `@cursor/sdk` 1.5.5). A message during a run goes through `run.steer`. Before each `agent.send`, also for a wake turn and for a turn that starts again after a stop, the Cursor program waits until the run before it ended.",
     "reason": "The SDK has one active run for each agent. The last sentence is a conclusion, and it did not run.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7562503062"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7562503062"],
     "proof": "harness-case"
   },
   {
@@ -18,9 +16,7 @@
     "system": "shared",
     "words": "On Cursor, a steer that comes while a Subagent runs waits until the Subagent completed. It waited 31 to 41 seconds in the runs (ran, `@cursor/sdk` 1.6.0). `run.steer` stays pending for all of that time. So the steer shows as pending, and the adapter puts no short time limit on the delivery. A Stop in that time follows the usual four steps of a Stop with a steer in delivery.",
     "reason": "A Subagent of the Cursor SDK runs in the turn of its parent (BG-23). HI-32 has the four steps.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7812881750"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7812881750"],
     "proof": "harness-case"
   },
   {

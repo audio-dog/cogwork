@@ -6,9 +6,7 @@
     "system": "shared",
     "words": "**Three layers: thread, turn, Run.** The thread and the turn are in the shared layer. The Run is a separate AFK record that points at one or more threads.",
     "reason": "A chat thread has no end and a Run has an end (HI-08). A Run can have more than one thread (AU-05). The package does not know the Work item, the Workflow or the Claim [D]. `/codebase-design`: the thread module keeps a small interface, and the Run is one more caller of it.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
     "proof": "structure-check"
   },
   {
@@ -18,9 +16,7 @@
     "system": "afk",
     "words": "**The thread of a Run stays after the Run ends, and a person can continue it:** a follow-up question, a retro, more work. The Run stays ended, and the message takes no Claim.",
     "reason": "The maintainer wants this. In t3code an agent step \"runs in a regular thread\" that a person opens from the run [D], and t3code refuses a message only for a subagent thread that the provider owns [S].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
     "proof": "scenario"
   },
   {
@@ -88,9 +84,7 @@
     "system": "shared",
     "words": "**A link from a Work item or a pull request to a thread (IS-06, SC-09) is information only.** It takes no Claim, and no Trigger reads it. A chat thread that holds a Work item, so that no Trigger starts a Run for it, is a later feature; the design must keep it easy (CM-43).",
     "reason": "The link of t3code holds a URL, a title and who made it [S]. A link that stops automation is easy to forget.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
     "proof": "module-test"
   },
   {
@@ -128,9 +122,7 @@
     "system": "shared",
     "words": "**The sender is a fact of each message:** a person, a Trigger, or an agent with its thread. A thread has no \"unattended\" flag.",
     "reason": "A t3code message has `createdBy`, `creationSource`, `scheduledTaskId` and `senderThreadId`, and its thread has no such flag [S]. **Name the authority; derive the rest.**",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
     "proof": "module-test"
   },
   {
@@ -140,9 +132,7 @@
     "system": "shared",
     "words": "**A thread that an agent starts for a second agent has no Run of its own.** Inside a Run, it is one of the threads of that Run. In the chat, it is a child of the chat thread.",
     "reason": "A Run is work that a Trigger started (CM-08). A Subagent always holds its parent (HI-61), so the Run does not end before the child. t3code returns the result of such a thread on the turn [S, `orchestratorMcp.ts`].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
     "proof": "module-test"
   },
   {
@@ -152,9 +142,7 @@
     "system": "afk",
     "words": "**\"This thread belongs to a Run\" is derived:** a Run points at it.",
     "reason": "**Name the authority; derive the rest.**",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
     "proof": "module-test"
   },
   {

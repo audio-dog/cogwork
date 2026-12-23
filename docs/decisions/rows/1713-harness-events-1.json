@@ -6,9 +6,7 @@
     "system": "shared",
     "words": "**The session layer gives the turn and the steer.** `harness.operation.started` and `harness.operation.finished` have the start, the end, the status (`completed`, `failed`, `cancelled`, `interrupted`) and a time. `harness.input.applied` is the point where a steer was read. The condition: the adapter resolves the `deliver` call at the native event that says \"the Harness read the steer\".",
     "reason": "[S]; the steer states [R, SS-44]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -50,9 +48,7 @@
     "system": "shared",
     "words": "**The Codex adapter translates the app-server notifications itself.** The map to `codex exec` events loses the data before the translator (the phase, the working folder, the diff, each delta, the turn status), so a change upstream cannot return it. This replaces \"the events: `translateThreadEvents` with no change\" of the Codex transport note.",
     "reason": "[S]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -64,9 +60,7 @@
     "system": "shared",
     "words": "**Some facts arrive when no turn of the session runs.** Claude starts a wake turn itself. Codex starts a goal turn itself, and it sends the end of a background command after the turn. The Harness interaction module, which owns the process (ADR 0061), must read the connection between turns, start an operation for a turn that the Harness starts, and write a fact between turns with `ctx.emit` (SS-42).",
     "reason": "[S]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding for a decision that cites it"
     }
@@ -78,9 +72,7 @@
     "system": "shared",
     "words": "**Live command output has a different source on each Harness.** Codex: `item/commandExecution/outputDelta`. Cursor: `shell-tool-call-delta` and `shell-output-delta`. Claude: no frame; t3code reads a private file of the CLI each 250 ms, and the control request `get_task_output` did not run.",
     "reason": "[R log] Codex; [S] the rest",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -92,9 +84,7 @@
     "system": "shared",
     "words": "**A tool result with a structure is lost on Claude and Codex.** Claude: `tool_use_result`, which the translator never reads. It has the diff of an edit, the lines of a file read, the web results, and `gitOperation`. Codex: the full item. Cursor: `toolCall.result.value` passes as JSON.",
     "reason": "[S]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -106,9 +96,7 @@
     "system": "shared",
     "words": "**Three gaps of TL-8 are gaps of the Harness.** Codex has no item for a file read or a search: they are shell commands with text output. Cursor sends no update for web search and web fetch, no image that the agent looked at, and no line range for a file read.",
     "reason": "[S]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -120,9 +108,7 @@
     "system": "shared",
     "words": "**The name of a Cogwork Tool call is not the tool name.** Claude and Codex give `mcp__<server>__<tool>`; the translators remove the prefix only for a server with the name `tanstack`, and the Cogwork Tools are on the daemon endpoint (ADR 0058). Cursor gives the type `mcp` with `args.toolName`. The adapter must give one name form.",
     "reason": "[S]; the forms [R]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -134,9 +120,7 @@
     "system": "shared",
     "words": "**The context meter (MO-10) needs data from each adapter.** Claude: the `usage` of each model request, and `contextWindow`. Codex: `thread/tokenUsage/updated`. Cursor: a field of the latest checkpoint, by a separate call; it is not a public contract.",
     "reason": "[S]; Codex [R schema]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, cited as input only"
     }
@@ -148,9 +132,7 @@
     "system": "shared",
     "words": "**The usage limit (US-08) differs much. No Harness holds a turn at a usage limit:** the turn fails immediately, and Cogwork continues it itself (HA-28). Claude Code: `rate_limit_event` with the reset time in seconds (a gateway account gets no such event), then a `result` with `is_error: true`, status 429 and `api_error: \"usage_limit_reached\"`, 0.4 s to 1.2 s after the start and with cost 0 (ran on 2026-12-17, Claude Code 2.1.351). The CLI holds a request only when `CLAUDE_CODE_RETRY_WATCHDOG` is set, and Cogwork does not set it. Codex: the error kind `usageLimitExceeded` with `willRetry: false`, then `turn/completed` with `failed`, and `account/rateLimits/updated` with two windows (read in source). Cursor: a run that resolves with `status: \"error\"` and the code `FREE_USER_USAGE_LIMIT` or `PRO_USER_USAGE_LIMIT`, with no reset time (read in source); the windows come from an endpoint that is not documented.",
     "reason": "HE-11 (2026-12-16) was read in source, and no run reached a limit then. Change (2026-12-17): the prototype of #1748 ran a real limit stop on Claude Code [R]. The source of \"the turn can wait\" was the user document of t3code, which is not correct for an SDK session. Codex and Cursor: [S].",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, cited as input only"
     }
@@ -162,9 +144,7 @@
     "system": "shared",
     "words": "**Reasoning text (SH-06) comes on Codex and on Cursor. On Claude Code it needs an option, and it is not proven.** Codex: `item/reasoning/summaryTextDelta` came in later runs, for example 175 times in one log (Codex CLI 0.178.0, `gpt-6-luna`, effort `low`). The 88 earlier logs had none, and which setting makes Codex send it is not verified; the field `summary` of `turn/start` is a possible one. Cursor: `thinking-delta` came in later runs, so the adapter reads it. Claude Code: the one real run with a reasoning block that was examined had no text with the default options; t3code sets `thinking: { type: \"adaptive\", display: \"summarized\" }`. That option did not run.",
     "reason": "[R] the two absences; [S] the rest",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -176,9 +156,7 @@
     "system": "shared",
     "words": "**Goals (TC-11): Codex has a native API, Claude has text, Cursor has nothing.** Codex: `thread/goal/set`, `get`, `clear` and two notifications. Claude: the adapter sends `/goal` and reads the state from the text of synthetic messages.",
     "reason": "[S]; Codex [R schema]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -190,9 +168,7 @@
     "system": "shared",
     "words": "**Only Claude gives the token counts of a compaction** (`compact_boundary`). On Codex and Cursor the counts are two reads of the context size.",
     "reason": "[S]; the two reads [I]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -204,9 +180,7 @@
     "system": "shared",
     "words": "**AQ-06 does not start from the phase.** It starts from an agent message with `delivery: \"async\"` and `questions`, from the tool `request_user_input_async`. Codex gives that message the phase `final_answer` while the turn continues. The model catalog decides if the agent has the tool; the agent of the earlier runs did not have it.",
     "reason": "[S]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding for a decision that cites it"
     }
@@ -218,9 +192,7 @@
     "system": "shared",
     "words": "**A background command on Cursor needs a patch of the SDK.** The SDK has no event for a background shell, and it stops each one at the end of the run. The events of t3code come from a global hook that only its patch adds. This contradicts HI-60 and the result \"no patch\" of the Cursor decision.",
     "reason": "[S], checked in the SDK with no patch",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding for a decision that cites it"
     }
@@ -232,9 +204,7 @@
     "system": "shared",
     "words": "**No Harness says who stopped a turn, and no Harness ends an attempt for a steer.** A stop by the person is a fact of Cogwork. \"Superseded attempt\" applies only when a steer becomes a new turn.",
     "reason": "[R] the three transport notes; [S]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -246,9 +216,7 @@
     "system": "shared",
     "words": "**Only Codex marks the final reply** (`agentMessage.phase`). On Claude and Cursor it is the last text before the end of the turn.",
     "reason": "[S]; [I] for Claude and Cursor",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -260,9 +228,7 @@
     "system": "shared",
     "words": "**The translator of Claude has one defect.** A `result` frame with `subtype: \"success\"` and `is_error: true` (an API failure) gives `RUN_FINISHED`, not `RUN_ERROR`. A candidate for a change upstream.",
     "reason": "[S]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -274,9 +240,7 @@
     "system": "shared",
     "words": "**Each adapter must set options to get the events:** for example `includePartialMessages` and `thinking.display` on Claude, `experimentalApi` on Codex, and `onDelta` (not `run.stream()`) on Cursor.",
     "reason": "[S]",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, no decision cites it"
     }

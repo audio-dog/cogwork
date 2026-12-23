@@ -31,9 +31,7 @@
       },
       {
         "words": "Missing Tool: no `Write` or `Edit` on Claude Code | all 524 `full` Claude Code Runs",
-        "rows": [
-          "MA-901"
-        ]
+        "rows": ["MA-901"]
       },
       {
         "words": "No shell for a Subagent | 7 of 34 Cursor Implement Runs did less",

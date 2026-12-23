@@ -6,28 +6,19 @@
     "items": [
       {
         "words": "When a script starts Claude Code from inside a Claude Code session, remove each `CLAUDE_*` and `ANTH",
-        "rows": [
-          "MA-1025"
-        ]
+        "rows": ["MA-1025"]
       },
       {
         "words": "Not verified: Claude Code on its sign-in, with no API gateway. The token counts and the context wind",
-        "rows": [
-          "MA-1026"
-        ]
+        "rows": ["MA-1026"]
       },
       {
         "words": "`thread-read` on Claude Code in a permission mode that is not `bypassPermissions` (not verified).",
-        "rows": [
-          "EN-18",
-          "AM-04"
-        ]
+        "rows": ["EN-18", "AM-04"]
       },
       {
         "words": "the context window (1,000,000 for each of the three models [R]: claude-sonnet-5-5, claude-opus-5-5,",
-        "rows": [
-          "MA-1027"
-        ]
+        "rows": ["MA-1027"]
       }
     ]
   }

@@ -6,9 +6,7 @@
     "items": [
       {
         "words": "Each instance calls `setAsDefaultProtocolClient(\"cogwork\")`, so the last instance that started recei",
-        "rows": [
-          "MA-801"
-        ]
+        "rows": ["MA-801"]
       },
       {
         "words": "A Scenario imports `test` and `expect` from `./cogwork.mjs`. The fixture gives `cogwork.window` ...",

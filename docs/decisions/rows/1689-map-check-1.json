@@ -77,9 +77,7 @@
     "system": "shared",
     "words": "The Environment allow list goes (SP-06), and a Harness process gets the environment of the daemon. An adapter can keep a short list of variables that it removes, only when a variable breaks its Harness. This is a technical choice of the ticket that builds the adapter. The list is not a protection, and it names no variable for a different reason.",
     "reason": "The deletion list of #1689, row 11. An example of a variable that breaks a Harness: the `CLAUDE_*` variables of a Claude Code session that started the daemon (MA-1025).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
     "proof": "module-test"
   },
   {

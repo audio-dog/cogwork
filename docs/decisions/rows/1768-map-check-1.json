@@ -21,9 +21,7 @@
     "system": "shared",
     "words": "A build ticket serves each ID of its `Serves:` line. For each feature of that line it also serves each acceptance line of the feature and each row in the `bears` of the feature. The pull request that closes the ticket needs the proof of each of these rows, in the pull request or on `main`. A row that bears on more than one feature is proved with the first of them, and its proof is then on `main` for the others.",
     "reason": "DC-03 and DC-12. The served rows are the rows that `pnpm decisions print` writes into the ticket.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505"],
     "proof": "module-test"
   },
   {
@@ -59,9 +57,7 @@
     "system": "shared",
     "words": "A merged pull request counts for a row only when its base is `main`. A pull request of a stack that merges into the branch of a different pull request does not make its rows \"merged\". Its rows count when a pull request that closes the ticket merges into `main`.",
     "reason": "A pull request of a stack merges into a branch first, and the row is not on `main` then. The last sentence is an inference from the chain of the report.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505"],
     "proof": "module-test"
   },
   {

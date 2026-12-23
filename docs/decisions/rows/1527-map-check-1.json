@@ -107,9 +107,7 @@
     "system": "shared",
     "words": "Yes to both, as t3code does with `t3_theme_read` and `t3_theme_set`: the agent reads a theme and a guide to the color roles, and writes a theme file with an id. The same id changes the theme, and the Tool then selects it. The rule of AM-02 applies: Full access, not in plan mode.",
     "reason": "The question for the maintainer: The feature \"the agent restyles the app\" (ST-08) is In. The `settings` Tool can select a theme, but no Tool of the catalog can create or change the content of a custom theme. Does the `settings` Tool also write a custom theme, and is each custom theme one file in the Data folder? What the answer changes: Yes: the `settings` Tool gets one action for the content of a theme, the daemon owns a folder of theme files, and the theme editor (ST-07) writes the same files. No: ST-08 loses its Tool part, the agent can only select a theme, and the place of a custom theme (SP-AP-214) is a detail of the theme editor.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1527"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527"],
     "proof": {
       "none": "an open question of the map: the recommended answer is the default"
     },

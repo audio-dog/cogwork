@@ -6,35 +6,23 @@
     "items": [
       {
         "words": "The error of a lost native conversation (case 10): Claude Code only the text 'No conversation found",
-        "rows": [
-          "MA-105",
-          "MA-316"
-        ]
+        "rows": ["MA-105", "MA-316"]
       },
       {
         "words": "What an adapter must give for the selection: the path of a changed file relative to the working fold",
-        "rows": [
-          "MA-315"
-        ]
+        "rows": ["MA-315"]
       },
       {
         "words": "The text that ran (the exact text is a bundled instruction of the chat spec)",
-        "rows": [
-          "MA-246",
-          "MA-247"
-        ]
+        "rows": ["MA-246", "MA-247"]
       },
       {
         "words": "The interface of the selection function as it ran: three points of the design",
-        "rows": [
-          "MA-248"
-        ]
+        "rows": ["MA-248"]
       },
       {
         "words": "Not verified: a different client that uses the native conversation (the second case of PH-03 that do",
-        "rows": [
-          "MA-251"
-        ]
+        "rows": ["MA-251"]
       }
     ]
   }

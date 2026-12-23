@@ -214,9 +214,7 @@
     "system": "shared",
     "words": "The layout of an account folder is data of the adapter package. The adapter contract in `harness` has one optional member for it. `harness-claude` and `harness-codex` each export one layout. `harness-cursor` gives none, because a Cursor account is one key. With no layout, Cogwork makes no account folder for that Harness.",
     "reason": "A layout changes with the version of the CLI, so it is in the package that follows that version.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7846274062"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7846274062"],
     "proof": "structure-check"
   },
   {

@@ -65,9 +65,7 @@
     "system": "afk",
     "words": "**Not built now: a check of the rule of NW-01 at the end of each pass of the Scheduler.** The generated test (NW-60) checks the same rule before a merge.",
     "reason": "Such a check in the running app only records. NW-11: keep the set of parts small.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
     "proof": {
       "none": "a scope line, nothing to build"
     }
@@ -79,9 +77,7 @@
     "system": "afk",
     "words": "**Withdrawn, and not added again without a new decision:** an objective in percent with an alert, for the time that a Work item waits; and a metric that counts the corrections of the full read of the provider.",
     "reason": "An agent proposed them in #1681. The maintainer rejected them, or the agent withdrew them. NW-02: no watchdog and no alert for a late item.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
     "proof": {
       "none": "a scope line, nothing to build"
     }
@@ -93,9 +89,7 @@
     "system": "afk",
     "words": "When a person asks why an item gets no Run (NW-08), a Workflow that is off also has an answer: \"does not match: the Workflow is off\". A Workflow that goes on, or that replaces a different one, reads the state of each item at that moment (ADR 0034), so an item that matched before does not stay behind.",
     "reason": "The table \"The classes\" of the resolution, class W-18: 7 of 11 pending rows in the store were for a Workflow that a person switched off or replaced.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1681"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681"],
     "proof": "module-test"
   }
 ]

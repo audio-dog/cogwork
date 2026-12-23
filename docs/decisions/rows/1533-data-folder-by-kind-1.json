@@ -20,9 +20,7 @@
     "system": "shared",
     "words": "The files that the person writes for one Project are in `projects/<ProjectId>/` in the Data folder (`workspaces/<WorkspaceId>/` on `main`).",
     "reason": "It was already one folder with one kind. Cogwork removes a folder only when the person deregisters the Workspace (read in source).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
     "proof": "structure-check"
   },
   {
@@ -46,9 +44,7 @@
     "system": "shared",
     "words": "`DataFolder` in `@cogwork/contracts` has a `cache` group, and the hosts give each `cache/` location to the engine.",
     "reason": "New code must select the kind of a new location. _Heuristic: Name the authority; derive the rest._",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
     "proof": "structure-check"
   },
   {
@@ -58,9 +54,7 @@
     "system": "shared",
     "words": "A boot removes each Control store backup that a boot made more than 30 days before. A backup goes to `cache/backups/`. A boot removes only the name `control.db.<13 digits of milliseconds>.<random>.backup`, and the `threads.db` backup in `cache/backups/` after 30 days (SS-12).",
     "reason": "An age, not a count: a rule that keeps the newest _N_ loses the one backup with data when a developer goes between two branches with different schemas. 30 days is also the run-event retention. A copy that a person made has a different name and stays.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
     "proof": "module-test"
   },
   {
@@ -70,9 +64,7 @@
     "system": "shared",
     "words": "The desktop app sets `sessionData` to `cache/desktop/` and `crashDumps` to `cache/crash-dumps/`, and `disk-cache-size` limits the HTTP cache to 128 MiB. `userData` stays at `desktop/`.",
     "reason": "The Electron documentation recommends a different `sessionData` folder for the disk cache (read in docs). Ran on Electron 43.3.0: with `sessionData` set, Electron wrote nothing to `userData`; a limit of 4 MiB left 3.1 MB of 24 MiB. _Heuristic: Bound the resource, not the axis._",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
     "proof": "module-test"
   },
   {
@@ -82,9 +74,7 @@
     "system": "shared",
     "words": "No code moves old data.",
     "reason": "Nothing is released (the standard of this map).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
     "proof": {
       "none": "a scope line, nothing to build"
     }

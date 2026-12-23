@@ -6,9 +6,7 @@
     "items": [
       {
         "words": "The replace holds for one file only. The report counts a pass in each file of the folder, so a hand-",
-        "rows": [
-          "MA-810"
-        ]
+        "rows": ["MA-810"]
       },
       {
         "words": "`scenarios:live` does not import `@cogwork/decisions`, because that package is temporary. The type o",
@@ -17,9 +15,7 @@
       },
       {
         "words": "Not verified: A real live run through the new code.",
-        "rows": [
-          "MA-825"
-        ]
+        "rows": ["MA-825"]
       }
     ]
   }

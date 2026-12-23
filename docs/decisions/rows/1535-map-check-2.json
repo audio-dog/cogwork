@@ -80,9 +80,7 @@
     "system": "shared",
     "words": "**The classes of the thread status in the sidebar.** \"Working\", \"Input\" and the time of a snoozed thread: `text-info-foreground`. \"Approval\" and \"Stopped\": `text-warning-foreground`. \"Done\": `text-success-foreground`. \"Failed\": `text-destructive`. A dot: `bg-warning` for \"needs you\", `bg-success` for done, `bg-info` for working. Where LP-52, LP-59 to LP-65 or WR-50 to WR-56 name the colour `info`, `warning` or `success` for a word or an icon, the class is the `-foreground` token.",
     "reason": "The maintainer approved these colours in the running app (2026-12-14). In light mode they are cyan-700, the olive gold `oklch(0.545 0.111 85)`, emerald-700 and red-600; the dots are amber-500, emerald-500 and cyan-500. The last sentence follows from the rule that `info`, `warning` and `success` are not for text.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908"],
     "proof": {
       "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
     }

@@ -6,21 +6,15 @@
     "items": [
       {
         "words": "A person cannot take a steer back while it is in the queue of the CLI: cancelInput answers rejected:",
-        "rows": [
-          "MA-1002"
-        ]
+        "rows": ["MA-1002"]
       },
       {
         "words": "One request can have 1 to 3 questions [D]. Two questions in one request ran.",
-        "rows": [
-          "MA-713"
-        ]
+        "rows": ["MA-713"]
       },
       {
         "words": "working: a turn runs, or background work holds the session, or a wake turn is due. waiting for a per",
-        "rows": [
-          "MA-1004"
-        ]
+        "rows": ["MA-1004"]
       },
       {
         "words": "That grill decided which modes exist and what each Harness gets. ADR 0052 has the mapping (Claude pe",
@@ -29,38 +23,23 @@
       },
       {
         "words": "Which Permission mode causes an approval request: Supervised: Claude command and edit, Codex each co",
-        "rows": [
-          "MA-1006"
-        ]
+        "rows": ["MA-1006"]
       },
       {
         "words": "Full access: Claude asks only for an ask rule of the person, or a safety check of Claude Code (AQ-11",
-        "rows": [
-          "MA-1007"
-        ]
+        "rows": ["MA-1007"]
       },
       {
         "words": "Not verified: a steer with a file or an image, on each Harness. (Table: Claude and Codex 'Not verifi",
-        "rows": [
-          "MA-1008"
-        ]
+        "rows": ["MA-1008"]
       },
       {
         "words": "The map item 'Approval and run-once for a Cogwork Tool that a CLI calls' stays in 'Not yet specified",
-        "rows": [
-          "TO-30",
-          "TO-31",
-          "AM-04",
-          "BG-18",
-          "EN-17",
-          "EN-19"
-        ]
+        "rows": ["TO-30", "TO-31", "AM-04", "BG-18", "EN-17", "EN-19"]
       },
       {
         "words": "HI-51 against PO-22: a Permission mode change on Claude needs a new process",
-        "rows": [
-          "HI-51"
-        ]
+        "rows": ["HI-51"]
       }
     ]
   }

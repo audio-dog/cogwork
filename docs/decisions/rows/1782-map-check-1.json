@@ -49,9 +49,7 @@
     "system": "shared",
     "words": "Not verified on Linux and on Windows: the command that records, and the strict replay of a Recording. Each live run and each replay of the prototype was on macOS. CI runs on Linux, so the first build ticket with a Recording proves that a Recording from macOS replays strictly on Linux. A path in what Cogwork sends must be the same after the fixed values are put in: macOS has two forms of a temporary folder (RC-02), and Linux has one.",
     "reason": "A replay fails when one value that Cogwork sends is different (TS-19).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
-    ],
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
     "proof": "harness-case"
   },
   {
