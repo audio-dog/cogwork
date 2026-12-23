@@ -38,7 +38,10 @@
       "TO-22",
       "TO-23",
       "TO-40",
-      "AS-6902"
+      "AS-6902",
+      "AS-6904",
+      "RD-2102",
+      "MA-328"
     ]
   },
   {
@@ -81,7 +84,7 @@
       "packages/shared/src/markdownMath.ts",
       "apps/web/src/markdown-clipboard.ts"
     ],
-    "bears": ["LP-248", "SP-AP-57", "SP-AP-169", "RD-1108"]
+    "bears": ["LP-248", "SP-AP-57", "SP-AP-169", "RD-1108", "MA-624", "RD-2102", "MA-328"]
   },
   {
     "id": "BR-01",

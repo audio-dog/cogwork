@@ -131,5 +131,31 @@
     "proof": "scenario",
     "feature": "XX-3",
     "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A page of Cogwork fails with an error that has no message. The window shows the title \"Something went wrong.\" and the text \"An unexpected router error occurred.\" below it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L267"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Copy error\" on the error screen, and the button shows \"Copied\". 2 seconds pass. The button shows \"Copy error\" again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useCopyToClipboard.ts"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
   }
 ]

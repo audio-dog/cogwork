@@ -97,6 +97,34 @@
       {
         "row": "SP-KB-314",
         "reason": "It is about the condition select of the Keybindings page. It names BR-01 only as the reason that `previewOpen` is not there."
+      },
+      {
+        "row": "AS-5705",
+        "reason": "Not RM-07: it is about the line \"Thread moved\" in the timeline. It names RM-07 only as the reason that the line is not there."
+      },
+      {
+        "row": "AS-7207",
+        "reason": "Not RM-09: it is about the commands `cogwork` and `cogwork daemon`. It names RM-09 only as the reason, and RM-09 is not in the plan."
+      },
+      {
+        "row": "AS-3501",
+        "reason": "Not RM-13: it is about the list of agents on the Welcome page. It names RM-13 only as the reason that the section \"Phone\" is not there."
+      },
+      {
+        "row": "AS-7309",
+        "reason": "Not RM-26: it is about the daemon with no window, and AU-16 lists it. It names RM-26 only as the reason that there is no service."
+      },
+      {
+        "row": "AS-4503",
+        "reason": "Not BR-01: it is about the find in the file viewer of DI-16. It names BR-01 only as the reason that `preview.find` is not there."
+      },
+      {
+        "row": "AS-4505",
+        "reason": "Not BR-01: it is about a button in the header of the file viewer of DI-15, which opens the system browser because BR-01 is Later."
+      },
+      {
+        "row": "AS-4403",
+        "reason": "Not BR-12: it is about the rendered view of a `.mmd` file, and DI-07a builds that view with the renderer of BR-12."
       }
     ],
     "toOthers": [
