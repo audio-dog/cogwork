@@ -66,13 +66,14 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Repository has no branch \"missing\". A person runs `cogwork thread start . \"Hello\" --worktree missing`. The command ends with exit code 1, its error has \"No thread was created.\", and the thread list has no new thread.",
+    "words": "The folder of the Project is a Repository, and it has no branch \"missing\". A person runs `cogwork thread start . \"Hello\" --worktree missing`. The command ends with exit code 1, its error has `Base ref \"missing\" does not resolve to a commit` and \"No thread was created.\", and the thread list has no new thread.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/toolkits/project/handlers.ts#L450"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/toolkits/project/handlers.ts#L450",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ThreadLaunchService.ts#L200"
     ],
     "proof": "scenario",
     "feature": "AU-12",
-    "cites": []
+    "cites": ["AS-7215"]
   },
   {
     "id": "AU-12.31",

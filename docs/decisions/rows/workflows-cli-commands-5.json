@@ -78,7 +78,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The thread \"Fix the login\" has 12 messages. A person runs `cogwork thread show <thread>`. The command prints the title, a line with the ID, the status and the account with the model, and then the 10 latest messages, the oldest first. Each message has \"[user]\" or \"[assistant]\" on the line above it.",
+    "words": "The thread \"Fix the login\" is idle and has 12 messages. A person runs `cogwork thread show <thread>`. The command prints the title, a line with the ID, \"Idle\" and the account with the model, and then the 10 latest messages, the oldest first. A message of the person has \"[user]\" on the line above it, and a reply of the agent has \"[assistant]\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1245",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1208",
@@ -86,7 +86,7 @@
     ],
     "proof": "scenario",
     "feature": "AU-12",
-    "cites": []
+    "cites": ["AS-7204", "AS-7216"]
   },
   {
     "id": "AU-12.57",
@@ -224,13 +224,13 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person runs `cogwork --help` in a terminal. The help lists `app`, `daemon`, `doctor`, `project`, `runs`, `status`, `thread` and `workflow`. It does not list `workspace`, `contribution-settings`, `operation-settings`, `hand-back`, `replay`, `run-events`, `limits`, `serve` or `update`.",
+    "words": "A person runs `cogwork --help` in a terminal. The help lists `app`, `cancel`, `connection`, `daemon`, `doctor`, `harness`, `login`, `metrics`, `plugin`, `project`, `runs`, `scheduling`, `start-over`, `status`, `thread`, `triage`, `watch`, `workflow` and `worktree`. It does not list `workspace`, `contribution-settings`, `operation-settings`, `hand-back`, `replay`, `run-events`, `limits`, `serve`, `start` or `update`.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
     ],
     "proof": "scenario",
     "feature": "AU-13",
-    "cites": ["RD-102", "PM-39", "DL-14", "MA-Q17", "AS-7207", "AS-7208"]
+    "cites": ["RD-102", "PM-39", "DL-14", "MA-Q17", "AS-7207", "AS-7208", "AS-7306"]
   },
   {
     "id": "AU-13.2",

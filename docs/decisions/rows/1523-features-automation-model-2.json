@@ -24,7 +24,12 @@
       "apps/web/src/desktopAppActivation.ts",
       "apps/web/src/hooks/useOpenLocalWorkspace.ts",
       "apps/server/src/cli/doctor.ts",
-      "apps/server/src/persistence/DatabaseMaintenance.ts"
+      "apps/server/src/persistence/DatabaseMaintenance.ts",
+      "apps/server/src/binCli.ts",
+      "apps/server/src/workspace/WorkspacePaths.ts",
+      "apps/server/src/workspace/WorkspaceFolders.ts",
+      "packages/shared/src/desktopAppControl.ts",
+      "apps/web/src/components/desktop/DesktopAppActivationCoordinator.tsx"
     ],
     "bears": [
       "CS-06",
@@ -88,7 +93,23 @@
       "AS-7208",
       "AS-7209",
       "AS-7210",
-      "AS-7211"
+      "AS-7211",
+      "RD-104",
+      "RD-117",
+      "RD-132",
+      "RD-137",
+      "RD-234",
+      "SET-02",
+      "SF-02",
+      "AS-3703",
+      "AS-3804",
+      "AS-3805",
+      "AS-3806",
+      "AS-7008",
+      "AS-7015",
+      "AS-7306",
+      "AS-7212",
+      "AS-7217"
     ]
   },
   {

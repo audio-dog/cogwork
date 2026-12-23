@@ -1,9 +1,7 @@
 # The commands of the CLI
 
-`cogwork` is the command line tool of Cogwork. A person types a command in a terminal, and a script or
-an agent runs the same command. The CLI is a client of the daemon that runs, and it is also the daemon
-host for a machine with no window. This area has the commands for Workflows and Runs, for threads, and
-for the daemon and the Projects.
+`cogwork` is the command line tool of Cogwork. This area has its commands for Workflows and Runs, for
+threads, and for the daemon and the Projects. A person uses them in a terminal.
 
 The CLI has no UI prototype. Its commands, its flags and its words come from the rows, and then from the
 CLI of t3code. The command that drafts a bug report, the daemon as a service, and the flag for structured

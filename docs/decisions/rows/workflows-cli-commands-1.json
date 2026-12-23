@@ -210,11 +210,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Triage\" has the revision 1, and it is on. A person runs `cogwork workflow import triage.md --replace` with a different text in the file. The editor shows the text of the file, \"Revision 2\" and \"On\".",
+    "words": "The Workflow \"Triage\" has the revision 1, and it is on. A person runs `cogwork workflow import triage.md --replace` with a different text in the file. The editor shows the text of the file, \"Revision 2\" and \"Off\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
-    "cites": ["AS-7203", "WE-112", "WE-Q13"]
+    "cites": ["AS-7203", "AS-7002", "WE-112", "WE-119"]
   },
   {
     "id": "AU-08.20",
@@ -265,7 +265,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person runs `cogwork workflow create-template` with the template Triage in its GitHub form. The list of Workflows in the window has the new Workflow with \"Off\".",
+    "words": "A person runs `cogwork workflow create-template Triage --form github`. The list of Workflows in the window has the new Workflow \"Triage\" with \"Off\", and its view \"Text\" has the Trigger `github.issue-has-label`.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
@@ -311,10 +311,10 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Triggers of \"Implement\" are for issues, and #20 is a pull request. A person runs `cogwork runs start Implement --project <project> --item \"#20\"`. The command ends with exit code 1, and the thread list has no new thread.",
+    "words": "The Triggers of \"Implement\" are for issues, and #20 is a pull request. A person runs `cogwork runs start Implement --project <project> --item \"#20\"`. The command ends with exit code 1 and prints \"This Workflow does not start for a pull request.\", and the thread list has no new thread.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
-    "cites": ["WM-35"]
+    "cites": ["WM-35", "AS-7009", "AS-7213"]
   }
 ]

@@ -11,7 +11,24 @@
       "to": 7299
     },
     "reads": [],
-    "notHere": [],
+    "notHere": [
+      {
+        "row": "RD-116",
+        "reason": "Not AU-08: `limits-commands.ts` is about the limits of the daemon, and AU-13 has it with MA-Q17."
+      },
+      {
+        "row": "RD-138",
+        "reason": "Not AU-08: `cogwork scheduling` is a command of the daemon, and AU-13 has its lines."
+      },
+      {
+        "row": "RD-532",
+        "reason": "Not AU-08: the call `SetScheduling` serves `cogwork scheduling` of AU-13 and the switch of AU-06."
+      },
+      {
+        "row": "AS-7001",
+        "reason": "Not AU-08: the row is about the item \"From a template\" of the menu \"New\", which AU-05 has. AS-7201 gives the form of the CLI."
+      }
+    ],
     "toOthers": [
       { "row": "DL-06", "feature": "AU-14" },
       { "row": "DL-06", "feature": "AU-06" },
