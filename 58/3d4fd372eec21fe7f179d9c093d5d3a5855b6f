@@ -1,0 +1,21 @@
+docs/decisions/rows/1523-features-automation-model-4.json
+  s_c8d82926218d7d::t_c8163e825bdddb 218-222
+docs/decisions/rows/workflows-automation-schedule-triggers-10.json
+  s_c8d82926218d7d::t_9c681c0bc8aa68 101,253-340
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "583d4fd372eec21fe7f179d9c093d5d3a5855b6f",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
