@@ -1,0 +1,90 @@
+[
+  {
+    "id": "GI-25.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has 60 for the interval. A person changes the file with an editor, so that it does not parse. The row \"Git fetch interval\" has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-112", "SP-FR-116"]
+  },
+  {
+    "id": "GI-25.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file does not parse, and a Project is selected on the page \"Source control & issues\". A person moves the pointer to the switch \"Git fetch interval\". The tooltip is \"Saved on this machine. Select All projects to change it.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-116", "SP-FR-115"]
+  },
+  {
+    "id": "GI-25.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has no value for the interval. A person makes \"Git fetch interval in seconds\" empty and presses Enter. The field shows 30, and the machine Settings file has no value for the interval.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-226", "AS-3211"]
+  },
+  {
+    "id": "GI-25.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The interval is 60, and the focus is in \"Git fetch interval in seconds\". A person presses the up arrow key one time and then Enter. The field shows 61, and the machine Settings file has 61.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-6", "SP-FR-102"]
+  },
+  {
+    "id": "GI-25.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Source control & issues\" of Settings. A screen reader gets the name \"Git fetch interval in seconds\" for the field, and it does not get the text \"seconds\" after the field.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-7", "SP-FR-103", "SP-SC-6"]
+  },
+  {
+    "id": "GI-25.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has 30 for the interval, which is the default. A person opens the page \"Source control & issues\". The row has the button \"Reset Git fetch interval to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-110", "SP-SC-11"]
+  },
+  {
+    "id": "GI-25.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has 2 for the interval, which is not valid. A person opens the page \"Source control & issues\". The row has the button \"Reset Git fetch interval to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-110", "SP-SC-11"]
+  },
+  {
+    "id": "GI-25.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of a Project has the key `sourceControl.gitFetchIntervalSeconds`, and the Project is selected on the page \"Source control & issues\". The row \"Git fetch interval\" shows \"projects/<ProjectId>/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-134", "SP-FR-136", "SP-FR-146"]
+  }
+]

@@ -268,7 +268,7 @@
       "apps/server/src/vcs/GitVcsDriverCore.ts",
       "apps/server/src/vcs/VcsStatusBroadcaster.ts"
     ],
-    "bears": ["GC-60", "GC-A1", "GC-44", "AS-4803", "GC-15", "SP-AP-41", "LP-293"]
+    "bears": ["GC-60", "GC-A1", "GC-44", "AS-4803", "GC-15", "SP-AP-41", "LP-293", "MA-905", "AS-4605"]
   },
   {
     "id": "GI-20",
@@ -371,7 +371,10 @@
       "HI-56",
       "AS-4802",
       "MA-517",
-      "SP-07"
+      "SP-07",
+      "PF-11",
+      "SP-PR-157",
+      "AS-4609"
     ]
   },
   {
@@ -456,7 +459,11 @@
       "SP-SC-77",
       "SP-SC-119",
       "LO-16",
-      "SP-FR-168"
+      "SP-FR-168",
+      "SP-SC-98",
+      "AS-3211",
+      "AS-3210",
+      "SP-FR-136"
     ]
   }
 ]

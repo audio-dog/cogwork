@@ -44,7 +44,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicked \"Pull\" in the details card, and the branch is at the commit of its upstream. The clock moves 1 minute forward, and the details card shows no \"Pull\".",
+    "words": "The details card shows \"Pull\", and a person turned the switch \"Git fetch interval\" off in Settings. The person clicks \"Pull\". The clock moves 1 minute forward, and the details card shows no \"Pull\".",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-19",
@@ -153,6 +153,30 @@
     "proof": "scenario",
     "feature": "GI-19",
     "cites": ["GC-15"]
+  },
+  {
+    "id": "GI-19.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card shows \"Pull\" for `main`, and then `origin/main` moves back to the commit of the local `main`. A person clicks \"Pull\". The place of the Git action shows \"Already up to date\" and \"main is already synchronized.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1425-L1437"
+    ],
+    "proof": "scenario",
+    "feature": "GI-19",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "GI-19.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder with the Repositories `web` and `api`, and the branch of each one is 1 commit behind its upstream. A person opens the row \"api\" of the details card and clicks \"Pull\". The branch of `api` is at the commit of its upstream, and the branch of `web` is at the same commit as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-19",
+    "cites": ["MA-905", "AS-4605"]
   },
   {
     "id": "GI-20.1",
@@ -304,21 +328,21 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Commit & push to default branch?\" is open for `main`, and the text generation model gives the branch name `feature/add-search`. A person clicks \"Check out feature branch & continue\". The folder is on `feature/add-search`, the remote has that branch with a commit of the change, and `main` and `origin/main` have no new commit.",
+    "words": "The dialog \"Commit & push to default branch?\" is open for `main`, and the Harness gives the branch name `feature/add-search` and the commit message \"Add the search\". A person clicks \"Check out feature branch & continue\". The folder is on `feature/add-search`, the remote has that branch with a commit of the change and that message, and `main` and `origin/main` have no new commit.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L15",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L2115-L2123"
     ],
     "proof": "scenario",
     "feature": "GI-20",
-    "cites": ["GC-62"]
+    "cites": ["GC-62", "GC-61"]
   },
   {
     "id": "GI-20.13",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Commit & push to default branch?\" of a thread in Local mode is open for `main`. A person clicks \"Check out feature branch & continue\". The branch row of the details card shows the new branch, and no banner \"Branch changed from\" shows.",
+    "words": "The dialog \"Commit & push to default branch?\" of a thread in Local mode is open for `main`, and the composer of the thread has a text. A person clicks \"Check out feature branch & continue\". The branch row of the details card shows the new branch, and no banner \"Branch changed from\" shows.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1329-L1331"
     ],
