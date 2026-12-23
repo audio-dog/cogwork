@@ -26,11 +26,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The repository has a pull request template, and \"Follow pull request templates\" is on. A person opens a pull request with an empty text. The request that the fake Harness gets has the text of the template.",
+    "words": "The branch of a thread has a commit that is not on GitHub, and no pull request. The repository has a pull request template, and \"Follow pull request templates\" is on. A person clicks \"Push & create PR\". The request that the fake Harness gets has the text of the template.",
     "sources": [],
     "proof": "scenario",
     "feature": "MO-11a",
-    "cites": ["SP-SC-94"]
+    "cites": ["SP-SC-94", "AS-4906"]
   },
   {
     "id": "MO-11a.15",
@@ -217,7 +217,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-11a",
-    "cites": ["SP-SC-74", "SP-SC-110"]
+    "cites": ["SP-SC-74", "SP-SC-110", "SP-D6"]
   },
   {
     "id": "MO-11a.32",
@@ -272,7 +272,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-11a",
-    "cites": ["SP-SC-74"]
+    "cites": ["SP-SC-74", "SP-MP-24"]
   },
   {
     "id": "MO-11a.37",
@@ -316,7 +316,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-11a",
-    "cites": ["SP-SC-96", "AS-4007"]
+    "cites": ["SP-SC-96", "AS-4007", "SP-SC-125"]
   },
   {
     "id": "MO-11a.41",
@@ -338,7 +338,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-11a",
-    "cites": ["AS-4007"]
+    "cites": ["AS-4007", "SP-HA-324"]
   },
   {
     "id": "MO-11a.43",

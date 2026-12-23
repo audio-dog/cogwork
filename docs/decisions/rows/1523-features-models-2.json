@@ -16,6 +16,7 @@
       "apps/web/src/components/chat/ModelPickerContent.tsx",
       "apps/web/src/components/chat/ModelPickerSidebar.tsx",
       "apps/web/src/components/settings/ProviderModelsSection.tsx",
+      "apps/web/src/components/settings/ProviderSettingsPanel.tsx",
       "apps/web/src/modelOrdering.ts",
       "apps/web/src/hooks/useSettings.ts",
       "packages/shared/src/serverSettings.ts",
@@ -40,7 +41,10 @@
       "SP-MP-34",
       "SP-MP-56",
       "SP-MP-60",
-      "AS-4008"
+      "AS-4008",
+      "SP-MP-8",
+      "SP-MP-49",
+      "AS-4010"
     ]
   },
   {
@@ -83,8 +87,11 @@
       "HI-51",
       "CU-04",
       "AS-4003",
-      "AS-4004",
-      "AS-4005"
+      "AS-4005",
+      "MA-Q13",
+      "AS-3907",
+      "SL-39",
+      "HA-07"
     ]
   },
   {
@@ -106,7 +113,7 @@
       "apps/web/src/components/chat/ComposerControlsBar.tsx",
       "packages/contracts/src/settings.ts"
     ],
-    "bears": ["CA-08", "LP-280", "SP-AP-56", "SP-AP-237", "SP-AP-233", "SP-AP-169", "SP-AP-32", "LP-D10"]
+    "bears": ["LP-280", "SP-AP-56", "SP-AP-237", "SP-AP-233", "SP-AP-169", "SP-AP-32", "LP-D10", "SP-AP-195"]
   },
   {
     "id": "MO-16",
