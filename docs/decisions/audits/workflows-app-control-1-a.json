@@ -1,0 +1,240 @@
+[
+  {
+    "area": "app-control",
+    "round": 1,
+    "feature": "AU-14",
+    "read": "05b5a5f5",
+    "listed": 59,
+    "covered": 48,
+    "items": [
+      {
+        "words": "AS-7305 contradicts older assumptions on the input of the same Tools. thread-send has the field `text` and `attachments` in AS-7305 and the field `message` in AS-5303 (SA-02 lines). thread-read has 'view, position before or after, one item with an offset' in AS-7305, and AS-6403 (SH-09 lines) also has `attachment`, `search`, `limit`, `maxCharsPerItem` and the thread state with its last result. Two builders get two schemas. Merge into one form and remove the double assumption (AS-7305 'no row gives the input' is not true).",
+        "source": "AS-7305",
+        "verdict": "wrong",
+        "rows": ["AS-7305", "AS-5303", "AS-5304", "AS-6403", "SA-02.13", "SA-02.14", "SH-09.36"]
+      },
+      {
+        "words": "AS-7301: the result of `runs` `start` has the id of the Run and of its thread. No line states what the agent gets after a successful start.",
+        "source": "AS-7301",
+        "verdict": "not-covered",
+        "rows": ["AU-14.1"]
+      },
+      {
+        "words": "AS-7301: a successful `runs` `start` of a Workflow that sends a message gives a result with only the thread. AU-14 has only the refused case (AU-04.28 checks the message and not the result).",
+        "source": "AS-7301",
+        "verdict": "not-covered",
+        "rows": ["AU-14.18"]
+      },
+      {
+        "words": "AS-7301: a Run that cannot start at once gives the state 'Waits in the queue' with its reason and no Run id. AU-14.8 does not state that there is no Run id.",
+        "source": "AS-7301",
+        "verdict": "in-part",
+        "rows": ["AU-14.8"]
+      },
+      {
+        "words": "AS-7301: `list` gives for each Run its id, Workflow, Work item and state or end, and takes the optional filters `workflow` and `item`. AU-14.9 omits the id and the Work item, and no line uses a filter.",
+        "source": "AS-7301",
+        "verdict": "in-part",
+        "rows": ["AU-14.9"]
+      },
+      {
+        "words": "AS-7302: `list`, `read` and `stop` work in each Permission mode, also in plan mode. Lines use only Supervised; none uses plan mode.",
+        "source": "AS-7302",
+        "verdict": "in-part",
+        "rows": ["AU-14.13", "AU-14.14"]
+      },
+      {
+        "words": "AS-7302: an agent in plan mode can start a Workflow that is in plan mode. Only the refusal (Workflow not in plan mode) has a line, so a build that refuses each start in plan mode passes.",
+        "source": "AS-7302",
+        "verdict": "in-part",
+        "rows": ["AU-14.17"]
+      },
+      {
+        "words": "AS-2920 for the Tool `runs`: the first message shows folded with the calendar icon, the name of the Workflow and the first line, and the Run banner shows the Work item when the Run has one. AU-14.6 states only the Workflow name and no Trigger sentence (AU-03.17 is the person's 'Run now').",
+        "source": "AS-2920",
+        "verdict": "in-part",
+        "rows": ["AU-14.6"]
+      },
+      {
+        "words": "AS-7304 (PM-35 'lists and reads'): no line calls `projects` with `read` for one Project by id or name.",
+        "source": "AS-7304",
+        "verdict": "in-part",
+        "rows": ["AU-14.21"]
+      },
+      {
+        "words": "AS-7304: `change` takes `name`, `icon`, `pinned`, `archived`, `externalFolders`, `folder`. No AU-14 line has `archived` (icon and pinned are only in PJ-07.58 and PJ-06.18).",
+        "source": "AS-7304",
+        "verdict": "in-part",
+        "rows": ["AU-14.30", "AU-14.31", "AU-14.32"]
+      },
+      {
+        "words": "AS-7305 and HI-02: `thread-stop` does what the Stop of a person does. The queued message stays held until a person sends a message or presses Resume, a waiting approval or question is cancelled, and background work stops. AU-14.48 states only that the message stays in the queue, so a queue that runs on at once still passes for a moment.",
+        "source": "HI-02",
+        "verdict": "in-part",
+        "rows": ["AU-14.48"]
+      },
+      {
+        "words": "AU-14.8 and AU-14.20 quote the reason 'No free slot', which no cited row has (AS-7301, WM-55, NW-08). The source is WR-65 / AS-7010: add it to `cites` and `bears`.",
+        "source": "WR-65",
+        "verdict": "wrong",
+        "rows": ["AU-14.8", "AU-14.20"]
+      },
+      {
+        "words": "AU-14.11 quotes the cause 'the agent gave no result', which neither WM-70 nor WM-41 has. The source is TO-08 (or AS-7011): add it to `cites`.",
+        "source": "TO-08",
+        "verdict": "wrong",
+        "rows": ["AU-14.11"]
+      },
+      {
+        "words": "AU-14.5 states that `runs` starts a Workflow that is off and that the switch stays 'Off'. WM-35, its only cited row, says nothing about a Workflow that is off, and no other row found says it. Needs an assumption, or an explicit reading of WM-35.",
+        "source": "WM-35",
+        "verdict": "wrong",
+        "rows": ["AU-14.5", "AU-01.57"]
+      }
+    ]
+  },
+  {
+    "area": "app-control",
+    "round": 1,
+    "feature": "AU-15",
+    "read": "e6e622e6",
+    "listed": 18,
+    "covered": 14,
+    "items": [
+      {
+        "words": "AS-7307: the playbook tells the agent to give the full text of the report and a link to the new-issue form of audio-dog/cogwork with the text in its fields. AU-15.7 checks only two sentences of the playbook. AU-15.8 replays a Recording, so it passes with any playbook and checks nothing that the build decides.",
+        "source": "AS-7307",
+        "verdict": "in-part",
+        "rows": ["AU-15.7", "AU-15.8"]
+      },
+      {
+        "words": "AS-7306: `cogwork triage` starts the thread with the defaults of a new thread. AU-15.9 does not state the Harness, model or Permission mode, so a fixed choice passes.",
+        "source": "AS-7306",
+        "verdict": "in-part",
+        "rows": ["AU-15.9"]
+      },
+      {
+        "words": "CD-04: the line below 'What went wrong?' in t3code shows the machine label, 'This machine' when there is none, before the version (TriageDraftHero.tsx). No line has the label 'This machine'; AU-15.3 names only the version.",
+        "source": "AU-15",
+        "verdict": "not-covered",
+        "rows": ["AU-15.3"]
+      },
+      {
+        "words": "CD-04: the heading 'What went wrong?' and its line show only while the composer holds the playbook link and the draft has no Project (DraftHeroHeadline.tsx:238). When the person removes the link, the usual new-thread heading comes back. No line has that state.",
+        "source": "AU-15",
+        "verdict": "not-covered",
+        "rows": ["AU-15.2"]
+      }
+    ]
+  },
+  {
+    "area": "app-control",
+    "round": 1,
+    "feature": "AU-16",
+    "read": "1496ea7d",
+    "listed": 31,
+    "covered": 28,
+    "items": [
+      {
+        "words": "Two assumptions on the NW-09 toast contradict. AS-7310 counts matched Work items plus schedules that missed a time, so AU-16.20 shows 'and 1 item waited' when no Work item waited. AS-7112 (AU-06.183) shows the toast only when one or more Work items matched. AU-16.20 and AU-06.183 cannot both pass for a missed schedule. Choose one and remove the other.",
+        "source": "AS-7310",
+        "verdict": "wrong",
+        "rows": ["AU-16.20", "AS-7112", "AU-06.183", "AU-06.182"]
+      },
+      {
+        "words": "AU-16.17 and AU-16.18 end in 'The system gets the request' (not) to start at login. A Scenario cannot read this: AS-2321 lists the replaced system calls and the login item is not one of them, so the instance can also change the login items of the machine. Add the call to the fixture (area verification-proof) or give the two an assumption with the proof module-test.",
+        "source": "NW-09",
+        "verdict": "wrong",
+        "rows": ["AU-16.17", "AU-16.18"]
+      },
+      {
+        "words": "AS-7308: a thread with marked background work after the end of its turn also keeps the computer awake. Only the Subagent case has a line; no line has a marked command.",
+        "source": "AS-7308",
+        "verdict": "in-part",
+        "rows": ["AU-16.15"]
+      },
+      {
+        "words": "AS-7401 bears on AU-16 and no feature lists it: the section 'Background activity' also has the row 'Close to hide' ('Closing the window hides it and leaves the engine running.', on by default), which decides if the daemon work of AU-16 continues after a close. It also contradicts AS-6901 ('file only', no row on a page).",
+        "source": "AS-7401",
+        "verdict": "not-covered",
+        "rows": ["AS-7401", "AS-6901", "RM-10a.9", "AU-16.2"]
+      }
+    ]
+  },
+  {
+    "area": "app-control",
+    "round": 1,
+    "feature": "AU-17",
+    "read": "2b925dca",
+    "listed": 38,
+    "covered": 30,
+    "items": [
+      {
+        "words": "AS-7314 gives `thread-start` an optional field `result` (a JSON Schema). AS-5301 (SA-02) gives the closed list of the fields of the same Tool with no `result`. A builder of SA-02 does not add the field, and AU-17.15 and AU-17.16 cannot pass. Add `result` to AS-5301.",
+        "source": "AS-7314",
+        "verdict": "wrong",
+        "rows": ["AS-7314", "AS-5301", "AU-17.15", "AU-17.16", "SA-02.1"]
+      },
+      {
+        "words": "AS-7312: the person sees the value, failure and problems in the row of the `result` Tool call in the timeline. No line has this, and it is the only place where a person sees the problems.",
+        "source": "AS-7312",
+        "verdict": "not-covered",
+        "rows": ["AU-17.2", "AU-17.20"]
+      },
+      {
+        "words": "AS-7312: a call has `value` or `failure`, never the two. No line refuses a call with both.",
+        "source": "AS-7312",
+        "verdict": "not-covered",
+        "rows": ["AU-17.2"]
+      },
+      {
+        "words": "AS-7312: with no `result` schema, `value` is a text or an object of any form. No line states either form.",
+        "source": "AS-7312",
+        "verdict": "not-covered",
+        "rows": ["AU-17.1"]
+      },
+      {
+        "words": "AS-7312: the Run record keeps the failure with `reason` and `retryAt`, and the Tool `runs` gives them. No line reads the reason or the time of a failed result with `runs`.",
+        "source": "AS-7312",
+        "verdict": "in-part",
+        "rows": ["AU-17.22", "AU-14.10", "AU-14.11"]
+      },
+      {
+        "words": "AS-7314: the value of a child that started with a schema is checked (TO-50). No line has a child value that does not fit and fails.",
+        "source": "AS-7314",
+        "verdict": "in-part",
+        "rows": ["AU-17.15"]
+      },
+      {
+        "words": "TO-08: after 2 reminders the Run ends as failed with the cause 'the agent gave no result'. AU-17.9 states only 'Failed' (the cause is in AU-05.287 and AU-14.11).",
+        "source": "TO-08",
+        "verdict": "in-part",
+        "rows": ["AU-17.9"]
+      },
+      {
+        "words": "WM-43 is not in `bears` of AU-17: one new Run at the retry time in the same thread, and a Park if it is also not done. AU-17.22 stops at 'Queued'.",
+        "source": "WM-43",
+        "verdict": "not-covered",
+        "rows": ["AU-17.22", "AU-05.291"]
+      },
+      {
+        "words": "AU-17.11 quotes the banner 'Plan ready', which neither MA-509 nor TO-08 has. The source is MA-325: add it to `cites` and `bears`.",
+        "source": "MA-325",
+        "verdict": "wrong",
+        "rows": ["AU-17.11"]
+      },
+      {
+        "words": "AU-17.22 states 'Queued' and 'Retry at 14:05' on the thread row; its cites TO-41 and AS-7312 give no 'Queued' and no row. The source is WM-43, WR-54 and AS-311.",
+        "source": "WR-54",
+        "verdict": "wrong",
+        "rows": ["AU-17.22", "AS-311"]
+      },
+      {
+        "words": "AU-17.23 quotes 'The save refused this text.', which MA-512 does not have. The source is WE-14: add it to `cites` and `bears`.",
+        "source": "WE-14",
+        "verdict": "wrong",
+        "rows": ["AU-17.23"]
+      }
+    ]
+  }
+]

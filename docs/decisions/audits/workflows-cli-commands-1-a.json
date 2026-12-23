@@ -1,0 +1,148 @@
+[
+  {
+    "area": "cli-commands",
+    "round": 1,
+    "feature": "AU-08",
+    "read": "0dc5bc0b",
+    "listed": 76,
+    "covered": 63,
+    "items": [
+      {
+        "words": "`cogwork runs start` has a line only for a Run that starts at once. When the Run cannot start (item waits in the queue, scheduling paused, Harness signed out so no Run by NW-06, item already has an active Run) no line or CLI assumption says what the command prints or its exit code. AS-7301 gives the Tool the state \"Waits in the queue\" with the reason and no Run id; WM-70 says the CLI has the same commands. Also AS-7113 (paused) and NW-06.",
+        "source": "AS-7301",
+        "verdict": "not-covered",
+        "rows": ["AU-08.26"]
+      },
+      {
+        "words": "AU-08.31 starts a sends-to Workflow and gives no output of the command. AS-7301: the result has only the thread.",
+        "source": "AS-7301",
+        "verdict": "not-covered",
+        "rows": ["AU-08.31"]
+      },
+      {
+        "words": "The list of the Tool `runs` filters by Workflow and by item (AS-7301). WM-70 gives the CLI the same commands, but `cogwork runs` has no filter in AS-7201 or a line.",
+        "source": "AS-7301",
+        "verdict": "not-covered",
+        "rows": ["AU-08.34"]
+      },
+      {
+        "words": "For a Workflow that starts a Run and that a Diagnostic stops, `cogwork runs start` starts no Run, also not later, and fails with the message of the Diagnostic. Only the archived-thread case of a sends-to Workflow (AU-08.32) has a CLI line.",
+        "source": "AS-2921",
+        "verdict": "in-part",
+        "rows": ["AU-08.32"]
+      },
+      {
+        "words": "AU-08.47 says \"`cogwork watch` with the Work item of #13\" and gives no command text. AS-7201 gives `--project --item` for a Work item; the command of `main` takes a positional Work item ID. Give the exact command in AS-7201 and the line.",
+        "source": "AS-7201",
+        "verdict": "in-part",
+        "rows": ["AU-08.47"]
+      },
+      {
+        "words": "Each command that lists or reads has `--json`. Lines exist for `workflow list` and `runs` only; none for `workflow get`, `templates`, `catalog`, `runs show`.",
+        "source": "AS-7201",
+        "verdict": "in-part",
+        "rows": ["AU-08.3", "AU-08.36"]
+      },
+      {
+        "words": "AU-08.24 says `create-template` \"with the template Triage in its GitHub form\" and gives no argument. AS-7201 has only `create-template <template>`; neither says how the GitHub or Linear form is named, so a Scenario cannot type the command.",
+        "source": "AS-7201",
+        "verdict": "in-part",
+        "rows": ["AU-08.24"]
+      },
+      {
+        "words": "AS-7303 gives the Tool `runs` \"Try again\" (`start` with a Run id). AS-7202 says \"Try again\" is only in the window and gives the CLI no command. WM-70 says the CLI has the same commands. One of the two assumptions is to change.",
+        "source": "AS-7303",
+        "verdict": "not-covered",
+        "rows": ["AS-7202", "AS-7303"]
+      },
+      {
+        "words": "`import --name <new name>` with a name that also exists: no line. The window disables \"Import\" then (AU-05.178); the command has to make no Workflow and exit 1.",
+        "source": "WE-112",
+        "verdict": "in-part",
+        "rows": ["AU-08.18"]
+      },
+      {
+        "words": "AU-08.19 and AS-7203 say `import --replace` leaves the Workflow \"On\". WE-119 (in bears, cited by AU-08.16) says each import is off, AS-7002 says \"Replace {name}\" turns the Workflow off, and AU-05.179 shows \"Off\" for the same act in the window. AU-08.19 also cites WE-Q13, which says \"Replace\" is disabled.",
+        "source": "WE-119",
+        "verdict": "wrong",
+        "rows": ["AU-08.19", "AS-7203"]
+      },
+      {
+        "words": "The CLI preview of Start over has no words. AU-08.49 omits the commits that are not pushed (in the preview of `main`, AS-7119 and AU-06.237 for the dialog) and the Runs. No line or assumption gives the question text or the text after a success. Only Cogwork has Start over, so an assumption is needed.",
+        "source": "DL-06",
+        "verdict": "in-part",
+        "rows": ["AU-08.49", "AU-08.52", "AU-08.58"]
+      },
+      {
+        "words": "RD-140 says \"`--workspace` names a Project\". The lines cite RD-140 and use `--project`, and no assumption says that the flag of `start-over` is renamed or that the Work item moves from a positional argument to `--item`.",
+        "source": "RD-140",
+        "verdict": "wrong",
+        "rows": ["AU-08.49", "AU-08.58"]
+      }
+    ]
+  },
+  {
+    "area": "cli-commands",
+    "round": 1,
+    "feature": "AU-12",
+    "read": "e1aa8988",
+    "listed": 42,
+    "covered": 32,
+    "items": [
+      {
+        "words": "AS-7205: the new thread is not a thread of the Run in which the command ran. AU-12.3 covers only a chat thread and its \"Lineage\"; no line starts from the thread of a Run.",
+        "source": "AS-7205",
+        "verdict": "in-part",
+        "rows": ["AU-12.3"]
+      },
+      {
+        "words": "`thread start --worktree <base-ref>` in a Project with two or more Repositories: no line, flag or assumption says which Repositories get a worktree (PM-28: the person selects; PM-31: each when the Project has 8 or fewer, none when more). PM-31 is not in bears.",
+        "source": "PM-31",
+        "verdict": "not-covered",
+        "rows": ["AU-12.25"]
+      },
+      {
+        "words": "AU-12.30: `--worktree missing` fails with \"No thread was created.\" GC-13 (in bears) says that a Repository without the base branch uses the default branch. Either the line or an assumption has to separate an explicit `--worktree` ref from the base branch of GC-13.",
+        "source": "GC-13",
+        "verdict": "wrong",
+        "rows": ["AU-12.30"]
+      },
+      {
+        "words": "A question that does not block (Codex) gets its answer as a message. No line says what `thread send` does and prints (\"Sent.\", \"Queued.\" or \"Answered.\") for it.",
+        "source": "HI-46",
+        "verdict": "in-part",
+        "rows": ["AU-12.46"]
+      },
+      {
+        "words": "`thread show` prints the short word of WR-Q2 (\"Idle\", \"Working\", ...). AU-12.56 says only \"the status\" and no line checks a word.",
+        "source": "AS-7204",
+        "verdict": "in-part",
+        "rows": ["AU-12.56"]
+      },
+      {
+        "words": "t3code refuses a path in a worktree that several Projects share: \"'{path}' is in a git worktree shared by several projects: {title} ({id}), ... Pass a project id instead.\" (thread.ts L483-488). Two Projects on one Repository are permitted (PM-07). No line.",
+        "source": "PM-07",
+        "verdict": "not-covered",
+        "rows": ["AU-12.6"]
+      },
+      {
+        "words": "Two refusals of t3code have no line: \"--option {id} is given more than once.\" (thread.ts L913) and \"The title is empty.\" for `--title \" \"` (L1059).",
+        "source": "AS-7206",
+        "verdict": "not-covered",
+        "rows": ["AU-12.18", "AU-12.12"]
+      },
+      {
+        "words": "`thread send --json` has no line: it prints one JSON object, and for an answer {threadId, requestId, delivery: \"answered\"}. `send --wait` that answers a question then waits and prints the reply (thread.ts L1166-1199); no line.",
+        "source": "AU-12",
+        "verdict": "not-covered",
+        "rows": ["AU-12.43", "AU-12.46"]
+      },
+      {
+        "words": "t3code `thread show` marks a message that the system made \"[system]\" (thread.ts L1233). AU-12.56 says each message has \"[user]\" or \"[assistant]\"; no line or assumption gives the mark of a message of a Trigger, for example the first message of a Run thread.",
+        "source": "CM-11",
+        "verdict": "not-covered",
+        "rows": ["AU-12.56"]
+      }
+    ]
+  }
+]

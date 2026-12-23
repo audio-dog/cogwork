@@ -1,0 +1,196 @@
+[
+  {
+    "area": "timeline-lines",
+    "round": 1,
+    "feature": "TL-7",
+    "read": "e0bd70e8",
+    "listed": 31,
+    "covered": 27,
+    "items": [
+      {
+        "words": "Contradiction on the end of the Harness process. TL-7.14 and TL-7.15 show \"Run interrupted\" with \"Retry\" and click it (AS-5703, TL-11.18). TC-08.9, TC-08.10 and TC-08.11 (turns-stop-resume, AS-5901) show an error row with \"Resume\" and no button \"Retry\" for the same event. AS-5703 and AS-5901 are two open assumptions that decide the opposite. One of the two sets of lines and one assumption have to go.",
+        "source": "LP-222",
+        "verdict": "wrong",
+        "rows": ["TL-7.14", "TL-7.15", "TL-11.18", "AS-5703", "AS-5901", "TC-08.9", "TC-08.10", "TC-08.11"]
+      },
+      {
+        "words": "TL-7.10, TL-7.11, TL-7.12 and TL-7.13 click a button \"Continue on GPT-5.2\". HA-25 says that the button names the model and the account, and TC-14.21 to TC-14.33 and PJ-17.29 give the label as \"Continue on {model} (Codex)\" or \"(Codex · Work)\". The label in the four lines is wrong.",
+        "source": "HA-25",
+        "verdict": "wrong",
+        "rows": ["TL-7.10", "TL-7.11", "TL-7.12", "TL-7.13", "TC-14.21", "PJ-17.29"]
+      },
+      {
+        "words": "TL-7.3 describes the effort line (\"shows \\\"Medium\\\" and \\\"High\\\"\") and does not quote it. No row gives the text, so it is the text of t3code (`ModelSwitchRow` in V2LifecycleRow.tsx): the line \"Medium → High\", with the effort only, because the model did not change.",
+        "source": "CD-08",
+        "verdict": "wrong",
+        "rows": ["TL-7.3"]
+      },
+      {
+        "words": "TL-7.13 passes also with the defect: \"Thread notifications\" is \"Off\" on a new Data folder, so no system notification shows in each case. The start needs \"Thread notifications\" set to \"Notifications only\" (as NO-01.39 does).",
+        "source": "HA-32",
+        "verdict": "wrong",
+        "rows": ["TL-7.13"]
+      },
+      {
+        "words": "LP-217: compaction lines stay in view when the work of a turn folds. TL-7.17 tests a model switch line only. No line has an automatic compaction in a turn that then ends. (t3code keeps only the latest compaction line in view.)",
+        "source": "LP-217",
+        "verdict": "in-part",
+        "rows": ["TL-7.17", "TL-7.19"]
+      }
+    ]
+  },
+  {
+    "area": "timeline-lines",
+    "round": 1,
+    "feature": "TL-8",
+    "read": "ecca897e",
+    "listed": 30,
+    "covered": 27,
+    "items": [
+      {
+        "words": "MA-621 (in the bears of TL-8): the time of a tool call shows, as in t3code. No TL-8 line has it. Only SH-04.24 (activity log) states it.",
+        "source": "MA-621",
+        "verdict": "not-covered",
+        "rows": ["SH-04.24"]
+      },
+      {
+        "words": "TL-8.15 says that the line of the work group \"shows the call that runs\" and quotes no text, and it does not have the shimmer of LP-210. SH-04.7 gives the text \"Running pnpm\" with a shimmer for the same command.",
+        "source": "LP-210",
+        "verdict": "in-part",
+        "rows": ["TL-8.15", "SH-04.7"]
+      },
+      {
+        "words": "TL-8.16 says \"the label of the group ends with \\\", tool call failed\\\"\". In the prototype and in t3code this text is only the accessible name of the group (`aria-label`), and no visible text has it. SH-04.8 says \"accessible name\". A Scenario that reads the visible text fails.",
+        "source": "LP-210",
+        "verdict": "wrong",
+        "rows": ["TL-8.16", "SH-04.8"]
+      },
+      {
+        "words": "`files` of TL-8 does not list apps/web/src/components/chat/MessagesTimeline.logic.ts, which builds the thumbnail strip below a work group (`viewedImagesRows`, LP-216).",
+        "source": "LP-216",
+        "verdict": "wrong",
+        "rows": ["TL-8"]
+      }
+    ]
+  },
+  {
+    "area": "timeline-lines",
+    "round": 1,
+    "feature": "TL-9",
+    "read": "0efde8e4",
+    "listed": 34,
+    "covered": 25,
+    "items": [
+      {
+        "words": "Contradiction on a sent review comment. TL-9.17 says that the message shows a card with the path, the comment and the diff line. DI-04.17 and DI-04.18 say that the bubble shows a chip with a message icon (\"a.ts L12\"), and that the card shows only after a click on the chip. TL-9.17 cites no row.",
+        "source": "LP-233",
+        "verdict": "wrong",
+        "rows": ["TL-9.17", "DI-04.17", "DI-04.18", "DI-04.19"]
+      },
+      {
+        "words": "TL-9.11 says that the cancelled steer shows \"not delivered\". TC-06.16 and TC-03.15 (AS-5801, which TL-9 does not list) give the mark \"Steer · not delivered\", which also stays after a restart.",
+        "source": "HI-02",
+        "verdict": "wrong",
+        "rows": ["TL-9.11", "AS-5801", "TC-06.16", "TC-03.15"]
+      },
+      {
+        "words": "TL-9.14 does not say what started the Run, and expects a folded message with \"Fix bugs\" only. With a Trigger, WE-107 and AS-2907 give \"Fix bugs · {sentence of the Trigger}\". With \"Run now\", AS-2920 gives the name only. The line does not fix which case it is, so its result is not defined.",
+        "source": "WE-107",
+        "verdict": "wrong",
+        "rows": ["TL-9.14", "AS-2907", "AS-2920"]
+      },
+      {
+        "words": "AS-2908 bears on the sent message of a Trigger and is not in the bears of TL-9: for a deleted Workflow the folded message shows \"{name} · deleted\" and its first line, and the open message has no \"Open automation\". No TL-9 line has it; TL-9.13 shows \"Open automation\" with no condition.",
+        "source": "AS-2908",
+        "verdict": "not-covered",
+        "rows": ["TL-9.13"]
+      },
+      {
+        "words": "AS-2920 bears on the sent message of a Run that no Trigger started (\"Run now\" or the Tool `runs`) and is not in the bears of TL-9: the folded message shows the calendar icon, the name of the Workflow and the first line, with no sentence of a Trigger.",
+        "source": "AS-2920",
+        "verdict": "not-covered",
+        "rows": ["TL-9.14"]
+      },
+      {
+        "words": "LP-233: the chips in the bubble are file, thread, skill and pull request, each with an icon and a tooltip. TL-9.18 has a file chip and its icon only. The tooltip and the other kinds are only in CO lines (CO-12.6 to CO-12.8).",
+        "source": "LP-233",
+        "verdict": "in-part",
+        "rows": ["TL-9.18", "CO-12.6", "CO-12.7"]
+      },
+      {
+        "words": "MA-434: the quotes of a reply and the reply target of a sent message stay in the bubble after a restart. TL-9 has the file chip only (CO-28.7 and CO-28.8 have the reply target).",
+        "source": "MA-434",
+        "verdict": "in-part",
+        "rows": ["TL-9.18", "CO-28.8"]
+      },
+      {
+        "words": "LP-234: the open message of a Trigger is at most 384px high. No TL-9 line has the limit (AU-03.9 has it).",
+        "source": "LP-234",
+        "verdict": "in-part",
+        "rows": ["TL-9.13", "AU-03.9"]
+      }
+    ]
+  },
+  {
+    "area": "timeline-lines",
+    "round": 1,
+    "feature": "TL-10",
+    "read": "296c75ce",
+    "listed": 13,
+    "covered": 10,
+    "items": [
+      {
+        "words": "Contradiction on `tell-person` in plan mode on Claude Code. TL-10.6 expects an approval request and TL-10.7 clicks \"Approve\" on it (AM-04, EN-18). PL-01.8 and MS-04.24 expect the text and no approval request for the same start (MA-Q3, AM-04).",
+        "source": "AM-04",
+        "verdict": "wrong",
+        "rows": ["TL-10.6", "TL-10.7", "PL-01.8", "MS-04.24", "MA-Q3"]
+      },
+      {
+        "words": "TL-10.2 expects \"The port is 9334\" and \"Done\" as two visible rows after the turn ended. LP-217 lists what stays in view of a completed turn, and a `tell-person` message is not in the list; in t3code a `send_to_user` row before the final reply goes into the fold (`deriveTurnFolds` in MessagesTimeline.logic.ts keeps no `sent-message` entry; read in source). So the first row is behind \"Worked for {time}\". The line, or an assumption, has to decide if the message stays in view; if it folds, the Scenario opens the fold first.",
+        "source": "LP-217",
+        "verdict": "wrong",
+        "rows": ["TL-10.2", "TL-1.5"]
+      }
+    ]
+  },
+  {
+    "area": "timeline-lines",
+    "round": 1,
+    "feature": "TL-11",
+    "read": "e0559134",
+    "listed": 23,
+    "covered": 20,
+    "items": [
+      {
+        "words": "TL-11.18 says that the end of the Harness process gives the line \"Run interrupted\" and no error row (AS-5703). TC-08.9 and TC-08.11 (AS-5901) say that the same event gives an error row with the button \"Resume\".",
+        "source": "SL-30",
+        "verdict": "wrong",
+        "rows": ["TL-11.18", "AS-5703", "AS-5901", "TC-08.9", "TC-08.11"]
+      },
+      {
+        "words": "TL-11.8 and TL-11.9 expect \"a usage limit row\" and quote no text. No row gives it, so it is the text of t3code (TimelineWorkEntryRow.tsx): \"Usage limit reached. Retry after {time} ({time zone}).\" and, with no reset time, \"Usage limit reached.\".",
+        "source": "CD-08",
+        "verdict": "wrong",
+        "rows": ["TL-11.8", "TL-11.9"]
+      },
+      {
+        "words": "TL-11.8 and TL-11.9 look for the row directly after the stop. In t3code this row is hidden while the usage limit banner shows, and it comes back when a different run executes (`deriveUsageLimitNoticeRows` in threadExecution.ts; read in source). No row of TL-11 says that Cogwork differs. AS-6807 (US-08, not in the bears of TL-11) says that the timeline shows the text of the Harness at the stop. The lines have to follow t3code, or an assumption has to say that the row shows with the banner.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["TL-11.8", "TL-11.9", "AS-6807"]
+      },
+      {
+        "words": "TL-11.11 expects \"a row for the retry\" and quotes no text. The text of t3code (session-logic.ts) is \"Retrying provider ({attempt}/{max})\", and \"Provider recovered ({attempt}/{max} retries)\" after the retry.",
+        "source": "MA-414",
+        "verdict": "in-part",
+        "rows": ["TL-11.11"]
+      },
+      {
+        "words": "`files` of TL-11 does not list apps/web/src/session-logic.ts, which holds the titles of the error and retry rows (`providerErrorPresentation`).",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["TL-11"]
+      }
+    ]
+  }
+]

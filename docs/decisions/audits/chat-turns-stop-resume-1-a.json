@@ -1,0 +1,184 @@
+[
+  {
+    "area": "turns-stop-resume",
+    "round": 1,
+    "feature": "TC-07",
+    "read": "2301dc2a",
+    "listed": 16,
+    "covered": 15,
+    "items": [
+      {
+        "words": "TC-07.10 cannot happen as written. \"Force stop\" shows only 10 seconds after a click on \"Stop generation\" with no confirmation (HI-31, TC-07.2), so a turn that a person ends with \"Force stop\" at 41 seconds of work ends at 51 seconds or later. No cited row says which time \"You stopped after {time}\" counts to. State the time of the Stop click and the time of the Force stop click, and a text that follows from a row, or leave the number out.",
+        "source": "LP-218",
+        "verdict": "wrong",
+        "rows": ["TC-07.10", "LP-218", "HI-31"]
+      }
+    ]
+  },
+  {
+    "area": "turns-stop-resume",
+    "round": 1,
+    "feature": "TC-08",
+    "read": "18eb75df",
+    "listed": 20,
+    "covered": 14,
+    "items": [
+      {
+        "words": "TC-08.9 says that a Harness process that ends during a turn gives an error row with \"Resume\". AS-5703 and TL-7.18 say the opposite for the same start: the line \"Run interrupted\" and its cause, and no error row. A builder cannot pass both. AS-5703 records that the maintainer accepted the prototype of LP-222 with this state.",
+        "source": "AS-5703",
+        "verdict": "wrong",
+        "rows": ["TC-08.9", "TL-7.18", "AS-5703", "AS-5901"]
+      },
+      {
+        "words": "TC-08.10 says that after the process ends during a turn the timeline shows no button \"Retry\". TL-7.14 and TL-7.15 show \"Retry\" below \"Run interrupted\" in this case, and \"Retry\" continues the turn (AS-5703).",
+        "source": "AS-5703",
+        "verdict": "wrong",
+        "rows": ["TC-08.10", "TL-7.14", "TL-7.15", "AS-5703"]
+      },
+      {
+        "words": "AS-5901 (line \"Run interrupted\" has no \"Retry\"; each failed turn has an error row with \"Resume\") contradicts AS-5703 (a process that ends has \"Run interrupted\" with \"Retry\" and no error row). One of the two is to be corrected. AS-5901 can keep \"Resume\" for a failure that the Harness reports and for the stop of PO-06, which AS-5703 also gives.",
+        "source": "AS-5703",
+        "verdict": "wrong",
+        "rows": ["AS-5901", "AS-5703"]
+      },
+      {
+        "words": "A held queue with no interrupted turn: after a restart, the turn that continued ends and the message stays in the queue (TC-09.6). No line says how the person releases it: \"Resume thread\" in the empty composer (HI-02 \"until the person sends a message or presses Resume\").",
+        "source": "HI-02",
+        "verdict": "not-covered",
+        "rows": ["TC-09.6", "TC-08.8"]
+      },
+      {
+        "words": "PH-03: a lost native conversation does not recover when the Session has background work that runs (PO-04); the turn fails with an error row. No line has this case.",
+        "source": "PH-03",
+        "verdict": "not-covered",
+        "rows": ["PH-03"]
+      },
+      {
+        "words": "A failure that the Harness reports: the error row has the button \"Resume\" (SL-30, AS-5901). TL-11.1 shows the error row with the message only, TC-08.9 uses a process end, and TC-08.11 and TL-11.3 start from a row that already has \"Resume\". No line starts with an error of the Harness and ends with \"Resume\".",
+        "source": "SL-30",
+        "verdict": "in-part",
+        "rows": ["TC-08.11", "TL-11.1", "AS-5901"]
+      },
+      {
+        "words": "AS-5901: a turn that stopped at a usage limit has no error row with \"Resume\"; it has the banner of LP-268. No line states it, and LP-268 is not in the bears of TC-08.",
+        "source": "AS-5901",
+        "verdict": "not-covered",
+        "rows": ["AS-5901", "LP-268"]
+      },
+      {
+        "words": "AS-5901: after a failed turn (no Stop), the empty composer also has \"Resume thread\". No line states it; each \"Resume thread\" line starts from a Stop, a lost conversation after a Stop, or a restart.",
+        "source": "AS-5901",
+        "verdict": "not-covered",
+        "rows": ["AS-5901"]
+      }
+    ]
+  },
+  {
+    "area": "turns-stop-resume",
+    "round": 1,
+    "feature": "TC-09",
+    "read": "d6bbc834",
+    "listed": 38,
+    "covered": 37,
+    "items": [
+      {
+        "words": "HA-26 \"never changes the model. The thread shows the banner and waits\": TC-09.21 sets no usable fallback model, so the line passes also with a build that changes to the fallback model on a continuation. Start with a fallback model that is usable.",
+        "source": "HA-26",
+        "verdict": "in-part",
+        "rows": ["TC-09.21", "HA-26"]
+      },
+      {
+        "words": "TC-09.21 quotes \"Usage limit reached\", which no cited row has. LP-268 has it, is not in the bears of TC-09, and is not cited.",
+        "source": "LP-268",
+        "verdict": "wrong",
+        "rows": ["TC-09.21", "LP-268"]
+      },
+      {
+        "words": "TC-09.15 says \"The request shows as ended\" and quotes no text. AS-6207 says that the request keeps the form of LP-258 and not the quiet line of an ended request; AQ-12.8 quotes it: \"Provider process is gone. Interrupt or restart the run to respond.\" A builder can read \"ended\" as the quiet line.",
+        "source": "AS-6207",
+        "verdict": "wrong",
+        "rows": ["TC-09.15", "AQ-12.8", "AS-6207", "LP-258"]
+      }
+    ]
+  },
+  {
+    "area": "turns-stop-resume",
+    "round": 1,
+    "feature": "TC-10",
+    "read": "15b6b3d3",
+    "listed": 19,
+    "covered": 16,
+    "items": [
+      {
+        "words": "TC-10.1, TC-10.2 and TC-10.4 start with a custom worktree command \"create\" that ends with exit code 1, and do not say that a person approved it. A command is off until a person approves its text (PF-11, GI-10), so the send opens the dialog \"Let this project run its worktree commands?\" (GI-10.18) and no setup card with a failure shows. GI-10.31 says \"approved\". PF-11 is not in the bears of TC-10.",
+        "source": "PF-11",
+        "verdict": "wrong",
+        "rows": ["TC-10.1", "TC-10.2", "TC-10.4", "GI-10.18", "GI-10.31", "PF-11"]
+      },
+      {
+        "words": "TC-10.3: the person corrects the command \"create\" and clicks \"Retry\", and the agent starts in a new worktree folder. A changed text is off (PF-11), so the command does not run and Cogwork makes no worktree folder until the person approves the new text. Use a cause that is outside the command text (for example the script that the command calls, or a Git cause as in GI-07.21), or add the approval.",
+        "source": "PF-11",
+        "verdict": "wrong",
+        "rows": ["TC-10.3", "PF-11", "GI-10.8"]
+      },
+      {
+        "words": "TC-10.5: \"A person sends a second message\" while the card shows a failure. AS-4609 and GI-07.20 say that the send button is disabled with the status text \"Worktree setup failed\" and that Enter keeps the text in the composer, so the person cannot send. TC-10.5 does not state the disabled button, the status text or the kept text, and AS-4609 is not in the bears of TC-10.",
+        "source": "AS-4609",
+        "verdict": "wrong",
+        "rows": ["TC-10.5", "GI-07.20", "AS-4609", "GC-06"]
+      },
+      {
+        "words": "TC-10.1 says \"the worktree setup card with the failure\" and does not quote the title of the failure, \"Worktree setup failed\" (GI-07.18, AS-4609).",
+        "source": "AS-4609",
+        "verdict": "wrong",
+        "rows": ["TC-10.1", "GI-07.18", "AS-4609"]
+      },
+      {
+        "words": "AS-4609 (composer while the card shows a failure), AS-4610 and AS-5406 (folder and terminal of \"Open terminal\" on the card) bear on TC-10 and are not in its bears, so the ticket of TC-10 does not get them.",
+        "source": "AS-4609",
+        "verdict": "not-covered",
+        "rows": ["AS-4609", "AS-4610", "AS-5406"]
+      }
+    ]
+  },
+  {
+    "area": "turns-stop-resume",
+    "round": 1,
+    "feature": "TC-11",
+    "read": "d0e60f44",
+    "listed": 16,
+    "covered": 12,
+    "items": [
+      {
+        "words": "The command \"/goal pause\" (the inventory sentence: \"/goal clear, pause, and resume control it\"; AS-5903) has no line. TC-11.5 pauses a goal only with \"Stop generation\".",
+        "source": "AS-5903",
+        "verdict": "not-covered",
+        "rows": ["AS-5903", "HI-55"]
+      },
+      {
+        "words": "The command \"/goal resume\" has no line. TC-11.6 uses the button \"Resume\" only.",
+        "source": "AS-5903",
+        "verdict": "in-part",
+        "rows": ["TC-11.6", "AS-5903"]
+      },
+      {
+        "words": "AS-5903: \"/goal clear\", \"/goal pause\" and the button \"Clear\" go to the Harness immediately and also stop the turn when the turn works on the goal. TC-11.12 states only that the goal line goes and that the message is not queued, not that the turn stops. TC-11.7 does not say if the agent works, and no line clicks \"Clear\" during a goal turn.",
+        "source": "AS-5903",
+        "verdict": "in-part",
+        "rows": ["TC-11.12", "TC-11.7", "AS-5903"]
+      },
+      {
+        "words": "AS-5903: \"/goal resume\" sent while the agent works stays in the queue. TC-11.11 has only \"/goal\" with an objective.",
+        "source": "AS-5903",
+        "verdict": "in-part",
+        "rows": ["TC-11.11", "AS-5903"]
+      },
+      {
+        "words": "TC-11.5 says that \"Stop generation\" pauses a goal of Codex. The only cited row, LP-275, gives the words of the two states and no condition, and the line has no source. HI-02 (\"Stop means stop all work of this thread\") is the row for it and is not in the bears of TC-11.",
+        "source": "HI-02",
+        "verdict": "wrong",
+        "rows": ["TC-11.5", "LP-275", "HI-02"]
+      }
+    ]
+  }
+]

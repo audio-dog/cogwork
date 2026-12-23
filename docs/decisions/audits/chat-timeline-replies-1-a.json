@@ -1,0 +1,129 @@
+[
+  {
+    "area": "timeline-replies",
+    "round": 1,
+    "feature": "TL-1",
+    "read": "008a948d",
+    "listed": 37,
+    "covered": 35,
+    "items": [
+      {
+        "words": "LP-217 gives \"the time on hover\". TL-1.4 says only \"The time of the turn shows on the line\", so a builder can show the duration and a Scenario has nothing exact to check. In t3code (TurnFoldTimelineRow) it is the timestamp of the row, at the right end of the line, in the time format of the person. It is not the duration. State the text for a fixed clock.",
+        "source": "LP-217",
+        "verdict": "in-part",
+        "rows": ["TL-1.4"]
+      },
+      {
+        "words": "AS-5602 says that the box \"Attempt 1 · Cut off by a steer\" shows only when a steer ends the turn and a new turn starts. AS-5803 (turns-send-queue) and its line TC-03.8 show the box also when Codex drops a partial reply in the same turn (MA-708). The two contradict, and a TL-1 builder who follows AS-5602 gives no box in the case of TC-03.8. Correct AS-5602 to the condition of AS-5803: the steer stopped a reply that was not complete.",
+        "source": "LP-220",
+        "verdict": "wrong",
+        "rows": ["AS-5602", "AS-5803", "TC-03.8", "TL-1.19"]
+      },
+      {
+        "words": "TL-1.10 ends in \"the question continues to show\" and names no part. The question that does not block a turn shows in the drawer above the composer (AQ-06.5), and its text is not a reply in the timeline (AQ-06.2). Name the drawer.",
+        "source": "LP-217",
+        "verdict": "wrong",
+        "rows": ["TL-1.10", "AQ-06.5"]
+      },
+      {
+        "words": "files of TL-1 do not list packages/shared/src/turnFoldReplies.ts, which decides the replies that stay in view when a turn folds (for example the answer to a steer). MessagesTimeline.logic.ts imports it through packages/client-runtime/src/turnFoldReplies.ts.",
+        "source": "TL-1",
+        "verdict": "wrong",
+        "rows": ["TL-1"]
+      }
+    ]
+  },
+  {
+    "area": "timeline-replies",
+    "round": 1,
+    "feature": "TL-2",
+    "read": "fe47a0cd",
+    "listed": 18,
+    "covered": 17,
+    "items": [
+      {
+        "words": "t3code loads earlier turns by itself when a person scrolls near the top (threadHistoryAutoLoad.ts, in files of TL-2; the threshold is at least 700 px). No row and no assumption says if Cogwork does this: LP-205 gives only the button, so CD-07 keeps the automatic load. Then TL-2.5 (\"scrolls to the top and clicks\") and TL-2.2 (\"shows the last 8 turns\") do not hold: the scroll to the button loads 4 turns before the click, and the click loads 4 more or finds no button. Decide it (a line for the automatic load, or an assumption for the button only) and give TL-2.2 and TL-2.5 a start that is true in that case.",
+        "source": "CD-07",
+        "verdict": "not-covered",
+        "rows": ["TL-2.2", "TL-2.5", "LP-205"]
+      },
+      {
+        "words": "The prose of docs/spec/chat/timeline-replies.md states behaviour: \"the older turns load on request\", \"the view follows the agent only while the person wants it\" and \"A long thread opens fast\". The first one also closes the open question of the automatic load. Remove the behaviour from the prose.",
+        "source": "LP-205",
+        "verdict": "wrong",
+        "rows": ["TL-2"]
+      }
+    ]
+  },
+  {
+    "area": "timeline-replies",
+    "round": 1,
+    "feature": "TL-3",
+    "read": "195d4ee1",
+    "listed": 27,
+    "covered": 27,
+    "items": []
+  },
+  {
+    "area": "timeline-replies",
+    "round": 1,
+    "feature": "TL-4",
+    "read": "ffba1318",
+    "listed": 16,
+    "covered": 14,
+    "items": [
+      {
+        "words": "LP-245 shows the title with a file icon \"or its language\". No line has a block with a usual language and no title: TL-4.2 takes only a language with no icon. In t3code such a block (ts, bash) shows only the language icon in the header, with the accessible name \"Language: ts\" and the tooltip \"ts\", and no text. Add the line.",
+        "source": "LP-245",
+        "verdict": "in-part",
+        "rows": ["TL-4.1", "TL-4.2"]
+      },
+      {
+        "words": "MA-609 is in bears and no line cites it: in a code block, strings and inserted text have the colour --success-foreground; numbers, literals, types, attributes, properties, variables and inline code tokens have --warning-foreground. No line says that code has syntax colours at all.",
+        "source": "MA-609",
+        "verdict": "not-covered",
+        "rows": ["TL-4"]
+      }
+    ]
+  },
+  {
+    "area": "timeline-replies",
+    "round": 1,
+    "feature": "TL-5",
+    "read": "022f4d03",
+    "listed": 23,
+    "covered": 20,
+    "items": [
+      {
+        "words": "TL-5.12 says that the chip of `src/app.ts:12` shows \"app.ts\". No row gives this label. t3code (fileLinkLabel) shows \"app.ts · L12\", so the line makes the builder drop the line number (CD-07).",
+        "source": "ET-5",
+        "verdict": "wrong",
+        "rows": ["TL-5.12"]
+      },
+      {
+        "words": "TL-5.22: LP-252 says that an unknown thread link \"says\" \"Thread no longer available\". The line shows the words only with the pointer on the chip and does not say what the chip reads. CO-06.14 and SH-10.5 have the words in the chip itself. State the text of the chip, for a link with written text and for one with none.",
+        "source": "LP-252",
+        "verdict": "wrong",
+        "rows": ["TL-5.22", "CO-06.14", "SH-10.5"]
+      },
+      {
+        "words": "SP-Q511 gives the editor that the person used last, \"else the first editor that the machine has\". TL-5.14 and TL-5.15 have only the first half. No line has the menu of a file chip when the person used no editor.",
+        "source": "SP-Q511",
+        "verdict": "not-covered",
+        "rows": ["TL-5.14", "TL-5.15"]
+      },
+      {
+        "words": "TL-5.4 (LP-250) gives the menu of a web link \"Open in system browser\" and \"Copy Link\". ST-24.39 right-clicks the same link and says that the first item is \"Copy Link\". The two contradict. In t3code the link of a reply stops the menu of the system and shows its own menu, so ST-24.39 is the wrong one.",
+        "source": "LP-250",
+        "verdict": "wrong",
+        "rows": ["TL-5.4", "ST-24.39"]
+      },
+      {
+        "words": "files of TL-5 do not list packages/shared/src/markdownLinks.ts (which text is a file link), packages/shared/src/fileLinks.ts (the label of the chip), packages/shared/src/threadLinks.ts and packages/shared/src/threadLinksCopy.ts (the form of a thread link and the words of an unknown one).",
+        "source": "TL-5",
+        "verdict": "wrong",
+        "rows": ["TL-5"]
+      }
+    ]
+  }
+]
