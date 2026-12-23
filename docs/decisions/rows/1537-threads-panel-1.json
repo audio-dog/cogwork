@@ -85,11 +85,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent asks a question in a thread. The row of the thread in the list shows \"Input\" in the info colour.",
+    "words": "The agent asks a question in a thread and waits for the answer. The row of the thread in the list shows \"Input\" in the info colour.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["LP-62", "LP-167", "WR-46"]
+    "cites": ["LP-62", "LP-167", "WR-46", "AS-6104"]
   },
   {
     "id": "TH-23.10",
@@ -154,7 +154,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person groups the sidebar by Project, turns on \"Two-line rows\", and the agent asks a question in a thread of an open folder. The first line of the row shows the title, then \"Input\" at the right.",
+    "words": "A person groups the sidebar by Project, turns on \"Two-line rows\", and the agent asks a question in a thread of an open folder and waits for the answer. The first line of the row shows the title, then \"Input\" at the right.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
@@ -231,11 +231,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread of a Run exists whose Run ended as done, and a person did not read the thread. The row of the thread in the list shows \"Done\" with a check icon in the success colour.",
+    "words": "A thread of a Run exists whose Run ended as done. The Work item no longer matches the Trigger, and a person did not read the thread. The row of the thread in the list shows \"Done\" with a check icon in the success colour.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["WR-55", "WR-46", "WR-Q12"]
+    "cites": ["WR-55", "WR-46", "WR-Q12", "AS-7120"]
   },
   {
     "id": "TH-23.23",

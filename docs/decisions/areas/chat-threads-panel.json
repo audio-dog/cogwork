@@ -196,7 +196,11 @@
       { "row": "MA-613", "reason": "It is the banner \"Paused\" of the scheduler." },
       { "row": "MA-614", "reason": "It is the colour of links and file chips in a message (TL-5)." },
       { "row": "MA-615", "reason": "It is red text on a red tint. The status on a row has no fill (LP-67)." },
-      { "row": "MA-812", "reason": "It is the form of a Scenario. TH-27 is only the ID of its example." }
+      { "row": "MA-812", "reason": "It is the form of a Scenario. TH-27 is only the ID of its example." },
+      {
+        "row": "AS-3001",
+        "reason": "Not TH-28: it is about plan mode in the input of `thread-start`, which PL-05 lists. TH-28 has AS-5301."
+      }
     ],
     "toOthers": [
       { "row": "CD-01", "feature": "TH-17" },
