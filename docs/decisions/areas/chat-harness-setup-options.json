@@ -66,6 +66,38 @@
       {
         "row": "AS-3401",
         "reason": "Not PS-07: it is the button \"Update\" in the footer of the sidebar, for ST-14a, which has its lines. PS-07 has the updates on the page Harnesses."
+      },
+      {
+        "row": "SP-HA-230",
+        "reason": "It is a state of the row \"Runtime\" of the editor, and PS-03 lists it."
+      },
+      {
+        "row": "SP-HA-231",
+        "reason": "It is the buttons and the errors of an install in the row \"Runtime\" of the editor, and PS-03 lists it."
+      },
+      {
+        "row": "SP-HA-233",
+        "reason": "It is about the sign-in in the row \"Account\" of the editor, and PS-03 lists it."
+      },
+      {
+        "row": "SP-HA-234",
+        "reason": "It is about the sign-in in the row \"Account\" of the editor, and PS-03 lists it."
+      },
+      {
+        "row": "SP-HA-235",
+        "reason": "It is about the sign-in in the row \"Account\" of the editor, and PS-03 lists it."
+      },
+      {
+        "row": "SP-HA-248",
+        "reason": "It is about the time at which the line \"no usage left\" of an account goes, and PS-01 lists it."
+      },
+      {
+        "row": "SP-HA-249",
+        "reason": "It is about the names of the model groups in the usage of an account, and PS-01 lists it."
+      },
+      {
+        "row": "SP-HA-253",
+        "reason": "It is about what the delete of an account removes, and PS-05 lists it."
       }
     ],
     "toOthers": [
@@ -130,52 +162,12 @@
         "feature": "PS-03"
       },
       {
-        "row": "SP-HA-230",
-        "feature": "PS-02"
-      },
-      {
-        "row": "SP-HA-230",
-        "feature": "PS-03"
-      },
-      {
-        "row": "SP-HA-231",
-        "feature": "PS-02"
-      },
-      {
-        "row": "SP-HA-231",
-        "feature": "PS-03"
-      },
-      {
         "row": "SP-HA-232",
         "feature": "PS-03"
       },
       {
         "row": "SP-HA-232",
         "feature": "PS-06"
-      },
-      {
-        "row": "SP-HA-233",
-        "feature": "PS-02"
-      },
-      {
-        "row": "SP-HA-233",
-        "feature": "PS-03"
-      },
-      {
-        "row": "SP-HA-234",
-        "feature": "PS-02"
-      },
-      {
-        "row": "SP-HA-234",
-        "feature": "PS-03"
-      },
-      {
-        "row": "SP-HA-235",
-        "feature": "PS-02"
-      },
-      {
-        "row": "SP-HA-235",
-        "feature": "PS-03"
       },
       {
         "row": "SP-HA-236",
@@ -200,10 +192,6 @@
       {
         "row": "SP-HA-240",
         "feature": "PS-03"
-      },
-      {
-        "row": "SP-HA-241",
-        "feature": "PS-01"
       },
       {
         "row": "SP-HA-241",
@@ -254,18 +242,6 @@
         "feature": "US-04"
       },
       {
-        "row": "SP-HA-248",
-        "feature": "US-04"
-      },
-      {
-        "row": "SP-HA-248",
-        "feature": "TC-14"
-      },
-      {
-        "row": "SP-HA-249",
-        "feature": "US-04"
-      },
-      {
         "row": "SP-HA-250",
         "feature": "US-02"
       },
@@ -283,10 +259,6 @@
       },
       {
         "row": "SP-HA-252",
-        "feature": "PS-05"
-      },
-      {
-        "row": "SP-HA-253",
         "feature": "PS-05"
       },
       {
@@ -324,10 +296,6 @@
       {
         "row": "SP-HA-258",
         "feature": "PS-05"
-      },
-      {
-        "row": "SP-HA-258",
-        "feature": "PS-06"
       },
       {
         "row": "SP-HA-259",
@@ -430,10 +398,6 @@
         "feature": "PS-05"
       },
       {
-        "row": "SP-HA-322",
-        "feature": "ST-32"
-      },
-      {
         "row": "SP-HA-323",
         "feature": "PS-05"
       },
@@ -464,10 +428,6 @@
       {
         "row": "SP-HA-325",
         "feature": "PS-06"
-      },
-      {
-        "row": "SP-HA-326",
-        "feature": "PS-03"
       },
       {
         "row": "SP-HA-326",
@@ -684,10 +644,6 @@
       {
         "row": "CX-04",
         "feature": "TC-01"
-      },
-      {
-        "row": "CX-04",
-        "feature": "TL-11"
       },
       {
         "row": "CU-05",
