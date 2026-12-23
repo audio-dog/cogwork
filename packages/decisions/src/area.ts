@@ -1,3 +1,4 @@
+import * as Hash from "effect/Hash";
 import * as Schema from "effect/Schema";
 
 import { specNames } from "./row-index.ts";
@@ -26,20 +27,22 @@ export const Area = Schema.Struct({
 });
 export type Area = typeof Area.Type;
 
+export const digestOf = (text: string) => (Hash.string(text) >>> 0).toString(16).padStart(8, "0");
+
 export const AreaFile = Schema.fromJsonString(Schema.Array(Area));
 
 const headOf = ({ spec, assumptionIds: { prefix, from, to } }: Area) => `${spec} ${prefix} ${from} ${to}`;
 
 const joinOneSlug = (records: ReadonlyArray<Area>) => {
   const [first] = records;
-  const haveOneHead = new Set(records.map(headOf)).size === 1;
-  if (first === undefined || !haveOneHead) return records;
+  const canJoin = first !== undefined && new Set(records.map(headOf)).size === 1;
+  if (!canJoin) return records;
   return [
     {
       ...first,
-      features: records.flatMap(({ features }) => features),
-      rows: records.flatMap(({ rows }) => rows),
-      reads: records.flatMap(({ reads }) => reads),
+      features: [...new Set(records.flatMap(({ features }) => features))],
+      rows: [...new Set(records.flatMap(({ rows }) => rows))],
+      reads: [...new Set(records.flatMap(({ reads }) => reads))],
       notHere: records.flatMap(({ notHere }) => notHere),
       toOthers: records.flatMap(({ toOthers }) => toOthers),
     },

@@ -159,7 +159,12 @@ export const mapTicketsOfPages = (answer: string) =>
     Effect.map((pages) => pages.flatMap(({ data }) => data.repository.issue.subIssues.nodes)),
     Effect.filterOrFail(
       (issues) => issues.every(({ comments }) => hasEachLink(comments)),
-      () => new DecisionsError({ message: `A ticket of the map has more than ${commentLimit} comments.` }),
+      (issues) =>
+        new DecisionsError({
+          message: `A ticket of the map has more than ${commentLimit} comments: ${issues
+            .flatMap(({ number, comments }) => (hasEachLink(comments) ? [] : [`#${number}`]))
+            .join(", ")}.`,
+        }),
     ),
     Effect.map((issues) => issues.map(mapTicketOf)),
   );
