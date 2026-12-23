@@ -1,0 +1,57 @@
+[
+  {
+    "id": "AS-3518",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-15 gives the words for an account that is signed out, and HA-14 gives a notification with no words. The spec assumes these texts. An account that is not installed: \"{name} is not installed. 3 Workflows wait for it.\", with the action \"Set up\", which opens the page Harnesses with the account selected. One Workflow: \"1 Workflow waits for it.\". A sign-in that ends in 7 days: \"The sign-in of {name} expires on {day} {month}.\". A click on each notification opens the page Harnesses with the account selected. The other choice: the action for an account that is not installed is \"Install\", and it starts the install.",
+    "reason": "The form is that of HA-15, and the words \"not installed\" and \"expires on\" are those of SP-HA-27 and SP-HA-31. SP-HA-246 names a notification as a way to the page.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3519",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-12 gives an agent the Tool `harness-accounts`, the table of TO-11 does not have it, and TO-11 says that the spec gives each Tool its exact input. The input has `action`: `list`, `add` or `remove`. `list` gives the id, the name, the Harness, the switch and the state of each account. `add` takes `harness` (`claude`, `codex` or `cursor`) and an optional `label`, and it gives the id. `remove` takes `account`, an id, and it refuses the first account of a Harness. `add` and `remove` work only for a thread in Full access outside plan mode (AM-02). The Tool takes no credential. The other choice: the Tool also changes the label, the colour and the other fields of the record.",
+    "reason": "HA-12 names only add and remove. The sign-in is an act of the person, so no field takes a key.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3520",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-5 says that a search result for an account does not select it, and SP-HA-246 says that it does. The spec assumes that the result selects the account and gives its row the focus. The other choice: only the row gets the focus.",
+    "reason": "SP-HA-246 is in the list of what the build must also make, and SP-HA-5 describes the prototype.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3521",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-71 and SP-HA-114 say that a Claude account gets no end date after a sign-in. HA-14 applies to Claude Code also, and Claude Code gives the date with each check (MA-243). The spec assumes that a Claude account has the end date of the check after each sign-in, 28 to 29 days later. A Codex account has no end date, because no date of a Codex sign-in is known. The other choice: a Claude account gets its date only from a turn.",
+    "reason": "HA-14 is a decision with a real run behind it, and the prototype has fixed data.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3522",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-230 shows the count of the megabytes of an install with a progress bar. The install scripts of Claude Code and Codex give no count, and Cogwork installs no other program. The spec assumes that the row \"Runtime\" shows \"Running the {Harness} installer.\" while the script works, \"Checking {Harness}.\" after it, and no progress bar. The other choice: the row shows \"Downloading 0 MB.\".",
+    "reason": "t3code sends this text with the install of these two programs, but its row shows the count (read in source, `VendorCliInstallation.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
