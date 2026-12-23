@@ -25,7 +25,9 @@
       "apps/web/src/components/chat/DraftHeroHeadline.tsx",
       "apps/web/src/components/chat/DraftHeroProjectHeading.tsx",
       "apps/web/src/components/NoProjectsHero.tsx",
-      "apps/server/src/orchestration-v2/ThreadLaunchService.ts"
+      "apps/server/src/orchestration-v2/ThreadLaunchService.ts",
+      "packages/shared/src/usageLimits.ts",
+      "apps/web/src/components/chat/ComposerUsageLimits.tsx"
     ],
     "bears": [
       "LP-2",
@@ -58,7 +60,9 @@
       "KB-14",
       "KB-15",
       "MA-622",
-      "LP-128"
+      "LP-128",
+      "SP-TH-84",
+      "HA-23"
     ]
   },
   {
@@ -157,9 +161,22 @@
       "apps/web/src/components/chat/useComposerSend.ts",
       "apps/web/src/components/ChatView.logic.ts",
       "apps/web/src/hooks/useHandleNewThread.ts",
-      "apps/web/src/composerDraftStore.ts"
+      "apps/web/src/composerDraftStore.ts",
+      "apps/web/src/lib/chatThreadActions.ts"
     ],
-    "bears": ["SP-KB-224", "SP-KB-217", "LP-D3", "LP-D4", "LP-D8", "SP-CH-3", "SP-CH-8", "KB-46", "KB-47"]
+    "bears": [
+      "SP-KB-224",
+      "SP-KB-217",
+      "LP-D3",
+      "LP-D4",
+      "LP-D8",
+      "SP-CH-3",
+      "SP-CH-8",
+      "KB-46",
+      "KB-47",
+      "SP-TH-81",
+      "AS-107"
+    ]
   },
   {
     "id": "TH-05",
@@ -339,7 +356,8 @@
       "MA-324",
       "MA-325",
       "MA-532",
-      "MA-1004"
+      "MA-1004",
+      "LP-53"
     ]
   },
   {
@@ -574,48 +592,6 @@
       "MA-718",
       "MA-733",
       "MA-760"
-    ]
-  },
-  {
-    "id": "TH-13",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Working section",
-    "reason": "Not beta in t3code now",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "Threads that run or wait on background work move to a Working group. Changed: The Working section is not beta now. It is on by default, at Settings → General. Evidence: D `user/thread-sidebar.md`. Changed: Manual order in Active now works while the Working section is on. A thread that returns from Working goes to the top. Threads in a group stay with their group.",
-    "files": [
-      "docs/user/thread-sidebar.md",
-      "apps/web/src/components/settings/SettingsPanels.tsx",
-      "apps/web/src/components/Sidebar.tsx",
-      "apps/web/src/components/sidebar/SidebarListMarkers.tsx",
-      "packages/client-runtime/src/state/threadInbox.ts",
-      "packages/client-runtime/src/state/threadList.ts"
-    ],
-    "bears": [
-      "CM-40",
-      "LP-33",
-      "LP-34",
-      "LP-37",
-      "SP-GE-19",
-      "HI-04",
-      "LP-35",
-      "LP-D5",
-      "SP-GE-48",
-      "WR-31",
-      "HI-11",
-      "CM-23",
-      "LP-38",
-      "AS-415",
-      "SP-GE-35",
-      "MA-1004",
-      "MA-532",
-      "HI-61"
     ]
   }
 ]

@@ -166,7 +166,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",
-    "cites": ["LP-55"]
+    "cites": ["LP-55", "LP-53"]
   },
   {
     "id": "TH-08.20",
@@ -243,7 +243,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",
-    "cites": ["LP-D7", "LP-G8"]
+    "cites": ["LP-D7", "LP-G8", "LP-9"]
   },
   {
     "id": "TH-08.27",

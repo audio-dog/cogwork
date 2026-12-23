@@ -196,5 +196,139 @@
     "proof": "scenario",
     "feature": "TH-01",
     "cites": ["LP-128", "LP-115"]
+  },
+  {
+    "id": "TH-01.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\", and the row \"Fallback model\" has \"GPT-5.6\". The Harness account of \"Opus 5\" has no usage left, and the account of \"GPT-5.6\" has usage left. A person opens the home screen. The model button of the composer shows \"GPT-5.6\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-84", "HA-23"]
+  },
+  {
+    "id": "TH-01.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\", and the row \"Fallback model\" has \"GPT-5.6\". The Harness account of \"Opus 5\" has no usage left, and the account of \"GPT-5.6\" has usage left. A person opens the home screen. The composer shows a banner with the button \"Use Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["HA-23"]
+  },
+  {
+    "id": "TH-01.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home composer shows the fallback model \"GPT-5.6\" and the banner with the button \"Use Opus 5\". A person clicks \"Use Opus 5\". The model button of the composer shows \"Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["HA-23"]
+  },
+  {
+    "id": "TH-01.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home composer shows the fallback model \"GPT-5.6\", because the Harness account of the default model \"Opus 5\" has no usage left. A person selects \"Sonnet 5.5\" of the same account in the model picker. The model button of the composer shows \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["HA-23"]
+  },
+  {
+    "id": "TH-01.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\", and the row \"Fallback model\" has \"GPT-5.6\". The Harness accounts of the two models have no usage left. A person opens the home screen. The model button of the composer shows \"Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-84"]
+  },
+  {
+    "id": "TH-01.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\", and the row \"Fallback model\" has \"GPT-5.6\". The Harness account of \"Opus 5\" has no usage left, and the Harness of \"GPT-5.6\" is signed out. A person opens the home screen. The model button of the composer shows \"Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-84"]
+  },
+  {
+    "id": "TH-01.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\", and the row \"Fallback model\" has \"GPT-5.6\". The Harness account of \"Opus 5\" has no usage left, and the account of \"GPT-5.6\" has usage left and is off for the Project \"docs-site\". A person opens the home screen and chooses \"docs-site\" in the menu of the Project name. The model button of the composer shows \"Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-84"]
+  },
+  {
+    "id": "TH-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\", and a person selected \"Sonnet 5.5\" in the composer of the home screen. The person types a message and presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The model button of the empty composer shows \"Opus 5\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/chatThreadActions.ts#L47-L57"
+    ],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-TH-81", "AS-107"]
+  },
+  {
+    "id": "TH-08.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the icon button \"Workflows\" in the footer of the sidebar. The tooltip \"Workflows\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-9"]
+  },
+  {
+    "id": "TH-09.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide. A person drags the right edge of the window to a width of 300 px. The window is 400 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["AS-106"]
+  },
+  {
+    "id": "TH-09.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 1000 px wide, and the sidebar is open. A person makes the window 700 px wide. The sidebar is not in the window.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-259"]
+  },
+  {
+    "id": "TH-09.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide, and the sidebar shows over the main view. A person presses Cmd+B (Ctrl+B on Windows and Linux). The sidebar is not in the window.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-259", "KB-11"]
   }
 ]

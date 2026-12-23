@@ -91,26 +91,27 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The home screen shows the Project \"cogwork\", and a person selected a model and an effort that are not the defaults. The person types a message and presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The model button of the empty composer shows the same model and the same effort.",
+    "words": "The row \"Model\" on the page Threads of Settings shows \"Automatic\". A person selects a different model and a different effort in the composer of the home screen. The person types a message and presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The model button of the empty composer shows the model and the effort that the person selected.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/chatThreadActions.ts#L47-L57"
     ],
     "proof": "scenario",
     "feature": "TH-04",
-    "cites": ["SP-KB-224"]
+    "cites": ["SP-KB-224", "AS-107"]
   },
   {
     "id": "TH-04.12",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The default Permission mode is \"Full access\", and a person selected \"Supervised\" in the composer of the home screen. The person types a message and presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The controls of the empty composer show \"Supervised\".",
+    "words": "The row \"Permissions\" on the page Threads of Settings has \"Full access\", and a person selected \"Supervised\" in the composer of the home screen. The person types a message and presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The controls of the empty composer show \"Full access\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useHandleNewThread.ts#L427"
     ],
     "proof": "scenario",
     "feature": "TH-04",
-    "cites": ["SP-KB-224"]
+    "cites": ["SP-TH-81", "AS-107"]
   },
   {
     "id": "TH-04.13",

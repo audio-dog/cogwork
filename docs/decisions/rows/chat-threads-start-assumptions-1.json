@@ -54,5 +54,16 @@
     "sources": [],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-107",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TH-04 says that the new draft has the same settings, and SP-TH-81 says that the values of Settings are the first values of the composer of a new thread. The new draft does as t3code does. It keeps the Project, the workspace and the base branch of the sent draft. It has the default Permission mode. It has the model and the effort of the row \"Model\" of Settings, and it keeps those of the sent draft only when that row shows \"Automatic\". The other choice: the new draft keeps all the settings of the sent draft, with the Permission mode, the model and the effort.",
+    "reason": "SP-TH-81 gives the first values, and the sentence of TH-04 describes t3code. t3code gives a new draft the default Permission mode (`apps/web/src/hooks/useHandleNewThread.ts`) and the default model before the selected one (`apps/web/src/lib/chatThreadActions.ts`). Its guide names only the workspace mode and the base branch (`docs/user/thread-sidebar.md`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
   }
 ]

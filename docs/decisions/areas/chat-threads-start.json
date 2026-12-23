@@ -220,10 +220,6 @@
         "reason": "It is the two-line row of a folder, which TH-14 builds (threads-lifecycle)."
       },
       {
-        "row": "LP-53",
-        "reason": "It is about the weight of a title by the state of the thread, which TH-23 and TH-21 build."
-      },
-      {
         "row": "LP-54",
         "reason": "It is about the strength of a card that works, which TH-23 builds (threads-panel)."
       },
