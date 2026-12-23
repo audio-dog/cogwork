@@ -1,0 +1,25 @@
+packages/decisions/areas.md
+  s_c8d82926218d7d::t_c0d6abf9f23758 56
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_2d7ea7bcc8be77 265
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_fa5726c4b73c40 281,387
+packages/decisions/src/report.ts
+  s_c8d82926218d7d::t_6c8edfe592b603 321,365
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1b4ef43a956447b3503810967cea3288245f9bf7",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
