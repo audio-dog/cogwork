@@ -1,0 +1,21 @@
+packages/decisions/stages/audit.md
+  s_c8d82926218d7d::t_20ba285f655e28 13,19,55-56,58
+packages/decisions/stages/common.md
+  s_c8d82926218d7d::t_2a5bc427b03962 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d6e6f799b1555e28deceb50b4c5a6f28eadde049",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
