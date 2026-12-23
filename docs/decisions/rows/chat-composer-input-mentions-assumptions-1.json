@@ -65,11 +65,11 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "LP-270 gives the banner of a held send, and LP-267 keeps it above the composer while a question shows. The banner shows only for the short time in which Cogwork prepares an attached image, so no Scenario can reach it. When a person sends a message before the image is ready, the banner shows \"Sending once image is ready\", \"Edit or press Esc to cancel\" and \"Cancel\", and the message goes when the image is ready. The banner stays above the composer when the agent asks a question. \"Cancel\" and Esc send nothing, and the text and the image stay in the composer. The spec assumes that a test of the module proves this. The other choice: a Scenario ability that holds the preparation of an image.",
-    "reason": "The words are those of LP-270, and LP-267 names the held send. t3code does the same (`ComposerHeldSendBanner.tsx`).",
+    "words": "LP-270 gives the banner of a held send, and LP-267 keeps it above the composer while a question shows. The banner shows only for the short time in which Cogwork prepares an attached image, so no Scenario can reach it. When a person sends a message before the image is ready, the message does not go. The banner above the composer shows \"Sending once image is ready\", or \"Sending once {n} images are ready\" for two or more images, and then \"Sending message\" when each image is ready. It also has the text \"Edit or press Esc to cancel\" and the button \"Cancel\". With no act of the person, the message goes when each image is ready. The banner stays above the composer when the agent asks a question. A click on \"Cancel\", the key Esc or an edit of the text stops the send, and the text and the images stay in the composer. The spec assumes that a test of the module proves this. The other choice: a Scenario ability that holds the preparation of an image.",
+    "reason": "The words are those of LP-270, and LP-267 names the held send. The prototype has the three titles (`heldSendLabel` in `layout-prototype-notices-composer-banners.tsx`). t3code does the same (`ComposerHeldSendBanner.tsx`, `ChatComposer.tsx`).",
     "sources": [],
     "proof": "module-test",
     "state": "open",
-    "cites": ["LP-267"]
+    "cites": ["LP-267", "LP-270"]
   }
 ]

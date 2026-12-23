@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "the composer: text, attachments and mentions",
     "features": ["CO-01", "CO-02", "CO-03", "CO-04", "CO-05", "CO-06", "CO-07", "CO-08", "CO-09"],
-    "rows": [],
+    "rows": ["LP-122"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 4101,
@@ -15,6 +15,14 @@
       {
         "row": "MA-539",
         "reason": "Not CO-01: the row lists the checks of the Workflow editor (its instructions field, its `@` menu and its import), and AU-05 lists it and has a line for each check."
+      },
+      {
+        "row": "TS-05",
+        "reason": "Not CO-03: the row hides the control of a capability that a Harness does not have, and no capability row is about a file in a message that starts a turn. The one capability with a file is a steer with a file (HC-3): TC-03 builds it, and its absent form (HI-A5) hides no control."
+      },
+      {
+        "row": "AS-6007",
+        "reason": "Not CO-03: AS-4106 has the lower number and decides the same point, the banner of a held send, and CO-03 lists AS-4106."
       }
     ],
     "toOthers": [
@@ -43,7 +51,6 @@
       { "row": "SP-CH-14", "feature": "SH-05" },
       { "row": "SP-CH-14", "feature": "ST-12" },
       { "row": "SP-CH-1", "feature": "ST-12" },
-      { "row": "SP-CH-2", "feature": "ST-12" },
       { "row": "LP-233", "feature": "CO-11" },
       { "row": "LP-233", "feature": "TL-9" },
       { "row": "LP-232", "feature": "TL-9" },
