@@ -1,0 +1,63 @@
+docs/decisions/areas/chat-harness-setup-accounts-2.json
+  s_c8d82926218d7d::t_8ebf18cbfaa1bc 1-138
+docs/decisions/areas/chat-harness-setup-accounts.json
+  s_c8d82926218d7d::t_ed35e656fb56d5 108-111,214
+docs/decisions/audits/chat-harness-setup-accounts-1-a.json
+  s_c8d82926218d7d::t_b4a0edec4c63a1 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,224-228,234-238,244-248,254-258,264-268,274-278,284-288,294-298,304-308,314-318,324-328,334-338,344-348,354-358,364-368,374-378,384-388,394-398
+docs/decisions/audits/chat-harness-setup-accounts-1-b.json
+  s_c8d82926218d7d::t_9180a005300c25 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-217,223-227,233-237,253-257,263-267,273-277,283-287,293-297,303-307,313-317
+docs/decisions/audits/chat-harness-setup-accounts-1-c-2.json
+  s_c8d82926218d7d::t_cae7e2c0b8800c 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248
+docs/decisions/audits/chat-harness-setup-accounts-1-c.json
+  s_c8d82926218d7d::t_985ca5b04372ce 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258,264-268,274-278,284-288,294-298,304-308,314-318,324-328,334-338,344-348,354-358,364-368,374-378,384-388,394-398
+docs/decisions/rows/1523-features-harness-setup-1.json
+  s_c8d82926218d7d::t_7c38daa310efa1 130-153,203-208,336-341,378-380,398,400-407,431-433,506-520
+docs/decisions/rows/1523-features-harness-setup-3.json
+  s_c8d82926218d7d::t_07c7d95a4e759c 1-175
+docs/decisions/rows/chat-harness-setup-accounts-1.json
+  s_c8d82926218d7d::t_25314b43a3724a 158,169,209,211-212,216,238
+docs/decisions/rows/chat-harness-setup-accounts-10.json
+  s_c8d82926218d7d::t_0f197df257f7fa 33,40,55,66,84,88,95,172,176
+docs/decisions/rows/chat-harness-setup-accounts-11.json
+  s_c8d82926218d7d::t_09cfddb2d5b7d5 1-300
+docs/decisions/rows/chat-harness-setup-accounts-12.json
+  s_c8d82926218d7d::t_5afe1ea22d0659 1-325
+docs/decisions/rows/chat-harness-setup-accounts-13.json
+  s_c8d82926218d7d::t_8c63e3ac8d02f0 1-312
+docs/decisions/rows/chat-harness-setup-accounts-2.json
+  s_c8d82926218d7d::t_ff1a7e0623c6f6 44,77,84,88,95,99,106,110,128,154,172,194,198,282
+docs/decisions/rows/chat-harness-setup-accounts-3.json
+  s_c8d82926218d7d::t_8406ba6a3bb680 35,37-38,171,174-175,212,225,307,314,321,327
+docs/decisions/rows/chat-harness-setup-accounts-4.json
+  s_c8d82926218d7d::t_e00582b1737f4b 186,190,230,373,384
+docs/decisions/rows/chat-harness-setup-accounts-5.json
+  s_c8d82926218d7d::t_85a9c38244a721 194-197,317,394
+docs/decisions/rows/chat-harness-setup-accounts-6.json
+  s_c8d82926218d7d::t_d29ee4378f4aa9 7,51,229,242,244-245,278,311,315,337,366,370,377,381,388,394
+docs/decisions/rows/chat-harness-setup-accounts-7.json
+  s_c8d82926218d7d::t_e278d01c5c5246 121,187,205,209,253
+docs/decisions/rows/chat-harness-setup-accounts-8.json
+  s_c8d82926218d7d::t_f04484de551d31 187,194,205,220,238,293,392
+docs/decisions/rows/chat-harness-setup-accounts-9.json
+  s_c8d82926218d7d::t_746a57c7bfa645 7,11,33,73,213,217,290,294
+docs/decisions/rows/chat-harness-setup-accounts-assumptions-1.json
+  s_c8d82926218d7d::t_a61492d1dc4fd3 18,73-74,84,91,95,101-104
+docs/decisions/rows/chat-harness-setup-accounts-assumptions-2.json
+  s_c8d82926218d7d::t_a8420328cc1f0d 2-45,100-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62ea81cd7436e42bce17971b9b26e0dce298ae25",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
