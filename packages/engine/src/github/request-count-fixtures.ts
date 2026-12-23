@@ -244,8 +244,8 @@ const encodeJson = Schema.encodeUnknownOption(Schema.fromJsonString(Schema.Json)
 const fnvOffset = 2_166_136_261;
 const fnvPrime = 16_777_619;
 
-const etagOf = (sent: Reply) => {
-  const text = Option.getOrThrow(encodeJson(sent));
+const etagOf = ({ body }: Reply) => {
+  const text = Option.getOrThrow(encodeJson(body));
   const hash = Array.from(text).reduce(
     (current, character) => Math.imul(current ^ (character.codePointAt(0) ?? 0), fnvPrime) >>> 0,
     fnvOffset,

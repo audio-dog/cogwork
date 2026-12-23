@@ -91,11 +91,16 @@ const pullStatesFor = (payload: PullStatesPayload) =>
 const submittedMillis = (submittedAt: string | null | undefined) =>
   submittedAt ? commentMillis(submittedAt) : 0;
 
+const pullPageSize = 100;
+
 const openPullsPath = (repo: GitHubRepoRef, headBranch?: string) => {
-  if (!headBranch) return "/pulls?state=open&per_page=100&sort=created&direction=asc";
+  if (!headBranch) return `/pulls?state=open&per_page=${pullPageSize}&sort=created&direction=asc`;
   const head = encodeURIComponent(`${repo.owner}:${headBranch}`);
-  return `/pulls?state=open&head=${head}&per_page=100`;
+  return `/pulls?state=open&head=${head}&per_page=${pullPageSize}`;
 };
+
+const openPullsPageAt = (repo: GitHubRepoRef, page: string | number) =>
+  repoPath(repo, `${openPullsPath(repo)}&page=${page}`);
 
 const MatchingRefsSchema = Schema.Array(Schema.Struct({ ref: Schema.String }));
 
@@ -124,13 +129,21 @@ export const make = (transport: GitHubTransport) => {
     const expectedPath = `/repos/${repo.owner}/${repo.name}/pulls`;
     const canonicalPath = /^\/repositories\/[1-9]\d*\/pulls$/;
     const page = yield* linkedPageNumber(header, expectedPath, canonicalPath, "pull");
-    return page === null ? null : repoPath(repo, `${openPullsPath(repo)}&page=${page}`);
+    return page === null ? null : openPullsPageAt(repo, page);
   });
+
+  // A 304 replays the Link header cached with the page, so a full last page can hide a page added since.
+  const pageAfterFullPage = (repo: GitHubRepoRef, path: string, pulls: ReadonlyArray<unknown>) =>
+    pulls.length < pullPageSize
+      ? null
+      : openPullsPageAt(repo, Number(new URL(path).searchParams.get("page") ?? 1) + 1);
 
   const fetchPullPage = Effect.fn("github.fetchPullPage")(function* (repo: GitHubRepoRef, path: string) {
     const response = yield* fetchJsonResponse(repo, path);
-    const nextUrl = yield* nextPullPageUrl(repo, response.nextLink ?? undefined);
-    return { pulls: yield* Effect.mapError(decodePulls(response.body), toUnavailable), nextUrl };
+    const pulls = yield* Effect.mapError(decodePulls(response.body), toUnavailable);
+    const nextUrl =
+      (yield* nextPullPageUrl(repo, response.nextLink ?? undefined)) ?? pageAfterFullPage(repo, path, pulls);
+    return { pulls, nextUrl };
   });
 
   const collectPullPages: (

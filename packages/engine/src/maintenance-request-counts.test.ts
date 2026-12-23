@@ -56,9 +56,9 @@ const emptyLastPage = 1;
 const draftPull = 7;
 const readyPull = 8;
 
-const githubItem = (number: number): FakeGitHubItem => ({
+const githubItem = (number: number, createdAtMillis = startMillis - number * 1_000): FakeGitHubItem => ({
   number,
-  createdAtMillis: startMillis - number * 1_000,
+  createdAtMillis,
   updatedAtMillis: startMillis - number * 1_000,
   headSha: `head-${number}`,
   labels: [],
@@ -271,7 +271,7 @@ describe("maintenance request counts", () => {
 
           assert.notProperty(cold, "collaborator permission");
           assert.deepStrictEqual(yield* sentDuring(daemon, heartbeat()), {
-            "pull request list page": fullPages,
+            "pull request list page": fullPages + emptyLastPage,
             "closing references page": 1,
             "check runs": 1,
             reviews: 1,
@@ -340,9 +340,9 @@ describe("maintenance request counts", () => {
   );
 
   it.effect.each([
-    { opened: "item", open: ({ issues }: FakeGitHub) => issues.set(501, githubItem(501)) },
-    { opened: "pull request", open: ({ pulls }: FakeGitHub) => pulls.set(501, githubItem(501)) },
-  ])("keeps the worktree of an $opened that opened after the shared read", ({ open }) =>
+    { opened: "item", open: ({ issues }: FakeGitHub) => issues.set(501, githubItem(501, startMillis)) },
+    { opened: "pull request", open: ({ pulls }: FakeGitHub) => pulls.set(501, githubItem(501, startMillis)) },
+  ])("keeps the worktree of the $opened that opened after the shared read", ({ open }) =>
     withDaemon(maintainedWorkspace, ["501-work", "9000-gone"], (daemon) =>
       Effect.gen(function* () {
         yield* readSharedLists();
