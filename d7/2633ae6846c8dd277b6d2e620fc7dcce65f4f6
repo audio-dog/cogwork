@@ -1,0 +1,19 @@
+docs/decisions/areas/chat-deletion-packages.json
+  s_c8d82926218d7d::t_0b0104936aedd6 73-90,273,279,323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d72633ae6846c8dd277b6d2e620fc7dcce65f4f6",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
