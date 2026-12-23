@@ -84,7 +84,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-08",
-    "cites": ["SET-13", "TO-11"]
+    "cites": ["SET-13", "TO-11", "AS-3250"]
   },
   {
     "id": "ST-08.2",
@@ -174,7 +174,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-08",
-    "cites": ["SP-Q106", "TO-40"]
+    "cites": ["SP-Q106", "TO-40", "AS-3250"]
   },
   {
     "id": "ST-08.10",
