@@ -118,7 +118,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["SP-AP-55", "SP-AP-195", "SP-AP-236"]
+    "cites": ["SP-AP-55", "SP-AP-195", "SP-AP-236", "SP-FR-112"]
   },
   {
     "id": "TH-40.76",

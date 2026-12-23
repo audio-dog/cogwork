@@ -335,7 +335,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-47",
-    "cites": ["LP-39"]
+    "cites": ["LP-39", "SP-GE-18", "AS-418"]
   },
   {
     "id": "TH-47.35",

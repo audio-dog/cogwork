@@ -193,7 +193,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The layout is the default layout, and a chat thread works on the branch \"fix/reconnect\". The card of the thread in the sidebar shows \"fix/reconnect\" on its third line, with the Harness icon at the right.",
+    "words": "The layout is the default layout, and an idle chat thread of the open list has the branch \"fix/reconnect\". The card of the thread shows \"fix/reconnect\" on its third line, with the Harness icon at the right.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",

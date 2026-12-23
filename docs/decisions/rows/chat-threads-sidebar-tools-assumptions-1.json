@@ -187,5 +187,16 @@
     "proof": "module-test",
     "state": "open",
     "cites": ["SP-TH-97"]
+  },
+  {
+    "id": "AS-418",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-39 gives the Worktree view a heading for each Project, and no row gives the order of the headings. The headings have the order of the Projects in the Projects menu of the sidebar: the pinned Projects are first (SP-PR-200), and the others follow \"Project order\" (SP-GE-18). The heading \"No project\" is last. The other choice: the headings follow the newest message of each Project, with each value of \"Project order\".",
+    "reason": "The Project view of t3code gives its Project folders the order of the Projects menu (`useSidebarProjectGroups.ts`), so the two views and the menu then have one order. LP-38 puts \"No project\" last in the Project view.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
   }
 ]

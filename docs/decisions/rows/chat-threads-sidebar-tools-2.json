@@ -321,11 +321,12 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The person searched for \"login\" in the sidebar and opened a result, and the search field is empty again. The person clicks the button \"Recent searches\" of the search field. The menu has the item \"login\".",
+    "words": "The person searched for \"login\" in the sidebar and clicked \"Clear thread search\". The person clicks the button \"Recent searches\" of the search field. The menu has the item \"login\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14",
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/search-remote.md#L9",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L90"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L90",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1622"
     ],
     "proof": "scenario",
     "feature": "TH-38",

@@ -1,0 +1,359 @@
+[
+  {
+    "id": "TH-38.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar has the text \"login\", and the open list has a thread that does not match. The person clicks the button \"Clear thread search\" of the field. The field is empty, and the open list shows that thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L119",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1622"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar has the text \"login\". The person clicks the button \"Clear thread search\" of the field. The keyboard focus is in the field.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L122"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar is empty. The person types \"login\". The field shows the button \"Clear thread search\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L113"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar has the text \"login\". The person deletes the text. The field has no button \"Clear thread search\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L113"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar has the text \"login\" and the keyboard focus, and the open list has a thread that does not match. The person presses Escape. The field is empty, and the open list shows that thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1643"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person types \"parser\" in the search field of the sidebar, and the sidebar shows the results A and B, in this order. The result A is highlighted.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1518"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search of the sidebar has only the results A and B, in this order, and A is highlighted. The person presses Arrow Down in the search field. The result B is highlighted.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1650"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search of the sidebar has only the results A and B, in this order, and B is highlighted. The person presses Arrow Down in the search field. The result A is highlighted.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1530"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search of the sidebar has only the results A and B, in this order, and A is highlighted. The person presses Arrow Up in the search field. The result B is highlighted.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1655"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search of the sidebar has the results A and B, in this order, and B is highlighted. The person presses Enter in the search field. The chat column shows the thread B.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1660"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search of the sidebar has the results A and B, in this order, and A is highlighted. The person moves the pointer to the result B. The result B is highlighted.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L2384"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No thread has the text \"zzzz\" in its title or in its messages. The person types \"zzzz\" in the search field of the sidebar. The sidebar shows \"No threads found\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L3621"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message of the person in a thread has the word \"tokenizer\", and the title of the thread does not. The person types \"tokenizer\" in the search field of the sidebar. The result has a second line with \"You:\" and the text of the message near the word, and \"tokenizer\" is bold in it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadSearchMatch.tsx#L49",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L2457"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply of the agent in a thread has the word \"tokenizer\", and the title of the thread and the messages of the person do not. The person types \"tokenizer\" in the search field of the sidebar. The result has a second line with \"Agent:\" and the text of the reply near the word, and \"tokenizer\" is bold in it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadSearchMatch.tsx#L49",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L2457"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message of a thread has the word \"tokenizer\", and its title does not. The person types \"tokenizer\" in the search field of the sidebar and clicks the result. The chat column shows the thread with the bar \"Find in thread\" open and \"tokenizer\" in its field.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1637"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "TH-38.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The title of a thread has the word \"login\". The person types \"login\" in the search field of the sidebar and clicks the result. The chat column shows the thread, and the bar \"Find in thread\" does not show.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1637"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "TH-38.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" is closed and has the thread \"Repair the login test\". The person types \"login\" in the search field of the sidebar. The sidebar shows the result \"Repair the login test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L636"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Snoozed\" is closed and has the thread \"Repair the login test\". The person types \"login\" in the search field of the sidebar. The sidebar shows the result \"Repair the login test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L636"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Working\" is closed and has the thread \"Repair the login test\". The person types \"login\" in the search field of the sidebar. The sidebar shows the result \"Repair the login test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L636"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last turn of the thread \"Repair the login test\" of the Project \"cogwork\" ended 2 hours ago. The person types \"login\" in the search field of the sidebar. The result shows the mark of \"cogwork\", \"Repair the login test\" and \"2h\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L2413",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L2453"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12. The person types \"#12\" in the search field of the sidebar. The result shows \"#12\" after the title of the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L2445"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Repair the login test\" has the linked pull request #12. The person types \"login\" in the search field of the sidebar. The result does not show \"#12\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L2445"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search of the sidebar has the result \"Repair the login test\". The person right-clicks the result. The menu of the thread opens, and its item \"Rename thread\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L3367",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L3112",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts#L312"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar has the text \"login\" and one result. The person clicks the result. The field still has the text \"login\", and the sidebar still shows the result.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1628"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar has the text \"login\" and one result, and the person clicks the result. The person clicks the button \"Recent searches\" of the field. The menu has the item \"login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1628"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar has the text \"login\", and the person presses Escape in the field. The person clicks the button \"Recent searches\" of the field. The menu has the item \"login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1643"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar has the text \"zzzz\", and the sidebar shows \"No threads found\". The person presses Enter in the field and clicks the button \"Recent searches\". The menu has the item \"zzzz\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1641"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  }
+]

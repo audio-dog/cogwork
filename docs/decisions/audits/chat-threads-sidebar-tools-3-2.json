@@ -11,25 +11,41 @@
         "words": "SP-AP-172: the sidebar draws each row from the layout, and the chip forms are a part of the layout (\"Wrap to two lines\", SP-AP-113; \"Icon only\", SP-AP-115). Lines check the forms only in the preview of the dialog (TH-40.61, TH-40.63). Sidebar cards are checked for lanes (TH-40.15, TH-40.16) and row height (TH-40.27). A build that ignores the forms in the sidebar passes each line. Add: after Settings closes, a card shows a long title on two lines; a card shows a branch icon with no branch name.",
         "source": "SP-AP-172",
         "verdict": "in-part",
-        "rows": ["TH-40.61", "TH-40.63", "TH-40.15", "TH-40.16"]
+        "rows": ["TH-40.61", "TH-40.63", "TH-40.15", "TH-40.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.107", "TH-40.108"]
+        }
       },
       {
         "words": "SP-FR-110: the reset button of the machine shows when the key is in the file, \"also when the value is not valid\". No line checks that the row \"Sidebar thread rows\" shows its reset button with a bad layout in settings.jsonc. The effective layout is then the default (TH-40.95), so a build with the rule \"differs from the default\" hides the button, and the person cannot clear the bad value in the app. TH-40.90 to TH-40.95 check only the warning and the default.",
         "source": "SP-FR-110",
         "verdict": "in-part",
-        "rows": ["TH-40.90", "TH-40.95"]
+        "rows": ["TH-40.90", "TH-40.95"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.109", "TH-40.110"]
+        }
       },
       {
         "words": "SP-FR-112 with SP-AP-182 and SP-FR-116: a read-only row has no reset button. When settings.jsonc does not parse, no line says that the row \"Sidebar thread rows\" hides its reset button (TH-40.88 and TH-40.89 check only \"Customize\"). The row has its own button (SP-AP-55). TH-46.101 has this line for \"Snooze options\". SP-FR-112 is not in the bears of TH-40: add it.",
         "source": "SP-FR-112",
         "verdict": "not-covered",
-        "rows": ["TH-40.88", "TH-40.89"]
+        "rows": ["TH-40.88", "TH-40.89"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.111", "TH-40.75"]
+        }
       },
       {
         "words": "TH-40.8 starts with \"a chat thread works on the branch\" and reads the card \"in the sidebar\". A thread that works is in the shelf \"Working\", which is closed by default (LP-33, LP-34), so a Scenario does not see the card. Say \"In the open shelf \\\"Working\\\"\", as TH-40.13 and TH-40.67 do, or start with an idle thread.",
         "source": "LP-34",
         "verdict": "wrong",
-        "rows": ["TH-40.8"]
+        "rows": ["TH-40.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.8"]
+        }
       }
     ]
   },
@@ -45,7 +61,11 @@
         "words": "TH-42.26 has no start: it does not say which thread the chat column shows, or of what kind (side chat, fork). It begins with its result, \"The first line of the timeline is \\\"Context from\\\" and the link \\\"Plan the parser\\\"\". A Scenario cannot make the state. The accessible name \"Open parent thread\" and the click to the parent (LP-207) are only in this line. State the start, for example: the main view shows a side chat of the thread \"Plan the parser\".",
         "source": "LP-207",
         "verdict": "wrong",
-        "rows": ["TH-42.26"]
+        "rows": ["TH-42.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-42.26"]
+        }
       }
     ]
   },
@@ -61,49 +81,81 @@
         "words": "SP-TH-40: each option line is a group with the accessible name \"Snooze option {N}\" (N from 1). No line states it. An accessible name is not in a picture, and the row has the aspect layout.",
         "source": "SP-TH-40",
         "verdict": "not-covered",
-        "rows": []
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.103"]
+        }
       },
       {
         "words": "SP-FR-110: the reset button shows when the key is in the file, \"also when the value is not valid\". No line checks that \"Snooze options\" shows its reset button with a bad list in settings.jsonc, or that a click removes the key. The list then shows the five defaults (TH-46.69), so a build with the rule \"differs from the default\" (t3code and the prototype) hides the button and passes TH-46.59 to TH-46.62 only where the list is valid.",
         "source": "SP-FR-110",
         "verdict": "in-part",
-        "rows": ["TH-46.67", "TH-46.69", "AS-406"]
+        "rows": ["TH-46.67", "TH-46.69", "AS-406"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.104", "TH-46.105"]
+        }
       },
       {
         "words": "SP-TH-49: an option is a duplicate when it has \"the same duration, or the same day and time\" as a higher one. TH-46.38 uses only a duration. No line has two lines with the same day and time, which shows \"Duplicate of an option above\" and not \"Same time as an option above\" (SP-TH-50).",
         "source": "SP-TH-49",
         "verdict": "in-part",
-        "rows": ["TH-46.38", "TH-46.39"]
+        "rows": ["TH-46.38", "TH-46.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.106"]
+        }
       },
       {
         "words": "SP-TH-47: \"This morning\" is before 12:00 and \"This afternoon\" is before 17:00. The lines use 11:00, 16:00 and 18:00 (TH-46.30 to TH-46.32), so a build with a limit of 11:30 or 17:30 passes. Use the limits 12:00 and 17:00.",
         "source": "SP-TH-47",
         "verdict": "in-part",
-        "rows": ["TH-46.30", "TH-46.31", "TH-46.32"]
+        "rows": ["TH-46.30", "TH-46.31", "TH-46.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.30", "TH-46.31", "TH-46.32", "TH-46.107"]
+        }
       },
       {
         "words": "SP-TH-55: at 8 options the button \"Add option\" \"is marked disabled (aria-disabled) and a click does nothing\". TH-46.50 checks only the click. No line says that the button is marked disabled.",
         "source": "SP-TH-55",
         "verdict": "in-part",
-        "rows": ["TH-46.49", "TH-46.50"]
+        "rows": ["TH-46.49", "TH-46.50"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.108"]
+        }
       },
       {
         "words": "SP-TH-95: the schema limits a duration \"from 1 minute to 30 days\". TH-46.70 checks 31 days. No line has a duration below 1 minute (0) in settings.jsonc.",
         "source": "SP-TH-95",
         "verdict": "in-part",
-        "rows": ["TH-46.70"]
+        "rows": ["TH-46.70"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.109"]
+        }
       },
       {
         "words": "SP-TH-96: the preview \"Menu now\" also follows the clock while the page is open. TH-46.37 checks only the preview of one option line. No line moves the clock and reads \"Menu now\".",
         "source": "SP-TH-96",
         "verdict": "not-covered",
-        "rows": ["TH-46.37", "TH-46.42"]
+        "rows": ["TH-46.37", "TH-46.42"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.110"]
+        }
       },
       {
         "words": "TH-46.74 says that the row \"Snooze options\" has the focus after the jump. No cited row (SP-TH-135, SP-FR-223, AS-412) has the focus. SP-FR-60 has it: add SP-FR-60 to the cites and to the bears of TH-46.",
         "source": "SP-FR-60",
         "verdict": "wrong",
-        "rows": ["TH-46.74"]
+        "rows": ["TH-46.74"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.74"]
+        }
       }
     ]
   },
@@ -119,7 +171,11 @@
         "words": "TH-47.34 says that the Project headings of the Worktree view have the order of the Projects menu. No row gives an order of the headings: LP-39 gives only \"for each Project a heading\", and SP-GE-18 gives \"Project order\" to the Project picker and the command palette only (AS-416 does the same for \"Manual\"). The line takes the order from the mock list of the prototype (layout-prototype-sidebar-views.ts, projectNames). Write an assumption for the order of the headings and cite it.",
         "source": "LP-39",
         "verdict": "wrong",
-        "rows": ["TH-47.34"]
+        "rows": ["TH-47.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-47.34", "TH-47.38", "AS-418"]
+        }
       }
     ]
   }
