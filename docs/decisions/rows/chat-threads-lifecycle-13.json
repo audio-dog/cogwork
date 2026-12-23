@@ -1,0 +1,200 @@
+[
+  {
+    "id": "TH-12.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Text generation model\" has a model of Claude. A person clicks the effort button of the row, and the menu has \"Low\", \"Medium\", \"High\" and \"Max\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-121", "SP-TH-119", "SP-MP-27"]
+  },
+  {
+    "id": "TH-12.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Text generation model\" has a model of Codex. A person clicks the effort button of the row, and the menu has \"Low\", \"Medium\", \"High\" and \"Extra High\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-121", "SP-TH-119", "SP-MP-27"]
+  },
+  {
+    "id": "TH-12.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No setting of the page Threads was changed. A person clicks the effort button of \"Text generation model\". The item \"Low\" is checked, and the badge \"Default\" is after \"Medium\" and after no other item.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-MP-27", "SP-MP-28", "SP-TH-69", "SP-TH-121"]
+  },
+  {
+    "id": "TH-12.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has the effort \"extreme\" for the text generation model. A person opens the page Threads, and the row \"Text generation model\" shows \"settings.jsonc \"extreme\" is not valid. Expected \"low\", \"medium\", \"high\", \"max\". The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-130", "AS-227", "SP-FR-132", "SP-FR-146"]
+  },
+  {
+    "id": "TH-12.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has the effort \"extreme\" for the text generation model. A person opens the page Threads, and the effort button of \"Text generation model\" shows \"Low\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-130", "SP-FR-132", "SP-TH-121"]
+  },
+  {
+    "id": "TH-12.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads and moves the keyboard focus to \"Advanced\" with the Tab key. The line \"Advanced\" shows a focus ring.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-70", "SP-FR-120"]
+  },
+  {
+    "id": "TH-12.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" is closed and has the keyboard focus. A person presses Enter, and the rows \"Thread title instructions\" and \"Response streaming\" show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-70", "SP-FR-120"]
+  },
+  {
+    "id": "TH-12.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" is closed and has the keyboard focus. A person presses Space, and the rows \"Thread title instructions\" and \"Response streaming\" show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-70", "SP-FR-120"]
+  },
+  {
+    "id": "TH-12.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" is open and has the keyboard focus. A person presses Enter, and the rows \"Thread title instructions\" and \"Response streaming\" do not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-70", "SP-FR-120"]
+  },
+  {
+    "id": "TH-13.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Working\" is open, and the agents of two threads that are not pinned work. The turn of the first thread ends with no background work. The card of the first thread is in the open list, and the shelf has only the card of the second thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-13",
+    "cites": ["LP-106", "SP-GE-19"]
+  },
+  {
+    "id": "TH-14.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the View button in the header of the thread list. The tooltip \"View\" shows below the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-14",
+    "cites": ["LP-15"]
+  },
+  {
+    "id": "TH-15.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person settled a thread. The agent of a different thread calls the Tool `thread-send` with a message for the settled thread, and the thread is not in the shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["SP-TH-88"]
+  },
+  {
+    "id": "TH-17.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Projects have archived threads, and one of them is selected in the Project picker of the page Archive. The agent of a thread with Full access calls the Tool `projects` to remove the selected Project. The picker shows \"All projects\", and the page has only the section of the other Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-17",
+    "cites": ["SP-AR-54", "SP-FR-75", "SP-AR-2"]
+  },
+  {
+    "id": "TH-18.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Archive has a row for the thread \"Old plan\". A person clicks the button with the accessible name \"Delete Old plan\", and the delete dialog of the thread shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-18",
+    "cites": ["SP-AR-9"]
+  },
+  {
+    "id": "TH-19.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread watches an open pull request, and \"Keep threads with a PR\" is off. The clock moves 8 days forward with no change of the pull request, and the card of the thread is in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["AS-226", "GC-73"]
+  },
+  {
+    "id": "TH-19.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread ended, and a Subagent works in its background. The clock moves 8 days forward, and the thread is in the shelf \"Working\" and not in the shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["MA-1004", "WR-47"]
+  },
+  {
+    "id": "TH-19.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread with a link to an open pull request ended, and a Subagent works in its background. The pull request merges on GitHub, and the thread is in the shelf \"Working\" and not in the shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["MA-1004", "WR-47"]
+  },
+  {
+    "id": "TH-19.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page Threads, and a person turned \"Auto-settle inactive threads\" off. A person moves the pointer to the button \"Reset Auto-settle inactive threads to default\" of the row, and the tooltip is \"Reset to inherited value\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["SP-TH-2"]
+  }
+]

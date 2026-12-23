@@ -257,11 +257,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Advanced\" is closed. A person searches \"Thread title instructions\" in Settings and clicks the result, and \"Advanced\" is open with the row in view.",
+    "words": "\"Advanced\" is closed. A person searches \"Thread title instructions\" in Settings and clicks the result, and \"Advanced\" is open with the row in view and the focus on the row.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-6", "SP-TH-71"]
+    "cites": ["SP-TH-6", "SP-TH-71", "SP-FR-62"]
   },
   {
     "id": "TH-12.62",

@@ -114,7 +114,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The number of days is 30. A person clicks the reset button of \"Auto-settle inactive threads\", which has the tooltip \"Reset to default\", and the switch is on and the field of the days has 7.",
+    "words": "The number of days is 30. A person clicks the button \"Reset Auto-settle inactive threads to default\" of the row, which has the tooltip \"Reset to default\", and the switch is on and the field of the days has 7.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-19",

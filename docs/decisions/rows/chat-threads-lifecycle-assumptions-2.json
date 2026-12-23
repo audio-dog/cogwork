@@ -1,0 +1,35 @@
+[
+  {
+    "id": "AS-227",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-132 shows the problem of a bad value at the row of the setting, and SP-FR-146 shows it only at a definition row. The setting \"Text generation model effort\" has no row of its own (SP-TH-121). The spec assumes that the row \"Text generation model\" also shows the problem text of the effort. The other choice: only the banner at the top of the page shows it.",
+    "reason": "The row shows the model and the effort in one control, and AS-213 gives its reset button to the two keys. SP-TH-124 puts each problem text at the model row.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-225",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "CM-40 and CM-21 list the values that the thread record stores, and the time of an un-settle is not in the list. t3code stores this time and sorts the active cards with it. No row gives the place of the card of an un-settled thread. The spec assumes that the value \"settled\" of the record also holds the time of the last un-settle, and that the card of an un-settled thread is the first active card when no person moved a card. The other choice: Cogwork stores no such time, and the card goes to the place that the start of the thread gives.",
+    "reason": "t3code does this (CD-07), and the person sees the card that the un-settle brings back.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-226",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-61 settles a thread after a number of days with no activity, and GC-73 stops the watch of a pull request at a settle. No row says if the automatic settlement settles a thread that has a watch. The spec assumes that it does not, also when \"Keep threads with a PR\" is off. When the watch stops, the rules of the automatic settlement apply to the thread. The other choice: the thread settles after the days with no activity, and the watch stops.",
+    "reason": "t3code does this: a settle ends the watch, and the later comments of a reviewer do not wake the agent.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

@@ -66,10 +66,12 @@
     "kind": "acceptance-line",
     "system": "chat",
     "words": "\"Unpin confirmation\" is on, and a pinned thread is open. A person presses Cmd+Shift+P (Ctrl+Shift+P on Windows and Linux), and a confirmation dialog shows and the card still has its pin icon.",
-    "sources": [],
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useThreadLifecycle.tsx#L734"
+    ],
     "proof": "scenario",
     "feature": "TH-10",
-    "cites": ["SP-GE-35", "SP-GE-21", "SP-KB-224"]
+    "cites": ["SP-GE-35", "SP-GE-21", "SP-KB-224", "KB-29"]
   },
   {
     "id": "TH-11.21",
@@ -203,7 +205,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-69"]
+    "cites": ["SP-TH-69", "SP-MP-6", "SP-MP-25"]
   },
   {
     "id": "TH-12.48",
@@ -228,7 +230,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-15",
-    "cites": ["LP-71"]
+    "cites": ["LP-71", "AS-225"]
   },
   {
     "id": "TH-19.60",
