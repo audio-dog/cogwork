@@ -50,7 +50,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A chain Trigger has the match \"verdict is rejected\", which the result of \"Review\" cannot have. A person opens the Workflow. The red banner at the top starts with \"This Workflow does not run:\" and names the field \"verdict\" and the value \"rejected\".",
+    "words": "A chain Trigger has the match \"verdict is rejected\", which the result of \"Review\" cannot have. A person opens the Workflow. The red banner at the top shows `This Workflow does not run: The field \"verdict\" of \"Review\" cannot have the value \"rejected\"`.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
     ],
@@ -63,7 +63,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The red banner names a match of a chain Trigger that is out of view. A person clicks \"Show\" in the banner. The editor scrolls to the chip of that match.",
+    "words": "The red banner names a match of a chain Trigger that is out of view. A person clicks \"Show\" in the banner. The editor scrolls to the chip of that match, and the chip is marked.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
@@ -74,30 +74,36 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A chain Trigger has a match on the field \"score\", and the result of \"Review\" has no such field. A person opens the Workflow. The chip of the match is red, and the red banner shows at the top.",
-    "sources": [],
+    "words": "A chain Trigger has a match on the field \"score\", and the result of \"Review\" has no such field. A person opens the Workflow. The chip of the match is red, and the red banner shows `This Workflow does not run: The result of \"Review\" has no field \"score\" that a match can read`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WE-27", "WE-42", "WM-22"]
+    "cites": ["WE-27", "WE-42", "WM-22", "WE-19"]
   },
   {
     "id": "AU-07a.41",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A chain Trigger names the Workflow \"Review\". A person deletes \"Review\" and opens the Workflow of the chain. The red banner starts with \"This Workflow does not run:\", and the name \"Review\" in the sentence has a mark.",
-    "sources": [],
+    "words": "A chain Trigger names the Workflow \"Review\". A person deletes \"Review\" and opens the Workflow of the chain. The red banner shows `This Workflow does not run: No Workflow has the name \"Review\"`, and the name \"Review\" in the sentence has a mark.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WE-27", "WE-25", "WM-22"]
+    "cites": ["WE-27", "WE-25", "WM-22", "WE-19"]
   },
   {
     "id": "AU-07a.42",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The text of a Workflow has the chain Trigger \"A Run of Morning summary ended\", and \"Morning summary\" sends a message. A person opens the Workflow. The red banner starts with \"This Workflow does not run:\".",
-    "sources": [],
+    "words": "The text of a Workflow has the chain Trigger \"A Run of Morning summary ended\", and \"Morning summary\" sends a message. A person opens the Workflow. The red banner shows `This Workflow does not run: \"Morning summary\" sends a message, and it starts no Run`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
     "proof": "scenario",
     "feature": "AU-07a",
     "cites": ["WE-27", "WE-19"]
@@ -122,7 +128,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["MA-518"]
+    "cites": ["MA-518", "WM-04"]
   },
   {
     "id": "AU-07a.45",
@@ -140,7 +146,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The menu of the Trigger entries is open at the caret in the view \"Text\". A person types a part of the name of one entry. The menu shows the entries that have the text, and an entry whose name starts with the text is first.",
+    "words": "The Workflow \"Follow-up\" has the Trigger \"A person wrote a review comment\", and the Workflows \"Code review\" and \"Review\" exist. In the view \"Text\", a person types \"workflow: rev\" below the `when` of a chain Trigger. The menu has \"Review\", then \"Code review\", then \"Follow-up\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
@@ -188,26 +194,26 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow with the Trigger \"Each hour\" is on from 10:00. The time becomes 11:00. The thread list shows the thread of a new Run.",
+    "words": "A Workflow with the Trigger \"Each hour\" and the Projects chip \"cogwork\" is on from 10:00. The time becomes 11:00. The thread list shows the thread of a new Run in the Project \"cogwork\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L25"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-32", "MA-537"]
+    "cites": ["WM-32", "MA-537", "AS-2904"]
   },
   {
     "id": "AU-07a.51",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow with the Trigger \"Each weekday at 09:00\" is on. The time becomes Friday 18 December 09:00, the Run ends, and the time becomes Saturday 19 December 09:00. The thread list has one thread of this Workflow.",
+    "words": "Two Projects exist, and a Workflow with the Trigger \"Each weekday at 09:00\" and the Projects chip \"Each Project\" is on. The time becomes Friday 18 December 09:00, the Run ends, and the time becomes Saturday 19 December 09:00. The thread list has one thread of this Workflow, and the thread has no Project.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L25"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-32", "MA-537"]
+    "cites": ["WM-32", "MA-537", "AS-2904"]
   },
   {
     "id": "AU-07a.52",
@@ -238,52 +244,52 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow with the Trigger \"The checks of a pull request failed\" is on. A check of an open pull request fails. The thread list shows the thread of a new Run for the pull request.",
+    "words": "A Workflow with the Trigger \"The checks of a pull request failed\" is on. A check fails on the open pull request of a person with write access. The thread list shows the thread of a new Run for the pull request.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-32"]
+    "cites": ["WM-32", "AS-2918"]
   },
   {
     "id": "AU-07a.55",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow with the Trigger \"A pull request conflicts with the base\" is on. An open pull request gets a conflict with its base. The thread list shows the thread of a new Run for the pull request.",
+    "words": "A Workflow with the Trigger \"A pull request conflicts with the base\" is on. The open pull request of a person with write access gets a conflict with its base. The thread list shows the thread of a new Run for the pull request.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-32"]
+    "cites": ["WM-32", "AS-2918"]
   },
   {
     "id": "AU-07a.56",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow with the Trigger \"A pull request is behind a merged pull request\" is on. The pull request below an open pull request of a stack merges. The thread list shows the thread of a new Run for the open pull request.",
+    "words": "A Workflow with the Trigger \"A pull request is behind a merged pull request\" is on. A person with write access has two open pull requests in a stack, and the lower one merges. The thread list shows the thread of a new Run for the other one.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-32"]
+    "cites": ["WM-32", "AS-2918"]
   },
   {
     "id": "AU-07a.57",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow with the Trigger \"A new commit on a pull request\" is on. An open pull request gets a new commit. The thread list shows the thread of a new Run for the pull request.",
+    "words": "A Workflow with the Trigger \"A new commit on a pull request\" is on. The open pull request of a person with write access gets a new commit. The thread list shows the thread of a new Run for the pull request.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-32", "NW-32"]
+    "cites": ["WM-32", "NW-32", "AS-2918"]
   },
   {
     "id": "AU-07a.58",
@@ -303,13 +309,13 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow with the Trigger \"cursor[bot] reported a finding\" is on. The bot \"cursor[bot]\" and then the bot \"other[bot]\" each report a finding on a different pull request. A Run starts only for the finding of \"cursor[bot]\".",
+    "words": "A Workflow with the Trigger \"cursor[bot] reported a finding\" is on. The bot \"cursor[bot]\" and then the bot \"other[bot]\" each report a finding on a different pull request of a person with write access. A Run starts only for the finding of \"cursor[bot]\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-32", "MA-537"]
+    "cites": ["WM-32", "MA-537", "AS-2918"]
   },
   {
     "id": "AU-07a.60",

@@ -189,9 +189,10 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person opens the folded work of a turn in which the agent listed the Workflows and read \"Morning summary\". The timeline shows one quiet line for the list and one quiet line for the read.",
+    "words": "A person opens the folded work of a turn in which the agent listed the Workflows, of which there are two, and read \"Morning summary\". The timeline shows the quiet lines \"Listed 2 Workflows\" and \"Read Morning summary\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L22"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L22",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-quiet.tsx"
     ],
     "proof": "scenario",
     "feature": "AU-04",
@@ -279,11 +280,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Workflow with the name \"Morning summary\" exists. The agent calls the Tool `workflows` to create a Workflow with the same name. The list of Workflows has one row \"Morning summary\", and the editor shows the text of the agent.",
+    "words": "The Workflow \"Morning summary\" has the revision 1, and it is on. The agent calls the Tool `workflows` to create a Workflow with the same name. The list of Workflows has one row \"Morning summary\", and the editor shows the text of the agent, \"Revision 2\" and \"On\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-04",
-    "cites": ["WE-Q12"]
+    "cites": ["WE-Q12", "AS-2916"]
   },
   {
     "id": "AU-04.26",
@@ -329,7 +330,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WE-30", "WM-30"]
+    "cites": ["WE-30", "WM-30", "MA-519"]
   },
   {
     "id": "AU-07a.2",

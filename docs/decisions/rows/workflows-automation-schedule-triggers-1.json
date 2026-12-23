@@ -56,7 +56,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-01",
-    "cites": ["AS-2910"]
+    "cites": ["AS-2910", "WE-14"]
   },
   {
     "id": "AU-01.6",
@@ -278,7 +278,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A message of \"Morning summary\" started no turn when the app stopped. The app starts again on the same Data folder. The message starts a turn, and no person clicks a control.",
+    "words": "A message of \"Morning summary\" waits in the queue of the thread, and the queue is not held. The app stops before the message starts a turn. The app starts again on the same Data folder. The message starts a turn, and no person clicks a control.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-01",
@@ -311,7 +311,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A person archives the thread and opens the Workflow. The top of the editor view shows the red banner \"This Workflow does not run: That thread is archived. Unarchive it or pick another destination.\"",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A person archives the thread and opens the Workflow. The top of the editor view shows the red banner \"This Workflow does not run: That thread is archived. Unarchive it or pick another destination.\" with \"Show\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/scheduledTasks/ScheduledTaskService.ts#L1671-L1679"
     ],
@@ -324,7 +324,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A person deletes the thread and opens the Workflow. The top of the editor view shows the red banner \"This Workflow does not run: That thread no longer exists.\"",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A person deletes the thread and opens the Workflow. The top of the editor view shows the red banner \"This Workflow does not run: That thread no longer exists.\" with \"Show\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/scheduledTasks/ScheduledTaskService.ts#L1671-L1679"
     ],
@@ -341,7 +341,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-01",
-    "cites": ["WM-60", "WM-22"]
+    "cites": ["WM-60", "WM-22", "AS-2915"]
   },
   {
     "id": "AU-01.31",
@@ -352,6 +352,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-01",
-    "cites": ["WM-60", "WE-6", "WM-22"]
+    "cites": ["WM-60", "WE-6", "WM-22", "AS-2915"]
   }
 ]

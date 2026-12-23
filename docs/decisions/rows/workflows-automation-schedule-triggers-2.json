@@ -67,9 +67,10 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Morning summary\" is open. A person opens the menu \"…\" and clicks \"Delete\". When the Workflow is deleted, the list of Workflows has no row \"Morning summary\", and the thread gets no message at 09:00.",
+    "words": "The Workflow \"Morning summary\" is open. A person opens the menu \"…\" and clicks \"Delete\". No dialog shows, and the list of Workflows has no row \"Morning summary\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-header.tsx"
     ],
     "proof": "scenario",
     "feature": "AU-01",
