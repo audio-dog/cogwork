@@ -1,0 +1,23 @@
+measure-1752.sh
+  s_c8d82926218d7d::t_f0f0d18b7d4902 1-13
+package.json
+  s_c8d82926218d7d::t_402faaecf8870c 18
+packages/scenarios/src/cogwork.mjs
+  s_c8d82926218d7d::t_d94fb845cf6107 1-2,116-127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c281c039e6895a00d73e88cdf3ba45ceb4d64279",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
