@@ -1,0 +1,79 @@
+[
+  {
+    "id": "AS-6801",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-05, MA-401 and SS-33 count the turns from the turn rows of Cogwork. SP-HA-88 and SP-HA-89 say that \"Usage access\" reads the session history of the Harness, as t3code does for its Usage page. The spec assumes that the views \"Cost\" and \"Tokens\" of the page Usage count only the turn rows. A session that a person ran in the CLI, outside Cogwork, is not in the totals. The views need no \"Usage access\", because Cogwork reads no file of a Harness for them. The words of SP-HA-88 and SP-HA-89 stay as the prototype has them. The other choice: Cogwork also reads the session history of each Harness with \"Usage access\" on, counts the sessions outside Cogwork, and does not count a turn of Cogwork two times.",
+    "reason": "Five rows of the storage and of the Harness adapters (HA-05, MA-401, SS-33, MA-438, MA-726) say that the page counts turn rows, and no row says how to join them with the history of a Harness. With this choice the text \"Reads its session history\" is not correct, so the maintainer can also give new words.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6802",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SS-30 and SS-31 give a turn row the model and the tokens, and MA-207 says that `harness.usage` also has the cost. US-01 needs the cache hit rate, the cost by type and the cost by speed. The spec assumes that a turn row keeps the count of the input tokens with no cache, the cached input tokens, the tokens written to the cache and the output tokens, the speed of the turn, the Harness account, the model id of the provider, and the Session. It also keeps the cost when the Harness gives one. Cogwork calculates the cost at the time of the read, from the custom price, then the price list, then the cost of the Harness, so a new price also applies to old turns. A \"session\" of the page Usage is one Session of a Harness. The other choice: the turn row keeps one total of tokens and one cost, and a new price does not change old turns.",
+    "reason": "The parts of the t3code page need these values, and a turn row is the only record after a delete (SS-33). US-03 says that a price applies to past usage.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-6803",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-Q408, SP-HA-75, SP-HA-91 and SP-HA-250 say that the usage state is \"Not known\" with \"Usage access\" off, and that off stops the read. The reason of SP-HA-302 says that the limits of HA-16 do not need this switch. The spec assumes that \"Usage access\" is the permission for each limit read of the account. With the switch off, or with no answer, Cogwork makes no limit read: the row \"Usage\" shows \"Not known\", and the limit views show the words of t3code for an account with no access. The check of the sign-in (HA-13) still runs. A usage limit that stops a turn still counts, because it comes from the turn: the banner shows its reset time, and the fallback model (HA-22, HA-23) applies until then. Before the first stop, the fallback model does not know that an account with no \"Usage access\" is at its limit. The other choice: Cogwork always reads the limits, and the switch does nothing for them.",
+    "reason": "The words of four rows of the accepted prototype and of its decision agree, and only the reason of one row says a different thing.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6804",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "t3code opens \"Model prices\" from the menu of the machines on its Usage page, and Cogwork has one machine (LO-7). No row gives a new place or new words. The spec assumes that the page Usage has no menu of machines, and that \"Model prices\" is the last item of the menu \"All providers\", after a line. The dialog \"Custom model prices\" has no \"Apply to\" and no text \"Changes apply to\". Each text of t3code that names an environment loses that part: \"Prices and mappings apply to all past and future usage.\", \"{field} is required.\", \"Model mappings cannot form a cycle.\", \"No provider reports subscription limits.\" A save shows \"Saved\" with no name of a machine, and the popover of a limit has no row \"Signed in\". The other choice: a button \"Model prices\" in the header of the page.",
+    "reason": "LO-7 and LO-42 to LO-46 reject the machine menus and texts of the Settings pages for the same reason. The menu of the Harnesses is the only other menu of the header.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6805",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "US-11 and US-03 come from the t3code keys `usageModelFilter`, `usageHistoryRetentionDays`, `usagePriceOverrides` and `usageModelAliases`. Cogwork gives a key a family and a name (`display.usageLimitsShowUsed`), and no row gives these four. The spec assumes the keys `usage.modelFilter`, `usage.historyRetentionDays`, `usage.priceOverrides` and `usage.modelAliases`, with the values of t3code. They are for the machine only. The first two are in the file only (SET-17), and the dialog \"Custom model prices\" writes the last two. The `settings` Tool can change each one (SET-21). `provider` in a filter is the name of the Harness: `claude-code`, `codex` or `cursor`. `usage.historyRetentionDays` is a number of days or `\"unlimited\"`, with the default 92. A turn that is older is not in the page Usage, and its turn row stays (MA-401). The other choice: the key names of t3code with no change.",
+    "reason": "The form of the keys of the accepted Settings prototype (SP-GE-35).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6806",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-311 says that a limit read gives the limits or \"not known\". The limit views of t3code (HA-21) show different words for an account that has no subscription limits and for a read that failed. The spec assumes that \"not known\" also has its cause: the account has no limits (an API key, a gateway token, an answer of Cursor with no `planUsage`), the read failed or reached its deadline, or \"Usage access\" is not on. The cause changes only the words. The view \"Limits\" shows nothing for an account with no limits, and \"{account}: Could not read limits.\" for a read that failed. The banner of `/usage-limits` and the details card show \"This account has no subscription limits.\" or \"Could not read limits.\" The usage state stays \"not known\" in each case. The other choice: one text for each cause.",
+    "reason": "MA-222 and MA-223 say that these answers are not a failure, so a warning for each account with an API key would be wrong. No Scenario can make a read fail, so a test of the module proves that part.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-6807",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The feature row US-08 says that the thread names the window and the reset time. The banner of the prototype (LP-268) names only the reset time, and the limit stop event (MA-312) has no window. The spec assumes that the banner has the words of LP-268, and that the timeline shows the text that the Harness gives at the stop, which names the window when the Harness names one. Cogwork writes no window name of its own. The other choice: the banner names the window, for example \"Session limit reached\".",
+    "reason": "The prototype is the later source, and `does` of the feature says what t3code does. Claude Code gives such a text as an assistant message (MA-1301), and Codex and Cursor give a text with the error (MA-112).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

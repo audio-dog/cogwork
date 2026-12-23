@@ -1,0 +1,384 @@
+[
+  {
+    "id": "US-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The view \"Limits\" shows the section \"Cursor\". \"Cursor Models\" has the text \"Grok, Composer, and Auto use this allowance.\", and \"Other Models\" has the text \"Usage allowance for third-party models such as Claude, GPT, and Gemini.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/usageLimitsCopy.ts#L34"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Cursor\" reports only the total of the plan, and it used 25%. The section \"Cursor\" of the view \"Limits\" shows \"75%\" and \"left\" with no label and no description.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/usageLimits.ts#L154"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-17"]
+  },
+  {
+    "id": "US-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" has a weekly limit for the model family Opus and used 70% of it. The section \"Claude\" of the view \"Limits\" has \"Weekly · Opus\" with \"30%\" and \"left\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/provider/claudeUsageLimits.ts#L74"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Extra usage is on for the account \"Claude\", and the account used 40% of it. The section \"Claude\" of the view \"Limits\" has only \"Monthly spend\" with \"60%\" and \"left\". It has no \"Session\" and no \"Weekly\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/provider/claudeUsageLimits.ts#L222"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["MA-234"]
+  },
+  {
+    "id": "US-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The session window of the account \"Claude\" resets in 2 hours, 30 minutes and 30 seconds. The bar \"Session\" in the view \"Limits\" shows \"↻ 2h 30m\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/usageLimitsCopy.ts#L236"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the bar \"Session\" of the account \"Claude\" in the view \"Limits\". A popover shows the name of the account and \"Plan\" with the name of the plan.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L138"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" is signed in as \"taylor@example.com\". A person moves the pointer to its bar in the view \"Limits\". The popover shows \"taylor@example.com\" as plain text, with no blur and no button that shows or hides it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["SP-D12", "HA-21"]
+  },
+  {
+    "id": "US-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" used 40% of its session window, which resets at 12:30 PM and lasts 5 hours. At 10:00 AM a person moves the pointer to the bar \"Session\". The popover shows \"Left\" with \"60%\", \"Resets\" with \"12:30 PM\" and the time until then, and \"Even pace\" with \"50% left by now\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L221",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L215"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cogwork has one machine. The popover of a bar in the view \"Limits\" has no row \"Signed in\" and no name of a machine.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["AS-6804"]
+  },
+  {
+    "id": "US-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Half of the session window of the account \"Claude\" is over, and the account used 80% of it. The icon beside \"left\" has the tooltip \"Ahead of pace: spending faster than the window elapses\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimits.tsx#L50"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Half of the session window of the account \"Claude\" is over, and the account used 50% of it. The icon beside \"left\" has the tooltip \"On pace with the window\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimits.tsx#L53"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Half of the session window of the account \"Claude\" is over, and the account used 20% of it. The icon beside \"left\" has the tooltip \"Under pace: headroom left for the rest of the window\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimits.tsx#L55"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Half of the session window of the account \"Claude\" is over. The bar \"Session\" in the view \"Limits\" has a mark at the half of its length.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimits.tsx#L89"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have the same plan and used 40% and 60% of their session windows. The section \"Claude\" of the view \"Limits\" has one \"Session\" with \"50%\" and \"left\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/usageLimits.ts#L769"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-05", "HA-21"]
+  },
+  {
+    "id": "US-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" used 40% and 60% of their session windows. The bar \"Session\" has two parts: one shows \"Claude\" and \"60%\", and one shows \"Claude · Work\" and \"40%\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L620"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-05", "HA-21"]
+  },
+  {
+    "id": "US-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have the same plan and used 40% and 60% of their session windows. The window of \"Claude\" resets first, in 1 hour and 30 seconds. Below \"50%\", the view \"Limits\" shows \"↻ +20% in 1h 0m\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L678"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-05", "HA-21"]
+  },
+  {
+    "id": "US-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have limits, and the window is 700 pixels wide. The parts of the bar \"Session\" show the numbers \"1\" and \"2\". Below the bar, one row for each account shows its number, its name and its percentage.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L524"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" has the accent colour \"#3b82f6\". Its part of the bar in the view \"Limits\" has this colour.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L617"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" used 10% of its session window and 100% of its weekly window. \"Session\" in the view \"Limits\" shows \"0%\" and \"left\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/usageLimits.ts#L714"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is off for the account \"Claude\". The view \"Limits\" shows \"Claude: Allow usage access to show this agent's limits.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/usageLimitsCopy.ts#L70"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["AS-6803", "HA-21"]
+  },
+  {
+    "id": "US-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The one account of Cogwork is \"Claude\" with an API key, so the Harness gives no limits. The view \"Limits\" shows \"No provider reports subscription limits.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L829"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-16", "AS-6804", "AS-6806"]
+  },
+  {
+    "id": "US-04.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" uses an API key, and the account \"Codex\" has limits. The view \"Limits\" shows the section \"Codex\". It has no section \"Claude\" and no message about \"Claude\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/usageLimitsCopy.ts#L95"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-16", "AS-6806"]
+  },
+  {
+    "id": "US-04.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The view \"Limits\" shows \"Session\" of the account \"Claude\" with \"60%\". The account then used 50%, and a person clicks the button \"Refresh limits\". \"Session\" shows \"50%\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L466"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-13", "HA-21"]
+  },
+  {
+    "id": "US-04.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The view \"Limits\" is open and shows \"Session\" of the account \"Codex\" with \"60%\". The account then used 50%, and the clock moves 5 minutes forward. \"Session\" shows \"50%\" with no action of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-13"]
+  },
+  {
+    "id": "US-04.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The view \"Limits\" shows \"Session\" of the account \"Claude\" with \"0%\" and a reset time in 1 hour. The Harness gives a new window after the reset. The clock moves 61 minutes forward, and \"Session\" shows \"100%\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-13"]
+  },
+  {
+    "id": "US-04.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on the account \"Codex\" runs, and the Harness sends new limits during the turn, with 70% used in the session window. The view \"Limits\" shows \"Session\" of the account \"Codex\" with \"30%\" before the turn ends.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-16"]
+  },
+  {
+    "id": "US-04.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The view \"Limits\" shows \"Session\" and \"Weekly\" of the account \"Codex\". During a turn the Harness sends limits with an empty weekly window. \"Weekly\" stays with its last percentage.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-16"]
+  },
+  {
+    "id": "US-04.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The view \"Limits\" shows the sections \"Claude\" and \"Codex\". A person removes the check of \"Codex\" in the menu \"All providers\". The section \"Codex\" goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimits.tsx#L407"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses the account \"Claude\", which has limits. A person types \"/usage-limits\" in the composer and presses Enter. A banner above the composer shows \"Usage limits\" and the name of the account, and the composer is empty.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerUsageLimits.tsx#L76"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends \"/usage-limits\" in a thread. The timeline shows no new message, and no turn starts.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useComposerSend.ts#L476"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": ["HA-21"]
+  }
+]

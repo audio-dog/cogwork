@@ -23,7 +23,257 @@
       "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7817511535",
       "https://github.com/audio-dog/cogwork/issues/1748#issuecomment-7817538944"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "AS-2314",
+        "reason": "Not US-04: an ability of a Scenario, the state of a Harness account that the fake gives. The area verification-proof builds it."
+      },
+      {
+        "row": "MA-620",
+        "reason": "Not US-01: the row says that the chat home prototype leaves things out. It names the Usage page as one example and decides nothing for it."
+      },
+      {
+        "row": "FS-D4",
+        "reason": "The fallback model for new threads and for a Run. PJ-17 and TC-14 list it."
+      },
+      {
+        "row": "HA-01",
+        "reason": "The term \"Harness account\". PS-05 and PS-13 list it."
+      },
+      {
+        "row": "HA-02",
+        "reason": "The id of an account. PS-05 lists it."
+      },
+      {
+        "row": "HA-03",
+        "reason": "The form of a Model selection. PS-05, MO-01 and PJ-17 list it."
+      },
+      {
+        "row": "HA-04",
+        "reason": "The record of an account and its fields. PS-06 lists it."
+      },
+      {
+        "row": "HA-06",
+        "reason": "The folder of the first account. PS-05 lists it."
+      },
+      {
+        "row": "HA-07",
+        "reason": "The folder of a second account. PS-05 lists it."
+      },
+      {
+        "row": "HA-08",
+        "reason": "The sign-in of the CLI. PS-03 lists it."
+      },
+      {
+        "row": "HA-09",
+        "reason": "The key of a Cursor account. PS-03 lists it."
+      },
+      {
+        "row": "HA-10",
+        "reason": "The Session of a thread after a change of the account. PS-05, MO-02 and SH-09 list it."
+      },
+      {
+        "row": "HA-11",
+        "reason": "A thread that selects a deleted account. PS-04 and PS-05 list it."
+      },
+      {
+        "row": "HA-14",
+        "reason": "The end date of a sign-in. PS-01 and MO-01 list it."
+      },
+      {
+        "row": "HA-15",
+        "reason": "The message for an account that is signed out. PS-04 lists it. A usage limit gives no message."
+      },
+      {
+        "row": "HA-22",
+        "reason": "When the fallback model is usable. PJ-17 lists it."
+      },
+      {
+        "row": "HA-23",
+        "reason": "The fallback model of a new thread. PJ-17 and TH-01 list it."
+      },
+      {
+        "row": "HA-25",
+        "reason": "The action \"Continue on (model)\" of the banner. TC-14 and PJ-17 list it. US-05 shows limits and changes no model."
+      },
+      {
+        "row": "HA-26",
+        "reason": "A wake turn does not change the model. TC-14 and PJ-17 list it. US-05 starts no turn."
+      },
+      {
+        "row": "HA-27",
+        "reason": "A Run that waits for an account. TC-14 lists it."
+      },
+      {
+        "row": "HA-28",
+        "reason": "A Run that stops at a limit in the middle. TC-14 and TH-23 list it."
+      },
+      {
+        "row": "HA-29",
+        "reason": "The switch \"Runs use the fallback model\". PJ-17 lists it."
+      },
+      {
+        "row": "HA-30",
+        "reason": "A Run on the fallback model. PJ-17 and TC-14 list it."
+      },
+      {
+        "row": "HA-32",
+        "reason": "The line of the timeline for a change of the model. TL-7 lists it."
+      },
+      {
+        "row": "HA-A1",
+        "reason": "The second Claude Code runner goes. PS-10b lists it."
+      },
+      {
+        "row": "NW-06",
+        "reason": "When Cogwork holds a Run back. TC-14 lists it, and automation-schedule-triggers gives it to AU-05 and AU-06."
+      },
+      {
+        "row": "SL-17",
+        "reason": "Who changes the model of a thread. PJ-17 lists it."
+      },
+      {
+        "row": "SL-26",
+        "reason": "The ends of a Run. Two areas give it to AU-05."
+      },
+      {
+        "row": "SL-31",
+        "reason": "It repeats HA-24, HA-25, HA-27 and HA-28 for the chat and for a Run. TC-14 lists it, and US-08 lists HA-24."
+      },
+      {
+        "row": "WM-22",
+        "reason": "The two classes of a Diagnostic of a Workflow. AU-01, AU-04 and AU-07a list it."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "FS-D5",
+        "feature": "PS-05"
+      },
+      {
+        "row": "HA-12",
+        "feature": "PS-05"
+      },
+      {
+        "row": "HA-12",
+        "feature": "AU-14"
+      },
+      {
+        "row": "HA-31",
+        "feature": "SA-02"
+      },
+      {
+        "row": "HA-31",
+        "feature": "TC-14"
+      },
+      {
+        "row": "HA-33",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "HA-A2",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-104",
+        "feature": "PS-01"
+      },
+      {
+        "row": "MA-104",
+        "feature": "PS-03"
+      },
+      {
+        "row": "MA-243",
+        "feature": "PS-01"
+      },
+      {
+        "row": "MA-243",
+        "feature": "PS-03"
+      },
+      {
+        "row": "MA-332",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-333",
+        "feature": "PS-01"
+      },
+      {
+        "row": "MA-312",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-312",
+        "feature": "TL-11"
+      },
+      {
+        "row": "MA-226",
+        "feature": "TC-14"
+      },
+      {
+        "row": "NW-07",
+        "feature": "PS-04"
+      },
+      {
+        "row": "NW-07",
+        "feature": "NO-01"
+      },
+      {
+        "row": "LP-267",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "LP-267",
+        "feature": "TC-14"
+      },
+      {
+        "row": "HT-1008",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-227",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "MA-228",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "MA-227",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-228",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-227",
+        "feature": "PS-01"
+      },
+      {
+        "row": "MA-228",
+        "feature": "PS-01"
+      },
+      {
+        "row": "MA-313",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "MA-224",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "MA-401",
+        "feature": "AU-22"
+      },
+      {
+        "row": "SP-HA-302",
+        "feature": "PS-02"
+      },
+      {
+        "row": "MA-207",
+        "feature": "MO-10"
+      }
+    ]
   }
 ]

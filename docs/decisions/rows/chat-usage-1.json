@@ -1,0 +1,429 @@
+[
+  {
+    "id": "US-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the icon button \"Usage\" in the footer of the sidebar. The page Usage opens on top of the chat, with \"Usage\" as its heading.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L536"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["LP-9", "WR-70", "LP-10", "LP-164"]
+  },
+  {
+    "id": "US-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in the composer. A person presses `Mod+U`. The page Usage opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-77"]
+  },
+  {
+    "id": "US-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage is open. A person presses `Mod+U`. The page Usage closes, and the thread shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L306"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-77"]
+  },
+  {
+    "id": "US-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in a terminal of the terminal drawer. A person presses `Mod+U`. The page Usage does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-77"]
+  },
+  {
+    "id": "US-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the command palette and selects \"Open usage\". The page Usage opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1982"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage is open. A person presses Escape. The page Usage closes, and the thread shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/AppRouteModal.tsx#L188"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage is open. A person clicks the button \"Close\", whose tooltip is \"Close (Esc)\". The page Usage closes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/AppRouteModal.tsx#L182"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage is open. A person clicks the area outside the page. The page Usage closes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/AppRouteModal.tsx#L128"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Usage for the first time, and each Harness account has an answer for \"Usage access\". The group \"Usage metric\" has the choices \"Cost\", \"Tokens\" and \"Limits\", and \"Limits\" is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePagePreferences.ts#L14",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usageShortcuts.ts#L8"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Limits\". A person clicks \"Cost\". The group \"Usage period\" shows with the choices \"Past 24h\", \"7 days\", \"30 days\" and \"90 days\", and \"30 days\" is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usageShortcuts.ts#L14",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L434"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Cost\". A person clicks \"Limits\". The group \"Usage period\" does not show.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L430"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Tokens\". A person presses `C`. \"Cost\" is selected in the group \"Usage metric\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-78", "SP-KB-335"]
+  },
+  {
+    "id": "US-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Cost\". A person presses `T`. \"Tokens\" is selected in the group \"Usage metric\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-79", "SP-KB-335"]
+  },
+  {
+    "id": "US-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Cost\". A person presses `L`. \"Limits\" is selected in the group \"Usage metric\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-80", "SP-KB-335"]
+  },
+  {
+    "id": "US-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Cost\" with the period \"30 days\". A person presses `Mod+Shift+1`. \"Past 24h\" is selected in the group \"Usage period\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-81"]
+  },
+  {
+    "id": "US-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Cost\" with the period \"30 days\". A person presses `Mod+Shift+2`. \"7 days\" is selected in the group \"Usage period\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-82"]
+  },
+  {
+    "id": "US-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Cost\" with the period \"7 days\". A person presses `Mod+Shift+3`. \"30 days\" is selected in the group \"Usage period\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-83"]
+  },
+  {
+    "id": "US-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Cost\" with the period \"30 days\". A person presses `Mod+Shift+4`. \"90 days\" is selected in the group \"Usage period\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-84"]
+  },
+  {
+    "id": "US-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Limits\", and the period of the view \"Cost\" is \"30 days\". A person presses `Mod+Shift+2` and clicks \"Cost\". \"30 days\" is selected in the group \"Usage period\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L319"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-82"]
+  },
+  {
+    "id": "US-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Tokens\", and the dialog \"Custom model prices\" is open with the focus in the field \"New model ID\". A person types \"c\". The field shows \"c\", and \"Tokens\" is selected in the group \"Usage metric\" after the dialog closes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usageShortcuts.ts#L27"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["SP-KB-335"]
+  },
+  {
+    "id": "US-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Limits\". A person moves the pointer to \"Cost\". The tooltip shows \"Cost (C)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L193"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-78"]
+  },
+  {
+    "id": "US-01.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Tokens\" and \"7 days\" on the page Usage and closes it. The person opens the page Usage again. \"Tokens\" and \"7 days\" are selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePagePreferences.ts#L25"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Tokens\" and \"7 days\" on the page Usage. The app starts again, and the person opens the page Usage. \"Tokens\" and \"7 days\" are selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePagePreferences.ts#L16"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code used 600,000 input tokens, 200,000 cached input tokens and 200,000 output tokens. A person opens the view \"Tokens\" of the page Usage. The large number at the top shows \"1M\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L713"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["HA-05"]
+  },
+  {
+    "id": "US-01.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No turn ran. A person opens the view \"Tokens\" of the page Usage. The table of the section \"Breakdown\" shows \"No activity in this window.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L966"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn completed 8 days ago, and no other turn ran. A person opens the view \"Tokens\" of the page Usage with the period \"7 days\". The large number shows \"0\". The person clicks \"30 days\", and the number shows the tokens of the turn.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usageShortcuts.ts#L15"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on the account \"Claude\" and a turn on the account \"Claude · Work\" each used 300,000 tokens. The row \"Claude Code\" at the left of the chart in the view \"Tokens\" shows \"600K\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L756"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["HA-05"]
+  },
+  {
+    "id": "US-01.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent started background work, and its turn ended. The background work ends, and a turn starts with no action of the person and uses 300,000 tokens. The large number in the view \"Tokens\" of the page Usage is 300,000 larger than before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["HA-05"]
+  },
+  {
+    "id": "US-01.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run of a Workflow completed, and its thread used 400,000 tokens. No other turn ran. A person opens the view \"Tokens\" of the page Usage. The large number shows \"400K\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["SS-33", "HA-05"]
+  },
+  {
+    "id": "US-01.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended, its thread used 400,000 tokens, and no other turn ran. The clock moves 31 days forward. A person opens the view \"Tokens\" of the page Usage with the period \"90 days\". The large number shows \"400K\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["SS-02", "SS-33"]
+  },
+  {
+    "id": "US-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A session of Claude Code that Cogwork did not start is in the folder of the Harness, and no turn ran in Cogwork. A person opens the view \"Tokens\" of the page Usage. The large number shows \"0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["AS-6801"]
+  },
+  {
+    "id": "US-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is off for the account \"Claude\", and a turn on this account used 400,000 tokens. A person opens the view \"Tokens\" of the page Usage. The large number shows \"400K\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["AS-6801", "AS-6803"]
+  },
+  {
+    "id": "US-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn ran with the model `claude-haiku-5-5`, and the thread has the model \"haiku\" selected. The section \"Breakdown\" of the page Usage has a row \"claude-haiku-5-5\", and it has no row \"claude-code/haiku\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["MA-438"]
+  },
+  {
+    "id": "US-01.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code had a steer after the reply started, so the Harness gave the usage of two parts: 100,000 tokens and 200,000 tokens. The large number in the view \"Tokens\" of the page Usage shows \"300K\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["MA-1310"]
+  },
+  {
+    "id": "US-01.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads on Claude Code each have one turn. The text below the large number in the view \"Tokens\" shows \"2 sessions\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L722"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["AS-6802"]
+  }
+]

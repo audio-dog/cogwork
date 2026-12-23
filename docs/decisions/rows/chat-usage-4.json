@@ -1,0 +1,368 @@
+[
+  {
+    "id": "US-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One turn with the model `claude-haiku-5-5` used 1,000,000 input tokens and 100,000 output tokens. A person sets the price of the model to 2 for \"Input\" and 10 for \"Output\" and clicks \"Save changes\". The row of the model in the section \"Breakdown\" of the page Usage shows \"$3.00\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L670"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": ["HA-05", "MA-438"]
+  },
+  {
+    "id": "US-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person saves a price in the dialog \"Custom model prices\". The dialog stays open and shows \"Saved\", and the row of the model shows the saved price.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L639"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": ["AS-6804"]
+  },
+  {
+    "id": "US-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person saves the price 2 for \"Input\" and 10 for \"Output\" of the model `claude-haiku-5-5`. The file `settings.jsonc` in the Data folder has the key `usage.priceOverrides` with the two prices for the model.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/settings.ts#L1715"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": ["AS-6805"]
+  },
+  {
+    "id": "US-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changes no value in the dialog \"Custom model prices\". The button \"Save changes\" is disabled, and the dialog has no button \"Discard changes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L661"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types the price 2 for \"Input\" in a new row with the model ID `test-model` and leaves \"Output\" empty. The row shows \"Output is required.\", and \"Save changes\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePriceTable.ts#L135"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": ["AS-6804"]
+  },
+  {
+    "id": "US-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"1e\" for \"Input\" and \"2\" for \"Output\" in a new row with the model ID `test-model`. The row shows \"Use non-negative numbers for prices.\", and \"Save changes\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePriceTable.ts#L137"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a letter in the field \"Input\" of a row in the dialog \"Custom model prices\". The field does not change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePriceForm.ts#L32"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types the price 2 for \"Input\" in a new row and leaves \"New model ID\" empty. The row shows \"Enter a model ID.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L177"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model `test-model` has a custom price. A person adds a row and types \"test-model\" in the field \"New model ID\". The new row shows \"This model already has a row. Edit its prices there.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L183"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One turn with the model `test-model` used 1,000,000 cached input tokens. A person saves the price 2 for \"Input\" and 10 for \"Output\" and leaves \"Cache read\" empty. The cost of the model on the page Usage is \"$2.00\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePriceForm.ts#L40"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One turn with the model `test-model` used 1,000,000 cached input tokens. A person saves the price 2 for \"Input\", 10 for \"Output\" and 0 for \"Cache read\". The cost of the model on the page Usage is \"$0.00\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePriceForm.ts#L40"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Custom model prices\" is open. Below the table it shows \"Blank cache rates use the input price. Enter 0 for free tokens. A mapped model’s usage counts as the model it maps to.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L615"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a row with the model ID `preview-model` and types \"test-model\" in its field \"Map to\". The four price fields of the row go, and the row shows \"Counted as test-model\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L512"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn with the model `preview-model` used 100,000 tokens, and a turn with `test-model` used 200,000 tokens. A person maps `preview-model` to `test-model` and clicks \"Save changes\". The section \"Breakdown\" has one row, \"test-model\", with \"300K\" tokens.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/usage/usageAggregation.ts#L100"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person maps `preview-model` to `test-model` and clicks \"Save changes\". The file `settings.jsonc` in the Data folder has the key `usage.modelAliases` with `test-model` for `preview-model`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/settings.ts#L1719"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": ["AS-6805"]
+  },
+  {
+    "id": "US-03.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model `preview-model` is mapped to `test-model`, and each model had a turn. A person makes the field \"Map to\" of `preview-model` empty and clicks \"Save changes\". The section \"Breakdown\" has a row for each of the two models.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePriceTable.ts#L19"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a row with the model ID `test-model` and types \"test-model\" in its field \"Map to\". The row shows \"Map to a different model.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePriceTable.ts#L108"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model `model-a` is mapped to `model-b`. A person adds a row that maps `model-b` to `model-a`. The row shows \"Model mappings cannot form a cycle.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePriceTable.ts#L160"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": ["AS-6804"]
+  },
+  {
+    "id": "US-03.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model `test-model` has a custom price. A person clicks the button \"Reset price for test-model to automatic\", whose tooltip is \"Reset to automatic\". The row shows \"Automatic pricing after saving\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L490"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row `test-model` shows \"Automatic pricing after saving\". A person clicks the button \"Undo reset for test-model\". The row shows its price again, and \"Save changes\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L559"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model `test-model` has a custom price and no price in the price list. A person resets the row and clicks \"Save changes\". The row goes, and the model shows \"Unpriced\" in the section \"Breakdown\" of the page Usage.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePriceTable.ts#L92"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a row in the dialog \"Custom model prices\" and clicks its button \"Remove new model\", whose tooltip is \"Remove row\". The row goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L561"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changes the price of a model in the dialog \"Custom model prices\" and clicks \"Discard changes\". The row shows the saved price, and the button \"Discard changes\" goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L655"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One turn with the model `test-model`, which has no price, used 100,000 tokens. A person opens the dialog of the model on the page Usage. The foot of the dialog shows \"100K tokens have no known price\" and the button \"Set price\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L152"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-03.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of the model `test-model`, which has no price, is open. A person clicks \"Set price\". The dialog \"Custom model prices\" opens with a new row, and \"test-model\" is in its field \"New model ID\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L157",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePriceOverrides.tsx#L129"
+    ],
+    "proof": "scenario",
+    "feature": "US-03",
+    "cites": []
+  },
+  {
+    "id": "US-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on, and the account \"Claude\" used 40% of its session window and 20% of its weekly window. A person opens the view \"Limits\" of the page Usage. The section \"Claude\" shows \"Session\" with \"60%\" and \"left\", and \"Weekly\" with \"80%\" and \"left\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L641"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-21", "HA-16", "HA-05"]
+  },
+  {
+    "id": "US-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on, and the account \"Codex\" used 40% of its session window and 20% of its weekly window. The view \"Limits\" has the section \"Codex\" with \"Session\" and \"60%\", and \"Weekly\" and \"80%\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-16", "HA-21"]
+  },
+  {
+    "id": "US-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on, and the account \"Cursor\" used 10% of the allowance for Cursor models and 30% of the allowance for other models. The view \"Limits\" has the section \"Cursor\" with \"Cursor Models\" and \"90%\", and \"Other Models\" and \"70%\". It has no \"Overall\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/usageLimits.ts#L579"
+    ],
+    "proof": "scenario",
+    "feature": "US-04",
+    "cites": ["HA-17", "HA-21"]
+  }
+]
