@@ -224,6 +224,12 @@ describe("the link stage of an area", () => {
     const ofTheRuns = listedBy("AU-03", fromCatalog({ ...nameDecision, id: id("WR-12") }));
 
     expect(check(evidenceOf(ofTheRuns, withThreads({ rows: [id("WR-12")] })), "link")).toEqual([]);
+    expect(
+      check(
+        evidenceOf(ofTheRuns, withThreads({ toOthers: [{ row: id("WR-12"), feature: id("AU-03") }] })),
+        "link",
+      ),
+    ).toEqual([]);
   });
 
   it("reports a row that names a feature of the area when that feature does not list it", () => {
