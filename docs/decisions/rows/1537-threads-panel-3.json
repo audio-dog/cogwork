@@ -10,7 +10,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["LP-1", "LP-147", "LP-148", "WR-60"]
+    "cites": ["LP-1", "LP-147", "LP-148", "WR-60", "LP-129"]
   },
   {
     "id": "TH-25.3",
@@ -23,7 +23,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["LP-1"]
+    "cites": ["LP-1", "LP-129"]
   },
   {
     "id": "TH-25.4",
@@ -36,18 +36,18 @@
     ],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": []
+    "cites": ["KB-9"]
   },
   {
     "id": "TH-25.5",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The right panel is open on the tab \"Diff\", and a person clicks the tab \"Files\". The tab \"Files\" has the underline, and the panel shows the files of the working folder.",
+    "words": "The right panel is open on the tab \"Diff\", and a person clicks the tab \"Files\". The tab \"Files\" is the active tab, and the panel shows the files of the working folder.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["LP-148"]
+    "cites": ["LP-148", "MA-616"]
   },
   {
     "id": "TH-25.6",
@@ -58,18 +58,20 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["LP-147"]
+    "cites": ["LP-147", "MA-616"]
   },
   {
     "id": "TH-25.7",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The row of the chat column and the right panel is 1,000 px wide, and a person opens the right panel for the first time. The panel is 450 px wide.",
-    "sources": [],
+    "words": "The row of the chat column and the right panel is 1,000 px wide, and a person opens the right panel for the first time. The panel is 540 px wide.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/usePreviewPanelInlineSize.ts#L20"
+    ],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["LP-147"]
+    "cites": ["LP-147", "MA-616"]
   },
   {
     "id": "TH-25.8",
@@ -104,7 +106,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": []
+    "cites": ["KB-10"]
   },
   {
     "id": "TH-25.11",
@@ -117,7 +119,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": []
+    "cites": ["KB-10"]
   },
   {
     "id": "TH-25.12",
@@ -141,7 +143,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["LP-149"]
+    "cites": ["LP-149", "KB-8"]
   },
   {
     "id": "TH-25.14",
@@ -198,7 +200,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["AS-304"]
+    "cites": ["AS-304", "KB-7"]
   },
   {
     "id": "TH-25.19",
@@ -211,7 +213,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["LP-148", "AS-304"]
+    "cites": ["LP-148", "AS-304", "KB-7"]
   },
   {
     "id": "TH-25.20",
@@ -225,7 +227,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["AS-304"]
+    "cites": ["AS-304", "KB-85"]
   },
   {
     "id": "TH-25.21",

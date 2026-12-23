@@ -47,7 +47,20 @@
       "SS-40",
       "SS-51",
       "LP-207",
-      "SS-02"
+      "SS-02",
+      "LP-128",
+      "LP-205",
+      "MA-246",
+      "MA-402",
+      "MA-403",
+      "MA-404",
+      "MA-431",
+      "MA-442",
+      "MA-601",
+      "HC-16",
+      "HT-702",
+      "HT-703",
+      "HT-717"
     ]
   },
   {
@@ -73,6 +86,25 @@
       "apps/web/src/components/HistorySwipeNavigation.tsx",
       "apps/web/src/components/sidebar/SidebarChrome.tsx"
     ],
-    "bears": ["SP-KB-311", "LP-8", "WR-Q11", "SET-11", "RD-639"]
+    "bears": [
+      "SP-KB-311",
+      "LP-8",
+      "WR-Q11",
+      "SET-11",
+      "RD-639",
+      "KB-4",
+      "KB-5",
+      "KB-19",
+      "KB-20",
+      "KB-21",
+      "KB-22",
+      "KB-23",
+      "KB-24",
+      "KB-25",
+      "KB-26",
+      "KB-27",
+      "KB-28",
+      "KB-30"
+    ]
   }
 ]
