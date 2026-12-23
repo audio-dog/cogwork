@@ -11,175 +11,291 @@
         "words": "SP-AP-198: \"Duplicate theme\" makes a theme that starts from the theme of the card, also its colors. ST-07.10 checks only the title and the name \"Ocean copy\". No line checks a color of the draft, so a Duplicate that starts from the colors of the active theme passes. The case to use: \"Cogwork\" active, Duplicate \"Ocean\".",
         "source": "SP-AP-198",
         "verdict": "not-covered",
-        "rows": ["ST-07.10"]
+        "rows": ["ST-07.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.133"]
+        }
       },
       {
         "words": "SP-AP-199, t3code ThemeEditorPanel.tsx (clampPanelPosition, PANEL_MIN_WIDTH 280, PANEL_MIN_HEIGHT 220): the panel cannot go out of the window at the left, right or top, its header stays in view at the bottom, and a resize stops at 280 by 220 px. It opens at the lower right. No line has the limits or the start place.",
         "source": "SP-AP-199",
         "verdict": "not-covered",
-        "rows": ["ST-07.3", "ST-07.4"]
+        "rows": ["ST-07.3", "ST-07.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.134", "ST-07.135", "ST-07.136", "ST-07.137"]
+        }
       },
       {
         "words": "SP-AP-202 and ThemeEditorPanel.tsx (handleSubmit, installCustomTheme): a new theme has only the palette of the mode that is selected at the save. Its card has one circle. No line states this; ST-07.59 checks only that a card shows.",
         "source": "SP-AP-202",
         "verdict": "not-covered",
-        "rows": ["ST-07.59"]
+        "rows": ["ST-07.59"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.138"]
+        }
       },
       {
         "words": "ThemeEditorPanel.tsx (setIsAdvanced(sourceTheme !== null && sourceTheme.managed !== true)): the editor opens with \"Advanced\" on for a theme that the simple form did not make (an imported theme, a theme written by hand, a built-in theme as a start, for example \"Edit Rosewood\" of an imported file). No line has this state, and SP-AP-203 alone says that the simple form is the default.",
         "source": "SP-AP-203",
         "verdict": "not-covered",
-        "rows": ["ST-07.12", "ST-07.19"]
+        "rows": ["ST-07.12", "ST-07.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.139", "ST-07.140", "ST-07.141"]
+        }
       },
       {
         "words": "ThemeEditorPanel.tsx (handleAdvancedChange): when a person turns \"Advanced\" off after a change in the advanced form, the editor makes all colors again from \"Background\" and \"Accent color\", and the hand changes are gone. No line has the reverse of the switch.",
         "source": "SP-AP-204",
         "verdict": "not-covered",
-        "rows": ["ST-07.22"]
+        "rows": ["ST-07.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.142"]
+        }
       },
       {
         "words": "ThemeColorPicker.tsx (ThemeColorField): a hex field with a text that is not a color shows as not valid and does not change the app, and a short form such as \"#abc\" is applied when the focus leaves the field. No line has the two states.",
         "source": "SP-AP-206",
         "verdict": "not-covered",
-        "rows": ["ST-07.20"]
+        "rows": ["ST-07.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.143", "ST-07.144"]
+        }
       },
       {
         "words": "ThemeColorPicker.tsx (onSelect on focus and pointer down) and ThemeEditorPanel.tsx selectThemeRole: a focus or a click in the hex field or on the swatch of a color also selects that color: the header shows \"{color} · {n} uses\" and the app marks the elements. The lines select only with the button \"Show {color} usage\".",
         "source": "SP-AP-207",
         "verdict": "not-covered",
-        "rows": ["ST-07.35"]
+        "rows": ["ST-07.35"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.145", "ST-07.146"]
+        }
       },
       {
         "words": "ThemeEditorPanel.tsx (handlePointerDown, blockInspectedClick, selectThemeRole): after one click, \"Inspect\" turns off; for a color that is not in the simple form, \"Advanced\" turns on, the filter is cleared and the list scrolls to the color. ST-07.41 says only that the color is selected.",
         "source": "SP-AP-208",
         "verdict": "not-covered",
-        "rows": ["ST-07.41"]
+        "rows": ["ST-07.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.41", "ST-07.147", "ST-07.148"]
+        }
       },
       {
         "words": "SP-AP-209 says \"Rules that load remote files are ignored\". ST-07.57 checks only \"@import\". A remote url() or image-set() is blocked too (themeCss.ts, docs/user/appearance.md), and no line checks a url() in a normal rule.",
         "source": "SP-AP-209",
         "verdict": "in-part",
-        "rows": ["ST-07.57"]
+        "rows": ["ST-07.57"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.149"]
+        }
       },
       {
         "words": "ThemeCssEditor.tsx: Enter keeps the indent of the line and adds two spaces after a line that ends with \"{\"; Tab and Shift+Tab with a selection of many lines indent or unindent each line. No line has them.",
         "source": "SP-AP-209",
         "verdict": "not-covered",
-        "rows": ["ST-07.51", "ST-07.52"]
+        "rows": ["ST-07.51", "ST-07.52"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.150", "ST-07.151", "ST-07.152", "ST-07.153"]
+        }
       },
       {
         "words": "ThemeEditorPanel.tsx (editingTheme && mergeTarget): an edit that takes the name of a custom theme that has the same mode shows \"“{name}” already has a light palette. Pick another name.\" or \"… a dark palette. Pick another name.\", and saves nothing. SP-AP-211 does not list the two texts, and no line has them. ST-07.65 has only the merge that works.",
         "source": "SP-AP-211",
         "verdict": "not-covered",
-        "rows": ["ST-07.65"]
+        "rows": ["ST-07.65"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.154", "ST-07.155"]
+        }
       },
       {
         "words": "vscodeThemeImport.ts (pairVsCodeThemes), a file of the feature: a light and a dark VS Code file of one theme family that a person adds together become one theme with the two modes. No line has it.",
         "source": "SP-AP-216",
         "verdict": "not-covered",
-        "rows": ["ST-07.90", "ST-07.91"]
+        "rows": ["ST-07.90", "ST-07.91"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.156"]
+        }
       },
       {
         "words": "docs/user/appearance.md and vscodeThemeImport.ts (parseTokenColors): an imported VS Code theme also colors code with its syntax colors. ST-07.91 checks only the name of the card.",
         "source": "SP-AP-216",
         "verdict": "not-covered",
-        "rows": ["ST-07.91"]
+        "rows": ["ST-07.91"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.157"]
+        }
       },
       {
         "words": "SP-AP-218: \"Add theme\" is disabled while a file is read. No line has it, and AS-3304 names only \"Choose files\" for that state.",
         "source": "SP-AP-218",
         "verdict": "not-covered",
-        "rows": ["ST-07.94", "AS-3304"]
+        "rows": ["ST-07.94", "AS-3304"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3304"]
+        }
       },
       {
         "words": "ThemeImportDialog.tsx (handleJsonChange): a change of the text in \"Theme JSON\" removes the alert. No line has it.",
         "source": "SP-AP-221",
         "verdict": "not-covered",
-        "rows": ["ST-07.107"]
+        "rows": ["ST-07.107"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.158"]
+        }
       },
       {
         "words": "SP-AP-222 says that one added theme with one mode becomes the theme of that mode, and one with two modes becomes active. t3code does not select a theme that comes from the search or from \"Update existing\" or \"Keep both\" (onImportedMany). ST-07.121 shows only the toast \"Nord added\" and does not say if \"Nord\" becomes the theme. The row and the code differ, and no assumption decides it.",
         "source": "SP-AP-222",
         "verdict": "in-part",
-        "rows": ["ST-07.121"]
+        "rows": ["ST-07.121"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.121"]
+        }
       },
       {
         "words": "SP-AP-223: the search starts 350 ms after the last key. No line has the number or the wait. ThemeSearchSection.tsx: Enter searches at once.",
         "source": "SP-AP-223",
         "verdict": "not-covered",
-        "rows": ["ST-07.112"]
+        "rows": ["ST-07.112"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.159", "ST-07.160"]
+        }
       },
       {
         "words": "ThemeSearchSection.tsx: the search field has the keyboard focus when the dialog \"Add a theme\" opens (autoFocus). No line has it.",
         "source": "SP-AP-223",
         "verdict": "not-covered",
-        "rows": ["ST-07.86", "ST-07.110"]
+        "rows": ["ST-07.86", "ST-07.110"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.161"]
+        }
       },
       {
         "words": "ThemeSearchSection.tsx (onKeyDown): Escape in the search field with a text clears the text and keeps the dialog open. ST-07.109 has only the empty field.",
         "source": "SP-AP-223",
         "verdict": "not-covered",
-        "rows": ["ST-07.109"]
+        "rows": ["ST-07.109"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.162"]
+        }
       },
       {
         "words": "ThemeSearchSection.tsx: each result shows the publisher before the count (\"{publisher} · {n} downloads\"). SP-AP-224 and ST-07.119 leave it out (CD-04: each word of the t3code UI).",
         "source": "SP-AP-224",
         "verdict": "not-covered",
-        "rows": ["ST-07.119"]
+        "rows": ["ST-07.119"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.119", "ST-07.120"]
+        }
       },
       {
         "words": "ThemeSearchSection.tsx: while one result installs, each \"Install\" and \"Update\" button, the \"Popular\" buttons and \"Sort themes\" are disabled. No line has it.",
         "source": "SP-AP-224",
         "verdict": "not-covered",
-        "rows": ["ST-07.122"]
+        "rows": ["ST-07.122"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.163"]
+        }
       },
       {
         "words": "SP-AP-164: the collection card has \"Choose dark variant, {n} options, currently {name}\" and \"Use {name} for dark mode\". ST-07.72 and ST-07.73 check only the light side. With one variant in a mode, the button is \"Use dark variant, currently {name}\" (ThemeSettings.tsx), and no line has it.",
         "source": "SP-AP-164",
         "verdict": "in-part",
-        "rows": ["ST-07.72", "ST-07.73"]
+        "rows": ["ST-07.72", "ST-07.73"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.164", "ST-07.165", "ST-07.166"]
+        }
       },
       {
         "words": "ThemeSettings.tsx (CustomThemeCollectionCard): \"Duplicate\", \"Edit\" and \"Export\" of a collection card act on the variant that the card shows now, which a choice of a variant changes. No line says which variant the editor or the export file gets.",
         "source": "SP-AP-164",
         "verdict": "not-covered",
-        "rows": ["ST-07.71", "SP-AP-226"]
+        "rows": ["ST-07.71", "SP-AP-226"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.167", "ST-07.168", "ST-07.169"]
+        }
       },
       {
         "words": "ThemeSettings.tsx (label of the card): the tooltip of a custom card with one mode is \"Use for light mode only\" or \"Use for dark mode only\". SP-AP-18 gives the two texts for a circle, SP-AP-15 gives only \"Use for both light and dark\" for a card, and no line checks the card of a custom theme with one mode.",
         "source": "SP-AP-226",
         "verdict": "not-covered",
-        "rows": ["ST-07.78", "SP-AP-15"]
+        "rows": ["ST-07.78", "SP-AP-15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.170", "ST-07.171"]
+        }
       },
       {
         "words": "KB-73: the command has the label \"Theme Editor: Toggle\" in the group \"Appearance\" of the page Keybindings, and the palette has it (AS-3201). No line of ST-07 has the label, the row on the page Keybindings or the palette row (compare DI-06.26).",
         "source": "KB-73",
         "verdict": "not-covered",
-        "rows": ["ST-07.130"]
+        "rows": ["ST-07.130"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.172", "ST-07.173"]
+        }
       },
       {
         "words": "SP-AP-182 and AS-3301: while settings.jsonc does not parse, the theme cards and their circles do not react and a tooltip gives the reason. The two rows are not in the bears of ST-07, and no line says if a custom card, a collection card and a save in the editor obey it (ST-06.39 and ST-06.40 have only built-in cards).",
         "source": "SP-AP-182",
         "verdict": "not-covered",
-        "rows": ["ST-07.59", "ST-07.78", "AS-3301"]
+        "rows": ["ST-07.59", "ST-07.78", "AS-3301"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.174", "ST-07.175", "ST-07.176", "ST-07.177", "ST-07.178", "AS-3316"]
+        }
       },
       {
         "words": "ST-07.102 says \"a second card with a new name\" and does not quote the name. ThemeImportDialog.tsx (versionedCopy) gives the humanized file name for a chosen file, else \"Rosewood (1)\".",
         "source": "SP-AP-219",
         "verdict": "wrong",
-        "rows": ["ST-07.102"]
+        "rows": ["ST-07.102"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.102", "ST-07.179"]
+        }
       },
       {
         "words": "ST-07.108 does not quote the alert. Its parts are \"a.json: That theme file is not valid JSON.; b.json: That theme file is not valid JSON.\" (ThemeImportDialog.tsx installThemeBatch, vscodeThemeImport.ts:232).",
         "source": "SP-AP-221",
         "verdict": "wrong",
-        "rows": ["ST-07.108"]
+        "rows": ["ST-07.108"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.108"]
+        }
       },
       {
         "words": "ST-07.129 says \"an error alert\" and does not quote it. SP-AP-225 and AS-3304 give \"Open VSX search failed.\"; openVsxThemes.ts can give its own message, so the line needs the start that gives one exact text.",
         "source": "SP-AP-225",
         "verdict": "wrong",
-        "rows": ["ST-07.129"]
+        "rows": ["ST-07.129"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.129"]
+        }
       },
       {
         "words": "ST-07.112 to ST-07.129 need an Open VSX that answers, holds or fails a search and an install. No row and no assumption of verification-proof gives a fake Open VSX, and the proxy refuses a host with no fake (FG-02). A Scenario cannot do the 18 lines. An assumption or a row of verification-proof is necessary.",
@@ -204,25 +320,41 @@
           "ST-07.127",
           "ST-07.128",
           "ST-07.129"
-        ]
+        ],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "SP-AP-196 puts the search of Open VSX into the first build, and SP-AP-223 to SP-AP-225 give its states. So the lines stay. The fault is on the side of the Scenario abilities: no row gives a fake Open VSX. The entry for `verification-proof` is written."
+        }
       },
       {
         "words": "ST-07.77, .88, .91 and .105 choose a file with \"Choose files\", which opens the file dialog of the system (window.ts pickThemeFiles). AS-2321 replaces the folder dialog and not the file dialog. A Scenario cannot do the four lines without a new ability.",
         "source": "SP-AP-216",
         "verdict": "wrong",
-        "rows": ["ST-07.77", "ST-07.88", "ST-07.91", "ST-07.105"]
+        "rows": ["ST-07.77", "ST-07.88", "ST-07.91", "ST-07.105"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "SP-AP-216 gives the button \"Choose files\". So the lines stay. The fault is on the side of the Scenario abilities: AS-2321 replaces the folder dialog and not the file dialog. The entry for `verification-proof` is written."
+        }
       },
       {
         "words": "ST-07.36 and ST-07.37 start from \"two elements\" and \"one element\" of the app that use a color. A Scenario cannot set the number of elements that use a color, so it cannot reach the start. A line needs a state with a known count.",
         "source": "SP-AP-207",
         "verdict": "wrong",
-        "rows": ["ST-07.36", "ST-07.37"]
+        "rows": ["ST-07.36", "ST-07.37"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07.36"]
+        }
       },
       {
         "words": "The list \"files\" of ST-07 lacks files that hold a part of the feature: apps/web/src/components/ui/color-picker.tsx (color area and hue slider), apps/web/src/components/CommandPaletteThemeItems.tsx and apps/web/src/shortcuts/commandPaletteCommands.ts (the command of KB-73), apps/web/src/components/settings/ThemePreviewCircles.tsx (circles of a custom card).",
         "source": "SP-AP-214",
         "verdict": "wrong",
-        "rows": ["ST-07"]
+        "rows": ["ST-07"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-07"]
+        }
       }
     ]
   }

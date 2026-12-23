@@ -1,0 +1,346 @@
+[
+  {
+    "id": "ST-07.170",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Rosewood\" has only a light palette. A person moves the pointer to its card, not on a circle and not on a button. The tooltip is \"Use for light mode only\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L453"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-226", "SP-AP-228", "SP-AP-168"]
+  },
+  {
+    "id": "ST-07.171",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Dusk\" has only a dark palette. A person moves the pointer to its card, not on a circle and not on a button. The tooltip is \"Use for dark mode only\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L453"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-226", "SP-AP-228", "SP-AP-168"]
+  },
+  {
+    "id": "ST-07.172",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Appearance\" has the row \"Theme Editor: Toggle\" with the key `Mod+Alt+Shift+T`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["KB-73"]
+  },
+  {
+    "id": "ST-07.173",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme editor is closed. A person opens the command palette and clicks \"Theme Editor: Toggle\". The palette closes, and the theme editor opens with the title \"Create theme\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["KB-73", "AS-3201"]
+  },
+  {
+    "id": "ST-07.174",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and the grid has the custom theme \"Rosewood\", which is not selected. A person clicks the card \"Rosewood\" and then its circle. The circle is not selected, and a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["AS-3301", "SP-AP-182", "SP-FR-116", "SP-FR-172"]
+  },
+  {
+    "id": "ST-07.175",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and the grid has the collection \"Night Pack\", which is not selected. A person clicks its card and then its light circle. No circle of the card is selected, and a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["AS-3301", "SP-AP-182", "SP-FR-116", "SP-FR-172"]
+  },
+  {
+    "id": "ST-07.176",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and the grid has the custom theme \"Rosewood\". A person moves the keyboard focus with Tab to its circle and presses Enter. A focus ring shows around the circle, and the circle is not selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-FR-117", "SP-AP-182", "AS-3301"]
+  },
+  {
+    "id": "ST-07.177",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and \"Create theme\" is open. A person types \"Rosewood\" as the name and clicks \"Create theme\" at the foot of the panel. The panel stays open and shows \"Theme saved, but it could not be made active. Try again.\" below the name, and the grid has no card \"Rosewood\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L937"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["AS-3316", "SP-AP-211"]
+  },
+  {
+    "id": "ST-07.178",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person pastes the theme \"Rosewood\" into \"Theme JSON\" and clicks \"Add theme\". The dialog stays open, its alert shows \"Theme added, but it could not be selected. Try again.\", and the grid has no card \"Rosewood\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L444"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["AS-3316", "SP-AP-221"]
+  },
+  {
+    "id": "ST-07.179",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Rosewood\" exists. A person drops the file `rosewood-dusk.json`, which has a theme with the name \"Rosewood\", on the area \"Theme file\", and clicks \"Add theme\" and then \"Keep both\". The grid has the cards \"Rosewood\" and \"Rosewood Dusk\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L363"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-219"]
+  },
+  {
+    "id": "ST-08.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme \"Dusk\" is active. A person deletes the file `themes/dusk.json` by hand. With no restart, the app shows the colors of \"Cogwork\", and the page Appearance has no card \"Dusk\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["SP-AP-229", "AS-3303", "SET-15"]
+  },
+  {
+    "id": "ST-08.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme \"Dusk\" is active. A person changes the file `themes/dusk.json` by hand, and the file is not valid JSON. With no restart, the app shows the colors of \"Cogwork\", and the page Appearance has no card \"Dusk\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["SP-AP-229", "AS-3303", "SET-15"]
+  },
+  {
+    "id": "ST-09.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Separate fonts\" is on, and the machine has the font \"Fira Code\". A person selects \"Fira Code\" in \"Code font family\". A code block of a message, a diff and a file preview show in \"Fira Code\", and the terminal of a thread shows in \"SF Mono\" as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-141", "SP-AP-180"]
+  },
+  {
+    "id": "ST-09.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Separate fonts\" is on, and the machine has the fonts \"Inter\" and \"Menlo\". A person opens \"Code font family\" and then \"Terminal font family\". Each list has \"Menlo\" and not \"Inter\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-150", "SP-AP-141", "AS-3307"]
+  },
+  {
+    "id": "ST-09.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"16 px\" in \"Code font size\". A code block of a message, a diff and a file preview show their text at 16 px.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-180", "SP-AP-138"]
+  },
+  {
+    "id": "ST-09.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person mentions the files `data.json`, `GUIDE.MD`, `theme.css` and `notes.xyz` in the composer. The four chips have the braces icon, the Markdown icon, the CSS icon and the general file icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-135", "SP-AP-181"]
+  },
+  {
+    "id": "ST-09.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person mentions the file `main.py` in the composer. The chip has the Python icon of t3code, and not the general file icon.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/pierre-icons.ts#L261"
+    ],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-181"]
+  },
+  {
+    "id": "ST-09.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person clicks the select \"Interface font size\", opens \"Advanced\" of the section \"Typography\", and clicks the switch \"Separate fonts\". The list of the select does not open, and the switch does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-182", "SP-FR-116", "SP-FR-117"]
+  },
+  {
+    "id": "ST-09.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person moves the keyboard focus with Tab to the button \"Interface font family\" and presses Enter. A focus ring shows around the button, a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\", and the list does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-FR-117", "SP-FR-172", "SP-AP-182"]
+  },
+  {
+    "id": "ST-09.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The \"Interface font\" is 18 px, and its row shows its reset button. A person changes the file `settings.jsonc` by hand, and the file does not parse. The row \"Interface font\" has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-FR-112", "SP-FR-116"]
+  },
+  {
+    "id": "ST-09.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Typography\" is closed. A person searches \"Separate fonts\" in Settings and clicks the result. \"Advanced\" is open, and the row \"Separate fonts\" has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-FR-62", "SP-AP-153", "SP-AP-154"]
+  },
+  {
+    "id": "ST-09.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance is open. The agent of a thread in Full access calls the Tool `settings` to set the interface font size to 18. The select \"Interface font size\" shows \"18 px\", the row \"Interface font\" shows its reset button, and the text of the app is larger.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-FR-263", "SP-AP-180"]
+  },
+  {
+    "id": "ST-09.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance is open. A person writes 18 for the interface font size into the file `settings.jsonc` by hand. With no restart, the select \"Interface font size\" shows \"18 px\", the row \"Interface font\" shows its reset button, and the text of the app is larger.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-FR-207", "SP-AP-180"]
+  },
+  {
+    "id": "ST-09.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance is open, and no file has a problem. A person writes 99 for the interface font size into the file `settings.jsonc` by hand. With no restart, a banner has the title \"1 problem\", and the row \"Interface font\" shows a warning text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-FR-207", "SP-FR-144", "SP-FR-146"]
+  },
+  {
+    "id": "ST-11.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Changes\" in the menu of the row \"Thread details\" two times, so it is off and then on again. The button shows \"11 of 14 on\", and the row shows the button \"Reset thread details to default\", because the file `settings.jsonc` has the key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-236", "SP-AP-195", "SP-FR-110", "AS-405"]
+  },
+  {
+    "id": "ST-11.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moved the branch row of the details card above the editor row, and changed no item. The person opens the menu of the row \"Thread details\" and clicks \"Reset to default\", which is enabled. In the thread, the branch row is below the editor row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsItemsMenu.tsx#L46"
+    ],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-171", "SP-AP-51"]
+  },
+  {
+    "id": "ST-11.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Render math\" is on, and its row shows its reset button. A person changes the file `settings.jsonc` by hand, and the file does not parse. The row \"Render math\" has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-FR-112", "SP-FR-116"]
+  },
+  {
+    "id": "ST-11.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Render math\" is on, \"Panel animations\" is 200 ms, and the row \"Thread details\" shows \"10 of 14 on\". A person changes the file `settings.jsonc` by hand, and the file does not parse. The switch is still on, the value box shows \"200 ms\", and the button shows \"10 of 14 on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-FR-251"]
+  },
+  {
+    "id": "ST-11.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance is open, and a message of a thread has `$x^2$`. The agent of a thread in Full access calls the Tool `settings` to turn \"Render math\" on. The switch is on, the row shows its reset button, and the message shows the formula.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-FR-263", "SP-AP-169"]
+  },
+  {
+    "id": "ST-11.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Interface\" is open. A person writes `200` for `interface.panelAnimationDurationMs` into the file `settings.jsonc` by hand. With no restart, the value box shows \"200 ms\", and the row \"Panel animations\" shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-FR-207"]
+  }
+]

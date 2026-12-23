@@ -1,0 +1,340 @@
+[
+  {
+    "id": "ST-07.144",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Create theme\" is open. A person types `#abc` into the field \"Background hex value\" and moves the focus to a different field. The background of the app is `#aabbcc`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L407"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-206"]
+  },
+  {
+    "id": "ST-07.145",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use advanced theme colors\" is on, and no color is selected. A person clicks into the field \"Sidebar background hex value\". The app marks the sidebar, and the header of the panel starts with \"Sidebar background · \".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L420"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-207", "SP-AP-206"]
+  },
+  {
+    "id": "ST-07.146",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use advanced theme colors\" is on, and no color is selected. A person clicks the button \"Choose Sidebar background color\". The header of the panel starts with \"Sidebar background · \".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L301"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-207", "SP-AP-206"]
+  },
+  {
+    "id": "ST-07.147",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use advanced theme colors\" is off, and \"Inspect\" is on. A person clicks the background of the sidebar of the app. The switch is on, and the field \"Sidebar background\" is in view in the panel.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L549"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-208", "SP-AP-204"]
+  },
+  {
+    "id": "ST-07.148",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Filter colors\" has \"match\", and \"Inspect\" is on. A person clicks the background of the sidebar of the app. The field \"Filter colors\" is empty, and the field \"Sidebar background\" is in view in the panel.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L549"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-208", "SP-AP-205"]
+  },
+  {
+    "id": "ST-07.149",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a rule into \"Custom CSS\" that gives the chat header the background image `url(\"https://example.com/a.png\")`. The chat header has no image, and the app sends no request to `example.com`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/themeCss.ts#L3"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.150",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `.a {` into the text area \"Custom CSS\" and presses Enter. The new line starts with two spaces.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeCssEditor.tsx#L71"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.151",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text area \"Custom CSS\" has a line that starts with two spaces and ends with \";\". A person presses Enter at the end of the line. The new line starts with two spaces.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeCssEditor.tsx#L71"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.152",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects two lines of the text area \"Custom CSS\" and presses Tab. Each of the two lines starts with two more spaces.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeCssEditor.tsx#L59"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.153",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects two lines of the text area \"Custom CSS\", which start with two spaces each, and presses Shift+Tab. The two lines start with no space.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeCssEditor.tsx#L59"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.154",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom themes \"Dawn\" and \"Rosewood\" have only a light palette each. A person edits \"Dawn\", types \"Rosewood\" as its name, and clicks \"Merge into “Rosewood”\". The panel shows \"“Rosewood” already has a light palette. Pick another name.\" below the name, and the grid still has the two cards.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L836"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-211", "SP-AP-210"]
+  },
+  {
+    "id": "ST-07.155",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom themes \"Dusk\" and \"Midnight\" have only a dark palette each. A person edits \"Dusk\", types \"Midnight\" as its name, and clicks \"Merge into “Midnight”\". The panel shows \"“Midnight” already has a dark palette. Pick another name.\" below the name, and the grid still has the two cards.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L837"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-211", "SP-AP-210"]
+  },
+  {
+    "id": "ST-07.156",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drops the files of the VS Code themes \"Fjord Light\" and \"Fjord Dark\" together on the area \"Theme file\". The grid has one new card, \"Fjord\", with a light circle and a dark circle.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/vscodeThemeImport.ts#L498"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-216"]
+  },
+  {
+    "id": "ST-07.157",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a VS Code theme file that gives the color `#50fa7b` to strings of code, and the theme is active. The agent replies with a TypeScript code block that has a string. The string is `#50fa7b`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/vscodeThemeImport.ts#L168"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-216"]
+  },
+  {
+    "id": "ST-07.158",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An alert at the foot of the dialog \"Add a theme\" shows \"That theme file is not valid JSON.\" A person changes the text in the field \"Theme JSON\". The alert goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L420"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-221"]
+  },
+  {
+    "id": "ST-07.159",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add a theme\" is open. A person types \"nord\" into the field \"Search Open VSX themes\", with less than 350 ms between the keys. Open VSX gets one search, for \"nord\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L44"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-223", "SP-AP-196"]
+  },
+  {
+    "id": "ST-07.160",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search for \"nord\" failed, and the dialog shows an alert. Open VSX works again. A person presses Enter in the field \"Search Open VSX themes\". The alert goes, and the dialog shows the results for \"nord\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L205"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-223"]
+  },
+  {
+    "id": "ST-07.161",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add theme\" on the page Appearance. The dialog \"Add a theme\" opens with the keyboard focus in the field \"Search Open VSX themes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L328"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-223"]
+  },
+  {
+    "id": "ST-07.162",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Search Open VSX themes\" has \"nord\", and the dialog shows results. A person presses Escape in the field. The field is empty, the results go, and the dialog stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L332"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-223"]
+  },
+  {
+    "id": "ST-07.163",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog shows the results \"Nord\" and \"Dracula\". A person clicks \"Install Nord\", and Open VSX does not answer yet. The button \"Install Dracula\", the four buttons of \"Popular\" and the select \"Sort themes\" are disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L357"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-224", "SP-AP-223"]
+  },
+  {
+    "id": "ST-07.164",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person installed a collection \"Dusk Pack\" with one light variant and the dark variants \"Ink\" and \"Coal\". The group \"Light and dark theme variants\" of its card has the button \"Choose dark variant, 2 options, currently Ink\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L206"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164"]
+  },
+  {
+    "id": "ST-07.165",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card of the collection \"Dusk Pack\" has the dark variants \"Ink\" and \"Coal\". A person moves the pointer to its dark circle and clicks \"Use Coal for dark mode\". The app shows the colors of \"Coal\" in dark mode, and the theme of light mode does not change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L270"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164"]
+  },
+  {
+    "id": "ST-07.166",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The collection \"Night Pack\" has the light variants \"Dawn\" and \"Noon\" and the dark variant \"Midnight\". The dark circle of its card has the accessible name \"Use dark variant, currently Midnight\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L209"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164"]
+  },
+  {
+    "id": "ST-07.167",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Use Noon for light mode\" on the card of the collection \"Night Pack\" and then the button \"Edit Noon\" of the card. The theme editor opens with the name \"Noon\" and the colors of \"Noon\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L510"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164", "SP-AP-226", "SP-AP-198"]
+  },
+  {
+    "id": "ST-07.168",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Use Noon for light mode\" on the card of the collection \"Night Pack\" and then the button \"Duplicate Noon\" of the card. The theme editor opens with the name \"Noon copy\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L509"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164", "SP-AP-226", "SP-AP-198"]
+  },
+  {
+    "id": "ST-07.169",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Use Noon for light mode\" on the card of the collection \"Night Pack\" and then the button \"Export Noon\" of the card. The JSON file on the disk has the name and the colors of \"Noon\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L508"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164", "SP-AP-226", "SP-AP-227"]
+  }
+]

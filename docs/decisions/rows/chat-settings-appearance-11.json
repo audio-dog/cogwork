@@ -4,11 +4,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The slider \"Glass opacity\" is at 80 and has the focus. A person presses Arrow Left, then Home, then End. The value box shows \"75%\", then \"40%\", then \"100%\".",
+    "words": "The slider \"Glass opacity\" is at 80 and has the focus. A person presses Arrow Left, then Home, then End. The value box shows \"75%\", then \"40%\", then \"100%\", and after each key the file `settings.jsonc` has the number of the value box.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-26",
-    "cites": ["SP-AP-30", "SP-AP-31", "SP-D13", "SP-AP-188"]
+    "cites": ["SP-AP-30", "SP-AP-31", "SP-D13", "SP-AP-188", "AS-3306"]
   },
   {
     "id": "ST-26.8",
@@ -109,7 +109,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-26",
-    "cites": ["SP-AP-155"]
+    "cites": ["SP-AP-155", "SP-AP-153"]
   },
   {
     "id": "ST-26.17",
@@ -144,7 +144,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-26",
-    "cites": ["SP-AP-195", "SP-FR-110"]
+    "cites": ["SP-AP-195", "SP-FR-110", "SP-FR-109"]
   },
   {
     "id": "ST-26.20",
@@ -208,7 +208,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `settings.jsonc` does not parse. A person moves the keyboard focus to the slider \"Contrast\" and presses Arrow Right. The value box shows the value of before, and a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "words": "The file `settings.jsonc` does not parse. A person moves the keyboard focus with Tab to the control of the row \"Contrast\" and presses Arrow Right. A focus ring shows around the control, a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\", and the value box shows the value of before.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-26",
@@ -309,22 +309,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "No setting was changed. The agent sent one full paragraph and the first half of a second paragraph, and its turn is open. The timeline shows the first paragraph and not the second.",
+    "words": "No setting was changed. The agent sent one full paragraph and the first half of a second paragraph, and then it sends nothing for 2 seconds. Its turn is open. The timeline shows the first paragraph and not the second.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-28",
-    "cites": ["SP-TH-76", "SP-TH-90", "LP-235"]
+    "cites": ["SP-TH-76", "SP-TH-90", "LP-235", "AS-3318"]
   },
   {
     "id": "ST-28.5",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "No setting was changed. The agent sent the first two lines of a code block with no end, and its turn is open. The timeline does not show the code block.",
+    "words": "No setting was changed. The agent sent the first two lines of a code block with no end, and then it sends nothing for 2 seconds. Its turn is open. The timeline does not show the code block.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-28",
-    "cites": ["SP-TH-76", "SP-TH-90"]
+    "cites": ["SP-TH-76", "SP-TH-90", "AS-3318"]
   },
   {
     "id": "ST-28.6",
@@ -388,7 +388,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project \"docs\" is selected on the page Threads and has its own value for \"Response streaming\". A person clicks the reset button of the row, which has the tooltip \"Reset to inherited value\". The row shows the value of the machine.",
+    "words": "\"Response streaming\" is \"Show finished paragraphs\" for the machine and \"Wait for the full response\" for the Project \"docs\", which is selected on the page Threads. A person clicks the reset button of the row, which has the tooltip \"Reset to inherited value\". The select shows \"Show finished paragraphs\", the reset button goes, and the Settings file of the Project has no `threads.responseStreaming`.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-28",

@@ -11,37 +11,61 @@
         "words": "SP-AP-229: the active custom theme goes away other than by \"Remove theme\": a person deletes `themes/<id>.json` by hand (AS-3303 permits it) or makes it not valid. SP-AP-229 gives the fallback for a removal (the mode goes back to \"Cogwork\"); no line of ST-08 has this case and ST-08 does not list the row (the `notHere` reason gives it to ST-07, which has only the button). Add a line: \"Dusk\" is active, the file is deleted, the app shows the colors of \"Cogwork\".",
         "source": "SP-AP-229",
         "verdict": "not-covered",
-        "rows": ["ST-08.17", "ST-08.18"]
+        "rows": ["ST-08.17", "ST-08.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-08.22", "ST-08.23"]
+        }
       },
       {
         "words": "SP-FR-263: after the Tool selects a theme or sets the color scheme, the open page also shows the reset button \"Reset Themes to default\" or \"Reset Color scheme to default\" (AS-3301). ST-08.2 and ST-08.3 check only colors and circles.",
         "source": "SP-FR-263",
         "verdict": "in-part",
-        "rows": ["ST-08.2", "ST-08.3"]
+        "rows": ["ST-08.2", "ST-08.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-08.2", "ST-08.3"]
+        }
       },
       {
         "words": "MA-Q11: \"The same id changes the theme, and the Tool then selects it.\" ST-08.13 starts with `nightfall` active, so it passes when an update does not select. Start with a different theme active.",
         "source": "MA-Q11",
         "verdict": "in-part",
-        "rows": ["ST-08.13"]
+        "rows": ["ST-08.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-08.13"]
+        }
       },
       {
         "words": "ST-08.14 says that a write with a color `\"not-a-color\"` fails. No row states a check of colors. In t3code only `canvas` and `accent` need a hex value; a role in `colors` takes any text of 1 to 64 characters (`packages/contracts/src/server.ts:1001-1015`). Name the field (for example `canvas`), or the line is false for a role color.",
         "source": "MA-Q11",
         "verdict": "wrong",
-        "rows": ["ST-08.14"]
+        "rows": ["ST-08.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-08.14"]
+        }
       },
       {
         "words": "ST-08.15 quotes \"Duplicate Nightfall\", \"Edit Nightfall\", \"Export Nightfall\" and \"Remove Nightfall\". Its cites (AS-3303, SP-AP-226) do not give these accessible names. SP-AP-22 and SP-AP-164 do: add them to `cites` and `bears`.",
         "source": "SP-AP-164",
         "verdict": "wrong",
-        "rows": ["ST-08.15"]
+        "rows": ["ST-08.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-08.15"]
+        }
       },
       {
         "words": "`files` of ST-08: `apps/web/src/themePalette.ts` (the published themes become themes of the client: `storePublishedEnvironmentThemes`) and `packages/contracts/src/server.ts` (the schema and the check of a theme file, lines 1001-1050) hold parts of the feature and are not listed.",
         "source": "ST-08",
         "verdict": "not-covered",
-        "rows": ["ST-08"]
+        "rows": ["ST-08"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-08"]
+        }
       }
     ]
   },
@@ -67,79 +91,131 @@
           "ST-09.36",
           "ST-09.37",
           "ST-09.38"
-        ]
+        ],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "SP-AP-177, SP-AP-149 and SP-AP-150 decide the content of the lists. So the lines stay. The fault is on the side of the Scenario abilities: no row lets a Scenario set the installed fonts. The entry for `verification-proof` is written."
+        }
       },
       {
         "words": "SP-AP-141: the accessible name \"Code font family\" of the picker in the row \"Code font\" is in no line, and no line selects a font there. So no line shows that with \"Separate fonts\" on, the code font changes code blocks, diffs and file previews and leaves the terminal as it is.",
         "source": "SP-AP-141",
         "verdict": "not-covered",
-        "rows": ["ST-09.8", "ST-09.25"]
+        "rows": ["ST-09.8", "ST-09.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09.55"]
+        }
       },
       {
         "words": "SP-AP-150: the pickers of \"Code font\" and \"Terminal font\" list only monospace fonts. ST-09.37 checks only \"Monospace font\".",
         "source": "SP-AP-150",
         "verdict": "in-part",
-        "rows": ["ST-09.37"]
+        "rows": ["ST-09.37"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09.56"]
+        }
       },
       {
         "words": "SP-AP-180: the code font size applies in code blocks of messages, diffs and file previews. ST-09.26 checks the preview of Settings and ST-09.22 the terminal; no line of ST-09 checks a code block, a diff or a file preview at the size.",
         "source": "SP-AP-180",
         "verdict": "in-part",
-        "rows": ["ST-09.21", "ST-09.26"]
+        "rows": ["ST-09.21", "ST-09.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09.57"]
+        }
       },
       {
         "words": "SP-AP-132: the accessible name \"Prompt font preview\" is in no line. A picture does not show it.",
         "source": "SP-AP-132",
         "verdict": "in-part",
-        "rows": ["ST-09.17"]
+        "rows": ["ST-09.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09.17"]
+        }
       },
       {
         "words": "SP-AP-140: the accessible name \"Terminal font preview\" is in no line. A picture does not show it.",
         "source": "SP-AP-140",
         "verdict": "in-part",
-        "rows": ["ST-09.27"]
+        "rows": ["ST-09.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09.27"]
+        }
       },
       {
         "words": "SP-AP-135: `json`/`jsonc` show the braces icon, `md`/`mdx` the Markdown icon, `css` the CSS icon, each other name a general file icon, from the text after the last \".\" in lower case; SP-AP-181 asks for the full set of t3code. Lines check only TypeScript and React.",
         "source": "SP-AP-135",
         "verdict": "in-part",
-        "rows": ["ST-09.19", "ST-09.20"]
+        "rows": ["ST-09.19", "ST-09.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09.58", "ST-09.59"]
+        }
       },
       {
         "words": "SP-AP-178 / AS-3307: a picked font that the test says is not monospace shows the toast \"“{font}” isn't monospace\" / \"Code and terminal need a fixed-width font, so the current font was kept.\" and the current font stays. AS-3307 has the proof `scenario`, and no line has the toast. Add the line, or say that a module test proves it.",
         "source": "SP-AP-178",
         "verdict": "in-part",
-        "rows": ["ST-09.37", "AS-3307"]
+        "rows": ["ST-09.37", "AS-3307"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3307", "AS-3311"]
+        }
       },
       {
         "words": "SP-AP-182, SP-FR-116, SP-FR-117: when `settings.jsonc` does not parse, each control of the font rows is read-only (the size selects, the switch \"Separate fonts\"), and the tooltip also opens with the keyboard focus. ST-09.52 checks one picker with a click.",
         "source": "SP-AP-182",
         "verdict": "in-part",
-        "rows": ["ST-09.52"]
+        "rows": ["ST-09.52"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09.60", "ST-09.61"]
+        }
       },
       {
         "words": "SP-FR-112: a row that is read-only has no reset button, also when the file held the key before it stopped parsing. No line has the case.",
         "source": "SP-FR-112",
         "verdict": "in-part",
-        "rows": ["ST-09.52", "ST-09.53"]
+        "rows": ["ST-09.52", "ST-09.53"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09.62"]
+        }
       },
       {
         "words": "SP-FR-62: a search jump to \"Separate fonts\" opens the closed fold \"Advanced\" of \"Typography\" and puts the focus on the row. ST-09 does not list the row and has no line.",
         "source": "SP-FR-62",
         "verdict": "not-covered",
-        "rows": ["ST-09.48"]
+        "rows": ["ST-09.48"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09.63"]
+        }
       },
       {
         "words": "SP-FR-207, SP-FR-263: a change of a font setting by the Tool `settings` or by hand in `settings.jsonc` shows in the open Settings page and takes effect at once (value, reset button, banner). ST-09 lists neither row and has no line. Add the two rows to `bears` and a line with the page open (form of ST-06.43).",
         "source": "SP-FR-263",
         "verdict": "not-covered",
-        "rows": ["ST-09"]
+        "rows": ["ST-09"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09.64", "ST-09.65", "ST-09.66"]
+        }
       },
       {
         "words": "`files` of ST-09: `apps/web/src/pierre-icons.ts` (the file name to icon set that SP-AP-181 asks for in full; `PierreEntryIcon.tsx` only draws it) is not listed.",
         "source": "SP-AP-181",
         "verdict": "not-covered",
-        "rows": ["ST-09"]
+        "rows": ["ST-09"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-09"]
+        }
       }
     ]
   },
@@ -155,61 +231,101 @@
         "words": "SP-AP-236 gives thread details the reset rule \"the file holds the key\" (also SP-FR-110, SP-AP-195); SP-AP-52 shows the button only \"when one item or more is not at its default\", and t3code stores only differences. The two disagree for an item that a person turns off and on again. No line has the case and no assumption names the choice (AS-3301 does it only for color scheme and themes).",
         "source": "SP-AP-236",
         "verdict": "not-covered",
-        "rows": ["ST-11.8", "AS-3301"]
+        "rows": ["ST-11.8", "AS-3301"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-11.37"]
+        }
       },
       {
         "words": "ST-11.25 ends in \"The right panel is open at its full width at once\". A Scenario cannot end in a motion or a time (`common.md`): a check that waits passes also with 400 ms of motion. AS-3313 says the same and gives it the proof `module-test`. Remove the line or give the assumption the proof alone.",
         "source": "AS-3313",
         "verdict": "wrong",
-        "rows": ["ST-11.25", "AS-3313"]
+        "rows": ["ST-11.25", "AS-3313"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3313"]
+        }
       },
       {
         "words": "ST-11.35 describes the warning (\"starts with \\\"settings.jsonc\\\" and ends with \\\"The value is ignored.\\\"\") and does not quote it. SP-FR-132 has no \"Expected …\" text for a list of items, and no assumption gives one.",
         "source": "SP-FR-132",
         "verdict": "wrong",
-        "rows": ["ST-11.35"]
+        "rows": ["ST-11.35"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-11.35", "AS-3317"]
+        }
       },
       {
         "words": "ST-11.29 quotes \"Reset Render math to default\". Its cites (SP-AP-195, SP-FR-110) do not give this accessible name; SP-FR-109 does, and ST-11 does not list it.",
         "source": "SP-FR-109",
         "verdict": "wrong",
-        "rows": ["ST-11.29"]
+        "rows": ["ST-11.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-11.29"]
+        }
       },
       {
         "words": "SP-AP-171: does the menu item \"Reset to default\" also put the order of the card back, and is it enabled when only the order changed (t3code: yes)? ST-11.9 checks only the button of the row.",
         "source": "SP-AP-171",
         "verdict": "in-part",
-        "rows": ["ST-11.6", "ST-11.9"]
+        "rows": ["ST-11.6", "ST-11.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-11.38"]
+        }
       },
       {
         "words": "AS-3306: \"each key, writes the value\" of the slider. ST-11.20 and ST-11.21 check only the value box; no line checks the file after a key.",
         "source": "AS-3306",
         "verdict": "in-part",
-        "rows": ["ST-11.20", "ST-11.21"]
+        "rows": ["ST-11.20", "ST-11.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-11.20"]
+        }
       },
       {
         "words": "SP-FR-112: a read-only row has no reset button. ST-11 has no line for a key in the file and then a file that does not parse.",
         "source": "SP-FR-112",
         "verdict": "in-part",
-        "rows": ["ST-11.34"]
+        "rows": ["ST-11.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-11.39"]
+        }
       },
       {
         "words": "SP-FR-251: a file that does not parse keeps its last good values (a changed switch, slider and item list stay). ST-11 does not list the row; ST-11.34 starts from defaults only.",
         "source": "SP-FR-251",
         "verdict": "not-covered",
-        "rows": ["ST-11.34"]
+        "rows": ["ST-11.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-11.40"]
+        }
       },
       {
         "words": "SP-FR-207, SP-FR-263: a change of a display option by the Tool `settings` or by hand in `settings.jsonc` shows in the open Settings page and takes effect at once (value, reset button, banner). ST-11 lists neither row and has no line. Add the two rows to `bears` and a line with the page open (form of ST-06.43).",
         "source": "SP-FR-263",
         "verdict": "not-covered",
-        "rows": ["ST-11"]
+        "rows": ["ST-11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-11.41", "ST-11.42", "ST-11.43"]
+        }
       },
       {
         "words": "`files` of ST-11: the panels that take the time of \"Panel animations\" (SP-AP-169, AS-3313) are in `apps/web/src/components/AppSidebarLayout.tsx`, `components/ui/sidebar.tsx` and `components/chat/ChatTerminalDrawers.tsx`, which are not listed.",
         "source": "SP-AP-169",
         "verdict": "not-covered",
-        "rows": ["ST-11"]
+        "rows": ["ST-11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-11"]
+        }
       }
     ]
   },
@@ -225,31 +341,51 @@
         "words": "SP-FR-112: the row has no reset button while the file does not hold the key (new Data folder) and while it is read-only. ST-12 does not list the row; ST-12.1 and ST-12.12 do not say it.",
         "source": "SP-FR-112",
         "verdict": "not-covered",
-        "rows": ["ST-12.1", "ST-12.12"]
+        "rows": ["ST-12.1", "ST-12.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-12.15", "ST-12.17"]
+        }
       },
       {
         "words": "SP-FR-251: a file that does not parse keeps the last good value: with \"Main view\" set, the select still shows \"Main view\". ST-12 does not list the row; ST-12.12 does not give the value.",
         "source": "SP-FR-251",
         "verdict": "not-covered",
-        "rows": ["ST-12.12"]
+        "rows": ["ST-12.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-12.16"]
+        }
       },
       {
         "words": "SP-FR-207, SP-FR-263: a change of \"Open subagents and side chats in\" by the Tool `settings` or by hand in `settings.jsonc` shows in the open Settings page and takes effect at once (value, reset button, banner). ST-12 lists neither row and has no line. Add the two rows to `bears` and a line with the page open (form of ST-06.43).",
         "source": "SP-FR-263",
         "verdict": "not-covered",
-        "rows": ["ST-12"]
+        "rows": ["ST-12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-12.18", "ST-12.19", "ST-12.20"]
+        }
       },
       {
         "words": "ST-12.10 quotes \"Reset Open subagents and side chats in to default\". Its cites (SP-CH-20, SP-FR-110) do not give this accessible name; SP-FR-109 does, and ST-12 does not list it.",
         "source": "SP-FR-109",
         "verdict": "wrong",
-        "rows": ["ST-12.10"]
+        "rows": ["ST-12.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-12.10"]
+        }
       },
       {
         "words": "`files` of ST-12: `packages/client-runtime/src/sideThread.ts` (where a side thread opens, and what a modifier or middle click means) is not listed.",
         "source": "SP-CH-14",
         "verdict": "not-covered",
-        "rows": ["ST-12"]
+        "rows": ["ST-12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-12"]
+        }
       }
     ]
   }

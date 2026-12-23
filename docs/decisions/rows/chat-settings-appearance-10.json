@@ -22,19 +22,6 @@
     "cites": ["SP-AP-170", "SP-AP-61", "AS-3306"]
   },
   {
-    "id": "ST-11.25",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The system asks for less motion, and \"Panel animations\" is 400 ms. A person clicks \"Toggle right panel\". The right panel is open at its full width at once.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/panelAnimations.ts#L38"
-    ],
-    "proof": "scenario",
-    "feature": "ST-11",
-    "cites": ["SP-AP-234", "SP-AP-169", "AS-3313"]
-  },
-  {
     "id": "ST-11.26",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -78,7 +65,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-11",
-    "cites": ["SP-AP-195", "SP-FR-110"]
+    "cites": ["SP-AP-195", "SP-FR-110", "SP-FR-109"]
   },
   {
     "id": "ST-11.30",
@@ -142,11 +129,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `settings.jsonc` has a text in place of the thread details items. A person opens the page Appearance. The button shows \"11 of 14 on\", and the row \"Thread details\" shows a warning text that starts with \"settings.jsonc\" and ends with \"The value is ignored.\"",
+    "words": "The file `settings.jsonc` has the text `\"all\"` in place of the list of the thread details items. A person opens the page Appearance. The button shows \"11 of 14 on\", and the row \"Thread details\" shows \"settings.jsonc \"all\" is not valid. Expected a list of thread details items. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-11",
-    "cites": ["SP-AP-182", "SP-AP-236", "SP-FR-146"]
+    "cites": ["SP-AP-182", "SP-AP-236", "SP-FR-146", "SP-FR-132", "AS-3236", "AS-3317"]
   },
   {
     "id": "ST-11.36",
@@ -258,7 +245,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-12",
-    "cites": ["SP-CH-4"]
+    "cites": ["SP-CH-4", "SP-CH-1"]
   },
   {
     "id": "ST-12.10",
@@ -269,7 +256,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-12",
-    "cites": ["SP-CH-20", "SP-FR-110"]
+    "cites": ["SP-CH-20", "SP-FR-110", "SP-FR-109"]
   },
   {
     "id": "ST-12.11",
@@ -333,11 +320,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The slider \"Contrast\" is at 100 and has the focus. A person presses Arrow Right. The value box shows \"105%\".",
+    "words": "The slider \"Contrast\" is at 100 and has the focus. A person presses Arrow Right. The value box shows \"105%\", and the file `settings.jsonc` has `105` for `interface.contrast`.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-26",
-    "cites": ["SP-AP-27", "SP-AP-28", "SP-D13", "SP-AP-188"]
+    "cites": ["SP-AP-27", "SP-AP-28", "SP-D13", "SP-AP-188", "AS-3306"]
   },
   {
     "id": "ST-26.3",
@@ -355,7 +342,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person presses the pointer on the thumb of \"Contrast\", moves it to 200, and does not release it. The borders of the app have a stronger color than at 100%.",
+    "words": "A person presses the pointer on the thumb of \"Contrast\", moves it to 200, and does not release it. The muted text and the borders of the app have a stronger color than at 100%.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-26",

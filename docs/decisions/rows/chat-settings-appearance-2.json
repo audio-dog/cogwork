@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-06",
-    "cites": ["AS-3301", "SP-AP-236", "SP-FR-110"]
+    "cites": ["AS-3301", "SP-AP-236", "SP-FR-110", "SP-FR-109"]
   },
   {
     "id": "ST-06.38",
@@ -70,11 +70,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The page Appearance is open. A person writes the color scheme `dark` into the file `settings.jsonc` by hand. The app shows dark colors with no restart, and the tile \"Dark\" is selected.",
+    "words": "The page Appearance is open. A person writes the color scheme `dark` into the file `settings.jsonc` by hand. The app shows dark colors with no restart, the tile \"Dark\" is selected, and the button \"Reset Color scheme to default\" shows.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-06",
-    "cites": ["SP-FR-207", "SP-AP-160"]
+    "cites": ["SP-FR-207", "SP-AP-160", "AS-3301", "SP-AP-236"]
   },
   {
     "id": "ST-06.44",
@@ -114,7 +114,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The theme is \"Cogwork\", and the app shows light colors. The background is `oklch(1 0 0)`, and a primary button is `oklch(0.205 0 0)`.",
+    "words": "The theme is \"Cogwork\", the app shows light colors, and the dialog \"Sidebar thread rows\" of the page Appearance is open. The background of the window is `oklch(1 0 0)`, and the button \"Done\" of the dialog is `oklch(0.205 0 0)`.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-06",
@@ -125,7 +125,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The theme is \"Cogwork\", and the app shows dark colors. The background is `oklch(0.145 0 0)`, and a primary button is `oklch(0.922 0 0)`.",
+    "words": "The theme is \"Cogwork\", the app shows dark colors, and the dialog \"Sidebar thread rows\" of the page Appearance is open. The background of the window is `oklch(0.145 0 0)`, and the button \"Done\" of the dialog is `oklch(0.922 0 0)`.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-06",

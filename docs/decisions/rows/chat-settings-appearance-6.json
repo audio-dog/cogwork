@@ -43,7 +43,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog shows \"Already installed\" for \"Rosewood\". A person clicks \"Keep both\". The grid has the card \"Rosewood\" and a second card with a new name.",
+    "words": "A person pasted a theme with the name \"Rosewood\" into \"Theme JSON\", and the dialog shows \"Already installed\" for \"Rosewood\". The person clicks \"Keep both\". The grid has the cards \"Rosewood\" and \"Rosewood (1)\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L363"
     ],
@@ -121,7 +121,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person drops three files on the area \"Theme file\": the theme \"Rosewood\", and `a.json` and `b.json`, which are not valid JSON. The grid has the card \"Rosewood\", the dialog stays open, and the alert has one part for `a.json` and one for `b.json`, with \"; \" between them.",
+    "words": "A person drops three files on the area \"Theme file\": the theme \"Rosewood\", and `a.json` and `b.json`, which are not valid JSON. The grid has the card \"Rosewood\", the dialog stays open, and the alert shows \"a.json: That theme file is not valid JSON.; b.json: That theme file is not valid JSON.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L278"
     ],
@@ -262,7 +262,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The search has the result \"Nord\" with 1,200 downloads, a description and a source. The result shows \"Nord\", \"1.2K downloads\", the description, the link \"View source for Nord\" and the button \"Install Nord\", which shows \"Install\".",
+    "words": "The search has the result \"Nord\" of the publisher \"arctic\" with 1,200 downloads, a description and a source. The result shows \"Nord\", \"arctic · 1.2K downloads\", the description, the link \"View source for Nord\" and the button \"Install Nord\", which shows \"Install\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L438"
     ],
@@ -275,7 +275,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The search has a result with 1 download and no description. The result shows \"1 download\" and \"A community color theme for your editor.\"",
+    "words": "The search has a result of the publisher \"arctic\" with 1 download and no description. The result shows \"arctic · 1 download\" and \"A community color theme for your editor.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L455"
     ],
@@ -288,7 +288,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The search has the result \"Nord\", which has one variant. A person clicks \"Install Nord\". The dialog closes, a toast shows \"Nord added\", and the grid has the card \"Nord\".",
+    "words": "The search has the result \"Nord\", which has one variant, for dark mode. A person clicks \"Install Nord\". The dialog closes, a toast shows \"Nord added\" and \"It’s now your dark theme.\", and the circle of the card \"Nord\" is selected.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L270"
     ],
