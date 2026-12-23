@@ -1,0 +1,33 @@
+docs/decisions/rows/1523-features-turn-control-1.json
+  s_c8d82926218d7d::t_a7c87b9c4aebdd 14-22,36-49,63-66,94-106,120-127,141-155,173-179,193-203,217-231,246-254,269-280,295-304,318-331,346-349,367-370,385-391
+docs/decisions/rows/1532-deletion-list-p19-1.json
+  s_c8d82926218d7d::t_e4cbe345ffd444 19
+docs/decisions/rows/1532-map-check-open-1.json
+  s_c8d82926218d7d::t_240db65fa7c796 1-17
+docs/decisions/rows/1535-chat-home-catalog-5.json
+  s_c8d82926218d7d::t_26ede4c908cba5 425,441
+docs/decisions/rows/1537-map-check-open-1.json
+  s_c8d82926218d7d::t_7e18370d92af01 1-77
+docs/decisions/rows/1538-map-check-open-1.json
+  s_c8d82926218d7d::t_68ed4de522ed5c 1-89
+docs/decisions/rows/1696-map-check-open-1.json
+  s_c8d82926218d7d::t_56ab0cc9ee25ac 1-58
+docs/decisions/rows/1783-recorder-move-1.json
+  s_c8d82926218d7d::t_deb66e6e30558a 8-11,20,36-38,48-51,62-64,75-77,88-90,101-103,114-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "380b4cb4b08395f3b7ab36dab2666ab383764a5b",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
