@@ -79,7 +79,9 @@
       "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
       "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
       "packages/provider-cursor/src/server/adapter.ts",
-      "apps/web/src/components/chat/AssistantSelectionToolbar.tsx"
+      "apps/web/src/components/chat/AssistantSelectionToolbar.tsx",
+      "apps/server/src/workspace/WorkspaceFileSystem.ts",
+      "apps/server/src/workspace/WorkspacePaths.ts"
     ],
     "bears": [
       "HI-52",
