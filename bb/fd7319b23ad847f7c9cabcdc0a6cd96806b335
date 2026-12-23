@@ -1,0 +1,41 @@
+docs/decisions/areas/chat-threads-panel.json
+  s_c8d82926218d7d::t_b1d463aaea5f22 301-308
+docs/decisions/audits/chat-threads-panel-4-2.json
+  s_c8d82926218d7d::t_32aa3c03ad2729 14-18,24-28,34-38,54-58,64-68,74-78,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248
+docs/decisions/audits/chat-threads-panel-4.json
+  s_c8d82926218d7d::t_d76270bf87fdbc 14-18,24-28,44-48,54-58,74-78,84-88,94-98,104-108,114-118,124-128,144-148,154-158
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_c29f2b29a006ca 160,203-205,279-284,321-322,390-393
+docs/decisions/rows/1523-features-threads-detail-3.json
+  s_c8d82926218d7d::t_4a7af3f745354a 63-65,110-114
+docs/decisions/rows/1537-threads-panel-1.json
+  s_c8d82926218d7d::t_57f69030379c8f 245
+docs/decisions/rows/1537-threads-panel-10.json
+  s_c8d82926218d7d::t_704fb72dc05a6e 1-259
+docs/decisions/rows/1537-threads-panel-3.json
+  s_c8d82926218d7d::t_72d0addc206577 96,341,347,354,358,365,369,376,380,387,391
+docs/decisions/rows/1537-threads-panel-4.json
+  s_c8d82926218d7d::t_247d0db82554ba 357,361
+docs/decisions/rows/1537-threads-panel-5.json
+  s_c8d82926218d7d::t_21eea2957fff13 378,382
+docs/decisions/rows/1537-threads-panel-6.json
+  s_c8d82926218d7d::t_bf9fd4c740f64c 66
+docs/decisions/rows/1537-threads-panel-assumptions-1.json
+  s_c8d82926218d7d::t_8e734126968400 95,113-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bbfd7319b23ad847f7c9cabcdc0a6cd96806b335",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
