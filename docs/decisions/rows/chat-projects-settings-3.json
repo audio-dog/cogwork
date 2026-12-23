@@ -44,6 +44,17 @@
     "cites": ["SP-PR-280", "PM-10", "AS-3808"]
   },
   {
+    "id": "PJ-10.105",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of a Project is a Repository with no commit. A person selects the Project on the page Projects and opens the select of the row \"Workspace\". The option \"New worktree\" is disabled and has the description \"This repository has no commit yet.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-10",
+    "cites": ["SP-PR-280", "PM-31", "AS-4620"]
+  },
+  {
     "id": "PJ-10.72",
     "ticket": 1537,
     "kind": "acceptance-line",

@@ -167,7 +167,7 @@
     ],
     "proof": "scenario",
     "feature": "PJ-12",
-    "cites": ["CD-04"]
+    "cites": ["CD-04", "SP-HA-302"]
   },
   {
     "id": "PJ-12.11",

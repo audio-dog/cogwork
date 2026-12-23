@@ -77,11 +77,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"All projects\" is selected in Settings. A person types \"remove project\" in the search of Settings and clicks the result \"Remove project\". The page Projects shows \"Choose a project to manage its name, icon, repositories and actions.\"",
+    "words": "\"All projects\" is selected in Settings. A person types \"remove project\" in the search of Settings and clicks the result \"Remove project\". The page Projects shows \"Choose a project to manage its name, icon, repositories and actions.\" The keyboard focus is on the Project picker.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-13",
-    "cites": ["AS-3707"]
+    "cites": ["AS-3216"]
+  },
+  {
+    "id": "PJ-13.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the selected Project \"docs-site\" on the page Projects. The page shows only its title, the Project picker and \"This project is no longer available.\", and it has no button that brings the Project back.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-27", "SP-PR-26"]
   },
   {
     "id": "PJ-14.22",
@@ -99,11 +110,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"All projects\" is selected in Settings. A person types \"name\" in the search of Settings and clicks the result \"Name\" of the page Projects. The page Projects shows \"Choose a project to manage its name, icon, repositories and actions.\"",
+    "words": "\"All projects\" is selected in Settings. A person types \"name\" in the search of Settings and clicks the result \"Name\" of the page Projects. The page Projects shows \"Choose a project to manage its name, icon, repositories and actions.\" The keyboard focus is on the Project picker.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-14",
-    "cites": ["AS-3707"]
+    "cites": ["AS-3216"]
   },
   {
     "id": "PJ-16.15",

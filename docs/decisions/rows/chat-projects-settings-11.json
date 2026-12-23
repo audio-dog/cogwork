@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread of \"cogwork\" uses a model of Codex, and \"Enable Codex\" is off for \"docs-site\" only. A person opens the thread. No banner shows \"Codex is turned off.\"",
+    "words": "A thread of \"cogwork\" uses a model of Codex, and \"Enable Codex\" is off for \"docs-site\" only. A person opens the thread. No banner shows \"Codex is turned off\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-11",
@@ -16,10 +16,12 @@
     "kind": "acceptance-line",
     "system": "chat",
     "words": "The agent works in a thread of \"docs-site\" on a model of Codex. A person turns \"Enable Codex\" off for \"docs-site\". The turn continues to its end, and the timeline shows the reply.",
-    "sources": [],
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/project-settings.md#L13"
+    ],
     "proof": "scenario",
     "feature": "PJ-11",
-    "cites": ["AS-3818"]
+    "cites": []
   },
   {
     "id": "PJ-11.29",
