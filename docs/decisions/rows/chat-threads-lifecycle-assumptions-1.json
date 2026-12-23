@@ -211,5 +211,28 @@
     "sources": [],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-223",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-620 says that the prototype is not a decision to leave out the section labels that t3code shows during a drag, and LP-D5 shows a heading only when it has threads. In t3code these labels are the places to drop a card, so they show also for a group with no thread. The spec assumes that, while a person drags a card, the list has the label \"Pinned\" above the pinned cards and the label \"Active\" above the active cards, also when the group has no thread. A box with the text \"Active\" shows when no card is active. LP-D5 applies to the shelf \"Settled\" during a drag also. The other choice: a label shows during a drag only when its group has a thread.",
+    "reason": "MA-620 names the labels of the drag. With no thread pinned, the label \"Pinned\" is the place where a person pins the first thread by a drag. The reason of LP-D5 names only the shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-224",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The page Archive mounts the rows of a Project in chunks. The spec assumes a test of the module for the chunks: a chunk has 50 rows, a page with 120 archived threads mounts only the chunks near the visible part, and a chunk that is not mounted keeps its place with 67 px for each row. The other choice: no proof for the size of a chunk.",
+    "reason": "SP-AR-50 gives the two numbers, and a picture of the page does not show which rows are mounted.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-AR-50"]
   }
 ]

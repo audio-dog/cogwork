@@ -464,7 +464,9 @@
       "MA-620",
       "KB-29",
       "MA-618",
-      "MA-433"
+      "MA-433",
+      "LP-31",
+      "AS-223"
     ]
   },
   {
@@ -490,8 +492,6 @@
       "apps/web/src/components/sidebar/SidebarDraftBlock.tsx"
     ],
     "bears": [
-      "WM-46",
-      "NW-05",
       "LP-91",
       "LP-92",
       "LP-93",
@@ -533,7 +533,8 @@
       "apps/web/src/components/settings/ThreadTitleInstructionsSettings.tsx",
       "apps/web/src/components/settings/SettingsPanels.tsx",
       "apps/web/src/components/chat/useThreadLifecycle.tsx",
-      "packages/provider-core/src/server/textGenerationPrompts.ts"
+      "packages/provider-core/src/server/textGenerationPrompts.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts"
     ],
     "bears": [
       "CM-21",
@@ -591,7 +592,9 @@
       "MA-433",
       "MA-718",
       "MA-733",
-      "MA-760"
+      "MA-760",
+      "SP-TH-6",
+      "SP-TH-2"
     ]
   }
 ]

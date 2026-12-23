@@ -144,7 +144,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-19",
-    "cites": ["SP-TH-59", "SP-TH-88"]
+    "cites": ["SP-TH-59", "SP-TH-88", "AS-2316"]
   },
   {
     "id": "TH-21.13",

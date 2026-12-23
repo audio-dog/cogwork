@@ -261,7 +261,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-19",
-    "cites": ["WR-Q12"]
+    "cites": ["WR-Q12", "AS-222"]
   },
   {
     "id": "TH-21.1",

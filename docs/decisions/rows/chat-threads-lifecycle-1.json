@@ -383,11 +383,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The filter \"Needs you\" has the thread of a Run that ended as failed. A person clicks \"Settle\" on its card and then \"Undo\", and \"Needs you\" has the thread again.",
+    "words": "The thread of a Run that ended as failed has a card in the open list. A person clicks \"Settle\" on it and then \"Undo\", and the card is again at its place in the open list.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-11",
-    "cites": ["WM-46", "WR-47", "NW-05", "WR-Q6"]
+    "cites": ["WR-47", "WR-Q6"]
   },
   {
     "id": "TH-11.20",

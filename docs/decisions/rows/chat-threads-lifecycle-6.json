@@ -316,7 +316,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-17",
-    "cites": ["SP-AR-30", "SP-AR-50"]
+    "cites": ["SP-AR-30"]
   },
   {
     "id": "TH-17.32",
@@ -345,11 +345,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The filter \"Needs you\" has the thread of a Run that ended as failed. A person chooses \"Archive thread\" in the menu of its card, and \"Needs you\" does not have the thread.",
+    "words": "The thread of a Run that ended as failed has a card in the open list. A person chooses \"Archive thread\" in its menu, and the thread has a row on the page Archive and no card in the thread list.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-17",
-    "cites": ["WM-46", "WR-47", "WR-Q6"]
+    "cites": ["WR-47", "WR-Q6"]
   },
   {
     "id": "TH-18.1",

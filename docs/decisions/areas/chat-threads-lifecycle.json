@@ -247,7 +247,6 @@
       { "row": "LP-83", "reason": "TH-03: Turn a scratch thread into a Project." },
       { "row": "LP-84", "reason": "SH-10: Copy a reference." },
       { "row": "LP-85", "reason": "PJ-10: The menu item \"Project settings\"." },
-      { "row": "LP-31", "reason": "TH-08: Sections of the thread list." },
       { "row": "LP-39", "reason": "TH-47: Sidebar grouped by worktree." },
       { "row": "LP-44", "reason": "TH-39: Project filter." },
       { "row": "LP-45", "reason": "WR-D8 replaced this row." },
@@ -358,7 +357,7 @@
       { "row": "NW-A7", "reason": "AU-05: The continuations of a Run before a Park." },
       {
         "row": "SL-36",
-        "reason": "A Stop in the thread of a Run: AU-05, AU-06 build it. WM-46 has its part on Settle."
+        "reason": "A Stop in the thread of a Run: AU-05, AU-06 build it. WR-47 has its part on Settle."
       },
       {
         "row": "WR-43",
