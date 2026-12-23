@@ -3,7 +3,9 @@ import * as DateTime from "effect/DateTime";
 import type { Finding, FindingGroup } from "./finding.ts";
 import {
   blocksOf,
+  fileNameOf,
   marksWithNoEnd,
+  namedInOtherTickets,
   printSpecFiles,
   printTicketBody,
   servedIds,
@@ -293,8 +295,19 @@ const ticketIdFindings = (index: RowIndex, ticket: Ticket) => {
   return messages.flatMap((message) => found("ticket-ids", ticketName(ticket), message));
 };
 
-const ticketSizeFindings = (index: RowIndex, ticket: Ticket) => {
-  const size = printTicketBody(index, ticket.body).length;
+const ticketLabel = ({ number, draft }: Ticket) => (draft === undefined ? `#${number}` : fileNameOf(draft));
+
+export const printedBodyOf = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
+  const elsewhere = namedInOtherTickets(
+    tickets.map((ticket) => ({ label: ticketLabel(ticket), body: ticket.body })),
+  );
+  return (ticket: Ticket) => printTicketBody(index, ticket.body, elsewhere(ticketLabel(ticket)));
+};
+
+type PrintedBody = ReturnType<typeof printedBodyOf>;
+
+const ticketSizeFindings = (printedBody: PrintedBody, ticket: Ticket) => {
+  const size = printedBody(ticket).length;
   return found(
     "ticket-size",
     ticketName(ticket),
@@ -306,16 +319,19 @@ const ticketSizeFindings = (index: RowIndex, ticket: Ticket) => {
 
 export const printIsStale = "run `pnpm decisions print`";
 
-const ticketViewFindings = (index: RowIndex, ticket: Ticket) => {
-  const isStale = ticket.open && printTicketBody(index, ticket.body) !== ticket.body;
+const ticketViewFindings = (printedBody: PrintedBody, ticket: Ticket) => {
+  const isStale = ticket.open && printedBody(ticket) !== ticket.body;
   return found("view", ticketName(ticket), isStale ? printIsStale : undefined);
 };
 
-const ticketFindings = (index: RowIndex) => (ticket: Ticket) => [
-  ...ticketIdFindings(index, ticket),
-  ...ticketSizeFindings(index, ticket),
-  ...ticketViewFindings(index, ticket),
-];
+const ticketFindings = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
+  const printedBody = printedBodyOf(index, tickets);
+  return (ticket: Ticket) => [
+    ...ticketIdFindings(index, ticket),
+    ...ticketSizeFindings(printedBody, ticket),
+    ...ticketViewFindings(printedBody, ticket),
+  ];
+};
 
 const unknownIdsIn = (index: RowIndex, text: string) =>
   blocksOf(text)
@@ -346,7 +362,7 @@ export const reportAll = (evidence: Evidence, liveRunEvidence: LiveRunEvidence) 
   return [
     ...checkRows(index),
     ...index.rows.flatMap((row) => finders.flatMap((find) => find(row))),
-    ...buildTickets(evidence.tickets).flatMap(ticketFindings(index)),
+    ...buildTickets(evidence.tickets).flatMap(ticketFindings(index, evidence.tickets)),
     ...specFileFindings(index, specFiles),
   ];
 };
@@ -369,7 +385,7 @@ export const reportSpec = (evidence: Evidence, spec: SpecName) => {
 export const reportTickets = (evidence: Evidence, rows: ReadonlyArray<Row> = evidence.index.rows) => [
   ...checkRows(evidence.index),
   ...rows.flatMap(makeChain(evidence).gapToTicket),
-  ...buildTickets(evidence.tickets).flatMap(ticketFindings(evidence.index)),
+  ...buildTickets(evidence.tickets).flatMap(ticketFindings(evidence.index, evidence.tickets)),
 ];
 
 export interface PullRequest {
@@ -396,7 +412,7 @@ export const reportPullRequest = (evidence: Evidence, pullRequest: PullRequest) 
     ...checkRows(index),
     ...rowsOf(index, servedIdsOfTickets).flatMap(makeChain(evidence).unproven),
     ...unreadFiles(index, tickets, pullRequest),
-    ...tickets.flatMap(ticketFindings(index)),
+    ...tickets.flatMap(ticketFindings(index, evidence.tickets)),
     ...specFileFindings(index, specFiles),
   ];
 };

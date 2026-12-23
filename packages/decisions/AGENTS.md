@@ -202,7 +202,9 @@ Serves: TH-27, CM-12
 
 - The ticket serves each ID of the line. For a feature of the line, it also serves each acceptance
   line of the feature and each row in its `bears`.
-- `print` adds a part `<!-- decisions:serves -->` with those rows to the body of an open ticket.
+- `print` adds a part `<!-- decisions:serves -->` with those rows to the body of an open ticket. A
+  ticket that names lines and not their feature gets the feature also, with its files of t3code, as "A
+  part of". A line or a row of a feature that a different ticket names gets one line with that ticket.
 - The script also reads `**Serves:** TH-27` and `- Serves: TH-27`. It does not read a line in a code
   fence.
 - An issue with no `Serves:` line is not a build ticket. A pull request that closes no build ticket

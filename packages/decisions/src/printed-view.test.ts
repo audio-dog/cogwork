@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { printTicketBody, servedIds } from "./printed-view.ts";
+import { namedInOtherTickets, printTicketBody, servedIds } from "./printed-view.ts";
 import {
   chatSpecPath,
   chatSpecTemplate,
@@ -140,6 +140,33 @@ describe("the printed view of a build ticket", () => {
     expect(printed).toContain("  - In t3code: F2 renames a thread.");
     expect(printed).toContain("    - `.repos/t3code/apps/web/src/Sidebar.tsx`");
     expect(printTicketBody(index, body)).not.toContain("In t3code");
+  });
+
+  it("names the feature and its files in a ticket that builds a part of the feature", () => {
+    const withReference = indexRows(
+      rowsWith({ ...renameFeature, does: "F2 renames a thread.", files: ["apps/web/src/Sidebar.tsx"] }),
+    );
+    const printed = printTicketBody(withReference, "Serves: TH-27.1\n");
+
+    expect(printed).toContain("- A part of **TH-27** (feature,");
+    expect(printed).toContain("    - `.repos/t3code/apps/web/src/Sidebar.tsx`");
+    expect(printed).not.toContain("Rows that bear on it");
+  });
+
+  it("points to the ticket that names a line or a row of the feature, and does not print it again", () => {
+    const tickets = [
+      { label: "#20", body: "Serves: TH-27.1, LP-44\n" },
+      { label: "#21", body },
+    ];
+    const printed = printTicketBody(index, body, namedInOtherTickets(tickets)("#21"));
+
+    expect(printed).toContain("    - In #20: TH-27.1");
+    expect(printed).toContain("    - In #20: LP-44");
+    expect(printed).not.toContain("**TH-27.1** (acceptance line");
+    expect(printed).toContain("**LP-45** (prototype item");
+    expect(printTicketBody(index, tickets[0]?.body ?? "", namedInOtherTickets(tickets)("#20"))).toContain(
+      "**TH-27.1** (acceptance line",
+    );
   });
 
   it("follows the `Serves:` line when the line changes", () => {

@@ -29,8 +29,9 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   its own, and a row that bears on no feature. Such a row is in a `rows` part of the spec, and a ticket
   names its ID in the `Serves:` line.
 - **A ticket fits in an issue.** The body with its printed part has 65,536 characters at most. Split a
-  feature that is larger: one ticket names a part of its acceptance lines, and the ticket that builds
-  the last part names the feature.
+  feature that is larger: one ticket names a part of its acceptance lines and the rows that they cite,
+  and the ticket that builds the last part names the feature. `print` writes into the last ticket only
+  what no other ticket names, and a line with the ticket for the rest.
 - **A ticket for a screen starts from a prototype component (DC-16).** The planning notes name the
   component under `apps/desktop/src/renderer/src/` that the ticket starts from, and the parts of
   `packages/ui` that it uses. No script reads this.

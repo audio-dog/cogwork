@@ -10,13 +10,13 @@ You edit no row. You write two things: scratch files in `<scratch folder>/audit/
 
 Before you read a line of a feature, write your own list of what the rows decide for it. Take the rows from three places: the `bears` of the feature; each row that names the feature ID; and each row that you find with a search by the subject of the feature (its controls, its settings, its list). Leave out the acceptance lines and the assumptions of this work.
 
-For each row, list each thing that it decides and that a person or the agent can see: one item for each clause. "A snoozed thread: a button "Wake" ("Wake thread now")" has three items: the button, its label, its tooltip. Number the items, with the row ID of each. Write the list to `my-list-<feature>.md` in your scratch folder before you go on.
+For each row, list each thing that it decides and that a person or the agent can see: one item for each clause. Read the `reason` of the row also: it can hold a condition that the `words` do not have. "The shelf "Snoozed" shows only with a snoozed thread, and it is closed after a restart" has three items: when the shelf shows, when it does not, and its state after a restart. Number the items, with the row ID of each. Write the list to `my-list-<feature>.md` in your scratch folder before you go on.
 
 ## Part B: compare
 
 For each item of your list, give it one of four marks:
 
-- **covered:** a line of the feature states it with the same condition and the same words; or a picture compare proves it (a row of `words` or `layout`); or the row has a proof of its own that is not a Scenario; or an assumption names the choice.
+- **covered:** a line of the feature states it with the same condition and the same words; or a picture compare proves it (a row of `words` or `layout`, for a thing that a picture shows: an accessible name and a tooltip are not in a picture); or the row has a proof of its own that is not a Scenario; or an assumption names the choice.
 - **in part:** a line has it and leaves out a condition, a case or a word that the row gives.
 - **not covered:** no line has it, or the row is not in the `bears` of the feature.
 - **wrong:** a line says a different thing than the row.
@@ -25,7 +25,7 @@ For each item of your list, give it one of four marks:
 
 Read each line of the feature against each row in its `cites`:
 
-1. **True.** The same label, the same words, the same order, the same condition. A line that states more than its rows (a number, a label, a condition that no cited row has) is wrong.
+1. **True.** The same label, the same words, the same order, the same condition. A line that states more than its rows (a number, a label, a condition that no cited row has, in `words` or in `reason`) is wrong.
 2. **A Scenario can do it** ("What a Scenario can do" in `common.md`): a start that exists in that state, a result that it can check, one behaviour.
 3. **Exact words.** A label, a message or a button that the line describes and does not quote.
 4. **No two lines contradict,** in this feature, and against each line of a different feature that cites the same row.
@@ -52,10 +52,10 @@ Write `docs/decisions/audits/<spec>-<slug>-<round>.json` in your worktree: a JSO
   "covered": 44,
   "items": [
     {
-      "words": "LP-71 gives the button \"Wake\" the tooltip \"Wake thread now\". No line has the tooltip.",
-      "source": "LP-71",
+      "words": "LP-36: the shelf \"Snoozed\" does not show inside a Project scope with no snoozed thread of that Project. No line has the scope.",
+      "source": "LP-36",
       "verdict": "in-part",
-      "rows": ["TH-16.4"]
+      "rows": ["TH-16.9"]
     }
   ]
 }
