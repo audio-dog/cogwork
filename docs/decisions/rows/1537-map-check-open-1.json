@@ -1,0 +1,77 @@
+[
+  {
+    "id": "MA-1301",
+    "ticket": 1537,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The fields of a stop at a usage limit on Claude Code. Ran at a real spend limit (Claude Code 2.1.337 and 2.1.351). First a `rate_limit_event` comes. Its `rate_limit_info` has `status: \"rejected\"`, `rateLimitType: \"overage\"` (a spend limit, not a plan window), `resetsAt` (in seconds), `overageStatus: \"rejected\"`, `overageResetsAt`, `overageDisabledReason` (for example `\"org_level_disabled_until\"`) and `isUsingOverage: false`. Then an `assistant` message comes with the model `<synthetic>` and the text for the person, for example \"You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit\". Then the `result` comes with `subtype: \"success\"`, `is_error: true`, `terminal_reason: \"api_error\"` and `api_error_status: 429`. So the adapter does not read `subtype` to find the failure. The command `/context` still runs at the limit, because it makes no model call.",
+    "reason": "HA-19 decides which of these fields are the limit signal, and HE-11 has the order. The banner of HA-24 can use the fields. An adapter that expects only the values of a plan window (`five_hour`, `seven_day`) misses a spend limit.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821170339",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-for-other-tickets.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/packages/engine/prototype-usage-limits/fixtures/claude-usage-limit-stop.ndjson"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1302",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Before the rework accepts TM-02 (no worker thread for the Thread store), an agent reads the spans of the calls of the Thread store on the machine of the maintainer, while 6 to 8 real agents work. It does this in the first build in which real threads write to the store. The targets: the 95th percentile of an `append` is less than 2 ms, and no call blocks the event loop of the daemon for more than 50 ms. Each method of the store has a named span (`Effect.fn`), so this needs no new code. When the spans show that a target is not met, the corrections come in this order: first a checkpoint worker (a worker thread with its own connection that makes each checkpoint, about 20 lines), then a writer worker. Not run: the measurement with a real Harness, and the checkpoint worker with the flush of TM-04 on a busy drive.",
+    "reason": "The numbers of #1729 are from a quiet machine and a scripted adapter. With a busy drive the 95th percentile was 4.8 ms (ran). A pass on a busy machine gave times 2 to 5 times as large.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821772972",
+      "https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457",
+      "https://github.com/audio-dog/cogwork/blob/research/1729-thread-store-measurements/docs/research/thread-store-measurements.md"
+    ],
+    "proof": {
+      "none": "a measurement on the machine of the maintainer: no test can show it"
+    }
+  },
+  {
+    "id": "MA-1303",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An update of the version of `@cursor/sdk` is its own pull request. It holds the new Recordings of each Cursor case (TS-29) and the patch of the SDK for the new version (CU-05). A build ticket for a feature does not change the version. The first build ticket of the Cursor adapter selects the version and pins it.",
+    "reason": "Each Cursor case needs a new live run after an update, because the replay stands in place of the SDK. With a feature in the same pull request, a reviewer cannot see which change of a Recording comes from the feature.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7849471083",
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"
+    ],
+    "proof": {
+      "none": "a rule for one kind of pull request: a reviewer checks it"
+    }
+  },
+  {
+    "id": "MA-1304",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Three scenarios of t3code are not a case of the Harness test set, and the build does not add them. `thread_merge_back_siblings`: the merge of a fork into its parent (TH-43) is Later. `queued_cancelled_while_active`: it is a test of the module `chat-queue` (the queue cancels a message that an agent queued while a turn runs), and no Harness reports anything for it. `codex_model_reroute`: no feature needs it. Codex names the model that did the work when it changed the model, and the adapter still emits that model as a fact (MA-416). The scenarios are in `.repos/t3code/apps/server/src/orchestration-v2/testkit/fixtures/`.",
+    "reason": "TS-09 makes a t3code scenario a case only when the feature decisions say In.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7849471083",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-t3code-scenarios.md"
+    ],
+    "proof": {
+      "none": "a thing that the build does not make"
+    }
+  },
+  {
+    "id": "MA-Q16",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Yes, as one group. Each one copies t3code or follows from a decision that you made. Read three of them before the answer, because a person can feel them: TM-A1 (a power loss can lose the last records of the active threads, about 0.4 MB), PO-A6 (Cogwork declines a request that a Harness cannot keep open when no turn runs), and SS-A5 (Delete has no undo).",
+    "reason": "The question for the maintainer: Eight tickets of the map have a list \"Inferences for the accept-or-reject pass of the spec\": conclusions of an agent on what a person sees, which you did not answer one by one. They are rows (HI-A1 to HI-A8, SS-A1 to SS-A7, PO-A1 to PO-A6, PH-A1, PH-A2, PH-A4, PH-A6, PH-A7, NW-A1 to NW-A7, TM-A1, CM-A1, CM-A2, CM-A4, CM-A5 and HA-A2), but their kind is `inference`, which has no state, so no report asks you for the answer. Do you accept them as one group? What the answer changes: Yes: nothing changes in the build. The reason of each row gets \"accepted by the maintainer\" and the date. No for one of them: that row gets the words of your answer, and its features change with it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1537"
+    ],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  }
+]

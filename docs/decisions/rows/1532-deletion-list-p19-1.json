@@ -16,7 +16,7 @@
     "ticket": 1532,
     "kind": "decision",
     "system": "shared",
-    "words": "`fixtures/fake-claude.mjs` | 185 | Deleted | — | MV-09 | A Scenario instance starts it as `claude`. `--version` and `auth status` stay. The turn part must follow the Claude Agent SDK.",
+    "words": "`fixtures/fake-claude.mjs` | 185 | Deleted | — | MV-09 | A Scenario instance starts it as `claude`. The fake `claude` of `packages/harness-testing` replaces it, and that fake also answers `--version` and `auth status --json` (MA-1313).",
     "reason": "`packages/claude-code/src` Change (2026-12-21): The fake goes in the build ticket that replaces its adapter, and the fake of `harness-testing` replaces it (MV-09, MV-01, TS-15). The verdict was inferred.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md",
