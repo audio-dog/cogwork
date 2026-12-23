@@ -222,17 +222,6 @@
     "cites": ["LP-205", "MA-431", "MA-442"]
   },
   {
-    "id": "TH-28.23",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person forked the thread \"Fix the login\" of the Project \"cogwork\", and the fork is open. The breadcrumb in the top bar shows \"cogwork\", the link \"Fix the login\", and \"Fix the login fork\", with \"/\" between them.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-28",
-    "cites": ["LP-128", "LP-236"]
-  },
-  {
     "id": "TH-29.14",
     "ticket": 1537,
     "kind": "acceptance-line",

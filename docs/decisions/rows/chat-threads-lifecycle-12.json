@@ -174,5 +174,27 @@
     "proof": "scenario",
     "feature": "TH-18",
     "cites": ["SP-WT-28"]
+  },
+  {
+    "id": "TH-15.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread ended, and a Subagent works in its background. The shelf \"Working\" is open. A person clicks \"Settle\" on the card of the thread, and the thread stays in the shelf \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["MA-1004", "WR-47"]
+  },
+  {
+    "id": "TH-17.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread ended, and a Subagent works in its background. The shelf \"Working\" is open. A person right-clicks the card of the thread, and \"Archive thread\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-17",
+    "cites": ["MA-1004", "WR-47", "LP-86"]
   }
 ]

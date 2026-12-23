@@ -375,7 +375,7 @@
     "answer": "Later",
     "does": "In a fork, \"Merge back to <parent>\" puts the conversation of the fork into the source thread. An agent does it with `t3_thread_transfer`. Changed: I did not confirm which agents can receive a merge back.",
     "files": ["packages/contracts/src/orchestrationV2.ts"],
-    "bears": ["MA-601"]
+    "bears": ["MA-601", "MA-1304"]
   },
   {
     "id": "TH-44",

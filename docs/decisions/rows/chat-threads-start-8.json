@@ -26,7 +26,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread with no Project is in the open list. A person opens the context menu of its card. No item of the menu shows the ID of a feature, such as \"TH-03\".",
+    "words": "A thread with no Project is in the open list. A person opens the context menu of its card. No item of the menu shows the ID of a feature or of a row, such as \"TH-12\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-03",
@@ -125,7 +125,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The turn of a Run ended, and background work of its agent continues. A person opens the shelf \"Working\". The shelf has the card of the thread of the Run, and the card shows \"Waiting\" and the time.",
+    "words": "The turn of the thread of a Run ended, and a Subagent works in its background. A person opens the shelf \"Working\", and the shelf has the card of the thread with \"Waiting\" and the time.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",
@@ -185,5 +185,16 @@
     "proof": "scenario",
     "feature": "TH-09",
     "cites": ["KB-11"]
+  },
+  {
+    "id": "TH-01.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project \"cogwork\". A person clicks the text button \"or start without a project\". The top row of the chat column shows the breadcrumb \"No project / New thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-128", "LP-115"]
   }
 ]

@@ -127,7 +127,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-01",
-    "cites": []
+    "cites": ["LP-128"]
   },
   {
     "id": "TH-01.12",
