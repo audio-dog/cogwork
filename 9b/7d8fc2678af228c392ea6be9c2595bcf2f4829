@@ -1,0 +1,25 @@
+docs/decisions/areas/chat-threads-start.json
+  s_c8d82926218d7d::t_9a4bf97504a2d8 341-361
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_bb3f1d657ad4de 69-75,270-271,384-388
+docs/decisions/rows/chat-threads-start-4.json
+  s_c8d82926218d7d::t_d35f5332f8c6d0 290
+docs/decisions/rows/chat-threads-start-7.json
+  s_c8d82926218d7d::t_d56cbfa9abb0f7 229-250
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9b7d8fc2678af228c392ea6be9c2595bcf2f4829",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
