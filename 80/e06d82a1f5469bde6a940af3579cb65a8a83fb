@@ -1,0 +1,33 @@
+docs/decisions/areas/chat-turns-stop-resume.json
+  s_c8d82926218d7d::t_5977b698b31577 17-146
+docs/decisions/rows/1523-features-turn-control-1.json
+  s_c8d82926218d7d::t_98e34cf4b4bd6c 119-126,128-143,157-200,214-287,302-311,326-355,370-411
+docs/decisions/rows/chat-turns-stop-resume-1.json
+  s_c8d82926218d7d::t_22fb60b75dff7b 1-384
+docs/decisions/rows/chat-turns-stop-resume-2.json
+  s_c8d82926218d7d::t_2ef14923efe07f 1-370
+docs/decisions/rows/chat-turns-stop-resume-3.json
+  s_c8d82926218d7d::t_4829070e5ab786 1-399
+docs/decisions/rows/chat-turns-stop-resume-4.json
+  s_c8d82926218d7d::t_ed2fccf042e69a 1-13
+docs/decisions/rows/chat-turns-stop-resume-assumptions-1.json
+  s_c8d82926218d7d::t_1470b03db73daf 1-57
+docs/spec/chat/turns-stop-resume.md
+  s_c8d82926218d7d::t_d440319e417ebe 1-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "80e06d82a1f5469bde6a940af3579cb65a8a83fb",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
