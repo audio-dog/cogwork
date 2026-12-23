@@ -1,0 +1,49 @@
+docs/decisions/areas/workflows-cli-commands.json
+  s_c8d82926218d7d::t_1bcf82b52d60b0 14-31
+docs/decisions/audits/workflows-cli-commands-1-a.json
+  s_c8d82926218d7d::t_ea88587a259f9f 14-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238
+docs/decisions/audits/workflows-cli-commands-1-b.json
+  s_c8d82926218d7d::t_1e7ea754a3b67e 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188
+docs/decisions/rows/1523-features-automation-model-2.json
+  s_c8d82926218d7d::t_9b9a7d39a1e7c9 27-32,96-112
+docs/decisions/rows/1523-features-automation-model-3.json
+  s_c8d82926218d7d::t_7da3a2afbc9646 82-87
+docs/decisions/rows/1523-features-cli-commands-1.json
+  s_c8d82926218d7d::t_0e2d4c6536ac14 1-116
+docs/decisions/rows/workflows-cli-commands-1.json
+  s_c8d82926218d7d::t_2d459ac2564f00 213,217,268,314,318
+docs/decisions/rows/workflows-cli-commands-2.json
+  s_c8d82926218d7d::t_1b312a7971483b 29,33,132,136,209,213,231,235,242,246,253,257,264,268,334
+docs/decisions/rows/workflows-cli-commands-4.json
+  s_c8d82926218d7d::t_aec204ba927141 69,71-72,76
+docs/decisions/rows/workflows-cli-commands-5.json
+  s_c8d82926218d7d::t_63c7c74dbc5b2f 81,89,227,233
+docs/decisions/rows/workflows-cli-commands-6.json
+  s_c8d82926218d7d::t_73270e63e297eb 7,40,44,89,93,299,325
+docs/decisions/rows/workflows-cli-commands-8.json
+  s_c8d82926218d7d::t_d9237c63795c3d 1-357
+docs/decisions/rows/workflows-cli-commands-9.json
+  s_c8d82926218d7d::t_359e234cb4d952 1-367
+docs/decisions/rows/workflows-cli-commands-assumptions-1.json
+  s_c8d82926218d7d::t_a2344e431a34a9 7-8,21,36-37,128-129
+docs/decisions/rows/workflows-cli-commands-assumptions-2.json
+  s_c8d82926218d7d::t_a7aaf6ea315f26 1-68
+docs/spec/workflows/cli-commands.md
+  s_c8d82926218d7d::t_f1f57639c0ccdf 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "61e8416dcc83af7aa4e727fd28a4182ef4c28a0c",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
