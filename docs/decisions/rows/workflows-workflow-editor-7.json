@@ -125,7 +125,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Implement\" starts a Run for an issue. A person opens the thread of the Run. The first message is one folded row with a calendar icon and \"Implement · An issue has the label ready-for-agent\".",
+    "words": "The Workflow \"Implement\" starts a Run for an issue. A person opens the thread of the Run. The first message is one folded row with a calendar icon, \"Implement · An issue has the label ready-for-agent\" and the first line of the message.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
@@ -224,7 +224,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Project has a setup action. The Workflow \"Implement\" starts a Run with a new worktree folder. The timeline shows that the setup action ran in that folder.",
+    "words": "The Project has a setup action that writes the file `setup.txt`. The Workflow \"Implement\" starts a Run with a new worktree folder. The worktree folder of the Run has the file `setup.txt`.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
@@ -360,7 +360,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["NW-06", "NW-04"]
+    "cites": ["NW-06", "NW-04", "WR-65"]
   },
   {
     "id": "AU-05.237",

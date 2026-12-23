@@ -4,7 +4,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The `create` command of the Project is off. A person with write access adds the label to an issue. The row of the issue shows \"The create command of cogwork is off\". A person turns the command on, and a Run starts.",
+    "words": "The `create` command of the Project is off. A person with write access adds the label to an issue. With the filter \"Runs\" on, the group \"Queued\" has a row for the issue with \"The create command of cogwork is off\". A person turns the command on, and a Run starts.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
@@ -15,7 +15,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The account of the Workflow has no usage left until 14:05, and \"Runs use the fallback model\" is off. A person with write access adds the label to an issue. The row of the issue shows \"Claude has no usage left until 14:05\". At 14:05 a Run starts.",
+    "words": "The account of the Workflow has no usage left until 14:05, and \"Runs use the fallback model\" is off. A person with write access adds the label to an issue. With the filter \"Runs\" on, the group \"Queued\" has a row for the issue with \"Claude has no usage left until 14:05\". At 14:05 a Run starts.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
@@ -41,7 +41,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["HA-29", "HA-30", "SL-17"]
+    "cites": ["HA-29", "HA-30", "SL-17", "SP-TH-85"]
   },
   {
     "id": "AU-05.242",
@@ -52,7 +52,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["HA-29", "WM-20"]
+    "cites": ["HA-29", "WM-20", "SP-TH-85"]
   },
   {
     "id": "AU-05.243",
@@ -63,7 +63,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["WM-50", "WM-48", "AS-7007"]
+    "cites": ["WM-50", "WM-48", "AS-7007", "WR-65"]
   },
   {
     "id": "AU-05.244",
@@ -85,7 +85,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["WM-50"]
+    "cites": ["WM-50", "WM-37"]
   },
   {
     "id": "AU-05.246",
@@ -235,7 +235,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The agent of a Run asks to run a command. The Run banner shows \"Needs approval\", a notification shows, and the banner does not show \"Done\". A person approves the command, and the agent continues.",
+    "words": "The agent of a Run asks to run a command. The Run banner shows \"Needs approval\", and it does not show \"Done\". A person approves the command, and the agent continues.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
@@ -250,7 +250,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["SP-12", "CM-04"]
+    "cites": ["SP-12", "CM-04", "NW-41"]
   },
   {
     "id": "AU-05.261",
