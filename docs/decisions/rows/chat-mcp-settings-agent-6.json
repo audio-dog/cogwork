@@ -1,0 +1,123 @@
+[
+  {
+    "id": "MS-10b.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in \"Auto-accept edits\". The agent calls the Tool `mcp-servers` to give \"linear\" a new URL. The Tool call gives a failure, and the row \"linear\" shows the earlier URL.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AM-02"]
+  },
+  {
+    "id": "MS-10b.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in \"Auto\". The agent calls the Tool `mcp-servers` to remove \"linear\". The Tool call gives a failure, and the row \"linear\" is on the page \"Tools\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AM-02"]
+  },
+  {
+    "id": "MS-10b.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of Cursor is in \"Supervised\". The agent calls the Tool `mcp-servers` to add \"linear\". The Tool call gives a failure, and the page \"Tools\" has no row \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AM-02", "EN-19"]
+  },
+  {
+    "id": "MS-10b.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of Codex in \"Full access\" is in plan mode. The agent calls the Tool `mcp-servers` to add \"linear\". The Tool call gives a failure, and the page \"Tools\" has no row \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AM-02"]
+  },
+  {
+    "id": "MS-10b.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of Claude Code is in \"Full access\". The agent calls the Tool `mcp-servers` to add \"linear\". No approval request shows, and the page \"Tools\" has the row \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AM-02", "AM-04"]
+  },
+  {
+    "id": "MS-10b.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of Codex is in \"Full access\". The agent calls the Tool `mcp-servers` to add \"linear\". No approval request shows, and the page \"Tools\" has the row \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AM-02", "AM-04"]
+  },
+  {
+    "id": "MS-10b.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `mcp-servers` to add a server with the name \"cogwork\". The Tool call gives a failure with the path `name`, and the page \"Tools\" has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["SP-TO-76", "TO-40", "AS-6610"]
+  },
+  {
+    "id": "MS-10b.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `mcp-servers` to add \"linear\" with the URL \"ftp://example.com\". The Tool call gives a failure with the path `server.url`, and the page \"Tools\" has no row \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["SP-TO-80", "TO-40", "AS-6610"]
+  },
+  {
+    "id": "MS-10b.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asked for a secret with the Tool `request-secret`, and the person saved \"key-4711\". The agent adds \"linear\" with the header \"Authorization\" and the reference of that secret. The edit dialog of \"linear\" shows \"Authorization\" with the placeholder \"Saved. Type to replace it.\", and the call and its result do not have \"key-4711\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["SP-TO-110", "AS-6610"]
+  },
+  {
+    "id": "MS-10b.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"linear\" has the header \"Authorization\" with a saved secret. The agent gives \"linear\" a new URL and the header as `{ \"stored\": true }`. The next message in a thread gives the Harness the new URL and the saved secret.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AS-6610", "SP-TO-88"]
+  },
+  {
+    "id": "MS-10b.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Plugin \"Linear\" is installed. The agent calls the Tool `mcp-servers` to add a server with the name \"linear\". The Tool call gives a failure with the path `name`, and the page \"Tools\" has no row \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AS-6603", "TO-40"]
+  }
+]
