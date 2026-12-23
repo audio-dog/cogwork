@@ -27,7 +27,8 @@
     ],
     "proof": {
       "none": "a fact that each build ticket uses (CD-07)"
-    }
+    },
+    "when": "feature"
   },
   {
     "id": "MA-603",

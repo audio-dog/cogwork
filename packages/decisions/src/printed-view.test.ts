@@ -4,6 +4,7 @@ import { namedInOtherTickets, printTicketBody, servedIds } from "./printed-view.
 import {
   chatSpecPath,
   chatSpecTemplate,
+  labelItem,
   nameDecision,
   pinFeature,
   printChatSpec,
@@ -198,6 +199,14 @@ describe("the printed view of a build ticket", () => {
     expect(printed).toContain("- A picture compare of the built screen and the prototype agrees: LP-45\n");
   });
 
+  it("says for a picture compare of a row of two features that the last ticket writes the result", () => {
+    const shared = indexRows(rowsWith({ ...pinFeature, bears: [labelItem.id] }));
+    const printed = printTicketBody(shared, body);
+
+    expect(printed).toContain("the ticket that builds the last part writes the result: LP-45\n");
+    expect(printed).not.toContain("the prototype agrees: LP-45");
+  });
+
   it("does not list the proof of a row that a different ticket names", () => {
     const tickets = [
       { label: "#20", body: "Serves: TH-27.1, LP-45\n" },
@@ -240,6 +249,14 @@ describe("the printed view of a build ticket", () => {
     expect(printTicketBody(forScreens, "Serves: AU-03\n")).not.toContain("**R-01**");
     expect(printTicketBody(forHarnessCases, body)).not.toContain("**R-01**");
     expect(printTicketBody(forModuleTests, "Serves: CM-12\n")).toContain("- **R-01** (rule,");
+  });
+
+  it("prints a rule for a ticket of a feature into a ticket for a part of a feature, and not into a ticket of rows", () => {
+    const forFeatures = indexRows(rowsWith({ ...uiRule, when: "feature" }));
+
+    expect(printTicketBody(forFeatures, "Serves: TH-27.1\n")).toContain("- **R-01** (rule,");
+    expect(printTicketBody(forFeatures, body)).toContain("- **R-01** (rule,");
+    expect(printTicketBody(forFeatures, "Serves: CM-12\n")).not.toContain("**R-01**");
   });
 
   it("prints such a rule when the ticket has the row only because a line cites it, or when a feature lists the rule", () => {
