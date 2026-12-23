@@ -1,0 +1,159 @@
+[
+  {
+    "id": "AQ-13.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread, which the person started, has an agent question with the header \"Database\" and the options \"SQLite\" and \"Postgres\". The agent of the first thread calls the Tool `thread-answer` with the second thread, the request and the answer \"SQLite\". The timeline of the second thread shows \"Answered questions · Database: SQLite\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["TO-11", "TO-10", "AS-6208"]
+  },
+  {
+    "id": "AQ-13.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread, which the person started, has an agent question with the header \"Database\" and the options \"SQLite\" and \"Postgres\". The agent of the first thread calls the Tool `thread-answer` with the second thread, the request and the answer \"SQLite\". The composer of the second thread has no drawer with the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["TO-11", "LP-261"]
+  },
+  {
+    "id": "AQ-13.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread, which the person started, has an agent question with the header \"Database\" and the options \"SQLite\" and \"Postgres\". The agent of the first thread calls the Tool `thread-answer` with the second thread, the request and the answer \"SQLite\". The fake Harness of the second thread gets the answer \"SQLite\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["TO-11", "PO-60"]
+  },
+  {
+    "id": "AQ-13.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Working\" is open, and the open list has the card of a second thread with \"Input\". The agent of the first thread calls the Tool `thread-answer` with the open question of the second thread and an answer. The card of the second thread moves to the shelf \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["TO-11", "LP-62"]
+  },
+  {
+    "id": "AQ-13.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread, which the person started, has an agent question with the header \"Database\" and the options \"SQLite\" and \"Postgres\". The agent of the first thread calls the Tool `thread-answer` with the second thread and no `answers`. The Tool gives the ID of the request, the text of the question and its options, and the drawer in the second thread stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AS-6208"]
+  },
+  {
+    "id": "AQ-13.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread, which the person started, has an agent question with the header \"Database\" and the options \"SQLite\" and \"Postgres\". A person answers it in the second thread. Then the agent of the first thread calls the Tool `thread-answer` for the same request. The Tool call gives a failure, and the timeline of the second thread keeps the answer of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AS-6208", "TO-40"]
+  },
+  {
+    "id": "AQ-13.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread has a \"Command approval\" that waits. The agent of the first thread calls the Tool `thread-answer` with that thread and that request. The Tool call gives a failure, and the row of the approval still shows \"Waiting for approval\" and \"Approve\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["SL-20", "AM-05", "TO-11", "TO-40", "AS-6208"]
+  },
+  {
+    "id": "AQ-13.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The first thread is in \"Supervised\", and a second thread in \"Full access\" has an open agent question. The agent of the first thread calls the Tool `thread-answer` with that question. The Tool call gives a failure, and the card of the second thread in the open list still shows \"Input\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AM-03", "TO-40", "LP-62"]
+  },
+  {
+    "id": "AQ-13.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread that the agent of a parent thread started asks an agent question, and the turn of the parent thread ended. A new turn starts in the parent thread, and its fake Harness gets a message with the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AM-13", "TO-61"]
+  },
+  {
+    "id": "AQ-13.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread that the agent of a parent thread started asks an agent question, and the turn of the parent thread ended. The parent agent calls the Tool `thread-answer` in its wake turn. The timeline of the child thread shows the line \"Answered questions\" with that answer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AM-13", "TO-61", "LP-261"]
+  },
+  {
+    "id": "AQ-13.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread that the agent of a parent thread started asks an agent question, and the turn of the parent thread ended. The parent agent asks its person the same question in its wake turn. The drawer above the composer of the parent thread shows the question, and the question in the child thread stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AM-13", "TO-61", "LP-261"]
+  },
+  {
+    "id": "AQ-13.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread that the agent of a parent thread started asks an agent question, and the turn of the parent thread ended. The parent thread shows \"Subagent needs input\", the title of the child thread, and \"Open question\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["LP-274", "AM-13"]
+  },
+  {
+    "id": "AQ-13.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Working\" is open, and the open list has the card of a thread of a Run with \"Input\". The agent of a chat thread calls the Tool `thread-answer` with the open question of that thread and an answer. The card of the thread of the Run moves to the shelf \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["TO-10", "AM-10", "LP-62"]
+  },
+  {
+    "id": "AQ-13.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A child thread of the thread of a Run asks an agent question, and the parent agent asks the person the same question. The clock moves 3 hours forward. The card of the thread of the Run in the open list shows \"Input\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-13",
+    "cites": ["AM-13", "AM-10", "LP-62"]
+  }
+]

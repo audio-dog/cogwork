@@ -135,8 +135,43 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The agent asks to use an external app. The person allows once, for the session, or always. Changed: Claude also shows an MCP elicitation as an approval, with the app name (S `ClaudeAdapterV2.ts:14464`). The notes file says \"Codex only\".",
-    "files": ["docs/user/providers-codex.md", "apps/server/src/provider/CodexMcpElicitation.ts"],
-    "bears": ["HI-40", "AM-04"]
+    "files": [
+      "docs/user/providers-codex.md",
+      "apps/server/src/provider/CodexMcpElicitation.ts",
+      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "packages/client-runtime/src/state/threadRequests.ts",
+      "apps/web/src/components/chat/TimelinePendingApprovalRow.tsx",
+      "apps/web/src/components/chat/ComposerPendingApprovalActions.tsx",
+      "apps/web/src/components/chat/ApprovalText.tsx"
+    ],
+    "bears": [
+      "HI-40",
+      "AM-04",
+      "HI-41",
+      "HI-42",
+      "HI-43",
+      "HI-44",
+      "CU-04",
+      "LP-255",
+      "SP-A5",
+      "MA-1007",
+      "MA-754",
+      "MA-911",
+      "MA-706",
+      "MA-707",
+      "EN-17",
+      "HC-6",
+      "HC-9",
+      "HT-815",
+      "HT-816",
+      "PO-60",
+      "MA-1005",
+      "MA-1206",
+      "CP-03",
+      "BG-18",
+      "AS-6201"
+    ]
   },
   {
     "id": "AQ-09",
@@ -150,8 +185,35 @@
     "proof": "scenario",
     "answer": "In",
     "does": "An MCP server needs OAuth. The thread shows Sign in. The person approves in the browser and pastes the redirect URL.",
-    "files": ["docs/user/tools.md", "apps/web/src/components/chat/McpSignInAction.tsx"],
-    "bears": ["HI-40", "LP-264", "SP-D20"]
+    "files": [
+      "docs/user/tools.md",
+      "docs/user/providers-codex.md",
+      "apps/web/src/components/chat/McpSignInAction.tsx",
+      "apps/web/src/components/chat/McpSignInCard.tsx",
+      "apps/web/src/components/chat/McpSignInDialog.tsx",
+      "apps/web/src/components/chat/TimelineWorkEntryRow.tsx",
+      "packages/client-runtime/src/state/threadCommands.ts",
+      "apps/server/src/mcpApps/McpSignIn.ts",
+      "apps/server/src/serverSettings.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
+      "packages/shared/src/oauthCallback.ts"
+    ],
+    "bears": [
+      "HI-40",
+      "LP-264",
+      "SP-D20",
+      "SL-21",
+      "SP-TO-128",
+      "AS-2332",
+      "AM-09",
+      "AM-11",
+      "SET-01",
+      "QG-2",
+      "SP-TO-155",
+      "AS-6202",
+      "AS-6203"
+    ]
   },
   {
     "id": "AQ-10",
@@ -165,8 +227,36 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A message sent while an approval waits declines the shown approvals and goes to the agent. Placeholder: \"Send a message to decline and redirect the agent\".",
-    "files": [],
-    "bears": ["HI-45", "LP-259", "LP-262"]
+    "files": [
+      "docs/user/permission-modes.md",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "apps/web/src/components/chat/composerSend.logic.ts",
+      "apps/web/src/components/chat/composerTypingGuard.ts",
+      "apps/web/src/components/chat/useComposerTypingGuard.ts",
+      "packages/client-runtime/src/state/threadRequests.ts"
+    ],
+    "bears": [
+      "HI-45",
+      "LP-259",
+      "LP-262",
+      "HI-A3",
+      "HI-20",
+      "HI-41",
+      "LP-255",
+      "LP-287",
+      "LP-229",
+      "LP-282",
+      "LP-260",
+      "HC-8",
+      "MA-731",
+      "AM-05",
+      "HT-402",
+      "HT-1303",
+      "LP-D11",
+      "AS-6204",
+      "AS-6205"
+    ]
   },
   {
     "id": "AQ-11",
@@ -181,8 +271,14 @@
     "proof": "scenario",
     "answer": "In",
     "does": "In Full access, an approval explains its cause: an ask rule of the agent, or a safety check of the agent.",
-    "files": [],
-    "bears": ["LP-256"]
+    "files": [
+      "docs/user/permission-modes.md",
+      "packages/client-runtime/src/state/threadRequests.ts",
+      "apps/web/src/components/chat/TimelinePendingApprovalRow.tsx",
+      "apps/web/src/components/chat/ChildThreadApprovals.tsx",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts"
+    ],
+    "bears": ["LP-256", "MA-1007", "SP-A5", "MA-1006", "HT-410", "LP-255", "LP-260", "AS-6206"]
   },
   {
     "id": "AQ-12",
@@ -196,8 +292,38 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The row says \"Provider process is gone. Interrupt or restart the run to respond.\" After recovery, a question takes its answer as a message.",
-    "files": [],
-    "bears": ["HI-47", "PO-40", "LP-258", "PO-41", "PO-63"]
+    "files": [
+      "apps/web/src/components/chat/TimelinePendingApprovalRow.tsx",
+      "apps/web/src/components/chat/ChildThreadApprovals.tsx",
+      "apps/web/src/components/chat/ComposerPendingUserInputPanel.tsx",
+      "packages/client-runtime/src/state/threadRequests.ts",
+      "apps/server/src/orchestration-v2/ProviderRuntimeRecoveryService.ts",
+      "apps/server/src/orchestration-v2/ProviderSessionManager.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts"
+    ],
+    "bears": [
+      "HI-47",
+      "PO-40",
+      "LP-258",
+      "PO-41",
+      "PO-63",
+      "HT-605",
+      "HI-65",
+      "HI-46",
+      "PO-31",
+      "PO-42",
+      "SP-12",
+      "LP-63",
+      "LP-259",
+      "LP-260",
+      "LP-261",
+      "LP-287",
+      "SS-42",
+      "SS-45",
+      "BG-20",
+      "HT-606",
+      "AS-6207"
+    ]
   },
   {
     "id": "AQ-13",
@@ -211,7 +337,39 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-13", "TO-11", "TO-61", "AM-03", "TO-10"]
+    "bears": [
+      "AM-13",
+      "TO-11",
+      "TO-61",
+      "AM-03",
+      "TO-10",
+      "SL-20",
+      "AM-05",
+      "AM-08",
+      "AM-10",
+      "TO-22",
+      "TO-23",
+      "TO-30",
+      "TO-40",
+      "TO-60",
+      "HI-40",
+      "HI-47",
+      "PO-11",
+      "PO-60",
+      "CM-30",
+      "LP-62",
+      "LP-261",
+      "LP-274",
+      "AS-6208"
+    ],
+    "files": [
+      "apps/server/src/mcp/toolkits/thread/tools.ts",
+      "apps/server/src/mcp/toolkits/thread/handlers.ts",
+      "apps/server/src/mcp/McpToolAccess.ts",
+      "apps/server/src/mcp/delegatedTaskModes.ts",
+      "apps/server/src/orchestration-v2/DelegatedTaskQuestionReactor.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts"
+    ]
   },
   {
     "id": "AQ-14",
@@ -229,6 +387,6 @@
       "none": "the answer is Never"
     },
     "answer": "Never",
-    "bears": ["AM-03", "AM-05"]
+    "bears": ["AM-03", "AM-05", "SL-20"]
   }
 ]

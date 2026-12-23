@@ -13,7 +13,66 @@
     "reads": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-sp-d19-to-sp-d21.md"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "SP-TO-24",
+        "reason": "Not AQ-09: the row is about the text of a server on the Tools page of Settings, which MS-07 has. SP-D20 gives this feature the decision."
+      },
+      {
+        "row": "SP-TO-135",
+        "reason": "Not AQ-09: the row is about the text of a server on the Tools page of Settings, which MS-07 has. SP-D20 gives this feature the decision."
+      }
+    ],
+    "toOthers": [
+      { "row": "SP-D19", "feature": "ST-01" },
+      { "row": "SP-D19", "feature": "PJ-09" },
+      { "row": "SP-D21", "feature": "GI-08" },
+      { "row": "SP-D21", "feature": "GI-09" },
+      { "row": "SP-TO-24", "feature": "MS-07" },
+      { "row": "SP-TO-135", "feature": "MS-07" },
+      { "row": "MA-1007", "feature": "AQ-01" },
+      { "row": "MA-1007", "feature": "MO-05" },
+      { "row": "LP-262", "feature": "AQ-01" },
+      { "row": "LP-262", "feature": "AQ-04" },
+      { "row": "LP-287", "feature": "AQ-04" },
+      { "row": "SL-19", "feature": "AQ-04" },
+      { "row": "WR-64", "feature": "AQ-01" },
+      { "row": "WR-64", "feature": "AQ-04" },
+      { "row": "SP-CH-13", "feature": "AQ-01" },
+      { "row": "SP-CH-13", "feature": "AQ-04" },
+      { "row": "MA-706", "feature": "AQ-01" },
+      { "row": "MA-706", "feature": "AQ-03" },
+      { "row": "MA-707", "feature": "AQ-01" },
+      { "row": "MA-707", "feature": "AQ-03" },
+      { "row": "MA-723", "feature": "AQ-01" },
+      { "row": "MA-754", "feature": "AQ-01" },
+      { "row": "MA-911", "feature": "MS-04" },
+      { "row": "EN-17", "feature": "MS-04" },
+      { "row": "HT-815", "feature": "MS-04" },
+      { "row": "HT-815", "feature": "MO-05" },
+      { "row": "HT-816", "feature": "MS-04" },
+      { "row": "HI-47", "feature": "AQ-01" },
+      { "row": "LP-258", "feature": "AQ-01" },
+      { "row": "LP-258", "feature": "AQ-03" },
+      { "row": "LP-256", "feature": "AQ-03" },
+      { "row": "SP-12", "feature": "TC-09" },
+      { "row": "SP-12", "feature": "AQ-04" },
+      { "row": "SL-20", "feature": "AQ-04" },
+      { "row": "AM-13", "feature": "AQ-04" },
+      { "row": "MA-731", "feature": "AQ-02" },
+      { "row": "SL-21", "feature": "AQ-04" },
+      { "row": "SL-21", "feature": "SA-09" },
+      { "row": "AS-6201", "feature": "AQ-01" },
+      { "row": "AS-6204", "feature": "AQ-02" },
+      { "row": "AS-6205", "feature": "AQ-03" },
+      { "row": "AS-6206", "feature": "AQ-03" },
+      { "row": "AS-6207", "feature": "AQ-01" },
+      { "row": "AS-6207", "feature": "AQ-03" },
+      { "row": "HI-47", "feature": "AQ-04" },
+      { "row": "PO-40", "feature": "AQ-04" },
+      { "row": "PO-41", "feature": "AQ-04" },
+      { "row": "PO-41", "feature": "SE-01" },
+      { "row": "PO-41", "feature": "AQ-01" }
+    ]
   }
 ]
