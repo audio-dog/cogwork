@@ -148,11 +148,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens `report.ipynb` in the right panel. The panel shows the JSON text of the file, and no rendered notebook.",
+    "words": "A person opens `report.ipynb` in the right panel. The panel shows \"No preview for this file\" and \"Save it to open in an app that supports ipynb files.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-07a",
-    "cites": ["AS-4404"]
+    "cites": ["AS-4204", "AS-4404"]
   },
   {
     "id": "DI-07a.74",
