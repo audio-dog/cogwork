@@ -158,13 +158,13 @@ describe("the printed view of a build ticket", () => {
   });
 
   it.each([
-    ["Screen: none\n\n", false],
-    ["**Screen:** none\n\n", false],
-    ["- Screen: none\n", false],
-    ["", true],
-    ["Screen: none of the pages change\n\n", true],
-    ["```md\nScreen: none\n```\n\n", true],
-  ])("gets the rules for a screen only when the body does not start with %j", (start, hasTheRule) => {
+    { name: "a plain line `Screen: none`", start: "Screen: none\n\n", hasTheRule: false },
+    { name: "bold text", start: "**Screen:** none\n\n", hasTheRule: false },
+    { name: "a list item", start: "- Screen: none\n", hasTheRule: false },
+    { name: "no such line", start: "", hasTheRule: true },
+    { name: "more words after `none`", start: "Screen: none of the pages change\n\n", hasTheRule: true },
+    { name: "the line in a code fence", start: "```md\nScreen: none\n```\n\n", hasTheRule: true },
+  ])("prints a rule for a screen as the body says with $name", ({ start, hasTheRule }) => {
     const forScreens = indexRows(rowsWith({ ...uiRule, when: "prototype-item" }));
 
     expect(printTicketBody(forScreens, `${start}${body}`).includes("**R-01**")).toBe(hasTheRule);

@@ -24,7 +24,7 @@ pnpm decisions areas
 pnpm decisions report --spec <spec>
 ```
 
-You are done when `pnpm decisions area <slug> --stage write` exits with 0 for each area that you join, and the report has no section "The data of a row is wrong". `pnpm decisions area <slug> --stage audit` then shows each feature whose text you changed after its last audit round. That is expected: a new auditor reads those features again. List them in your report.
+You are done when `pnpm decisions area <slug> --stage write` exits with 0 for each area that you join, and the report has no section "The data of a row is wrong". List in your report each feature whose text you changed.
 
 Commit in steps, one commit for each of the steps 1 to 5: `docs(spec): join the <name> areas, <step>`, body `Refs #<the spec ticket>`.
 

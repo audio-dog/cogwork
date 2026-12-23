@@ -273,7 +273,7 @@ type Rule = Extract<Row, { readonly kind: "rule" }>;
 interface TicketRows {
   readonly rows: ReadonlyArray<Row>;
   readonly buildsAFeature: boolean;
-  readonly noScreen: boolean;
+  readonly noScreen?: boolean | undefined;
 }
 
 const hasARowWith =
@@ -334,7 +334,7 @@ const renderServes = (base: View, ids: ReadonlyArray<string>) => {
     ...renderRules(view.index, ids, {
       rows: [...rows, ...rowsOf(view.index, cited)],
       buildsAFeature: own.length > 0,
-      noScreen: view.noScreen === true,
+      noScreen: view.noScreen,
     }),
   ];
 };

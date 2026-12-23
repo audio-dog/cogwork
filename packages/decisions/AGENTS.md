@@ -35,6 +35,8 @@ These words are for this work. They are not terms of the product glossaries.
   words of a decision.
 - **Proof:** the thing that shows that a row is built: a Scenario, a test, or a document.
 - **Build ticket:** an issue that names the rows that it builds, in a line that starts with `Serves:`.
+- **Screen:** a part of the window that a person sees. A build ticket that builds none has the line
+  `Screen: none`.
 - **Printed view:** the text that the script writes from the rows into a spec file or into a build
   ticket. No person and no agent edits it.
 - **Gap:** a link of a row that is not there. The report shows the first gap of each row.
@@ -166,8 +168,8 @@ Serves: TH-27, CM-12
 - `print` adds a part `<!-- decisions:serves -->` with those rows to the body of an open ticket. A
   ticket that names lines and not their feature gets the feature also, with its files of t3code, as "A
   part of". A line or a row of a feature that a different ticket names gets one line with that ticket.
-- A ticket with the line `Screen: none` builds no screen. `print` writes into it no rule that is only
-  for a ticket with a prototype row. It serves no row of words or of layout.
+- `print` writes into a ticket with the line `Screen: none` no rule that is only for a ticket with a
+  prototype row.
 - The script also reads `**Serves:** TH-27` and `- Serves: TH-27`. It does not read a line in a code
   fence.
 - An issue with no `Serves:` line is not a build ticket. A pull request that closes no build ticket
