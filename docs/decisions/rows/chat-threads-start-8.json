@@ -1,0 +1,189 @@
+[
+  {
+    "id": "TH-01.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is in dark mode, and the Project \"cogwork\" exists. A person opens the home screen. The main view has a dark background, and the headline, the text button \"or start without a project\" and the text in the composer are light.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "TH-01.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide, and the Project \"cogwork\" exists. A person opens the home screen. The headline and the full composer card are inside the window, and no part of them is cut.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "TH-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is in the open list. A person opens the context menu of its card. No item of the menu shows the ID of a feature, such as \"TH-03\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-03",
+    "cites": ["MA-618"]
+  },
+  {
+    "id": "TH-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of the home screen has the text \"Fix the test\", and the keyboard focus is in the search field \"Search\" of the thread list. A person presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The text stays in the composer, and the sidebar has no row for a new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["KB-46"]
+  },
+  {
+    "id": "TH-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of the home screen has the text \"Fix the test\", and the keyboard focus is in the search field \"Search\" of the thread list. A person presses Cmd+Alt+Enter (Ctrl+Alt+Enter on Windows and Linux). The text stays in the composer, and the sidebar has no row for a new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["KB-47"]
+  },
+  {
+    "id": "TH-07.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread with messages works in the worktree folder of a Work item, and Start over deleted that folder and its branch. A person sends a message in the chat thread. The thread shows the worktree setup card with the failure, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["MA-517", "GC-06"]
+  },
+  {
+    "id": "TH-07.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread with messages works in the worktree folder of a Work item, and Start over deleted that folder and its branch. A person opens the chat thread. The timeline shows the earlier messages of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["MA-517"]
+  },
+  {
+    "id": "TH-07.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread works in the worktree folder of a Work item, and Start over deleted that folder and its branch. A person sends a message in the chat thread. The Repository has no new branch, and the disk has no new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["MA-517", "GC-06"]
+  },
+  {
+    "id": "TH-08.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One Run works, and one Work item waits in the queue for a Workflow. The app starts. The sidebar shows no line with the numbers of the scheduler, such as \"1 running · 2 queued · 26 / 200 Runs today\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["MA-617"]
+  },
+  {
+    "id": "TH-08.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended as not done, because its agent gave a failed result, and no filter is on. The app starts. The card of the thread is in the open list, and it shows \"Not done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["MA-324", "WR-31"]
+  },
+  {
+    "id": "TH-08.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Run gave its plan, and the plan waits for the person. No filter is on, and the app starts. The card of the thread is in the open list, and it shows \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["MA-325", "WR-31"]
+  },
+  {
+    "id": "TH-08.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a Run ended, and background work of its agent continues. A person opens the shelf \"Working\". The shelf has the card of the thread of the Run, and the card shows \"Waiting\" and the time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["MA-532", "WR-31", "HI-04"]
+  },
+  {
+    "id": "TH-08.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run works, and no person sent a message in its thread. A person clicks the filter \"Runs\". The list has a row for the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["CM-06", "WR-D2"]
+  },
+  {
+    "id": "TH-08.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run waits for an approval, and no person sent a message in its thread. A person clicks the filter \"Needs you\". The list has a row for the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["CM-06", "WR-D2"]
+  },
+  {
+    "id": "TH-08.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is in dark mode. The thread list has two cards and the closed shelf \"Settled\". The app starts. The sidebar has a dark background, and the titles of the cards and the header \"Settled\" are light.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "TH-08.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide, the sidebar is closed, and one thread is active. A person presses Cmd+B (Ctrl+B on Windows and Linux). The sidebar shows the search field, the card of the thread and the footer, and no part of them is cut.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "TH-09.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is open, and the keyboard focus is in a terminal of the terminal drawer. A person presses Cmd+B (Ctrl+B on Windows and Linux). The sidebar is not in the window.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["KB-11"]
+  }
+]

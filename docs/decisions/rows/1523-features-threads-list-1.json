@@ -53,7 +53,11 @@
       "LP-D4",
       "LP-D8",
       "SP-PR-226",
-      "AS-105"
+      "AS-105",
+      "KB-13",
+      "KB-14",
+      "KB-15",
+      "MA-622"
     ]
   },
   {
@@ -104,7 +108,8 @@
       "LP-D8",
       "LP-49",
       "AS-104",
-      "AS-105"
+      "AS-105",
+      "KB-16"
     ]
   },
   {
@@ -129,7 +134,7 @@
       "apps/server/src/project/ManagedProjectFolders.ts",
       "apps/server/src/project/ProjectService.ts"
     ],
-    "bears": ["CM-41", "PM-14", "LP-83", "PM-05", "LP-D3", "LP-D4", "LP-D8"]
+    "bears": ["CM-41", "PM-14", "LP-83", "PM-05", "LP-D3", "LP-D4", "LP-D8", "MA-618"]
   },
   {
     "id": "TH-04",
@@ -153,7 +158,7 @@
       "apps/web/src/hooks/useHandleNewThread.ts",
       "apps/web/src/composerDraftStore.ts"
     ],
-    "bears": ["SP-KB-224", "SP-KB-217", "LP-D3", "LP-D4", "LP-D8", "SP-CH-3", "SP-CH-8"]
+    "bears": ["SP-KB-224", "SP-KB-217", "LP-D3", "LP-D4", "LP-D8", "SP-CH-3", "SP-CH-8", "KB-46", "KB-47"]
   },
   {
     "id": "TH-05",
@@ -231,7 +236,8 @@
       "LP-D3",
       "LP-D4",
       "LP-D8",
-      "AS-101"
+      "AS-101",
+      "MA-517"
     ]
   },
   {
@@ -322,7 +328,17 @@
       "SP-GE-19",
       "AS-219",
       "LP-46",
-      "AS-218"
+      "AS-218",
+      "MA-617",
+      "MA-619",
+      "MA-620",
+      "MA-622",
+      "MA-629",
+      "MA-323",
+      "MA-324",
+      "MA-325",
+      "MA-532",
+      "MA-1004"
     ]
   },
   {
@@ -374,7 +390,10 @@
       "AS-102",
       "SP-FR-11",
       "SP-FR-259",
-      "AS-106"
+      "AS-106",
+      "KB-11",
+      "MA-622",
+      "MA-1101"
     ]
   },
   {

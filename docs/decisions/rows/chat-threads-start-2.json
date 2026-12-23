@@ -11,7 +11,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-02",
-    "cites": ["SP-KB-224", "LP-119"]
+    "cites": ["SP-KB-224", "LP-119", "KB-16"]
   },
   {
     "id": "TH-02.5",
@@ -162,7 +162,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-02",
-    "cites": ["PM-16", "SP-KB-224"]
+    "cites": ["PM-16", "SP-KB-224", "KB-16"]
   },
   {
     "id": "TH-02.18",
@@ -279,7 +279,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-04",
-    "cites": ["SP-KB-224"]
+    "cites": ["SP-KB-224", "KB-46"]
   },
   {
     "id": "TH-04.2",
@@ -293,7 +293,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-04",
-    "cites": ["SP-KB-224"]
+    "cites": ["SP-KB-224", "KB-46"]
   },
   {
     "id": "TH-04.3",
@@ -321,7 +321,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-04",
-    "cites": ["SP-KB-224"]
+    "cites": ["SP-KB-224", "KB-47"]
   },
   {
     "id": "TH-04.5",
