@@ -1,0 +1,91 @@
+[
+  {
+    "id": "TE-06.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Five servers run in the terminals of the thread. The section \"Servers\" shows four rows and the button \"Show 1 more\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L50"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  },
+  {
+    "id": "TE-06.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Five servers run in the terminals of the thread, and a person clicks \"Show 1 more\". The section \"Servers\" shows five rows and the button \"Show less\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L348"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  },
+  {
+    "id": "TE-06.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Servers\" shows five rows, and a person clicks \"Show less\". The section shows four rows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L348"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  },
+  {
+    "id": "TE-06.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A server on the port 4173 runs in a terminal of the open thread. A person right-clicks the details card and clicks \"Servers\", which has a check. The section \"Servers\" goes from the card, and the server continues to run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": ["SP-AP-44", "SP-AP-34", "SP-AP-171"]
+  },
+  {
+    "id": "TE-07.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The environment of the app has no `COGWORK_TERMINAL_SHELL`, and its `SHELL` is `/bin/zsh`. A person opens a terminal and runs `ps -p $$ -o comm=`. The terminal shows a name that ends with \"zsh\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/terminal/Manager.ts#L731"
+    ],
+    "proof": "scenario",
+    "feature": "TE-07",
+    "cites": ["AS-5408"]
+  },
+  {
+    "id": "TE-07.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts with `COGWORK_TERMINAL_SHELL=/bin/bash` in its environment, and its `SHELL` is `/bin/zsh`. A person opens a terminal and runs `ps -p $$ -o comm=`. The terminal shows a name that ends with \"bash\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L58"
+    ],
+    "proof": "scenario",
+    "feature": "TE-07",
+    "cites": ["AS-5408"]
+  },
+  {
+    "id": "TE-07.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts with `COGWORK_TERMINAL_SHELL=bash` in its environment, and its `SHELL` is `/bin/zsh`. A person opens a terminal in the right panel and runs `ps -p $$ -o comm=`. The terminal shows a name that ends with \"bash\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/terminal.md#L7"
+    ],
+    "proof": "scenario",
+    "feature": "TE-07",
+    "cites": ["AS-5408"]
+  }
+]

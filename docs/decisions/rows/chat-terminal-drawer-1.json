@@ -1,0 +1,417 @@
+[
+  {
+    "id": "TE-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, its terminal drawer is closed, and it has no terminal. A person clicks \"Toggle terminal drawer\" in the top bar. The terminal drawer opens at the bottom of the chat column with one terminal, and the keyboard focus is in the terminal.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L52",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatTerminalActions.ts#L148"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["LP-129"]
+  },
+  {
+    "id": "TE-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer of a thread is open, and the focus is in its terminal. A person types `echo hello` and presses Enter. The terminal shows \"hello\" on a line of its own.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L52"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer is open. A person clicks \"Toggle terminal drawer\" in the top bar. The drawer goes from the chat column.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["LP-129"]
+  },
+  {
+    "id": "TE-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer is closed, and a person clicks \"Toggle terminal drawer\". The button has the pressed state.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["LP-129"]
+  },
+  {
+    "id": "TE-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" is active in the open right panel, and the terminal drawer is closed. A person clicks \"Toggle terminal drawer\". The drawer opens, and the tab \"Diff\" stays active in the right panel.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["LP-129"]
+  },
+  {
+    "id": "TE-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, its terminal drawer is closed, and the focus is in the composer. A person presses `Mod+J`. The terminal drawer opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-69", "SP-KB-Q4"]
+  },
+  {
+    "id": "TE-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer is open, and the focus is in its terminal. A person presses `Mod+J`. The terminal drawer closes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-69", "SP-KB-Q4"]
+  },
+  {
+    "id": "TE-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A page of Settings is open, and a person presses `Mod+J`. The window shows no terminal drawer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatTerminalActions.ts#L419"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-69"]
+  },
+  {
+    "id": "TE-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Local mode is open, and a person opens its terminal drawer and runs `pwd`. The terminal shows the path of the Project folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/terminal/useThreadTerminalActions.ts#L76"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["GC-01"]
+  },
+  {
+    "id": "TE-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread that works in a worktree folder is open, and a person opens its terminal drawer and runs `pwd`. The terminal shows the path of the worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["GC-01"]
+  },
+  {
+    "id": "TE-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is open, and a person opens its terminal drawer and runs `pwd`. The terminal shows the path of the Scratch folder of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["GC-01"]
+  },
+  {
+    "id": "TE-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the thread of a Run that works in a worktree folder, clicks \"Toggle terminal drawer\", and runs `pwd`. The terminal shows the path of the worktree folder of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["WR-60", "GC-01"]
+  },
+  {
+    "id": "TE-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a side chat of a thread that works in a worktree folder. A person clicks \"Toggle terminal drawer\" and runs `pwd`. The terminal shows the path of that worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["TH-27", "GC-01"]
+  },
+  {
+    "id": "TE-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens a Run that is in the queue. The top bar has no button \"Toggle terminal drawer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["WR-G4"]
+  },
+  {
+    "id": "TE-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run that is in the queue is open, and a person presses `Mod+J`. The window shows no terminal drawer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["WR-G4", "KB-69"]
+  },
+  {
+    "id": "TE-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cleanup removed the worktree folder of a thread, and its local branch exists. A person opens the terminal drawer of the thread and runs `pwd`. The terminal shows the path of the worktree folder, and the folder is on the disk again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/terminal/Manager.ts#L194"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["GC-16"]
+  },
+  {
+    "id": "TE-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows with the Project \"docs\", and a person clicks \"Toggle terminal drawer\" in the top bar and runs `pwd`. The terminal shows the path of the Project folder of \"docs\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3891"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["AS-5402"]
+  },
+  {
+    "id": "TE-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows with the Project \"docs\", and its terminal drawer has a terminal that shows \"hello\". A person sends the first message in Local mode. The terminal drawer of the new thread shows the same terminal with \"hello\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["AS-5402"]
+  },
+  {
+    "id": "TE-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows with no Project. The button \"Toggle terminal drawer\" is disabled, and its tooltip shows \"Terminal drawer is unavailable\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/PanelLayoutControls.tsx#L109"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["AS-5402"]
+  },
+  {
+    "id": "TE-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cogwork cannot make the worktree folder of a thread, and the thread shows the setup card with the failure. A person clicks \"Open terminal\" on the card. The terminal drawer opens with a terminal in the Project folder, and the card continues to show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["GC-06", "AS-5406"]
+  },
+  {
+    "id": "TE-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action of a new worktree folder failed, and the thread shows the setup card. A person clicks \"Open terminal\" on the card. The terminal drawer opens with the terminal that shows the output of the setup action.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useWorktreeSetup.ts#L161"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["GC-06", "AS-5406"]
+  },
+  {
+    "id": "TE-01.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the Permission mode \"Supervised\". A person opens its terminal drawer and runs `touch note.txt`. The file `note.txt` is in the working folder, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["SP-A3"]
+  },
+  {
+    "id": "TE-01.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command that writes a line each second runs in the terminal drawer. A person closes the drawer, and opens it again after 5 seconds. The terminal shows the lines that the command wrote while the drawer was closed.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PersistentThreadTerminals.tsx#L92"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer of the thread \"A\" is open. A person opens the thread \"B\", whose terminal drawer was never open. The main view shows \"B\" with no terminal drawer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L52"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer of the thread \"A\" shows \"hello\", and a person opened the thread \"B\". The person opens \"A\" again. The terminal drawer of \"A\" is open and shows \"hello\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatTerminalDrawers.tsx#L37"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has one terminal, and a person puts the pointer on the button \"Split Terminal Horizontally\" at its top right. A tooltip below the button shows \"Split Terminal Horizontally (⌘D)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1792"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-67"]
+  },
+  {
+    "id": "TE-01.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has one terminal, and a person puts the pointer on the button \"Split Terminal Vertically\" at its top right. A tooltip below the button shows \"Split Terminal Vertically (⇧⌘D)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1797"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-68"]
+  },
+  {
+    "id": "TE-01.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has one terminal, and a person puts the pointer on the button \"New Terminal\" at its top right. A tooltip below the button shows \"New Terminal (⌘N)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1800"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-62"]
+  },
+  {
+    "id": "TE-01.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has one terminal, and a person puts the pointer on the button \"Close Terminal\" at its top right. A tooltip below the button shows \"Close Terminal (⌘W)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1803"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-61"]
+  },
+  {
+    "id": "TE-01.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has one terminal. The drawer shows no list of terminals.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1778"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has one terminal, \"Terminal 1\". A person clicks \"Split Terminal Horizontally\". The drawer shows two terminals side by side, and the focus is in the new one.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1985"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-67"]
+  },
+  {
+    "id": "TE-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person split \"Terminal 1\" with \"Split Terminal Horizontally\". The list at the right of the drawer shows the group \"Side by side\" with the count 2, and below it \"Terminal 1\" and \"Terminal 2\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1531"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has one terminal, \"Terminal 1\". A person clicks \"Split Terminal Vertically\". The drawer shows two terminals, one above the other, and the focus is in the lower one.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1998"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-68"]
+  },
+  {
+    "id": "TE-01.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person split \"Terminal 1\" with \"Split Terminal Vertically\". The list at the right of the drawer shows the group \"Stacked\" with the count 2, and below it \"Terminal 1\" and \"Terminal 2\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1530"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  }
+]

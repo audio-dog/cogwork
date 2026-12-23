@@ -1,0 +1,390 @@
+[
+  {
+    "id": "TE-01.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Separate fonts\" is off, and a terminal is open. A person selects \"Menlo\" as the \"Monospace font\" and \"16 px\" as its size on the page Appearance. The terminal shows its text in Menlo at 16 px.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["SP-AP-180", "SP-AP-197", "SP-AP-136"]
+  },
+  {
+    "id": "TE-01.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has \"Monaco\" as the family of the terminal font and \"Menlo\" as the family of the code font, and \"Separate fonts\" is off. A person opens a terminal. The terminal shows its text in Menlo.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["SP-AP-197"]
+  },
+  {
+    "id": "TE-01.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Separate fonts\" is on. A person selects \"Monaco\" as the \"Terminal font\" and \"14 px\" as its size. The open terminal shows its text in Monaco at 14 px, and a code block of the thread keeps its font.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["SP-AP-180", "SP-AP-142", "SP-AP-144"]
+  },
+  {
+    "id": "TE-01.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A custom theme with \"Terminal background\" at `#102030` is active, and a person opens the terminal drawer. The background of the terminal is `#102030`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["SP-AP-204"]
+  },
+  {
+    "id": "TE-01.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is in dark mode, and a person opens the terminal drawer. The terminal has a dark background and light text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L345"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "TE-01.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal is open in light mode, and a person changes the app to dark mode. The same terminal has a dark background and light text, and it keeps its lines.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1242"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "TE-01.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 900 px wide, and a person opens the terminal drawer. The drawer is as wide as the chat column, and its buttons show in full.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "TE-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal of a thread shows \"hello\". A person starts the app again and opens the thread. The terminal shows \"hello\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TE-02",
+    "cites": []
+  },
+  {
+    "id": "TE-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal of a thread shows \"hello\", and a person starts the app again and opens the thread. The person types `echo again` in the terminal and presses Enter. The terminal shows \"again\" below \"hello\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TE-02",
+    "cites": []
+  },
+  {
+    "id": "TE-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The daemon of the app stops and starts again while a terminal that shows \"hello\" is open. The terminal shows \"hello\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TE-02",
+    "cites": []
+  },
+  {
+    "id": "TE-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command wrote the numbers 1 to 6000 in a terminal, one on each line. A person starts the app again and scrolls the terminal to its start. The terminal shows the line \"1500\", and it has no line \"500\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L53",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/terminal/Manager.ts#L113"
+    ],
+    "proof": "scenario",
+    "feature": "TE-02",
+    "cites": []
+  },
+  {
+    "id": "TE-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Terminal close confirmation\" is off. A terminal shows \"hello\". A person closes it, and opens a new terminal in the same thread. The new terminal does not show \"hello\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/terminal/Manager.ts#L3673"
+    ],
+    "proof": "scenario",
+    "feature": "TE-02",
+    "cites": ["AS-5405"]
+  },
+  {
+    "id": "TE-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal of a thread shows \"hello-4711\". A person deletes the thread. No file in the Data folder has the text \"hello-4711\" of the terminal.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ResourceCleanupService.ts#L71"
+    ],
+    "proof": "scenario",
+    "feature": "TE-02",
+    "cites": ["AS-5405"]
+  },
+  {
+    "id": "TE-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal of a thread shows \"hello\". A person archives the thread, unarchives it, and opens its terminal drawer. The terminal does not show \"hello\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ResourceCleanupService.ts#L71"
+    ],
+    "proof": "scenario",
+    "feature": "TE-02",
+    "cites": ["AS-5405"]
+  },
+  {
+    "id": "TE-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal of a thread shows \"hello\". A person quits the app, deletes the folder `cache/` of the Data folder, and starts the app. The person opens the terminal drawer of the thread and runs `echo again`. The terminal shows \"again\", and it does not show \"hello\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-02",
+    "cites": ["DF-03", "AS-5405"]
+  },
+  {
+    "id": "TE-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and a person clicks \"Toggle right panel\" and then the tab \"Terminal\". The tab shows a terminal, the focus is in it, and `pwd` shows the path of the working folder of the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L54"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["LP-148", "LP-153", "AS-5401", "GC-01"]
+  },
+  {
+    "id": "TE-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Terminal\" of the right panel shows \"Terminal 1\". A person clicks \"Terminal\" in the menu of \"Add panel surface\". The right panel shows a new tab \"Terminal 2\" with a terminal, and the focus is in it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatTerminalActions.ts#L338",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L670"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["LP-149", "AS-304", "AS-5401"]
+  },
+  {
+    "id": "TE-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Terminal\" of the right panel shows \"Terminal 1\", and the terminal drawer was never open. A person opens the terminal drawer. The drawer shows a different terminal, and the tab continues to show \"Terminal 1\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatTerminalActions.ts#L162"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["AS-5401"]
+  },
+  {
+    "id": "TE-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command wrote \"hello\" in the terminal of the tab \"Terminal\". A person clicks the tab \"Files\", and then the tab \"Terminal\". The terminal shows \"hello\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["LP-148"]
+  },
+  {
+    "id": "TE-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the thread of a Run that works in a worktree folder, clicks \"Toggle right panel\" and the tab \"Terminal\", and runs `pwd`. The terminal shows the path of the worktree folder of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["WR-67", "AS-5401"]
+  },
+  {
+    "id": "TE-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in the terminal of the tab \"Terminal 2\" of the right panel. A person presses `Mod+D`. The tab shows two terminals side by side, and the terminal drawer does not change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatTerminalActions.ts#L349"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["KB-67"]
+  },
+  {
+    "id": "TE-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in the terminal of the tab \"Terminal 2\" of the right panel. A person presses `Mod+Shift+D`. The tab shows two terminals, one above the other.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatTerminalActions.ts#L369"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["KB-68"]
+  },
+  {
+    "id": "TE-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in the terminal of the tab \"Terminal\" of the right panel. A person presses `Mod+N`. The right panel shows a new tab with a new terminal, and the terminal drawer stays closed.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatTerminalActions.ts#L458"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["KB-62", "AS-5401"]
+  },
+  {
+    "id": "TE-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Terminal close confirmation\" is off. The focus is in the terminal of the added tab \"Terminal 2\" of the right panel. A person presses `Mod+W`. The tab \"Terminal 2\" goes, and the right panel stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/rightPanelStore.ts#L686"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["KB-61", "AS-304"]
+  },
+  {
+    "id": "TE-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The added tab \"Terminal 2\" of the right panel is active, and a person types `exit` in its terminal and presses Enter. The tab \"Terminal 2\" goes from the right panel.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/rightPanelStore.ts#L686"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["AS-304"]
+  },
+  {
+    "id": "TE-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Terminal close confirmation\" is off. The tab \"Terminal\" of the right panel shows its only terminal, and the focus is in it. A person presses `Mod+W`. The tab \"Terminal\" stays, and it shows \"No terminal sessions for this thread yet.\" and the button \"New Terminal (⌘N)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1946"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["KB-61", "AS-304", "AS-5401"]
+  },
+  {
+    "id": "TE-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Terminal\" of the right panel shows \"No terminal sessions for this thread yet.\". A person clicks \"New Terminal (⌘N)\". The same tab shows a terminal, and the focus is in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["AS-5401"]
+  },
+  {
+    "id": "TE-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS. The right panel has the tabs \"Terminal\" with \"Terminal 1\" and \"Terminal 2\", and the focus is in \"Terminal 1\". A person presses `Mod+}`. The tab \"Terminal 2\" is active, and the focus is in its terminal.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/cycleThreadTerminal.ts#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["KB-64"]
+  },
+  {
+    "id": "TE-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS. The right panel has the tabs \"Terminal\" with \"Terminal 1\" and \"Terminal 2\", and the focus is in \"Terminal 2\". A person presses `Mod+{`. The tab \"Terminal\" is active, and the focus is in \"Terminal 1\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/cycleThreadTerminal.ts#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["KB-66"]
+  },
+  {
+    "id": "TE-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal in the tab \"Terminal 2\" of the right panel shows \"hello\". A person starts the app again and opens the thread. The right panel has the tab \"Terminal 2\", and its terminal shows \"hello\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/rightPanelStore.ts#L878"
+    ],
+    "proof": "scenario",
+    "feature": "TE-03",
+    "cites": ["AS-304"]
+  },
+  {
+    "id": "TE-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the lines 2 to 4 of \"Terminal 1\", right-clicks them, and clicks \"Add to chat\". The composer shows a chip with a terminal icon and \"Terminal 1 lines 2-4\" at the text cursor, and the focus is in the composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L55",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/terminalContext.ts#L82"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": ["LP-290"]
+  }
+]

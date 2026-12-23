@@ -11,7 +11,48 @@
       "to": 5499
     },
     "reads": [],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "TO-40",
+        "reason": "The row is about a failure of a Cogwork Tool, and its \"TE-01\" is an old ID of a row on the Tool endpoint."
+      },
+      {
+        "row": "DC-17",
+        "reason": "The row is about the format of the IDs, and it names TE-01 and TE-03 only as an example of an ID that two rows had."
+      },
+      {
+        "row": "TO-21",
+        "reason": "The row is about the MCP entry of the Cogwork Tools, and its \"TE-02\" is an old ID of a row on the Tools on Cursor."
+      },
+      {
+        "row": "TO-A4",
+        "reason": "The row is about the Tools on Cursor, and its \"TE-02\" is an old ID of a row on them."
+      },
+      {
+        "row": "EN-02",
+        "reason": "The row is about the Cogwork Tools in the Cursor program, and its \"TE-02\" is an old ID of a row on them."
+      },
+      {
+        "row": "FK-15",
+        "reason": "The row is about a Recording of a Tool call on Cursor, and its \"TE-02\" is an old ID of a row on that call."
+      },
+      {
+        "row": "MA-1031",
+        "reason": "The row is about how a model calls the Cogwork Tools, and its \"TE-03\" is an old ID of a lesson of the Tool endpoint."
+      }
+    ],
+    "toOthers": [
+      { "row": "KB-63", "feature": "TE-12" },
+      { "row": "KB-64", "feature": "TE-12" },
+      { "row": "KB-65", "feature": "TE-12" },
+      { "row": "KB-66", "feature": "TE-12" },
+      { "row": "KB-67", "feature": "TE-12" },
+      { "row": "KB-68", "feature": "TE-12" },
+      { "row": "KB-61", "feature": "TE-09" },
+      { "row": "PF-18", "feature": "TE-13" },
+      { "row": "MA-434", "feature": "CO-12" },
+      { "row": "SP-AP-180", "feature": "ST-09" },
+      { "row": "AS-304", "feature": "TE-09" }
+    ]
   }
 ]
