@@ -431,7 +431,7 @@
     "answer": "Later",
     "does": "One Update button in the sidebar updates providers, servers, and the desktop app. A Stable or Nightly track. Release notes. Changed: I found no tray icon. `desk/` has no `Tray` use (S, search). Updates are in the menu and the sidebar only.",
     "files": ["docs/user/updating.md", "apps/web/src/components/sidebar/UpdateEverythingDialog.tsx"],
-    "bears": ["SP-AB-29", "SP-AB-31", "AS-3402"]
+    "bears": ["SP-AB-29", "SP-AB-31", "AS-3402", "AS-7208"]
   },
   {
     "id": "ST-15",
@@ -485,7 +485,7 @@
     "answer": "Later",
     "does": "Product usage events go to t3code unless the person opts out. Agent feedback (Labs) lets an agent send a bug report after the person approves a card.",
     "files": ["docs/user/telemetry.md", "apps/web/src/components/chat/FeedbackRequestCard.tsx"],
-    "bears": ["LO-52"]
+    "bears": ["LO-52", "AS-3501"]
   },
   {
     "id": "ST-18",
@@ -503,7 +503,7 @@
     "answer": "Later",
     "does": "Quit needs a hold of 1.2 seconds or two presses. A setting changes it.",
     "files": ["docs/user/keybindings.md", "apps/web/src/components/QuitHoldOverlay.tsx"],
-    "bears": []
+    "bears": ["AS-6901"]
   },
   {
     "id": "ST-19",

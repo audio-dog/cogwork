@@ -22,28 +22,6 @@
     "state": "open"
   },
   {
-    "id": "AS-3403",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "SET-11 says that the desktop menu reads the list of App commands, and SP-FR-229 asks for an App command with a keybinding that opens Settings. No item of the menu of t3code is in the list of App commands (KB-1 to KB-89). The spec assumes one more App command: `settings.open`, with the label \"Settings: Open\", the default key `Mod+,` and no condition. The item \"Settings...\" of the menu runs it and shows its key. When the person takes the key away, the item shows no key. The other items of the menu keep the fixed keys of t3code, and a person cannot change them. The other choice: each item of the menu is an App command, with a row on the page Keybindings.",
-    "reason": "SP-KB-Q5 and SP-KB-230 give a rule for the key of a menu item, and the rule needs an item that is an App command. t3code gives `CmdOrCtrl+,` to \"Settings...\" (`DesktopApplicationMenu.ts`).",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
-    "id": "AS-3404",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "WR-Q11 asks for four App commands with no default key: one that opens and closes the Workflows, and one for each filter of the sidebar. No row gives an id or a label. The spec assumes `workflows.toggle` (\"Workflows: Toggle\"), `threadFilter.chats` (\"Thread Filter: Chats\"), `threadFilter.runs` (\"Thread Filter: Runs\") and `threadFilter.needsYou` (\"Thread Filter: Needs You\"). The command of a filter does what a click on its chip does. The commands are in the group \"Other\". The other choice: ids that start with `sidebar.`, which puts the commands in the group \"Navigation\".",
-    "reason": "The labels come from the ids with the rule of SP-KB-31, and the group comes from SP-KB-26. The three filters are the chips of WR-11.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-3405",
     "ticket": 1537,
     "kind": "assumption",
@@ -70,7 +48,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-KB-332 puts each problem of `keybindings.jsonc` into the banner and at the row of the rule, and no row gives the words. The spec assumes the form of SP-FR-141. The name of the file in the banner is \"Keybindings file\". A line of the banner is \"Rule {n}\", the kind, and the message, and {n} is the place of the rule in the file, from 1. The kinds are: \"Key not valid\" with \"\"{key}\" is not a key that Cogwork can use. The rule is ignored.\"; \"Condition not valid\" with \"\"{when}\" is not a correct condition. The rule is ignored.\"; \"Unknown command\" with \"Cogwork has no command \"{command}\". The rule is ignored.\"; \"Too long\" with \"A key has at most 64 characters, and a condition has at most 256 characters and 64 levels. The rule is ignored.\"; and \"Too many rules\" with \"Cogwork reads the first 256 rules. The rules after them are ignored.\". The row shows the file name and the message, as in SP-FR-146. The banner has the button \"Open keybindings.jsonc\", and only the page Keybindings shows these problems. The other choice: the banner shows only the file name and the count of the rules that are not valid.",
+    "words": "SP-KB-332 puts each problem of `keybindings.jsonc` into the banner and at the row of the rule, and no row gives the words. The spec assumes the form of SP-FR-141. The name of the file in the banner is \"Keybindings file\". A line of the banner is \"Rule {n}\", the kind, and the message, and {n} is the place of the rule in the file, from 1. The kinds are: \"Key not valid\" with \"\"{key}\" is not a key that Cogwork can use. The rule is ignored.\"; \"Condition not valid\" with \"\"{when}\" is not a correct condition. The rule is ignored.\"; \"Unknown command\" with \"Cogwork has no command \"{command}\". The rule is ignored.\"; \"Action id not valid\" with \"\"{id}\" is not the id of a Project action. An id has 1 to 24 small letters, digits and hyphens, and a hyphen is not the first one. The rule is ignored.\"; \"Too long\" with \"A key has at most 64 characters, and a condition has at most 256 characters and 64 levels. The rule is ignored.\"; and \"Too many rules\" with \"Cogwork reads the first 256 rules. The rules after them are ignored.\". The row shows the file name and the message, as in SP-FR-146. The banner has the button \"Open keybindings.jsonc\", and only the page Keybindings shows these problems. The other choice: the banner shows only the file name and the count of the rules that are not valid.",
     "reason": "SP-FR-141 and SP-FR-146 give the form for a key of a Settings file. A rule has no key of its own, so its place in the list names it. The limits are those of SP-KB-Q9.",
     "sources": [],
     "proof": "scenario",
@@ -125,12 +103,12 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "A Scenario cannot reach the states of the page Keybindings that last for an instant, and it cannot make a write fail. A module test shows them. Before the first read of the file ends, the page shows two skeleton blocks in place of the groups, and the toolbar shows. While a write runs, the button \"Save\" shows \"Saving\" and is disabled, and the items of the row menu of the same command are disabled. The row \"New keybinding\" closes only after a save that succeeds. When a save fails, the toast has the title \"Unable to save keybinding\" and the error, or \"The keybinding was not saved.\", and the draft stays. When a remove fails, the toast has the title \"Unable to remove keybinding\" and the error, or \"The keybinding was not removed.\". The other choice: a person checks these states by hand.",
-    "reason": "SP-KB-15, SP-KB-205, SP-KB-206 and SP-KB-207 give the states and the words.",
+    "words": "A Scenario cannot reach the states of the page Keybindings that last for an instant, it cannot make a write fail, and it has no touch. A module test shows them. Before the first read of the file ends, the page shows two skeleton blocks in place of the groups, and the toolbar shows. While a write runs, the button \"Save\" shows \"Saving\" and is disabled, and the items of the row menu of the same command are disabled. The row \"New keybinding\" closes only after a save that succeeds. When a save fails, the toast has the title \"Unable to save keybinding\" and the error, or \"The keybinding was not saved.\", and the draft stays. When a remove fails, the toast has the title \"Unable to remove keybinding\" and the error, or \"The keybinding was not removed.\". On a touch device, the row menu button always shows. The other choice: a person checks these states by hand.",
+    "reason": "SP-KB-15, SP-KB-36, SP-KB-205, SP-KB-206 and SP-KB-207 give the states and the words.",
     "sources": [],
     "proof": "module-test",
     "state": "open",
-    "cites": ["SP-KB-15", "SP-KB-205", "SP-KB-206", "SP-KB-207"]
+    "cites": ["SP-KB-15", "SP-KB-205", "SP-KB-206", "SP-KB-207", "SP-KB-36"]
   },
   {
     "id": "AS-3413",
@@ -149,23 +127,24 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "A Scenario runs on Linux in CI and on macOS on the machine of the maintainer, so a line of ST-24 names only an item that is on both. A test of the main process shows the rest, with the words of t3code. On macOS: the menu \"Cogwork\" with \"About Cogwork\", \"Settings...\", \"Services\", \"Hide Cogwork\", \"Hide Others\", \"Show All\" and \"Quit Cogwork\"; \"Close Window\" in \"File\", with no key; \"Speech\" with \"Start Speaking\" and \"Stop Speaking\" in \"Edit\"; \"Bring All to Front\" in \"Window\". On Windows and Linux: \"Settings...\" and \"Exit\" or \"Quit\" in \"File\", and a tap on Alt alone opens the menu. On each system: \"Toggle Developer Tools\" has the key `Alt+Command+I` or `Ctrl+Shift+I`; a right-click on a wrong word shows at most five suggestions, or \"No suggestions\"; and `Mod+W` never closes the window. The other choice: no proof for these items.",
-    "reason": "AS-2333 gives the limit of a Scenario. The spelling suggestions need a dictionary that Electron downloads on Linux, and the proxy of a Scenario refuses the host (FG-02).",
+    "words": "A Scenario runs on Linux in CI and on macOS on the machine of the maintainer, so a line of ST-24 names only an item that is on both. A test of the main process shows the rest, with the words of t3code. On macOS: the menu \"Cogwork\" with \"About Cogwork\", \"Settings...\", \"Services\", \"Hide Cogwork\", \"Hide Others\", \"Show All\" and \"Quit Cogwork\"; \"Close Window\" in \"File\", with no key; \"Speech\" with \"Start Speaking\" and \"Stop Speaking\" in \"Edit\"; \"Bring All to Front\" in \"Window\". On Windows and Linux: \"Settings...\" and \"Exit\" or \"Quit\" in \"File\", and a tap on Alt alone opens the menu. On each system: \"Toggle Developer Tools\" has the key `Alt+Command+I` or `Ctrl+Shift+I`; a right-click on a wrong word shows at most five suggestions, or \"No suggestions\"; Control with one turn of the mouse wheel changes the zoom level by 0.5; a right-click on a web link or on an image with no menu of the app shows \"Copy Link\" or \"Copy Image\", and a click puts the link or the image on the clipboard; on a link or an image with a menu of the app (LP-250), only that menu shows; and `Mod+W` never closes the window. The other choice: no proof for these items.",
+    "reason": "AS-2333 gives the limit of a Scenario. The spelling suggestions need a dictionary that Electron downloads on Linux, and the proxy of a Scenario refuses the host (FG-02). No row gives a Scenario a turn of the wheel that Electron reads as a zoom (inference, not run).",
     "sources": [],
     "proof": "module-test",
-    "state": "open"
+    "state": "open",
+    "cites": ["LP-250"]
   },
   {
     "id": "AS-3415",
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "A Scenario cannot reach three states of the page About. A module test shows them. Each button of the row \"cogwork command\" is disabled while an install, a remove or the first read of the state runs. The row does not show on a platform that does not support the install. When the copy of the version fails, a toast has the title \"Could not copy version\" and the error text. The other choice: a person checks these states by hand.",
-    "reason": "SP-AB-17, SP-AB-19 and SP-AB-25 give the states and the words. The clipboard of a Scenario does not fail.",
+    "words": "A Scenario cannot reach four states of the page About. A module test shows them. Each button of the row \"cogwork command\" is disabled while an install, a remove or the first read of the state runs. The row does not show on a platform that does not support the install. When the copy of the version fails, a toast has the title \"Could not copy version\" and the error text. When the install, the remove or the change of the PATH fails with an error that has no text, the toast of SP-AB-24 shows \"Something went wrong.\". The other choice: a person checks these states by hand.",
+    "reason": "SP-AB-17, SP-AB-19, SP-AB-24 and SP-AB-25 give the states and the words. The clipboard of a Scenario does not fail.",
     "sources": [],
     "proof": "module-test",
     "state": "open",
-    "cites": ["SP-AB-17", "SP-AB-19", "SP-AB-25"]
+    "cites": ["SP-AB-17", "SP-AB-19", "SP-AB-25", "SP-AB-24"]
   },
   {
     "id": "AS-3416",

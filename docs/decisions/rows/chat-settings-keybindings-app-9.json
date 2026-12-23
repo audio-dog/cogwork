@@ -121,7 +121,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The composer has the focus, and the clipboard has a text so large that a usual paste makes a text file. A person chooses \"Paste as Text\" in the menu \"Edit\", and the composer has the text and no file.",
+    "words": "The composer has the focus, and the clipboard has a text of 40,000 bytes, which a usual paste changes into a file. A person chooses \"Paste as Text\" in the menu \"Edit\", and the composer has the text and no file.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L323",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatComposer.tsx#L1358"
@@ -165,7 +165,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread is open, and a person chooses \"Reload\" in the menu \"View\". The window loads its page again and shows the same thread.",
+    "words": "A thread is open, and the command palette is open with the text \"docs\". A person chooses \"Reload\" in the menu \"View\", and the window shows the same thread with no command palette.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L349"
     ],
@@ -178,7 +178,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread is open, and a person chooses \"Force Reload\" in the menu \"View\". The window loads its page again and shows the same thread.",
+    "words": "A thread is open, and the command palette is open with the text \"docs\". A person chooses \"Force Reload\" in the menu \"View\", and the window shows the same thread with no command palette.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L354"
     ],
@@ -252,19 +252,6 @@
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L12",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L382",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L461"
-    ],
-    "proof": "scenario",
-    "feature": "ST-24",
-    "cites": []
-  },
-  {
-    "id": "ST-24.31",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person holds Control and turns the mouse wheel up. The zoom level of the window goes up by 0.5.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L972"
     ],
     "proof": "scenario",
     "feature": "ST-24",
@@ -360,19 +347,6 @@
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L767",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L777"
-    ],
-    "proof": "scenario",
-    "feature": "ST-24",
-    "cites": []
-  },
-  {
-    "id": "ST-24.39",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person right-clicks the link `https://example.com/docs` in a reply. The first item of the menu is \"Copy Link\", and a click on it puts `https://example.com/docs` on the clipboard.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L727"
     ],
     "proof": "scenario",
     "feature": "ST-24",

@@ -21,7 +21,8 @@
       "apps/web/src/keyboardLayout.ts",
       "packages/contracts/src/keybindings.ts",
       "packages/shared/src/keybindings.ts",
-      "apps/server/src/keybindings.ts"
+      "apps/server/src/keybindings.ts",
+      "apps/web/src/shortcuts/dispatcher.ts"
     ],
     "bears": [
       "SET-11",
@@ -250,7 +251,6 @@
       "MA-1125",
       "MA-1141",
       "RD-2113",
-      "AS-3404",
       "AS-3405",
       "AS-3406",
       "AS-3407",
@@ -259,7 +259,26 @@
       "AS-3410",
       "AS-3411",
       "AS-3412",
-      "AS-3413"
+      "AS-3413",
+      "AS-3203",
+      "AS-3215",
+      "AS-3224",
+      "AS-3235",
+      "AS-3420",
+      "AS-4503",
+      "SP-FR-55",
+      "SP-FR-131",
+      "SP-FR-140",
+      "SP-KB-220",
+      "SP-KB-203",
+      "SP-Q506",
+      "SP-Q507",
+      "SP-Q508",
+      "SP-Q509",
+      "SP-Q511",
+      "RD-410",
+      "RD-1034",
+      "MA-328"
     ]
   }
 ]

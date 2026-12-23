@@ -140,7 +140,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["SP-KB-112", "SP-KB-216"]
+    "cites": ["SP-KB-112", "SP-KB-216", "SP-FR-55"]
   },
   {
     "id": "ST-03.220",
@@ -261,7 +261,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["SP-KB-209", "AS-3406"]
+    "cites": ["SP-KB-209", "AS-3406", "AS-3235"]
   },
   {
     "id": "ST-03.231",
@@ -272,7 +272,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["SP-KB-209", "SP-KB-332", "SP-FR-269", "AS-3407"]
+    "cites": ["SP-KB-209", "SP-KB-332", "SP-FR-269", "AS-3407", "AS-3235"]
   },
   {
     "id": "ST-03.232",
@@ -294,25 +294,25 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["AS-3407", "SP-FR-269"]
+    "cites": ["AS-3407", "SP-FR-269", "AS-3235"]
   },
   {
     "id": "ST-03.234",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The banner of the page Keybindings shows a problem, and a person clicks \"Open keybindings.jsonc\" in the banner. The file opens in the editor of the person.",
+    "words": "The banner of the page Keybindings shows a problem, and a person clicks \"Open keybindings.jsonc\" in the banner. The editor that the person used last gets the path of the file.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["SP-FR-269", "AS-3407"]
+    "cites": ["SP-FR-269", "AS-3407", "SP-KB-203", "SP-Q511"]
   },
   {
     "id": "ST-03.235",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `keybindings.jsonc` does not parse, and a person opens the page Keybindings. The button \"Add keybinding\", each key button and each condition button are disabled.",
+    "words": "The file `keybindings.jsonc` does not parse, and a person opens the page Keybindings. The button \"Add keybinding\", each key button, each condition button and each row menu button are disabled.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",

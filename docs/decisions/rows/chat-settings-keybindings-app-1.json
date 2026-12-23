@@ -228,7 +228,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The person has one rule for \"Sidebar: Toggle\", and types \"default\" in the search field of the page Keybindings. The page shows the default rows and does not show the row \"Sidebar: Toggle\".",
+    "words": "The person changed the key of the default row \"Sidebar: Toggle\" to `Mod+Shift+K`, and types \"default\" in the search field of the page Keybindings. The page shows the default rows and does not show a row \"Sidebar: Toggle\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",

@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["WR-Q11", "AS-3404"]
+    "cites": ["WR-Q11", "AS-3203"]
   },
   {
     "id": "ST-14a.1",
@@ -138,11 +138,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The update of Codex fails after a click on \"Update all\". A toast with the title \"Could not update Codex\" and the text of the error shows.",
+    "words": "The update of Codex fails after a click on \"Update all\", and no other CLI has an update. A toast with the title \"Harness update failed\" shows, with a line that has \"Codex\" and the text of the failure.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-14a",
-    "cites": ["SP-HA-314", "SP-HA-225"]
+    "cites": ["SP-HA-225", "AS-3603"]
   },
   {
     "id": "ST-14a.13",
@@ -150,17 +150,6 @@
     "kind": "acceptance-line",
     "system": "chat",
     "words": "The update of Codex fails after a click on \"Install v0.180.0\". The account \"Codex\" shows a problem line with the message of the failure, and its version stays \"v0.178.0\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "ST-14a",
-    "cites": ["SP-HA-225"]
-  },
-  {
-    "id": "ST-14a.14",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The update command of Codex ends, and the version stays 0.178.0. The account \"Codex\" shows a problem line with the message of the update, and the button \"Update all\" stays.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-14a",
@@ -175,7 +164,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-14a",
-    "cites": ["SP-HA-213", "SP-HA-212"]
+    "cites": ["SP-HA-213", "SP-HA-212", "SP-HA-294"]
   },
   {
     "id": "ST-14a.16",
@@ -186,7 +175,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-14a",
-    "cites": ["SP-HA-228", "SP-HA-213"]
+    "cites": ["SP-HA-228", "SP-HA-213", "SP-HA-41"]
   },
   {
     "id": "ST-14a.17",
@@ -252,7 +241,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-14a",
-    "cites": ["SP-HA-301", "SP-HA-226"]
+    "cites": ["SP-HA-301", "SP-HA-226", "SP-HA-41"]
   },
   {
     "id": "ST-14a.23",
@@ -283,11 +272,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Codex and Claude have an update, and the pointer is on the button \"Update\" of the sidebar. The tooltip is \"Update Codex, Claude\".",
+    "words": "Two Codex accounts and one Claude account have an update, and the pointer is on the button \"Update\" of the sidebar. The tooltip is \"Update Codex, Claude\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-14a",
-    "cites": ["AS-3401"]
+    "cites": ["AS-3401", "SP-HA-14"]
   },
   {
     "id": "ST-14a.26",
@@ -305,11 +294,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The update of Codex fails after a click on the button \"Update\" of the sidebar. The button stays, and a toast with the title \"Could not update Codex\" shows.",
+    "words": "The update of Codex fails after a click on the button \"Update\" of the sidebar, and no other CLI has an update. The button stays, and a toast with the title \"Harness update failed\" shows.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-14a",
-    "cites": ["AS-3401", "SP-HA-314"]
+    "cites": ["AS-3401", "AS-3603"]
   },
   {
     "id": "ST-14a.28",
@@ -355,13 +344,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The app starts, and the person has no rule for \"Settings: Open\". The menu bar has the item \"Settings...\" with the key of `Mod+,`.",
+    "words": "The app starts. The menu bar has the item \"Settings...\" with the key of `Mod+,`.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L284"
     ],
     "proof": "scenario",
     "feature": "ST-24",
-    "cites": ["AS-3403", "SET-11", "SP-FR-229"]
+    "cites": ["AS-3215", "SP-FR-229"]
   },
   {
     "id": "ST-24.4",
@@ -374,7 +363,7 @@
     ],
     "proof": "scenario",
     "feature": "ST-24",
-    "cites": ["SP-FR-229"]
+    "cites": ["SP-FR-229", "AS-3215"]
   },
   {
     "id": "ST-24.5",
@@ -394,65 +383,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the page Keybindings of Settings. The group \"Other\" has the row \"Settings: Open\" with the key caps \"⌘\" and \",\".",
+    "words": "A person types \"zoom in\" in the search field of the page Keybindings. The page shows \"No keybindings match your search.\", because no item of the menu bar has a row.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-24",
-    "cites": ["AS-3403", "SP-KB-224"]
-  },
-  {
-    "id": "ST-24.7",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person changes the key of \"Settings: Open\" to `Mod+Shift+J` on the page Keybindings and clicks \"Save\". The item \"Settings...\" of the menu bar shows the key of `Mod+Shift+J`, with no restart.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "ST-24",
-    "cites": ["SP-KB-230", "AS-3403", "SET-11"]
-  },
-  {
-    "id": "ST-24.8",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person adds a rule to the file `keybindings.jsonc` with an editor, which gives `settings.open` the key `Mod+Shift+J` with no condition. The item \"Settings...\" of the menu bar shows the key of `Mod+Shift+J`.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "ST-24",
-    "cites": ["SP-KB-230", "AS-3403"]
-  },
-  {
-    "id": "ST-24.9",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The file `keybindings.jsonc` has two rules for `settings.open`: `Mod+Shift+J` with no condition, and after it `Mod+Shift+K` with `rightPanelOpen`. The item \"Settings...\" shows the key of `Mod+Shift+J`.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "ST-24",
-    "cites": ["SP-KB-Q5", "SP-KB-230"]
-  },
-  {
-    "id": "ST-24.10",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The file `keybindings.jsonc` removes the default of `settings.open`, and has the rules `Mod+Shift+J` with `composerFocus` and after it `Mod+Shift+K` with `rightPanelOpen`. The item \"Settings...\" shows the key of `Mod+Shift+K`.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "ST-24",
-    "cites": ["SP-KB-Q5", "SP-KB-230"]
-  },
-  {
-    "id": "ST-24.11",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The file `keybindings.jsonc` has two rules with no condition for `settings.open`: `Mod+Shift+J`, and after it `Mod+Shift+K`. The item \"Settings...\" shows the key of `Mod+Shift+K`.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "ST-24",
-    "cites": ["SP-KB-Q5", "SP-KB-230"]
+    "cites": ["AS-3418", "SP-KB-224"]
   }
 ]

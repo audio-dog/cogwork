@@ -1,19 +1,5 @@
 [
   {
-    "id": "ST-24.41",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person right-clicks an image in a reply. The menu has the item \"Copy Image\", and a click on it puts the image on the clipboard.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L12",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopWindow.ts#L751"
-    ],
-    "proof": "scenario",
-    "feature": "ST-24",
-    "cites": []
-  },
-  {
     "id": "ST-29.1",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -368,5 +354,71 @@
     "proof": "scenario",
     "feature": "ST-29",
     "cites": ["SP-AB-24"]
+  },
+  {
+    "id": "ST-14a.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex and Claude have an update, and a person clicks the button \"Update\" of the sidebar. The two updates end with no failure, and a toast shows \"2 Harnesses updated\" and \"New sessions will use the updated Harnesses.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["AS-3401", "AS-3603"]
+  },
+  {
+    "id": "ST-14a.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Install v0.180.0\" in the row \"Status\" of the account \"Codex\". The button shows \"Updating\" and is disabled while the update runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-224", "SP-HA-69", "SP-HA-225"]
+  },
+  {
+    "id": "ST-14a.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "There are the accounts \"Codex\" and \"Cursor\", and Codex has an update. The tooltip of the button \"Update\" of the sidebar is \"Update Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-286", "SP-HA-14", "AS-3401"]
+  },
+  {
+    "id": "ST-29.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page About. The version number is a button with the accessible name \"Copy version ${version}\", with the version of the app in the place of `${version}`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-5"]
+  },
+  {
+    "id": "ST-29.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the focus with Tab to the version number. The tooltip \"Copy version\" shows above it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-6"]
+  },
+  {
+    "id": "ST-29.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command is installed. A person opens the page General, changes the link on the disk so that it leads to a path with no file, and opens the page About again. The row \"cogwork command\" shows the button \"Install\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-29",
+    "cites": ["SP-AB-33", "SP-AB-18"]
   }
 ]

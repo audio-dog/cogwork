@@ -1,0 +1,37 @@
+[
+  {
+    "id": "AS-3418",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SET-11 and SP-KB-224 say that the desktop menu reads the list of App commands, and SP-KB-230 and SP-KB-Q5 give the key of a menu item whose command has many rules. With AS-3215, \"Settings...\" is not an App command, and no other item of the menu of t3code is in the list (KB-1 to KB-89). The spec assumes that each item of the menu keeps the fixed key of t3code. A person cannot change it, a rule of the person changes no key in the menu, and no item has a row on the page Keybindings. Cogwork builds SP-KB-230 and SP-KB-Q5 with the first item of the menu that is an App command. The other choice: \"Settings...\" runs an App command `settings.open`, \"Settings: Open\", and shows its key as SP-KB-Q5 says.",
+    "reason": "AS-3215 takes the only item of the menu that had an App command, so the two rows have no item to work on.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-KB-224", "SP-KB-230", "SP-KB-Q5"]
+  },
+  {
+    "id": "AS-3419",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-314 has the toast \"Could not update {name}\", with the error or with a fixed text, and it does not say which update shows it. The spec assumes that the toast is for the update of one account (\"Install v{version}\") whose command does not start. The fixed text is \"The Harness update command could not be started.\" (AS-3603). An update that starts and then fails shows the problem line of SP-HA-225 and not this toast, and \"Update all\" shows the toasts of AS-3603. The fixture ends an update only after its start (AS-2331), so a test of a module shows the toast. The same test shows the status \"Updating · Starting update\" before the first message of an update (SP-HA-221). The other choice: each update that fails shows the toast \"Could not update {name}\".",
+    "reason": "t3code does this (`ProviderSettingsPanel.tsx`, `ProviderUpdatesAction.tsx`), and SP-HA-225 asks for a problem line for an update that fails.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-HA-314", "SP-HA-221"]
+  },
+  {
+    "id": "AS-3420",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "KB-78, KB-79 and KB-80 give the keys `C`, `T` and `L` the condition `usagePageOpen`. SP-KB-335 says that these keys do not run while a person types in a text field, and SP-KB-Q4 says that the condition of a rule decides alone. With the three conditions, a \"c\" in a text field on the Usage page runs \"Usage: Cost\". The spec assumes that the three defaults have the condition `usagePageOpen && !editableFocus`. The other choice: Cogwork never runs a key with no modifier in a text field.",
+    "reason": "SP-KB-Q4 names `editableFocus` as the way to decide this. The other choice is a second rule for one thing, which SP-KB-Q4 rejects.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
