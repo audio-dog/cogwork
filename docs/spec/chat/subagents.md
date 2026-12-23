@@ -57,7 +57,7 @@ A person ends the work that an agent started, all of it or one part.
 
 ## Background work
 
-The line at the end of the timeline shows a person what continues when no turn runs, and the report of
+The line at the end of the timeline shows a person the background work of the thread, and the report of
 that work reaches the agent.
 
 <!-- decisions:features SA-06 -->

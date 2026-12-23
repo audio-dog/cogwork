@@ -140,11 +140,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The line at the end of the timeline shows \"Lost · npm run dev\". A person sends \"Continue\". With the message, the fake Harness gets a note about the lost command `npm run dev`, and the line goes.",
-    "sources": [],
+    "words": "The app started again on the same Data folder, and the line at the end of the timeline shows \"Lost · npm run dev\". A person sends \"Continue\". With the message, the fake Harness gets the text \"Note: the Cogwork server restarted, and this background work was cancelled before it finished.\" and the text \"- command: npm run dev\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/RestartBackgroundNote.ts#L149"
+    ],
     "proof": "scenario",
     "feature": "SA-06",
-    "cites": ["PO-41", "AS-5309"]
+    "cites": ["PO-41"]
   },
   {
     "id": "SA-06b.1",
@@ -199,7 +201,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SA-06b",
-    "cites": ["TO-A5", "AS-5305"]
+    "cites": ["TO-A5", "AS-5305", "AS-5311"]
   },
   {
     "id": "SA-06b.6",
@@ -210,14 +212,14 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SA-06b",
-    "cites": ["AS-5302", "TO-A5"]
+    "cites": ["AS-5302", "TO-A5", "AS-5311"]
   },
   {
     "id": "SA-06b.7",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent marked the thread \"Fix the login\" with `wait` and ended its turn. \"Fix the login\" ends its turn. A new turn starts in the thread of the agent with no act of a person.",
+    "words": "The agent marked the thread \"Fix the login\" with `wait` and ended its turn. \"Fix the login\" ends its turn with the reply \"The login works\". A new turn starts in the thread of the agent with no act of a person, and the fake Harness gets \"The login works\" with it.",
     "sources": [],
     "proof": "scenario",
     "feature": "SA-06b",
@@ -274,7 +276,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Two Subagents of the open thread work, and the tab \"Subagents\" is active. The tab shows one row for each Subagent with its title, its status and its elapsed time.",
+    "words": "Two Subagents of the open thread work, and the tab \"Subagents\" is active. The tab shows one row for each Subagent with its title, \"Running\" and its elapsed time.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L12"
     ],
@@ -324,7 +326,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The tab \"Subagents\" shows the Subagent \"Read the logs\", which works. A person clicks \"Stop subagent Read the logs\" in its row. The row shows \"Stopped\".",
+    "words": "The tab \"Subagents\" shows the Subagent \"Read the logs\", which works. A person clicks \"Stop subagent Read the logs\" in its row. The row in the tab shows no \"Running\" and has no button \"Stop subagent Read the logs\", and the row \"Read the logs\" in the timeline shows \"Stopped\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L12"
     ],

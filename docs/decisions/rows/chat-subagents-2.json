@@ -89,11 +89,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Subagent \"Check the tests\" started the Subagent \"Read the logs\", the two work, and the turn of the first thread runs. A person clicks \"Stop generation\" in the composer of the first thread. The tab \"Subagents\" shows \"Stopped\" for the two.",
+    "words": "The Subagent \"Check the tests\" started the Subagent \"Read the logs\", the two work, and the turn of the first thread runs. A person clicks \"Stop generation\" in the composer of the first thread. Then the person opens the thread of \"Check the tests\". The row \"Read the logs\" in its timeline shows \"Stopped\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SA-04",
-    "cites": ["HI-02"]
+    "cites": ["HI-02", "LP-223"]
   },
   {
     "id": "SA-04.4",
@@ -181,11 +181,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Subagent \"Check the tests\" works. The agent that started it calls the Tool `thread-stop` with the Subagent. The tab \"Subagents\" shows \"Stopped\" for \"Check the tests\".",
+    "words": "The Subagent \"Check the tests\" works. The agent that started it calls the Tool `thread-stop` with the Subagent. The row \"Check the tests\" in the timeline of the agent that started it shows \"Stopped\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SA-04",
-    "cites": ["TO-11", "AS-5304"]
+    "cites": ["TO-11", "AS-5304", "LP-223"]
   },
   {
     "id": "SA-04.12",
@@ -371,7 +371,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The line at the end of the timeline shows \"Running · npm run dev\" in full. The line has \"Stop\" and no \"Details\".",
+    "words": "The command `npm run dev` runs in the background and printed nothing, and the line at the end of the timeline shows \"Running · npm run dev\" in full. The line has \"Stop\" and no \"Details\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-notices-background-work.tsx"
     ],

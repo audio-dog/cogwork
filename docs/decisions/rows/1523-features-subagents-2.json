@@ -106,7 +106,14 @@
       "PO-40",
       "SS-46",
       "AS-5306",
-      "AS-5309"
+      "AS-5309",
+      "HT-1321",
+      "HT-605",
+      "FK-12",
+      "FK-16",
+      "AS-7706",
+      "MA-120",
+      "AS-5706"
     ]
   },
   {
@@ -158,7 +165,16 @@
       "MA-Q3",
       "LP-273",
       "AS-5302",
-      "AS-5305"
+      "AS-5305",
+      "HT-509",
+      "HT-511",
+      "HT-512",
+      "HT-513",
+      "HC-27",
+      "HM-3",
+      "HI-03",
+      "AS-5706",
+      "AS-5311"
     ]
   },
   {
@@ -205,7 +221,9 @@
       "packages/client-runtime/src/state/threadSubagents.ts",
       "packages/client-runtime/src/state/subagentDisplay.ts",
       "apps/web/src/hooks/useProactivePanels.ts",
-      "apps/web/src/hooks/useSideThreadTrigger.ts"
+      "apps/web/src/hooks/useSideThreadTrigger.ts",
+      "apps/web/src/components/ChatView.logic.ts",
+      "apps/web/src/rightPanelStore.ts"
     ],
     "bears": [
       "CM-30",
@@ -227,7 +245,8 @@
       "SP-CH-11",
       "SP-CH-14",
       "AS-5307",
-      "AS-5308"
+      "AS-5308",
+      "HT-515"
     ]
   },
   {
@@ -255,7 +274,8 @@
       "packages/client-runtime/src/state/threadRequests.ts",
       "apps/web/src/components/chat/ThreadActivityBanners.tsx",
       "apps/web/src/components/chat/useThreadLifecycle.tsx",
-      "apps/web/src/components/chat/ChildThreadApprovals.tsx"
+      "apps/web/src/components/chat/ChildThreadApprovals.tsx",
+      "packages/client-runtime/src/state/models.ts"
     ],
     "bears": [
       "AM-10",
@@ -289,7 +309,12 @@
       "EN-18",
       "MA-Q3",
       "AS-5305",
-      "AS-5310"
+      "AS-5310",
+      "LP-273",
+      "RD-2102",
+      "MA-328",
+      "HT-407",
+      "AS-7703"
     ]
   },
   {

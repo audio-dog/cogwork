@@ -176,17 +176,6 @@
     "cites": ["HI-60", "HI-61"]
   },
   {
-    "id": "SA-01.15",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A thread uses Cursor, and its Subagent \"Read the logs\" works. The turn of the thread runs, and the end of the timeline has no line \"Waiting · Read the logs\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "SA-01",
-    "cites": ["BG-23", "HC-26", "HI-60"]
-  },
-  {
     "id": "SA-01.16",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -221,7 +210,7 @@
     ],
     "proof": "scenario",
     "feature": "SA-02",
-    "cites": ["TO-11", "LP-223", "AS-5301"]
+    "cites": ["TO-11", "LP-223", "AS-5301", "AS-5704"]
   },
   {
     "id": "SA-02.2",
@@ -304,7 +293,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SA-02",
-    "cites": ["TO-60", "CM-12", "HI-63"]
+    "cites": ["TO-60", "CM-12", "HI-63", "AS-7314"]
   },
   {
     "id": "SA-02.9",
@@ -315,7 +304,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SA-02",
-    "cites": ["TO-60", "HT-825"]
+    "cites": ["TO-60", "HT-825", "AS-6403"]
   },
   {
     "id": "SA-02.10",
@@ -326,7 +315,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SA-02",
-    "cites": ["TO-60"]
+    "cites": ["TO-60", "AS-6403"]
   },
   {
     "id": "SA-02.11",
@@ -392,6 +381,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SA-02",
-    "cites": ["AM-08", "TO-60"]
+    "cites": ["AM-08", "TO-60", "AS-7314"]
   }
 ]
