@@ -1,0 +1,112 @@
+[
+  {
+    "id": "AS-5301",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-start`. The input has `message` (the first message of the new thread) and these optional fields: `title` (a text), `fork` (only true: the new thread is a fork of the thread of the agent, and not a Subagent), `model` (the account, the model and the effort), `permissionMode` (one of the four Permission modes), `planMode` (only true), and `worktree` (only true: a new worktree folder, as GC-20 says). With no `model` and no `permissionMode`, the new thread takes the values of the thread of the agent. The result has the ID of the new thread. The other choice: the fields of `delegate_task` of t3code (`task`, `target`, `isolation`, `runtimeMode`, `interactionMode`).",
+    "reason": "TO-11 names a plan mode, a fork and a Permission mode, and GC-20 names a worktree folder. AS-401 uses the same form for `model`. One Tool starts each kind of thread, so the fork is a field.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5302",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the agent chooses if it waits for the thread that it starts. HI-61 and CM-12 say that a Subagent always holds its parent, and TO-60 says that its end starts a wake turn in the parent. The spec assumes that a Subagent always holds its parent, and that a fork does not. `thread-start` has no field for the choice: an agent that waits for a fork calls `mark` with the fork (TO-A5). The other choice: a field `wait`, and a Subagent with `wait: false` holds nothing and starts no wake turn.",
+    "reason": "A Subagent with no hold lets a Run end before its child, and CM-12 excludes that. `mark` accepts a thread already.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5303",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-send`. No feature has this Tool: TO-11 names only row 8 of the shared list (SL-08). The spec puts it with the Subagents that an agent starts. The input has `thread`, `message`, and `delivery`: `steer` or `queue`. With no `delivery`, the message is a steer while a turn runs, and it starts a turn when no turn runs. The other choice: with no `delivery`, the message goes to the queue.",
+    "reason": "HI-A1 gives a message of a person the same default. An agent that started a Subagent is the usual sender.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5304",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-stop`. The input has only `thread`. The Tool does what a Stop of a person does in that thread (HI-02). It works on each thread of the person (TO-10), also on a thread whose Permission mode is broader than that of the agent. The agent stops one command, or one Subagent that the Harness started, with the tools of its Harness. The other choice: `thread-stop` refuses a thread whose mode is broader.",
+    "reason": "AM-03 names the start of a thread, a message and an answer, and a Stop gives an agent no more permission. AS-419 makes the same choice for `thread-update`.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5305",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `mark`. The input has `items` (1 to 20 IDs) and `mark`: `wait`, `needs-person` or `none`. An ID is the ID of an item of background work that the Harness gave to the agent (BG-12), or the ID of a thread (TO-A5). A new mark of an item replaces its earlier mark, and `none` removes it. The result has the list of the IDs with a match and the list of the IDs with no match. The other choice: the fields `waiting` and `needsUserAction` of t3code, two values of true or false.",
+    "reason": "HT-507 and MA-925 use the names `wait` and `needs-person`. An item has one mark, so one field cannot hold two marks that contradict.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5306",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-02 says that each item of background work has its own Stop. LP-273 gives the line at the end of the timeline one \"Stop\", and its dialog \"Background work\" has \"Open subagent\" and no \"Stop\". The spec assumes that \"Stop\" in the line stops each item, and that each item of the dialog has its own button \"Stop\". The other choice: the dialog has no \"Stop\", and a person cannot stop one command of two.",
+    "reason": "HI-02 is a decision of the maintainer. LP-140, which LP-273 replaced, had a \"Stop\" for each item. A Subagent has its own Stop in three other places, and a command has none.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5307",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-223 and LP-294 give each Subagent that runs a button \"Stop subagent {title}\". On Cursor, a Subagent runs in the turn of its parent and is not background work (BG-23), and no row names a call that stops it alone (MA-912). HI-01 says that Cogwork does not show a control that the Harness never has, and LP-126 says that such a control is disabled. The spec assumes that the button does not show for a Subagent that Cursor started, in the timeline, in the section \"Lineage\" and in the tab \"Subagents\". A Stop of the turn stops the Subagent. The other choice: the button shows disabled, with the cause in a tooltip.",
+    "reason": "HI-01 is the rule for a capability that a Harness never has. t3code shows no button for a Subagent of any Harness.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5308",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-151 gives the tab \"Subagents\" the rows of LP-140, and LP-140 is replaced: its rows were the items of background work, a command also. MA-616 gives the layout of the tab to the t3code source. The spec assumes that the tab shows each Subagent of the thread, of the two kinds, also a Subagent that ended, and no command. A Subagent that asks shows \"Needs input\" or \"Needs approval\". A command shows only in the line at the end of the timeline and in its dialog (LP-273). The other choice: the tab also shows the commands that run.",
+    "reason": "The name of the tab, the text \"No subagents yet\", and t3code agree. WR-Q3 finds a Subagent in this tab, and a Subagent that ended has no other row in the panel.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5309",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PO-A2 says that the list of background work shows a lost item as lost, and LP-273 shows only work that runs. No row gives the words. The spec assumes that a lost item that did not hold the thread stays in the line at the end of the timeline as \"Lost · {label}\", with no \"Stop\", until the next turn starts. That turn gives the note about the loss to the agent (PO-41). The other choice: the line goes when the process ends, and only the row of the command in the timeline shows that it stopped.",
+    "reason": "PO-A2 asks for a sign in the list. The person sees why a dev server does not answer. t3code shows no such line.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5310",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WR-A4 says that \"Needs you\" holds the chat threads that wait for an approval or an answer, and WR-39 leaves out a chat thread that waits for background work. No row names a chat thread whose agent marked its background work as \"this needs the person\". The spec assumes that this thread is in \"Needs you\", and that the count has it. The other choice: only its row in the sidebar shows \"Input\".",
+    "reason": "MA-1004 gives such a thread the activity *waiting for a person*, and its row shows \"Input\" as for a question. WR-39 is about work that only the agent waits for.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
