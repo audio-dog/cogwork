@@ -11,7 +11,11 @@
         "words": "SP-TH-84: a new thread uses the \"Fallback model\" when the account of the default model is out of usage. The row decides the first model of the composer of a new thread, as SP-TH-81 does. It is not in the bears of TH-01 (no feature lists it; toOthers gives it only to PJ-17), and no line shows the model button of the home composer with a default account that is out of usage.",
         "source": "SP-TH-84",
         "verdict": "not-covered",
-        "rows": ["TH-01.19"]
+        "rows": ["TH-01.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.41", "TH-01.42", "TH-01.43", "TH-01.44", "TH-01.45", "TH-01.46", "TH-01.47"]
+        }
       }
     ]
   },
@@ -45,7 +49,11 @@
         "words": "TH-04.12 says that the new draft keeps the Permission mode that the person selected (\"Supervised\"). Its one cited row, SP-KB-224, is the list of commands and says nothing of this. t3code does the opposite: useComposerSend.ts:1535 marks the sent draft as promoted, so useHandleNewThread.ts makes a new draft with runtimeMode: defaultRuntimeMode (line 427). Only the model selection, the interaction mode and the workspace mode with its base branch are carried (docs/user/thread-sidebar.md line 21 names \"the same workspace mode and base branch\"). The sentence does of TH-04 says \"the same settings\". Decide with CD-07: the draft shows the default Permission mode, or an assumption states that Cogwork also keeps the Permission mode.",
         "source": "SP-KB-224",
         "verdict": "wrong",
-        "rows": ["TH-04.12"]
+        "rows": ["TH-04.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-04.12", "TH-04.11", "TH-04.16", "AS-107"]
+        }
       }
     ]
   },
@@ -70,13 +78,21 @@
         "words": "LP-9: each of the three footer buttons has a tooltip with its name. A tooltip is not in a picture. TH-08.26 shows the tooltips \"Settings\" and \"Usage\" only. No line shows the tooltip \"Workflows\".",
         "source": "LP-9",
         "verdict": "in-part",
-        "rows": ["TH-08.26"]
+        "rows": ["TH-08.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-08.55"]
+        }
       },
       {
         "words": "TH-08.19 says that the title of an idle, read, open thread has normal weight and that the title of an unread one has medium weight. The one cited row, LP-55, says only that the open card has the weight of its state. The weights come from LP-53, which the line does not cite and TH-08 does not list (notHere gives it to TH-23 and TH-21). LP-53 is a row of the aspect state, so a line cites it. Add LP-53 to the bears and the cites, or remove the weights from the line.",
         "source": "LP-53",
         "verdict": "wrong",
-        "rows": ["TH-08.19"]
+        "rows": ["TH-08.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-08.19"]
+        }
       }
     ]
   },
@@ -92,31 +108,51 @@
         "words": "TH-09.23 says that a drag of the edge to the left edge of the window closes the sidebar. It cites no row, and it contradicts SP-FR-9 (minimum 208 px) and SP-FR-10 (a drag changes the width inside the limits of SP-FR-9). The prototype handle (components/sidebar-resize.tsx, updateDrag) clamps at 208 px and does not close the sidebar. The line takes collapseOnResize of t3code, and CD-06 gives the row and the prototype. TH-09.10 and TH-09.23 give two results for one act. Change the line to a width of 208 px, or make an assumption.",
         "source": "SP-FR-10",
         "verdict": "wrong",
-        "rows": ["TH-09.23", "TH-09.10"]
+        "rows": ["TH-09.23", "TH-09.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.23"]
+        }
       },
       {
         "words": "TH-09.24 shows a handle \"Show sidebar\" at the left edge of the closed sidebar. It cites no row. It is the way back from the collapse by drag of TH-09.23, which the rows do not permit. The prototype handle returns nothing when the sidebar is not open, and LP-4 opens the sidebar with the toggle. It goes with TH-09.23, or an assumption holds the two.",
         "source": "LP-4",
         "verdict": "wrong",
-        "rows": ["TH-09.24"]
+        "rows": ["TH-09.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
       },
       {
         "words": "AS-106 states that the window has a minimum width of 400 px. AS-106 has the proof scenario and is in the bears of TH-09. No line makes the window smaller than 400 px and checks that it stays at 400 px. No line of a different feature has this.",
         "source": "AS-106",
         "verdict": "not-covered",
-        "rows": ["TH-09.28"]
+        "rows": ["TH-09.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.32"]
+        }
       },
       {
         "words": "SP-FR-259: below 768 px the sidebar is a sheet that starts closed. TH-09.28 starts with a sidebar that the line calls closed. No line makes the window narrower than 768 px with the sidebar open and shows that the sidebar is then not on the screen.",
         "source": "SP-FR-259",
         "verdict": "in-part",
-        "rows": ["TH-09.28"]
+        "rows": ["TH-09.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.33"]
+        }
       },
       {
         "words": "SP-FR-259: Cmd+B (Ctrl+B) opens and closes the sheet. TH-09.28 only opens it. No line closes the narrow sidebar again.",
         "source": "SP-FR-259",
         "verdict": "in-part",
-        "rows": ["TH-09.28"]
+        "rows": ["TH-09.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.34"]
+        }
       }
     ]
   }

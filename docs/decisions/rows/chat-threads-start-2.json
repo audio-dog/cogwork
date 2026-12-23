@@ -308,7 +308,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-04",
-    "cites": ["SP-KB-224"]
+    "cites": ["SP-KB-224", "AS-107"]
   },
   {
     "id": "TH-04.4",

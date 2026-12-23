@@ -287,28 +287,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The sidebar is open. A person drags its right edge to the left edge of the window and releases it. The sidebar is not in the window.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/thread-sidebar.md",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ui/sidebar.tsx#L644-L647"
-    ],
+    "words": "The sidebar is 256 px wide. A person drags its right edge to the left edge of the window and releases it. The sidebar stays in the window and is 208 px wide.",
+    "sources": [],
     "proof": "scenario",
     "feature": "TH-09",
-    "cites": []
-  },
-  {
-    "id": "TH-09.24",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The sidebar is closed. A person puts the pointer at the middle of the left edge of the window and clicks the handle \"Show sidebar\" that shows there. The sidebar shows again.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ui/sidebar.tsx#L547-L580"
-    ],
-    "proof": "scenario",
-    "feature": "TH-09",
-    "cites": []
+    "cites": ["SP-FR-9", "SP-FR-10"]
   }
 ]
