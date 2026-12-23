@@ -1,0 +1,250 @@
+[
+  {
+    "id": "RM-10a.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread, and the person changed no setting. The person clicks the close button of the window. The window goes from the screen, and no question shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["AS-6901"]
+  },
+  {
+    "id": "RM-10a.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread, and the person closes the window. The agent then writes the rest of its reply and ends its turn. The person clicks the icon of the app, and the thread shows the full reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["SP-GE-60", "AS-6901"]
+  },
+  {
+    "id": "RM-10a.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread, and the person closes the window. The agent asks for an approval, and a desktop notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["SP-12", "SP-GE-60"]
+  },
+  {
+    "id": "RM-10a.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is closed, and the agent asked for an approval 24 hours ago. The person clicks the icon of the app. The thread shows \"Needs approval\", and the approval request waits for an answer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["SP-12"]
+  },
+  {
+    "id": "RM-10a.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window was closed when the agent asked for an approval, and the person opened it again. The person approves the request. The agent continues its turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["SP-12"]
+  },
+  {
+    "id": "RM-10a.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and its composer has the text \"Check the tests\". The person closes the window and clicks the icon of the app. The window shows the same thread, with \"Check the tests\" in the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["AS-6901"]
+  },
+  {
+    "id": "RM-10a.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread. The person quits the app. The app ends, and no question shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["PO-A5"]
+  },
+  {
+    "id": "RM-10a.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person quit the app while the agent worked in a thread. The person starts the app again. The turn continues with no act of the person, and the thread shows the rest of the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["PO-A5"]
+  },
+  {
+    "id": "RM-10a.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` of the machine has `\"background.closeToHide\": false`, and the agent works in a thread. The person clicks the close button of the window. The app ends, and no question shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["AS-6901", "PO-A5"]
+  },
+  {
+    "id": "BR-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a Mermaid code block with a flowchart from \"Build\" to \"Test\". The reply ends. The block shows the flowchart with the boxes \"Build\" and \"Test\", and not the code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md"
+    ],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["LP-248"]
+  },
+  {
+    "id": "BR-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Mermaid block of a reply shows its diagram. A person clicks \"Show code\". The block shows the Mermaid code, and the button is now \"Show diagram\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["LP-248"]
+  },
+  {
+    "id": "BR-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Mermaid block of a reply shows its code. A person clicks \"Show diagram\". The block shows the diagram, and the button is now \"Show code\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["LP-248"]
+  },
+  {
+    "id": "BR-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Mermaid block of a reply shows its diagram. A person clicks the diagram, which has the name \"Expand diagram\". A dialog shows the diagram larger.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["LP-248"]
+  },
+  {
+    "id": "BR-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The diagram of a Mermaid block is open in the dialog. A person clicks \"Close image preview\". The dialog closes, and the reply shows the diagram.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-markdown-mermaid.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["LP-248"]
+  },
+  {
+    "id": "BR-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a Mermaid code block with a syntax error, and the reply ends. The block shows \"Unable to render diagram:\" with the message of the renderer, the button \"Retry\", and the Mermaid code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-markdown-mermaid.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["LP-248"]
+  },
+  {
+    "id": "BR-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Mermaid block shows \"Unable to render diagram:\" for code with a syntax error. A person clicks \"Retry\". The block shows \"Unable to render diagram:\" with the same message again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["LP-248"]
+  },
+  {
+    "id": "BR-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person changed no setting. The agent writes a reply with the text `$x^2$`. The reply shows the characters `$x^2$`, and no formula.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["SP-AP-57"]
+  },
+  {
+    "id": "BR-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a reply with the text `The area is $x^2$ here`. A person turns on \"Render math\" in the Settings and goes back to the thread. The reply shows the formula x² in the line of the sentence.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["LP-248", "SP-AP-57", "SP-AP-169"]
+  },
+  {
+    "id": "BR-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Render math\" is on. The agent writes a reply with `$$x^2 + y^2$$` alone on a line. The reply shows the formula as a block of its own.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["LP-248", "SP-AP-57"]
+  },
+  {
+    "id": "BR-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Render math\" is on. The agent writes a reply with `\\[x^2\\]` alone on a line. The reply shows the formula x² as a block of its own.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["LP-248", "SP-AP-57"]
+  },
+  {
+    "id": "BR-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Render math\" is on. A Markdown file of the Project has the text `$x^2$`. A person opens the file in its rendered view. The view shows the formula x².",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["SP-AP-57", "SP-AP-169"]
+  },
+  {
+    "id": "BR-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Render math\" is on. A person types `$x^2$` in the composer. The composer shows the characters `$x^2$`, and the person can change them.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-12",
+    "cites": ["SP-AP-57"]
+  }
+]
