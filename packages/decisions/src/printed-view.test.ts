@@ -242,6 +242,14 @@ describe("the printed view of a build ticket", () => {
     expect(printTicketBody(forModuleTests, "Serves: CM-12\n")).toContain("- **R-01** (rule,");
   });
 
+  it("prints a rule for a ticket of a feature into a ticket for a part of a feature, and not into a ticket of rows", () => {
+    const forFeatures = indexRows(rowsWith({ ...uiRule, when: "feature" }));
+
+    expect(printTicketBody(forFeatures, "Serves: TH-27.1\n")).toContain("- **R-01** (rule,");
+    expect(printTicketBody(forFeatures, body)).toContain("- **R-01** (rule,");
+    expect(printTicketBody(forFeatures, "Serves: CM-12\n")).not.toContain("**R-01**");
+  });
+
   it("prints such a rule when the ticket has the row only because a line cites it, or when a feature lists the rule", () => {
     const forScreens = { ...uiRule, when: "prototype-item" as const };
     const listed = indexRows(rowsWith(forScreens, { ...pinFeature, bears: [uiRule.id] }));

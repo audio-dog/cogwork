@@ -220,8 +220,10 @@ const renderOtherFeatures = (view: View, own: ReadonlyArray<Feature>, rows: Read
 
 type Rule = Extract<Row, { readonly kind: "rule" }>;
 
+const kindGuards = { "prototype-item": Row.guards["prototype-item"], feature: Row.guards.feature };
+
 const isOfKind = (when: NonNullable<Rule["when"]>) =>
-  when === "prototype-item" ? Row.guards["prototype-item"] : hasProof(when);
+  when === "prototype-item" || when === "feature" ? kindGuards[when] : hasProof(when);
 
 const isForTheTicket = (index: RowIndex, rows: ReadonlyArray<Row>) => (rule: Rule) =>
   rule.when === undefined ? index.listedBy(rule.id).length === 0 : rows.some(isOfKind(rule.when));
@@ -260,7 +262,7 @@ const renderServes = (base: View, ids: ReadonlyArray<string>) => {
     ...ids.flatMap((id) => renderWithChildren(view, id)),
     ...renderCited(view, cited),
     ...renderOtherFeatures(view, own, rows),
-    ...renderRules(view.index, ids, [...rows, ...rowsOf(view.index, cited)]),
+    ...renderRules(view.index, ids, [...rows, ...own, ...rowsOf(view.index, cited)]),
   ];
 };
 

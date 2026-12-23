@@ -43,7 +43,7 @@ export const Row = Schema.Union([
   Schema.Struct({
     kind: Schema.Literal("rule"),
     ...common,
-    when: Schema.optionalKey(Schema.Literals([...ProofKind.literals, "prototype-item"])),
+    when: Schema.optionalKey(Schema.Literals([...ProofKind.literals, "prototype-item", "feature"])),
   }),
   Schema.Struct({ kind: Schema.Literal("inference"), ...common }),
   Schema.Struct({ kind: Schema.Literal("finding"), ...common }),
