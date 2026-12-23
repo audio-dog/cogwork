@@ -1,0 +1,45 @@
+docs/decisions/areas/chat-verification-proof.json
+  s_c8d82926218d7d::t_dda35180099997 177
+docs/decisions/rows/chat-verification-proof-assumptions-1.json
+  s_c8d82926218d7d::t_1bd6d0595d675b 99-100,134-135
+docs/decisions/rows/chat-verification-proof-assumptions-2.json
+  s_c8d82926218d7d::t_e099061e693eba 7-8,40-41,51-52,95-96,109,120
+docs/decisions/rows/chat-verification-proof-assumptions-3.json
+  s_c8d82926218d7d::t_7d8c556ecb58b3 7-8,18-19,29,40-41,51,62,88-89,101-102
+docs/decisions/rows/chat-verification-proof-assumptions-4.json
+  s_c8d82926218d7d::t_c9dba7d9a5f8c4 1-177
+docs/decisions/rows/chat-verification-proof-assumptions-5.json
+  s_c8d82926218d7d::t_e24239e4369034 1-138
+docs/spec/chat/verification-proof-10.md
+  s_c8d82926218d7d::t_6f5d5e7b39c9d3 9,22
+docs/spec/chat/verification-proof-11.md
+  s_c8d82926218d7d::t_85823cf29bb55e 14-15
+docs/spec/chat/verification-proof-12.md
+  s_c8d82926218d7d::t_2d47c9e80e491d 1-46
+docs/spec/chat/verification-proof-13.md
+  s_c8d82926218d7d::t_c80623a05d5073 1-35
+docs/spec/chat/verification-proof-3.md
+  s_c8d82926218d7d::t_cf9141802a822e 11-12,19,25,44-47
+docs/spec/chat/verification-proof-4.md
+  s_c8d82926218d7d::t_353cc4a083fbe4 13,16-18,27
+docs/spec/chat/verification-proof-7.md
+  s_c8d82926218d7d::t_efe49b237d365c 9,12,16-18,21-23
+docs/spec/chat/verification-proof.md
+  s_c8d82926218d7d::t_6d6fe31acd82aa 7-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0b37bb8c75a4f34e5c6a2bd84a09ff6b00ca8d82",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
