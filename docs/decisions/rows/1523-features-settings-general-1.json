@@ -24,7 +24,10 @@
       "apps/web/src/components/ChatMarkdown.tsx",
       "apps/web/src/components/files/FilePreviewPanel.tsx",
       "apps/web/src/components/ChatView.tsx",
-      "apps/web/src/components/BranchToolbar.logic.ts"
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/AppSidebarLayout.tsx",
+      "apps/web/src/components/ui/sidebar.tsx",
+      "apps/web/src/components/chat/ChatTerminalDrawers.tsx"
     ],
     "bears": [
       "SET-01",
@@ -80,7 +83,17 @@
       "SP-FR-172",
       "SP-GE-42",
       "SP-GE-58",
-      "AS-3302"
+      "AS-3213",
+      "SP-FR-109",
+      "AS-405",
+      "AS-3236",
+      "AS-3317",
+      "SP-FR-251",
+      "SP-FR-207",
+      "SP-FR-263",
+      "SP-FR-144",
+      "RD-2107",
+      "MA-328"
     ]
   },
   {
@@ -100,7 +113,8 @@
       "docs/user/subagents.md",
       "apps/web/src/components/settings/SettingsPanels.tsx",
       "apps/web/src/hooks/useSideThreadTrigger.ts",
-      "apps/web/src/lib/sideChatPane.ts"
+      "apps/web/src/lib/sideChatPane.ts",
+      "packages/client-runtime/src/sideThread.ts"
     ],
     "bears": [
       "SET-01",
@@ -125,7 +139,16 @@
       "SP-FR-146",
       "SP-GE-42",
       "SP-GE-58",
-      "AS-3302"
+      "AS-3213",
+      "SP-CH-1",
+      "SP-FR-109",
+      "SP-FR-112",
+      "SP-FR-251",
+      "SP-FR-207",
+      "SP-FR-263",
+      "SP-FR-144",
+      "RD-2109",
+      "MA-328"
     ]
   },
   {
@@ -192,7 +215,9 @@
       "apps/web/src/appInit.tsx",
       "apps/web/src/index.css",
       "apps/web/src/components/chat/ChatCanvas.tsx",
-      "apps/web/src/components/chat/chatCanvasLayout.ts"
+      "apps/web/src/components/chat/chatCanvasLayout.ts",
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "packages/contracts/src/settings.ts"
     ],
     "bears": [
       "SET-01",
@@ -225,8 +250,14 @@
       "SP-AP-231",
       "SP-GE-42",
       "SP-GE-58",
-      "AS-3302",
-      "AS-3312"
+      "AS-3312",
+      "AS-3213",
+      "SP-FR-109",
+      "SP-AP-153",
+      "SP-FR-207",
+      "SP-FR-263",
+      "RD-2107",
+      "MA-328"
     ]
   },
   {
@@ -276,7 +307,9 @@
       "LO-44",
       "SP-TH-93",
       "SP-TH-103",
-      "AS-210"
+      "AS-210",
+      "AS-3318",
+      "SP-FR-144"
     ]
   },
   {

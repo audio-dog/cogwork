@@ -30,9 +30,9 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Open VSX answers a search with an error. A person types \"nord\" into the field \"Search Open VSX themes\". The dialog shows an error alert, and the area \"Theme file\" stays in use.",
+    "words": "Open VSX answers a search with the HTTP status 503. A person types \"nord\" into the field \"Search Open VSX themes\". The dialog shows the alert \"Open VSX search is unavailable right now.\", and the area \"Theme file\" stays in use.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L133"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/openVsxThemes.ts#L259"
     ],
     "proof": "scenario",
     "feature": "ST-07",
@@ -91,24 +91,24 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The page Appearance is open, and the agent of a thread in Full access calls the Tool `settings` to select the theme \"Ocean\". The app shows the colors of \"Ocean\" at once, and the two circles of the card \"Ocean\" are selected.",
+    "words": "The page Appearance is open, and the agent of a thread in Full access calls the Tool `settings` to select the theme \"Ocean\". The app shows the colors of \"Ocean\" at once, the two circles of the card \"Ocean\" are selected, and the button \"Reset Themes to default\" shows.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L24"
     ],
     "proof": "scenario",
     "feature": "ST-08",
-    "cites": ["TO-11", "SET-21", "AM-02", "SP-FR-263"]
+    "cites": ["TO-11", "SET-21", "AM-02", "SP-FR-263", "SP-FR-110", "AS-3301"]
   },
   {
     "id": "ST-08.3",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The app shows light colors. The agent of a thread in Full access calls the Tool `settings` to set the color scheme to dark. The app shows dark colors at once.",
+    "words": "The page Appearance is open, and the app shows light colors. The agent of a thread in Full access calls the Tool `settings` to set the color scheme to dark. The app shows dark colors at once, and the button \"Reset Color scheme to default\" shows.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-08",
-    "cites": ["TO-11", "SET-21", "SP-FR-263"]
+    "cites": ["TO-11", "SET-21", "SP-FR-263", "SP-FR-110", "AS-3301"]
   },
   {
     "id": "ST-08.4",
@@ -218,7 +218,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The theme `nightfall` is active. The agent of a thread in Full access calls the Tool `settings` to write the same id with a different background color. The app shows the new color, and the page Appearance has one card \"Nightfall\".",
+    "words": "The custom theme `nightfall` exists, and \"Ocean\" is active. The agent of a thread in Full access calls the Tool `settings` to write the id `nightfall` with a different background color. The app shows the new color of \"Nightfall\", and the page Appearance has one card \"Nightfall\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-08",
@@ -229,8 +229,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a thread in Full access calls the Tool `settings` to write a theme with a color `\"not-a-color\"`. The Tool call gives a failure, and the colors of the app do not change.",
-    "sources": [],
+    "words": "The agent of a thread in Full access calls the Tool `settings` to write a theme whose background color `canvas` is `\"not-a-color\"`. The Tool call gives a failure, and the colors of the app do not change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/server.ts#L1001"
+    ],
     "proof": "scenario",
     "feature": "ST-08",
     "cites": ["MA-Q11", "TO-40"]
@@ -244,7 +246,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-08",
-    "cites": ["AS-3303", "SP-AP-226"]
+    "cites": ["AS-3303", "SP-AP-226", "SP-AP-22", "SP-AP-164"]
   },
   {
     "id": "ST-08.16",

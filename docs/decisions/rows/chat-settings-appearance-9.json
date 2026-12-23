@@ -371,11 +371,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The slider \"Panel animation duration\" is at 0 and has the focus. A person presses Arrow Right. The value box shows \"25 ms\".",
+    "words": "The slider \"Panel animation duration\" is at 0 and has the focus. A person presses Arrow Right. The value box shows \"25 ms\", and the file `settings.jsonc` has `25` for `interface.panelAnimationDurationMs`.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-11",
-    "cites": ["SP-AP-61", "SP-AP-62", "SP-D13", "SP-AP-188"]
+    "cites": ["SP-AP-61", "SP-AP-62", "SP-D13", "SP-AP-188", "AS-3306"]
   },
   {
     "id": "ST-11.21",

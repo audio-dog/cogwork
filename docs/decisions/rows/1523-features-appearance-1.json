@@ -89,7 +89,19 @@
       "SP-AP-166",
       "SP-GE-42",
       "SP-GE-58",
-      "AS-3302"
+      "AS-3213",
+      "SP-FR-109",
+      "SET-24",
+      "AS-3316",
+      "RD-939",
+      "RD-1021",
+      "RD-1028",
+      "RD-1031",
+      "RD-1037",
+      "RD-1039",
+      "RD-2107",
+      "RD-916",
+      "MA-328"
     ]
   },
   {
@@ -121,7 +133,11 @@
       "apps/web/src/vscodeThemeImport.ts",
       "apps/web/src/themePalette.ts",
       "apps/web/src/themeCss.ts",
-      "apps/desktop/src/ipc/methods/window.ts"
+      "apps/desktop/src/ipc/methods/window.ts",
+      "apps/web/src/components/ui/color-picker.tsx",
+      "apps/web/src/components/CommandPaletteThemeItems.tsx",
+      "apps/web/src/shortcuts/commandPaletteCommands.ts",
+      "apps/web/src/components/settings/ThemePreviewCircles.tsx"
     ],
     "bears": [
       "ST-08",
@@ -176,7 +192,15 @@
       "SP-AP-23",
       "MA-Q11",
       "CD-04",
-      "AS-3304"
+      "AS-3304",
+      "SP-AP-168",
+      "SP-AP-182",
+      "AS-3301",
+      "SP-FR-116",
+      "SP-FR-117",
+      "SP-FR-172",
+      "AS-3316",
+      "AS-3201"
     ]
   },
   {
@@ -201,7 +225,9 @@
       "packages/shared/src/themeCss.ts",
       "apps/web/src/hooks/useEnvironmentTheme.ts",
       "apps/web/src/hooks/useDefaultTheme.ts",
-      "apps/web/src/themeBackground.ts"
+      "apps/web/src/themeBackground.ts",
+      "apps/web/src/themePalette.ts",
+      "packages/contracts/src/server.ts"
     ],
     "bears": [
       "SET-23",
@@ -220,7 +246,13 @@
       "SP-AP-160",
       "SP-AP-236",
       "LO-2",
-      "AS-3315"
+      "AS-3315",
+      "SP-AP-229",
+      "SP-AP-22",
+      "SP-AP-164",
+      "RD-1028",
+      "SP-FR-110",
+      "AS-3301"
     ]
   },
   {
@@ -245,7 +277,8 @@
       "apps/web/src/terminal/ghostty/surface.ts",
       "apps/web/src/components/ThreadTerminalDrawer.tsx",
       "apps/web/src/components/chat/PierreEntryIcon.tsx",
-      "apps/web/src/components/chat/UserMessageContextChips.tsx"
+      "apps/web/src/components/chat/UserMessageContextChips.tsx",
+      "apps/web/src/pierre-icons.ts"
     ],
     "bears": [
       "SET-01",
@@ -316,8 +349,14 @@
       "MA-604",
       "SP-GE-42",
       "SP-GE-58",
-      "AS-3302",
-      "AS-3311"
+      "AS-3311",
+      "AS-3213",
+      "SP-FR-62",
+      "SP-FR-207",
+      "SP-FR-263",
+      "SP-FR-144",
+      "RD-2107",
+      "MA-328"
     ]
   }
 ]

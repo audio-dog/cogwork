@@ -11,163 +11,271 @@
         "words": "SP-AP-1: the section has a heading for screen readers only, \"Colors & themes\" (an h2 that does not show). No line states the name, and a picture compare cannot show it.",
         "source": "SP-AP-1",
         "verdict": "not-covered",
-        "rows": ["ST-06.1", "ST-06.10"]
+        "rows": ["ST-06.1", "ST-06.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.50"]
+        }
       },
       {
         "words": "SP-AP-1: the settings search can jump to the section \"Colors & themes\" itself. The lines search only for \"Color scheme\" (ST-06.44) and \"Themes\" (ST-06.45).",
         "source": "SP-AP-1",
         "verdict": "not-covered",
-        "rows": ["ST-06.44", "ST-06.45"]
+        "rows": ["ST-06.44", "ST-06.45"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.51"]
+        }
       },
       {
         "words": "SP-AP-4: no line clicks the tile \"System\". Its click path (select it after \"Light\" or \"Dark\", and follow the system again) has no line; ST-06.29 and ST-06.36 get to \"System\" only by the key and the reset button. Use a system with dark colors and the tile \"Light\" selected, so the click changes the colors.",
         "source": "SP-AP-4",
         "verdict": "not-covered",
-        "rows": ["ST-06.2", "ST-06.3"]
+        "rows": ["ST-06.2", "ST-06.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.52"]
+        }
       },
       {
         "words": "SP-AP-7: on hover, a tile that is not selected gets a faint accent background. No line has the hover, and a picture of the page at rest does not show it.",
         "source": "SP-AP-7",
         "verdict": "not-covered",
-        "rows": ["ST-06.8"]
+        "rows": ["ST-06.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.53"]
+        }
       },
       {
         "words": "SP-AP-16: on hover a circle grows to 105%, and a selected circle does not grow. No line has it.",
         "source": "SP-AP-16",
         "verdict": "not-covered",
-        "rows": ["ST-06.14", "ST-06.21"]
+        "rows": ["ST-06.14", "ST-06.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.54", "ST-06.55"]
+        }
       },
       {
         "words": "SP-AP-16: a circle with the keyboard focus shows an outline of 2px. ST-06.24 states only the tooltip.",
         "source": "SP-AP-16",
         "verdict": "not-covered",
-        "rows": ["ST-06.24"]
+        "rows": ["ST-06.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.56"]
+        }
       },
       {
         "words": "SP-AP-167: \"a selected circle says so\". ST-06.27 states the light circle only. The dark circle is \"Use Ocean for dark mode, currently active\" (t3code ThemeSettings.tsx has the same form). Also no line says what the name of the card says when the theme owns one mode only.",
         "source": "SP-AP-167",
         "verdict": "in-part",
-        "rows": ["ST-06.27"]
+        "rows": ["ST-06.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.27", "ST-06.57"]
+        }
       },
       {
         "words": "SP-Q106 and SP-AP-195: the theme and the color scheme show no source mark. ST-06.34 states no picker and no scope sentence, and not this.",
         "source": "SP-Q106",
         "verdict": "not-covered",
-        "rows": ["ST-06.34"]
+        "rows": ["ST-06.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.34"]
+        }
       },
       {
         "words": "AS-3314: the circles of the card \"Cogwork\" and the drawings of the tiles use the colors of MA-606 and MA-607. ST-06.19 checks only the action color, so a build that keeps the background and accent of the prototype data passes.",
         "source": "AS-3314",
         "verdict": "in-part",
-        "rows": ["ST-06.19"]
+        "rows": ["ST-06.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.19"]
+        }
       },
       {
         "words": "SP-AP-236, SP-FR-110, SP-AP-195: a reset button shows while the file holds the key, also when the value equals the default (`\"system\"`, or the \"Cogwork\" theme). The row names this case as the difference from t3code. ST-06.36 to ST-06.38 use only other values or no key, so the t3code rule passes.",
         "source": "SP-AP-236",
         "verdict": "not-covered",
-        "rows": ["ST-06.36", "ST-06.37", "ST-06.38"]
+        "rows": ["ST-06.36", "ST-06.37", "ST-06.38"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.58", "ST-06.59"]
+        }
       },
       {
         "words": "SP-FR-110: the reset button shows also when the value in the file is not valid, and a click removes it. ST-06.41 (`\"purple\"`) states no reset button.",
         "source": "SP-FR-110",
         "verdict": "not-covered",
-        "rows": ["ST-06.41"]
+        "rows": ["ST-06.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.60"]
+        }
       },
       {
         "words": "SP-FR-112: while `settings.jsonc` does not parse, the reset buttons of \"Color scheme\" and \"Themes\" do not show, also when the last good file held the key. No line has it.",
         "source": "SP-FR-112",
         "verdict": "not-covered",
-        "rows": ["ST-06.39", "ST-06.40", "ST-06.42"]
+        "rows": ["ST-06.39", "ST-06.40", "ST-06.42"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.61"]
+        }
       },
       {
         "words": "SP-FR-116 and AS-3301: each control of the level is in the read-only form with the tooltip. ST-06.40 states that the cards and circles do not react, and states no tooltip for them.",
         "source": "SP-FR-116",
         "verdict": "in-part",
-        "rows": ["ST-06.40"]
+        "rows": ["ST-06.40"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.62"]
+        }
       },
       {
         "words": "SP-FR-117: a read-only control is in the tab order through a wrapper that shows a focus ring, and the tooltip opens with the keyboard also. ST-06.39 has only the pointer.",
         "source": "SP-FR-117",
         "verdict": "not-covered",
-        "rows": ["ST-06.39"]
+        "rows": ["ST-06.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.63"]
+        }
       },
       {
         "words": "SP-FR-117: the control inside takes no key. No line presses Enter or Space on a tile or a circle while the file does not parse, so a build that blocks only the pointer passes.",
         "source": "SP-FR-117",
         "verdict": "not-covered",
-        "rows": ["ST-06.39", "ST-06.40"]
+        "rows": ["ST-06.39", "ST-06.40"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.64"]
+        }
       },
       {
         "words": "SP-AP-236, SP-AP-182, AS-3301: the theme owners have a check of the value. A theme id in `settings.jsonc` that no theme has is not valid: the card \"Cogwork\" is selected, the banner counts it, and the warning shows below \"Themes\". Only the color scheme has a line (ST-06.41).",
         "source": "SP-AP-236",
         "verdict": "not-covered",
-        "rows": ["ST-06.41"]
+        "rows": ["ST-06.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.65", "AS-3301"]
+        }
       },
       {
         "words": "SP-FR-207: a change by hand also updates the reset buttons and the problems of the open page. ST-06.43 states the colors and the tile only.",
         "source": "SP-FR-207",
         "verdict": "in-part",
-        "rows": ["ST-06.43"]
+        "rows": ["ST-06.43"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.43", "ST-06.66"]
+        }
       },
       {
         "words": "ST-06.30 passes with the defect. The start has the default \"System\" on a light system (AS-2322), so a command that runs goes to \"Light\" and the colors do not change. Start with the color scheme \"Dark\" (or check that no toast shows and the tile stays).",
         "source": "KB-71",
         "verdict": "wrong",
-        "rows": ["ST-06.30"]
+        "rows": ["ST-06.30"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.30"]
+        }
       },
       {
         "words": "SP-FR-109 is not in the `bears` of ST-06, and no line cites it, although ST-06.36 to ST-06.38 and AS-3301 take the form of the reset button from it (directly after the title, accessible name \"Reset <title> to default\", a click with no confirmation). Add it to `bears`.",
         "source": "SP-FR-109",
         "verdict": "not-covered",
-        "rows": ["ST-06.36", "ST-06.37"]
+        "rows": ["ST-06.36", "ST-06.37"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.36", "ST-06.37", "ST-06.60"]
+        }
       },
       {
         "words": "SET-24 is not in the `bears` of ST-06: Cogwork does not write to a `settings.jsonc` that does not parse. No line and no assumption says what `Mod+Alt+Shift+A`, \"Theme: Select\" or a pick in the palette does then (the colors stay, and which toast shows). SP-FR-116 covers only the controls of the page.",
         "source": "SET-24",
         "verdict": "not-covered",
-        "rows": ["ST-06.28", "ST-06.31", "ST-06.32", "ST-06.40"]
+        "rows": ["ST-06.28", "ST-06.31", "ST-06.32", "ST-06.40"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3316", "ST-06.67", "ST-06.68"]
+        }
       },
       {
         "words": "ST-06.5 cannot be done by a Scenario. It changes the system from light to dark while the app runs. \"What a Scenario can do\" has no such act, and AS-2322 says that the option `colorScheme` changes the value before the first step only. Either `verification-proof` gets an ability to change it while the app runs (a new row), or the follow clause of SP-AP-160 goes into one assumption with the proof `module-test`.",
         "source": "SP-AP-160",
         "verdict": "wrong",
-        "rows": ["ST-06.5"]
+        "rows": ["ST-06.5"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "SP-AP-160 asks for this line in full: \"With \"System\", follow a change of the system appearance while the app runs.\" So the line stays. The fault is on the side of the Scenario abilities: AS-2322 changes the color scheme only before the first step. The entry for `verification-proof` is written."
+        }
       },
       {
         "words": "ST-06.29 states the toast \"Appearance: System\". KB-71 has no toast, and no cited row has these words. The text is in t3code `commandPaletteCommands.ts`, which also shows \"Appearance: Light\" and \"Appearance: Dark\"; by write.md task 3 the line does not state it, or a row gives it.",
         "source": "KB-71",
         "verdict": "wrong",
-        "rows": ["ST-06.29"]
+        "rows": ["ST-06.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.28"]
+        }
       },
       {
         "words": "ST-06.28 and ST-06.29 state the order of the cycle (System, Light, Dark, System). KB-71 gives only the label, the group, the key and the condition. The order is that of t3code and is in no cited row.",
         "source": "KB-71",
         "verdict": "wrong",
-        "rows": ["ST-06.28", "ST-06.29"]
+        "rows": ["ST-06.28", "ST-06.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.28"]
+        }
       },
       {
         "words": "ST-06.31 and ST-06.32 quote a list \"Change theme\" in the command palette. KB-72 gives the label \"Theme: Select\" only; \"Change theme\" is from t3code `CommandPaletteThemeItems.tsx` and is in no cited row. ST-04.53 calls it a group, and ST-06.31 a list.",
         "source": "KB-72",
         "verdict": "wrong",
-        "rows": ["ST-06.31", "ST-06.32"]
+        "rows": ["ST-06.31", "ST-06.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.31", "ST-06.32"]
+        }
       },
       {
         "words": "ST-06.47 and ST-06.48 check \"a primary button\" and \"the background\", and name no page, no part and no button. A Scenario has no target to read. Name one, for example a primary button of a stated dialog.",
         "source": "MA-606",
         "verdict": "wrong",
-        "rows": ["ST-06.47", "ST-06.48"]
+        "rows": ["ST-06.47", "ST-06.48"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06.47", "ST-06.48"]
+        }
       },
       {
         "words": "AS-3301 gives as its other choice \"no reset button for the two\". SP-AP-236 and SP-AP-195 already decide that each of the two has the reset rule \"the file holds the key\". Only the place, the labels and the effect of \"Reset Themes to default\" are open.",
         "source": "SP-AP-236",
         "verdict": "wrong",
-        "rows": ["AS-3301"]
+        "rows": ["AS-3301"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3301"]
+        }
       },
       {
         "words": "The prose of `docs/spec/chat/settings-appearance.md` states behaviour: \"A person selects light, dark or the setting of the system, and a theme for each mode. The page Appearance and the command palette have the choice.\" The start also states \"Each setting of the pages Appearance and Chat is for the machine.\"",
         "source": "SP-Q106",
         "verdict": "wrong",
-        "rows": ["ST-06"]
+        "rows": ["ST-06"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-06"]
+        }
       }
     ]
   }

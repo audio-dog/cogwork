@@ -1,0 +1,200 @@
+[
+  {
+    "id": "ST-11.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Interface\" is open, and no file has a problem. A person writes `500` for `interface.panelAnimationDurationMs` into the file `settings.jsonc` by hand. With no restart, a banner has the title \"1 problem\", and the row \"Panel animations\" shows a warning text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-FR-207", "SP-FR-144", "SP-FR-146"]
+  },
+  {
+    "id": "ST-12.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Chat of Settings on a new Data folder. The row \"Open subagents and side chats in\" has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-FR-112"]
+  },
+  {
+    "id": "ST-12.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The value of \"Open subagents and side chats in\" is \"Main view\". A person changes the file `settings.jsonc` by hand, and the file does not parse. The select still shows \"Main view\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-FR-251"]
+  },
+  {
+    "id": "ST-12.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The value of \"Open subagents and side chats in\" is \"Main view\", and the row shows its reset button. A person changes the file `settings.jsonc` by hand, and the file does not parse. The row has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-FR-112", "SP-FR-116"]
+  },
+  {
+    "id": "ST-12.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Chat of Settings is open. The agent of a thread in Full access calls the Tool `settings` to set `sideThreads.openTarget` to `main`. The select shows \"Main view\", the row shows its reset button, and a click on a Subagent opens it in the main view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-FR-263", "SP-CH-14"]
+  },
+  {
+    "id": "ST-12.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Chat of Settings is open. A person writes `\"main\"` for `sideThreads.openTarget` into the file `settings.jsonc` by hand. With no restart, the select shows \"Main view\", and the row shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-FR-207"]
+  },
+  {
+    "id": "ST-12.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Chat of Settings is open, and no file has a problem. A person writes `\"window\"` for `sideThreads.openTarget` into the file `settings.jsonc` by hand. With no restart, a banner has the title \"1 problem\", and the row shows a warning text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-FR-207", "SP-FR-144", "SP-FR-146"]
+  },
+  {
+    "id": "ST-26.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person presses the pointer on the thumb of \"Contrast\", moves it to 50, and does not release it. The muted text and the borders of the app have a weaker color than at 100%.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-169", "SP-AP-26", "SP-AP-27"]
+  },
+  {
+    "id": "ST-26.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `300` for `interface.contrast`, and the page Appearance is open. A person clicks the button \"Reset Contrast to default\". The file has no `interface.contrast`, and the warning text of the row goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-FR-110", "SP-FR-109", "SP-FR-146"]
+  },
+  {
+    "id": "ST-26.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Contrast\" is 150%, and its row shows its reset button. A person changes the file `settings.jsonc` by hand, and the file does not parse. The row \"Contrast\" has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-FR-112", "SP-FR-116"]
+  },
+  {
+    "id": "ST-26.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"borders\" in Settings. The results have \"Contrast\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-26"]
+  },
+  {
+    "id": "ST-26.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance is open. The agent of a thread in Full access calls the Tool `settings` to set `interface.contrast` to 150. The value box of \"Contrast\" shows \"150%\", the row shows its reset button, and the borders of the app have a stronger color.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-FR-263", "SP-AP-169"]
+  },
+  {
+    "id": "ST-26.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance is open. A person writes `150` for `interface.contrast` into the file `settings.jsonc` by hand. With no restart, the value box of \"Contrast\" shows \"150%\", and the row shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-FR-207"]
+  },
+  {
+    "id": "ST-28.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of the Project \"docs\" does not parse, \"docs\" is selected on the page Threads, and \"Advanced\" of the section \"Text generation\" is open. A person clicks the select \"Response streaming\". The list does not open, and a tooltip shows \"projects/{the id of the Project}/settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-FR-116", "SP-TH-4", "SP-FR-172"]
+  },
+  {
+    "id": "ST-28.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` of the machine does not parse, and \"docs\" is selected on the page Threads. A person opens \"Advanced\" in the section \"Text generation\" and clicks the select \"Response streaming\". The list opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-FR-116"]
+  },
+  {
+    "id": "ST-28.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and \"Advanced\" of the section \"Text generation\" is open. A person moves the keyboard focus with Tab to the select \"Response streaming\" and presses Enter. A focus ring shows around the select, a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\", and the list does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-FR-117", "SP-FR-116", "SP-FR-172"]
+  },
+  {
+    "id": "ST-28.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `\"live\"` for `threads.responseStreaming`, and no other problem. A person opens the page Threads. A banner at the top of the page has the title \"1 problem\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-5", "SP-FR-144"]
+  },
+  {
+    "id": "ST-28.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" has `\"turn\"` for `threads.responseStreaming`, and no other problem. A person selects \"docs\" on the page Threads. A banner at the top of the page has the title \"1 problem\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-5", "SP-FR-144", "SP-FR-134"]
+  }
+]

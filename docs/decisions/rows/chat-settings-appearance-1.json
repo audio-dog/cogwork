@@ -204,7 +204,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the page Appearance on a new Data folder. In the circles of the card \"Cogwork\" and in the drawings of the tiles, the action color is the primary color of the app, near-black in light mode and near-white in dark mode.",
+    "words": "A person opens the page Appearance on a new Data folder. The two circles of the card \"Cogwork\" and the drawings of the tiles have only white, black and grays with no tint. The background is white in light mode and near-black in dark mode, and the action color is near-black in light mode and near-white in dark mode.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-06",
@@ -292,7 +292,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Ocean\" is the theme of light mode and of dark mode. The accessible name of its name button is \"Use Ocean theme, currently active\", and that of its light circle is \"Use Ocean for light mode, currently active\".",
+    "words": "\"Ocean\" is the theme of light mode and of dark mode. The accessible name of its name button is \"Use Ocean theme, currently active\", that of its light circle is \"Use Ocean for light mode, currently active\", and that of its dark circle is \"Use Ocean for dark mode, currently active\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-06",
@@ -303,22 +303,9 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread is open, the focus is not in a terminal, and the color scheme is \"System\". A person presses `Mod+Alt+Shift+A` two times. The app shows light colors, and then dark colors.",
+    "words": "A thread is open, the focus is not in a terminal, and the color scheme is \"System\". A person presses `Mod+Alt+Shift+A` three times. The color scheme is one time \"Light\" and one time \"Dark\", and after the third press it is \"System\" again.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/shortcuts/commandPaletteCommands.ts#L73"
-    ],
-    "proof": "scenario",
-    "feature": "ST-06",
-    "cites": ["KB-71"]
-  },
-  {
-    "id": "ST-06.29",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A thread is open, and the color scheme is \"Dark\". A person presses `Mod+Alt+Shift+A`. The color scheme is \"System\", and a toast shows \"Appearance: System\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/shortcuts/commandPaletteCommands.ts#L87"
     ],
     "proof": "scenario",
     "feature": "ST-06",
@@ -329,7 +316,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The focus is in the terminal of a thread. A person presses `Mod+Alt+Shift+A`. The colors of the app do not change.",
+    "words": "The system has light colors, the color scheme is \"Dark\", and the focus is in the terminal of a thread. A person presses `Mod+Alt+Shift+A`. The app stays dark, and the file `settings.jsonc` still has the color scheme `dark`.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-06",
@@ -340,7 +327,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread is open, and the focus is not in a terminal. A person presses `Mod+Alt+A`. The command palette opens with the list \"Change theme\", which has the six themes of the page Appearance.",
+    "words": "A thread is open, and the focus is not in a terminal. A person presses `Mod+Alt+A`. The command palette opens with one row for each of the six themes of the page Appearance.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L22",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThemeItems.tsx#L72"
@@ -354,7 +341,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The list \"Change theme\" of the command palette is open. A person selects \"Ocean\". The app shows the colors of \"Ocean\".",
+    "words": "A person pressed `Mod+Alt+A`, and the command palette shows the themes. The person selects \"Ocean\". The app shows the colors of \"Ocean\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThemeItems.tsx#L115"
     ],
@@ -378,7 +365,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Project is selected on the page Threads of Settings. A person opens the page Appearance. The page starts with the heading \"Appearance\", and it has no text \"Applying settings for\" and no Project picker.",
+    "words": "A Project is selected on the page Threads of Settings. A person opens the page Appearance. The page starts with the heading \"Appearance\", and it has no text \"Applying settings for\" and no Project picker, and the headings \"Color scheme\" and \"Themes\" have no text and no icon for the source of the value.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-06",
@@ -404,6 +391,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-06",
-    "cites": ["AS-3301", "SP-AP-236", "SP-FR-110"]
+    "cites": ["AS-3301", "SP-AP-236", "SP-FR-110", "SP-FR-109"]
   }
 ]

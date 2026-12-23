@@ -239,20 +239,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicked \"Show Sidebar background usage\", and two elements of the app use the color. The header of the panel shows \"Sidebar background · 2 uses\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1245"
-    ],
-    "proof": "scenario",
-    "feature": "ST-07",
-    "cites": ["SP-AP-207"]
-  },
-  {
-    "id": "ST-07.37",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person clicked \"Show Terminal background usage\", and one element of the app uses the color. The header of the panel shows \"Terminal background · 1 use\".",
+    "words": "The switch \"Use advanced theme colors\" is on. A person clicks \"Show Sidebar background usage\". The header of the panel shows \"Sidebar background · \" and then the number of the elements that the app marks, with \"use\" for 1 and \"uses\" for each other number.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1245"
     ],
@@ -304,7 +291,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Inspect\" is on. A person clicks a page name in the sidebar of Settings whose background is that of the sidebar. The page of Settings does not change, and \"Sidebar background\" is selected in the theme editor.",
+    "words": "\"Inspect\" is on. A person clicks a page name in the sidebar of Settings whose background is that of the sidebar. The page of Settings does not change, \"Sidebar background\" is selected in the theme editor, and the button \"Cancel\" shows \"Inspect\" again.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L704"
     ],
