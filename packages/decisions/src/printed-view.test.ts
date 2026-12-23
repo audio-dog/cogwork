@@ -157,19 +157,6 @@ describe("the printed view of a build ticket", () => {
     expect(printed).not.toContain("Rows that bear on it");
   });
 
-  it.each([
-    { name: "a plain line `Screen: none`", start: "Screen: none\n\n", hasTheRule: false },
-    { name: "bold text", start: "**Screen:** none\n\n", hasTheRule: false },
-    { name: "a list item", start: "- Screen: none\n", hasTheRule: false },
-    { name: "no such line", start: "", hasTheRule: true },
-    { name: "more words after `none`", start: "Screen: none of the pages change\n\n", hasTheRule: true },
-    { name: "the line in a code fence", start: "```md\nScreen: none\n```\n\n", hasTheRule: true },
-  ])("prints a rule for a screen as the body says with $name", ({ start, hasTheRule }) => {
-    const forScreens = indexRows(rowsWith({ ...uiRule, when: "prototype-item" }));
-
-    expect(printTicketBody(forScreens, `${start}${body}`).includes("**R-01**")).toBe(hasTheRule);
-  });
-
   it("points to the ticket that names a line or a row of the feature, and does not print it again", () => {
     const tickets = [
       { label: "#20", body: "Serves: TH-27.1, LP-44\n" },

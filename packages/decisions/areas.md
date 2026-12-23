@@ -53,8 +53,7 @@ stage that `--stage` names:
   round, and a record of a feature that is not an In feature of the area;
 - **tickets:** a row of the area that no ticket serves; a ticket that names an ID that no row has, or
   whose body is too large for an issue; an open ticket of the area with no list "Blocked by", or with
-  a blocker that has no `Gives:` text; a ticket with the line `Screen: none` that serves a row of
-  words or of layout. `--drafts <folder>` reads the draft tickets (`*.md`) of a folder.
+  a blocker that has no `Gives:` text. `--drafts <folder>` reads the draft tickets (`*.md`) of a folder.
 
 ## The map check
 

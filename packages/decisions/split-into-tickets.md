@@ -46,11 +46,6 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   of the feature, and what each other ticket of the feature builds: the control, the state, the
   command, and not a range of IDs. Where two tickets build one control (a shelf, a menu), each one says
   which builds it first.
-- **A ticket that builds no screen has the line `Screen: none`,** next to its `Serves:` line. Examples
-  are engine code, a Tool, and a setting with no control. `print` then writes no rule for a screen
-  into it, unless a feature of the ticket lists the rule. Such a ticket serves no row of words or of
-  layout. The ticket that builds the screen serves those rows. `report` shows a ticket that does not
-  follow this.
 - **A shared row names its part.** A row of words or of layout can cover a whole screen, and a ticket
   builds a part of it. The draft has one line for each such row: what this ticket builds of it, and
   which ticket builds the rest. A row of which the ticket builds nothing is not in its `Serves:` line:

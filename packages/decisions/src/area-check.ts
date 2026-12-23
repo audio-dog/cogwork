@@ -262,12 +262,7 @@ const auditFindings = ({ evidence: { index }, audits }: AreaEvidence, area: Area
   ];
 };
 
-const ticketGroups: ReadonlyArray<FindingGroup> = [
-  "ticket-ids",
-  "ticket-size",
-  "ticket-blocker",
-  "ticket-screen",
-];
+const ticketGroups: ReadonlyArray<FindingGroup> = ["ticket-ids", "ticket-size", "ticket-blocker"];
 
 export const areaCheckOf = (areaEvidence: AreaEvidence) => {
   const { evidence } = areaEvidence;

@@ -4,7 +4,6 @@ import type { Finding, FindingGroup } from "./finding.ts";
 import {
   blocksOf,
   fileNameOf,
-  hasNoScreen,
   marksWithNoEnd,
   namedInOtherTickets,
   ownFeaturesOf,
@@ -290,19 +289,6 @@ const ticketIdFindings = (index: RowIndex, ticket: Ticket) => {
   return messages.flatMap((message) => found("ticket-ids", ticketName(ticket), message));
 };
 
-const ticketScreenFindings = (index: RowIndex, ticket: Ticket) =>
-  hasNoScreen(ticket.body)
-    ? rowsOf(index, servedRowIds(index, ticket))
-        .filter(needsPicture)
-        .flatMap(({ id }) =>
-          found(
-            "ticket-screen",
-            ticketName(ticket),
-            `has the line \`Screen: none\`, and it serves ${id}: the ticket that builds the screen serves a row of words or of layout`,
-          ),
-        )
-    : [];
-
 const ticketLabel = (ticket: Ticket) => fileNameOf(ticketName(ticket));
 
 const isLive = ({ open, mergedPullRequests }: Ticket) => open || mergedPullRequests.length > 0;
@@ -332,7 +318,7 @@ const ticketSizeFindings = (printedBody: PrintedBody, ticket: Ticket) => {
 };
 
 const blockedByPattern = /^(?:\*\*blocked by:?\*\*:?|#+[ \t]*blocked by:?)[ \t]*(.*)$/im;
-const sectionEndPattern = /^(?:#+ |\*\*[^*\n]+\*\*|(?:serves|screen)[ \t]*:|<details|<!--)/im;
+const sectionEndPattern = /^(?:#+ |\*\*[^*\n]+\*\*|serves[ \t]*:|<details|<!--)/im;
 const itemStartSource = String.raw`(?:[-*+]|\d+[.)])[ \t]+`;
 const itemBreakPattern = new RegExp(`\\n(?=${itemStartSource})`);
 const itemStartPattern = new RegExp(`^${itemStartSource}`);
@@ -376,11 +362,7 @@ const ticketViewFindings = (printedBody: PrintedBody, ticket: Ticket) => {
 
 const ticketFindings = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
   const printedBody = printedBodyOf(index, tickets);
-  return (ticket: Ticket) => [
-    ...ticketIdFindings(index, ticket),
-    ...ticketScreenFindings(index, ticket),
-    ...ticketViewFindings(printedBody, ticket),
-  ];
+  return (ticket: Ticket) => [...ticketIdFindings(index, ticket), ...ticketViewFindings(printedBody, ticket)];
 };
 
 const openTicketFindings = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
