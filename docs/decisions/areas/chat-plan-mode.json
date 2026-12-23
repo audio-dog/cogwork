@@ -4,19 +4,7 @@
     "spec": "chat",
     "about": "plan mode of a thread, the plan card, the status \"Plan Ready\" on a thread row, the task list of the agent in the thread details, and a thread that an agent or a Workflow step starts in plan mode",
     "features": ["PL-01", "PL-02", "PL-03", "PL-04", "PL-05"],
-    "rows": [
-      "HI-A4",
-      "HC-12",
-      "HC-13",
-      "HT-104",
-      "HT-1201",
-      "HT-1202",
-      "MA-509",
-      "ET-13",
-      "ET-14",
-      "MA-412",
-      "MA-419"
-    ],
+    "rows": ["HI-A4", "HT-104", "HT-1201", "HT-1202", "MA-509", "ET-13", "ET-14", "MA-412"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 3001,
@@ -63,6 +51,10 @@
       {
         "row": "HI-12",
         "reason": "It is the general form of a capability, which TC-03 lists. HC-12 and HC-13 give the two capabilities of plan mode."
+      },
+      {
+        "row": "HI-13",
+        "reason": "It is the reader of the events between turns, which SA-06, TC-01, TC-11 and AQ-03 list. A plan is an event of a turn (HI-52)."
       },
       { "row": "HI-20", "reason": "It is the delivery of a steer on each Harness, which TC-03 lists." },
       { "row": "HI-21", "reason": "It is a steer that waits when the process ends, which TC-03 lists." },
@@ -173,12 +165,15 @@
       {
         "row": "SL-39",
         "reason": "Not PL-01: plan mode has no control for a person (FS-D6), and HC-12 gives it to each Harness. The Diagnostic of a Workflow is for AU-05, and the rule for a control is for MO-14 and TC-03."
+      },
+      {
+        "row": "TS-05",
+        "reason": "Not PL-01: plan mode has no control for a person (FS-D6), so nothing shows or hides. HC-12, which PL-01 lists, gives the rule for the adapter in its reason. The rule for a control is for CO-10 and TC-03."
       }
     ],
     "toOthers": [
       { "row": "HI-03", "feature": "AQ-04" },
       { "row": "HI-03", "feature": "SA-06b" },
-      { "row": "HI-13", "feature": "SA-06" },
       { "row": "HI-63", "feature": "SA-06" },
       { "row": "HI-65", "feature": "TC-09" },
       { "row": "HI-65", "feature": "AQ-12" },
@@ -208,17 +203,12 @@
       { "row": "LP-237", "feature": "TC-01" },
       { "row": "LP-237", "feature": "TC-06" },
       { "row": "LP-254", "feature": "TL-5" },
-      { "row": "WM-06", "feature": "SA-02" },
       { "row": "WM-06", "feature": "NO-01" },
       { "row": "MA-325", "feature": "NO-01" },
       { "row": "SL-05", "feature": "SA-05" },
       { "row": "TO-A3", "feature": "SA-02" },
       { "row": "TO-A3", "feature": "AU-17" },
       { "row": "HI-63", "feature": "SA-02" },
-      { "row": "AS-3001", "feature": "SA-02" },
-      { "row": "AS-3001", "feature": "TH-28" },
-      { "row": "AS-3003", "feature": "SA-02" },
-      { "row": "AS-3002", "feature": "SA-02" },
       { "row": "AS-3002", "feature": "AU-17" },
       { "row": "MA-509", "feature": "AU-17" },
       { "row": "WR-35", "feature": "AU-06" },
