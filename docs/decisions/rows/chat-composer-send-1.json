@@ -183,7 +183,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has the default Permission mode \"Full access\", so the composer has no Permission chip. A person presses Mod+Shift+A. The model picker opens, and its Permissions show \"Full access\" as the selected mode.",
+    "words": "The open thread has the default Permission mode \"Full access\", so the composer has no Permission chip. A person presses Mod+Shift+A. The model picker opens with its popover \"Permissions\" open, and \"Full access\" is the selected mode.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L36",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/composerControlsOwnership.ts#L28-L29"

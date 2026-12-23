@@ -40,6 +40,10 @@
       {
         "row": "LP-288",
         "reason": "It is the offer to compact the history before a send, which TC-12 builds and lists (turns-stop-resume)."
+      },
+      {
+        "row": "MA-928",
+        "reason": "Not CO-23: it is the place where Cogwork keeps the rewind point of Claude Code across a daemon stop, which DI-09 builds and lists (diffs-rewind-toolbar)."
       }
     ],
     "toOthers": [
