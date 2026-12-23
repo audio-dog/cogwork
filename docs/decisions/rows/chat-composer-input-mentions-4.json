@@ -52,10 +52,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The working folder of a thread has the Repositories \"api\" and \"web\". \"api\" has the pull request 7, \"web\" has the pull request 9, and the Repository picker of the Git actions has \"web\" selected. A person types `#` in the composer. The menu has the row \"#9\", and it has no row \"#7\".",
+    "words": "The working folder of a thread has the Repositories \"api\" and \"web\". \"api\" has the pull request 7, and \"web\" has the pull request 9. A person clicks the row \"web\" in the part \"Repositories\" of the thread details card and types `#` in the composer. The menu has the row \"#9\", and it has no row \"#7\".",
     "sources": [],
     "proof": "scenario",
     "feature": "CO-09",
-    "cites": ["MA-905", "AS-4105", "PM-24"]
+    "cites": ["MA-905", "AS-4105", "PM-24", "AS-4605"]
   }
 ]

@@ -11,7 +11,12 @@
       "to": 4199
     },
     "reads": [],
-    "notHere": [],
+    "notHere": [
+      {
+        "row": "MA-539",
+        "reason": "Not CO-01: the row lists the checks of the Workflow editor (its instructions field, its `@` menu and its import), and AU-05 lists it and has a line for each check."
+      }
+    ],
     "toOthers": [
       { "row": "LP-287", "feature": "AQ-02" },
       { "row": "LP-287", "feature": "AQ-10" },
