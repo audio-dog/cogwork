@@ -221,7 +221,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-03",
-    "cites": ["HI-01", "HI-23", "SL-39"]
+    "cites": ["HI-01", "HI-23", "SL-39", "TS-05"]
   },
   {
     "id": "TC-03.18",

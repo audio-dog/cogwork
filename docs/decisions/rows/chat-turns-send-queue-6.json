@@ -99,5 +99,60 @@
     "proof": "scenario",
     "feature": "TC-05",
     "cites": ["MA-434"]
+  },
+  {
+    "id": "TC-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Claude Code gives no `msg_lifecycle_v1`, and the agent works on the first message of a thread. A person types a draft, and the composer has no button \"Steer message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["TS-05"]
+  },
+  {
+    "id": "TC-02.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and the turn of a sent \"/compact\" runs in a thread on Claude Code. A person sends \"Also fix the footer\", and the message shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["AS-5908"]
+  },
+  {
+    "id": "TC-02.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and a \"Command approval\" waits in a thread on Codex. A person types \"Use pnpm\" and presses Mod+Enter, and \"Use pnpm\" shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["AS-6209"]
+  },
+  {
+    "id": "TC-03.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and Codex compacts its context by itself during a turn. A person types \"Use tabs\" and clicks \"Steer message\", and the timeline shows \"Use tabs\" with the mark of a steer and no dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["AS-5908", "HC-2"]
+  },
+  {
+    "id": "TC-04.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and a \"Command approval\" waits in a thread on Codex. A person types \"Use pnpm\" and presses Enter, and the timeline shows \"Use pnpm\" with the mark of a steer and no dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["AS-6209"]
   }
 ]
