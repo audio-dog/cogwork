@@ -265,7 +265,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["AS-7120", "MA-324"]
+    "cites": ["AS-7023", "MA-324"]
   },
   {
     "id": "TH-23.78",
