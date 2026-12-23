@@ -1,0 +1,33 @@
+docs/decisions/areas/chat-composer-send.json
+  s_c8d82926218d7d::t_63999c8893eb4f 43-46
+docs/decisions/audits/chat-composer-send-1-a.json
+  s_c8d82926218d7d::t_9ce15c5347acb2 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,114-118,124-128,134-138,144-148,154-158,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258,264-268,274-278,284-288,294-298,304-308,324-328,334-338,344-348,364-368,374-378,384-388
+docs/decisions/audits/chat-composer-send-1-b.json
+  s_c8d82926218d7d::t_02d54eb0c6e99a 14-18
+docs/decisions/rows/1523-features-composer-2.json
+  s_c8d82926218d7d::t_1161a5bfb09ac2 99-104,141-145,185-190,275,299-301
+docs/decisions/rows/chat-composer-send-1.json
+  s_c8d82926218d7d::t_6967f486b6082d 186
+docs/decisions/rows/chat-composer-send-2.json
+  s_c8d82926218d7d::t_7d34dcd7dbf1ba 11,106,110,121,132,139,143,154,165,183,229,233,327,382,386
+docs/decisions/rows/chat-composer-send-3.json
+  s_c8d82926218d7d::t_fa77ffb24bf452 70,276
+docs/decisions/rows/chat-composer-send-4.json
+  s_c8d82926218d7d::t_eb6b21b91511c6 1-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "414fc002ed37291450a59213777d8b23b6115f14",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
