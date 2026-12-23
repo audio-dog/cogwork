@@ -40,7 +40,11 @@ export const Row = Schema.Union([
     bears: Schema.Array(RowId),
   }),
   Schema.Struct({ kind: Schema.Literal("decision"), ...common }),
-  Schema.Struct({ kind: Schema.Literal("rule"), ...common }),
+  Schema.Struct({
+    kind: Schema.Literal("rule"),
+    ...common,
+    when: Schema.optionalKey(Schema.Literals([...ProofKind.literals, "prototype-item"])),
+  }),
   Schema.Struct({ kind: Schema.Literal("inference"), ...common }),
   Schema.Struct({ kind: Schema.Literal("finding"), ...common }),
   Schema.Struct({
