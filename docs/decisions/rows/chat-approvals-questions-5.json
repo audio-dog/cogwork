@@ -51,7 +51,7 @@
     ],
     "proof": "scenario",
     "feature": "AQ-05",
-    "cites": []
+    "cites": ["AS-4102"]
   },
   {
     "id": "AQ-05.11",
@@ -64,7 +64,7 @@
     ],
     "proof": "scenario",
     "feature": "AQ-05",
-    "cites": []
+    "cites": ["AS-4102"]
   },
   {
     "id": "AQ-05.12",
@@ -77,7 +77,7 @@
     ],
     "proof": "scenario",
     "feature": "AQ-05",
-    "cites": []
+    "cites": ["AS-4102"]
   },
   {
     "id": "AQ-05.13",

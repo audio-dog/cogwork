@@ -356,6 +356,6 @@
     ],
     "proof": "scenario",
     "feature": "AQ-05",
-    "cites": ["SS-21"]
+    "cites": ["SS-21", "AS-4102"]
   }
 ]

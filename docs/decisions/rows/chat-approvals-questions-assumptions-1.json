@@ -65,17 +65,5 @@
     "sources": [],
     "proof": "module-test",
     "state": "open"
-  },
-  {
-    "id": "AS-6107",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "LP-267 says that the held send stays above the composer while a question shows. The held send is the banner \"Sending once image is ready\" (LP-270). It shows only while the window prepares an attached image, and a Scenario cannot hold that state. A test of the component proves this part of LP-267: with an open question and a held send, the two show together. The other choice: the fixture gets a hold for the preparation of an image, and a Scenario proves it.",
-    "reason": "The state lasts for an instant between the send and its result. The other parts of LP-267 have lines: AQ-04.35 to AQ-04.37 and AQ-06.12.",
-    "sources": [],
-    "proof": "module-test",
-    "state": "open",
-    "cites": ["LP-267"]
   }
 ]
