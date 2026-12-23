@@ -1,0 +1,436 @@
+[
+  {
+    "id": "TC-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of an idle thread has the text \"Explain this folder\", and a person clicks \"Submit message\". The timeline shows the message at its end, and the composer is empty.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L49"
+    ],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message in an idle thread, and the agent replies \"The folder has three packages\". The timeline shows the reply below the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L49"
+    ],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["HT-102"]
+  },
+  {
+    "id": "TC-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of an idle thread is empty. The button \"Submit message\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of an idle thread is empty, and a person types one letter in it. The button \"Submit message\" is enabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message, and the Harness has the message and gave no output. The end of the timeline shows a line that starts with \"Starting\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L49"
+    ],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": []
+  },
+  {
+    "id": "TC-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message, and the agent gives its reasoning before its reply. The timeline shows a row for the reasoning while the turn continues.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L49"
+    ],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": []
+  },
+  {
+    "id": "TC-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message, and the agent runs a command before its reply. The timeline shows a row for the command while the turn continues.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L49"
+    ],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": []
+  },
+  {
+    "id": "TC-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent wrote the full paragraph \"The first part is ready.\" and the start of a second paragraph, \"The second\", and its turn continues. The timeline shows the first paragraph, and it does not show \"The second\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["LP-235"]
+  },
+  {
+    "id": "TC-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the first paragraph of a reply, and the turn continues. The agent completes the second paragraph, and the timeline shows the second paragraph below the first one at full opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["LP-235"]
+  },
+  {
+    "id": "TC-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the first paragraph of a reply, and the turn continues. The agent completes a code block, and the timeline shows the code block below the paragraph at full opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["LP-235"]
+  },
+  {
+    "id": "TC-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The system asks for reduced motion, and the timeline shows the first paragraph of a reply. The agent completes the second paragraph, and the timeline shows it at full opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["LP-235"]
+  },
+  {
+    "id": "TC-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the first paragraph of a reply, and the turn continues. The end of the paragraph has no cursor.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["LP-235"]
+  },
+  {
+    "id": "TC-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the first paragraph of a reply, and the turn continues. A person opens a different thread and then the first thread again, and the timeline shows the same paragraph one time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["SS-53", "SS-52"]
+  },
+  {
+    "id": "TC-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the first paragraph of a reply, and the turn continues. The agent completes the second paragraph, and the timeline shows it with no act of a person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["SS-53", "SS-A6"]
+  },
+  {
+    "id": "TC-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the first paragraph of a reply, and the daemon stops. The daemon starts again and the turn ends, and the timeline shows the full reply with no lost text and no repeated text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["SS-60", "SS-55", "SS-50"]
+  },
+  {
+    "id": "TC-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread ended, and a command that the agent marked as \"I wait for this\" runs in the background. A person sends \"What is the port?\", and the timeline shows the message and the reply of the agent while the command runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["HI-64", "HI-A2", "HT-514"]
+  },
+  {
+    "id": "TC-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread ended, and a Subagent works in the background. A person sends a message, and the timeline shows no dashed card of a queued message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["HI-64", "HI-A2", "HT-514"]
+  },
+  {
+    "id": "TC-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Run of a thread ended as done, and the thread is open. A person sends \"Write a short retro\", and the timeline shows the message and the reply of the agent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["CM-02"]
+  },
+  {
+    "id": "TC-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Run of a thread ended as done, and a person sends a message in the thread. While the agent works, the banner of the Run shows \"Done\" and has no button \"Stop run\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["CM-02"]
+  },
+  {
+    "id": "TC-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread completed a turn, and the clock moves 3 minutes forward with no work in the thread. The timeline shows no new line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["PO-01"]
+  },
+  {
+    "id": "TC-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread completed a turn, and the clock moved 3 minutes forward with no work in the thread. A person sends a message, and the timeline shows the reply of the agent and no line about the Harness process.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["PO-01", "PO-30"]
+  },
+  {
+    "id": "TC-01.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message, and the agent ends its turn with an empty reply. The timeline shows \"(empty response)\" below the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["LP-237"]
+  },
+  {
+    "id": "TC-01.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message, and the agent replies in two paragraphs. The person starts the app again on the same Data folder and opens the thread, and the timeline shows the message and the two paragraphs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["SS-06", "SS-01", "SS-52"]
+  },
+  {
+    "id": "TC-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and the agent works in the open thread. A person types \"Also fix the footer\" and clicks \"Queue message\", and a dashed card with the text shows at the end of the timeline.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L50"
+    ],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["SL-09", "LP-282"]
+  },
+  {
+    "id": "TC-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and the agent works in the open thread. A person clicks \"Queue message\" for a draft, and the composer is empty and the turn continues.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L50"
+    ],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["SL-09"]
+  },
+  {
+    "id": "TC-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The message \"Also fix the footer\" waits in the queue, and the turn of the agent ends. The timeline shows \"Also fix the footer\" as a sent message, and the agent starts a turn with it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L50"
+    ],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["LP-282", "HI-25"]
+  },
+  {
+    "id": "TC-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The messages \"First\" and \"Second\" wait in the queue, and the turn of the agent ends. The agent starts a turn with \"First\", and \"Second\" still shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["LP-282", "HI-24"]
+  },
+  {
+    "id": "TC-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The messages \"First\" and \"Second\" waited in the queue, and the turn with \"First\" ends. The agent starts a turn with \"Second\", and the timeline has no dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["LP-282", "HI-24"]
+  },
+  {
+    "id": "TC-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message waits in the queue, and a person clicks \"Stop generation\". The turn stops, the dashed card stays at the end of the timeline, and no turn starts with the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["HI-02", "SL-13"]
+  },
+  {
+    "id": "TC-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The queue is held after a Stop, and it has the message \"First\". A person sends \"Go on\", and the agent starts a turn with \"Go on\" while \"First\" still shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "TC-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The queue was held after a Stop with the message \"First\", and the person sent \"Go on\". The turn with \"Go on\" ends, and the agent starts a turn with \"First\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "TC-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread works, a command that the agent marked as \"I wait for this\" runs in the background, and a message waits in the queue. The turn ends while the command runs, and the agent starts a turn with the queued message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["SL-24", "HI-25"]
+  },
+  {
+    "id": "TC-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message waits in the queue while the agent works. A person starts the app again on the same Data folder and opens the thread, and the dashed card is at the end of the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["SL-33", "HI-24"]
+  },
+  {
+    "id": "TC-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message waits in the queue while the agent works, and a person starts the app again on the same Data folder. The turn that worked before the restart ends, and no turn starts with the queued message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["SL-33"]
+  },
+  {
+    "id": "TC-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and the Harness of the open thread is Cursor and compacts its context. A person sends \"Also fix the footer\", and the message shows as a dashed card and no error shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["HI-23", "HI-01", "HT-205"]
+  },
+  {
+    "id": "TC-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and a new thread sets up its worktree for the first message. A person sends a second message, and it shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["HI-23", "HI-01"]
+  },
+  {
+    "id": "TC-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and the agent works in the open thread. A person sends the slash command \"/compact\", and it shows as a dashed card with \"/compact\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["HI-A1"]
+  },
+  {
+    "id": "TC-02.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The slash command \"/compact\" waits in the queue, and the turn of the agent ends. The context of the thread compacts, and the timeline has no dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["HI-A1", "LP-282"]
+  }
+]

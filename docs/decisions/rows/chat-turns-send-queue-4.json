@@ -1,0 +1,414 @@
+[
+  {
+    "id": "TC-05.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removed the only message of the queue, and the turn of the agent ends. No turn starts, and the thread is idle.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["HI-24"]
+  },
+  {
+    "id": "TC-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Four messages wait in the queue. The timeline shows the first two as dashed cards, and the button \"Show all 4 queued\" below them.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283"]
+  },
+  {
+    "id": "TC-05.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Three messages wait in the queue. The timeline shows three dashed cards, and no button \"Show all 3 queued\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283"]
+  },
+  {
+    "id": "TC-05.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows two of four dashed cards. A person clicks \"Show all 4 queued\", and the timeline shows four dashed cards and the button \"Show fewer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283"]
+  },
+  {
+    "id": "TC-05.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows four dashed cards and \"Show fewer\". A person clicks \"Show fewer\", and the timeline shows two dashed cards and \"Show all 4 queued\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283"]
+  },
+  {
+    "id": "TC-05.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The messages \"First\" and \"Second\" wait in the queue, the agent works, and the composer has the draft \"Later\". A person presses Mod+Shift+Enter in the composer, and the timeline shows \"First\" with the mark of a steer and the composer still has \"Later\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283", "KB-33"]
+  },
+  {
+    "id": "TC-05.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, the messages \"First\" and \"Second\" wait in the queue, and the agent works. A person presses Control+Enter in the composer, and the timeline shows \"First\" with the mark of a steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["KB-34"]
+  },
+  {
+    "id": "TC-05.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The messages \"First\" and \"Second\" wait in the queue, and the agent works. A person clicks the timeline and presses Control+Enter, and the timeline shows \"First\" with the mark of a steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["KB-34"]
+  },
+  {
+    "id": "TC-05.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message waits in the queue, and the keyboard focus is in a terminal. A person presses Mod+Shift+Enter, and the message stays as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["KB-33"]
+  },
+  {
+    "id": "TC-05.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The messages \"First\" and \"Second\" wait in the queue, and the focus is in the empty composer. A person presses Alt+ArrowUp, and the composer has \"Second\" and the card \"Second\" shows \"Editing in the composer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283", "KB-18"]
+  },
+  {
+    "id": "TC-05.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Four messages wait in the queue, the timeline shows two dashed cards, and the focus is in the empty composer. A person presses Alt+ArrowUp, and the composer has the text of the fourth message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283", "KB-18"]
+  },
+  {
+    "id": "TC-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in the open thread, and the composer is empty. The primary button of the composer is a red button \"Stop generation\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L54"
+    ],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The primary button of the composer is \"Stop generation\". A person puts the pointer on it, and the tooltip is \"Interrupt\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The primary button of the composer is \"Stop generation\". A person types a draft, and the primary button is \"Steer message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works for 41 seconds, and a person clicks \"Stop generation\". The turn stops, and the timeline shows \"You stopped after 41s\" with the work of the turn open below it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L54"
+    ],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["LP-218", "HI-02"]
+  },
+  {
+    "id": "TC-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent wrote a part of a reply, and a person clicks \"Stop generation\". The timeline keeps the part of the reply and shows the badge \"interrupted\" at it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["LP-237"]
+  },
+  {
+    "id": "TC-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Stop generation\" and the turn stopped. The primary button of the composer is \"Submit message\", and the row of the thread in the sidebar does not show \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["SL-13", "HI-02"]
+  },
+  {
+    "id": "TC-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Stop generation\", and the fake Harness does not confirm the stop. The stop button is disabled with the tooltip \"Stopping…\", and the end of the timeline shows \"Stopping\" and its time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["LP-281", "LP-272"]
+  },
+  {
+    "id": "TC-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Stop generation\", and the fake Harness does not confirm the stop. The clock moves 10 seconds forward, and the button \"Stop generation\" is enabled again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Stop generation\" while a command of the agent runs in the turn. The turn stops, and the timeline shows no command that runs.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L54"
+    ],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["HI-02", "HI-30", "HT-305"]
+  },
+  {
+    "id": "TC-06.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent and a command of the agent run in the background, and the turn works. A person clicks \"Stop generation\", and the timeline shows no line of background work.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L54"
+    ],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["HI-02", "HI-30", "HT-301"]
+  },
+  {
+    "id": "TC-06.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent worked in the background, and a person clicked \"Stop generation\". The thread stays idle, and the agent starts no turn for the Subagent that stopped.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["HI-02", "HT-512"]
+  },
+  {
+    "id": "TC-06.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent started a second thread as its Subagent with the Tool `thread-start`, and the two threads work. A person clicks \"Stop generation\" in the first thread, and the second thread stops.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L54"
+    ],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "TC-06.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits in the open thread, and a person clicks \"Stop generation\". The turn stops, and the request in the timeline has no buttons \"Approve\" and \"Decline\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["HI-02", "HT-304"]
+  },
+  {
+    "id": "TC-06.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question of the agent waits above the composer, and a person clicks \"Stop generation\". The turn stops, and the question is not above the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["HI-02", "HT-304"]
+  },
+  {
+    "id": "TC-06.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message waits in the queue, and a person clicks \"Stop generation\". The dashed card stays at the end of the timeline, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["HI-02", "SL-13"]
+  },
+  {
+    "id": "TC-06.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent the steer \"Use tabs\", and its mark is \"Steer · waiting to be read\". The person clicks \"Stop generation\", and \"Use tabs\" stays in the timeline with the mark \"Steer · not delivered\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["HI-02", "LP-229", "AS-5801", "HT-302"]
+  },
+  {
+    "id": "TC-06.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent read a steer, and its mark is \"Steer\". A person clicks \"Stop generation\", and the mark of the steer is still \"Steer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["LP-229", "HT-303"]
+  },
+  {
+    "id": "TC-06.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped a turn. The person sends \"Go on\", and the timeline shows the reply of the agent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["HT-305"]
+  },
+  {
+    "id": "TC-06.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in the thread of an active Run, and a person clicks \"Stop generation\". The card of the thread in the sidebar shows \"Stopped\", and the banner of the Run has no button \"Stop run\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["CM-03"]
+  },
+  {
+    "id": "TC-06.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has 5 turns, the agent works in the last one, and the view is at the end of the timeline. A person clicks \"Stop generation\", and the view stays at the end of the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["MA-630"]
+  },
+  {
+    "id": "TC-06.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new, and a person opens the page Keybindings. The page has no row \"Thread: Stop\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["SP-KB-111", "KB-35"]
+  },
+  {
+    "id": "TC-06.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new, and a person opens the \"Command\" menu of \"Add keybinding\" on the page Keybindings. The menu has the item \"Thread: Stop\" with no key cap.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["SP-KB-111", "KB-35"]
+  },
+  {
+    "id": "TC-06.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds the key Mod+Alt+S for \"Thread: Stop\" on the page Keybindings. The group \"Threads\" has the row \"Thread: Stop\" with \"Custom\", and the menu of the row has only \"Remove\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["SP-KB-111", "KB-35"]
+  },
+  {
+    "id": "TC-06.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Keybindings has the row \"Thread: Stop\" with \"Custom\". A person clicks \"Remove\" in the menu of the row, and the page has no row \"Thread: Stop\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["SP-KB-111"]
+  },
+  {
+    "id": "TC-06.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person added the key Mod+Alt+S for \"Thread: Stop\", and the agent works in the open thread. The person presses Mod+Alt+S, and the turn stops.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L54"
+    ],
+    "proof": "scenario",
+    "feature": "TC-06",
+    "cites": ["KB-35"]
+  }
+]
