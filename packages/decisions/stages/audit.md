@@ -38,6 +38,17 @@ Then the rest:
 - `files`: open each one. A file that does not hold the feature, and a file that holds a large part of it and is not listed (follow the entry of the feature one time);
 - a sentence of the prose that states a behaviour.
 
+## An area with no feature
+
+Such an area places rows, and has no acceptance line. Parts A to C do not apply. Read the part "An area with no feature" of `write.md`, then check four things:
+
+1. **A row that a feature needs.** For each row in a `rows` part of the area: read it in full, then search the features for one whose builder gets it wrong without the row. An item for each one that the record does not hand over in `toOthers`. A row that each ticket of a kind needs (each screen, each adapter) is an item too: say that it is a rule.
+2. **A row that is lost.** Search the rows by the subject of the area, among the rows that no feature lists and that no `rows` part names. An item for each row that belongs to the area.
+3. **The assumptions of the area.** An item for an assumption that a row already decides or contradicts, for one that contradicts a second assumption, for one whose words a builder cannot act on, and for a thing that the rows leave open with no assumption.
+4. **The prose** of the spec files: an item for a sentence or a table that states a thing that no row holds.
+
+Write one record for the area, with no key `feature`. `read` is the digest that `pnpm decisions area <slug>` prints for "the rows of the area". `listed` is the count of the rows and assumptions that you read, and `covered` is the count with no item.
+
 ## The audit record
 
 Write `docs/decisions/audits/<spec>-<slug>-<round>.json` in your worktree: a JSON array with one record for each feature that you audited. Split a file above 18,000 bytes (`-<round>-2.json`).

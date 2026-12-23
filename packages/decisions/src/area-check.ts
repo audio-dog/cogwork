@@ -217,41 +217,67 @@ const roundFaults = (rounds: ReadonlyArray<Audit>) => [
   ),
 ];
 
+const subjectFindings = (rounds: ReadonlyArray<Audit>, subject: string, text: string) => {
+  const newest = rounds.toSorted((first, second) => second.round - first.round).at(0);
+  if (newest === undefined) return [finding("audit", subject, "no audit round has it")];
+  const fixed = newest.items.filter(
+    ({ resolution }) => resolution !== undefined && Resolution.guards.fixed(resolution),
+  ).length;
+  const isStale = fixed === 0 && newest.read !== text;
+  return [
+    ...roundFaults(rounds),
+    ...(fixed === 0
+      ? []
+      : [`round ${newest.round} had ${fixed} item(s) to fix: a new auditor reads it again`]),
+    ...(isStale
+      ? [
+          `round ${newest.round} read the text ${newest.read}, and the text is now ${text}: a new auditor reads it again`,
+        ]
+      : []),
+  ].map((message) => finding("audit", subject, message));
+};
+
 const auditFindingsOf =
-  (rounds: ReadonlyArray<Audit>, textRead: (feature: Feature) => string) => (feature: Feature) => {
-    const ofFeature = rounds.filter((round) => round.feature === feature.id);
-    const newest = ofFeature.toSorted((first, second) => second.round - first.round).at(0);
-    if (newest === undefined) return [finding("audit", feature.id, "no audit round has it")];
-    const fixed = newest.items.filter(
-      ({ resolution }) => resolution !== undefined && Resolution.guards.fixed(resolution),
-    ).length;
-    const text = textRead(feature);
-    const isStale = fixed === 0 && newest.read !== text;
-    return [
-      ...roundFaults(ofFeature),
-      ...(fixed === 0
-        ? []
-        : [`round ${newest.round} had ${fixed} item(s) to fix: a new auditor reads the feature again`]),
-      ...(isStale
-        ? [
-            `round ${newest.round} read the text ${newest.read}, and the text is now ${text}: a new auditor reads the feature again`,
-          ]
-        : []),
-    ].map((message) => finding("audit", feature.id, message));
-  };
+  (rounds: ReadonlyArray<Audit>, textRead: (feature: Feature) => string) => (feature: Feature) =>
+    subjectFindings(
+      rounds.filter((round) => round.feature === feature.id),
+      feature.id,
+      textRead(feature),
+    );
+
+export const rowsTextReadOf = (index: RowIndex, area: Area) => {
+  const rows = rowsOf(index, area.rows).map(listedTextOf);
+  const placed = [
+    ...area.toOthers.map(({ row, feature }) => `${row} ${feature}`),
+    ...area.notHere.map(({ row }) => row),
+  ];
+  const text = [area.slug, ...rows.toSorted(), ...placed.toSorted()].join("\n");
+  return (Hash.string(text) >>> 0).toString(16).padStart(8, "0");
+};
 
 const auditFindings = ({ evidence: { index }, audits }: AreaEvidence, area: Area) => {
   const rounds = audits.filter((audit) => audit.area === area.slug);
   const inFeatures = inFeaturesOf(index, area);
   const audited = new Set<string>(inFeatures.map(({ id }) => id));
+  const ofTheRows = rounds.filter(({ feature }) => feature === undefined);
+  const needsARowsAudit = inFeatures.length === 0;
   return [
     ...inFeatures.flatMap(auditFindingsOf(rounds, textReadOf(index))),
-    ...rounds
-      .values()
-      .filter(({ feature }) => !audited.has(feature))
-      .map(({ feature, round }) =>
-        finding("audit", feature, `round ${round} reads it, and it is not an In feature of ${area.slug}`),
-      ),
+    ...(needsARowsAudit ? subjectFindings(ofTheRows, area.slug, rowsTextReadOf(index, area)) : []),
+    ...rounds.flatMap(({ feature, round }) =>
+      feature === undefined || audited.has(feature)
+        ? []
+        : [finding("audit", feature, `round ${round} reads it, and it is not an In feature of ${area.slug}`)],
+    ),
+    ...(needsARowsAudit
+      ? []
+      : ofTheRows.map(({ round }) =>
+          finding(
+            "audit",
+            area.slug,
+            `round ${round} reads the rows of the area, and the area has In features`,
+          ),
+        )),
   ];
 };
 

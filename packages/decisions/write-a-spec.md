@@ -193,7 +193,10 @@ A round is two agents for each area:
 An area with no feature has no feature text to audit. Its one loss is a row in a `rows` part that the
 builder of a feature needs: the row gets a ticket of its own, and the ticket of the feature does not
 print it. So one auditor reads each row of the `rows` parts of such an area, searches the features that
-need it, and lists each one that the record does not hand over. The script does not read this audit.
+need it, and lists each one that the record does not hand over
+([stages/audit.md](stages/audit.md), "An area with no feature"). In the first such area, one auditor
+found 22 rows of the subject that the area did not place, and 8 rows that each feature ticket needs.
+The record of this audit has no key `feature`, and the stage `audit` asks for it.
 
 1. **An auditor** ([stages/audit.md](stages/audit.md)). It makes its own list of what the rows decide for
    each feature, before it reads the lines. Then it compares, and writes one audit record for each
