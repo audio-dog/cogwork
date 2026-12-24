@@ -163,6 +163,10 @@
       {
         "row": "SP-TO-146",
         "reason": "Not MS-10b: SP-TO-153 replaces this row, and MS-10b lists SP-TO-153. The row is in `rows`."
+      },
+      {
+        "row": "MD-09",
+        "reason": "Not MS-12: the row is about the hover card of an MCP server in the Workflow editor. It names MS-12 only to say that a list of the tools of a server stays Later. AU-05 lists the row."
       }
     ],
     "toOthers": [

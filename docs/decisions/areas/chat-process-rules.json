@@ -177,6 +177,10 @@
       {
         "row": "MA-1105",
         "reason": "The row is the baseline and the method of the check of NW-64. The area pull-requests-link has it in `rows`, with NW-64."
+      },
+      {
+        "row": "MD-10",
+        "reason": "The row says which item the check of NW-64 counts. The area pull-requests-link has it in `rows`, with NW-64."
       }
     ],
     "toOthers": [
@@ -603,6 +607,18 @@
       {
         "row": "MD-06",
         "feature": "BR-10"
+      },
+      {
+        "row": "MD-07",
+        "feature": "AU-06"
+      },
+      {
+        "row": "MD-08",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "MD-09",
+        "feature": "AU-05"
       }
     ]
   }

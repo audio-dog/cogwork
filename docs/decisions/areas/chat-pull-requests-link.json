@@ -17,7 +17,7 @@
       "SC-10",
       "SC-11a"
     ],
-    "rows": ["NW-64", "NW-A6", "MD-03", "MA-1105"],
+    "rows": ["NW-64", "NW-A6", "MD-03", "MA-1105", "MD-10"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 4901,
