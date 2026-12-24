@@ -2,9 +2,10 @@
 
 [The first file](process-rules.md) lists the files of this area. Ticket 1680 looked at each Work item that
 waited with no Run. The rules on this subject came from these findings, and an agent does the same
-research again after the build. The row MA-1105 has the method.
+research again after the build. The row MA-1105 has the method. It is with the check that uses it, in
+[the area of the pull requests](pull-requests-link.md).
 
-<!-- decisions:rows R-01, R-02, R-03, R-04, R-05, R-06, R-07, R-08, R-09, R-10, R-11, R-12, R-13, R-14, MA-1105 -->
+<!-- decisions:rows R-01, R-02, R-03, R-04, R-05, R-06, R-07, R-08, R-09, R-10, R-11, R-12, R-13, R-14 -->
 <!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->
 <!-- prettier-ignore-start -->
 - **R-01** (finding, AFK, proof: none, research finding) The Control store does not keep the reason of a wait. The queue shows "Queued" or "Waiting" with a reason only while the item waits, from memory. After that, "why did this get no Run?" has no answer in Cogwork. · Reason: **[S]** **[R]** · Sources: [1](https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785)
@@ -21,6 +22,5 @@ research again after the build. The row MA-1105 has the method.
 - **R-12** (finding, AFK, proof: none, research finding) The classes come back after a fix. A Claim that no job holds: 4 times. A worktree left in a Git operation: 3. Slots or budget used by work that cannot start: 5. The cost of a poll: with each new reader. pnpm in the sandbox: 5. · Reason: **[D]** · Sources: [1](https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785)
 - **R-13** (finding, AFK, proof: none, research finding) In 116 ticket cases with a cause, the UI showed the real reason in 6 and nothing in 54. Only a person was able to correct 71. The four waits of 15 hours or more had no Park. · Reason: **[D]** · Sources: [1](https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785)
 - **R-14** (finding, AFK, proof: none, research finding) Prior art: only an objective on wait time finds each class, and it gives no cause. A reconcile loop and a lease that ends without its holder prevent three classes. No item finds a Run that succeeded with work left, without a record that the engine makes. · Reason: **[D]** **[I]** · Sources: [1](https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785)
-- **MA-1105** (finding, AFK, proof: none, the baseline of a check after the build (NW-64)) The baseline and the method for the check of NW-64. The Control store of 37 days (2026-11-04 to 2026-12-11) had 803 Work items, 1,005 Runs and 543 Parks: 424 Parks in one event of 26 minutes (`PlanRejected`, 2026-11-17), and 119 others, 80 of them in the last 14 days. A person handed an item back 83 times. How each number was made is in `docs/research/work-items-that-waited-with-no-run-method.md` on the branch `research/work-items-that-waited`, which is not merged. The method opens a copy of the store, never the live file. Ran. · Reason: NW-64 runs the queries of this research again after 14 days of use of the rework. The rework changes the tables, so the queries change; the method stays. · Sources: [1](https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785) [2](https://github.com/audio-dog/cogwork/blob/research/work-items-that-waited/docs/research/work-items-that-waited-with-no-run-method.md)
 <!-- prettier-ignore-end -->
 <!-- decisions:end -->
