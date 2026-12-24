@@ -24,7 +24,7 @@
     "ticket": 1705,
     "kind": "finding",
     "system": "shared",
-    "words": "**With the sandbox of the SDK on, the SDK refuses each call to an MCP server** [R, 4 of 4 calls]: \"Local SDK runs cannot request interactive approval for this MCP tool call\". A custom tool ran with the sandbox on [R].",
+    "words": "**With the sandbox of the SDK on and no callback, the SDK refuses each call to an MCP server** [R, 4 of 4 calls]: \"Local SDK runs cannot request interactive approval for this MCP tool call\". A custom tool ran with the sandbox on [R].",
     "reason": "The types say the same for Auto-review [S]. t3code turns the sandbox on in each mode but full access [S]. So the one MCP endpoint of ADR 0058 does not reach a Cursor agent in a Permission mode below Full access, and the route that works there is a custom tool in the child.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
     "proof": {

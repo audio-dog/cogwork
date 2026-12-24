@@ -40,12 +40,14 @@
     "ticket": 1531,
     "kind": "decision",
     "system": "shared",
-    "words": "Structured output: a capability that each Harness adapter declares as data (HI-12). Claude Code: Not in the sources. Codex: Yes. Cursor: Not in the sources. Decision: the capability profile of `main`. Cases of the Harness test set that prove it: HT-1-01. Ran on Codex only.",
+    "words": "Replaced by TO-52.",
     "reason": "Not decided: TO-52 (2026-12-14) and RD-1601 remove the value `structuredOutput` from the contract of an adapter, and TO-50 gives the result of a Run with the `result` Tool. The list of 2026-12-18 keeps the capability. An adapter declares the capability only when its case passed on the real Harness (TS-05).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md"
     ],
-    "proof": "harness-case"
+    "proof": {
+      "none": "replaced by TO-52"
+    }
   },
   {
     "id": "HC-31",

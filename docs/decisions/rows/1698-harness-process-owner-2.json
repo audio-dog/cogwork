@@ -219,6 +219,6 @@
     "system": "shared",
     "words": "PO-05: if a Harness cannot keep a request open when no turn runs, Cogwork declines it and shows a row that says so.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
-    "proof": "scenario"
+    "proof": "module-test"
   }
 ]

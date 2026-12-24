@@ -4,8 +4,8 @@
     "ticket": 1730,
     "kind": "finding",
     "system": "shared",
-    "words": "The entry that the Codex adapter writes in the `config` of each `thread/start` and each `thread/resume`: `\"mcp_servers.cogwork\": { \"url\": \"<origin>/mcp\", \"http_headers\": { \"Authorization\": \"Bearer <token>\" }, \"tool_timeout_sec\": 3900, \"omit_tools_from\": [\"deferred\"] }`. The adapter does not use `bearer_token_env_var`. With that key, a shell command of the agent read the token, and Codex wrote the token to a file in `~/.codex/shell_snapshots/`. Each key ran, and with `http_headers` the token was in no file below `~/.codex`.",
-    "reason": "TO-20: the token is in memory only. The value 3900 is the value of t3code. The longest call that ran is 330 seconds (MA-910).",
+    "words": "The entry that the Codex adapter writes in the `config` of each `thread/start` and each `thread/resume`: `\"mcp_servers.cogwork\": { \"url\": \"<origin>/mcp\", \"http_headers\": { \"Authorization\": \"Bearer <token>\" }, \"tool_timeout_sec\": 2147483, \"omit_tools_from\": [\"deferred\"] }`. The adapter does not use `bearer_token_env_var`. With that key, a shell command of the agent read the token, and Codex wrote the token to a file in `~/.codex/shell_snapshots/`. Each key ran, and with `http_headers` the token was in no file below `~/.codex`.",
+    "reason": "TO-20: the token is in memory only. The value 2147483 is about 24 days in seconds, so the wait for a person has no limit in practice (SP-12, HI-44, TO-21). It is not the value of t3code (3900). The longest call that ran is 330 seconds (MA-910).",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
       "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md",
@@ -62,7 +62,7 @@
     "ticket": 1730,
     "kind": "finding",
     "system": "shared",
-    "words": "The options that the Claude Code adapter gives to the Claude Agent SDK for the Cogwork Tools, at each start and each resume: `mcpServers: { cogwork: { type: \"http\", url: \"<origin>/mcp\", headers: { Authorization: \"Bearer <token>\" }, timeout: 3900000 } }` and `allowedTools: [\"mcp__cogwork\"]`. `timeout` is in milliseconds. With no `timeout`, Claude Code ends a call after 60 seconds, and no error shows the missing key. `alwaysLoad` is not necessary (EN-13). The entry, the header, the rule and `timeout: 600000` ran. The value 3900000 is the value of t3code and did not run.",
+    "words": "The options that the Claude Code adapter gives to the Claude Agent SDK for the Cogwork Tools, at each start and each resume: `mcpServers: { cogwork: { type: \"http\", url: \"<origin>/mcp\", headers: { Authorization: \"Bearer <token>\" }, timeout: 2147483647 } }` and `allowedTools: [\"mcp__cogwork\"]`. `timeout` is in milliseconds. With no `timeout`, Claude Code ends a call after 60 seconds, and no error shows the missing key. `alwaysLoad` is not necessary (EN-13). The entry, the header, the rule and `timeout: 600000` ran. The value 2147483647 is about 24 days, the longest time of a Node timer, so the wait for a person has no limit in practice. It is not the value of t3code (3900000). It did not run: it is not verified that Claude Code accepts it.",
     "reason": "A Tool that waits for a person has no timer (SP-12, PO-60).",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
