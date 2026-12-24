@@ -37,7 +37,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The window is closed, and the agent asked for an approval 24 hours ago. The person clicks the icon of the app. The thread shows \"Needs approval\", and the approval request waits for an answer.",
+    "words": "The window is closed, and the agent asked for an approval 24 hours ago. The person clicks the icon of the app. The row of the thread in the list shows \"Approval\", and the approval request waits for an answer.",
     "sources": [],
     "proof": "scenario",
     "feature": "RM-10a",

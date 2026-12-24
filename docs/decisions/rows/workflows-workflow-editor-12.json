@@ -328,5 +328,27 @@
     "proof": "scenario",
     "feature": "AU-05",
     "cites": ["AS-7011", "CM-04", "CM-A2"]
+  },
+  {
+    "id": "AU-05.394",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent works in the conversation beside \"Implement\", and the field of its composer is empty. The primary button of the composer is \"Stop generation\". A person clicks it, and the turn stops.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7005"]
+  },
+  {
+    "id": "AU-05.395",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent asks a question in the conversation beside \"Implement\". The drawer of the question shows above the composer of the conversation. A person answers the question there, and the agent gets the answer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7005"]
   }
 ]

@@ -109,5 +109,18 @@
     "sources": [],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-4911",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "MD-03 keeps the check of NW-64, and no row says which item counts as stuck. The spec assumes this reading: an item counts when it has a true condition, no Run, and nothing that shows the person why it waits. An item that \"Waits in the queue\" with a reason that the page of the Work item shows does not count. The count compares the records of the providers (`gh`, Linear) with the store, and it does not use the function of the module `work-item-state` as its judge.",
+    "reason": "A reading of the session of 2026-12-24, and not a decision of the maintainer. It comes from NW-06, NW-63 and the reason of NW-64: \"The judge must not be the design itself\".",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": {
+      "none": "a check after 14 days of use, not a build"
+    },
+    "state": "open"
   }
 ]

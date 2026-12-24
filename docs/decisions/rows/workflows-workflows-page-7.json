@@ -180,11 +180,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflows are open, and the list of Workflows has more rows than the sidebar can show. A person scrolls to the middle of the list. The heading \"Workflows\" stays at its place, and the list fades at its top edge and at its bottom edge.",
+    "words": "The Workflows are open, and the list of Workflows has more rows than the sidebar can show. A person scrolls to the middle of the list. The button \"Threads\" stays at its place, the heading \"Workflows\" scrolls away with the rows, and the list fades at its top edge and at its bottom edge.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-06",
-    "cites": ["WR-3"]
+    "cites": ["WR-3", "WR-73", "WR-75"]
   },
   {
     "id": "AU-06.245",
