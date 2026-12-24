@@ -1,0 +1,23 @@
+docs/decisions/areas/chat-mcp-settings-agent.json
+  s_c8d82926218d7d::t_a844fc0584607e 166-169
+docs/decisions/areas/chat-process-rules.json
+  s_c8d82926218d7d::t_a844fc0584607e 180-183,610-621
+docs/decisions/areas/chat-pull-requests-link.json
+  s_c8d82926218d7d::t_a844fc0584607e 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3e53ca01db8b1bda801b3a9c5e7798091a47bdd1",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
