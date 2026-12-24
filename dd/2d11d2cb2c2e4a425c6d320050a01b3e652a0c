@@ -1,0 +1,40 @@
+docs/spec/chat/harness-test-recordings-3.md
+  s_c8d82926218d7d::t_2175604c29a10c 20
+docs/spec/chat/verification-proof-8.md
+  s_c8d82926218d7d::t_a4caad2652eac8 42-43
+  s_c8d82926218d7d::t_4587866d025dba 48
+docs/spec/chat/verification-proof-9.md
+  s_c8d82926218d7d::t_2175604c29a10c 14
+docs/spec/chat/verification-proof-3.md
+  s_c8d82926218d7d::t_2175604c29a10c 20
+docs/spec/chat/verification-proof-5.md
+  s_c8d82926218d7d::t_2175604c29a10c 53,63
+docs/spec/chat/harness-test-cases-5.md
+  s_c8d82926218d7d::t_2175604c29a10c 23
+docs/spec/chat/process-rules-5.md
+  s_c8d82926218d7d::t_a4caad2652eac8 5-6,8
+docs/spec/chat/harness-test-recordings.md
+  s_c8d82926218d7d::t_60290b7abd046d 9-18,58-64
+  s_c8d82926218d7d::t_4587866d025dba 34,65-67
+  s_c8d82926218d7d::t_769151f625a202 68-69
+docs/spec/chat/harness-test-cases-4.md
+  s_c8d82926218d7d::t_2175604c29a10c 23-24
+docs/spec/chat/pull-requests-link.md
+  s_c8d82926218d7d::t_a4caad2652eac8 58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd2d11d2cb2c2e4a425c6d320050a01b3e652a0c",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
