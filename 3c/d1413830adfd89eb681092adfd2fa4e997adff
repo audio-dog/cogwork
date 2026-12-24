@@ -1,0 +1,33 @@
+docs/decisions/rows/1531-import-capabilities-2.json
+  s_c8d82926218d7d::t_2175604c29a10c 43,48-50
+docs/decisions/rows/1698-harness-process-owner-2.json
+  s_c8d82926218d7d::t_2175604c29a10c 222
+docs/decisions/rows/1738-map-check-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 241
+docs/decisions/rows/1531-import-harness-test-set-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 7,12-14
+docs/decisions/rows/1730-map-check-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 7-8,65
+docs/decisions/rows/chat-verification-proof-assumptions-3.json
+  s_c8d82926218d7d::t_2175604c29a10c 84
+docs/decisions/rows/chat-harness-test-cases-assumptions-2.json
+  s_c8d82926218d7d::t_2175604c29a10c 62
+docs/decisions/rows/1705-cursor-sdk-child-process.json
+  s_c8d82926218d7d::t_2175604c29a10c 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3cd1413830adfd89eb681092adfd2fa4e997adff",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
