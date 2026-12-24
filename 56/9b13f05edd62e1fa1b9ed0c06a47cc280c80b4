@@ -1,0 +1,29 @@
+docs/decisions/areas/chat-pull-requests-link.json
+  s_c8d82926218d7d::t_6f32bec2409ee5 20
+docs/decisions/areas/chat-deletion-packages.json
+  s_c8d82926218d7d::t_6f32bec2409ee5 63
+  s_c8d82926218d7d::t_acc64cbdafca39 202,256
+docs/decisions/areas/chat-harness-test-recordings.json
+  s_c8d82926218d7d::t_acf52459d1aedd 133-134
+docs/decisions/areas/chat-process-rules.json
+  s_c8d82926218d7d::t_acf52459d1aedd 168-169,594-605
+  s_c8d82926218d7d::t_6f32bec2409ee5 171-179
+  s_c8d82926218d7d::t_2175604c29a10c 578-593
+  s_c8d82926218d7d::t_c771847a73815c 170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "569b13f05edd62e1fa1b9ed0c06a47cc280c80b4",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
