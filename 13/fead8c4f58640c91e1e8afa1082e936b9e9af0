@@ -1,0 +1,27 @@
+docs/decisions/rows/1532-deletion-list-p03-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 151
+docs/decisions/rows/1523-features-projects-2.json
+  s_c8d82926218d7d::t_2175604c29a10c 200-203
+docs/decisions/rows/chat-projects-settings-assumptions-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 191-201
+docs/decisions/rows/chat-projects-settings-3.json
+  s_c8d82926218d7d::t_2175604c29a10c 375-429
+docs/decisions/rows/chat-projects-settings-12.json
+  s_c8d82926218d7d::t_2175604c29a10c 58,62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "13fead8c4f58640c91e1e8afa1082e936b9e9af0",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
