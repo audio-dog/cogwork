@@ -140,13 +140,13 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person puts the pointer on the entry \"github\" in the row \"Uses\". A hover card shows \"MCP server\", the state \"Ready\", and the names of its tools.",
+    "words": "A person puts the pointer on the entry \"github\" in the row \"Uses\". A hover card shows \"MCP server\" and the state \"Ready\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-data.ts"
     ],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["WE-59"]
+    "cites": ["WE-59", "MD-09"]
   },
   {
     "id": "AU-05.83",
