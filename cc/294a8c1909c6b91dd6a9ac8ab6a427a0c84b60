@@ -1,0 +1,34 @@
+docs/decisions/rows/1523-features-automation-workflow-editor.json
+  s_c8d82926218d7d::t_2175604c29a10c 714-715
+docs/decisions/rows/1523-features-timeline-replies-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 201-202
+docs/decisions/rows/1523-features-diff-files-1.json
+  s_c8d82926218d7d::t_7a4afa41260d0f 139-140
+docs/decisions/rows/1523-features-models-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 167-168
+docs/decisions/rows/1523-features-composer-1.json
+  s_c8d82926218d7d::t_7a4afa41260d0f 126-127
+docs/decisions/rows/1523-features-timeline-2.json
+  s_c8d82926218d7d::t_7a4afa41260d0f 44-45
+docs/decisions/rows/1537-chat-spec-decisions-2.json
+  s_c8d82926218d7d::t_1f4824e63efc8b 17
+  s_c8d82926218d7d::t_0a3f5b9d2f1fd8 1-16,18-70
+docs/decisions/rows/1523-features-timeline-6.json
+  s_c8d82926218d7d::t_2175604c29a10c 53-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cc294a8c1909c6b91dd6a9ac8ab6a427a0c84b60",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
