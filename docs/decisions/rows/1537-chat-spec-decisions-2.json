@@ -66,5 +66,47 @@
     "proof": {
       "none": "a decision not to build: no build proves it"
     }
+  },
+  {
+    "id": "MD-07",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**At the limit of WM-45 the item is in \"Needs you\", whatever the end of its last Run was.** The limit alone makes the item wait for the person: its row has the reason of WM-45, \"{n} Runs in 24 hours\". WM-46, WR-33 and WR-A1 name a Park only after a Run that ended as not done, failed or cancelled: for the limit of WM-45 that condition does not hold. New input for the item starts no Run while the limit holds.",
+    "reason": "The maintainer decided (2026-12-24). The question: the item is at the limit, its last Run ended as done, and new input arrives. The ticket drafts gave no row for it (a Run that ended as done is no Park), so the new input waited with no row in a list. The answer: in \"Needs you\", as WM-45 says.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test"
+  },
+  {
+    "id": "MD-08",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The rules \"Never close a pull request, and never open again a pull request that closed without a merge\" and \"Never delete a branch\" hold for a Run only.** The agent of a chat thread closes a pull request, opens it again, or deletes a branch when the person asks for it, as it merges when the person asks (AM-06, SP-18). t3code has no such rule for its agent.",
+    "reason": "The maintainer decided (2026-12-24). The ticket draft of the stack procedure Skill kept the two sentences of `STACK-RULES.md` in the Skill for both agents. The answer: only for a Run.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MD-09",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The hover card of an MCP server in the row \"Uses\" shows the name of the server, \"MCP server\" and its state, and no names of tools.** t3code shows the names of the tools of an MCP server in no place of its window: Settings → Tools has the server, where it comes from, and its state. A list of the tools of a server stays Later (AM-12, MS-12). The acceptance line AU-05.82 and the prototype item WE-59 lose the words \"and the names of its tools\".",
+    "reason": "The maintainer decided (2026-12-24): \"How does t3code handle this? Let's copy that.\" Checked in `.repos/t3code` (`apps/web/src/components/settings/ToolsSettingsPanel.tsx`; `listTools` is only in `apps/server/src/mcpApps/McpAppRequests.ts`, for an MCP app of a live thread).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "scenario"
+  },
+  {
+    "id": "MD-10",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The check of NW-64 counts an item at the time of the check.** An item counts when its condition is true then, it has no Run, and nothing shows the person why it waits (AS-4911). An item that waited earlier in the 14 days and got a Run later is in a second list of the report, and it does not count against the target of 0.",
+    "reason": "The maintainer decided (2026-12-24). The other reading counted each item that waited at any time in the 14 days.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": {
+      "none": "a check after 14 days of use, not a build"
+    }
   }
 ]

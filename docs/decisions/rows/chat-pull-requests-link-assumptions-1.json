@@ -121,6 +121,7 @@
     "proof": {
       "none": "a check after 14 days of use, not a build"
     },
-    "state": "open"
+    "state": "open",
+    "cites": ["MD-10"]
   }
 ]
