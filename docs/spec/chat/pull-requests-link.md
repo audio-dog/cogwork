@@ -55,5 +55,5 @@ These features belong to the other hosts, or to the review of a pull request in 
 
 These rows are about a measurement on the finished build. No feature builds them.
 
-<!-- decisions:rows NW-64, NW-A6, MA-1105, MD-03, AS-4911 -->
+<!-- decisions:rows NW-64, NW-A6, MA-1105, MD-03, MD-10, AS-4911 -->
 <!-- decisions:end -->
