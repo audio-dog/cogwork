@@ -1,0 +1,27 @@
+docs/decisions/rows/chat-settings-keybindings-app-assumptions-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 51
+docs/decisions/rows/chat-settings-appearance-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 207
+docs/decisions/rows/chat-models-picker-permissions-assumptions-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 29
+docs/decisions/rows/1523-features-settings-frame-2.json
+  s_c8d82926218d7d::t_2175604c29a10c 200-201
+docs/decisions/rows/chat-settings-frame-8.json
+  s_c8d82926218d7d::t_2175604c29a10c 189,193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "13246bd984f3dd870e2b206e5eb53c56b2878b46",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
