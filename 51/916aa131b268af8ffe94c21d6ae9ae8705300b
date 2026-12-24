@@ -1,0 +1,24 @@
+docs/decisions/rows/1531-harness-test-set-1.json
+  s_c8d82926218d7d::t_821eb7ce62fbeb 50
+  s_c8d82926218d7d::t_1f4824e63efc8b 60
+docs/decisions/rows/chat-verification-proof-assumptions-1.json
+  s_c8d82926218d7d::t_c115a45eb1600d 123
+docs/decisions/rows/1531-map-check-1.json
+  s_c8d82926218d7d::t_1f4824e63efc8b 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51916aa131b268af8ffe94c21d6ae9ae8705300b",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
