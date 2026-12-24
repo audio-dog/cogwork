@@ -105,7 +105,6 @@
       "R-12",
       "R-13",
       "R-14",
-      "MA-1105",
       "CD-05"
     ],
     "assumptionIds": {
@@ -166,6 +165,18 @@
       {
         "row": "RD-1946",
         "reason": "The row is the deletion list entry of one dependency of the contracts, and the area deletion-packages places it. CS-05 is the decision, and it is in `rows` here."
+      },
+      {
+        "row": "MD-02",
+        "reason": "The row is about a Recording that a person owes. The area harness-test-recordings has it in `rows`, with the rules of the Harness test set."
+      },
+      {
+        "row": "MD-03",
+        "reason": "The row is about the check of NW-64 after 14 days of use. The area pull-requests-link has it in `rows`, with NW-64."
+      },
+      {
+        "row": "MA-1105",
+        "reason": "The row is the baseline and the method of the check of NW-64. The area pull-requests-link has it in `rows`, with NW-64."
       }
     ],
     "toOthers": [
@@ -564,6 +575,34 @@
       {
         "row": "MA-308",
         "feature": "PJ-01"
+      },
+      {
+        "row": "MD-01",
+        "feature": "MO-01"
+      },
+      {
+        "row": "MD-04",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MD-05",
+        "feature": "SH-04"
+      },
+      {
+        "row": "MD-05",
+        "feature": "TL-5"
+      },
+      {
+        "row": "MD-06",
+        "feature": "CO-03"
+      },
+      {
+        "row": "MD-06",
+        "feature": "DI-07a"
+      },
+      {
+        "row": "MD-06",
+        "feature": "BR-10"
       }
     ]
   }

@@ -60,7 +60,7 @@
       "RD-2025",
       "RD-2026"
     ],
-    "assumptionIds": { "prefix": "AS", "from": 7601, "to": 7699 },
+    "assumptionIds": { "prefix": "AS", "from": 7604, "to": 7699 },
     "reads": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md",
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md",
@@ -199,7 +199,7 @@
       { "row": "RD-310", "feature": "MO-05" },
       { "row": "RD-310", "feature": "PS-01" },
       { "row": "RD-311", "feature": "AU-05" },
-      { "row": "RD-313", "feature": "MS-02" },
+      { "row": "RD-313", "feature": "PJ-10" },
       { "row": "RD-314", "feature": "MS-07" },
       { "row": "RD-318", "feature": "TC-01" },
       { "row": "RD-318", "feature": "AU-05" },
@@ -253,7 +253,7 @@
       { "row": "RD-410", "feature": "GI-08" },
       { "row": "RD-410", "feature": "AU-05" },
       { "row": "RD-411", "feature": "AU-05" },
-      { "row": "RD-412", "feature": "MS-02" },
+      { "row": "RD-412", "feature": "PJ-10" },
       { "row": "RD-501", "feature": "AU-13" },
       { "row": "RD-504", "feature": "MS-07" },
       { "row": "RD-505", "feature": "SC-01a" },
