@@ -204,7 +204,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the page Appearance on a new Data folder. The two circles of the card \"Cogwork\" and the drawings of the tiles have only white, black and grays with no tint. The background is white in light mode and near-black in dark mode, and the action color is near-black in light mode and near-white in dark mode.",
+    "words": "A person opens the page Appearance on a new Data folder. The two circles of the card \"Cogwork\" and the drawings of the tiles have only white, black and grays with no tint, but for the green and the amber status line of a drawing. The background is white in light mode and near-black in dark mode, and the action color is near-black in light mode and near-white in dark mode.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-06",

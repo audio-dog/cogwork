@@ -186,11 +186,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "No person changed the time format. The agent calls the Tool `settings` with the action `find` and the text \"time format\". The Tool result has the key `display.timestampFormat`, the title \"Time format\", the description \"System default follows your browser or OS clock preference.\", the expected values \"locale\", \"12-hour\" and \"24-hour\", the value \"locale\" and the source \"default\".",
+    "words": "No person changed the time format. The agent calls the Tool `settings` with the action `find` and the text \"time format\". The Tool result has the key `display.timestampFormat`, the title \"Time format\", the description \"System default follows your OS clock preference.\", the expected values \"locale\", \"12-hour\" and \"24-hour\", the value \"locale\" and the source \"default\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-31",
-    "cites": ["TO-11", "SET-13", "AS-3250", "SP-FR-183", "SP-FR-184", "SP-FR-187"]
+    "cites": ["TO-11", "SET-13", "AS-3250", "SP-FR-183", "SP-FR-184", "SP-FR-187", "AS-5709"]
   },
   {
     "id": "ST-31.4",
