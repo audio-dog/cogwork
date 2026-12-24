@@ -1,0 +1,29 @@
+docs/decisions/rows/workflows-app-control-assumptions-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 40-41
+docs/decisions/rows/chat-pull-requests-link-assumptions-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 112-124
+docs/decisions/rows/chat-out-of-scope-groups-2.json
+  s_c8d82926218d7d::t_2175604c29a10c 40
+docs/decisions/rows/workflows-workflow-editor-12.json
+  s_c8d82926218d7d::t_2175604c29a10c 331-352
+docs/decisions/rows/workflows-workflows-page-7.json
+  s_c8d82926218d7d::t_2175604c29a10c 183,187
+docs/decisions/rows/1528-map-check-1.json
+  s_c8d82926218d7d::t_2175604c29a10c 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9b3de31cb2198ec88a6bdcdefe93ca575112af0d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
