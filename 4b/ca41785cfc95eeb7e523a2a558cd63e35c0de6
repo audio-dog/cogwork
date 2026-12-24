@@ -1,0 +1,27 @@
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_a844fc0584607e 563-564
+docs/decisions/rows/1523-features-automation-workflow-editor.json
+  s_c8d82926218d7d::t_a844fc0584607e 715-716
+docs/decisions/rows/chat-pull-requests-link-assumptions-1.json
+  s_c8d82926218d7d::t_a844fc0584607e 124-125
+docs/decisions/rows/1537-chat-spec-decisions-2.json
+  s_c8d82926218d7d::t_a844fc0584607e 69-110
+docs/decisions/rows/1523-features-source-control-1.json
+  s_c8d82926218d7d::t_a844fc0584607e 508-509
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4bca41785cfc95eeb7e523a2a558cd63e35c0de6",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
