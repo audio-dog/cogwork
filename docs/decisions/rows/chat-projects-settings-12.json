@@ -55,11 +55,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project \"docs-site\" has no thread. A person clicks \"Remove project\" in the section \"Danger\". The dialog has the title \"Remove project \"docs-site\" and delete its 0 threads?\"",
+    "words": "The Project \"docs-site\" has no thread. A person clicks \"Remove project\" in the section \"Danger\". The dialog has the title \"Remove project \"docs-site\"?\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-13",
-    "cites": ["SP-PR-194"]
+    "cites": ["SP-PR-194", "SP-PR-241"]
   },
   {
     "id": "PJ-13.37",

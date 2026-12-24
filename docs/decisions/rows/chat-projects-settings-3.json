@@ -372,5 +372,60 @@
     "proof": "scenario",
     "feature": "PJ-11",
     "cites": ["SP-HA-277", "SP-Q402", "SP-HA-35", "SP-FR-134"]
+  },
+  {
+    "id": "PJ-10.106",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has a Repository on GitHub and no Linear team, and its Project file declares no worktree command. A person selects the Project on the page Projects of Settings. The section \"Issue tracker\" is after the section \"Repositories\" and before the section \"Files\", and it has the rows \"Priority\" and \"Assignee allowlist\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-10",
+    "cites": ["AS-3818"]
+  },
+  {
+    "id": "PJ-10.107",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has a Repository on GitHub, and its Project file declares a custom worktree command. A person selects the Project on the page Projects of Settings. The section \"Issue tracker\" is after the section \"Worktree layout\" and before the section \"Files\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-10",
+    "cites": ["AS-3818"]
+  },
+  {
+    "id": "PJ-10.108",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has one Linear team. A person selects the Project on the page Projects of Settings. The section \"Issue tracker\" has the row \"Assignee allowlist\" with the text \"People whose assigned work Cogwork may take.\", and it has no row \"Priority\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-10",
+    "cites": ["AS-3818"]
+  },
+  {
+    "id": "PJ-10.109",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has no Linear team and no Repository on GitHub. A person selects the Project on the page Projects of Settings. The page has no heading \"Issue tracker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-10",
+    "cites": ["AS-3818"]
+  },
+  {
+    "id": "PJ-10.110",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has a Repository on GitHub, and its Assignee allowlist is empty. A person selects \"octocat\" in the row \"Assignee allowlist\" of the section \"Issue tracker\". The person closes Settings and opens the page Projects again, and the row shows \"octocat\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-10",
+    "cites": ["AS-3818"]
   }
 ]

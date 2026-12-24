@@ -188,5 +188,16 @@
     "proof": "module-test",
     "state": "open",
     "cites": ["SP-TH-9"]
+  },
+  {
+    "id": "AS-3818",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "RD-731 keeps the rows of the priority field and of the Assignee allowlist, and NW-23 keeps the allowlist in effect. The prototype of the page Projects has no place for the two rows (SP-PR-2), and no row gives one. The spec assumes a section \"Issue tracker\" on the page Projects, after \"Repositories\" (and after \"Worktree layout\" when that section shows) and before \"Files\". The section shows only for a Project that has an Issue tracker (AS-5101). It has the row \"Priority\", only with the tracker GitHub, and the row \"Assignee allowlist\" with the text \"People whose assigned work Cogwork may take.\". The texts are those of `main`, and a read that fails shows \"Try again\", as on `main`. The two values are fields of the Project record. The other choice: the two rows have no place, and no screen changes the two values.",
+    "reason": "The ticket that deletes the old settings page deletes the last control of the two values, and the allowlist stops Runs (NW-23). Engine ADR 0009 makes the priority field of GitHub a choice of the person. AS-7402 and AS-7403 close the same kind of gap in the same way, and \"Worktree layout\" also shows only when it applies.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
   }
 ]
