@@ -47,7 +47,7 @@
     "ticket": 1531,
     "kind": "decision",
     "system": "shared",
-    "words": "An adapter declares a capability only when its case passed on the real Harness. Until then, the app does not show the control.",
+    "words": "An adapter declares a capability only when its case passed on the real Harness. Until then, the app does not show the control. A capability whose Recording a person owes (MD-02) is an exception: the adapter declares it, the app shows the control, and the table says \"not proven on the real Harness\", as t3code shows a feature with no recording.",
     "reason": "Some capabilities come only from a read of the source of a Harness. A wrong one gives a control that fails.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
     "proof": "scenario"
@@ -57,7 +57,7 @@
     "ticket": 1531,
     "kind": "decision",
     "system": "shared",
-    "words": "The one exception to TS-05 is a state that nobody can cause on request, such as a usage limit. Its recording is written by hand from the types, with the origin `written`, and the table says \"not proven on the real Harness\".",
+    "words": "The one exception to TS-05 is a state that nobody can cause on request, such as a usage limit. Its recording is written by hand from the types, with the origin `written`, and the table says \"not proven on the real Harness\". A Recording that a person owes does not keep the ticket open: it is owed in the `ready-for-human` ticket of the Harness (MD-02). The agent writes the Recording of such a case by hand in the same way, with the origin `written`, and the live run of the person replaces it.",
     "reason": "An account must be at its limit for a real one.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
     "proof": "module-test"
