@@ -21,6 +21,7 @@ Read [common.md](common.md) first, then [write.md](write.md) for the form of a l
    ```
 
 5. Do not change the `words`, the `source`, the `verdict`, the counts or `read` of the record.
+6. A file that grows above 18,000 bytes with the resolutions continues in a second file: see [audit.md](audit.md), "The audit record".
 
 ## Check and commit
 
