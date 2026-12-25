@@ -1,18 +1,21 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 
-import { printSpecFile } from "./printed-view.ts";
 import {
   chatSpecPath,
   chatSpecTemplate,
   completeEvidence,
+  editItem,
   emptyNameAssumption,
+  labelItem,
   liveRunEvidence,
   liveRunOn,
   liveRuns,
   nameDecision,
   pictureAgrees,
   pinFeature,
+  printChatSpec,
+  printedSpecFiles,
   rampRouterPass,
   proofNames,
   renameFeature,
@@ -33,7 +36,7 @@ const withChange = (evidence: Evidence, change: Partial<Evidence>): Evidence => 
 const withChatSpec = (template: string) =>
   withChange(complete, {
     specFiles: complete.specFiles.map((file) =>
-      file.spec === "chat" ? { ...file, text: printSpecFile(complete.index, template) } : file,
+      file.spec === "chat" ? { ...file, text: printChatSpec(complete.index, template) } : file,
     ),
   });
 
@@ -48,6 +51,33 @@ const groupsFor = (findings: ReturnType<typeof reportAll>, subject: string) =>
 const failedRun = liveRunOn("claude-code", false);
 
 const threeBearingRows = [RowId.make("LP-44"), RowId.make("LP-45"), RowId.make("AS-01")];
+
+describe("a `rows` part in a second file of a spec", () => {
+  const withRowsFile = withChange(complete, {
+    specFiles: [
+      ...complete.specFiles,
+      {
+        spec: "chat",
+        path: "docs/spec/chat/threads-2.md",
+        text: "<!-- decisions:rows CM-12 -->\n<!-- decisions:end -->\n",
+      },
+    ],
+  });
+
+  it("makes the file of the feature that lists the row stale, in the report of its spec only", () => {
+    expect(groupsFor(reportAll(withRowsFile, liveRunEvidence), chatSpecPath)).toEqual(["view"]);
+    expect(groupsFor(reportSpec(withRowsFile, "chat"), chatSpecPath)).toEqual(["view"]);
+    expect(groupsFor(reportSpec(withRowsFile, "workflows"), chatSpecPath)).toEqual([]);
+  });
+
+  it("has no gap after a print of each file", () => {
+    const printed = withChange(withRowsFile, {
+      specFiles: printedSpecFiles(withRowsFile.index, withRowsFile.specFiles),
+    });
+
+    expect(reportAll(printed, liveRunEvidence)).toEqual([]);
+  });
+});
 
 describe("the report of all rows", () => {
   it("has no gap when each row is at the end of its chain", () => {
@@ -194,7 +224,10 @@ describe("the report of all rows", () => {
     },
     {
       name: "an open build ticket with no printed part",
-      evidence: withTicket(complete, 10, { open: true, body: "Serves: TH-27, CM-12\n" }),
+      evidence: withTicket(complete, 10, {
+        open: true,
+        body: "**Blocked by:** None\n\nServes: TH-27, CM-12\n",
+      }),
       subject: "#10",
       groups: ["view"],
     },
@@ -294,6 +327,58 @@ describe("the report of one spec", () => {
     expect(groupsFor(reportSpec(noAutomation, "workflows"), "AU-03")).toEqual(["spec"]);
   });
 
+  it("asks no line and no picture compare for a prototype row that a later row replaced", () => {
+    const replaced = completeEvidence(
+      rowsWith({ ...renameLine, cites: [] }).map((row) =>
+        row.id === editItem.id || row.id === labelItem.id ? { ...row, words: "Replaced by CM-12." } : row,
+      ),
+    );
+    const noPicture = withChange(replaced, { results: liveRuns });
+
+    expect(groupsFor(reportAll(noPicture, liveRunEvidence), "LP-44")).toEqual([]);
+    expect(groupsFor(reportAll(noPicture, liveRunEvidence), "LP-45")).toEqual([]);
+  });
+
+  it("asks no picture compare for a prototype row that is not a product row", () => {
+    const prototypeTool = completeEvidence(
+      rows.map((row) =>
+        row.id === labelItem.id
+          ? { ...row, proof: { none: "not a product row: a prototype tool or fixture (DC-15)" } }
+          : row,
+      ),
+    );
+    const noPicture = withChange(prototypeTool, { results: liveRuns });
+
+    expect(groupsFor(reportAll(noPicture, liveRunEvidence), labelItem.id)).not.toContain("prototype-picture");
+    expect(
+      groupsFor(reportAll(withChange(complete, { results: liveRuns }), liveRunEvidence), labelItem.id),
+    ).toContain("prototype-picture");
+  });
+
+  it("asks no line for a row of behaviour that an assumption with a module test cites", () => {
+    const withoutLine = rowsWith({ ...renameLine, cites: [] });
+    const cited = (proof: "module-test" | "scenario") =>
+      completeEvidence(
+        withoutLine.map((row) =>
+          row.id === emptyNameAssumption.id ? { ...emptyNameAssumption, proof, cites: [editItem.id] } : row,
+        ),
+      );
+
+    expect(groupsFor(reportSpec(cited("module-test"), "chat"), "LP-44")).toEqual([]);
+    expect(groupsFor(reportSpec(cited("scenario"), "chat"), "LP-44")).toEqual(["prototype-line"]);
+  });
+
+  it("accepts a row that no feature lists when a `rows` part names it", () => {
+    const unlisted = completeEvidence(rowsWith({ ...renameFeature, bears: threeBearingRows }));
+    const named = printChatSpec(unlisted.index, chatSpecTemplate.replace("rows JO-01", "rows CM-12, JO-01"));
+    const placed = withChange(unlisted, {
+      specFiles: unlisted.specFiles.map((file) => (file.spec === "chat" ? { ...file, text: named } : file)),
+    });
+
+    expect(groupsFor(reportSpec(placed, "chat"), "CM-12")).toEqual([]);
+    expect(groupsFor(reportSpec(placed, "workflows"), "CM-12")).toEqual([]);
+  });
+
   it("shows a row that no feature lists in the report of each spec", () => {
     const unlisted = completeEvidence(rowsWith({ ...renameFeature, bears: threeBearingRows }));
 
@@ -303,10 +388,39 @@ describe("the report of one spec", () => {
 });
 
 describe("the report of one pull request", () => {
+  const closing = (closes: ReadonlyArray<Ticket>, body = "") => ({ number: 30, body, closes });
   const closed = complete.tickets.filter(({ number }) => number === 10);
 
   it("has no gap when each row that the ticket serves has its proof", () => {
-    expect(reportPullRequest(complete, closed)).toEqual([]);
+    expect(reportPullRequest(complete, closing(closed))).toEqual([]);
+  });
+
+  it("shows a file of t3code of a served feature that the body of the pull request does not name", () => {
+    const withFiles = completeEvidence(
+      rowsWith({ ...renameFeature, files: ["apps/web/src/Sidebar.tsx", "docs/user/thread-sidebar.md"] }),
+    );
+    const named = "Reference\n\n- `apps/web/src/Sidebar.tsx`: the edit of the title, as it is.\n";
+    const ticket = withFiles.tickets.filter(({ number }) => number === 10);
+
+    expect(reportPullRequest(withFiles, closing(ticket, named))).toEqual([
+      {
+        group: "reference",
+        subject: "#30",
+        message: "its body does not say what the build took from docs/user/thread-sidebar.md of TH-27",
+      },
+    ]);
+  });
+
+  it("asks for the files of a feature when the ticket builds a part of the feature", () => {
+    const withFiles = completeEvidence(rowsWith({ ...renameFeature, files: ["apps/web/src/Sidebar.tsx"] }));
+    const part = [{ number: 10, open: false, body: "Serves: TH-27.1\n", mergedPullRequests: [] }];
+    const groupsOf = (body: string) =>
+      reportPullRequest(withFiles, closing(part, body)).map(({ group }) => group);
+
+    expect(groupsOf("")).toEqual(["reference"]);
+    expect(groupsOf("The snapshot apps/web/src/Sidebar.tsx.snap changed.")).toEqual(["reference"]);
+    expect(groupsOf("- `apps/web/src/Sidebar.tsx`: the edit, as it is.")).toEqual([]);
+    expect(groupsOf("- `.repos/t3code/apps/web/src/Sidebar.tsx`: the edit, as it is.")).toEqual([]);
   });
 
   it.each([
@@ -317,7 +431,7 @@ describe("the report of one pull request", () => {
     const unproven = withChange(complete, { proofNames: proofNames.filter((name) => name.id !== id) });
     const ticket = { number: 10, open: false, body, mergedPullRequests: [] };
 
-    expect(groupsFor(reportPullRequest(unproven, [ticket]), id)).toEqual(["proof"]);
+    expect(groupsFor(reportPullRequest(unproven, closing([ticket])), id)).toEqual(["proof"]);
   });
 
   it.each([
@@ -326,14 +440,14 @@ describe("the report of one pull request", () => {
   ])("shows $name", ({ body, group }) => {
     const ticket = { number: 10, open: true, body, mergedPullRequests: [] };
 
-    expect(groupsFor(reportPullRequest(complete, [ticket]), "#10")).toContain(group);
+    expect(groupsFor(reportPullRequest(complete, closing([ticket])), "#10")).toContain(group);
   });
 
   it("passes a pull request that closes no build ticket, when rows have gaps", () => {
     const nothingBuilt = withChange(complete, { proofNames: [] });
     const noServesLine = [{ number: 20, open: false, body: "Correct a typo.", mergedPullRequests: [] }];
 
-    expect(reportPullRequest(nothingBuilt, noServesLine)).toEqual([]);
-    expect(reportPullRequest(nothingBuilt, [])).toEqual([]);
+    expect(reportPullRequest(nothingBuilt, closing(noServesLine))).toEqual([]);
+    expect(reportPullRequest(nothingBuilt, closing([]))).toEqual([]);
   });
 });

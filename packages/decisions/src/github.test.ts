@@ -1,7 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 
-import { ticketsOfIssuePages } from "./github.ts";
+import { mapTicketsOfPages, ticketsOfIssuePages } from "./github.ts";
 
 const page = (
   pullRequests: string,
@@ -40,6 +40,36 @@ describe("the answer of GitHub", () => {
 
       assert.strictEqual(error._tag, "DecisionsError");
       assert.include(error.message, "more than 20");
+    }),
+  );
+
+  const mapPage = (
+    number: number,
+    comments: number,
+  ) => `{ "data": { "repository": { "issue": { "subIssues": { "nodes": [{
+    "number": ${number},
+    "state": "CLOSED",
+    "body": "The question.\\r\\n",
+    "comments": { "totalCount": ${comments}, "nodes": [{ "body": "The answer." }] }
+  }] } } } } }`;
+
+  it.effect("joins the pages of the map, and the body of a ticket with its comments", () =>
+    Effect.gen(function* () {
+      const tickets = yield* mapTicketsOfPages(`[${mapPage(1525, 1)}, ${mapPage(1526, 1)}]`);
+
+      assert.deepStrictEqual(tickets, [
+        { number: 1525, open: false, text: "The question.\n\n\nThe answer." },
+        { number: 1526, open: false, text: "The question.\n\n\nThe answer." },
+      ]);
+    }),
+  );
+
+  it.effect("fails and names the ticket when GitHub did not give each comment", () =>
+    Effect.gen(function* () {
+      const error = yield* Effect.flip(mapTicketsOfPages(`[${mapPage(1525, 101)}]`));
+
+      assert.strictEqual(error._tag, "DecisionsError");
+      assert.include(error.message, "more than 100 comments: #1525");
     }),
   );
 });

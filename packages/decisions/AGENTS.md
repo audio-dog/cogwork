@@ -44,16 +44,24 @@ pnpm decisions report                      # each row, to the end of its chain, 
 pnpm decisions report --spec chat          # the completion test of a spec: chat or workflows
 pnpm decisions report --pull-request 1234  # what the CI job `decisions` runs
 pnpm decisions print                       # write the rows into the spec files and the open build tickets
+pnpm decisions report --drafts <folder>    # the cover of draft tickets (*.md), before they are issues
+pnpm decisions print --drafts <folder>     # write the spec files and the draft tickets, and nothing on GitHub
+pnpm decisions map <number>                # each ticket of the map that no record compares with the rows as it is now
+pnpm decisions areas                       # the plan of the areas, and the stage at which each area stops
+pnpm decisions area <slug> --stage write   # what one area lacks to complete a stage: link, write, audit, tickets
 ```
 
-| Exit | Meaning                                                               |
-| ---- | --------------------------------------------------------------------- |
-| 0    | No gap.                                                               |
-| 1    | A gap. The report names each one. A wrong argument also exits with 1. |
-| 2    | The script could not read a data file, the Scenarios, Git, or GitHub. |
+| Exit | Meaning                                                                                                                                                                            |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0    | No gap.                                                                                                                                                                            |
+| 1    | A gap. The report names each one. An argument that the command line does not know also exits with 1.                                                                               |
+| 2    | The script could not read a data file, the Scenarios, Git, or GitHub. Also: `--pull-request` with a second scope, a slug that no area has, a folder of drafts that does not exist. |
 
-`report --spec` reads only files. The other commands read GitHub through `gh`. Only `print` writes:
+`report --spec`, `areas` and `area` read only files and Git. The other commands read GitHub through `gh`. Only `print` writes:
 the spec files, and the body of each open issue that has a `Serves:` line.
+
+A `<folder>` of `--drafts` that is not an absolute path is a path from the root of the repository, not
+from the folder in which the command runs.
 
 ## The data files
 
@@ -86,9 +94,20 @@ Some kinds have more keys:
 | `acceptance-line` | `feature`: the ID of its feature. `cites`: the IDs of the rows that are its source.             |
 | `journey`         | `features`: the IDs of its features, one or more.                                               |
 | `prototype-item`  | `aspect`: `behaviour`, `state`, `words`, or `layout`.                                           |
-| `assumption`      | `state`: `open`, `accepted`, or `rejected`.                                                     |
+| `assumption`      | `state`: `open`, `accepted`, or `rejected`. Optional `cites`: see below.                        |
 
-A `rule` is a rule for each ticket: `print` writes each rule into each build ticket.
+A feature can also have `does`, what the feature does in t3code (from the feature inventory), and
+`files`, the files of t3code that hold it, as paths in `.repos/t3code`.
+
+A behaviour that no Scenario can reach has no acceptance line: a fault inside Cogwork, a state that
+lasts for an instant. An assumption whose proof is not `scenario` holds it, with its exact words, and
+names in `cites` the prototype rows that it covers. The report then asks no
+acceptance line for those rows.
+
+A `rule` is a rule for each ticket: `print` writes it into each build ticket. A rule in the `bears` of
+a feature is only in the tickets of that feature. A rule with the key `when` (a proof kind,
+`prototype-item` or `feature`) is only in a ticket that prints a row with that proof or of that kind,
+or that builds a feature or a part of one.
 
 The proof of an **In** feature is not `none`. The proof of each other feature is `none`. The proof of
 an acceptance line and of a journey is `scenario`.
@@ -100,6 +119,12 @@ A result has one of two forms:
   `pnpm scenarios:live` writes it into `<journey ID>.json`. See "The result" in `packages/scenarios/AGENTS.md`.
 - A picture compare is the result of a reviewer that compares a picture of the built screen with the
   prototype: `{ "kind": "picture-compare", "row": "<ID>", "agrees": true }`.
+
+## An area
+
+An area is a set of features that one agent completes, with the rows that it places and the sources
+that it reads. [areas.md](areas.md) gives the keys of an area record, of an audit record and of a
+record of the map check, and what `areas`, `area` and `map` show.
 
 ## A spec file
 
@@ -120,7 +145,14 @@ A spec file names rows between two marks, and `print` writes the rows between th
 | `out-of-scope` | The features with the answer Later, Never, or Out (map).             |
 | `rows`         | Each other row: a journey, a rule, a decision that no feature lists. |
 
-`print` writes a feature with its acceptance lines and with the rows in its `bears`. Do not edit the
+A `rows` part can also name an acceptance line or a row of the `bears` of a feature. `print` then
+writes the words of that row in the `rows` part. Under each feature of the same spec, it writes one
+line for the file of the part, with a link and the IDs. Use this for a large feature. Keep the
+feature in one file. Name its rows in `rows` parts of the next files.
+
+`print` writes a feature with what it does in t3code, its files of t3code, its acceptance lines and the
+rows in its `bears`. It writes only the ID
+of a row that a `rows` part of the spec names. Do not edit the
 text between two marks. Write prose outside the marks, and do not state a decision there: a new
 statement is a new row of the kind `assumption`.
 
@@ -134,7 +166,14 @@ Serves: TH-27, CM-12
 
 - The ticket serves each ID of the line. For a feature of the line, it also serves each acceptance
   line of the feature and each row in its `bears`.
-- `print` adds a part `<!-- decisions:serves -->` with those rows to the body of an open ticket.
+- `print` adds a part `<!-- decisions:serves -->` with those rows to the body of an open ticket. A
+  ticket that names lines and not their feature gets the feature also, with its files of t3code, as "A
+  part of". A line or a row of a feature that a different ticket names gets one line with that ticket.
+- The part has the words of each row one time. A row that the `Serves:` line names is under its feature,
+  when the line names the feature also. A row of two features of the line is under the first one, and
+  the second one has the line `In this ticket, under <ID>` with the ID of the row. A feature of the
+  line, and the feature of "A part of", is at the top: a feature or a journey of the line that has it
+  gets the line `In this ticket` with its ID.
 - The script also reads `**Serves:** TH-27` and `- Serves: TH-27`. It does not read a line in a code
   fence.
 - An issue with no `Serves:` line is not a build ticket. A pull request that closes no build ticket
@@ -187,15 +226,23 @@ For each row, the first broken link of this chain:
 3. **In a merged pull request** that closes that ticket.
 4. **A proof** of the kind that the row names.
 
-A row with a proof of `none` is done at link 1. `report --spec` stops each row at link 1.
+A row with a proof of `none` has no link 4. A row with a proof of `none` that no build makes is done
+at link 1: a feature that is not In, a rule, a rejected assumption, a row whose words start with
+"Replaced by", a row that only features that are not In list.
+`report --spec` stops each row at link 1.
 
 The report also shows these flags:
 
 - the data: a link to a row that does not exist, two rows with one ID, a proof that the kind does not permit;
 - a `Serves:` line with no ID, or with an ID that no row has;
-- a row that no feature has in `bears`, and that is not a `rule`;
+- an open build ticket whose body, with its printed part, has more than 65,536 characters;
+- an open build ticket with no list "Blocked by", or with a blocker that has no `Gives:` text;
+- a row that no feature has in `bears`, that no `rows` part names, and that is not a `rule`;
 - a prototype row of behaviour or state that no acceptance line cites;
 - a prototype row of words or layout with no picture compare that agrees;
+- the two flags above do not report a row whose words start with "Replaced by";
+- the flag of the picture compare does not report a row that only features that are not In list, or a
+  row whose `proof.none` starts with "not a product row" (a tool or a fixture of the prototype);
 - an assumption that is open;
 - a journey whose features are all merged, with no live run that passed on one of the three Harnesses
   on a commit whose history holds each merged pull request of each ticket that serves a feature of
@@ -203,12 +250,16 @@ The report also shows these flags:
 - a printed view that does not agree with its rows.
 
 `report --pull-request` shows less: the served rows with no proof, the two flags of a `Serves:` line
-and of a printed view, and the flags of the data. A merged pull request counts only when its base is
-`main`.
+and of a printed view, the flags of the data, and each file in `files` of a served feature that the
+body of the pull request does not name in code marks. The body names a file as the row has it, or with
+`.repos/t3code/` before it, as the ticket prints it. A row of a served feature that a different ticket
+names, and that the closed ticket does not name, is the work of that ticket: the report asks the pull
+request for no proof of it. A merged pull request counts only when its base is `main`.
 
 ## The procedures
 
-- [write-a-spec.md](write-a-spec.md): the spec tickets, `/to-spec` is not used.
+- [write-a-spec.md](write-a-spec.md): the spec tickets, `/to-spec` is not used. [stages/](stages/common.md)
+  holds the brief of each agent of an area.
 - [split-into-tickets.md](split-into-tickets.md): the ticket split, with the rules that `/to-tickets` lacks.
 - [build-a-ticket.md](build-a-ticket.md): the proof and the live run of a build ticket.
 
@@ -216,5 +267,8 @@ and of a printed view, and the flags of the data. A merged pull request counts o
 
 - `src/report.ts` holds the chain and the flags as functions of data. `src/printed-view.ts` holds the
   marks and the text of a view. Change a rule there, with a test in `report.test.ts`.
+- `src/area.ts` holds the schemas of an area and an audit. `src/area-plan.ts` and
+  `src/area-check.ts` hold the checks of `areas` and `area`, with tests in the files `area-*.test.ts`.
+  `src/map.ts` holds the check of `map`.
 - `src/checkout.ts` and `src/github.ts` read the files, the Scenarios, Git, and GitHub.
 - The script compares IDs and text. It does not judge the meaning of a text, and it makes no model call.

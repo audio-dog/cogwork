@@ -1,8 +1,8 @@
 import * as DateTime from "effect/DateTime";
 
-import { printSpecFile, printTicketBody } from "./printed-view.ts";
+import { printSpecFiles, printTicketBody, type SpecFile } from "./printed-view.ts";
 import type { Evidence, LiveRunEvidence, ProofName, Ticket } from "./report.ts";
-import { indexRows } from "./row-index.ts";
+import { indexRows, type RowIndex } from "./row-index.ts";
 import { type AcceptanceLine, type Feature, type Result, type Row, RowId } from "./row.ts";
 
 const id = (text: string) => RowId.make(text);
@@ -81,7 +81,7 @@ export const nameDecision: Row = {
   proof: "module-test",
 };
 
-const editItem: Row = {
+export const editItem: Row = {
   kind: "prototype-item",
   id: id("LP-44"),
   ticket: 1535,
@@ -92,7 +92,7 @@ const editItem: Row = {
   proof: { none: "The acceptance line TH-27.1 checks it." },
 };
 
-const labelItem: Row = {
+export const labelItem: Row = {
   kind: "prototype-item",
   id: id("LP-45"),
   ticket: 1535,
@@ -114,7 +114,7 @@ export const emptyNameAssumption: Extract<Row, { readonly kind: "assumption" }> 
   proof: { none: "The acceptance line TH-27.1 checks it." },
 };
 
-export const uiRule: Row = {
+export const uiRule: Extract<Row, { readonly kind: "rule" }> = {
   kind: "rule",
   id: id("R-01"),
   ticket: 1523,
@@ -149,8 +149,8 @@ export const rows: ReadonlyArray<Row> = [
   renameJourney,
 ];
 
-export const rowsWith = (replacement: Row) =>
-  rows.map((row) => (row.id === replacement.id ? replacement : row));
+export const rowsWith = (...replacements: ReadonlyArray<Row>) =>
+  rows.map((row) => replacements.find(({ id }) => id === row.id) ?? row);
 
 export const rowsWithout = (removed: Row) => rows.filter((row) => row.id !== removed.id);
 
@@ -177,6 +177,14 @@ export const workflowsSpecTemplate = `# Automation
 `;
 
 export const chatSpecPath = "docs/spec/chat/threads.md";
+
+export const printedSpecFiles = (index: RowIndex, specFiles: ReadonlyArray<SpecFile>) =>
+  printSpecFiles(index, specFiles).map(({ spec, path, printed }) => ({ spec, path, text: printed }));
+
+export const printChatSpec = (index: RowIndex, text: string) =>
+  printedSpecFiles(index, [{ spec: "chat", path: chatSpecPath, text }])
+    .map((file) => file.text)
+    .join("");
 
 const scenario = (rowId: string, step: boolean): ProofName => ({
   kind: "scenario",
@@ -252,14 +260,10 @@ export const completeEvidence = (ofRows: ReadonlyArray<Row> = rows): Evidence =>
   });
   return {
     index,
-    specFiles: [
-      { spec: "chat", path: chatSpecPath, text: printSpecFile(index, chatSpecTemplate) },
-      {
-        spec: "workflows",
-        path: "docs/spec/workflows/automation.md",
-        text: printSpecFile(index, workflowsSpecTemplate),
-      },
-    ],
+    specFiles: printedSpecFiles(index, [
+      { spec: "chat", path: chatSpecPath, text: chatSpecTemplate },
+      { spec: "workflows", path: "docs/spec/workflows/automation.md", text: workflowsSpecTemplate },
+    ]),
     tickets: [
       closedTicket(10, "Build the rename.\n\nServes: TH-27, CM-12\n", 11),
       closedTicket(12, "Serves: AU-03\n", 13),

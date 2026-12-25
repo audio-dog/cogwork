@@ -13,6 +13,13 @@ const areaOf = (id: string) => id.slice(0, id.indexOf("-"));
 export const specOfFeature = (feature: Feature): SpecName =>
   areaOf(feature.id) === "AU" ? "workflows" : "chat";
 
+const hasAProofOutsideAScenario = (row: Row) => !["scenario", "none"].includes(proofKindOf(row));
+
+export const citedOutsideAScenario = (rows: ReadonlyArray<Row>) =>
+  rows
+    .filter(Row.guards.assumption)
+    .flatMap((assumption) => (hasAProofOutsideAScenario(assumption) ? (assumption.cites ?? []) : []));
+
 export const indexRows = (rows: ReadonlyArray<Row>) => {
   const byId = new Map<string, Row>(rows.map((row) => [row.id, row]));
   const lines = rows.filter(Row.guards["acceptance-line"]);
@@ -21,7 +28,13 @@ export const indexRows = (rows: ReadonlyArray<Row>) => {
     rows.filter(Row.guards.feature).flatMap((feature) => feature.bears.map((id) => ({ id, feature }))),
     ({ id }): string => id,
   );
-  const citedIds = new Set<string>(lines.flatMap((line) => line.cites));
+  const featuresByFile = Map.groupBy(
+    rows
+      .filter(Row.guards.feature)
+      .flatMap((feature) => (feature.files ?? []).map((file) => ({ file, feature }))),
+    ({ file }) => file,
+  );
+  const citedIds = new Set<string>([...lines.flatMap((line) => line.cites), ...citedOutsideAScenario(rows)]);
   const idByFormerId = new Map(
     rows.flatMap((row) => (row.formerId === undefined ? [] : [[row.formerId, row.id] as const])),
   );
@@ -30,6 +43,7 @@ export const indexRows = (rows: ReadonlyArray<Row>) => {
     byId,
     linesOf: (featureId: string) => linesByFeature.get(featureId) ?? [],
     listedBy: (id: string) => (featuresByListedRow.get(id) ?? []).map(({ feature }) => feature),
+    readersOf: (file: string) => (featuresByFile.get(file) ?? []).map(({ feature }) => feature),
     isCited: (id: string) => citedIds.has(id),
     renamedTo: (formerId: string) => idByFormerId.get(formerId),
   };
@@ -77,6 +91,7 @@ const linkedIds = (row: Row) =>
     {
       feature: (feature) => ({ rows: feature.bears, features: [] }),
       "acceptance-line": (line) => ({ rows: line.cites, features: [line.feature] }),
+      assumption: (assumption) => ({ rows: assumption.cites ?? [], features: [] }),
       journey: (journey) => ({ rows: [], features: journey.features }),
     },
     () => ({ rows: [], features: [] }),

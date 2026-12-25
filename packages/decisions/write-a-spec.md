@@ -26,6 +26,12 @@ The commit hook refuses a file of more than 20,000 bytes, and `print` writes the
 row. Split a large file: `<area>-2.md`, `<spec>-<area>-2.json`. The script reads each file that is
 directly in the folder.
 
+A feature can be too large for one file. `print` writes each acceptance line and each row of its
+`bears`. Keep the feature in its `features` part. Name its lines and rows in `rows` parts of the next
+files (`<area>-2.md`). AGENTS.md, "A spec file", gives what `print` then writes. A row that two
+features list can go into one `rows` part. The spec then holds its words one time. A deletion row in
+`deletion-list.md` follows the same rule: its words are there, and its feature shows its ID.
+
 The build order is not a file of the spec. The blocking edges of the ticket split give it, and the
 maintainer approves them there ([split-into-tickets.md](split-into-tickets.md)).
 
@@ -35,7 +41,7 @@ maintainer approves them there ([split-into-tickets.md](split-into-tickets.md)).
   `inference`, `finding`, `prototype-item` and `assumption` that no feature has in `bears`, whatever
   its state. So each such row is in the `bears` of each feature that it bears on. A row that bears on
   no feature goes into the `rows` part of the spec file of its area, and step 5 lists it for the
-  maintainer.
+  maintainer. The flag does not report a row that a `rows` part names.
 - **A deletion row** is in the `bears` of the feature whose build takes the job of the system, or
   removes its last user.
 - **A `rule`** is a rule for each ticket, and `print` writes it into each build ticket. Place it once,
@@ -45,73 +51,168 @@ maintainer approves them there ([split-into-tickets.md](split-into-tickets.md)).
   `packages/scenarios` that exist for the script. AGENTS.md, "This package is temporary", lists them.
   The last build ticket of the rework removes them.
 
+## What the spec carries, and what it leaves to the ticket
+
+The purpose of a spec is that no decision of the maintainer is lost on the way from its row to a build
+ticket. A decision that no spec names gets no ticket, and no agent builds it. The spec is not a copy of
+t3code: [stages/common.md](stages/common.md) gives the three things that a ticket holds, and who writes
+each one.
+
+[build-a-ticket.md](build-a-ticket.md) makes the agent that builds say, for each file, what it took.
+
+Each step closes a loss with a list that the script can test:
+
+| The list is closed when                                                                                     | The command                                                    |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Each row is in the spec.                                                                                    | `pnpm decisions report --spec <spec>`                          |
+| Each feature has one area, and each row that no feature lists has one area.                                 | `pnpm decisions areas`                                         |
+| The area placed each row of each source that it reads, and each row that names one of its features.         | `pnpm decisions area <slug> --stage link`                      |
+| Each row that a feature lists and that a Scenario shows has a line of that feature. Each line has a source. | `pnpm decisions area <slug> --stage write`                     |
+| Each In feature has an audit record of an auditor that made its own list first. Each item has a resolution. | `pnpm decisions area <slug> --stage audit`                     |
+| A ticket serves each row of the area. No ticket is too large for an issue.                                  | `pnpm decisions area <slug> --stage tickets --drafts <folder>` |
+
+[areas.md](areas.md) gives the data files of the areas, of the audits and of the map check.
+
+## The rules of the sources
+
+[stages/common.md](stages/common.md), "The sources of truth", gives the rules that the maintainer set
+(CD-04, CD-06, CD-07 and CD-08), and what an assumption is for.
+
+## The agents
+
+The session that runs the procedure plans the areas, starts the agents, merges the branches, and reads
+each report. It runs on the strongest model. Each agent of a stage is a new agent with no view of the
+session.
+
+| Agent | Model                              | Why                                                                                        |
+| ----- | ---------------------------------- | ------------------------------------------------------------------------------------------ |
+| Write | A model below the strongest.       | The rows and the lines are both text in the repository.                                    |
+| Audit | A different model than the writer. | Three models read the same four features: two models shared only 2 to 4 of 11 to 13 finds. |
+| Fix   | The model of the writer.           | It reads the row of each item before it changes a line.                                    |
+| Join  | The strongest model.               | It decides between the rows of two areas.                                                  |
+
+Step 4 has one audit round: a second round finds new items, not the rest. Four rounds on the same 36
+features found 143, 69, 104 and 90 items. The area resolves each item of the one round.
+
 ## Steps
 
 ### 1. Check the start
 
 The data files of [Build the data files of the decisions](https://github.com/audio-dog/cogwork/issues/1769)
-are on `main`.
+are on `main`. Each feature row that the feature inventory has holds `does` and `files`.
 
-Done when `pnpm decisions report --spec <chat | workflows>` lists the rows of the spec, and has no
-section "The data of a row is wrong".
+**Each statement of each closed ticket of the map is a row.** The rows came from the tables of the
+tickets. A decision in the prose of a ticket, in a later comment, in a document that a ticket points
+to, or in a column that the import left out is in no row, and then no ticket builds it. One check
+covers the two specs, and it runs again for a ticket that changed:
 
-### 2. Choose the areas
+1. **Get the text** of each ticket of the map with `gh`: the body and each comment, in the order of
+   time, as one file for each ticket, with a line `<!-- COMMENT <id> <time> -->` before each comment.
+   `pnpm decisions map <number of the map>` names each closed ticket that has no record, and each
+   ticket whose text changed after its record. Compare the spec ticket of the run also: it is open,
+   and it holds the input comments of the other tickets.
+2. **List the statements.** One agent for each group of tickets of about 100,000 bytes
+   ([stages/map-check.md](stages/map-check.md)). It lists each statement that the build or the spec
+   has to respect, and marks each one that no row holds.
+3. **Decide each statement that no row holds.** A second agent for each group, on a stronger model
+   ([stages/map-triage.md](stages/map-triage.md)): a new row, a correction of a row, a question for the
+   maintainer, a list to import, or the reason why no row is necessary. It also lists a statement that
+   the first agent did not list. Give each agent a range of IDs of one new prefix.
+4. **Compare the tables.** A script compares each cell of each table that has an ID column, in the
+   documents that the rows cite, with the row of that ID. A column that no row has is a loss of the
+   import: restore it by script. A second agent decides each other cell that differs.
+5. **Join.** One agent on the strongest model makes one row for one statement, one correction for one
+   row, and one question for one choice. A question becomes a row of the kind `assumption` with the
+   state `open`: its words are the recommended answer, and its reason is the question.
+6. **Import each list** that the agents named, one row for one entry, by script.
+7. **Write one record for each ticket** into `docs/decisions/map/<ticket>.json`: `ticket`, `read` (the
+   digest of the text, which `pnpm decisions map` shows), `statements` (how many the first agent
+   listed), and `items` ([areas.md](areas.md), "The map check"). Write the record when the rows are
+   in: a comment that came after the text of step 1 is not read, so compare the digest of the text
+   that the agents read with the digest that `map` shows.
 
-An **area** is a set of features that one agent completes in one session, with the rows that bear on
-them. Start from the prefix of the feature IDs (`TH`, `CM`), and join two small prefixes or split a
-large one. Put each row that the report lists into one area. Give each area a range of numbers for its
-new IDs, so that two areas with one prefix do not make one ID twice.
+Done when `pnpm decisions map <number of the map>` exits with 0, and
+`pnpm decisions report --spec <chat | workflows>` lists the rows of the spec and has no section "The
+data of a row is wrong".
 
-Write the list of areas into a comment on the spec ticket: the features, the rows and the ID range of
-each.
+### 2. Plan the areas
 
-Done when each row that the report lists is in exactly one area.
+An **area** is a set of features that one agent completes in one session, with the rows that it places
+and the sources that it reads. Write one record for each area into `docs/decisions/areas`.
 
-### 3. Start one agent for each area
+1. **The features.** About six In features in one area. An area record holds one entry for each row
+   that the area does not take, and the commit hook permits 20,000 bytes: an area of 11 In features came
+   to 19,600 bytes. Start from the prefix of the feature IDs, and
+   split by surface: one area owns one surface (a list, a dialog, a page). A feature with the answer
+   Later, Never or Out (map) goes with the In features of its subject.
+2. **The rows.** Each row that no feature lists goes into `rows` of one area. An area with no feature
+   places rows only: the rows of the storage, of the verification, of the deletion list.
+3. **The IDs.** Each area gets a range for its assumptions.
+4. **The sources.** `reads` of an area are the sources whose rows the area places, each one: the
+   catalogs of the prototypes of its surface, and the comments of the grills on its subject. A source is
+   a link in the `sources` of a row, with no line number. Two areas can read one source: each one
+   places each of its rows, or says why not.
 
-Each agent works in its own Git worktree, on a branch from the spec branch. The agents run at the same
-time. Give each agent this file, its area from the comment of step 2, and the four tasks below.
+The plan holds the two specs: a feature of the other spec goes into an area of that spec, which that
+spec runs later. Write the list of areas into a comment on the spec ticket.
 
-1. **It links the rows (DC-03).** For each feature of the area, it puts the rows that bear on the
-   feature into `bears`, as "Where a row goes" says.
-2. **It writes the acceptance lines (DC-08).** For each **In** feature, it writes lines as rows of the
-   kind `acceptance-line`, in a new file `docs/decisions/rows/<spec>-<area>.json`. A line has the form
-   "A person does X. The window shows Y." Its ID is the ID of the feature and `.n` (`TH-27.1`), its
-   `ticket` is the number of the spec ticket, and its proof is `scenario`. Its source is a row in
-   `cites` (a decision of a grill, or a prototype row), or the behaviour of t3code as a link to the
-   source file in `sources`. Each prototype row of behaviour or state is in the `cites` of one line or
-   more (DC-15).
-3. **It writes the assumptions (DC-04).** Each statement that the area needs and that no row holds
-   becomes a row of the kind `assumption`, with `state: "open"`, an ID from the range of the area, and
-   the proof that would show it built. It goes into the `bears` of the features that need it.
-4. **It writes the prose.** It writes `docs/spec/<spec>/<area>.md`: a short start that says what the
-   area is, the marks, and text between the features that connects them.
+Done when `pnpm decisions areas` shows no gap in the plan.
 
-The agent does not run `pnpm decisions print`: `print` also writes the body of each open build ticket
-on GitHub, from the rows of its own branch.
+### 3. Link and write
 
-Done, for each agent, when `pnpm decisions report --spec <spec>` in its worktree shows a finding for a
-row of its area only in "The assumption is open", and a finding for its area file only in "A printed
-view does not agree with its rows". Its branch has a commit.
+Start one agent for each area, each in its own Git worktree on a branch from the spec branch. The
+agents run at the same time. Give each agent [stages/common.md](stages/common.md),
+[stages/write.md](stages/write.md), the slug of its area, and a scratch folder outside the worktrees
+(`.scratch/spec-<ticket>` of the main checkout). It links the rows (DC-03), names the files of t3code,
+and writes the acceptance lines (DC-08), the assumptions (DC-04) and the spec file of the area.
 
-### 4. Join the areas and write the spec-wide files
+Done, for each area, when `pnpm decisions area <slug> --stage write` exits with 0.
+
+### 4. Audit and fix
+
+Two agents for each area:
+
+1. **An auditor** ([stages/audit.md](stages/audit.md)). It makes its own list of what the rows decide for
+   each feature, before it reads the lines. Then it compares, and writes one audit record for each
+   feature. It is a new agent.
+2. **A fixer** ([stages/fix.md](stages/fix.md)). It reads the row of each item, then fixes the item or
+   rejects it with what the row says, and writes the resolution into the record.
+
+An area with no feature has no feature text. Its row can be in a `rows` part while the builder of a
+feature needs it: then the row gets a ticket of its own, and the ticket of the feature does not print
+it. Its auditor follows [stages/audit.md](stages/audit.md), "An area with no feature", and writes one
+record for the area.
+
+`pnpm decisions area <slug> --stage audit` then names each feature with no audit record, and each item
+with no resolution. It does not compare the key `read` of a record with the text as it is now, and it
+does not read a rejection. Read each rejection: a fixer that rejects each item closes the stage too.
+
+Done, for each area, when `pnpm decisions area <slug> --stage audit` exits with 0.
+
+### 5. Join the areas
 
 Merge the branch of each area into the spec branch. A merge conflict in a data file is two changes of
-`bears`: keep the two. Then write the spec-wide files of the table above. For the journeys, write rows
-of the kind `journey` into `docs/decisions/rows/<spec>-journeys.json`. A journey is a path of a person
-through many features to a result that the person wants. Its `features` are the feature IDs in the
-order of the path, and its proof is `scenario`. Give the journeys of a spec one prefix that no other
-row has.
+`bears`: keep the two. Start one agent ([stages/join.md](stages/join.md)) for each group of areas that
+share a surface. It links the rows that one area left for a different area, and makes one assumption
+for one question and one line for one behaviour.
 
-Done when, after `pnpm decisions print`, `pnpm decisions report --spec <spec>` shows only the section
-"The assumption is open".
+Then write the spec-wide files of the table above. For the journeys, write rows of the kind `journey`
+into `docs/decisions/rows/<spec>-journeys.json`. A journey is a path of a person through many features
+to a result that the person wants. Its `features` are the feature IDs in the order of the path, and its
+proof is `scenario`. Give the journeys of a spec one prefix that no other row has. Lay the rows out in
+`rows` parts so that no file is above 20,000 bytes, and run `pnpm decisions print --drafts <folder>`:
+with `--drafts`, `print` writes the spec files and the draft tickets of the folder, and nothing on
+GitHub.
 
-### 5. Get the answers of the maintainer
+Done when `pnpm decisions areas` shows each area of the spec at the stage `tickets`, and
+`pnpm decisions report --spec <spec>` shows only the section "The assumption is open".
 
-Open the pull request of the spec. Its body holds four lists:
+### 6. Get the answers of the maintainer
 
-- each open assumption, with its words;
-- each acceptance line with no source: its `cites` and its `sources` are empty;
+Open the pull request of the spec. Its body holds three lists:
+
+- each open assumption, with its words, in classes: two rows contradict; a row and the prototype
+  contradict; only Cogwork has the thing; each other open choice;
 - the journeys, with their features;
 - each row that bears on no feature, from "Where a row goes".
 
@@ -121,4 +222,4 @@ assumption. Change or remove an acceptance line, and change the journeys. Then r
 `pnpm decisions print`.
 
 Done when `pnpm decisions report --spec <spec>` exits 0, and the maintainer answered each item of the
-four lists.
+three lists. [split-into-tickets.md](split-into-tickets.md) is the next procedure.

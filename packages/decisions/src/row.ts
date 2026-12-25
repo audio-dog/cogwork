@@ -1,7 +1,7 @@
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
-export const rowIdSource = String.raw`[A-Z]{1,3}(?:-[A-Z]{1,3})?-[A-Z]?\d{1,4}[a-z]?(?:\.\d{1,2})?`;
+export const rowIdSource = String.raw`[A-Z]{1,3}(?:-[A-Z]{1,3})?-[A-Z]?\d{1,4}[a-z]?(?:\.\d{1,3})?`;
 
 export const RowId = Schema.String.check(Schema.isPattern(new RegExp(`^${rowIdSource}$`))).pipe(
   Schema.brand("RowId"),
@@ -35,10 +35,16 @@ export const Row = Schema.Union([
     kind: Schema.Literal("feature"),
     ...common,
     answer: Schema.Literals(["In", "Later", "Never", "Out (map)"]),
+    does: Schema.optionalKey(Schema.NonEmptyString),
+    files: Schema.optionalKey(Schema.Array(Schema.NonEmptyString)),
     bears: Schema.Array(RowId),
   }),
   Schema.Struct({ kind: Schema.Literal("decision"), ...common }),
-  Schema.Struct({ kind: Schema.Literal("rule"), ...common }),
+  Schema.Struct({
+    kind: Schema.Literal("rule"),
+    ...common,
+    when: Schema.optionalKey(Schema.Literals([...ProofKind.literals, "prototype-item", "feature"])),
+  }),
   Schema.Struct({ kind: Schema.Literal("inference"), ...common }),
   Schema.Struct({ kind: Schema.Literal("finding"), ...common }),
   Schema.Struct({
@@ -57,6 +63,7 @@ export const Row = Schema.Union([
     kind: Schema.Literal("assumption"),
     ...common,
     state: Schema.Literals(["open", "accepted", "rejected"]),
+    cites: Schema.optionalKey(Schema.Array(RowId)),
   }),
 ]).pipe(Schema.toTaggedUnion("kind"));
 export type Row = typeof Row.Type;
@@ -66,6 +73,16 @@ export type AcceptanceLine = Extract<Row, { readonly kind: "acceptance-line" }>;
 export const RowFile = Schema.fromJsonString(Schema.Array(Row));
 
 export const proofKindOf = (row: Row) => (Predicate.isString(row.proof) ? row.proof : "none");
+
+export const isWordsOrLayout = (row: Row) =>
+  Row.guards["prototype-item"](row) && row.aspect !== "behaviour" && row.aspect !== "state";
+
+export const isReplaced = (row: Row) => row.words.startsWith("Replaced by ");
+
+const isProductRow = (row: Row) =>
+  Predicate.isString(row.proof) || !row.proof.none.startsWith("not a product row");
+
+export const needsPicture = (row: Row) => isWordsOrLayout(row) && !isReplaced(row) && isProductRow(row);
 
 export const harnesses = ["claude-code", "codex", "cursor"] as const;
 
