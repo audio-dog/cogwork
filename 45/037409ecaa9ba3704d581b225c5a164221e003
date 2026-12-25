@@ -1,0 +1,1247 @@
+docs/spec/chat/harness-setup-accounts-12.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-40
+docs/spec/chat/git-branches-commit-11.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-43
+docs/spec/chat/pull-requests-agent-cards-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-48
+docs/spec/chat/git-workspace-worktrees-16.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-26
+docs/spec/chat/mcp-project-skills-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-62
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/turns-send-queue-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-62
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/subagents-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-44
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/threads-lifecycle-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-71
+docs/spec/chat/diffs-rewind-toolbar-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-workspace-worktrees-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-57
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/mcp-settings-agent-10.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-59
+docs/spec/chat/search-activity-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-29
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/settings-appearance-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-40
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/harness-setup-accounts.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 18-47,56-83,91-127,136-161,164,166,168
+docs/spec/chat/threads-sidebar-tools-11.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-55
+docs/spec/chat/turns-send-queue-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-52
+docs/spec/chat/terminal-actions-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-52
+docs/spec/chat/models-list-meter-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-32
+docs/spec/chat/git-guards.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 15-38,46-67,75-98,106-123,131-154,162-176,184-210
+docs/spec/chat/approvals-questions-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-45
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-workspace-worktrees-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-57
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-start-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-51
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/threads-lifecycle-10.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-42
+docs/spec/chat/mcp-settings-agent-13.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-66
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/models-picker-permissions-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-38
+docs/spec/chat/turns-send-queue-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-36
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/mcp-project-skills-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-43
+docs/spec/chat/projects-add-20.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-50
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/threads-start-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-49
+docs/spec/chat/diffs-rewind-toolbar.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 19-58,66-93,102-124,132-156,165-181,189-212,220-244,247,249,251
+docs/spec/chat/harness-setup-options-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-60
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-branches-commit-12.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-27
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/projects-settings-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-60
+docs/spec/chat/settings-appearance.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 14-49,57-100,108-142,150-184,187,189,191
+docs/spec/chat/git-branches-commit-13.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-78
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/terminal-actions.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 14-34,42-68,76-98,106-123,131-160,168-186
+docs/spec/chat/git-branches-commit-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-60
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/subagents-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-31
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/pull-requests-agent-cards-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-38
+docs/spec/chat/harness-setup-accounts-14.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-52
+docs/spec/chat/settings-keybindings-app-10.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-41
+docs/spec/chat/out-of-scope-groups-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-162
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/harness-setup-options-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-39
+docs/spec/chat/projects-settings-10.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-57
+docs/spec/chat/threads-lifecycle-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-68
+docs/spec/chat/settings-frame-20.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-161
+docs/spec/chat/projects-settings-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-54
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/approvals-questions-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-62
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/approvals-questions-12.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-18
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/composer-commands-drafts-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-93
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-panel-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-52
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/models-list-meter-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-35
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/pull-requests-link-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-52
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/mcp-project-skills-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-40
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/models-list-meter-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-57
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/share-handoff-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-29
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/settings-frame-18.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-49
+docs/spec/chat/git-guards-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-39
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/projects-settings-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-73
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/terminal-actions-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-45
+docs/spec/chat/harness-setup-accounts-20.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-70
+docs/spec/chat/harness-setup-options-6.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-33
+docs/spec/chat/turns-send-queue-12.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-225
+docs/spec/chat/threads-sidebar-tools-16.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-142
+docs/spec/chat/diffs-files-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-52
+docs/spec/chat/timeline-lines-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-45
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/projects-settings.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 16-80,88-119,129-157,165-197,200,202,204
+docs/spec/chat/notifications-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-33
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/projects-add-23.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-175
+docs/spec/chat/composer-commands-drafts-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-54
+docs/spec/chat/issues-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-56
+docs/spec/chat/settings-frame-15.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-54
+docs/spec/chat/settings-keybindings-app-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-37
+docs/spec/chat/composer-send-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-44
+docs/spec/chat/terminal-drawer-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-52
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/mcp-settings-agent-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-83
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/models-list-meter-6.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-41
+docs/spec/chat/usage-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-45
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/search-activity-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-46
+docs/spec/chat/settings-keybindings-app-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-38
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-panel-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-45
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/git-workspace-worktrees-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-50
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/harness-setup-accounts-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/approvals-questions-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-31
+docs/spec/chat/timeline-replies-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-74
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/settings-appearance-15.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-55
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/projects-settings-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-62
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/git-branches-commit-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-45
+docs/spec/chat/settings-frame-16.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-62
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/turns-send-queue-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-60
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/out-of-scope-groups.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 17-32,40-54,62-93,101-123,126,128,130-132
+docs/spec/chat/settings-frame.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 19-85,94-159,162,164,166-167
+docs/spec/chat/turns-session-status-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-46
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/pull-requests-link-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-50
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/composer-input-mentions-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-51
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/harness-setup-options-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-64
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/projects-add-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-41
+docs/spec/chat/harness-setup-accounts-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-35
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/subagents-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-219
+docs/spec/chat/diffs-rewind-toolbar-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-33
+docs/spec/chat/git-branches-commit.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 20-44,53-76,85-110,118-135,144-159,167-190,200-219,222,224,226
+docs/spec/chat/settings-appearance-11.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-45
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/models-list-meter-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-65
+docs/spec/chat/settings-keybindings-app-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-81
+docs/spec/chat/settings-frame-19.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-30
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/git-branches-commit-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-44
+docs/spec/chat/settings-appearance-19.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-191
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/diffs-files-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-46
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/git-guards-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-18
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/threads-sidebar-tools-17.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-165
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/settings-appearance-18.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-35
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/harness-setup-accounts-17.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-44
+docs/spec/chat/settings-frame-21.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-49
+docs/spec/chat/diffs-files-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-38
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/projects-add-16.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-48
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/mcp-settings-agent-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-56
+docs/spec/chat/settings-keybindings-app-16.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-37
+docs/spec/chat/threads-panel-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-55
+docs/spec/chat/timeline-lines.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 17-55,63-101,110-143,151-175,183-217,225-258,267-272
+docs/spec/chat/projects-settings-12.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/settings-keybindings-app-11.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-37
+docs/spec/chat/settings-frame-14.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-40
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/models-list-meter-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-65
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-workspace-worktrees-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/settings-appearance-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-27
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/subagents-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-46
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/mcp-settings-agent-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-39
+docs/spec/chat/share-handoff-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-47
+docs/spec/chat/mcp-project-skills.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 17-51,60-108,116-141,150-187,196-201,207-214
+docs/spec/chat/threads-lifecycle-12.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-59
+docs/spec/chat/issues-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/harness-setup-options.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 18-46,54-79,87-113,122-142,151-169,177-216
+docs/spec/chat/harness-setup-accounts-10.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-84
+docs/spec/chat/turns-send-queue-11.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-20
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/harness-setup-accounts-19.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-35
+docs/spec/chat/harness-setup-accounts-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-40
+docs/spec/chat/git-workspace-worktrees-13.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-57
+docs/spec/chat/threads-panel-10.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-36
+docs/spec/chat/projects-add-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-60
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/turns-stop-resume-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-52
+docs/spec/chat/git-workspace-worktrees-14.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-35
+docs/spec/chat/subagents.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 20-60,69-112,120-140,148-170,178-212,215,217,219-220
+docs/spec/chat/approvals-questions.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 17-49,57-78,86-112,120-155,164-185,193-217,220,222,224
+docs/spec/chat/approvals-questions-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-29
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/harness-setup-accounts-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-45
+docs/spec/chat/settings-appearance-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-74
+docs/spec/chat/harness-setup-accounts-15.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-86
+docs/spec/chat/usage-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-31
+docs/spec/chat/plan-mode.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 16-52,60-92,100-117,125-149,157-192,201-205
+docs/spec/chat/turns-stop-resume-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-14
+docs/spec/chat/out-of-scope-groups-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-155
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/projects-add-10.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-48
+docs/spec/chat/secrets-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-57
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/diffs-files-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-50
+docs/spec/chat/settings-appearance-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-51
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/settings-keybindings-app-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-82
+docs/spec/chat/settings-frame-13.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-40
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/timeline-lines-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-45
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/threads-sidebar-tools-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-68
+docs/spec/chat/terminal-drawer-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-59
+docs/spec/chat/usage-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-56
+docs/spec/chat/models-list-meter.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 19-47,55-78,87-106,114-138,146-164,173-199,202,204,206
+docs/spec/chat/harness-setup-accounts-13.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-48
+docs/spec/chat/terminal-actions-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-43
+docs/spec/chat/threads-lifecycle-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-54
+docs/spec/chat/threads-lifecycle-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-61
+docs/spec/chat/harness-setup-accounts-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-36
+docs/spec/chat/diffs-files-14.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-95
+docs/spec/chat/threads-start-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-62
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/timeline-replies-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-55
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/settings-frame-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-43
+docs/spec/chat/diffs-rewind-toolbar-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-28
+docs/spec/chat/threads-lifecycle-13.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-57
+docs/spec/chat/requests-other-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-53
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/subagents-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-14
+docs/spec/chat/settings-frame-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-38
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/models-picker-permissions-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-57
+docs/spec/chat/settings-keybindings-app-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-59
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/settings-frame-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-58
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/models-picker-permissions-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-52
+docs/spec/chat/subagents-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-41
+docs/spec/chat/threads-lifecycle-14.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-38
+docs/spec/chat/settings-frame-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-43
+docs/spec/chat/git-workspace-worktrees-15.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-40
+docs/spec/chat/issues.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 17-37,45-77,85-112,120-151,160-165,173-202
+docs/spec/chat/diffs-files-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-65
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/turns-session-status-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-74
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/turns-send-queue-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-49
+docs/spec/chat/composer-input-mentions.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 15-42,50-77,85-120,128-146,154-180,188-216,224-242,245,247,249
+docs/spec/chat/usage.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 14-62,70-98,106-134,142-182,190-223,226,228,230
+docs/spec/chat/turns-session-status.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 13-47,55-106,114-142,150-177,185-214
+docs/spec/chat/diffs-files-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+docs/spec/chat/mcp-settings-agent.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 15-67,75-99,107-142,145,147,149
+docs/spec/chat/projects-add-13.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-43
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/notifications.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 17-54,62-77,85-115,121-128
+docs/spec/chat/pull-requests-agent-cards-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-49
+docs/spec/chat/threads-panel.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 18-71,79-123,131-177,185-213,216,218,220
+docs/spec/chat/issues-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-56
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/threads-panel-6.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-57
+docs/spec/chat/harness-setup-accounts-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-43
+docs/spec/chat/approvals-questions-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-44
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-sidebar-tools-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-50
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/out-of-scope-groups-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-61
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/search-activity-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/turns-stop-resume-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-59
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/verification-proof-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 20
+docs/spec/chat/threads-lifecycle-15.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-176
+docs/spec/chat/usage-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+docs/spec/chat/settings-frame-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-40
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/threads-sidebar-tools-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-53
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-workspace-worktrees-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-44
+docs/spec/chat/projects-add-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-50
+docs/spec/chat/composer-send-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-45
+docs/spec/chat/projects-add-12.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-47
+docs/spec/chat/projects-add-21.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-33
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/pull-requests-link-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-78
+docs/spec/chat/harness-setup-accounts-23.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-127
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-lifecycle.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 15-46,54-79,87-138,146-168,176-201,204,206,208-209
+docs/spec/chat/settings-frame-17.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-45
+docs/spec/chat/projects-add-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-46
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/projects-add-15.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-66
+docs/spec/chat/git-branches-commit-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-36
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/issues-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-49
+docs/spec/chat/plan-mode-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-33
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/settings-appearance-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-50
+docs/spec/chat/diffs-files.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 17-49,57-81,89-113,121-145,153-182,190-218,221,223,225
+docs/spec/chat/threads-panel-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-69
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/models-picker-permissions-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-46
+docs/spec/chat/terminal-drawer.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 17-68,76-96,104-133,141-164,172-191,199-226,234-247
+docs/spec/chat/threads-start-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-59
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-workspace-worktrees-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-60
+docs/spec/chat/plan-mode-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-38
+docs/spec/chat/threads-lifecycle-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-58
+docs/spec/chat/threads-panel-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-38
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/verification-proof-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 14
+docs/spec/chat/models-list-meter-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-46
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/threads-sidebar-tools-15.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-24
+docs/spec/chat/projects-add-17.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-41
+docs/spec/chat/notifications-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-37
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/requests-other-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-51
+docs/spec/chat/settings-appearance-17.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-56
+docs/spec/chat/git-workspace-worktrees-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-63
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/projects-add-11.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-72
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/settings-frame-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-84
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/usage-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-49
+docs/spec/chat/models-list-meter-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-78
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-sidebar-tools-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-46
+docs/spec/chat/models-picker-permissions-12.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-52
+docs/spec/chat/projects-add-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-39
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/projects-add.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 20-53,61-82,90-122,130-150,159-197,205-231,234,236,238-239
+docs/spec/chat/settings-appearance-16.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-62
+docs/spec/chat/settings-appearance-13.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-39
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/composer-commands-drafts-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-53
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/models-picker-permissions-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-54
+docs/spec/chat/turns-send-queue-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-50
+docs/spec/chat/turns-send-queue.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 18-115,123-166,169,171,173
+docs/spec/chat/models-picker-permissions-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-73
+docs/spec/chat/settings-keybindings-app-12.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-32
+docs/spec/chat/composer-commands-drafts-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-31
+docs/spec/chat/diffs-rewind-toolbar-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-49
+docs/spec/chat/git-branches-commit-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/pull-requests-agent-cards.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 15-31,40-73,82-107,116-144,153-180,188-234
+docs/spec/chat/terminal-drawer-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-56
+docs/spec/chat/models-list-meter-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-46
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/settings-frame-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-83
+docs/spec/chat/mcp-settings-agent-12.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-23
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-lifecycle-11.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-63
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-guards-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-44
+docs/spec/chat/issues-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-38
+docs/spec/chat/mcp-project-skills-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-29
+docs/spec/chat/settings-keybindings-app.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 18-77,85-109,117-142,145,147,149
+docs/spec/chat/mcp-settings-agent-11.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-43
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/projects-add-14.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-63
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/projects-settings-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-46
+docs/spec/chat/composer-input-mentions-6.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-63
+docs/spec/chat/models-picker-permissions-15.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-180
+docs/spec/chat/approvals-questions-11.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-55
+docs/spec/chat/usage-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-41
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/settings-keybindings-app-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-40
+docs/spec/chat/composer-commands-drafts-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-45
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/turns-stop-resume-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-65
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/harness-setup-accounts-22.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-25
+docs/spec/chat/diffs-rewind-toolbar-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-52
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/approvals-questions-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/diffs-rewind-toolbar-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-56
+docs/spec/chat/notifications-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-51
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/mcp-settings-agent-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-37
+docs/spec/chat/projects-add-24.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-15
+docs/spec/chat/git-workspace-worktrees-11.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-43
+docs/spec/chat/composer-commands-drafts-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-48
+docs/spec/chat/harness-setup-accounts-16.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-40
+docs/spec/chat/projects-add-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-46
+docs/spec/chat/out-of-scope-groups-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-49
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/projects-settings-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-43
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/secrets-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4,6-63,65-66
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3,5,64
+docs/spec/chat/pull-requests-link-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-35
+docs/spec/chat/settings-keybindings-app-15.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-57
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/turns-send-queue-6.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-50
+docs/spec/chat/timeline-lines-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-61
+docs/spec/chat/turns-send-queue-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-33
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-sidebar-tools-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-51
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/plan-mode-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-56
+docs/spec/chat/terminal-drawer-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-36
+docs/spec/chat/issues-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-52
+docs/spec/chat/turns-session-status-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-56
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/diffs-files-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-54
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/timeline-replies.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 16-47,55-80,88-114,122-142,150-185,193-216,224-228
+docs/spec/chat/mcp-project-skills-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-34
+docs/spec/chat/settings-frame-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-56
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/mcp-project-skills-6.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-33
+docs/spec/chat/secrets.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 17-55,64-97,105-148,157-164,170-188
+docs/spec/chat/pull-requests-link-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-67
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/composer-commands-drafts.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 18-49,57-90,98-124,132-156,164-179,188-215,218,220,222
+docs/spec/chat/settings-appearance-14.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-42
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/settings-keybindings-app-14.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-50
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/composer-input-mentions-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-29
+docs/spec/chat/projects-settings-11.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-57
+docs/spec/chat/composer-commands-drafts-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/harness-setup-accounts-21.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-42
+docs/spec/chat/mcp-settings-agent-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-37
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/pull-requests-link-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-50
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/git-branches-commit-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/requests-other-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-42
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/search-activity-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-43
+docs/spec/chat/requests-other-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-38
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/share-handoff-6.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-30
+docs/spec/chat/settings-keybindings-app-17.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-96
+docs/spec/chat/threads-lifecycle-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-68
+docs/spec/chat/approvals-questions-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-54
+docs/spec/chat/diffs-files-11.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-54
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/composer-input-mentions-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-54
+docs/spec/chat/threads-sidebar-tools-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-70
+docs/spec/chat/composer-send-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-49
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/search-activity-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-55
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/threads-panel-11.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-199
+docs/spec/chat/settings-frame-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-40
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/diffs-files-13.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-21
+docs/spec/chat/diffs-rewind-toolbar-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-27
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/turns-send-queue-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-46
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/models-picker-permissions-14.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-42
+docs/spec/chat/threads-lifecycle-16.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-109
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/usage-10.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-20
+docs/spec/chat/mcp-settings-agent-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-71
+docs/spec/chat/notifications-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-62
+docs/spec/chat/git-workspace-worktrees-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-54
+docs/spec/chat/diffs-rewind-toolbar-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-47
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/share-handoff.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 16-37,47-103,111-141,149-169,177-206,212-228
+docs/spec/chat/models-picker-permissions-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-49
+docs/spec/chat/composer-send-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-52
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/projects-add-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-51
+docs/spec/chat/share-handoff-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-54
+docs/spec/chat/issues-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-20
+docs/spec/chat/threads-start-8.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-140
+docs/spec/chat/usage-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-48
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/projects-add-22.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-24
+docs/spec/chat/threads-lifecycle-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-63
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-guards-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-59
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/harness-setup-options-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-53
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-branches-commit-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-31
+docs/spec/chat/projects-settings-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-57
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/settings-keybindings-app-13.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-54
+docs/spec/chat/search-activity.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 19-44,52-82,91-114,122-154,162-182,190-210
+docs/spec/chat/threads-start.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 18-66,74-113,121-144,152-175,184-220,223,225,227
+docs/spec/chat/mcp-project-skills-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-51
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/projects-settings-13.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-25
+docs/spec/chat/models-picker-permissions-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-47
+docs/spec/chat/timeline-replies-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-37
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/git-branches-commit-6.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-50
+docs/spec/chat/git-workspace-worktrees.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 20-50,59-83,92-115,123-148,158-194,203-217,220,222,224
+docs/spec/chat/threads-sidebar-tools-12.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-76
+docs/spec/chat/models-picker-permissions.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 18-71,79-116,124-151,160-187,190,192,194
+docs/spec/chat/projects-settings-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-53
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/threads-sidebar-tools-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-59
+docs/spec/chat/harness-setup-accounts-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-38
+docs/spec/chat/diffs-files-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-51
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/requests-other.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 15-41,49-75,83-110,118-137,145-172,180-208,216-223
+docs/spec/chat/models-picker-permissions-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-39
+docs/spec/chat/projects-add-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-59
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/mcp-settings-agent-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-76
+docs/spec/chat/pull-requests-link-10.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-105
+docs/spec/chat/threads-panel-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-47
+docs/spec/chat/threads-lifecycle-9.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-69
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/mcp-settings-agent-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-43
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-branches-commit-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-34
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/turns-stop-resume-6.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-55
+docs/spec/chat/settings-appearance-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-48
+docs/spec/chat/approvals-questions-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-28
+docs/spec/chat/timeline-lines-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-34
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/usage-11.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-119
+docs/spec/chat/composer-input-mentions-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-62
+docs/spec/chat/threads-sidebar-tools-13.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-58
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/models-picker-permissions-11.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-54
+docs/spec/chat/pull-requests-link.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 17-66,74-114,122-162,170-203,206,208,210
+docs/spec/chat/projects-add-19.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-53
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/harness-setup-accounts-11.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-41
+docs/spec/chat/settings-frame-11.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-70
+docs/spec/chat/timeline-lines-5.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-36
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/approvals-questions-13.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-55
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-sidebar-tools.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 14-33,41-76,84-104,112-140,148-187,190,192,194-195
+docs/spec/chat/projects-add-18.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-34
+docs/spec/chat/threads-sidebar-tools-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-52
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/composer-commands-drafts-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-57
+docs/spec/chat/threads-sidebar-tools-14.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-57
+docs/spec/chat/git-workspace-worktrees-12.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-79
+docs/spec/chat/git-workspace-worktrees-8.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-45
+docs/spec/chat/settings-appearance-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-52
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-panel-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-67
+docs/spec/chat/usage-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-53
+docs/spec/chat/diffs-rewind-toolbar-6.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-49
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/harness-setup-accounts-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-80
+docs/spec/chat/threads-sidebar-tools-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-77
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/composer-send.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 16-45,53-74,83-104,112-130,138-162,170-185,194-201,209-239
+docs/spec/chat/approvals-questions-5.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-26
+docs/spec/chat/subagents-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-48
+docs/spec/chat/threads-start-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-62
+docs/spec/chat/diffs-files-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-50
+docs/spec/chat/search-activity-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-27
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/models-picker-permissions-13.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-59
+docs/spec/chat/settings-appearance-10.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-35
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/git-workspace-worktrees-17.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-136
+docs/spec/chat/mcp-project-skills-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-33
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/pull-requests-agent-cards-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-43
+docs/spec/chat/subagents-7.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-38
+docs/spec/chat/out-of-scope-groups-3.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-53
+docs/spec/chat/pull-requests-link-4.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-37
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/search-activity-2.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 12-23,31-43,46,48,50-51
+docs/spec/chat/settings-keybindings-app-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-80
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/threads-start-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-45
+docs/spec/chat/settings-appearance-12.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-73
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/settings-keybindings-app-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-85
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/turns-stop-resume.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 18-48,57-103,112-168,177-200,208-239,242,244,246
+docs/spec/chat/settings-frame-12.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-43
+docs/spec/chat/subagents-4.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-55
+docs/spec/chat/git-guards-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-51
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/harness-setup-accounts-18.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-33
+docs/spec/chat/pull-requests-link-3.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-46
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/projects-settings-14.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-172
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+docs/spec/chat/share-handoff-2.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-63
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/settings-appearance-9.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3-4
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,5-49
+docs/spec/chat/search-activity-7.md
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-57
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+docs/spec/chat/diffs-files-12.md
+  s_c8d82926218d7d::t_94ba54ccfc2dd9 3
+  s_c8d82926218d7d::t_77c9852c45e143 1-2,4-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "45037409ecaa9ba3704d581b225c5a164221e003",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
