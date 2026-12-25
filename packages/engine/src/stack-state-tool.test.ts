@@ -273,7 +273,14 @@ describe("stack-state engine tool", () => {
         item: WorkItemRef.cases.PullRequest.make({ workspace: workspace.config.id, number: own.number }),
         own,
         openBlockers: { "#1445": ["#1401"] },
-        records: [{ item: issue, stackedOn: stackedOnTop("1401-first", 1400), closedAtMillis: null }],
+        records: [
+          {
+            item: issue,
+            stackedOn: stackedOnTop("1401-first", 1400),
+            closedAtMillis: null,
+            mergedAtMillis: null,
+          },
+        ],
         remoteBranches: ["1401-first"],
         open: [
           pullRequest(1400, "1401-first", "main", { closingIssueNumbers: [1401] }),

@@ -123,6 +123,7 @@ const coordinationService = {
   startOver: () => Effect.die("unused"),
   recordStackedOnClosed: () => Effect.die("unused"),
   clearStackedOnClosed: () => Effect.die("unused"),
+  recordStackedOnMerged: () => Effect.die("unused"),
 } satisfies CoordinationService;
 const coordinationLayer = Layer.succeed(Coordination, coordinationService);
 const workflowService = {
@@ -303,7 +304,7 @@ const triage = WorkflowId.make("triage");
 const stackedOn = { pullRequest: 1450, headBranch: BranchName.make("1450"), stack: null };
 const stackedOnClosedCoordination = Layer.succeed(Coordination, {
   ...coordinationService,
-  stackedOnIn: () => Effect.succeed([{ item: ref, stackedOn, closedAtMillis: 1 }]),
+  stackedOnIn: () => Effect.succeed([{ item: ref, stackedOn, closedAtMillis: 1, mergedAtMillis: null }]),
   read: () =>
     Effect.succeed(
       fold(

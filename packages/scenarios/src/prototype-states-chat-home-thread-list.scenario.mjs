@@ -14,6 +14,15 @@ const rowButton = (window, title) => window.getByRole("button", { name: new RegE
 const shelf = (window, label) => window.getByRole("button", { name: new RegExp(`^${label} \\d`) });
 const folder = (window, name) => window.getByRole("button", { name, exact: true, expanded: true });
 
+// A pin moves the row to another place in the list. A scroll to the row before the move holds a
+// row that is gone, and it fails with "Element is not attached to the DOM".
+const pinShows = (window, title) =>
+  window
+    .getByRole("listitem")
+    .filter({ has: rowButton(window, title) })
+    .getByRole("button", { name: "Unpin thread" })
+    .waitFor({ state: "attached" });
+
 const groupBy = async (window, view) => {
   await window.getByRole("button", { name: "View", exact: true }).click();
   await window.getByRole("menuitemradio", { name: view }).click();
@@ -101,6 +110,7 @@ prototypeStatesScenario({
         await rowButton(window, "Linear Key Regex").click({ button: "right" });
         await window.getByRole("menuitem", { name: "Pin thread" }).click();
         await pointerToMainView(window);
+        await pinShows(window, "Linear Key Regex");
         await rowButton(window, "Linear Key Regex").scrollIntoViewIfNeeded();
         await expect(rowButton(window, "Chat Home Layout")).toBeInViewport({ ratio: 1 });
       },

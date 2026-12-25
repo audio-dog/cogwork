@@ -331,6 +331,7 @@ const coordinationLayer = Layer.effect(
         startOver: () => Effect.die("unused"),
         recordStackedOnClosed: () => Effect.die("unused"),
         clearStackedOnClosed: () => Effect.die("unused"),
+        recordStackedOnMerged: () => Effect.die("unused"),
       }) satisfies CoordinationService,
   ),
 );

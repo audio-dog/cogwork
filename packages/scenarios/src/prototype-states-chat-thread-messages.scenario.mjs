@@ -2,19 +2,19 @@
 // open thread of the chat home layout prototype (wayfinder ticket #1535).
 // Delete this file with the layout-prototype files.
 
+import { expect } from "./cogwork.mjs";
 import {
   inThread,
   loadEarlierTurns,
   loaded,
   place,
-  prompt,
   queue,
   ready,
   scrollTo,
   send,
   viewport,
 } from "./prototype-states-chat-thread.mjs";
-import { prototypeStatesScenario } from "./prototype-states.mjs";
+import { prototypeStatesScenario, whileTimersWait } from "./prototype-states.mjs";
 
 const layout = "Chat Home Layout";
 const formatting = "Reply Formatting";
@@ -33,10 +33,16 @@ const click = (window, name) => button(window, name).click();
 const htmlRender = (window) => window.getByTitle("Fold states").first();
 const htmlRenderPage = (frame) => frame.contentFrame().getByText("You stopped after 41s");
 
+// `scrollIntoViewIfNeeded` does nothing when the target shows already, so the place of the target
+// in the picture depended on the moment of the call. This puts the target in the middle each time.
+const toMiddle = (target) => target.evaluate((element) => element.scrollIntoView({ block: "center" }));
+
 const showAttachments = async (window) => {
   await loadEarlierTurns(window);
-  await button(window, "Preview Image").scrollIntoViewIfNeeded();
+  const preview = button(window, "Preview Image");
+  await scrollTo(window, preview);
   await loaded(window.getByRole("img", { name: "Image", exact: true }));
+  await toMiddle(preview);
 };
 
 const openPlanActions = async (window) => {
@@ -131,9 +137,14 @@ prototypeStatesScenario({
         await button(window, "Stop generation").waitFor();
         await queue(window, formatting, "Keep the last reply in view.");
         await queue(window, formatting, "And keep the plan card in view.");
-        await prompt(window, formatting).press("ControlOrMeta+Shift+Enter");
-        await prompt(window, formatting).press("ControlOrMeta+Shift+Enter");
+        // The second steer groups with the first only when it comes before the reply to the first
+        // starts, which is about 35 ms later.
+        await whileTimersWait(window, async () => {
+          await window.keyboard.press("ControlOrMeta+Shift+Enter");
+          await window.keyboard.press("ControlOrMeta+Shift+Enter");
+        });
         await window.getByRole("region", { name: /queued message/ }).waitFor({ state: "hidden" });
+        await expect(button(window, /Cut off by a steer/)).toHaveCount(1);
       }),
     },
     {

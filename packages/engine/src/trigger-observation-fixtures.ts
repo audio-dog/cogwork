@@ -385,6 +385,7 @@ export const coordinationService = (
   startOver: () => Ref.set(sourceRevision, null),
   recordStackedOnClosed: () => Effect.die("unused"),
   clearStackedOnClosed: () => Effect.die("unused"),
+  recordStackedOnMerged: () => Effect.die("unused"),
 });
 
 const failOnFirstStart = (failure: SourceFailure) => (count: number) =>

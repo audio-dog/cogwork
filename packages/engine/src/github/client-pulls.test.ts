@@ -250,3 +250,78 @@ describe("GitHub pull request reads", () => {
     },
   ])("$case", deletesOnlyTheExactBranch);
 });
+
+describe("GitHub pull request states", () => {
+  const mergeOf = {
+    OPEN: { mergedAt: null, mergeCommit: null },
+    CLOSED: { mergedAt: null, mergeCommit: null },
+    MERGED: { mergedAt: "2026-12-02T10:00:00Z", mergeCommit: { oid: "test-merge-sha" } },
+  };
+  const stateNode = (number: number, state: keyof typeof mergeOf) => ({
+    number,
+    state,
+    headRefName: `${number}-work-item`,
+    baseRefName: "main",
+    ...mergeOf[state],
+  });
+
+  const statesFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(
+      jsonResponse({
+        data: {
+          repository: {
+            pull0: stateNode(1450, "OPEN"),
+            pull1: stateNode(1451, "CLOSED"),
+            pull2: stateNode(1452, "MERGED"),
+            pull3: null,
+          },
+        },
+      }),
+    ),
+  );
+
+  it.effect("reads the states of several pull requests in one request, and leaves out a missing one", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const states = yield* client.getPullStates(repo, [1450, 1451, 1452, 1453]);
+
+      assert.deepStrictEqual(
+        [...states],
+        [
+          [1450, { headBranch: "1450-work-item", baseBranch: "main", state: "open" }],
+          [1451, { headBranch: "1451-work-item", baseBranch: "main", state: "closed" }],
+          [
+            1452,
+            {
+              headBranch: "1452-work-item",
+              baseBranch: "main",
+              state: "merged",
+              mergeCommit: "test-merge-sha",
+              mergedAtMillis: Date.parse("2026-12-02T10:00:00Z"),
+            },
+          ],
+        ],
+      );
+      assert.deepStrictEqual(
+        statesFetch.mock.calls.map(([input, init]) => requestLine(new Request(input, init))),
+        ["POST https://api.github.com/graphql"],
+      );
+    }).pipe(Effect.provide(fetchLayer(statesFetch))),
+  );
+
+  const emptyStatesFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(jsonResponse({ data: { repository: {} } })),
+  );
+
+  it.effect("reads at most 100 pull request states in one request", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      yield* client.getPullStates(
+        repo,
+        Array.from({ length: 101 }, (_, index) => index + 1),
+      );
+
+      assert.strictEqual(emptyStatesFetch.mock.calls.length, 2);
+    }).pipe(Effect.provide(fetchLayer(emptyStatesFetch))),
+  );
+});

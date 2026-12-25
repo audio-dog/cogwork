@@ -24,12 +24,7 @@ import type { HarnessRequest } from "./harness";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import { emptyRegistry, type RegisteredWorkspace } from "./projector";
-import {
-  belowBranch,
-  openBelow,
-  openPullRequestIn,
-  stackedOnBelow,
-} from "./pull-request-publication-fixtures";
+import { belowBranch, openPullRequestIn, stackedOnBelow } from "./pull-request-publication-fixtures";
 import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { emptyService as emptySourceControl, type ResolvedPullRequest } from "./source-control";
@@ -135,7 +130,6 @@ const runPublishing = Effect.fn("test.runPublishing")(
             ? Effect.fail(retryableReadFailure)
             : Effect.map(Ref.get(openPullRequests), (current) => current.at(0) ?? null),
         ),
-      pullRequestState: () => Effect.succeed({ ...openBelow }),
       recordPullRequestPush: (selected, pullRequest, origin) =>
         Effect.succeed(
           WorkflowActionArtifact.make({

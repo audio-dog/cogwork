@@ -198,7 +198,7 @@ const makeControlStoreAuthority = () =>
     const stackedOnIn = Effect.fn("ControlStoreCoordination.stackedOnIn")(function* (workspace: WorkspaceId) {
       const rows = yield* sql`
       SELECT work_item AS workItem, pull_request AS pullRequest, head_branch AS headBranch, stack,
-        closed_at_millis AS closedAtMillis
+        closed_at_millis AS closedAtMillis, merged_at_millis AS mergedAtMillis
       FROM coordination_stacked_on
     `;
       const records = yield* decodedRows(rows, (row) =>
@@ -208,6 +208,7 @@ const makeControlStoreAuthority = () =>
             workItem: row.workItem,
             stackedOn: row,
             closedAtMillis: row.closedAtMillis,
+            mergedAtMillis: row.mergedAtMillis,
           }),
         ),
       );
@@ -257,6 +258,10 @@ const makeControlStoreAuthority = () =>
         closed_at_millis = CASE
           WHEN coordination_stacked_on.pull_request = excluded.pull_request
           THEN coordination_stacked_on.closed_at_millis
+        END,
+        merged_at_millis = CASE
+          WHEN coordination_stacked_on.pull_request = excluded.pull_request
+          THEN coordination_stacked_on.merged_at_millis
         END
     `,
             BaseBranch: () => sql`DELETE FROM coordination_stacked_on WHERE work_item = ${workItem}`,
@@ -400,6 +405,18 @@ const makeControlStoreAuthority = () =>
       return updated.length === 0 ? "unchanged" : "changed";
     });
 
+    const recordStackedOnMerged = Effect.fn("ControlStoreCoordination.recordStackedOnMerged")(function* (
+      ref: WorkItemRef,
+      pullRequest: number,
+      mergedAtMillis: number,
+    ) {
+      yield* sql`
+      UPDATE coordination_stacked_on
+      SET merged_at_millis = ${mergedAtMillis}
+      WHERE work_item = ${keyOf(ref)} AND pull_request = ${pullRequest} AND merged_at_millis IS NULL
+    `;
+    });
+
     const mapFailure = (cause: unknown) =>
       Schema.is(CoordinationError)(cause)
         ? cause
@@ -424,6 +441,8 @@ const makeControlStoreAuthority = () =>
         write(recordStackedOnClosed(ref, pullRequest, atMillis)),
       clearStackedOnClosed: (ref: WorkItemRef, pullRequest: number) =>
         write(clearStackedOnClosed(ref, pullRequest)),
+      recordStackedOnMerged: (ref: WorkItemRef, pullRequest: number, mergedAtMillis: number) =>
+        write(recordStackedOnMerged(ref, pullRequest, mergedAtMillis)),
     };
   });
 

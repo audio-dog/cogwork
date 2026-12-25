@@ -1,3 +1,4 @@
+import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Option from "effect/Option";
@@ -6,7 +7,7 @@ import * as Schema from "effect/Schema";
 import type { CheckRun } from "../ci";
 import type { IssueTrackerError } from "../issue-tracker";
 import type { RequestCaller } from "../request-budget";
-import type { OpenPullRequestInput } from "../source-control";
+import type { OpenPullRequestInput, PullRequestState } from "../source-control";
 import type {
   CreateReviewInput,
   GitHubRepoRef,
@@ -19,8 +20,14 @@ import type {
 import { branchRefPath } from "./client-branches";
 import {
   decodeIssuePullReferences,
+  decodePullStates,
   issuePullReferencesPage,
   issuePullReferencesQuery,
+  pullAliasesPerQuery,
+  pullNumbersVariables,
+  PullStateNode,
+  type PullStatesPayload,
+  pullStatesQuery,
 } from "./client-graphql";
 import * as ClosingReferenceClient from "./client-pull-closing-references";
 import {
@@ -53,6 +60,33 @@ import {
   withPaginationDeadline,
   withTransientRetry,
 } from "./client-transport";
+
+const pullStateOf = PullStateNode.match({
+  OPEN: ({ headRefName, baseRefName }): PullRequestState => ({
+    headBranch: headRefName,
+    baseBranch: baseRefName,
+    state: "open",
+  }),
+  CLOSED: ({ headRefName, baseRefName }): PullRequestState => ({
+    headBranch: headRefName,
+    baseBranch: baseRefName,
+    state: "closed",
+  }),
+  MERGED: ({ headRefName, baseRefName, mergeCommit, mergedAt }): PullRequestState => ({
+    headBranch: headRefName,
+    baseBranch: baseRefName,
+    state: "merged",
+    mergeCommit: mergeCommit.oid,
+    mergedAtMillis: millisFromIso(mergedAt),
+  }),
+});
+
+const pullStatesFor = (payload: PullStatesPayload) =>
+  new Map(
+    Object.values(payload.repository ?? {}).flatMap((node) =>
+      node === null ? [] : [[node.number, pullStateOf(node)] as const],
+    ),
+  );
 
 const submittedMillis = (submittedAt: string | null | undefined) =>
   submittedAt ? commentMillis(submittedAt) : 0;
@@ -346,6 +380,27 @@ export const make = (transport: GitHubTransport) => {
     return pullRequestStateOf(pull);
   });
 
+  const readPullStates = Effect.fn("github.readPullStates")(function* (
+    repo: GitHubRepoRef,
+    numbers: ReadonlyArray<number>,
+  ) {
+    const data = yield* graphql(repo, pullStatesQuery(numbers.length), pullNumbersVariables(repo, numbers));
+    const payload = yield* Effect.mapError(decodePullStates(data), toUnavailable);
+    return pullStatesFor(payload);
+  });
+
+  const getPullStates = Effect.fn("github.getPullStates")(function* (
+    repo: GitHubRepoRef,
+    numbers: ReadonlyArray<number>,
+  ) {
+    const reads = yield* withPaginationDeadline(
+      Effect.forEach(Arr.chunksOf(numbers, pullAliasesPerQuery), (chunk) => readPullStates(repo, chunk), {
+        concurrency: 1,
+      }),
+    );
+    return new Map(reads.flatMap((read) => [...read]));
+  });
+
   const containsCommit = Effect.fn("github.containsCommit")(function* (
     repo: GitHubRepoRef,
     headSha: string,
@@ -396,6 +451,7 @@ export const make = (transport: GitHubTransport) => {
     }),
     getPull,
     getPullState,
+    getPullStates,
     updatePullBase: (repo: GitHubRepoRef, pullNumber: number, base: string) =>
       sendAcceptedOnce(repo, HttpClientRequest.patch(repoPath(repo, `/pulls/${pullNumber}`)), { base }),
     containsCommit,
