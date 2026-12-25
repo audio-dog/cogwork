@@ -68,6 +68,7 @@ describe("the answer of GitHub", () => {
     Effect.gen(function* () {
       const error = yield* Effect.flip(mapTicketsOfPages(`[${mapPage(1525, 101)}]`));
 
+      assert.strictEqual(error._tag, "DecisionsError");
       assert.include(error.message, "more than 100 comments: #1525");
     }),
   );

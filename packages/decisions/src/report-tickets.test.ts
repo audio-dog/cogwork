@@ -4,12 +4,22 @@ import {
   completeEvidence,
   emptyNameAssumption,
   labelItem,
+  liveRunEvidence,
+  liveRuns,
   nameDecision,
   pinFeature,
+  proofNames,
   renameFeature,
   rowsWith,
 } from "./report-fixtures.ts";
-import { type Evidence, printedBodyOf, reportTickets } from "./report.ts";
+import {
+  type Evidence,
+  printedBodyOf,
+  reportAll,
+  reportPullRequest,
+  reportTickets,
+  type Ticket,
+} from "./report.ts";
 
 const complete = completeEvidence();
 
@@ -52,6 +62,44 @@ describe("the cover of the tickets", () => {
 
     expect(subjectsOf(noTicket, "ticket")).not.toContain("LP-45");
     expect(subjectsOf(noTicket, "ticket")).toContain("LP-44");
+  });
+
+  it("asks no picture compare for a row of words that only a Later feature lists", () => {
+    const laterOnly = completeEvidence(
+      rowsWith(
+        { ...renameFeature, bears: renameFeature.bears.filter((id) => id !== labelItem.id) },
+        { ...pinFeature, bears: [labelItem.id] },
+      ),
+    );
+    const groupsOf = (evidence: Evidence) =>
+      reportAll(withChange(evidence, { results: liveRuns }), liveRunEvidence).flatMap(({ group, subject }) =>
+        subject === labelItem.id ? [group] : [],
+      );
+
+    expect(groupsOf(laterOnly)).toEqual([]);
+    expect(groupsOf(complete)).toEqual(["prototype-picture"]);
+  });
+
+  it("asks a pull request for no proof of a row that a different ticket names", () => {
+    const ticket = (number: number, body: string, open = true): Ticket => ({
+      number,
+      open,
+      body,
+      mergedPullRequests: [],
+    });
+    const last = ticket(21, "Serves: TH-27\n");
+    const unproven = (tickets: ReadonlyArray<Ticket>, closes: Ticket) =>
+      reportPullRequest(
+        withChange(complete, { tickets, proofNames: proofNames.filter(({ id }) => id !== "CM-12") }),
+        { number: 30, body: "", closes: [closes] },
+      ).flatMap(({ group, subject }) => (group === "proof" ? [subject] : []));
+    const other = ticket(20, "Serves: CM-12\n");
+    const both = ticket(21, "Serves: TH-27, CM-12\n");
+
+    expect(unproven([other, last], last)).toEqual([]);
+    expect(unproven([other, last], other)).toEqual(["CM-12"]);
+    expect(unproven([other, both], both)).toEqual(["CM-12"]);
+    expect(unproven([ticket(20, "Serves: CM-12\n", false), last], last)).toEqual(["CM-12"]);
   });
 
   it("does not point to a ticket that was closed with no merged pull request", () => {
@@ -122,6 +170,18 @@ describe("the cover of the tickets", () => {
     const body = `**Blocked by:**\n\n${blockers}\n\n${serves}`;
 
     expect(subjectsOf(withDrafts(body), "ticket-blocker")).toEqual([]);
+  });
+
+  it("says if the list of the blockers is absent or empty", () => {
+    const messagesOf = (blockers: string) =>
+      reportTickets(withDrafts(`${blockers}\n\n${serves}`)).flatMap(({ group, message }) =>
+        group === "ticket-blocker" ? [message] : [],
+      );
+
+    expect(messagesOf("Build the rename.")).toEqual(["the body has no list `Blocked by`"]);
+    expect(messagesOf("**Blocked by:**\n")).toEqual([
+      "the list `Blocked by` is empty: write `None` for a ticket with no blocker",
+    ]);
   });
 
   it("does not ask a closed ticket for its blockers", () => {

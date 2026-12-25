@@ -5,6 +5,8 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import type { PlatformError } from "effect/PlatformError";
+import * as Predicate from "effect/Predicate";
 import * as Stdio from "effect/Stdio";
 import * as Stream from "effect/Stream";
 
@@ -46,11 +48,16 @@ import {
 import { type SpecName, specNames, specsOf } from "./row-index.ts";
 import { Result, type Row } from "./row.ts";
 
+const isAClosedPipe = ({ reason }: PlatformError) =>
+  Predicate.hasProperty(reason.cause, "code") && reason.cause.code === "EPIPE";
+
 // `console.log` does not wait for a pipe. The exit of the process then drops the end of a long report.
 const writeOut = Effect.fn("Decisions.writeOut")(function* (text: string) {
   const stdio = yield* Stdio.Stdio;
-  // A reader that closes the pipe early (`| head`) is not an error of the report.
-  yield* Effect.ignore(Stream.run(Stream.make(`${text}\n`), stdio.stdout()));
+  yield* Stream.run(Stream.make(`${text}\n`), stdio.stdout()).pipe(
+    Effect.catchIf(isAClosedPipe, () => Effect.void),
+    Effect.mapError((cause) => new DecisionsError({ message: `the output: ${cause.message}` })),
+  );
 });
 
 const readLocalEvidence = (root: string) =>
@@ -122,7 +129,8 @@ export interface ReportScope {
 
 export const report = Effect.fn("Decisions.report")(function* (root: string, scope: ReportScope) {
   const hasASecondScope = Option.isSome(scope.spec) || Option.isSome(scope.drafts);
-  if (Option.isSome(scope.pullRequest) && hasASecondScope) {
+  const mixesAPullRequestWithAScope = Option.isSome(scope.pullRequest) && hasASecondScope;
+  if (mixesAPullRequestWithAScope) {
     return yield* new DecisionsError({ message: "Give --pull-request with no other scope." });
   }
   const read = Option.firstSomeOf([

@@ -9,6 +9,7 @@ import {
   ownFeaturesOf,
   printSpecFiles,
   printTicketBody,
+  referenceFolder,
   servedIds,
   type SpecFile,
   withoutFences,
@@ -19,6 +20,7 @@ import {
   type Feature,
   harnesses,
   isReplaced,
+  isWordsOrLayout,
   needsPicture,
   type ProofKind,
   proofKindOf,
@@ -184,10 +186,8 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
 const flag = (group: FindingGroup, applies: (row: Row) => boolean, message: string) => (row: Row) =>
   found(group, row.id, applies(row) ? message : undefined);
 
-const isBehaviourOrState = (row: Row) =>
-  Row.guards["prototype-item"](row) && (row.aspect === "behaviour" || row.aspect === "state");
-
-export const needsLine = (row: Row) => isBehaviourOrState(row) && !isReplaced(row);
+export const needsLine = (row: Row) =>
+  Row.guards["prototype-item"](row) && !isWordsOrLayout(row) && !isReplaced(row);
 
 export const needsListing = Row.isAnyOf(["decision", "inference", "finding", "prototype-item", "assumption"]);
 
@@ -225,13 +225,14 @@ const specStageFlags = (evidence: Evidence) => {
   ];
 };
 
-const pictureFlag = (results: ReadonlyArray<Result>) => {
+const pictureFlag = ({ index, results }: Evidence) => {
   const agreed = new Set(
     results.filter(Result.guards["picture-compare"]).flatMap(({ agrees, row }) => (agrees ? [row] : [])),
   );
+  const lacksAPicture = (row: Row) => needsPicture(row) && isBuiltIn(index)(row) && !agreed.has(row.id);
   return flag(
     "prototype-picture",
-    (row) => needsPicture(row) && !agreed.has(row.id),
+    lacksAPicture,
     "no result of a picture compare says that the built screen agrees",
   );
 };
@@ -293,7 +294,7 @@ const ticketLabel = (ticket: Ticket) => fileNameOf(ticketName(ticket));
 
 const isLive = ({ open, mergedPullRequests }: Ticket) => open || mergedPullRequests.length > 0;
 
-export const printedBodyOf = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
+const namedInOtherLiveTickets = (tickets: ReadonlyArray<Ticket>) => {
   const elsewhere = namedInOtherTickets(
     tickets
       .values()
@@ -301,7 +302,12 @@ export const printedBodyOf = (index: RowIndex, tickets: ReadonlyArray<Ticket>) =
       .map((ticket) => ({ label: ticketLabel(ticket), body: ticket.body }))
       .toArray(),
   );
-  return (ticket: Ticket) => printTicketBody(index, ticket.body, elsewhere(ticketLabel(ticket)));
+  return (ticket: Ticket) => elsewhere(ticketLabel(ticket));
+};
+
+export const printedBodyOf = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
+  const elsewhere = namedInOtherLiveTickets(tickets);
+  return (ticket: Ticket) => printTicketBody(index, ticket.body, elsewhere(ticket));
 };
 
 type PrintedBody = ReturnType<typeof printedBodyOf>;
@@ -339,12 +345,22 @@ const blockersOf = (section: string) =>
 
 const givesNothing = (blocker: string) => !/\bgives:\s*\S/i.test(blocker) && !/^none\b/i.test(blocker);
 
+const blockerListFaults: ReadonlyArray<{
+  readonly applies: (section: string | undefined, blockers: ReadonlyArray<string>) => boolean;
+  readonly message: string;
+}> = [
+  { applies: (section) => section === undefined, message: "the body has no list `Blocked by`" },
+  {
+    applies: (_section, blockers) => blockers.length === 0,
+    message: "the list `Blocked by` is empty: write `None` for a ticket with no blocker",
+  },
+];
+
 const blockerMessagesOf = (body: string) => {
   const section = blockedBySectionOf(body);
-  if (section === undefined) return ["the body has no list `Blocked by`"];
-  const blockers = blockersOf(section);
-  if (blockers.length === 0)
-    return ["the list `Blocked by` is empty: write `None` for a ticket with no blocker"];
+  const blockers = blockersOf(section ?? "");
+  const fault = blockerListFaults.find(({ applies }) => applies(section, blockers));
+  if (fault !== undefined) return [fault.message];
   return blockers
     .filter(givesNothing)
     .map((blocker) => `the blocker "${blocker.slice(0, 80)}" has no \`Gives:\` text`);
@@ -389,12 +405,12 @@ const buildTickets = (tickets: ReadonlyArray<Ticket>) =>
   tickets.filter((ticket) => servedIds(ticket.body) !== undefined);
 
 export const reportAll = (evidence: Evidence, liveRunEvidence: LiveRunEvidence) => {
-  const { index, specFiles, results } = evidence;
+  const { index, specFiles } = evidence;
   const chain = makeChain(evidence);
   const finders = [
     chain.gapToProof,
     ...specStageFlags(evidence),
-    pictureFlag(results),
+    pictureFlag(evidence),
     liveRunFlag(evidence, chain, liveRunEvidence),
   ];
   return [
@@ -438,7 +454,7 @@ const unreadFiles = (index: RowIndex, tickets: ReadonlyArray<Ticket>, { number, 
   ownFeaturesOf(index, [...new Set(tickets.flatMap((ticket) => servedIds(ticket.body) ?? []))])
     .flatMap((feature) =>
       (feature.files ?? [])
-        .filter((file) => !body.includes(`\`${file}\``))
+        .filter((file) => ![file, `${referenceFolder}/${file}`].some((path) => body.includes(`\`${path}\``)))
         .map((file) => `its body does not say what the build took from ${file} of ${feature.id}`),
     )
     .flatMap((message) => found("reference", `#${number}`, message));
@@ -446,7 +462,14 @@ const unreadFiles = (index: RowIndex, tickets: ReadonlyArray<Ticket>, { number, 
 export const reportPullRequest = (evidence: Evidence, pullRequest: PullRequest) => {
   const { index, specFiles } = evidence;
   const tickets = buildTickets(pullRequest.closes);
-  const servedIdsOfTickets = [...new Set(tickets.flatMap((ticket) => servedRowIds(index, ticket)))];
+  const elsewhere = namedInOtherLiveTickets(evidence.tickets);
+  const ownRowIds = (ticket: Ticket) => {
+    const named = servedIds(ticket.body) ?? [];
+    const inOtherTickets = elsewhere(ticket);
+    const isItsOwnWork = (id: string) => named.includes(id) || !inOtherTickets.has(id);
+    return servedRowIds(index, ticket).filter(isItsOwnWork);
+  };
+  const servedIdsOfTickets = [...new Set(tickets.flatMap(ownRowIds))];
   return [
     ...checkRows(index),
     ...rowsOf(index, servedIdsOfTickets).flatMap(makeChain(evidence).unproven),

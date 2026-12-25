@@ -193,23 +193,6 @@ describe("the printed view of a build ticket", () => {
     expect(printChatSpec(shared, chatSpecTemplate)).not.toContain("Also of");
   });
 
-  it("gives only the count for a file that more than six other features have, and does not list them", () => {
-    const others = ["TH-31", "TH-32", "TH-33", "TH-34", "TH-35", "TH-36", "TH-37"].map((id) => ({
-      ...pinFeature,
-      id: RowId.make(id),
-      files: ["docs/user/thread-sidebar.md"],
-    }));
-    const shared = indexRows([
-      ...rowsWith({ ...renameFeature, files: ["docs/user/thread-sidebar.md"] }),
-      ...others,
-    ]);
-    const printed = printTicketBody(shared, body);
-
-    expect(printed).toContain("`.repos/t3code/docs/user/thread-sidebar.md` · Also of 7 other features\n");
-    expect(printed).not.toContain("- **TH-31** (Later)");
-    expect(printed).toContain("Build from it only what the lines and the rows of this ticket need.");
-  });
-
   it("names up to six other features of a row, and gives the count above six", () => {
     const listing = (count: number) =>
       Array.from({ length: count }, (_, position) => ({
@@ -224,6 +207,7 @@ describe("the printed view of a build ticket", () => {
     expect(sixOthers).toContain("- **TH-45** (Later)");
     expect(sevenOthers).toContain(" · Also of 7 other features\n");
     expect(sevenOthers).not.toContain("- **TH-45** (Later)");
+    expect(sevenOthers).toContain("Build from it only what the lines and the rows of this ticket need.");
   });
 
   it("lists the proof that the ticket owes by its kind, with the picture compares", () => {
@@ -297,7 +281,9 @@ describe("the printed view of a build ticket", () => {
   it("prints a rule for a ticket of a feature into a ticket for a part of a feature, and not into a ticket of rows", () => {
     const forFeatures = indexRows(rowsWith({ ...uiRule, when: "feature" }));
 
-    expect(printTicketBody(forFeatures, "Serves: TH-27.1\n")).toContain("- **R-01** (rule,");
+    expect(printTicketBody(forFeatures, "Serves: TH-27.1\n")).toContain(
+      "- **R-01** (rule, for a ticket that builds a feature, shared,",
+    );
     expect(printTicketBody(forFeatures, body)).toContain("- **R-01** (rule,");
     expect(printTicketBody(forFeatures, "Serves: CM-12\n")).not.toContain("**R-01**");
     expect(printTicketBody(forFeatures, "Serves: JO-01\n")).not.toContain("**R-01**");

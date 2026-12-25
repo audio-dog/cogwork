@@ -55,13 +55,8 @@ maintainer approves them there ([split-into-tickets.md](split-into-tickets.md)).
 
 The purpose of a spec is that no decision of the maintainer is lost on the way from its row to a build
 ticket. A decision that no spec names gets no ticket, and no agent builds it. The spec is not a copy of
-t3code. A feature has three things, and the script prints each one into its ticket:
-
-| Thing                        | Where it is                                       | Who writes it                                              |
-| ---------------------------- | ------------------------------------------------- | ---------------------------------------------------------- |
-| The decisions                | The rows in the `bears` of the feature            | The area agent links them, and writes a line for each one  |
-| What the feature is          | `does` of the feature row: the inventory sentence | It is in the data                                          |
-| Where t3code has the feature | `files` of the feature row                        | The area agent names the files, and does not describe them |
+t3code: [stages/common.md](stages/common.md) gives the three things that a ticket holds, and who writes
+each one.
 
 [build-a-ticket.md](build-a-ticket.md) makes the agent that builds say, for each file, what it took.
 
@@ -73,27 +68,15 @@ Each step closes a loss with a list that the script can test:
 | Each feature has one area, and each row that no feature lists has one area.                                 | `pnpm decisions areas`                                         |
 | The area placed each row of each source that it reads, and each row that names one of its features.         | `pnpm decisions area <slug> --stage link`                      |
 | Each row that a feature lists and that a Scenario shows has a line of that feature. Each line has a source. | `pnpm decisions area <slug> --stage write`                     |
-| An auditor that made its own list first read the text of each In feature as it is now, and found no loss.   | `pnpm decisions area <slug> --stage audit`                     |
+| Each In feature has an audit record of an auditor that made its own list first. Each item has a resolution. | `pnpm decisions area <slug> --stage audit`                     |
 | A ticket serves each row of the area. No ticket is too large for an issue.                                  | `pnpm decisions area <slug> --stage tickets --drafts <folder>` |
 
 [areas.md](areas.md) gives the data files of the areas, of the audits and of the map check.
 
 ## The rules of the sources
 
-The maintainer set these rules, so that an agent does not ask the same question for each feature. They
-are rows of the kind `rule`, so `print` writes them into each build ticket.
-
-- **CD-06.** A row or the UI prototype states a behaviour, and t3code does a different thing: the row or
-  the prototype wins.
-- **CD-07.** The rows and the prototype leave a detail of an In feature open: Cogwork does it as t3code
-  does.
-- **CD-08.** A text that no row and no prototype gives has the words of t3code, with "Cogwork" for the
-  name of the app.
-- **CD-04.** A surface with no UI prototype is built from the UI of t3code. Only for such a surface,
-  the spec holds the controls, the words and the states of the t3code UI as acceptance lines.
-
-An assumption stays for what the rules do not decide: two rows contradict, a row and the prototype
-contradict, or only Cogwork has the thing.
+[stages/common.md](stages/common.md), "The sources of truth", gives the rules that the maintainer set
+(CD-04, CD-06, CD-07 and CD-08), and what an assumption is for.
 
 ## The agents
 
@@ -101,16 +84,15 @@ The session that runs the procedure plans the areas, starts the agents, merges t
 each report. It runs on the strongest model. Each agent of a stage is a new agent with no view of the
 session.
 
-| Agent | Model                                                        | Why                                                                                        |
-| ----- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Write | A model below the strongest.                                 | The rows and the lines are both text in the repository.                                    |
-| Audit | A different model than the writer, and a new one each round. | Three models read the same four features: two models shared only 2 to 4 of 11 to 13 finds. |
-| Fix   | The model of the writer.                                     | It reads the row of each item before it changes a line.                                    |
-| Join  | The strongest model.                                         | It decides between the rows of two areas.                                                  |
+| Agent | Model                              | Why                                                                                        |
+| ----- | ---------------------------------- | ------------------------------------------------------------------------------------------ |
+| Write | A model below the strongest.       | The rows and the lines are both text in the repository.                                    |
+| Audit | A different model than the writer. | Three models read the same four features: two models shared only 2 to 4 of 11 to 13 finds. |
+| Fix   | The model of the writer.           | It reads the row of each item before it changes a line.                                    |
+| Join  | The strongest model.               | It decides between the rows of two areas.                                                  |
 
-One audit round does not find each loss, and a next round does not find the rest: four rounds on the
-same 36 features found 143, 69, 104 and 90 items. A new reader finds about 5 items for each 100 that
-it lists. So step 4 has one round, and the area resolves each item of it.
+Step 4 has one audit round: a second round finds new items, not the rest. Four rounds on the same 36
+features found 143, 69, 104 and 90 items. The area resolves each item of the one round.
 
 ## Steps
 
@@ -186,13 +168,13 @@ and writes the acceptance lines (DC-08), the assumptions (DC-04) and the spec fi
 
 Done, for each area, when `pnpm decisions area <slug> --stage write` exits with 0.
 
-### 4. Audit and fix, in rounds
+### 4. Audit and fix
 
-A round is two agents for each area:
+Two agents for each area:
 
 1. **An auditor** ([stages/audit.md](stages/audit.md)). It makes its own list of what the rows decide for
    each feature, before it reads the lines. Then it compares, and writes one audit record for each
-   feature. It is a new agent each round. It never sees the report of an earlier round.
+   feature. It is a new agent.
 2. **A fixer** ([stages/fix.md](stages/fix.md)). It reads the row of each item, then fixes the item or
    rejects it with what the row says, and writes the resolution into the record.
 
@@ -201,8 +183,9 @@ feature needs it: then the row gets a ticket of its own, and the ticket of the f
 it. Its auditor follows [stages/audit.md](stages/audit.md), "An area with no feature", and writes one
 record for the area.
 
-`pnpm decisions area <slug> --stage audit` then names each feature with no round, and each item with no
-resolution. Read each rejection: a fixer that rejects each item closes the round too.
+`pnpm decisions area <slug> --stage audit` then names each feature with no audit record, and each item
+with no resolution. It does not compare the key `read` of a record with the text as it is now, and it
+does not read a rejection. Read each rejection: a fixer that rejects each item closes the stage too.
 
 Done, for each area, when `pnpm decisions area <slug> --stage audit` exits with 0.
 

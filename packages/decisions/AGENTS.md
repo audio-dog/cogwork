@@ -51,14 +51,17 @@ pnpm decisions areas                       # the plan of the areas, and the stag
 pnpm decisions area <slug> --stage write   # what one area lacks to complete a stage: link, write, audit, tickets
 ```
 
-| Exit | Meaning                                                               |
-| ---- | --------------------------------------------------------------------- |
-| 0    | No gap.                                                               |
-| 1    | A gap. The report names each one. A wrong argument also exits with 1. |
-| 2    | The script could not read a data file, the Scenarios, Git, or GitHub. |
+| Exit | Meaning                                                                                                                                                                            |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0    | No gap.                                                                                                                                                                            |
+| 1    | A gap. The report names each one. An argument that the command line does not know also exits with 1.                                                                               |
+| 2    | The script could not read a data file, the Scenarios, Git, or GitHub. Also: `--pull-request` with a second scope, a slug that no area has, a folder of drafts that does not exist. |
 
 `report --spec`, `areas` and `area` read only files and Git. The other commands read GitHub through `gh`. Only `print` writes:
 the spec files, and the body of each open issue that has a `Serves:` line.
+
+A `<folder>` of `--drafts` that is not an absolute path is a path from the root of the repository, not
+from the folder in which the command runs.
 
 ## The data files
 
@@ -166,6 +169,11 @@ Serves: TH-27, CM-12
 - `print` adds a part `<!-- decisions:serves -->` with those rows to the body of an open ticket. A
   ticket that names lines and not their feature gets the feature also, with its files of t3code, as "A
   part of". A line or a row of a feature that a different ticket names gets one line with that ticket.
+- The part has the words of each row one time. A row that the `Serves:` line names is under its feature,
+  when the line names the feature also. A row of two features of the line is under the first one, and
+  the second one has the line `In this ticket, under <ID>` with the ID of the row. A feature of the
+  line, and the feature of "A part of", is at the top: a feature or a journey of the line that has it
+  gets the line `In this ticket` with its ID.
 - The script also reads `**Serves:** TH-27` and `- Serves: TH-27`. It does not read a line in a code
   fence.
 - An issue with no `Serves:` line is not a build ticket. A pull request that closes no build ticket
@@ -233,6 +241,8 @@ The report also shows these flags:
 - a prototype row of behaviour or state that no acceptance line cites;
 - a prototype row of words or layout with no picture compare that agrees;
 - the two flags above do not report a row whose words start with "Replaced by";
+- the flag of the picture compare does not report a row that only features that are not In list, or a
+  row whose `proof.none` starts with "not a product row" (a tool or a fixture of the prototype);
 - an assumption that is open;
 - a journey whose features are all merged, with no live run that passed on one of the three Harnesses
   on a commit whose history holds each merged pull request of each ticket that serves a feature of
@@ -241,8 +251,10 @@ The report also shows these flags:
 
 `report --pull-request` shows less: the served rows with no proof, the two flags of a `Serves:` line
 and of a printed view, the flags of the data, and each file in `files` of a served feature that the
-body of the pull request does not name in code marks. A merged pull request counts only when its base is
-`main`.
+body of the pull request does not name in code marks. The body names a file as the row has it, or with
+`.repos/t3code/` before it, as the ticket prints it. A row of a served feature that a different ticket
+names, and that the closed ticket does not name, is the work of that ticket: the report asks the pull
+request for no proof of it. A merged pull request counts only when its base is `main`.
 
 ## The procedures
 
@@ -256,7 +268,7 @@ body of the pull request does not name in code marks. A merged pull request coun
 - `src/report.ts` holds the chain and the flags as functions of data. `src/printed-view.ts` holds the
   marks and the text of a view. Change a rule there, with a test in `report.test.ts`.
 - `src/area.ts` holds the schemas of an area and an audit. `src/area-plan.ts` and
-  `src/area-check.ts` hold the checks of `areas` and `area`, with tests in `area-check.test.ts` and
-  `area-rows-audit.test.ts`. `src/map.ts` holds the check of `map`.
+  `src/area-check.ts` hold the checks of `areas` and `area`, with tests in the files `area-*.test.ts`.
+  `src/map.ts` holds the check of `map`.
 - `src/checkout.ts` and `src/github.ts` read the files, the Scenarios, Git, and GitHub.
 - The script compares IDs and text. It does not judge the meaning of a text, and it makes no model call.

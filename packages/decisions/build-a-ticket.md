@@ -54,7 +54,8 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   needs a thing that no blocker gives and the base commit does not have, do not build it: report that
   the ticket is blocked, and name the thing.
 - **Say what you took.** The body of the pull request has a part "Reference". It has one line for each
-  named file: the path in code marks, and what the build took from it, or the row that changes it. Add a line for
+  named file: the path in code marks, and what the build took from it, or the row that changes it. The path
+  is the path that the ticket prints, with `.repos/t3code/` before it or not. Add a line for
   each file that you read and that the ticket does not name. `pnpm decisions report --pull-request`
   fails for a named file that the body does not have.
 

@@ -141,7 +141,14 @@ const sentencesIn = (words: string) => words.split(/[.!?]["”]?\s+/).filter((pa
 const describesAText =
   /\b(says that|that says|that names|which says|a text that|with a message that|an error that says)\b/i;
 
-const outsideQuotes = (words: string) => words.replaceAll(/"[^"]*"|“[^”]*”/g, '""');
+const endOfSentence = String.raw`(?=\s+[A-Z"“]|\s*$)`;
+
+const quotePattern = new RegExp(
+  `"[^"]*([.!?])"${endOfSentence}|“[^”]*([.!?])”${endOfSentence}|"[^"]*"|“[^”]*”`,
+  "g",
+);
+
+const outsideQuotes = (words: string) => words.replaceAll(quotePattern, '"$1$2"');
 
 const formRules: ReadonlyArray<{ readonly breaks: (words: string) => boolean; readonly message: string }> = [
   { breaks: (words) => /\bmust\b/.test(words), message: 'has the word "must"' },

@@ -29,6 +29,9 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
     the result;
   - each rule that no feature lists. A rule for a part of the build (the patches, one package) is in
     the `bears` of the features that it is about, and `print` writes it only into their tickets.
+
+  The part has the words of each row one time: see `packages/decisions/AGENTS.md`, "A build ticket".
+
 - **A blocker says what it gives.** The body has a list "Blocked by", also when the edges are native.
   Each item names the ticket and what the ticket gives to this one:
   `- 03: The thread list. Gives: the shelves Working, Snoozed and Settled, and the menu of a card.`
