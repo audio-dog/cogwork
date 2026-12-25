@@ -1,0 +1,152 @@
+docs/decisions/rows/chat-mcp-settings-agent-3.json
+  s_c8d82926218d7d::t_851432478da06d 18,29
+docs/decisions/rows/chat-notifications-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 84
+docs/decisions/rows/chat-pull-requests-link-6.json
+  s_c8d82926218d7d::t_fde54986b3f801 7,29,40,51,62,76,87,100,114,128,139,153,167,181,194,205,219,233,247,261,275,286,300,311,322,333,346
+docs/decisions/rows/1739-settings-harnesses-a-2.json
+  s_c8d82926218d7d::t_851432478da06d 82
+docs/decisions/rows/workflows-cli-commands-3.json
+  s_c8d82926218d7d::t_fde54986b3f801 7
+docs/decisions/rows/chat-share-handoff-4.json
+  s_c8d82926218d7d::t_fde54986b3f801 196,218
+docs/decisions/rows/chat-composer-commands-drafts-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 163
+docs/decisions/rows/chat-pull-requests-link-7.json
+  s_c8d82926218d7d::t_fde54986b3f801 7,20,31,44,57,68,79,90,101,112,123,134,145,158,182,193,215,226,237,248
+docs/decisions/rows/chat-mcp-settings-agent-5.json
+  s_c8d82926218d7d::t_5477bb5011aff4 222
+docs/decisions/rows/workflows-cli-commands-8.json
+  s_c8d82926218d7d::t_fde54986b3f801 62,117,128,139,150,161,183,194,216,227
+docs/decisions/rows/chat-issues-3.json
+  s_c8d82926218d7d::t_fde54986b3f801 18,40,51,62,73,84,95,106,117,130,141,152,163,174,185,196,207,229,240,251,262,273,284,295,306,317,328,339,350,361,372,383
+docs/decisions/rows/workflows-workflows-page-5.json
+  s_c8d82926218d7d::t_fde54986b3f801 337,370,381,403
+docs/decisions/rows/chat-notifications-3.json
+  s_c8d82926218d7d::t_fde54986b3f801 264
+docs/decisions/rows/chat-share-handoff-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 350
+docs/decisions/rows/chat-share-handoff-3.json
+  s_c8d82926218d7d::t_fde54986b3f801 101,287
+docs/decisions/rows/workflows-cli-commands-1.json
+  s_c8d82926218d7d::t_fde54986b3f801 290,303,314
+docs/decisions/rows/chat-mcp-settings-agent-7.json
+  s_c8d82926218d7d::t_5477bb5011aff4 293
+docs/decisions/rows/workflows-workflow-editor-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 323,334,358
+docs/decisions/rows/chat-pull-requests-agent-cards-3.json
+  s_c8d82926218d7d::t_fde54986b3f801 7,21,34,45,56,67,81,94,109,122,133,147,160,173,186,200,213,228,239,265,278,291,302,315,326
+docs/decisions/rows/1537-threads-panel-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 95
+docs/decisions/rows/workflows-cli-commands-assumptions-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 8
+docs/decisions/rows/workflows-workflows-page-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 18,249,348
+docs/decisions/rows/1537-threads-panel-10.json
+  s_c8d82926218d7d::t_fde54986b3f801 18,31
+docs/decisions/rows/chat-threads-sidebar-tools-4.json
+  s_c8d82926218d7d::t_fde54986b3f801 207,218,229,286
+docs/decisions/rows/chat-pull-requests-link-8.json
+  s_c8d82926218d7d::t_fde54986b3f801 216,238,249,260,273,286,299
+docs/decisions/rows/chat-composer-input-mentions-3.json
+  s_c8d82926218d7d::t_fde54986b3f801 285,298,311,324,337,348,359
+docs/decisions/rows/chat-pull-requests-agent-cards-6.json
+  s_c8d82926218d7d::t_fde54986b3f801 18,29,40,53,66,79,93,106,119,133,147,161
+docs/decisions/rows/chat-mcp-settings-agent-1.json
+  s_c8d82926218d7d::t_851432478da06d 174
+docs/decisions/rows/workflows-workflows-page-4.json
+  s_c8d82926218d7d::t_fde54986b3f801 95,183
+docs/decisions/rows/chat-threads-sidebar-tools-13.json
+  s_c8d82926218d7d::t_fde54986b3f801 271,284
+docs/decisions/rows/chat-threads-sidebar-tools-15.json
+  s_c8d82926218d7d::t_fde54986b3f801 150,161,172
+docs/decisions/rows/workflows-app-control-5.json
+  s_c8d82926218d7d::t_fde54986b3f801 95
+docs/decisions/rows/chat-pull-requests-link-assumptions-1.json
+  s_c8d82926218d7d::t_fde54986b3f801 85
+docs/decisions/rows/workflows-workflows-page-7.json
+  s_c8d82926218d7d::t_fde54986b3f801 40,51,62,73,84,95,106,194,238,260,282
+docs/decisions/rows/chat-git-branches-commit-5.json
+  s_c8d82926218d7d::t_fde54986b3f801 180
+docs/decisions/rows/chat-issues-assumptions-1.json
+  s_c8d82926218d7d::t_fde54986b3f801 85
+docs/decisions/rows/workflows-automation-schedule-triggers-10.json
+  s_c8d82926218d7d::t_fde54986b3f801 281,336
+docs/decisions/rows/chat-threads-start-4.json
+  s_c8d82926218d7d::t_fde54986b3f801 297
+docs/decisions/rows/workflows-workflow-editor-11.json
+  s_c8d82926218d7d::t_fde54986b3f801 139
+  s_c8d82926218d7d::t_5477bb5011aff4 150,161
+docs/decisions/rows/chat-pull-requests-agent-cards-5.json
+  s_c8d82926218d7d::t_fde54986b3f801 7,21,35,48,61,88,99,110,121,132,143
+docs/decisions/rows/chat-pull-requests-agent-cards-1.json
+  s_c8d82926218d7d::t_fde54986b3f801 7,20,66,77,91,104,130,154,182,196,209,223,236,249,262,275,290,303,316,329
+docs/decisions/rows/chat-pull-requests-link-5.json
+  s_c8d82926218d7d::t_fde54986b3f801 33,46,59,72,85,96,109,135,148,187,201,214,227,241,254,302,313,326,339,352,363,374
+docs/decisions/rows/workflows-workflows-page-6.json
+  s_c8d82926218d7d::t_fde54986b3f801 7,381
+docs/decisions/rows/chat-git-workspace-worktrees-11.json
+  s_c8d82926218d7d::t_fde54986b3f801 160
+docs/decisions/rows/chat-git-workspace-worktrees-5.json
+  s_c8d82926218d7d::t_fde54986b3f801 65
+docs/decisions/rows/chat-composer-input-mentions-5.json
+  s_c8d82926218d7d::t_fde54986b3f801 262,273,284,295
+docs/decisions/rows/chat-issues-4.json
+  s_c8d82926218d7d::t_fde54986b3f801 7,18,29,106,139,150,161,172,183,194
+docs/decisions/rows/chat-threads-sidebar-tools-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 197,258
+docs/decisions/rows/chat-composer-input-mentions-4.json
+  s_c8d82926218d7d::t_fde54986b3f801 7,31,44,55
+docs/decisions/rows/workflows-workflow-editor-5.json
+  s_c8d82926218d7d::t_fde54986b3f801 29
+docs/decisions/rows/workflows-cli-commands-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 99,110,209,231,275,286,297,319
+docs/decisions/rows/1537-timeline-lines-3.json
+  s_c8d82926218d7d::t_fde54986b3f801 213,279
+docs/decisions/rows/1739-settings-appearance-3.json
+  s_c8d82926218d7d::t_fde54986b3f801 262
+docs/decisions/rows/chat-pull-requests-agent-cards-4.json
+  s_c8d82926218d7d::t_fde54986b3f801 7,21,34,76,91,105,145,159,172,185,196,276
+docs/decisions/rows/chat-pull-requests-agent-cards-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 20,33,44,55,66,112,136,147,160,171,185,209,220,231,245,258,271,284,298,311,324
+docs/decisions/rows/workflows-workflow-editor-3.json
+  s_c8d82926218d7d::t_fde54986b3f801 18,29,40,51
+docs/decisions/rows/chat-harness-setup-options-1.json
+  s_c8d82926218d7d::t_851432478da06d 86,119
+docs/decisions/rows/chat-issues-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 286,299,310,321,332,343,354,365
+docs/decisions/rows/chat-harness-setup-accounts-9.json
+  s_c8d82926218d7d::t_fde54986b3f801 257
+docs/decisions/rows/chat-git-branches-commit-7.json
+  s_c8d82926218d7d::t_fde54986b3f801 260,300
+docs/decisions/rows/chat-issues-1.json
+  s_c8d82926218d7d::t_fde54986b3f801 7,20,53,75
+docs/decisions/rows/chat-threads-sidebar-tools-16.json
+  s_c8d82926218d7d::t_fde54986b3f801 73
+docs/decisions/rows/1537-threads-panel-1.json
+  s_c8d82926218d7d::t_fde54986b3f801 256
+docs/decisions/rows/chat-search-activity-1.json
+  s_c8d82926218d7d::t_fde54986b3f801 34,164
+docs/decisions/rows/1519-live-turn-patches.json
+  s_c8d82926218d7d::t_5477bb5011aff4 74
+docs/decisions/rows/1537-threads-panel-7.json
+  s_c8d82926218d7d::t_fde54986b3f801 51,65,252
+docs/decisions/rows/chat-git-guards-2.json
+  s_c8d82926218d7d::t_fde54986b3f801 258,272,286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "763dc4d4ef017631110fe90dd60d913a563020ed",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
