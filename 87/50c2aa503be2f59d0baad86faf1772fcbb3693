@@ -1,0 +1,29 @@
+packages/decisions/stages/audit.md
+  s_c8d82926218d7d::t_9c2bffb8f09530 54
+packages/decisions/write-a-spec.md
+  s_c8d82926218d7d::t_9c2bffb8f09530 58-59,71,78-79,94-95,171,173,177,186-188
+  s_c8d82926218d7d::t_9ddae2c15ed8e8 87-92
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_9ddae2c15ed8e8 54-57
+  s_c8d82926218d7d::t_02b9685e751592 174
+  s_c8d82926218d7d::t_9c2bffb8f09530 58,63-65,172-173,244-245,254-257,271-272
+  s_c8d82926218d7d::t_c562d06b2f609d 175-176
+packages/decisions/stages/fix.md
+  s_c8d82926218d7d::t_c562d06b2f609d 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8750c2aa503be2f59d0baad86faf1772fcbb3693",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
