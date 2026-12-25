@@ -79,7 +79,10 @@ const isWordsOrLayout = (row: Row) =>
 
 export const isReplaced = (row: Row) => row.words.startsWith("Replaced by ");
 
-export const needsPicture = (row: Row) => isWordsOrLayout(row) && !isReplaced(row);
+const isProductRow = (row: Row) =>
+  Predicate.isString(row.proof) || !row.proof.none.startsWith("not a product row");
+
+export const needsPicture = (row: Row) => isWordsOrLayout(row) && !isReplaced(row) && isProductRow(row);
 
 export const harnesses = ["claude-code", "codex", "cursor"] as const;
 

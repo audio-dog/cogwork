@@ -339,6 +339,22 @@ describe("the report of one spec", () => {
     expect(groupsFor(reportAll(noPicture, liveRunEvidence), "LP-45")).toEqual([]);
   });
 
+  it("asks no picture compare for a prototype row that is not a product row", () => {
+    const prototypeTool = completeEvidence(
+      rows.map((row) =>
+        row.id === labelItem.id
+          ? { ...row, proof: { none: "not a product row: a prototype tool or fixture (DC-15)" } }
+          : row,
+      ),
+    );
+    const noPicture = withChange(prototypeTool, { results: liveRuns });
+
+    expect(groupsFor(reportAll(noPicture, liveRunEvidence), labelItem.id)).not.toContain("prototype-picture");
+    expect(
+      groupsFor(reportAll(withChange(complete, { results: liveRuns }), liveRunEvidence), labelItem.id),
+    ).toContain("prototype-picture");
+  });
+
   it("asks no line for a row of behaviour that an assumption with a module test cites", () => {
     const withoutLine = rowsWith({ ...renameLine, cites: [] });
     const cited = (proof: "module-test" | "scenario") =>
