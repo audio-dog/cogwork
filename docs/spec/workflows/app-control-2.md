@@ -63,6 +63,6 @@ This file holds the words of acceptance lines and rows that the features of `app
 - **AU-14.56** (acceptance line, AFK, proof: scenario) The agent of a chat thread is in plan mode, and a Run works. The agent calls the Tool `runs` to stop the Run. The row of the thread of the Run shows "Stopped".
 - **AU-14.57** (acceptance line, AFK, proof: scenario) The Workflow "Check the links" is in plan mode, and its Permission mode is Supervised. The agent of a chat thread that is in Full access and in plan mode calls the Tool `runs` to start it now. The thread list shows a new thread of a Run of "Check the links".
 - **AU-14.58** (acceptance line, AFK, proof: scenario) The Workflow "Check the links" starts a Run each day at 09:00. The agent of a chat thread calls the Tool `runs` to start it now, and a person opens the thread of the new Run. The folded first message shows a calendar icon, "Check the links" and the first line of the message.
-- **AU-14.59** (acceptance line, AFK, proof: scenario) The agent of a chat thread calls the Tool `runs` to start "Implement" now for the issue 12. A person opens the thread of the new Run. The Run banner shows "Implement · #12", and it shows no sentence of a Trigger.
+- **AU-14.59** (acceptance line, AFK, proof: scenario) The agent of a chat thread calls the Tool `runs` to start "Implement" now for the issue 12. A person opens the thread of the new Run. The Run banner shows "Implement · `#12`", and it shows no sentence of a Trigger.
 <!-- prettier-ignore-end -->
 <!-- decisions:end -->
