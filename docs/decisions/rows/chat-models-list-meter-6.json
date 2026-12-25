@@ -1,0 +1,182 @@
+[
+  {
+    "id": "MO-16.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types the name of an older model in the search field of the model picker. The list shows the model, and it has no row \"Show more\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L741"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": []
+  },
+  {
+    "id": "MO-16.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness gives two models that the Harness catalog marks as older, and a person hid one of them on the page Harnesses. The person clicks \"Show more\" in the model picker. The list has the other older model, and it does not have the hidden one.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["SP-MP-62"]
+  },
+  {
+    "id": "MO-16.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness gives a model that the Harness catalog marks as older. A person opens the model picker of the row \"Model\" on the page Threads of Settings and the tab of the Harness. The last row of the list is \"Show more\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["SP-MP-40"]
+  },
+  {
+    "id": "MO-16.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness gives a model that the Harness catalog marks as older, and a person added a custom model. The person opens the model picker and the tab of the Harness. The row of the custom model shows above \"Show more\", and it has no badge \"New\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["AS-4001"]
+  },
+  {
+    "id": "MO-09.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have 8 models each. A person types \"haiku\" in \"Filter models\" of the account \"Claude\" and selects \"Claude · Work\". The field \"Filter models\" is empty, and the list shows the 8 models of \"Claude · Work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-52", "SP-HA-146"]
+  },
+  {
+    "id": "MO-09.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have the model \"Haiku 5\", and a person hid it in \"Claude · Work\". The person opens the model picker of the composer. The tab \"Claude · Work\" does not have \"Haiku 5\", and the tab \"Claude\" has it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["AS-3901", "SP-HA-263"]
+  },
+  {
+    "id": "MO-12.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the composer is open. A person moves the pointer to the first button of the rail. The tooltip \"Favorites\" shows at the left of the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-12", "SP-MP-60"]
+  },
+  {
+    "id": "MO-12.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker is open on the tab \"Claude\". A person clicks \"Favorites\" in the rail. The rail button \"Favorites\" is the pressed one, and the rail button \"Claude\" is not pressed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-12"]
+  },
+  {
+    "id": "MO-12.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person changed the order of the models. A person makes \"Sonnet 5.5\" a favourite and then \"Opus 5\". The person clicks \"Favorites\" in the rail of the model picker of the composer. The list shows \"Opus 5\" and then \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-19", "SP-MP-56"]
+  },
+  {
+    "id": "MO-12.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Opus 5\" and \"Sonnet 5.5\" are favourites. A person clicks \"Move Sonnet 5.5 up\" on the page Harnesses, and then \"Favorites\" in the rail of the model picker of the composer. The list shows \"Sonnet 5.5\" and then \"Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-HA-263", "SP-MP-19"]
+  },
+  {
+    "id": "MO-12.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Opus 5\" is a favourite, and the thread uses \"Opus 5\". A person opens the model picker of the composer. The tab \"Claude\" is open, and not the tab \"Favorites\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-12",
+    "cites": ["SP-MP-8"]
+  },
+  {
+    "id": "MO-15.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Effort display\" is \"Bars\". A person clicks the button \"Reset Effort display to default\" of the row. The select shows \"Word\", and the model button of the composer shows the effort as a word.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-195", "SP-AP-56"]
+  },
+  {
+    "id": "MO-15.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance of Settings on a new Data folder. The row \"Effort display\" has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-195"]
+  },
+  {
+    "id": "MO-16.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness gives a model that the Harness catalog does not have. A person opens the model picker and the tab of the Harness. The row of the model has no badge \"New\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["AS-4001"]
+  },
+  {
+    "id": "MO-16.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness gives a model that the Harness catalog does not have, and a model that the catalog marks as older. A person opens the model picker and the tab of the Harness. The row of the first model shows above \"Show more\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["AS-4001"]
+  },
+  {
+    "id": "MO-16.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread uses a model that is not older, and a person clicked \"Show more\" in the model picker. The person closes the picker and opens it again. The older models do not show, and the last row is \"Show more\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L473"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": []
+  }
+]

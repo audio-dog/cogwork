@@ -1,0 +1,320 @@
+[
+  {
+    "id": "AU-12.25",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The setting \"Workspace\" is \"Current checkout\". A person runs `cogwork thread start . \"Hello\" --worktree main`. The fake Harness starts in a new worktree folder, and `cogwork thread show <thread>` prints the branch and that folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1036",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1251"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["PM-28", "GC-01"]
+  },
+  {
+    "id": "AU-12.26",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The branch `main` of the remote has a commit with the file `new.txt`, and the local branch `main` does not have it. A person runs `cogwork thread start . \"Hello\" --worktree main`. The new worktree folder has `new.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["GC-13"]
+  },
+  {
+    "id": "AU-12.27",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --worktree main`, and the Harness gives the branch name \"add-search\". The branch of the worktree folder is `cogwork/add-search`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["GC-14", "SP-WT-83"]
+  },
+  {
+    "id": "AU-12.28",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --worktree main --branch fix/login`. The branch of the new worktree folder is `fix/login`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1042"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.29",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --branch fix/login` with no `--worktree`. The command ends with exit code 1 and prints \"--branch needs --worktree <base-ref>.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L875"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.30",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The folder of the Project is a Repository, and it has no branch \"missing\". A person runs `cogwork thread start . \"Hello\" --worktree missing`. The command ends with exit code 1, its error has `Base ref \"missing\" does not resolve to a commit` and \"No thread was created.\", and the thread list has no new thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/toolkits/project/handlers.ts#L450",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ThreadLaunchService.ts#L200"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7215"]
+  },
+  {
+    "id": "AU-12.31",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The worktree command `create` of the Project is on, and it fails. A person runs `cogwork thread start . \"Hello\" --worktree main` and opens the thread. The thread shows the worktree setup card with the failure, and the fake Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["GC-06"]
+  },
+  {
+    "id": "AU-12.32",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The folder of the Project is not a Repository. A person runs `cogwork thread start . \"Hello\" --worktree main`. The command ends with exit code 1, and the thread list has no new thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/toolkits/project/handlers.ts#L96"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["GC-19", "PM-21"]
+  },
+  {
+    "id": "AU-12.33",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The person runs `cogwork thread start . \"Hello\" --wait`, and the turn is on hold. The command prints \"Thread <thread>\" on the standard error, prints nothing on the standard output, and does not end.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1079"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.34",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "`cogwork thread start . \"Hello\" --wait` runs, and the turn ends with the reply \"The cache is cold.\" The command prints \"The cache is cold.\" on the standard output and ends with exit code 0.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L819",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.35",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "`cogwork thread start . \"Hello\" --wait` runs, and the turn fails. The command prints \"Thread <thread> stopped with status failed\" with the error on the standard error, and ends with exit code 1.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L142"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.36",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "`cogwork thread start . \"Hello\" --wait` runs, and a person clicks Stop in the thread. The command ends with exit code 1, and its error starts with \"Thread <thread> stopped with status\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L142"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.37",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "`cogwork thread start . \"Hello\" --wait` runs, and the agent asks a question. The command prints \"Thread <thread> is waiting for an answer. Open it in Cogwork to respond.\" and ends with exit code 2. The question stays open in the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L131"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.38",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The thread is in Supervised. `cogwork thread start . \"Hello\" --wait` runs, and the agent asks for the approval of a command. The command ends with exit code 2, and the approval request stays open in the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L131"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.39",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "`cogwork thread start . \"Hello\" --wait` runs. The first turn ends while a Subagent works in the background, and then a wake turn gives the reply \"The Subagent is done.\" The command prints \"The Subagent is done.\" and not the reply of the first turn.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L689"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.40",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --json`. The command prints one JSON object that has the ID of the thread, the ID of the Project and the ID of the turn.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1087"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7206"]
+  },
+  {
+    "id": "AU-12.41",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --wait --json`, and the turn ends with the reply \"Done.\" The command prints one JSON object with the keys `threadId`, `turnId`, `status`, `reply` and `error`, and `reply` is \"Done.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L810"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7206"]
+  },
+  {
+    "id": "AU-12.42",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --wait --json`, and the turn fails. The command prints one JSON object on the standard output with the ID of the thread and the text of the error, and ends with exit code 1.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L785"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7206"]
+  },
+  {
+    "id": "AU-12.43",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The thread \"Fix the login\" is idle. A person runs `cogwork thread send <thread> \"Now fix it\"`. The command prints \"Sent.\", and the timeline shows the message as a message of the person.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1198",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7205", "CM-11"]
+  },
+  {
+    "id": "AU-12.44",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A turn of the thread runs. A person runs `cogwork thread send <thread> \"Then run the tests\"`. The command prints \"Queued.\", the queue of the thread shows the message, and the turn continues.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1198",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1153"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.45",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A turn of the thread runs, and the queue has the message of `cogwork thread send`. The turn ends. The timeline shows the message, and a new turn runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["HI-25"]
+  },
+  {
+    "id": "AU-12.46",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the thread waits for the answer to one question. A person runs `cogwork thread send <thread> \"Port 4000\"`. The command prints \"Answered.\", the fake Harness gets \"Port 4000\" as the answer, and the question does not wait.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1181"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["HI-46"]
+  },
+  {
+    "id": "AU-12.47",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the thread asks two questions in one request. A person runs `cogwork thread send <thread> \"Yes\"`. The command ends with exit code 1 and prints \"Thread <thread> is waiting on 2 questions. Answer them in Cogwork.\" The two questions stay open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1129"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.48",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicked Stop while one message was in the queue, so the queue is held. A person runs `cogwork thread send <thread> \"Continue\"`. The thread starts a turn, and the queue is not held.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["HI-02", "HI-A8", "AS-7205"]
+  },
+  {
+    "id": "AU-12.49",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person settled a thread. A person runs `cogwork thread send <thread> \"One more thing\"`. The thread is not in the shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["SP-TH-88"]
+  }
+]

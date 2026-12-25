@@ -1,0 +1,354 @@
+[
+  {
+    "id": "CO-18.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel shows the attached PDF file of a sent message, and the focus is in the preview. A person presses `Mod+F`. A bar opens with the field \"Find in PDF\", and the focus is in the field.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L652"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4503"]
+  },
+  {
+    "id": "CO-19.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has three images, and the first one has the name \"chart\". A person clicks \"Preview chart\". The text below the image is \"chart (1/3)\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-249"]
+  },
+  {
+    "id": "CO-19.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the preview of an image of a reply, and clicks \"Close image preview\". The preview closes, and the window shows the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-249"]
+  },
+  {
+    "id": "CO-19.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has an image with an `https:` address, and the host answers with a picture. The timeline shows the picture, and it does not show \"Image unavailable\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["MA-628", "LP-249"]
+  },
+  {
+    "id": "CO-19.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has an image with the address `https://example.com/chart.png`. A person right-clicks the image and clicks \"Copy URL\". The clipboard has `https://example.com/chart.png`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaActions.tsx#L174"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has an image from the file `docs/chart.png` of the working folder. A person right-clicks the image and clicks \"Open in file viewer\". The right panel shows a tab with the file `chart.png`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaActions.tsx#L178"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has an image from the file `docs/chart.png` of the working folder. A person points at the image. A tooltip shows the absolute path of the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaActions.tsx#L152"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has an image with the address `https://example.com/chart.png`. A person points at the image. A tooltip shows `https://example.com/chart.png`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaActions.tsx#L152"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply of the agent has a video from the file `docs/demo.mp4` of the working folder. The timeline shows the video with its player controls.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatMarkdownMedia.tsx#L340"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a video with the name \"demo\" from the file `docs/demo.mp4`, which is not on the disk. The timeline shows \"Video unavailable · demo\" and the button \"Retry video\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaVideoPlayer.tsx#L145"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows \"Video unavailable · demo\" for the file `docs/demo.mp4`, and a video is now at this path. A person clicks \"Retry video\". The timeline shows the video with its player controls.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaVideoPlayer.tsx#L145"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a video with the name \"demo\" and the address `https://example.com/demo.mp4`, and the host gives no answer. The timeline shows \"Video unavailable · demo\", \"Retry video\" and \"Open original\". A person clicks \"Open original\", and the browser opens the address.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/OpenMediaLink.tsx#L43"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Play clip.mp4\" in the bubble of a sent message, and the preview shows the video. The person clicks \"Add to chat\" below the video. The composer has the chip \"clip.mp4\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ExpandedImageDialog.tsx#L60"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["AS-4102"]
+  },
+  {
+    "id": "CO-20.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of a thread has the text \"Look at\", the file chip `a.ts`, and a quote chip \"the port is 9334\" with the comment \"Why this port?\". The app starts again on the same Data folder, and a person opens the thread. The composer shows the text, the two chips and the comment.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/composerDraftStore.ts#L2785"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": []
+  },
+  {
+    "id": "CO-20.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of a thread has the attached image `shot.png`. The app starts again on the same Data folder, and a person opens the thread. The composer has the tile of `shot.png`, and the tile shows the picture of the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/composerImagePersistence.ts#L7"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["MA-624"]
+  },
+  {
+    "id": "CO-20.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of a thread has the attached image `shot.png` and the text \"What is this?\". The app starts again on the same Data folder, and a person opens the thread and sends the message. The fake Harness gets \"What is this?\" with the image.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["MA-444"]
+  },
+  {
+    "id": "CO-20.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of a thread has the attached file `notes.md`. The app starts again on the same Data folder, and a person opens the thread. The composer has the chip \"notes.md\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-4102"]
+  },
+  {
+    "id": "CO-20.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Next step\" in the composer of a thread and does not send it. The person quits the app, deletes the folder `cache` of the Data folder, and starts the app. The composer of the thread shows \"Next step\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-4207", "MA-1101"]
+  },
+  {
+    "id": "CO-20.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person discarded the text \"Next step\" of the thread \"Fix the login\" with \"Discard draft\" on its card, opened this thread and typed \"New text\". The footer row of the sidebar continues to show \"Undo\", and the person clicks it. The composer continues to show \"New text\", and a toast shows \"Failed to restore draft\" and \"The draft has new content.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/discardComposerDraft.ts#L76"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-4205"]
+  },
+  {
+    "id": "CO-20.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Fix the test\" in the composer of the home screen, presses Cmd+N (Ctrl+N on Windows and Linux), types \"Add the docs\", and opens a thread. The thread list has two rows for drafts: first \"Add the docs\", and then \"Fix the test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarDraftBlock.tsx#L330"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the Project \"docs-site\" on the home screen, types \"Fix the test\" and then \"Then push\" on a second line, and opens a thread. The row of the draft shows the icon and the name of \"docs-site\" and the text \"Fix the test\", and it does not show \"Then push\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarDraftBlock.tsx#L148"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attaches one image on the home screen, types no text, and opens a thread. The thread list has a row for the draft with the text \"1 attachment\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarDraftBlock.tsx#L179"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attaches two images on the home screen, types no text, and opens a thread. The thread list has a row for the draft with the text \"2 attachments\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarDraftBlock.tsx#L179"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has the row of a draft for the Project \"docs-site\". A person right-clicks the row and chooses \"Copy\" and then \"Path\". The clipboard has the path of the Project folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts#L49"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": []
+  },
+  {
+    "id": "CO-20.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected the branch `fix/login` on the home screen, typed \"Fix the test\" and opened a thread. The person right-clicks the row of the draft and chooses \"Copy\" and then \"Branch\". The clipboard has `fix/login`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts#L49"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": []
+  },
+  {
+    "id": "CO-20.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has the row of a draft for the Project \"docs-site\". A person right-clicks the row and clicks \"Project settings\". The page Projects of Settings opens with \"docs-site\" in its picker.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts#L49"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["SP-FR-258"]
+  },
+  {
+    "id": "CO-20.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has the row of the draft \"Fix the test\". A person right-clicks the row and clicks \"Discard draft\" in the menu. The row goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts#L49"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has the row of a draft for the Project \"docs-site\" and the row of a draft for the Project \"cogwork\". The person clicks \"docs-site\" in the Projects menu of the sidebar. The thread list shows the row of the draft for \"docs-site\", and it does not show the other one.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarDraftBlock.tsx#L318"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": []
+  }
+]

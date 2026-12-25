@@ -1,0 +1,202 @@
+[
+  {
+    "area": "threads-panel",
+    "round": 3,
+    "feature": "TH-23",
+    "read": "2059e19b",
+    "listed": 77,
+    "covered": 75,
+    "items": [
+      {
+        "words": "TH-23.11 gives the row the status \"Limited\" after a turn that stopped at a usage limit. It cites no row. LP-59 to LP-66 (the status table of the prototype) have no \"Limited\": a failed turn shows \"Failed\" (LP-63), each other case shows the time (LP-66), and HT-1008 and HA-19 end a limit stop as a failed turn. The words come from `does` of the feature (\"limited\") and t3code (SidebarThreadRow.tsx:971, \"Limited\", warning colour). CD-06 gives the prototype priority over t3code, so this is a contradiction between `does` and the prototype with no assumption. The line also gives no colour and no icon. TH-23.72 (\"Failed\", not \"Limited\", for a Run) rests on the same open choice. Fix: write one assumption (row shows \"Limited\" in the warning colour, or \"Failed\") and cite it.",
+        "source": "LP-63",
+        "verdict": "wrong",
+        "rows": ["TH-23.11", "TH-23.72"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-312", "TH-23.11", "TH-23.72", "TH-23.76"]
+        }
+      },
+      {
+        "words": "WR-Q12: a Run that ended as done shows \"Done\" until the person reads its thread; then the thread goes to Settled; a pin or a message keeps it in the open list. The row is not in `bears` of TH-23. WR-55 and rule 8 of WR-Q2, which TH-23 lists, give \"Done\" with no end. TH-10, TH-19 and TH-21 have lines; add WR-Q12 to `bears`.",
+        "source": "WR-Q12",
+        "verdict": "not-covered",
+        "rows": ["TH-23.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.22", "TH-23.75"]
+        }
+      },
+      {
+        "words": "AS-309 is not needed. LP-99 says \"the build must decide\", and t3code has the worktree folder name, the linked pull requests and \"Usage limit reached\" on the card, so CD-07 decides the three. The answer Later of TH-31 decides the host pressure. write.md task 5 asks for an assumption for \"the build decides\" only when t3code does not have the thing.",
+        "source": "AS-309",
+        "verdict": "wrong",
+        "rows": ["AS-309", "TH-23.65", "TH-23.66", "TH-23.67"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.65", "TH-23.66", "TH-23.67"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 3,
+    "feature": "TH-24",
+    "read": "f0972469",
+    "listed": 54,
+    "covered": 52,
+    "items": [
+      {
+        "words": "TH-24.5: a thread in a worktree folder on the branch `fix/login` shows \"fix/login\" as the first row of the card. No cited row says this: LP-293 says \"The workspace\". t3code shows the last part of the path of the worktree folder (BranchToolbar.logic.ts:142 resolveLockedWorkspaceLabel), and a folder name has no \"/\" from the branch. TH-23.65 itself separates the folder name (\"login-1\") from the branch `fix/login`. The mock field of the prototype holds a branch name (layout-prototype-data.ts:43), which is probably the source. Fix: give the folder a name that differs from the branch and state the folder name, or write an assumption that the card shows the branch.",
+        "source": "LP-293",
+        "verdict": "wrong",
+        "rows": ["TH-24.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-24.5"]
+        }
+      },
+      {
+        "words": "LP-129: the button has the tooltip \"Toggle thread details\" below it. No line of a feature states this tooltip (TH-25.35 states only \"Toggle right panel\"), and a picture does not show a tooltip.",
+        "source": "LP-129",
+        "verdict": "not-covered",
+        "rows": ["TH-24.1", "TH-24.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-24.28"]
+        }
+      },
+      {
+        "words": "TH-24.21 and TH-24.23 start from a Workflow that sends a message on a schedule. write.md: such a step belongs to an AU- feature of the Workflows spec. A build of the chat spec has no Workflow, so it cannot run them. AU-03.1 and AU-03.6 already state the same two behaviours. Remove the two lines from TH-24.",
+        "source": "WE-106",
+        "verdict": "wrong",
+        "rows": ["TH-24.21", "TH-24.23", "AU-03.1", "AU-03.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      },
+      {
+        "words": "TH-24.22 (\"Automations\" hides the section \"Workflows\") also needs a Workflow that sends to the thread. It belongs to AU-03, with AS-303; no AU-03 line states it yet.",
+        "source": "AS-303",
+        "verdict": "wrong",
+        "rows": ["TH-24.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-24.7", "AS-303"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 3,
+    "feature": "TH-25",
+    "read": "3409962a",
+    "listed": 39,
+    "covered": 37,
+    "items": [
+      {
+        "words": "MA-622 (finding, proof scenario): the build opens the open thread in dark mode and saves a picture. TH-25.39 covers only the narrow window. No line of TH-25 opens the right panel in dark mode, and the dark lines of other features show the home screen and the sidebar.",
+        "source": "MA-622",
+        "verdict": "in-part",
+        "rows": ["TH-25.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-25.41"]
+        }
+      },
+      {
+        "words": "LP-129: each of the three buttons has a tooltip below it. TH-25.35 states only \"Toggle right panel\". \"Toggle terminal drawer\" and \"Toggle thread details\" have none.",
+        "source": "LP-129",
+        "verdict": "in-part",
+        "rows": ["TH-25.35"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-24.28", "TH-25.40"]
+        }
+      },
+      {
+        "words": "`files` lacks two files of t3code that hold parts that the lines state: apps/web/src/hooks/useResizableWidth.ts (drag and stored width, TH-25.8 and TH-25.9) and apps/web/src/rightPanelLayout.ts (the width at which the panel becomes a sheet; TH-25.39 names it as its source).",
+        "source": "TH-25",
+        "verdict": "wrong",
+        "rows": ["TH-25.8", "TH-25.9", "TH-25.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-25"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 3,
+    "feature": "TH-26",
+    "read": "fc9c99a4",
+    "listed": 32,
+    "covered": 26,
+    "items": [
+      {
+        "words": "The header of a Subagent tab has the status \"Failed\" (destructive colour) after a Subagent fails (SideThreadPane.tsx, ThreadRelationshipIcon.tsx threadRelationshipStatusLabel). The surface has no prototype (MA-620, CD-04). The lines state \"Running\", \"Done\" and \"Stopped\" only.",
+        "source": "TH-26",
+        "verdict": "not-covered",
+        "rows": ["TH-26.11", "TH-26.12", "TH-26.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-26.22"]
+        }
+      },
+      {
+        "words": "The same header also has the states \"Waiting\" (the Subagent waits), \"Queued\", \"Starting\" and \"Idle\" (threadRelationshipStatusLabel). No line states them.",
+        "source": "TH-26",
+        "verdict": "not-covered",
+        "rows": ["TH-26.11"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-620 says that the prototype does not have this tab, so CD-04 takes the states of t3code, and a Scenario reaches none of the four (read in source). `normalizeSubagentStatus` changes \"preparing\" and \"starting\" to \"pending\", so the header never shows \"Starting\". No code of the server gives a turn the status \"waiting\", so a Subagent that asks for an approval shows \"Running\". A Subagent has the status \"running\" from its start, so \"Queued\" and \"Idle\" need a message in the queue of the Subagent between two turns. `ThreadRelationshipIcon.tsx` is in `files` of TH-26, and CD-07 gives the four words to the agent that builds."
+        }
+      },
+      {
+        "words": "\"Open in main view\" (header button and tab menu) also removes the tab from the right panel (useOpenSurfaceInMainView.ts: closeSurface before navigate). TH-26.14 and TH-26.15 state only that the main view shows the thread.",
+        "source": "TH-26",
+        "verdict": "in-part",
+        "rows": ["TH-26.14", "TH-26.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-26.23", "TH-26.24"]
+        }
+      },
+      {
+        "words": "A tab of an idle Subagent or thread has no dot and no state in its accessible name (sideChatTabState returns null). Only the three states with a dot have lines.",
+        "source": "TH-26",
+        "verdict": "not-covered",
+        "rows": ["TH-26.18", "TH-26.19", "TH-26.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-26.25", "TH-27.51"]
+        }
+      },
+      {
+        "words": "The tab of a second thread that is not a Subagent (TH-26.7, AS-305): no line states its header (title, \"Open in main view\", \"Close\"). Each header line says \"a Subagent\". AS-305 states only the timeline and the composer. In t3code each tab that is not a side chat gets the Subagent header, with a status label and \"Back to subagents\": say which of these a second thread has.",
+        "source": "AS-305",
+        "verdict": "in-part",
+        "rows": ["TH-26.7", "TH-26.14", "TH-26.17", "AS-305"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-305", "TH-26.27", "TH-26.28", "TH-26.29"]
+        }
+      },
+      {
+        "words": "AS-305 gives the list of \"Thread\" a search field. No line types in it and shows a shorter list.",
+        "source": "AS-305",
+        "verdict": "not-covered",
+        "rows": ["TH-26.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-26.26"]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "area": "search-activity",
+    "round": 1,
+    "feature": "SH-05",
+    "read": "039584f7",
+    "listed": 30,
+    "covered": 25,
+    "items": [
+      {
+        "words": "SP-CH-13 and SP-CH-14: approvals always show. LP-255: after the answer an approval is one quiet line (\"Command approval · Approved\"). No line has that line with \"Zen\" or \"Hide all\": SH-05.16, SH-05.17, AQ-01.33 and AQ-01.34 have a waiting request only. t3code keeps only a waiting approval in Zen (`workShownAsFinalAnswerOnly`), so a builder who copies it removes the answered line. The row wins (CD-06).",
+        "source": "SP-CH-14",
+        "verdict": "not-covered",
+        "rows": ["SH-05.17", "LP-255"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-05.22", "SH-05.23", "SH-05.26", "AS-6307"]
+        }
+      },
+      {
+        "words": "SP-CH-13 and SP-CH-14: questions always show. SH-05.18 and AQ-04.39 have a waiting question only. No line says that an answered question and its answer stay in the timeline with \"Zen\" or \"Hide all\".",
+        "source": "SP-CH-14",
+        "verdict": "not-covered",
+        "rows": ["SH-05.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-05.24", "SH-05.25", "SH-05.27", "AS-6307"]
+        }
+      },
+      {
+        "words": "SP-CH-13: \"Hide the commands, edits, and searches agents run\". No line shows that \"Hide all\" or \"Zen\" hides an edit of a file (its row with `+{n} -{m}` and \"Open diff\", LP-214). The lines use a command and a file read only.",
+        "source": "SP-CH-13",
+        "verdict": "not-covered",
+        "rows": ["SH-05.8", "SH-05.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-05.28", "SH-05.29"]
+        }
+      },
+      {
+        "words": "SP-CH-13: \"Hide the commands, edits, and searches agents run\". No line shows that \"Hide all\" hides a search of the files or a web search.",
+        "source": "SP-CH-13",
+        "verdict": "not-covered",
+        "rows": ["SH-05.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-05.30"]
+        }
+      },
+      {
+        "words": "SP-CH-13 gives the search words of the row: \"hide tool calls commands edits searches work log activity quiet chat zen final answers only\". A picture does not show them, and no line finds the row \"Tool calls in chat\" with a search of Settings (for example \"quiet chat\").",
+        "source": "SP-CH-13",
+        "verdict": "not-covered",
+        "rows": ["SH-05.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-05.31"]
+        }
+      },
+      {
+        "words": "SH-05.13 states the preview text \"Thinking\", and its cites (LP-224, LP-208) do not have that label: it comes from the prototype (`WorkingRow`) and from LP-209. Its condition \"the agent gave no text\" is also not complete: with a reasoning text and no reply, the preview line shows the first line of the thought and not \"Thinking\" (`liveAnswerPreview` in the prototype and in t3code). Say \"no reply text and no reasoning text\", and cite LP-209.",
+        "source": "LP-224",
+        "verdict": "wrong",
+        "rows": ["SH-05.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-05.13"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "search-activity",
+    "round": 1,
+    "feature": "SH-06",
+    "read": "0610580a",
+    "listed": 15,
+    "covered": 14,
+    "items": [
+      {
+        "words": "LP-217: the work of a completed turn folds into \"Worked for {time}\", and the reasoning is not in the list of the things that stay in view. LP-217 is not in the `bears` of SH-06, and no line says that the reasoning row goes into the fold when the turn ends and shows again when the fold opens.",
+        "source": "LP-217",
+        "verdict": "not-covered",
+        "rows": ["SH-06.2", "SH-06.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-06.7", "SH-06.8"]
+        }
+      },
+      {
+        "words": "SH-06.6 checks \"no row for the reasoning\" after the turn ends. Then the work of the turn is folded (LP-217), so the check passes also when an empty reasoning row exists inside \"Worked for\". The line needs a turn that the Scenario holds after the reply starts, or it opens the fold, or it checks that the turn has no line \"Worked for\".",
+        "source": "AS-6304",
+        "verdict": "wrong",
+        "rows": ["SH-06.6", "LP-217"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-06.6"]
+        }
+      }
+    ]
+  }
+]

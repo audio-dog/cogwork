@@ -1,0 +1,117 @@
+[
+  {
+    "slug": "pull-requests-agent-cards",
+    "spec": "chat",
+    "about": "the agent and a pull request, its status on a thread, and its cards",
+    "features": [
+      "SC-11b",
+      "SC-12",
+      "SC-13",
+      "SC-14",
+      "SC-15",
+      "SC-16",
+      "SC-17",
+      "SC-18a",
+      "SC-18b",
+      "SC-19",
+      "SC-20",
+      "SC-21",
+      "SC-22"
+    ],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5001,
+      "to": 5099
+    },
+    "reads": [],
+    "notHere": [
+      {
+        "row": "SP-SC-104",
+        "reason": "Not SC-15 and not SC-22: the row is about the rows of the section \"Repositories\" in Settings, and the two features are Out (map)."
+      },
+      {
+        "row": "SP-SC-113",
+        "reason": "Not SC-17: the row says what the GitHub details in Settings do not have, which is SC-01a, and SC-17 is Later."
+      },
+      {
+        "row": "SP-SC-120",
+        "reason": "Not SC-15: the row is about the text that a Harness writes for a commit or a pull request, which is SC-02 and GI-05."
+      },
+      {
+        "row": "LP-139",
+        "reason": "Not SC-18a: the row is an old layout of the details card, LP-293 replaced it, and SC-18a lists LP-293."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "GC-72",
+        "feature": "SC-09"
+      },
+      {
+        "row": "GC-72",
+        "feature": "GI-22"
+      },
+      {
+        "row": "GC-71",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "TO-04",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "SP-18",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "SP-20",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "LP-254",
+        "feature": "TL-5"
+      },
+      {
+        "row": "LP-250",
+        "feature": "SC-09"
+      },
+      {
+        "row": "LP-293",
+        "feature": "GI-22"
+      },
+      {
+        "row": "GC-18",
+        "feature": "GI-17"
+      },
+      {
+        "row": "MA-905",
+        "feature": "SC-02"
+      },
+      {
+        "row": "MA-905",
+        "feature": "GI-05"
+      },
+      {
+        "row": "MA-905",
+        "feature": "DI-01"
+      },
+      {
+        "row": "SP-SC-113",
+        "feature": "SC-01a"
+      },
+      {
+        "row": "SP-SC-120",
+        "feature": "SC-02"
+      },
+      {
+        "row": "SP-SC-120",
+        "feature": "GI-05"
+      },
+      {
+        "row": "AS-5001",
+        "feature": "SH-13"
+      }
+    ]
+  }
+]

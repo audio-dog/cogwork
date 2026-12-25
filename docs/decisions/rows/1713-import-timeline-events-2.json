@@ -1,0 +1,115 @@
+[
+  {
+    "id": "ET-14",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "PL-04 (Task list of the agent in the thread details): the event that carries the data of this feature. The session layer (`@tanstack/ai-harness`): nothing. Claude Code: `TodoWrite` with the full list in the arguments, or the Task tools with changes (read in source; read in docs). The translator makes the event partly. Cogwork adds: the options `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` and `CLAUDE_CODE_ENABLE_TASKS=0`. Codex: `turn/plan/updated` with the full list (read in source). The translator makes no event. Cogwork adds: a `CUSTOM` chunk. Cursor: `toolCall.type: \"updateTodos\"` with `args.todos`, `result.value.todos` (read in source). The probe adapter makes the event as a tool call. Cogwork adds: nothing more.",
+    "reason": "\"The translator\" is the function of TanStack AI, and \"the probe adapter\" is the Cursor adapter of the prototype, at the date of the research (2026-12-16). DL-02 removes its packages, so in the build the Harness adapter of Cogwork makes each event itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-table.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision or the feature that cites it"
+    }
+  },
+  {
+    "id": "ET-15",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "SA-01 (Subagents that the Harness starts): the event that carries the data of this feature. The session layer (`@tanstack/ai-harness`): The fold of `SUBAGENT_*` chunks (HE-03) (ran). Claude Code: `tool_use` `Agent`; `task_started`; child frames with `parent_tool_use_id`; `task_notification` (read in source). The translator makes the event partly: the call and its text result; each child frame is dropped. Cogwork adds: AG-UI `SUBAGENT_*` chunks; the option `forwardSubagentText: true`. Codex: `collabAgentToolCall`, `subAgentActivity`; the notifications of the child thread on the same connection (read in source). The translator makes no event. Cogwork adds: AG-UI `SUBAGENT_*` chunks, and a route for each child thread. Cursor: `toolCall.type: \"task\"`; `tool-call-delta` with `taskUpdate`, one level only (read in source). The probe adapter makes the event for the call only. Cogwork adds: AG-UI `SUBAGENT_*` chunks.",
+    "reason": "\"The translator\" is the function of TanStack AI, and \"the probe adapter\" is the Cursor adapter of the prototype, at the date of the research (2026-12-16). DL-02 removes its packages, so in the build the Harness adapter of Cogwork makes each event itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-table.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision or the feature that cites it"
+    }
+  },
+  {
+    "id": "ET-16",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "SA-06 (Background work keeps the thread \"Working\"): the event that carries the data of this feature. The session layer (`@tanstack/ai-harness`): The background work of a thread is a state value (SS-56), not an event. Claude Code: `background_tasks_changed` (the full set), `task_started`, `task_updated`, `task_notification`; the wake turn starts with a new `init` frame (read in source). The translator makes no event. Cogwork adds: the adapter gives the set to the Harness interaction module (HE-05). Codex: A `commandExecution` item with `processId` and no `item/completed` at the end of the turn (in the log of a real run); a late `item/completed` (read in source); `thread/backgroundTerminals/list` (experimental). The translator makes no event. Cogwork adds: the adapter gives the set to the Harness interaction module (HE-05). Cursor: The published SDK has no event (read in source). The patch of `@cursor/sdk` gives the start and the end of a background shell (`backgroundShells.watch`) (ran), and `backgroundShells.stopAll` is the call that stops the shells. Cogwork adds: the patch, and the adapter gives the set to the Harness interaction module (HE-05).",
+    "reason": "BG-01 (2026-12-17) and FK-16 (2026-12-21) changed the cell of Cursor: the table of 2026-12-16 said \"a patch of the SDK, or not available\". The maintainer accepted the patch, and it ran. The lists of Claude Code and Codex also ran later (HI-60, BG-22). \"The translator\" is the function of TanStack AI, and \"the probe adapter\" is the Cursor adapter of the prototype, at the date of the research (2026-12-16). DL-02 removes its packages, so in the build the Harness adapter of Cogwork makes each event itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-table.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": {
+      "none": "a finding for the decision or the feature that cites it"
+    }
+  },
+  {
+    "id": "ET-17",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "MO-10 (Context window meter): the event that carries the data of this feature. The session layer (`@tanstack/ai-harness`): `harness.usage` has no context size (read in source). Claude Code: The `usage` of `message_start` and `message_delta`; `modelUsage[model].contextWindow` (read in source). The translator makes the event partly: the window at the end of the turn. Cogwork adds: a `CUSTOM` chunk. Codex: `thread/tokenUsage/updated` with `last`, `total`, `modelContextWindow` (in the schema that the installed CLI wrote; in the log of a real run). The translator makes no event. Cogwork adds: a `CUSTOM` chunk. Cursor: No event. `checkpointStore.loadLatest(agentId)` with `tokenDetails` (read in source). Cogwork adds: a separate call; not a public contract.",
+    "reason": "HE-10. IN-01: Cursor reports no context window, so the Harness catalog is its only source (PH-34). IN-04: the usage of a Cursor turn is a sum of each model call, and the meter needs the last call. \"The translator\" is the function of TanStack AI, and \"the probe adapter\" is the Cursor adapter of the prototype, at the date of the research (2026-12-16). DL-02 removes its packages, so in the build the Harness adapter of Cogwork makes each event itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-table.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision or the feature that cites it"
+    }
+  },
+  {
+    "id": "ET-18",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "US-08 (Limit stop message): the event that carries the data of this feature. The session layer (`@tanstack/ai-harness`): nothing. Claude Code: `rate_limit_event` with `status`, `rateLimitType`, `resetsAt` (ran). The stop is the `result` of the turn with `is_error` and status 429, with a `rejected` event (ran). The translator makes no event. Cogwork adds: a `CUSTOM` chunk. Codex: `codexErrorInfo: \"usageLimitExceeded\"`; `account/rateLimits/updated` with `primary` and `secondary` (in the schema that the installed CLI wrote). The translator makes no event. Cogwork adds: a `CUSTOM` chunk. Cursor: The run resolves with `status: \"error\"` and a usage limit `code`, for example `PRO_USER_USAGE_LIMIT` (read in source). It needs `@cursor/sdk` 1.6.0 or later. No reset time. Cogwork adds: a separate call, `GetCurrentPeriodUsage`, which is an endpoint that is not documented.",
+    "reason": "HA-19, HA-17 and HA-28 (2026-12-17) changed the cells of Claude Code and Cursor. The table of 2026-12-16 named `rate_limit_event` alone for Claude Code, and for Cursor the error name `RateLimitError` or the status 429. A `rejected` event alone does not end a turn. The turn of Claude Code does not wait at a limit: it fails. \"The translator\" is the function of TanStack AI, and \"the probe adapter\" is the Cursor adapter of the prototype, at the date of the research (2026-12-16). DL-02 removes its packages, so in the build the Harness adapter of Cogwork makes each event itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-table.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision or the feature that cites it"
+    }
+  },
+  {
+    "id": "ET-19",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "TC-11 (Goals (`/goal`), with the goal banner): the event that carries the data of this feature. The session layer (`@tanstack/ai-harness`): nothing. Claude Code: The prompt `/goal`; the state in the text of synthetic messages (read in source). The translator makes the event partly: it shows as reply text. Cogwork adds: a `CUSTOM` chunk with the goal state. Codex: `thread/goal/set`, `get`, `clear`; `thread/goal/updated`, `thread/goal/cleared` (in the schema that the installed CLI wrote). The translator makes no event. Cogwork adds: a `CUSTOM` chunk; HE-05 for the goal turns. Cursor: Not available (read in source).",
+    "reason": "HE-13 and HE-05: Codex starts a goal turn itself, when no turn of the session runs. \"The translator\" is the function of TanStack AI, and \"the probe adapter\" is the Cursor adapter of the prototype, at the date of the research (2026-12-16). DL-02 removes its packages, so in the build the Harness adapter of Cogwork makes each event itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-table.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision or the feature that cites it"
+    }
+  },
+  {
+    "id": "ET-20",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "TC-12 (Compact the conversation): the event that carries the data of this feature. The session layer (`@tanstack/ai-harness`): The operation kind `compact` is for the package, not for a Harness. Claude Code: `status` with `status: \"compacting\"`; `compact_boundary` with `trigger`, `pre_tokens`, `post_tokens` (read in source). The translator makes no event. Cogwork adds: a `CUSTOM` chunk. `/compact` is a prompt. Idle compaction is a Cogwork event. Codex: `thread/compact/start`; the item `contextCompaction`, with `id` only (read in source). The translator makes no event. Cogwork adds: a `CUSTOM` chunk. Cursor: `agent.summarize()`; `summary-started`, `summary`, `summary-completed` (read in source). The probe adapter makes no event. Cogwork adds: a separate call, and a `CUSTOM` chunk.",
+    "reason": "HE-14. HI-55 names a different call for Cursor, `/compress`. Not verified: neither of the two ran. \"The translator\" is the function of TanStack AI, and \"the probe adapter\" is the Cursor adapter of the prototype, at the date of the research (2026-12-16). DL-02 removes its packages, so in the build the Harness adapter of Cogwork makes each event itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-table.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision or the feature that cites it"
+    }
+  },
+  {
+    "id": "ET-21",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "AQ-06 (A question while the agent continues to work): the event that carries the data of this feature. The session layer (`@tanstack/ai-harness`): The answer is a steer or a new turn (inference). Claude Code: Not available: `AskUserQuestion` stops the turn (ran). Codex: An `agentMessage` item with `delivery: \"async\"` and `questions` (read in source). The translator makes no event: it shows as text. Cogwork adds: a `CUSTOM` chunk (HE-15). Cursor: Not available: a custom tool gives a question, and the agent waits.",
+    "reason": "HE-15: the question starts from `delivery: \"async\"` and `questions`, not from the phase. EN-02: on Cursor the question is a Cogwork Tool, and the agent waits. \"The translator\" is the function of TanStack AI, and \"the probe adapter\" is the Cursor adapter of the prototype, at the date of the research (2026-12-16). DL-02 removes its packages, so in the build the Harness adapter of Cogwork makes each event itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-table.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision or the feature that cites it"
+    }
+  }
+]

@@ -1,0 +1,399 @@
+[
+  {
+    "slug": "mcp-settings-agent",
+    "spec": "chat",
+    "about": "the Settings page for MCP servers, and the agent that changes MCP servers",
+    "features": ["MS-07", "MS-08", "MS-09", "MS-10a", "MS-10b", "MS-11", "MS-12"],
+    "rows": ["SP-TO-25", "SP-TO-146", "SP-Q320"],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6601,
+      "to": 6699
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/agents/dependency-updates.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-40-to-sp-to-45.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-and-rewind-not-verified.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/git/checkpoint-folder.ts",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/git/revert-rule.ts",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7821314710",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7846274062",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849499087"
+    ],
+    "notHere": [
+      {
+        "row": "SP-TO-121",
+        "reason": "Not MS-10b: the row is a state of the edit dialog. MS-07 builds the dialog and lists the row."
+      },
+      {
+        "row": "SP-TO-151",
+        "reason": "Not MS-10b: the row is a state of the edit dialog. MS-07 builds the dialog and lists the row."
+      },
+      {
+        "row": "SP-Q323",
+        "reason": "AS-6501: the Project file cannot hold the switch. MS-02 gets the row, because it is about the value for a Project."
+      },
+      {
+        "row": "AS-2332",
+        "reason": "Not MS-07: the row is an ability of a Scenario, the fake MCP server. The area verification-proof places it."
+      },
+      {
+        "row": "MA-331",
+        "reason": "A rule for the modules of the engine. No feature of the area makes a module private."
+      },
+      {
+        "row": "MA-330",
+        "reason": "The rules in `.agents/rules/`, which Cogwork does not read. No feature of the area reads a rule file."
+      },
+      {
+        "row": "MA-304",
+        "reason": "The patches of the live turn and their proof in the adapter of Claude Code."
+      },
+      {
+        "row": "AM-03",
+        "reason": "The Permission mode of a thread that an agent starts or answers. An MCP server has no Permission mode."
+      },
+      {
+        "row": "AM-05",
+        "reason": "An approval request of a second thread (AQ-14)."
+      },
+      {
+        "row": "AM-06",
+        "reason": "The merge of a pull request by an agent (SC-11b)."
+      },
+      {
+        "row": "AM-07",
+        "reason": "The offers of a Project file (GI-10, PJ-09). An MCP server is not an offer (AS-6501)."
+      },
+      {
+        "row": "AM-08",
+        "reason": "The Cogwork Tools of a child thread (SA-02, MS-04)."
+      },
+      {
+        "row": "AM-10",
+        "reason": "A Run that waits for the person (SA-09, TH-23, AU-06)."
+      },
+      {
+        "row": "AM-13",
+        "reason": "The agent question of a child thread (AQ-13)."
+      },
+      {
+        "row": "SL-19",
+        "reason": "Who answers a request in the chat and in a Run (AQ-01, AU-06)."
+      },
+      {
+        "row": "CU-04",
+        "reason": "The approval request of Cursor (AQ-01)."
+      },
+      {
+        "row": "HI-49",
+        "reason": "CU-04 replaces this row, which is about AQ-01."
+      },
+      {
+        "row": "LP-Q1",
+        "reason": "The default view of the sidebar (TH-47)."
+      },
+      {
+        "row": "CD-01",
+        "reason": "A side chat goes with its parent thread (TH-17, TH-18)."
+      },
+      {
+        "row": "CD-04",
+        "reason": "How the spec handles a surface with no UI prototype. The page of MS-07 has a prototype, and a Tool has no surface."
+      },
+      {
+        "row": "CD-05",
+        "reason": "The form of a spec file."
+      },
+      {
+        "row": "SP-16",
+        "reason": "CU-04 replaces this row, which is about MO-05."
+      },
+      {
+        "row": "SP-AP-196",
+        "reason": "The search for community themes in the dialog \"Add a theme\" (ST-06)."
+      },
+      {
+        "row": "MA-128",
+        "reason": "The cells of the Harness test set for the approval request of Cursor."
+      },
+      {
+        "row": "SP-Q224",
+        "reason": "The row of a Repository on the page Projects (GI-11). SP-D1 and SP-D19 give the same rule to MS-07."
+      },
+      {
+        "row": "SP-TH-109",
+        "reason": "The rows of the page Threads. SP-D1 and SP-D19 give the same rule to MS-07."
+      },
+      {
+        "row": "AS-6202",
+        "reason": "Not MS-09: the row is about the sign-in card of a thread (AQ-09). It names MS-09 only as the place of a card of t3code."
+      },
+      {
+        "row": "AS-7004",
+        "reason": "Not MS-07: the act is the click on \"Connect\" in the Workflow editor, so the lines are of AU-05. MS-07 has the jump to the row of a server from SP-FR-142."
+      },
+      {
+        "row": "SP-A8",
+        "reason": "The filter of the Tool gate. AM-01 holds the same rule, and MS-07 lists AM-01."
+      },
+      {
+        "row": "WI-06",
+        "reason": "SP-14 and AM-01 replace this row, and MS-07 lists AM-01."
+      },
+      {
+        "row": "SP-TO-25",
+        "reason": "Not MS-07 and not MS-09: SP-D20 replaces this row, and MS-07 and MS-09 list SP-D20. The row is in `rows`."
+      },
+      {
+        "row": "SP-TO-146",
+        "reason": "Not MS-10b: SP-TO-153 replaces this row, and MS-10b lists SP-TO-153. The row is in `rows`."
+      },
+      {
+        "row": "MD-09",
+        "reason": "Not MS-12: the row is about the hover card of an MCP server in the Workflow editor. It names MS-12 only to say that a list of the tools of a server stays Later. AU-05 lists the row."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "SP-TO-2",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-28",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-29",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-30",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-31",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-32",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-33",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-34",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-111",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-112",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-113",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-132",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-Q321",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-Q322",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-Q323",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-Q324",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-D15",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-FR-111",
+        "feature": "MS-02"
+      },
+      {
+        "row": "MA-Q12",
+        "feature": "MS-02"
+      },
+      {
+        "row": "AS-6602",
+        "feature": "MS-02"
+      },
+      {
+        "row": "AS-6604",
+        "feature": "MS-02"
+      },
+      {
+        "row": "AS-6606",
+        "feature": "MS-02"
+      },
+      {
+        "row": "SP-TO-76",
+        "feature": "MS-04"
+      },
+      {
+        "row": "SP-TO-147",
+        "feature": "MS-04"
+      },
+      {
+        "row": "CD-03",
+        "feature": "MS-04"
+      },
+      {
+        "row": "SL-40",
+        "feature": "MS-04"
+      },
+      {
+        "row": "SL-40",
+        "feature": "SA-02"
+      },
+      {
+        "row": "SP-TO-61",
+        "feature": "SE-05"
+      },
+      {
+        "row": "SP-TO-62",
+        "feature": "SE-05"
+      },
+      {
+        "row": "SP-TO-69",
+        "feature": "SE-05"
+      },
+      {
+        "row": "SP-TO-88",
+        "feature": "SE-05"
+      },
+      {
+        "row": "SP-TO-110",
+        "feature": "SE-05"
+      },
+      {
+        "row": "SP-TO-128",
+        "feature": "AQ-09"
+      },
+      {
+        "row": "SL-21",
+        "feature": "AQ-09"
+      },
+      {
+        "row": "SP-TO-155",
+        "feature": "AQ-09"
+      },
+      {
+        "row": "SP-TO-127",
+        "feature": "PS-12"
+      },
+      {
+        "row": "CD-02",
+        "feature": "PS-12"
+      },
+      {
+        "row": "MA-1001",
+        "feature": "AQ-07"
+      },
+      {
+        "row": "SL-20",
+        "feature": "AQ-13"
+      },
+      {
+        "row": "SL-20",
+        "feature": "AQ-14"
+      },
+      {
+        "row": "AM-09",
+        "feature": "AU-05"
+      },
+      {
+        "row": "AM-11",
+        "feature": "AU-05"
+      },
+      {
+        "row": "AM-11",
+        "feature": "AU-17"
+      },
+      {
+        "row": "MA-1006",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-1006",
+        "feature": "MO-05"
+      },
+      {
+        "row": "MA-1005",
+        "feature": "MO-05"
+      },
+      {
+        "row": "MA-319",
+        "feature": "PS-05"
+      },
+      {
+        "row": "MA-320",
+        "feature": "PS-05"
+      },
+      {
+        "row": "MA-335",
+        "feature": "PS-05"
+      },
+      {
+        "row": "MA-321",
+        "feature": "PS-03"
+      },
+      {
+        "row": "MA-317",
+        "feature": "DI-08"
+      },
+      {
+        "row": "MA-317",
+        "feature": "DI-10"
+      },
+      {
+        "row": "MA-318",
+        "feature": "DI-08"
+      },
+      {
+        "row": "MA-318",
+        "feature": "DI-10"
+      },
+      {
+        "row": "MA-334",
+        "feature": "DI-09"
+      },
+      {
+        "row": "MA-928",
+        "feature": "DI-09"
+      }
+    ]
+  }
+]

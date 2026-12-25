@@ -1,0 +1,459 @@
+[
+  {
+    "slug": "timeline-replies",
+    "spec": "chat",
+    "about": "the timeline: completed turns, scroll, code blocks, links and callouts",
+    "features": ["TL-1", "TL-2", "TL-3", "TL-4", "TL-5", "TL-6"],
+    "rows": ["LP-130", "LP-133"],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5601,
+      "to": 5699
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/ui/src/styles/globals.css",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7822988875",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395"
+    ],
+    "notHere": [
+      {
+        "row": "LP-114",
+        "reason": "It is about the home screen, which shows only when no thread is open. TH-01 lists it."
+      },
+      {
+        "row": "LP-115",
+        "reason": "It is about the home screen, which shows only when no thread is open. TH-01 lists it."
+      },
+      {
+        "row": "LP-116",
+        "reason": "It is about the home screen, which shows only when no thread is open. TH-01 lists it."
+      },
+      {
+        "row": "LP-117",
+        "reason": "It is about the home screen, which shows only when no thread is open. TH-01 lists it."
+      },
+      {
+        "row": "LP-118",
+        "reason": "It is about the home screen, which shows only when no thread is open. TH-01 lists it."
+      },
+      {
+        "row": "LP-119",
+        "reason": "It is about the home screen, which shows only when no thread is open. TH-01 lists it."
+      },
+      {
+        "row": "LP-121",
+        "reason": "A later row of the catalog replaces it, and the row is about the composer, a request, the queue or the Run banner."
+      },
+      {
+        "row": "LP-122",
+        "reason": "A later row of the catalog replaces it, and the row is about the composer, a request, the queue or the Run banner."
+      },
+      {
+        "row": "LP-123",
+        "reason": "A later row of the catalog replaces it, and the row is about the composer, a request, the queue or the Run banner."
+      },
+      {
+        "row": "LP-124",
+        "reason": "A later row of the catalog replaces it, and the row is about the composer, a request, the queue or the Run banner."
+      },
+      {
+        "row": "LP-125",
+        "reason": "A later row of the catalog replaces it, and the row is about the composer, a request, the queue or the Run banner."
+      },
+      {
+        "row": "LP-136",
+        "reason": "A later row of the catalog replaces it, and the row is about the composer, a request, the queue or the Run banner."
+      },
+      {
+        "row": "LP-137",
+        "reason": "A later row of the catalog replaces it, and the row is about the composer, a request, the queue or the Run banner."
+      },
+      {
+        "row": "LP-141",
+        "reason": "A later row of the catalog replaces it, and the row is about the composer, a request, the queue or the Run banner."
+      },
+      {
+        "row": "LP-142",
+        "reason": "A later row of the catalog replaces it, and the row is about the composer, a request, the queue or the Run banner."
+      },
+      {
+        "row": "LP-143",
+        "reason": "A later row of the catalog replaces it, and the row is about the composer, a request, the queue or the Run banner."
+      },
+      {
+        "row": "LP-127",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-131",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-134",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-135",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-144",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-145",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-146",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-132",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-138",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-139",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-140",
+        "reason": "LP-201 to LP-294 replace it, and the area lists the rows of those that it needs."
+      },
+      {
+        "row": "LP-128",
+        "reason": "It is about the top row of the chat column, and not about the timeline."
+      },
+      {
+        "row": "LP-129",
+        "reason": "It is about the top row of the chat column, and not about the timeline."
+      },
+      {
+        "row": "LP-154",
+        "reason": "It is a replaced row about the Workflows page."
+      },
+      {
+        "row": "LP-155",
+        "reason": "It is a replaced row about the Workflows page."
+      },
+      {
+        "row": "LP-156",
+        "reason": "It is a replaced row about the Workflows page."
+      },
+      {
+        "row": "LP-157",
+        "reason": "It is a replaced row about the Workflows page."
+      },
+      {
+        "row": "LP-158",
+        "reason": "It is a replaced row about the Workflows page."
+      },
+      {
+        "row": "LP-159",
+        "reason": "It is a replaced row about the Workflows page."
+      },
+      {
+        "row": "LP-160",
+        "reason": "It is a replaced row about the Workflows page."
+      },
+      {
+        "row": "LP-161",
+        "reason": "It is a replaced row about the Workflows page."
+      },
+      {
+        "row": "LP-227",
+        "reason": "It is about a message of the person or of a Trigger, and not about a reply of the agent."
+      },
+      {
+        "row": "LP-228",
+        "reason": "It is about a message of the person or of a Trigger, and not about a reply of the agent."
+      },
+      {
+        "row": "LP-229",
+        "reason": "It is about a message of the person or of a Trigger, and not about a reply of the agent."
+      },
+      {
+        "row": "LP-230",
+        "reason": "It is about a message of the person or of a Trigger, and not about a reply of the agent."
+      },
+      {
+        "row": "LP-231",
+        "reason": "It is about a message of the person or of a Trigger, and not about a reply of the agent."
+      },
+      {
+        "row": "LP-232",
+        "reason": "It is about a message of the person or of a Trigger, and not about a reply of the agent."
+      },
+      {
+        "row": "LP-233",
+        "reason": "It is about a message of the person or of a Trigger, and not about a reply of the agent."
+      },
+      {
+        "row": "LP-234",
+        "reason": "It is about a message of the person or of a Trigger, and not about a reply of the agent."
+      },
+      {
+        "row": "LP-235",
+        "reason": "It is about how a reply streams, which TC-01 lists."
+      },
+      {
+        "row": "LP-236",
+        "reason": "It is about a part of a reply or a card that a different feature owns and lists."
+      },
+      {
+        "row": "LP-238",
+        "reason": "It is about a part of a reply or a card that a different feature owns and lists."
+      },
+      {
+        "row": "LP-239",
+        "reason": "It is about a part of a reply or a card that a different feature owns and lists."
+      },
+      {
+        "row": "LP-240",
+        "reason": "It is about a part of a reply or a card that a different feature owns and lists."
+      },
+      {
+        "row": "LP-241",
+        "reason": "It is about a part of a reply or a card that a different feature owns and lists."
+      },
+      {
+        "row": "LP-242",
+        "reason": "It is about a part of a reply or a card that a different feature owns and lists."
+      },
+      {
+        "row": "LP-248",
+        "reason": "It is about a part of a reply or a card that a different feature owns and lists."
+      },
+      {
+        "row": "LP-249",
+        "reason": "It is about a part of a reply or a card that a different feature owns and lists."
+      },
+      {
+        "row": "LP-253",
+        "reason": "It is about a part of a reply or a card that a different feature owns and lists."
+      },
+      {
+        "row": "LP-207",
+        "reason": "It is about one row of the timeline that a different feature owns: the parent line, the working row or the reasoning."
+      },
+      {
+        "row": "LP-208",
+        "reason": "It is about one row of the timeline that a different feature owns: the parent line, the working row or the reasoning."
+      },
+      {
+        "row": "LP-209",
+        "reason": "It is about one row of the timeline that a different feature owns: the parent line, the working row or the reasoning."
+      },
+      {
+        "row": "LP-210",
+        "reason": "It is about the content of a Tool call, and TL-1 only folds it."
+      },
+      {
+        "row": "LP-211",
+        "reason": "It is about the content of a Tool call, and TL-1 only folds it."
+      },
+      {
+        "row": "LP-212",
+        "reason": "It is about the content of a Tool call, and TL-1 only folds it."
+      },
+      {
+        "row": "LP-213",
+        "reason": "It is about the content of a Tool call, and TL-1 only folds it."
+      },
+      {
+        "row": "SS-21",
+        "reason": "It limits the size of the output of a Tool call, and TL-1 only folds a Tool call."
+      },
+      {
+        "row": "SS-56",
+        "reason": "It is about the state of a thread that is not an event: the activity, the requests and the queue. TH-23 lists it."
+      },
+      {
+        "row": "CM-A3",
+        "reason": "A later row replaces it, and the row is about the place of the Workflows and the Runs."
+      },
+      {
+        "row": "LP-D1",
+        "reason": "A later row replaces it, and the row is about the place of the Workflows and the Runs."
+      },
+      {
+        "row": "LP-Q2",
+        "reason": "It says which threads of Runs the list of the sidebar has, and TH-08 lists it."
+      },
+      {
+        "row": "MA-402",
+        "reason": "It is about a fork, and TH-28 lists it. TL-2 works the same in a thread that is not a fork."
+      },
+      {
+        "row": "MA-442",
+        "reason": "It is about a fork, and TH-28 lists it. TL-2 works the same in a thread that is not a fork."
+      },
+      {
+        "row": "IN-05",
+        "reason": "Not TL-2: it is a measurement of the time to open a thread with no snapshot, and it asks for no change. It bears on no feature, and the area process-rules places it."
+      },
+      {
+        "row": "AS-7903",
+        "reason": "Not TL-2: it says that the build adds nothing. Its second half is about the removal of a conversation, which is TH-18 and AU-22."
+      },
+      {
+        "row": "MA-628",
+        "reason": "Not TL-5: it is about an image with an `https:` URL in a reply, which is CO-19. A web link shows only the GitHub icon or a globe (LP-250), and no image from the network."
+      },
+      {
+        "row": "MA-625",
+        "reason": "Not TL-2: it is about the version of Electron, and TL-3 lists it for the scroll component. TL-2 lists MA-626, the rule for each row of the timeline."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "LP-120",
+        "feature": "TL-12"
+      },
+      {
+        "row": "LP-126",
+        "feature": "MO-05"
+      },
+      {
+        "row": "LP-237",
+        "feature": "TC-06"
+      },
+      {
+        "row": "HE-17",
+        "feature": "TC-06"
+      },
+      {
+        "row": "HE-17",
+        "feature": "TC-03"
+      },
+      {
+        "row": "AS-5602",
+        "feature": "TC-03"
+      },
+      {
+        "row": "LP-218",
+        "feature": "TC-06"
+      },
+      {
+        "row": "SS-60",
+        "feature": "TC-09"
+      },
+      {
+        "row": "SS-60",
+        "feature": "DI-09"
+      },
+      {
+        "row": "MA-427",
+        "feature": "TC-03"
+      },
+      {
+        "row": "MA-435",
+        "feature": "TC-03"
+      },
+      {
+        "row": "MA-435",
+        "feature": "TC-15"
+      },
+      {
+        "row": "SP-AP-181",
+        "feature": "CO-05"
+      },
+      {
+        "row": "SP-AP-181",
+        "feature": "CO-11"
+      },
+      {
+        "row": "SP-AP-181",
+        "feature": "CO-12"
+      },
+      {
+        "row": "MA-614",
+        "feature": "CO-06"
+      },
+      {
+        "row": "MA-614",
+        "feature": "SC-20"
+      },
+      {
+        "row": "MA-623",
+        "feature": "TL-11"
+      },
+      {
+        "row": "MA-623",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-623",
+        "feature": "CO-21"
+      },
+      {
+        "row": "FS-A8",
+        "feature": "AU-06"
+      },
+      {
+        "row": "MA-604",
+        "feature": "ST-06"
+      },
+      {
+        "row": "MA-621",
+        "feature": "CO-03"
+      },
+      {
+        "row": "MA-621",
+        "feature": "TL-9"
+      },
+      {
+        "row": "MA-621",
+        "feature": "CO-18"
+      },
+      {
+        "row": "MA-621",
+        "feature": "SH-04"
+      },
+      {
+        "row": "MA-621",
+        "feature": "TL-8"
+      },
+      {
+        "row": "MA-621",
+        "feature": "SA-06"
+      },
+      {
+        "row": "MA-626",
+        "feature": "TL-9"
+      },
+      {
+        "row": "LP-206",
+        "feature": "CO-23"
+      },
+      {
+        "row": "SP-AP-152",
+        "feature": "DI-14"
+      },
+      {
+        "row": "SP-AP-152",
+        "feature": "DI-15"
+      },
+      {
+        "row": "LP-254",
+        "feature": "SC-20"
+      },
+      {
+        "row": "LP-250",
+        "feature": "SC-20"
+      },
+      {
+        "row": "MA-439",
+        "feature": "TL-12"
+      }
+    ]
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "area": "composer-input-mentions",
+    "round": 1,
+    "feature": "CO-01",
+    "read": "1f0a3ae6",
+    "listed": 24,
+    "covered": 21,
+    "items": [
+      {
+        "words": "SP-CH-2: the search words of the row \"Rich text composer\" are \"composer rich text tiptap bold italic markdown styled wysiwyg\". A picture does not show them, and no line of CO-01 or of a Settings feature types one of them in the Settings search and finds the row.",
+        "source": "SP-CH-2",
+        "verdict": "not-covered",
+        "rows": ["CO-01.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-01.19"]
+        }
+      },
+      {
+        "words": "SP-AP-57 is not in the bears of CO-01: with \"Render math\" on, the composer keeps the TeX source as editable text. The builder of the rich text composer needs it. Only lines of other features hold it (BR-12.13, ST-11.14).",
+        "source": "SP-AP-57",
+        "verdict": "not-covered",
+        "rows": ["BR-12.13", "ST-11.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["BR-12.13", "ST-11.14"]
+        }
+      },
+      {
+        "words": "AS-6205 is not in the bears of CO-01: with only the approval card of a Subagent above the composer, the placeholder stays \"Ask anything. @ files, $ skills, / commands\". CO-01.9 and CO-01.10 say \"the agent asks for an approval\", and no line or bears entry tells the builder of the placeholder about the Subagent case. AQ-10.15 checks the card, not the placeholder.",
+        "source": "AS-6205",
+        "verdict": "not-covered",
+        "rows": ["CO-01.9", "CO-01.10", "AQ-10.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-01.18"]
+        }
+      },
+      {
+        "words": "files of CO-01 does not list apps/web/src/composer-markdown-source.ts (about 600 lines, imported by ComposerPromptEditorTiptap.tsx), which holds the Markdown source markers and their undo history, a large part of the rich text composer.",
+        "source": "CO-01",
+        "verdict": "wrong",
+        "rows": ["CO-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-01"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "composer-input-mentions",
+    "round": 1,
+    "feature": "CO-02",
+    "read": "e139106b",
+    "listed": 12,
+    "covered": 8,
+    "items": [
+      {
+        "words": "AS-4102 is not in the bears of CO-02: an attached file that is not an image is a chip in the text with its name, and the pasted text becomes such a file. CO-02.1 says only \"a file chip\".",
+        "source": "AS-4102",
+        "verdict": "not-covered",
+        "rows": ["CO-02.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-02.1"]
+        }
+      },
+      {
+        "words": "AS-4102: the chip of a pasted text has the button \"Remove {name}\", and its removal takes the file out of the message. No line of CO-02 removes a pasted text, and AS-4102 is not in the bears.",
+        "source": "AS-4102",
+        "verdict": "not-covered",
+        "rows": ["CO-02.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-02.9"]
+        }
+      },
+      {
+        "words": "AS-4101 is not in the bears of CO-02: the chip of the pasted text is at the place of the cursor, and a person can type before it and after it. No line pastes a long text into the middle of a text.",
+        "source": "AS-4101",
+        "verdict": "not-covered",
+        "rows": ["CO-02.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-02.10", "CO-02.11"]
+        }
+      },
+      {
+        "words": "AS-4202 is not in the bears of CO-02: a chip is one unit, and Backspace immediately after it removes it. No line has it for the chip of a pasted text.",
+        "source": "AS-4202",
+        "verdict": "not-covered",
+        "rows": ["CO-02.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-02.12"]
+        }
+      },
+      {
+        "words": "CO-02.4 does not say how the person \"puts\" the text. In t3code (CD-07, textPaste.ts) a paste that would exceed 120,000 characters becomes a text-file attachment, also when it is below 32 KiB. So with pasted parts the last part becomes a file, and the message about the limit does not show. The line has to say that the last character is typed, and the rule \"a paste that would exceed the limit becomes a file\" has no line at all.",
+        "source": "CO-02",
+        "verdict": "wrong",
+        "rows": ["CO-02.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-02.4"]
+        }
+      },
+      {
+        "words": "CO-02.7 and CO-02.8 give no start that a Scenario can build: no model, no context window, no size. A message of 120,000 characters or less fits a normal Codex window. SH-09.27 reaches the same failure with a custom model that has no context window and 12 images; the CO-02 lines need such numbers.",
+        "source": "PH-33",
+        "verdict": "wrong",
+        "rows": ["CO-02.7", "CO-02.8", "SH-09.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-02.7", "CO-02.8"]
+        }
+      },
+      {
+        "words": "CO-02.8 describes the text and does not quote it. No row gives the words, so CD-08 gives those of t3code (packages/provider-core/src/server/failure.ts): \"The request leaves too little context for a provider handoff. Shorten the request or use a larger-context model; the current request has not been truncated.\"",
+        "source": "PH-33",
+        "verdict": "wrong",
+        "rows": ["CO-02.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-02.8"]
+        }
+      },
+      {
+        "words": "files of CO-02 lacks apps/server/src/orchestration-v2/ContextHandoffDelivery.ts and packages/provider-core/src/server/failure.ts (the budget failure of PH-33 and its text), and apps/web/src/components/chat/TimelineUserMessageRow.tsx with TimelineUserMessageRow.logic.ts (the \"Pasted text\" row of CO-02.6).",
+        "source": "CO-02",
+        "verdict": "wrong",
+        "rows": ["CO-02.6", "CO-02.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-02"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "composer-input-mentions",
+    "round": 1,
+    "feature": "CO-03",
+    "read": "e204f0c9",
+    "listed": 27,
+    "covered": 23,
+    "items": [
+      {
+        "words": "AS-4101: the chip of an attached file is at the place of the cursor. CO-03.3 and CO-03.9 say only that the composer or its text has the chip; no line attaches a file with the cursor in the middle of a text.",
+        "source": "AS-4101",
+        "verdict": "in-part",
+        "rows": ["CO-03.3", "CO-03.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-03.17"]
+        }
+      },
+      {
+        "words": "AS-4101: a person can type before the chip of an attached file and after it. No line of CO-03 does that.",
+        "source": "AS-4101",
+        "verdict": "not-covered",
+        "rows": ["CO-03.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-03.18"]
+        }
+      },
+      {
+        "words": "AS-4202 is not in the bears of CO-03: Backspace immediately after a chip removes it, so for an attached file it takes the file out of the message (AS-4102). No line has it.",
+        "source": "AS-4202",
+        "verdict": "not-covered",
+        "rows": ["CO-03.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-03.19"]
+        }
+      },
+      {
+        "words": "AS-4202 says \"Images and files that a person attaches stay above the text (LP-286)\". AS-4102, CO-03.3, CO-03.6 and CO-03.9 say that a file that is not an image is a chip in the text. The two assumptions contradict; one of them has to change (AS-4102 names files; AS-4202 is the assumption of composer-commands-drafts).",
+        "source": "AS-4202",
+        "verdict": "wrong",
+        "rows": ["AS-4102", "CO-03.3", "CO-03.6", "CO-03.9"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The fault is only in AS-4202. AS-4102 has the lower number and decides that an attached file that is not an image is a chip in the text, with MA-621 as its reason, so it and the lines of CO-03 stay. The entry for composer-commands-drafts asks for the correction of AS-4202."
+        }
+      },
+      {
+        "words": "AQ-05.2, AQ-05.4 and AQ-05.5 cite LP-286 and show a \"tile\" for the file log.txt. CO-03.3 (AS-4102) shows a file that is not an image as a chip in the text, and only an image as a tile.",
+        "source": "LP-286",
+        "verdict": "wrong",
+        "rows": ["CO-03.3", "AQ-05.2", "AQ-05.4", "AQ-05.5"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The fault is only in the lines of AQ-05. LP-286 names the tiles, MA-621 gives a file attachment a chip with its name, and AS-4102 decides that only an image is a tile, so CO-03.3 stays. The entry for approvals-questions asks for the correction of the lines."
+        }
+      },
+      {
+        "words": "files of CO-03 lacks apps/web/src/components/composerAttachmentInsertion.ts and apps/web/src/components/chat/composerAttachmentReferences.ts (the file chip goes into the text at the cursor), and apps/web/src/components/chat/TimelineUserMessageRow.tsx (the images above the bubble, LP-232).",
+        "source": "CO-03",
+        "verdict": "wrong",
+        "rows": ["CO-03.3", "CO-03.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-03"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "composer-input-mentions",
+    "round": 1,
+    "feature": "CO-04",
+    "read": "cac9df29",
+    "listed": 10,
+    "covered": 7,
+    "items": [
+      {
+        "words": "AS-4101: the chip of a dropped folder is at the place of the cursor. CO-04.2 does not say where it is. t3code appends the folder at the end of the text (ChatComposer.tsx, insertComposerTextAtEndStable), so a builder that follows the files gets it wrong. The line needs a text with the cursor in the middle.",
+        "source": "AS-4101",
+        "verdict": "in-part",
+        "rows": ["CO-04.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-04.6"]
+        }
+      },
+      {
+        "words": "AS-4101: a person can type before the chip of a folder and after it. No line of CO-04 does that.",
+        "source": "AS-4101",
+        "verdict": "not-covered",
+        "rows": ["CO-04.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-04.7"]
+        }
+      },
+      {
+        "words": "AS-4202 is not in the bears of CO-04: Backspace immediately after a chip removes it. No line has it for the folder chip.",
+        "source": "AS-4202",
+        "verdict": "not-covered",
+        "rows": ["CO-04.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-04.8"]
+        }
+      },
+      {
+        "words": "files of CO-04 lacks apps/web/src/components/ComposerPromptEditorTiptap.tsx, which holds the chip node (composer-mention) that shows the dropped folder.",
+        "source": "CO-04",
+        "verdict": "wrong",
+        "rows": ["CO-04.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-04"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "composer-input-mentions",
+    "round": 1,
+    "feature": "CO-05",
+    "read": "dd90df1b",
+    "listed": 19,
+    "covered": 19,
+    "items": [
+      {
+        "words": "files of CO-05 lacks apps/web/src/components/ComposerPromptEditorTiptap.tsx, which holds the file chip of the composer (node composer-mention and its view).",
+        "source": "CO-05",
+        "verdict": "wrong",
+        "rows": ["CO-05.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-05"]
+        }
+      }
+    ]
+  }
+]

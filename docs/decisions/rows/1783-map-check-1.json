@@ -1,0 +1,51 @@
+[
+  {
+    "id": "MA-120",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When an edit of the patch of `@cursor/sdk` (BG-01) does not apply to the installed version, the case that guards the patch (HT-13-16) fails with a message that names the patch and the edit (`spawn`, `adopt` or `dispose`). It must not fail only by a time limit.",
+    "reason": "In the prototype the patch made such an error, but the case showed only a time limit after 90 seconds (ran, FK-17). A person who updates the SDK then does not see the cause.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922471538",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-121",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "After a live run on Cursor, the command that records removes the folder that the Cursor SDK made for the work folder of that run: `~/.cursor/projects/<name that the SDK makes from the path of the work folder>/`. It removes no other folder in `~/.cursor/projects/`, because the others belong to the person.",
+    "reason": "Each live run left such a folder: 19 were on the machine of the maintainer (ran, FK-24).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922471538",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-122",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Codex adapter puts only a background command into the list of background work. A command that runs in the foreground of a turn is not an item. The adapter must tell the two apart before HT-5-01 can prove the list on Codex. HI-60 gives the difference: an item is a command that still runs at the end of the turn.",
+    "reason": "The driver of the prototype made an item at each `item/started` of a command (read in source, FK-25), so a foreground command also showed as background work.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922471538",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-131",
+    "ticket": 1783,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Open for the Cursor build ticket: how a Scenario instance tells the Cursor program of the app to load the replay module of `harness-testing` in place of `@cursor/sdk`. MV-05 makes the module a launch input of the program, and it does not say how the input goes from the Scenario through the desktop app and the daemon to the program. Claude Code and Codex do not need this, because the Scenario puts their fake into `PATH`. MV-05 applies: no source file of the adapter imports a file of `harness-testing`. Not verified: nothing ran.",
+    "reason": "The resolution of #1783 gives this decision to the Cursor build ticket.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "proof": "scenario"
+  }
+]

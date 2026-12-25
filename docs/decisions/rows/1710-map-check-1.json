@@ -1,0 +1,41 @@
+[
+  {
+    "id": "MA-1112",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "These go: the fields `linkPaths` and `setup` of the Workspace record (`packages/contracts/src/workspace.ts`), the columns `worktree_link_paths` and `worktree_setup` of the table `workspaces`, the code in `packages/engine/src/worktree.ts` that makes a link and that runs a setup command (`linkPath`, `runSetup`), and the two fields in the Workspace form of the desktop app. A Project action that starts when a worktree folder is made replaces the two.",
+    "reason": "PF-07 and PF-10. The maintainer decided that the linked paths go.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MA-1113",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork publishes no JSON Schema at a public URL now. The published address waits for a release. So Cogwork puts no `$schema` key into the Project file and names no address in its texts, and an editor gives no completion and no check of a value in `.cogwork/settings.jsonc`. A person can add a `$schema` key: it is permitted and ignored (PF-03).",
+    "reason": "The Project file is in Git, so its `$schema` key cannot be a path on one machine. The map holds the published address in \"Not yet specified\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768",
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432"
+    ],
+    "proof": {
+      "none": "deferred, not in the first build"
+    }
+  },
+  {
+    "id": "MA-1136",
+    "ticket": 1710,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Four keys of the Project file have no line in the accepted table of Setting definitions, so no decision fixes their names. The working names of ADR 0069: `worktree.sparsePatternsFile`, `project.iconPath`, `worktree.layout.create` and `worktree.layout.remove`. The accepted table uses the family `worktrees.` (`worktrees.submodules`), and `threads.workspace` in place of `worktree.defaultMode`. The build gives the four keys names in the table, with the family `worktrees.` for the worktree keys, and with the Project file as their only file.",
+    "reason": "PF-05: \"The key names are for the table of Setting definitions.\" The family is a proposal, for one name in one table.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-definitions.md"
+    ],
+    "proof": "structure-check"
+  }
+]

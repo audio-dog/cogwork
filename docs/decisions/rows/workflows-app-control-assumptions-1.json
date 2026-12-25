@@ -1,0 +1,145 @@
+[
+  {
+    "id": "AS-7301",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-70 and TO-11 leave the exact input of the Tool `runs` to the spec. The input has one field `action` with the value `start`, `list`, `read` or `stop`. `start` has `workflow`, the name of the Workflow, and `item`, the URL or the number of the Work item, when the Triggers need one. `list` has `workflow` and `item`, and the two are optional. `read` and `stop` have `run`, the id of the Run. The result of `start` has the id of the Run and of its thread. When the Run cannot start at once, the result has the state \"Waits in the queue\" with its reason (AS-7010), and no Run id. For a Workflow that sends a message, the result has only the thread. The result of `list` has, for each Run, its id, its Workflow, its Work item, and its state or its end. The result of `read` has the facts of WM-70, and the cause of the end (AS-7011). The other choice: one Tool for each action.",
+    "reason": "AS-2911 gives the Tool `workflows` the same form. The states are those of WM-55, and a reason is a value from a closed set (NW-22).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7302",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "TO-11 says that a change with the Tool `workflows` needs Full access outside plan mode, and it does not say this for the Tool `runs`. AM-03 says that no Cogwork Tool gives an agent more than the Permission mode of its thread. `runs` lists, reads and stops a Run in each Permission mode, also in plan mode. `start` fails when the Workflow has a Permission mode that is broader than the mode of the thread of the agent, and when the agent is in plan mode and the Workflow is not. For a Workflow that sends a message, the mode of the thread that gets the message counts. The other choice: `start` and `stop` need Full access outside plan mode, as in t3code.",
+    "reason": "AM-03 is the rule for each Tool that starts a thread or sends it a message, and a stop gives no agent more rights. TO-11 names the condition of Full access only for the Tools that need it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7303",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-46 gives a Park the action \"Try again\", and FS-R2 says that the agent can do what the person can do. The four actions of the Tool `runs` in WM-70 do not have it. The action `start` of `runs` also takes `run`, the id of a Run that ended, in place of `workflow` and `item`. Then it does what \"Try again\" does: a new Run starts in the thread of that Run (WM-07). AS-7302 applies. The other choice: only a person can try again, and the agent starts a Run in a new thread.",
+    "reason": "FS-R2 is a rule for each feature that is In. CM-03 lets work start again after a Stop only with a person, and the person who asks the agent is that person.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7304",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "PM-35 gives one Tool `projects` and not its exact input. The input has one field `action` with the value `list`, `read`, `add`, `clone`, `change` or `remove`. `add` has `folder`, the path of the folder. `clone` has `repository`, the address, and `folder`, the path of the new folder. `read`, `change` and `remove` have `project`, the id or the name of the Project. `change` has one or more of these fields: `name`, `icon`, `pinned`, `archived`, `externalFolders`, `linearTeams` (the teams in their order, AS-5105), `priorityFieldId` (the priority field of a Project with the tracker GitHub, AS-3818), `assigneeAllowlist` (the people of the Assignee allowlist, AS-3818), and `folder`, the new folder of a Project whose folder is missing (PM-09). The result of `read` has the same fields, and the Issue tracker and the team for new issues of AS-5105. A setting of a Project changes with the Tool `settings`. PM-12 asks the person for a confirmation before a remove, and a Tool call has none. So a `remove` of a Project that has threads fails, with the number of its threads, until the call has `force: true`. The other choice: the call removes the Project and its threads with no second step.",
+    "reason": "SET-07 makes the name and the icon fields of the Project record, and each other value a setting. t3code has the field `force` for a project that has threads (`toolkits/project/tools.ts`). FS-R2: the agent can change the priority field and the Assignee allowlist, because the person can.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7306",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "FS-A5 and MA-1307 give a command of the palette and a command of the CLI, and both start a chat thread. In t3code the command of the CLI starts no thread: it runs a Harness in the terminal, so that it works when the app cannot start. The palette opens the new-thread screen with the message in the composer, and the person writes what went wrong and sends it, as in t3code. `cogwork triage` starts the thread in the daemon with no Project and with the defaults of a new thread, sends the message at once, and prints the title of the thread. When the daemon does not run, the command fails as each other command of the CLI. The new-thread screen and the toast of a failure do not name the command of the CLI, as t3code does. The other choice: `cogwork triage` runs a Harness in the terminal, as in t3code.",
+    "reason": "MA-1307 says that the two commands start a chat thread as each other new thread. A command that needs the same daemon does not help a person whose window cannot start a thread.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7307",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "MA-1307 says that the person files the report, and that the agent does not file it. The playbook of t3code lets the agent post the issue after the person says yes. The playbook of Cogwork tells the agent to give the full text of the report and a link to the form of a new issue in `audio-dog/cogwork` with the text in its fields. It has the sentences \"Give the person the full text of the report.\", \"Give the person a link to the form of a new issue, with the text of the report in its fields.\" and \"The person files the report. Do not file it yourself.\", and the address `https://github.com/audio-dog/cogwork/issues/new`. The person opens the link and files the report. The tooltip of the new-thread screen loses the words \"or posts anything\". The other choice: the agent posts the issue with `gh` after the person says yes in the thread.",
+    "reason": "MA-1307 and FS-A5 are later than t3code (CD-06). The link is the way of the playbook of t3code when `gh` is not signed in.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7308",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "SP-GE-29 says \"while agents are working\", and SP-GE-39 says \"while a Run works\". A Run is only the work of a Workflow. The daemon keeps the computer awake while the activity of one thread or more is *working*: a chat thread, the thread of a Run, and a thread whose turn ended while a Subagent or marked background work continues. A thread that waits for the person does not keep the computer awake. The other choice: only a Run of a Workflow keeps the computer awake.",
+    "reason": "The description of the row says \"agents\", and t3code counts each thread. HI-11 has one value for the activity, and each caller reads it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7309",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The feature AU-16 is \"Daemon with no window\", and t3code meets it with a service that `t3 service install` makes. RM-26 is not in the plan, and one app holds the lock on the Data folder. Cogwork meets the feature with three things. A close of the window hides it, and the app and the daemon continue. \"Start Cogwork at login\" starts the app at the login of the person with no window: the tray icon shows, and a click on it or on the icon of the app shows the window. `cogwork daemon` runs the daemon with no app. There is no command `cogwork service`. The other choice: `cogwork service install` makes a service of the system that runs the daemon.",
+    "reason": "NW-09 gives the setting \"Start Cogwork at login\" and describes the tray (RD-1018). `cogwork daemon` is on `main` (read in source, `apps/cli/src/daemon-commands.ts`).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-7311",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "SP-GE-39 asks what \"Keep awake while agents work\" does on a system that cannot keep the computer awake: hide the row, or disable it with a reason. The row shows and works as on each other system. The daemon writes a warning into its log and tries again later, and the person sees no error. The other choice: the row is disabled with the reason.",
+    "reason": "t3code does this (CD-07, `KeepAwake.ts`). The daemon finds the cause only when it tries, for example when `systemd-inhibit` is not there.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-7312",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "TO-50 and TO-41 name what the Tool `result` takes, and no row gives its exact input or the place where a person sees the problems. The input has `value` or `failure`, and never the two. `value` is JSON. With no `result` schema in the Workflow, `value` is a text or an object of any form. `failure` has `reason`, a text, and `retryAt`, an optional time. `problems` is an optional list of texts: the problems with the environment. The Run record keeps the three. The person sees them in the row of the Tool call in the timeline, and the Tool `runs` gives them to an agent. The other choice: the Run banner also shows the problems.",
+    "reason": "WM-52 keeps the result in the Run record. WR-61 and LP-277 list the content of the Run banner, and the problems are not in it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7313",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The feature AU-17 is structured output with `--output-schema` of the CLI in t3code. TO-A1 says that a thread that a person started never gets the Tool `result`. `cogwork thread start` and `cogwork thread send` have no `--output-schema`, and a thread that the CLI starts gets no Tool `result`. AU-17 is the Tool `result` in a Run and in a child thread. The other choice: a thread that the CLI starts with `--output-schema` gets the Tool `result`, and the command prints the value.",
+    "reason": "TO-A1 and SL-27 are later than the feature row, and they decide what AU-17 is in Cogwork.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-7314",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "AM-08 gives each child thread the Tool `result`, and TO-A3 speaks of \"a child that owes a result\". No row says which child owes one. `thread-start` has one more optional field than AS-5301 gives: `result`, a JSON Schema. A child that starts with it owes a result: the Tool checks the value (TO-50), and the 2 reminders of TO-A3 apply. A child that starts with no schema owes none: it can call `result`, and with no call its last reply goes to the parent. The other choice: each child owes a result.",
+    "reason": "t3code has the same split: a delegated task returns its last reply, and a task with `outputSchema` owes a value (`toolkits/project/tools.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7315",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "MA-1306 says that the Workflows spec writes the Setting definition of SET-22. The key is `runs.keepConversationDays`. The value is a whole number from 1 to 3650, or `\"never\"`. The default is 30. Only the machine holds it. The title is \"Keep conversations of Runs\". The description is \"Remove the conversation of a Run this many days after it ends. The result and the usage stay. A thread that you wrote in or pinned is kept.\" The control is the number control of SP-FR-102 to SP-FR-105, and AS-3211 gives the rule for an empty field. While the switch is off, the value is `\"never\"`, and \"Never\" shows in place of the field, the unit and the word \"Off\". A turn on writes 30. The row is on the page \"Workflows\" of MA-Q18. The other choice: a select with fixed numbers of days and \"Never\".",
+    "reason": "SET-22 gives the default, the Scope and the value \"never\". MA-1116 ran a definition with a number or \"never\". \"Off\" at this row can mean that Cogwork keeps nothing.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

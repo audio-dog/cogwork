@@ -1,0 +1,51 @@
+[
+  {
+    "ticket": 1512,
+    "read": "04f9dcd9",
+    "statements": 13,
+    "items": [
+      {
+        "words": "Every `@tanstack/ai*` package and `effect` are on the newest version that the pnpm release-age gate",
+        "rows": [],
+        "none": "built: `pnpm-workspace.yaml` on `main`: `@tanstack/ai` 1.12.0, `@tanstack/ai-harness` 0.8.0, `@tanstack/ai-persistence` 1.2.0, and the `effect` catalog 4.2.1. The packages that the rework removes are in DL-02 and RD-1927 to RD-1929."
+      },
+      {
+        "words": "The lint lockstep ... Oxlint and `@oxlint/plugins` moved to 1.96.0, and `oxlint-tsgolint` to 7.0.200",
+        "rows": [],
+        "none": "agents-doc: `docs/agents/dependency-updates.md` on `main`, section 3 \"Move the lint packages in lockstep\": `oxlint`, `oxlint-tsgolint` and `@effect/tsgo` move together, to the versions of the tsgo support table. The root `AGENTS.md` points to the file."
+      },
+      {
+        "words": "`DirectoryNotEmpty` is not retryable in the worktree retry table, because it is a fixed state of the",
+        "rows": [],
+        "none": "built: `apps/cli/src/platform-worktree-fs.ts` on `main`: `retryableByReason` has `DirectoryNotEmpty: false`, and `satisfies Record<PlatformError[\"reason\"][\"_tag\"], boolean>` makes each new reason a type error. RD-130 moves the file to `packages/engine/src/git`."
+      },
+      {
+        "words": "`chat()` emits its own `RUN_STARTED`. `withSandbox` emits `sandbox.starting`, ... before the adapter",
+        "rows": ["MA-701"]
+      },
+      {
+        "words": "On both versions, the redelivered event is admitted again and decided again, and `decided` is publis",
+        "rows": ["MA-702"]
+      },
+      {
+        "words": "`ChatMiddlewareContext.emitActivity`, the deprecated `approval-requested` event, and the new `onFini",
+        "rows": [],
+        "none": "no-statement: The build does nothing for it. The three names occur in no source file on `main`."
+      },
+      {
+        "words": "In 1.10, the Claude Code and ACP adapters deny an action that waits for an approval, and emit `sandb",
+        "rows": [],
+        "none": "deleted: DL-02, RD-1928 (`@tanstack/ai-claude-code`), RD-1927 (`@tanstack/ai-acp`), RD-1904 and RD-1915 (the two `harness.ts` files)."
+      },
+      {
+        "words": "In 1.6, a string tool result stays a string. In 1.12, `text` excludes subagent text.",
+        "rows": ["MA-703", "MA-704"]
+      },
+      {
+        "words": "The `sandbox.*` lifecycle events now go into the Run ledger, also for subagents. The Run card shows",
+        "rows": [],
+        "none": "deleted: RD-1843 and DL-02 (`@tanstack/ai-sandbox` goes). The Run ledger and the Run card preview go with SS-58."
+      }
+    ]
+  }
+]

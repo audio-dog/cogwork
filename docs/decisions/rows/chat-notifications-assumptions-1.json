@@ -1,0 +1,125 @@
+[
+  {
+    "id": "AS-5201",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SL-37 and WM-51 give a notification when a Run needs the person, and no row gives its words or its times in full. The title is \"Approval needed\", \"Input needed\" or \"Thread failed\", as for a chat thread. It is \"Plan ready\" for a plan that waits, and \"Run not done\" for a Run that ended as not done. A secret request gives \"Input needed\", and the question about the push hooks gives \"Approval needed\" (AM-10). The text is the title of the thread, and a click opens the thread. A turn that fails gives no notification while its Run continues (CM-04). After the Run ended, a turn that a person starts in its thread gives the notifications of a chat thread (CM-02). The toast has the same events and the same words. The other choice: one title \"Cogwork needs you\" for each Run, as `main` has it.",
+    "reason": "WM-51 names the time: the item goes to \"Needs you\". The words are those of t3code (CD-08), and t3code has no word for a plan or for a Run that is not done. \"Plan ready\" and \"Not done\" are the long words of WR-Q2. The banner of a Run that waits for a secret shows \"Needs input\" (WR-53), and the question about the push hooks shows \"Waiting for approval\" (LP-255).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5202",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WM-51 gives a notification when a Work item goes to \"Needs you\", and an item can go there with no thread: at the limit of WM-45, or when the create command of the Project is off (PF-15). No row gives the words. The title is \"Cogwork needs you\", and the text is \"{Workflow} · {item}: {reason}\", with the reason that \"Needs you\" shows. A click opens the window with the filter \"Needs you\" on. The toast has the same words and the button \"Open\", which does the same. The other choice: an item with no thread gives no notification.",
+    "reason": "WM-51 names no exception. The title is the text of `main` for a Run that waits (`features/desktop-notifications.tsx`), and RD-1004 gives the target of the click.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5203",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-A6 says that `tell-person` in a Run sends a notification, and no row gives its words, or says what the Tool does in a chat thread. The title of the notification is the title of the thread, and its text is the message of the agent. A click opens the thread. In a chat thread the Tool gives no notification and no toast: the message shows in the timeline (TL-10). The other choice: the Tool also notifies in a chat thread.",
+    "reason": "TO-A6 and WM-51 name the Run only. In t3code the message of `send_to_user` shows in the thread and gives no notification. No person is at a Run, so its message needs a way to them.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5204",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-GE-15 and SP-GE-16 name only threads, and WM-51, HA-14 and HA-15 give notifications for Runs, Work items and Harness accounts. No row says which setting controls them. The two settings of the page \"General\" control all of them in one way. With the window out of focus, \"Thread notifications\" decides, and its default \"Off\" gives no notification. With the window in focus, \"In-app notifications\" decides, and the toast has the same words. The two settings do not depend on each other. The other choice: the notifications of Runs, Work items and accounts always show.",
+    "reason": "The two rows are the only settings for a notification, and they are newer than WM-51 and SP-12. \"Needs you\" shows each of these things also with no notification.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5205",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WM-46 puts a Run that a person stopped into \"Needs you\", and WM-51 gives a notification for each item that goes there. A Run that a person stopped gives no notification and no toast. A Stop in a chat thread gives none also. The other choice: the Stop of a Run gives the notification of a Run that needs the person.",
+    "reason": "The person did the act, so they know it. t3code is quiet for a turn that a person stopped (`latestRunStopRequested` in `ThreadNotificationCoordinator.tsx`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5206",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "t3code gives no notification and no toast for a thread of a Project that the Projects menu of the sidebar hides, and WR-Q1 says that this scope does not hide a thing that waits from \"Needs you\". Cogwork gives the notifications and the toasts of each Project, and the scope of the Projects menu changes none of them. The other choice: a thread outside the scope is quiet, as in t3code.",
+    "reason": "The reason of WR-Q1: the scope is stored, so a scope that a person set earlier must not hide a thing that waits. With the rule of t3code, \"Needs you\" counts an approval request that gave no notification.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5207",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "No Scenario can change the permission of the system for notifications (SP-GE-36, SP-GE-37, SP-GE-59). When a person chooses \"Notifications only\" or \"Notifications with sound\", the app asks the system for the permission, and the select is disabled while it asks. With the permission, Cogwork writes the value. With no permission, the value does not change, and the text of the row is \"Allow notifications in your system settings, then choose this option again. Sound only is still available.\" On a system with no notification service, the text is \"Notifications are unavailable on this system. Sound only is still available.\" The next choice brings back the usual text. The text about HTTPS does not exist in Cogwork. When a person later takes the permission away, the row keeps its value and its usual text, and no system notification shows. The sound and the toast continue. The other choice: the row shows a warning when the permission is gone.",
+    "reason": "SP-GE-37 asks which texts of t3code can occur in a desktop app. t3code checks the permission only when the person selects the option (SP-GE-59).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-GE-36", "SP-GE-37", "SP-GE-59"]
+  },
+  {
+    "id": "AS-5208",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "No Scenario can hear a sound (SP-GE-56). Cogwork has the two sounds of t3code: `notification-completion.mp3` when a thread finishes, and `notification-input.mp3` for each other notification: an approval, a question, a secret request, a failure, a usage limit, a plan, a message of `tell-person`, a Work item, and an account. The sound plays with \"Sound only\" and with \"Notifications with sound\". It plays also while the window has the focus and for the open thread. It does not play with \"Off\" or with \"Notifications only\". A second sound of the same kind does not start while the first one plays. The system notification has no sound of its own. The other choice: the sound of the system.",
+    "reason": "SP-GE-56 asks for the file and the times. The rule is that of t3code (`threadNotifications.ts`, CD-07), with the events that only Cogwork has in the second kind.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-GE-56"]
+  },
+  {
+    "id": "AS-5209",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-GE-60 asks what the notifications do while the window is closed and the daemon works, because the text of the row says \"while Cogwork is open\". Cogwork is open while the app runs, also with no window. The system notifications, the sound and the number on the icon then work as with a window that does not have the focus. A click on a notification shows the window with its thread. After a quit there is no notification, and the next start gives no notification and no toast for a thing that occurred before it. The other choice: a closed window gives no notifications.",
+    "reason": "RM-10a: a thread continues when the person closes the window, so the person needs the notification then most. The app keeps its tray icon after a close (RD-1018). t3code gives no notification for a state that it sees for the first time after a start.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5210",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "t3code counts the threads that have a notification, and Cogwork also has notifications for a Work item and for an account (AS-5202, AS-5212). The number on the icon is the count of the threads, the Work items and the accounts that have a system notification that the person did not read. A second notification of the same thread, item or account does not add to the number. The number goes when the window gets the focus. Only a system notification counts: \"Off\", \"Sound only\" and a toast give no number. The other choice: the number is the count of \"Needs you\".",
+    "reason": "The description of NO-02: the count of the notifications that the person did not read. The rule of the count and of its end is that of t3code (`ThreadNotificationCoordinator.tsx`, `notificationBadge.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5212",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-15 and AS-3518 give one text for each notification of an account, and a system notification and a toast also have a title. No row gives the title. The title is \"Cogwork needs you\", and the text is the full text of HA-15 or AS-3518. The toast has the same title and the same text, and one button. The button is \"Sign in\" for an account that is signed out, \"Set up\" for an account that is not installed, and \"Sign in again\" for a sign-in that expires. Each button opens the page \"Harnesses\" of Settings with the account selected. The other choice: the first sentence is the title, and the second sentence is the text.",
+    "reason": "The title is that of the other notification with no thread (AS-5202). The text of a sign-in that expires has one sentence, so it does not divide into a title and a text. The words of the buttons are those of HA-15, AS-3518 and HA-14, and SP-HA-246 gives the target.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

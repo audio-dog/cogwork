@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "settings-appearance",
+    "spec": "chat",
+    "about": "themes, fonts, and the display, chat and interface options",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3301,
+      "to": 3399
+    },
+    "reads": [],
+    "notHere": [
+      {
+        "row": "SP-CH-2",
+        "reason": "Not ST-12: the row is about the switch \"Rich text composer\". CO-01 has it."
+      },
+      {
+        "row": "SS-A6",
+        "reason": "Not ST-28: the row is about the time between two steps of the text of a reply. TC-01 has it."
+      },
+      {
+        "row": "SP-FR-226",
+        "reason": "Not ST-26: the row is about a number field, and the rows of ST-26 have a slider with a value box that takes no text. ST-01 has it."
+      },
+      {
+        "row": "AS-3211",
+        "reason": "Not ST-26: the row is about a number field, and ST-26 has none. ST-01 has it."
+      },
+      {
+        "row": "AS-3224",
+        "reason": "Not ST-26: the row is about a field with a draft, and ST-26 has none. ST-01 and ST-31 have it."
+      },
+      {
+        "row": "SP-GE-27",
+        "reason": "Not ST-26: the row is about the select \"Time format\" of the page General. TL-12 has it."
+      },
+      {
+        "row": "SP-AP-32",
+        "reason": "Not ST-26: the row is about the select \"Chat width\". TL-12 has it."
+      },
+      {
+        "row": "SP-AP-152",
+        "reason": "Not ST-26: the row is about the switch \"Word wrap\". TL-12 has it."
+      },
+      {
+        "row": "SP-FR-257",
+        "reason": "The row is about the menu of the Project picker of Settings. PJ-10 and PJ-06 have it."
+      },
+      {
+        "row": "SP-PR-248",
+        "reason": "The row is about an archived Project in the Project picker of Settings. PJ-10 and PJ-06 have it."
+      },
+      {
+        "row": "SP-PR-278",
+        "reason": "The row is about the last good values of a Project file that does not parse. PJ-09, PJ-07, PJ-05 and GI-10 have it."
+      },
+      {
+        "row": "SP-MP-47",
+        "reason": "The row is about the effort menu of Settings. MO-07 has it."
+      }
+    ],
+    "toOthers": []
+  }
+]

@@ -24,7 +24,7 @@
     "ticket": 1525,
     "kind": "decision",
     "system": "afk",
-    "words": "**A person and a thread with an active Run (row 36).** A message goes to the agent by the shared rules (a steer or a queued message), and the Run continues. A Stop stops all work of the thread (HI-02), the Run ends as cancelled, and Cogwork does not start that work again without a person. After a Stop, new input starts no Run until the person uses \"Try again\" or \"Dismiss\". The Run record stores the dismiss.",
+    "words": "**A person and a thread with an active Run (row 36).** A message goes to the agent by the shared rules (a steer or a queued message), and the Run continues. A Stop stops all work of the thread (HI-02), the Run ends as cancelled, and Cogwork does not start that work again without a person. After a Stop, new input starts no Run until the person uses \"Try again\", or settles or archives the thread of the Run. Settle, or Archive, of that thread is the dismiss: there is no separate \"Dismiss\" control (WM-46). The Run record stores the dismiss.",
     "reason": "A message that ends the Run makes a small correction cancel the automation. For the Stop: t3code does not try a stopped step again \"behind a person's back\" [S]; `main` has the park reason `cancelled` [D].",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
@@ -67,7 +67,7 @@
     "ticket": 1525,
     "kind": "decision",
     "system": "afk",
-    "words": "**Direction only, not a decision (row 35):** the sidebar holds the threads in which a person took part. A person opens the thread of a Run from the Run. The layout prototype decides. With no filter on, the list in the left sidebar has the thread of each Run that has a thread.",
+    "words": "A person opens the thread of a Run from the Run: the row of a Run in the left sidebar is its thread. With no filter on, the list in the left sidebar has the thread of each Run that has a thread (WR-D8). The filters Chats, Runs and \"Needs you\" find them. A person does not have to take part in the thread of a Run before the sidebar shows it.",
     "reason": "The maintainer: \"leave this for the UI prototyping\". Change (2026-12-18): WR-D2: a list that holds the Runs cannot hide a Run until a person takes part.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
@@ -75,9 +75,7 @@
       "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102",
       "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7851161689"
     ],
-    "proof": {
-      "none": "direction only"
-    }
+    "proof": "scenario"
   },
   {
     "id": "CM-07",
@@ -166,7 +164,7 @@
     "ticket": 1525,
     "kind": "decision",
     "system": "afk",
-    "words": "**The end of a Run is one of four values.** Done: the agent gave a value, and each thread is idle. Not done: the agent gave a failed result. Failed, with a cause: the continuations are used, no result after 2 reminders (TO-08), the time limit, or no worktree. Cancelled: a person stopped it. `declined`, `exhausted`, `stuck`, the Attempt record, and **Interrupted / crashed** go.",
+    "words": "**The end of a Run is one of four values.** Done: the agent gave a value, and each thread is idle. Not done: the agent gave a failed result. Failed, with a cause: the continuations are used, no result after 2 reminders (TO-08), the time limit, no worktree, or a usage limit (HA-28). Cancelled: a person stopped it. `declined`, `exhausted`, `stuck`, the Attempt record, and **Interrupted / crashed** go.",
     "reason": "HI-04, HI-05. The other ends of `main` (declined, exhausted, stuck) are for the Workflow model. Change (2026-12-15): CM-15 left the other ends to the Workflow model.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",

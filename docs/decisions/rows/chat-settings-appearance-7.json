@@ -1,0 +1,397 @@
+[
+  {
+    "id": "ST-07.127",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Update “Nord”?\" is open. A person clicks \"Update theme\", and Open VSX does not answer yet. The button of the result has the name \"Updating Nord\" and shows \"Updating...\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L481"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-224", "SP-AP-225"]
+  },
+  {
+    "id": "ST-07.128",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Install Nord\", and Open VSX does not answer yet. The person closes the dialog, and then Open VSX answers. The grid has no card \"Nord\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L167"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-225"]
+  },
+  {
+    "id": "ST-07.129",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Open VSX answers a search with the HTTP status 503. A person types \"nord\" into the field \"Search Open VSX themes\". The dialog shows the alert \"Open VSX search is unavailable right now.\", and the area \"Theme file\" stays in use.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/openVsxThemes.ts#L259"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-225"]
+  },
+  {
+    "id": "ST-07.130",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the theme editor is closed. A person presses `Mod+Alt+Shift+T`. The theme editor opens with the title \"Create theme\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/themeEditorStore.ts#L35"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["KB-73"]
+  },
+  {
+    "id": "ST-07.131",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme editor is open. A person presses `Mod+Alt+Shift+T`. The theme editor closes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/themeEditorStore.ts#L41"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["KB-73"]
+  },
+  {
+    "id": "ST-07.132",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in the terminal of a thread. A person presses `Mod+Alt+Shift+T`. The theme editor opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["KB-73"]
+  },
+  {
+    "id": "ST-08.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Full access calls the Tool `settings` to find \"theme\". The result has the settings for the theme, each with its value and its source.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["SET-13", "TO-11", "AS-3250"]
+  },
+  {
+    "id": "ST-08.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance is open, and the agent of a thread in Full access calls the Tool `settings` to select the theme \"Ocean\". The app shows the colors of \"Ocean\" at once, the two circles of the card \"Ocean\" are selected, and the button \"Reset Themes to default\" shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L24"
+    ],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["TO-11", "SET-21", "AM-02", "SP-FR-263", "SP-FR-110", "AS-3301"]
+  },
+  {
+    "id": "ST-08.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance is open, and the app shows light colors. The agent of a thread in Full access calls the Tool `settings` to set the color scheme to dark. The app shows dark colors at once, and the button \"Reset Color scheme to default\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["TO-11", "SET-21", "SP-FR-263", "SP-FR-110", "AS-3301"]
+  },
+  {
+    "id": "ST-08.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme is \"Ocean\". The agent of a thread in Full access calls the Tool `settings` to reset the theme. The app shows the colors of \"Cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["SET-13", "SET-21"]
+  },
+  {
+    "id": "ST-08.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Supervised calls the Tool `settings` to select the theme \"Ocean\". The Tool call gives a failure, and the colors of the app do not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["AM-02", "TO-40"]
+  },
+  {
+    "id": "ST-08.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Full access is in plan mode, and it calls the Tool `settings` to select the theme \"Ocean\". The Tool call gives a failure, and the colors of the app do not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["AM-02", "TO-40"]
+  },
+  {
+    "id": "ST-08.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Supervised calls the Tool `settings` to write a custom theme. The Tool call gives a failure, and the page Appearance has no new card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["AM-02", "MA-Q11", "TO-40"]
+  },
+  {
+    "id": "ST-08.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Supervised calls the Tool `settings` to find \"theme\". The result has the theme that is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["SET-21"]
+  },
+  {
+    "id": "ST-08.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Full access calls the Tool `settings` to select the theme \"Ocean\" for one Project. The Tool call gives a failure, and the colors of the app do not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["SP-Q106", "TO-40", "AS-3250"]
+  },
+  {
+    "id": "ST-08.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Full access calls the Tool `settings` to read the custom theme \"Nightfall\". The result has the content of the theme and the guide to the color roles.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/toolkits/theme/tools.ts#L29"
+    ],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["MA-Q11"]
+  },
+  {
+    "id": "ST-08.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Full access calls the Tool `settings` to write a theme with the id `nightfall` and the name \"Nightfall\". The app shows the colors of \"Nightfall\", and the page Appearance has the card \"Nightfall\" after the six cards.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L24"
+    ],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["MA-Q11", "AS-3303"]
+  },
+  {
+    "id": "ST-08.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent wrote the theme with the id `nightfall`. The Data folder has the file `themes/nightfall.json` with the name and the colors of the theme.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["MA-Q11", "SP-AP-214", "AS-3303"]
+  },
+  {
+    "id": "ST-08.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme `nightfall` exists, and \"Ocean\" is active. The agent of a thread in Full access calls the Tool `settings` to write the id `nightfall` with a different background color. The app shows the new color of \"Nightfall\", and the page Appearance has one card \"Nightfall\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["MA-Q11"]
+  },
+  {
+    "id": "ST-08.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Full access calls the Tool `settings` to write a theme whose background color `canvas` is `\"not-a-color\"`. The Tool call gives a failure, and the colors of the app do not change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/server.ts#L1001"
+    ],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["MA-Q11", "TO-40"]
+  },
+  {
+    "id": "ST-08.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent wrote the theme \"Nightfall\". Its card on the page Appearance has the buttons \"Duplicate Nightfall\", \"Edit Nightfall\", \"Export Nightfall\" and \"Remove Nightfall\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["AS-3303", "SP-AP-226", "SP-AP-22", "SP-AP-164"]
+  },
+  {
+    "id": "ST-08.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance is open. A person puts the theme file `dusk.json` with the name \"Dusk\" into the folder `themes` of the Data folder. The card \"Dusk\" shows with no restart.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["AS-3303", "SET-15"]
+  },
+  {
+    "id": "ST-08.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme \"Dusk\" is active. A person changes the background color in the file `themes/dusk.json` by hand. The app shows the new color with no restart.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["AS-3303", "SET-15"]
+  },
+  {
+    "id": "ST-08.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `themes` of the Data folder has a file that is not valid JSON and the file of the theme \"Dusk\". A person opens the page Appearance. It has the card \"Dusk\", and no card for the other file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["AS-3303"]
+  },
+  {
+    "id": "ST-08.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `themes` of the Data folder has `dusk.json` and the image `dusk.jpg`, and the CSS of the theme uses `var(--theme-background-image)` for the chat area. A person selects \"Dusk\" and opens a thread. The image shows behind the messages.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/themeBackground.ts#L1"
+    ],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["AS-3303"]
+  },
+  {
+    "id": "ST-08.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent wrote the theme \"Nightfall\" and selected it. A person starts the app again. The app shows the colors of \"Nightfall\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["SP-AP-160", "SP-AP-236", "SET-23"]
+  },
+  {
+    "id": "ST-08.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance, and the Data folder has one custom theme. The grid has seven cards: the six cards of a new Data folder, and the card of the custom theme.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-08",
+    "cites": ["LO-2"]
+  },
+  {
+    "id": "ST-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. The section \"Typography\" has \"Interface font\", \"Prompt font\", \"Monospace font\", \"Word wrap\" and \"Advanced\", in this order.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L25"
+    ],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": [
+      "SP-AP-123",
+      "SP-AP-124",
+      "SP-AP-126",
+      "SP-AP-129",
+      "SP-AP-136",
+      "SP-AP-153",
+      "SP-AP-185",
+      "SP-D11"
+    ]
+  },
+  {
+    "id": "ST-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens \"Advanced\" of the section \"Typography\" and turns \"Separate fonts\" on. The section has \"Interface font\", \"Prompt font\", \"Code font\", \"Terminal font\", \"Word wrap\" and \"Advanced\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-124", "SP-AP-154", "SP-AP-185", "SP-D11"]
+  },
+  {
+    "id": "ST-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Separate fonts\" is on. A person turns it off. The rows \"Code font\" and \"Terminal font\" go, and the row \"Monospace font\" shows in their place.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-154", "SP-AP-124"]
+  },
+  {
+    "id": "ST-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Separate fonts\" on. The row has the description \"Set the code and terminal fonts separately instead of one monospace font.\", and the file `settings.jsonc` has `typography.separateFonts` with `true`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-154", "SP-AP-186", "SP-AP-187"]
+  },
+  {
+    "id": "ST-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. The row \"Interface font\" has the description \"Everything outside code blocks and the terminal.\", the font \"Public Sans\" and the size \"16 px\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-126", "SP-AP-127", "SP-AP-128", "AS-3310"]
+  },
+  {
+    "id": "ST-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. The row \"Prompt font\" has the description \"Only the box you write prompts in. Mono works well here.\", the font \"Public Sans\" and the size \"14 px\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-129", "SP-AP-130", "SP-AP-131", "AS-3310"]
+  }
+]

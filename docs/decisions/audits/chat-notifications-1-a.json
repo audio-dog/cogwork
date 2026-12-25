@@ -1,0 +1,233 @@
+[
+  {
+    "area": "notifications",
+    "round": 1,
+    "feature": "NO-01",
+    "read": "0bd700b4",
+    "listed": 56,
+    "covered": 47,
+    "items": [
+      {
+        "words": "AS-3518 and AS-5211 give different words for the same two account notifications, and NO-01 and NO-04 do not list AS-3518. Sign-in that ends: AS-3518 and PS-01.43 have the text \"The sign-in of {name} expires on {day} {month}.\"; AS-5211 has the title \"{account} sign-in expires on {day} {month}\" and the text \"1 Workflow uses it.\" (NO-01.50). Account not installed: AS-3518 gives the action \"Set up\"; AS-5211 gives the toast button \"Open\". Keep one assumption, correct the lines of the other, and link it.",
+        "source": "AS-5211",
+        "verdict": "wrong",
+        "rows": ["NO-01.50", "NO-01.46", "AS-5211", "AS-3518", "PS-01.43", "PS-04.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": [
+            "AS-3518",
+            "AS-5212",
+            "NO-01.44",
+            "NO-01.46",
+            "NO-01.49",
+            "NO-01.50",
+            "NO-04.28",
+            "NO-04.29",
+            "NO-04.34",
+            "NO-04.35"
+          ]
+        }
+      },
+      {
+        "words": "RM-10a.3 (cites SP-12 and SP-GE-60) closes the window, gets an approval request and expects a desktop notification, with no value of \"Thread notifications\". The default is \"Off\", so NO-01.1, NO-01.17 and AS-5204 say that no notification shows. The line needs the setting \"Notifications only\".",
+        "source": "SP-12",
+        "verdict": "wrong",
+        "rows": ["RM-10a.3", "NO-01.17", "NO-01.12"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The fault is only in RM-10a.3. SP-GE-15 gives the default \"Off\", and NO-01.1, NO-01.12 and NO-01.17 agree with it. The entry for the area of RM-10a is in join/for-other-areas/notifications.md."
+        }
+      },
+      {
+        "words": "AU-05.259 and AU-05.322 expect a notification with no value of \"Thread notifications\" or \"In-app notifications\" and with the window in use (the person reads the Run banner). Both settings are off by default, and AS-5204 gives only a toast to a focused window. NO-01.38 and NO-04.25 state the other condition for `tell-person`.",
+        "source": "TO-A6",
+        "verdict": "wrong",
+        "rows": ["AU-05.259", "AU-05.322", "NO-01.38", "NO-04.25", "AS-5204"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The fault is only in AU-05.259 and AU-05.322. SP-GE-15 and SP-GE-16 give the two settings the default off, and NO-01.38 and NO-04.25 state the condition. The entry for the area of AU-05 is in join/for-other-areas/notifications.md."
+        }
+      },
+      {
+        "words": "AM-10: a Run needs the person also for a secret request and a Git hooks request. No line or assumption of NO-01 gives the title of the notification for either (AS-5201 names only approval, input, failed, plan, not done; AS-5208 does not list them for the sound). SE-01.14 expects \"one system notification\" for a secret request with no title.",
+        "source": "AM-10",
+        "verdict": "in-part",
+        "rows": ["NO-01.30", "AS-5201", "AS-5208", "SE-01.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["NO-01.54", "NO-01.55", "AS-5201", "AS-5208"]
+        }
+      },
+      {
+        "words": "A thread that an agent started and that shows under its parent gives no notification and no toast of its own in t3code (isShownUnderParent, apps/web/src/components/ThreadNotificationCoordinator.tsx); a request of it notifies the parent. NO-01.26 covers only a question. No line covers the end of its turn, its failure or its plan (WM-06 gives the plan to the parent), so SP-GE-35 reads as \"Thread completed\" for each child.",
+        "source": "NO-01",
+        "verdict": "not-covered",
+        "rows": ["NO-01.26", "AM-13", "WM-06"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["NO-01.56", "NO-01.57", "NO-01.58", "NO-04.32"]
+        }
+      },
+      {
+        "words": "t3code gives no notification and no toast for a snoozed thread, also for a turn that ended during the snooze when the update comes after the wake (isSnoozedForNotification, ThreadNotificationCoordinator.logic.ts). No line or assumption.",
+        "source": "NO-01",
+        "verdict": "not-covered",
+        "rows": ["NO-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["NO-01.59", "NO-04.31"]
+        }
+      },
+      {
+        "words": "t3code gives no notification for an archived thread, and closes its open notification and toast and lowers the count when a thread is archived (closeHiddenPending, apps/web/src/components/ThreadNotificationCoordinator.tsx). An agent can archive with the window closed. No line or assumption.",
+        "source": "NO-01",
+        "verdict": "not-covered",
+        "rows": ["NO-01", "NO-02", "NO-04"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "t3code closes a notification or a toast at an archive only while a tag filter or a Project scope hides threads (closeHiddenPending: `live` is null in the other case). Cogwork has no tag filter, and the scope changes no notification (AS-5206). WR-47 refuses Archive while a thread works, so no turn ends in an archived thread. CD-07 decides the rest."
+        }
+      },
+      {
+        "words": "t3code closes the earlier system notification of a thread before it shows the next one (trackNotification, apps/web/src/components/ThreadNotificationCoordinator.tsx). AS-5210 says only that the number does not grow.",
+        "source": "NO-01",
+        "verdict": "not-covered",
+        "rows": ["AS-5210"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "CD-07: no row speaks of it, so Cogwork does it as t3code does, and the spec does not copy the detail. The files of NO-01 name ThreadNotificationCoordinator.tsx and ThreadNotificationCoordinator.logic.ts."
+        }
+      },
+      {
+        "words": "t3code announces one request one time: a later update, or a queued message that becomes the latest run while the request is open, gives no second notification (ThreadNotificationCoordinator.logic.ts, attend). No line.",
+        "source": "NO-01",
+        "verdict": "not-covered",
+        "rows": ["NO-01"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "CD-07: no row speaks of it, so Cogwork does it as t3code does, and the spec does not copy the detail. The files of NO-01 name ThreadNotificationCoordinator.tsx and ThreadNotificationCoordinator.logic.ts."
+        }
+      },
+      {
+        "words": "t3code closes the open system notification of a thread when the person visits the thread (closeVisitedPending). No line or assumption.",
+        "source": "NO-01",
+        "verdict": "not-covered",
+        "rows": ["NO-01"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "CD-07: no row speaks of it, so Cogwork does it as t3code does, and the spec does not copy the detail. The files of NO-01 name ThreadNotificationCoordinator.tsx and ThreadNotificationCoordinator.logic.ts."
+        }
+      },
+      {
+        "words": "t3code closes all open system notifications when the window gets the focus (clearPending). NO-02.5 and AS-5210 clear only the number.",
+        "source": "NO-01",
+        "verdict": "not-covered",
+        "rows": ["NO-02.5", "AS-5210"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "CD-07: NO-02.5 and AS-5210 state the number, which is the part of NO-02. No row speaks of the open notifications, so Cogwork closes them as t3code does. The files of NO-01 name ThreadNotificationCoordinator.tsx and ThreadNotificationCoordinator.logic.ts."
+        }
+      },
+      {
+        "words": "t3code closes the open notifications and clears the count when the value of \"Thread notifications\" changes (applyMode). No line or assumption.",
+        "source": "NO-01",
+        "verdict": "not-covered",
+        "rows": ["NO-01"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "CD-07: no row speaks of it, so Cogwork does it as t3code does, and the spec does not copy the detail. The files of NO-01 name ThreadNotificationCoordinator.tsx and ThreadNotificationCoordinator.logic.ts."
+        }
+      },
+      {
+        "words": "NO-01.28 passes also with the defect: after the restart the new window has the focus, and a focused window gives no system notification. Close the window, or give the focus to a different app, before the check that the start gives no notification (AS-5209).",
+        "source": "AS-5209",
+        "verdict": "wrong",
+        "rows": ["NO-01.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["NO-01.28", "NO-04.33", "AS-5209"]
+        }
+      },
+      {
+        "words": "NO-01.42 states that a Run that stops at a limit and waits gives no notification, and cites SL-31, HA-27 and HA-28. Their \"no notification\" is for a Run that does not start. The source of the line is AS-5201 (\"A turn that fails gives no notification while its Run continues\"), which the line does not cite.",
+        "source": "AS-5201",
+        "verdict": "wrong",
+        "rows": ["NO-01.42"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["NO-01.42"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "notifications",
+    "round": 1,
+    "feature": "NO-02",
+    "read": "c961a2bc",
+    "listed": 12,
+    "covered": 11,
+    "items": [
+      {
+        "words": "t3code lowers the count when a thread with an unread notification is archived (closeHiddenPending). AS-5210 removes the number only at focus.",
+        "source": "NO-02",
+        "verdict": "not-covered",
+        "rows": ["AS-5210"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "t3code closes a notification or a toast at an archive only while a tag filter or a Project scope hides threads (closeHiddenPending: `live` is null in the other case). Cogwork has no tag filter, and the scope changes no notification (AS-5206)."
+        }
+      }
+    ]
+  },
+  {
+    "area": "notifications",
+    "round": 1,
+    "feature": "NO-04",
+    "read": "009cfe80",
+    "listed": 31,
+    "covered": 27,
+    "items": [
+      {
+        "words": "No line gives the icon and the tone of the toast for each kind (CD-04 surface): success with a check circle for \"Thread completed\", error for \"Thread failed\", warning with a shield for \"Approval needed\", warning for \"Usage limit reached\", a question bubble in the info colour for \"Input needed\" (apps/web/src/components/ThreadNotificationCoordinator.tsx, toastManager.add).",
+        "source": "NO-04",
+        "verdict": "not-covered",
+        "rows": ["NO-04.7", "NO-04.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["NO-04.7", "NO-04.9", "NO-04.10", "NO-04.11", "NO-04.12"]
+        }
+      },
+      {
+        "words": "No toast for a snoozed thread, for an archived thread or for a thread shown under its parent (t3code). NO-04 has lines only for the background work and the Projects scope; AS-5205 and AS-5209 cover the stop and the start.",
+        "source": "NO-04",
+        "verdict": "in-part",
+        "rows": ["NO-04.20", "AS-5205", "AS-5209"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["NO-04.31", "NO-04.32"]
+        }
+      },
+      {
+        "words": "t3code closes the open toasts when \"Thread notifications\" is \"Off\" and \"In-app notifications\" is off (syncEnvironments). No line.",
+        "source": "NO-04",
+        "verdict": "not-covered",
+        "rows": ["NO-04.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["NO-04.30"]
+        }
+      },
+      {
+        "words": "t3code closes the open toast of a thread when the thread is archived (closeHiddenPending). No line.",
+        "source": "NO-04",
+        "verdict": "not-covered",
+        "rows": ["NO-04"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "t3code closes a notification or a toast at an archive only while a tag filter or a Project scope hides threads (closeHiddenPending: `live` is null in the other case). Cogwork has no tag filter, and the scope changes no notification (AS-5206)."
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,220 @@
+[
+  {
+    "slug": "composer-send",
+    "spec": "chat",
+    "about": "the composer: the controls bar, the send key, and a sent message",
+    "features": [
+      "CO-21",
+      "CO-22",
+      "CO-23",
+      "CO-23b",
+      "CO-24",
+      "CO-25",
+      "CO-27",
+      "CO-28",
+      "CO-29",
+      "CO-30",
+      "CO-31",
+      "CO-32"
+    ],
+    "rows": ["LP-121", "LP-123", "LP-124", "LP-125", "LP-127"],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4301,
+      "to": 4399
+    },
+    "reads": ["https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"],
+    "notHere": [
+      {
+        "row": "LP-D9",
+        "reason": "It gives the answer for the open thread as a whole and its three exceptions, and each feature of the open thread has its own answer: no feature of the area builds one of the exceptions."
+      },
+      {
+        "row": "LP-225",
+        "reason": "It is the minimap of the timeline, which TH-32 builds and lists (threads-panel)."
+      },
+      {
+        "row": "LP-251",
+        "reason": "It is the chip of a file path in a reply, which TL-5 builds and lists (timeline-replies)."
+      },
+      {
+        "row": "LP-288",
+        "reason": "It is the offer to compact the history before a send, which TC-12 builds and lists (turns-stop-resume)."
+      },
+      {
+        "row": "MA-928",
+        "reason": "Not CO-23: it is the place where Cogwork keeps the rewind point of Claude Code across a daemon stop, which DI-09 builds and lists (diffs-rewind-toolbar)."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "LP-D11",
+        "feature": "CO-01"
+      },
+      {
+        "row": "LP-D11",
+        "feature": "AQ-02"
+      },
+      {
+        "row": "LP-D11",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "LP-287",
+        "feature": "CO-01"
+      },
+      {
+        "row": "LP-287",
+        "feature": "AQ-02"
+      },
+      {
+        "row": "LP-287",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "LP-266",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "LP-266",
+        "feature": "TC-13"
+      },
+      {
+        "row": "LP-266",
+        "feature": "TC-14"
+      },
+      {
+        "row": "LP-266",
+        "feature": "GI-21"
+      },
+      {
+        "row": "LP-266",
+        "feature": "SH-09"
+      },
+      {
+        "row": "LP-267",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "LP-267",
+        "feature": "TC-13"
+      },
+      {
+        "row": "LP-267",
+        "feature": "TC-14"
+      },
+      {
+        "row": "LP-267",
+        "feature": "GI-21"
+      },
+      {
+        "row": "LP-280",
+        "feature": "CO-03"
+      },
+      {
+        "row": "LP-280",
+        "feature": "MO-05"
+      },
+      {
+        "row": "LP-281",
+        "feature": "TC-01"
+      },
+      {
+        "row": "LP-120",
+        "feature": "TL-12"
+      },
+      {
+        "row": "LP-126",
+        "feature": "MO-05"
+      },
+      {
+        "row": "LP-126",
+        "feature": "MO-14"
+      },
+      {
+        "row": "MA-622",
+        "feature": "TL-1"
+      },
+      {
+        "row": "MA-622",
+        "feature": "TL-9"
+      },
+      {
+        "row": "MA-622",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-622",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "MA-623",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-623",
+        "feature": "TL-11"
+      },
+      {
+        "row": "MA-434",
+        "feature": "CO-12"
+      },
+      {
+        "row": "MA-434",
+        "feature": "CO-13"
+      },
+      {
+        "row": "MA-434",
+        "feature": "TL-9"
+      },
+      {
+        "row": "SP-KB-217",
+        "feature": "TC-04"
+      },
+      {
+        "row": "KB-43",
+        "feature": "TC-04"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "CO-01"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "TC-04"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "SH-05"
+      },
+      {
+        "row": "SP-CH-15",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-CH-21",
+        "feature": "TC-04"
+      },
+      {
+        "row": "LP-289",
+        "feature": "CO-01"
+      },
+      {
+        "row": "HM-26",
+        "feature": "DI-09"
+      },
+      {
+        "row": "AS-4302",
+        "feature": "DI-09"
+      },
+      {
+        "row": "AS-4301",
+        "feature": "TC-04"
+      }
+    ]
+  }
+]

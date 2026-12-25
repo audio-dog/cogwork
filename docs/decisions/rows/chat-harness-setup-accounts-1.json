@@ -1,0 +1,394 @@
+[
+  {
+    "id": "PS-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Harnesses\" in the group \"Agents\" of the settings sidebar. The page shows the heading \"Harnesses\", the section \"Accounts\" and the section \"Advanced\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-1", "SP-HA-2", "SP-HA-4", "SP-HA-11", "SP-Q400"]
+  },
+  {
+    "id": "PS-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Harnesses, and no person added an account. The list of the section \"Accounts\" has one row each for \"Codex\", \"Claude\" and \"Cursor\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-271", "SP-HA-273", "CA-03"]
+  },
+  {
+    "id": "PS-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Harnesses. The page has no header bar and no button \"Restore machine defaults\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-2", "SP-HA-299", "SP-D8"]
+  },
+  {
+    "id": "PS-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Harnesses. The line below the heading shows \"Applying settings for\" and the Project picker with \"All projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-3"]
+  },
+  {
+    "id": "PS-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the Project \"docs-site\" in the picker of the page Harnesses. The rows \"Compact idle threads\" and \"Harness update checks\" of the section \"Advanced\" are read-only.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-3"]
+  },
+  {
+    "id": "PS-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the Project \"docs-site\" in the picker of the page Harnesses, and changes \"Display name\" of \"Claude · Work\" to \"Team\". With \"All projects\" selected, the list shows \"Claude · Team\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-3"]
+  },
+  {
+    "id": "PS-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Claude · Work\" in the search field of Settings. A result \"Claude · Work\" shows with the path \"Harnesses › Accounts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-5"]
+  },
+  {
+    "id": "PS-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"sign in\" in the search field of Settings. The result list has each account of the page Harnesses.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-5"]
+  },
+  {
+    "id": "PS-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"idle\" in the search field of Settings. A result \"Compact idle threads\" shows with the path \"Harnesses › Advanced\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-5"]
+  },
+  {
+    "id": "PS-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the result \"Claude · Work\" in the search of Settings. The page Harnesses opens, the row \"Claude · Work\" of the list has the keyboard focus, and the editor shows \"Claude · Work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-5", "SP-HA-246", "AS-3520"]
+  },
+  {
+    "id": "PS-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is on, installed and signed in with the plan \"Claude Max\". Its row in the list shows \"Authenticated · Claude Max\" with no dot.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-25", "SP-HA-30", "SP-HA-316", "SP-HA-282", "SP-Q405"]
+  },
+  {
+    "id": "PS-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is signed in with an account whose plan is not known. Its row in the list shows \"Authenticated\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-25", "SP-HA-316"]
+  },
+  {
+    "id": "PS-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" has the environment variable \"ANTHROPIC_BASE_URL\" with a different API address, and its check passes. Its row in the list shows \"Authenticated · Custom API endpoint\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-316"]
+  },
+  {
+    "id": "PS-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is installed and signed out. Its row in the list shows \"Signed out\" with a yellow dot and no detail.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-28", "SP-HA-25", "SP-HA-282", "SP-HA-328"]
+  },
+  {
+    "id": "PS-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The program of Codex is not on the PATH. The row \"Codex\" in the list shows \"Not installed · CLI not detected on PATH.\" with a red dot.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-27", "SP-HA-25", "SP-HA-282", "SP-HA-328"]
+  },
+  {
+    "id": "PS-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The program of Codex is not on the PATH, and \"Codex\" is off. The row \"Codex\" in the list shows \"Disabled\" with no dot.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-26", "SP-HA-25"]
+  },
+  {
+    "id": "PS-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Cursor\" has a saved API key and no browser sign-in. Its row in the list, and the row \"Status\" of its editor, show \"Authenticated · API key\" with no dot.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-29", "SP-HA-119", "SP-HA-68"]
+  },
+  {
+    "id": "PS-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is installed, and its check answers with an error that is no sign-in error. Its row in the list shows \"Needs attention\" with a yellow dot, and the message of the Harness as the detail.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-220", "SP-HA-25", "SP-HA-316"]
+  },
+  {
+    "id": "PS-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The browser sign-in of \"Cursor\" belongs to an account with no paid plan. Its row in the list shows a red dot and \"Unavailable · Cursor needs a paid plan to run in Cogwork. Upgrade this account or sign in with a different one.\", and not \"Signed out\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/provider-cursor/src/server/status.ts#L323",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/providerStatus.ts#L108"
+    ],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["MA-755", "AS-3507", "SP-HA-220", "SP-HA-25"]
+  },
+  {
+    "id": "PS-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is signed in with the email \"taylor@example.com\" and the plan \"ChatGPT Pro\", and a person selects it. The row \"Status\" of the editor shows \"Authenticated as taylor@example.com · ChatGPT Pro\" as plain text, with no button that shows or hides the email.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-67", "SP-HA-66", "SP-HA-278", "SP-Q405"]
+  },
+  {
+    "id": "PS-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is signed in and off, and a person selects it. The row \"Status\" of the editor shows \"Disabled\" and no email.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-68", "SP-HA-36"]
+  },
+  {
+    "id": "PS-01.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The program of Codex is not on the PATH, and a person selects \"Codex\". The row \"Status\" of the editor shows a red dot and \"Not installed · CLI not detected on PATH.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-68"]
+  },
+  {
+    "id": "PS-01.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is signed out, and a person selects it. The row \"Status\" of the editor shows a yellow dot and \"Signed out\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-68"]
+  },
+  {
+    "id": "PS-01.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is signed in with the plan \"Claude Max\", and its email is not known. The row \"Status\" of the editor shows \"Authenticated · Claude Max\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-68"]
+  },
+  {
+    "id": "PS-01.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Cursor\". The header of the editor shows no version, and the row \"Status\" has no button that installs a version.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-286", "SP-Q414"]
+  },
+  {
+    "id": "PS-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last check of the accounts was 2 minutes ago. The refresh button of the section \"Accounts\" shows \"Checked 2m ago\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-15", "SP-HA-313", "SP-HA-218"]
+  },
+  {
+    "id": "PS-01.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The refresh button shows \"Checked 2m ago\", and the clock moves 1 minute forward with no check. The refresh button shows \"Checked 3m ago\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-218", "SP-HA-15"]
+  },
+  {
+    "id": "PS-01.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes the window 600 px wide. The refresh button of the section \"Accounts\" shows its icon and no text that starts with \"Checked\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-15"]
+  },
+  {
+    "id": "PS-01.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude\" is removed outside Cogwork. A person clicks \"Refresh account status\". The row \"Claude\" in the list shows \"Signed out\", and the button shows \"Checked just now\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-15", "SP-HA-16", "SP-HA-217"]
+  },
+  {
+    "id": "PS-01.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude\" is removed outside Cogwork, and the clock moves 5 minutes forward. The row \"Claude\" in the list shows \"Signed out\" with no act of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-217"]
+  },
+  {
+    "id": "PS-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude\" is removed outside Cogwork while the app is closed. A person starts the app and opens the page Harnesses. The row \"Claude\" in the list shows \"Signed out\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-217"]
+  },
+  {
+    "id": "PS-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of \"Claude\" ends with an error of the sign-in, and the clock does not move. The row \"Claude\" on the page Harnesses shows \"Signed out\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-217"]
+  },
+  {
+    "id": "PS-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The usage of \"Codex\" ends in a turn, and \"Usage access\" of the account is on. The row \"Codex\" on the page Harnesses shows \"No usage left until\" and the reset time, and the clock did not move.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-217", "SP-HA-248"]
+  },
+  {
+    "id": "PS-01.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a path that does not exist into \"Binary path\" of \"Codex\", and the field loses the focus. The row \"Codex\" in the list shows a red dot and \"Not installed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-325", "SP-HA-217"]
+  },
+  {
+    "id": "PS-01.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude · Work\" ends in 5 days, on 22 December. Its row in the list shows a yellow dot and \"Sign-in expires on 22 Dec\", and no button \"Sign in again\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["HA-14", "SP-HA-31", "SP-HA-243", "SP-HA-289"]
+  }
+]

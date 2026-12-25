@@ -1,0 +1,203 @@
+[
+  {
+    "id": "AS-3801",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-26 and SP-PR-198 give the page Projects the text \"This project is no longer available.\" after a remove, and SP-FR-75 gives the machine level for a Project that does not exist. SP-PR-198, SP-PR-224 and SP-FR-232 leave open what Settings selects next. After a remove of the selected Project, by the person or by an agent, the Project picker shows \"All projects\", and the page Projects shows the text until the person makes a choice in the picker or opens a different page. Each other page shows the machine level at once. The other choice: Settings selects \"All projects\" and the page Projects shows its usual content at once, as in t3code.",
+    "reason": "SP-PR-26: the text replaces the blocks of the page, and the Project picker stays. A picker that shows the name of a removed Project says a thing that is not true. TH-17 has the same rule for the page Archive.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3802",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The catalogs of the Settings prototype have a table \"The build must also make\", and some of its rows say a different thing than a row of the prototype: SP-PR-201 and SP-PR-9 with SP-PR-257 (an empty name of a Project), SP-FR-225 with SP-TH-136 and SP-TH-9 (Enter in \"Add project starts in\"). The row of the table wins: an empty name shows the toast \"Project title cannot be empty\" and the field goes back to the saved name, and Enter writes the folder. SP-PR-259 also asks for a rule for Escape and for a limit on the length of a name. Escape saves the name and closes Settings, and a name has no limit. The other choice: the row of the prototype wins, Escape goes back to the saved name, and a name has a limit.",
+    "reason": "AS-405 has the same rule for other rows of the same table. t3code shows the toast, puts the saved name back and has no limit. SP-PR-257 and SP-FR-106 give one rule for Escape in each text field.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3803",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-279 gives the confirmation of \"Remove project\" one more line with the count and the names of the Workflows that list the Project, and it gives no words. The line is \"2 Workflows lose this project: Review, Triage\", or \"1 Workflow loses this project: Triage\", below the line of the path. The names are in alphabetical order. A Workflow for each Project is not in the line. The other choice: a sentence for each Workflow.",
+    "reason": "PM-12 takes the Project out of each Workflow that lists it, and a Workflow for each Project has no list. SP-PR-195 gives the line of the path the form \"Path: …\".",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3804",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PM-12 takes a removed Project out of each Workflow that lists it, and no row says what occurs when the list is then empty. The Workflow gets a Diagnostic that stops it, with the message \"It has no project. Choose a project.\", and it starts no Run until a person chooses a Project. The other choice: the Workflow turns off.",
+    "reason": "WM-22 stops a Workflow whose chain Trigger names no Workflow, and WM-60 stops a Workflow whose thread was deleted. An empty list does not become \"each Project\", because the person did not choose that.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3805",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PM-12 says that a remove of a Project never deletes files, SET-08 says that Cogwork never deletes what a person wrote, and the reason of DF-02 says that Cogwork removes the folder of a Project in the Data folder when the person removes the Project. A remove deletes the folder `projects/<ProjectId>/` of the Data folder with the settings of the Project, and it deletes nothing outside the Data folder. The other choice: the folder stays, with no Project that reads it.",
+    "reason": "A new add of the same folder makes a new ProjectId (PM-01), so no Project reads the old folder. t3code also removes the project overrides of a removed project.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3806",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PM-12 says that a remove of a Project deletes its threads and never deletes files, and GC-30 asks \"Delete the worktree too?\" for the last thread of a worktree folder. No row says what occurs with the worktree folders of a removed Project. The remove deletes no worktree folder and shows no checkbox. A cleanup rule that is on, such as \"Delete worktrees with deleted threads\", applies to these folders at its next run. The other choice: the confirmation has the checkbox for all worktree folders of the Project.",
+    "reason": "The row \"Remove project\" says \"Files on disk are not touched.\" (SP-PR-191). A worktree folder can hold work that is not committed.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3807",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-70 and SP-FR-73 give the Project picker of Settings a folder icon for a Project and the order of the list, SP-FR-246 says that the menu has no second line and no pin, and SP-FR-257 with LO-53 says that it has the icon of the Project, a pin button and the line \"Archived · {folder}\", in the order of the names. The newer rows SP-FR-257 and LO-53 win. The pinned Projects are first, in the order of their names, then a divider line, then the other Projects in the order of their names. The other choice: the order of the names only, with no regard to the pin.",
+    "reason": "SP-FR-257 has the date 2026-12-18 and the review of the maintainer. SP-PR-200 puts the pinned Projects first in each Project picker, and SP-PR-199 counts the picker of Settings as one.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3808",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-280 says that the option \"New worktree\" of the row \"Workspace\" is disabled with the reason as its description, and it gives no words. For a Project with no Repository (PM-21) the reason is \"This project has no repository.\" For a Project folder inside a Repository (PM-10) it is \"This folder is inside the repository {root}. Add that folder as a project to use worktrees.\" The other choice: one text for the two cases.",
+    "reason": "PM-10 says that Cogwork names the root. t3code has no text for this option.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3809",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AS-211, AS-212, AS-213 and AS-227 give the row \"Text generation model\" its rules for a model that the machine does not have, for an effort that the Harness does not have, for the reset of the model with its effort, and for the problem text of the effort. SP-TH-129, SP-TH-130, SP-TH-101 and SP-TH-120 ask the same for the row \"Fallback model\". The same four rules apply to the row \"Fallback model\". A fallback model that is not valid counts as \"None\". The other choice: the row \"Fallback model\" has its own rules.",
+    "reason": "The two rows have one control (SP-MP-48), and the default of the fallback model is \"None\" (SP-TH-26).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3810",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-268 has the button \"Continue on {fallback model}\", and HA-25 says that the button names the model and the account. No row gives the full words. The button is \"Continue on {model} ({account})\", for example \"Continue on GPT-5.6 (Codex)\". The other choice: the button has only the model, and a tooltip has the account.",
+    "reason": "HA-25 is a decision and names the two. A name of an account can have \" · \" in it (HA-01), so the brackets keep the two apart.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3811",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-84 refuses a fallback model that is not usable with the toast \"Fallback model not saved\" and the cause, and it gives no words for the cause. t3code names an environment. The cause is \"{account} is turned off.\", \"{account} is not installed.\", \"{account} is signed out.\", or \"{account} has no usage left until {time}.\" The picker does not list the models of an account that is off, not installed or signed out (AS-3902), so the first three causes show only when the account changes while the picker is open. The other choice: one text for each cause, \"This model is unavailable.\"",
+    "reason": "HA-22 gives the three conditions: on, ready, and usage. The words of the last text are those of HA-32.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3812",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The page Projects has states that no Scenario can reach. A test of the module shows them. While the Project record, the Project file and the Repositories load, the page shows its title and its section titles, and no value. A failed rename shows the toast \"Failed to rename project\" and the field goes back to the saved name. When Cogwork cannot start a remove, for example because the daemon does not answer, the toast is \"Failed to remove project\". When the remove of the Project fails, the toast is \"Failed to remove \"{name}\"\". In the two cases the Project and its threads stay. While a text composition of an input method is open, Enter in the field \"Project name\" does not save. The other choice: no proof for these states.",
+    "reason": "SP-PR-225, SP-PR-201, SP-PR-224 and SP-PR-259 ask for these states. The words are those of t3code.",
+    "sources": [],
+    "proof": "module-test",
+    "cites": ["SP-PR-225", "SP-PR-201", "SP-PR-224", "SP-PR-259"],
+    "state": "open"
+  },
+  {
+    "id": "AS-3813",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The import on the Welcome page has states of t3code that no Scenario can reach, because each one lasts for an instant or needs a fault. A test of the module shows them. The scan: \"Looking for projects in your Claude Code and Codex history…\", \"Could not check projects. {error}\" with \"Retry\", \"Could not check projects again. {error}\" with \"Retry\", and \"Scan limit reached. Some projects or conversations may be missing.\" The toast \"Could not save usage access\", when Cogwork cannot save the answer after \"Find my projects\". The title of a thread: \"Imported thread\" for a conversation with no title and no text in its prompts, and \"Untitled thread\" for an empty title. The import: the button \"Importing…\" with the list disabled, and the toast \"Finishing setup\" with \"One moment.\" when the person leaves the page. The end: the toast \"Some history was not imported\" with \"Imported 3 threads. 1 thread could not be imported.\", \"1 thread could not be imported.\", \"Imported 3 threads. Some thread history could not be imported.\" or \"Could not import thread history.\", and the toast \"Could not finish setup\" with \"Your settings could not be saved. Try again.\" The other choice: no proof for these states.",
+    "reason": "CD-04 builds this surface from the UI of t3code (`WelcomePage.tsx`), and CD-08 gives its words.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3814",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The row \"Fallback model\" has two states that no Scenario can reach. A test of the module shows them. The save fails: the toast \"Fallback model not saved\" shows the cause as its description, and the model button and the effort button show the values of the file again. While the picker is open, the account of a model is turned off, is removed from the machine or is signed out, and the person selects the model: the same toast shows \"{account} is turned off.\", \"{account} is not installed.\" or \"{account} is signed out.\" (AS-3811). The other choice: no proof for these states.",
+    "reason": "SP-MP-38, SP-MP-67 and SP-TH-93 ask for the first state, and SP-TH-84 for the second. AS-210 has the toast of the other rows of the page Threads.",
+    "sources": [],
+    "proof": "module-test",
+    "cites": ["SP-MP-38", "SP-MP-67", "SP-TH-93"],
+    "state": "open"
+  },
+  {
+    "id": "AS-3815",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-85 leaves to the build what the row \"Runs use the fallback model\" shows when no fallback model is set. The row and its switch do not change, and no text shows. A Run then waits at a usage limit as with the switch off (HA-27, HA-28). The other choice: the switch is disabled with the text \"Set a fallback model first.\"",
+    "reason": "SP-TH-29: the switch does not depend on \"Fallback model\" and can be on while the model is \"None\".",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3816",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-8 gives the row \"Add project starts in\" the description \"Leave empty to use \"~/\" when the Add Project browser opens.\" MA-Q6 puts each new Project and each clone in this folder and says that the description names new Projects also, and it gives no words. The description is \"Leave empty to use \"~/\" when the Add Project browser opens. New projects and clones go in this folder.\" The other choice: the description of SP-TH-8 with no change.",
+    "reason": "MA-Q6 is newer than SP-TH-8. The first sentence is that of SP-TH-8.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3817",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-9 says that the field \"Add project base directory\" has no capital letters by default and no spelling check. No Scenario shows this, because a keyboard with keys puts no capital letter in by itself, and a spelling mark is a part of the system. A test of the module reads that the field turns the two off. The other choice: no proof for this rule.",
+    "reason": "SP-TH-9 and SP-FR-106 give the rule for each text field of one line.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-TH-9"]
+  },
+  {
+    "id": "AS-3818",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "RD-731 keeps the rows of the priority field and of the Assignee allowlist, and NW-23 keeps the allowlist in effect. The prototype of the page Projects has no place for the two rows (SP-PR-2), and no row gives one. The spec assumes a section \"Issue tracker\" on the page Projects, after \"Repositories\" (and after \"Worktree layout\" when that section shows) and before \"Files\". The section shows only for a Project that has an Issue tracker (AS-5101). It has the row \"Priority\", only with the tracker GitHub, and the row \"Assignee allowlist\" with the text \"People whose assigned work Cogwork may take.\". The texts are those of `main`, and a read that fails shows \"Try again\", as on `main`. The two values are fields of the Project record. The other choice: the two rows have no place, and no screen changes the two values.",
+    "reason": "The ticket that deletes the old settings page deletes the last control of the two values, and the allowlist stops Runs (NW-23). Engine ADR 0009 makes the priority field of GitHub a choice of the person. AS-7402 and AS-7403 close the same kind of gap in the same way, and \"Worktree layout\" also shows only when it applies.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

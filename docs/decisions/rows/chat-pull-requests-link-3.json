@@ -1,0 +1,364 @@
+[
+  {
+    "id": "SC-01a.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` reports the login \"octo-work\" with the error \"token expired\". A person opens the details of the row \"GitHub\". The host shows \"octo-work can't be used: token expired\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlAccountSettings.tsx#L287"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-84"]
+  },
+  {
+    "id": "SC-01a.77",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` reports the login \"octo-work\" as not valid, with no error text. A person opens the details of the row \"GitHub\". The host shows \"octo-work can't be used: gh reports this login as invalid.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlAccountSettings.tsx#L287"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-84"]
+  },
+  {
+    "id": "SC-01a.78",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`GH_TOKEN` is set, and `gh` has a login for github.com. A person opens the details of the row \"GitHub\". The host github.com shows \"GH_TOKEN is set on this machine, so it overrides the account chosen here until it is unset.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlAccountSettings.tsx#L296"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-84", "AS-4901"]
+  },
+  {
+    "id": "SC-01a.79",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No token is saved, and `GH_TOKEN` is set with a token of \"octocat\". A person opens the page \"Source control & issues\". The row \"GitHub\" shows \"Authenticated as octocat · Using GH_TOKEN from the environment of this machine; it overrides the account chosen in Settings.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/source-control-github/src/server/GitHubSourceControlProvider.ts#L149"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-117", "SP-SC-20", "AS-4901"]
+  },
+  {
+    "id": "SC-01a.80",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Source control & issues\". The page has the sections \"Version Control\", \"Source control providers\" and \"Issue trackers\", and no section \"Server environment\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["LO-37", "SP-SC-107"]
+  },
+  {
+    "id": "SC-01a.81",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the details of the row \"GitHub\". The details have no button \"Sign in with GitHub\" and no text \"Or use your own credentials\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-113"]
+  },
+  {
+    "id": "SC-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of a thread has a commit that is not on GitHub, and no pull request. A person clicks \"Push & create PR\" in the Git actions of the thread. The fake GitHub has an open pull request from that branch.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/gitActions.ts#L249"
+    ],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "SC-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on its own branch has changes that are not committed, and no pull request. A person clicks \"Commit, push & PR\" in the Git actions of the thread. The fake GitHub has an open pull request with a commit of these changes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/gitActions.ts#L192"
+    ],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "SC-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of a thread has a commit that is not on GitHub, and no pull request. A person clicks \"Push & create PR\". The tab \"Linked\" of the right panel has the new pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["GC-71"]
+  },
+  {
+    "id": "SC-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of a thread has a commit that is not on GitHub, and no pull request. The Harness writes the title \"Fix the login\" and the text \"The login works again.\" A person clicks \"Push & create PR\". The pull request on the fake GitHub has that title and that text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["GC-61", "SP-SC-120"]
+  },
+  {
+    "id": "SC-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of a thread has a commit that is not on GitHub, and no pull request. A person clicks \"Push & create PR\". No dialog asks for a title or a text, and the fake GitHub has an open pull request with the title that the Harness wrote.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["AS-4906", "SP-SC-120"]
+  },
+  {
+    "id": "SC-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness writes the text \"The login works again.\" for a pull request. A person clicks \"Push & create PR\". The text of the pull request on the fake GitHub has no other line: no name of an agent and no name of Cogwork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["GC-61", "SP-SC-120"]
+  },
+  {
+    "id": "SC-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Local mode is on the default branch \"main\" with a commit that is not on GitHub. A person opens \"Git action options\" in the details card. The item \"Create PR\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/gitActions.ts#L498"
+    ],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["GC-62", "AS-4804"]
+  },
+  {
+    "id": "SC-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Local mode is on the default branch \"main\" with a change that is not committed. A person clicks \"Commit & push\", then \"Check out feature branch & continue\" in the dialog \"Commit & push to default branch?\", and then \"Create PR\". The fake GitHub has an open pull request from the new branch to \"main\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L2122"
+    ],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["GC-62", "GC-60", "AS-4803", "AS-4804"]
+  },
+  {
+    "id": "SC-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree folder of a thread has two Repositories, each with a commit that is not on GitHub. A person opens the row of the second Repository in the part \"Repositories\" of the thread details card and clicks \"Push & create PR\". The fake GitHub has a pull request in the second Repository and none in the first.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["MA-905", "PM-24", "AS-4605"]
+  },
+  {
+    "id": "SC-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the local Git hook `pre-push`, and the Permission mode of the thread is \"Supervised\". A person clicks \"Push & create PR\". The thread shows no question about the hook, and the fake GitHub has the pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["GC-63"]
+  },
+  {
+    "id": "SC-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new. A person opens the page \"Source control & issues\" of Settings. The section \"Commits & pull requests\" has the row \"Commit and pull request writing\" with \"Repository conventions\" and \"Commit messages and pull request titles and descriptions match each project's history.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-61", "SP-SC-62", "SP-SC-63", "SP-SC-64"]
+  },
+  {
+    "id": "SC-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the select \"Commit and pull request writing\". It has \"Repository conventions\", \"Conventional Commits\" and \"Custom instructions\", in this order, with no icon and no second line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-63"]
+  },
+  {
+    "id": "SC-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person picks \"Conventional Commits\" in the select \"Commit and pull request writing\". The description of the row is \"Conventional Commit prefixes, with short pull request titles and descriptions.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-63", "SP-SC-65"]
+  },
+  {
+    "id": "SC-02.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person picks \"Conventional Commits\" in the select \"Commit and pull request writing\". The machine Settings file has `\"sourceControl.writingStyle\": \"conventional\"`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-63", "SP-SC-62"]
+  },
+  {
+    "id": "SC-02.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person picks \"Custom instructions\" in the select \"Commit and pull request writing\". The description of the row is \"Your instructions shape commit messages and pull request titles and descriptions.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-63", "SP-SC-66"]
+  },
+  {
+    "id": "SC-02.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No instructions are saved. A person picks \"Custom instructions\" in the select \"Commit and pull request writing\". Below the row, the empty text area \"Custom commit and pull request instructions\" shows the placeholder \"Keep commit subjects under 60 characters. Keep pull request descriptions short and plain.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-67"]
+  },
+  {
+    "id": "SC-02.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text area has the saved text \"Keep it plain.\" A person picks \"Repository conventions\" in the select \"Commit and pull request writing\". The text area does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-67"]
+  },
+  {
+    "id": "SC-02.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text \"Keep it plain.\" is saved, and the select has \"Repository conventions\". A person picks \"Custom instructions\". The text area shows \"Keep it plain.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-67"]
+  },
+  {
+    "id": "SC-02.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"  Keep it plain.  \" in the text area and moves the focus out. The machine Settings file has the text \"Keep it plain.\" with no spaces at its ends.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-67"]
+  },
+  {
+    "id": "SC-02.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has no instructions. A person puts the focus in the text area and moves it out with no change. The machine Settings file has no key for the instructions.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-67"]
+  },
+  {
+    "id": "SC-02.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has \"Custom instructions\" with \"Keep it plain.\", and the Project \"docs\" is selected and has \"Custom instructions\". A person types \"Write in French.\" in the text area, moves the focus out, and selects \"All projects\". The text area shows \"Keep it plain.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-67"]
+  },
+  {
+    "id": "SC-02.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has \"Repository conventions\". A person selects the Project \"docs\" and picks \"Custom instructions\" with \"Write in French.\" The request for the text of a pull request of a thread in \"docs\" has \"Write in French.\", and that of a thread in a different Project does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-94", "SP-SC-62"]
+  },
+  {
+    "id": "SC-02.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A commit that is on \"main\", and that the pull request does not have, has the subject \"Repair the old login\". The select has \"Repository conventions\", and a person clicks \"Push & create PR\". The request for the text that the fake Harness gets has \"Repair the old login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/git/GitManager.ts#L1219"
+    ],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-94", "SP-SC-64"]
+  },
+  {
+    "id": "SC-02.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The select has \"Conventional Commits\". A person clicks \"Push & create PR\". The request for the text that the fake Harness gets has \"Conventional Commit\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/textGeneration/TextGenerationPresets.ts#L8"
+    ],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-94", "SP-SC-65"]
+  },
+  {
+    "id": "SC-02.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The select has \"Custom instructions\" with \"Keep it plain.\" A person clicks \"Push & create PR\". The request for the text that the fake Harness gets has \"Keep it plain.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-94", "SP-SC-67"]
+  }
+]

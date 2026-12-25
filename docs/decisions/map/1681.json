@@ -1,0 +1,54 @@
+[
+  {
+    "ticket": 1681,
+    "read": "296ebc6a",
+    "statements": 82,
+    "items": [
+      {
+        "words": "NW-61: 'The test must fail on three bugs that `main` had and corrected' ... 'the same check fails ag",
+        "rows": ["NW-61", "NW-60", "OS-02"]
+      },
+      {
+        "words": "The generated test makes thousands of random sequences from a list of events: a check fails, a comme",
+        "rows": ["MA-523"]
+      },
+      {
+        "words": "Owner is who must act next: Does not match = no one; Waits in the queue = Cogwork (for a shared prob",
+        "rows": ["MA-524"]
+      },
+      {
+        "words": "Not built now: the `result` Tool checks a 'done' claim and sends the agent back 2 times.",
+        "rows": ["MA-525"]
+      },
+      {
+        "words": "Not built now: a check of the rule at the end of each Scheduler pass.",
+        "rows": ["MA-526"]
+      },
+      {
+        "words": "Not built now: a stored history of each reason that an item waited.",
+        "rows": [],
+        "none": "duplicate: The item of #1528 with the quote \"Do not design these in: ... a stored history of each reason that an item waited.\" Its row is MA-516."
+      },
+      {
+        "words": "Withdrawn, do not add again: an objective in percent with an alert, and a metric that counts the cor",
+        "rows": ["MA-527"]
+      },
+      {
+        "words": "A slow poll. The probable cause of the wait of 58 minutes on pull request 1677 is a poll that did not",
+        "rows": ["MA-1107"]
+      },
+      {
+        "words": "[NW-60] The part \"The generated test\" below says what it is.",
+        "rows": ["NW-60"]
+      },
+      {
+        "words": "W-18 A Workflow that a person switched off or replaced: The function gives \"does not match: the Work",
+        "rows": ["MA-1132"]
+      },
+      {
+        "words": "NW-61 (\"two bugs\") against NW-60 and ticket 1681 (\"three bugs\")",
+        "rows": ["NW-61", "NW-60"]
+      }
+    ]
+  }
+]

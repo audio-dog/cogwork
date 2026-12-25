@@ -1,0 +1,267 @@
+[
+  {
+    "slug": "mcp-project-skills",
+    "spec": "chat",
+    "about": "MCP servers of a Project, the Tools of Cogwork in a session, plugins and Skills",
+    "features": ["MS-02", "MS-03", "MS-04", "MS-05", "MS-06"],
+    "rows": ["TO-A4", "SK-11", "SK-15"],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6501,
+      "to": 6599
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-153-to-sp-q324.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-skill-to-each-harness/docs/research/cogwork-skill-to-each-harness-claude-findings.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-skill-to-each-harness/docs/research/cogwork-skill-to-each-harness-cursor-turns.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-owner-and-next.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-reach.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-test-set.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint.md",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7821443900",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821444556",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7824040493",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822533806",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7848361199",
+      "https://github.com/audio-dog/cogwork/issues/1759#issuecomment-7824030507",
+      "https://github.com/audio-dog/cogwork/issues/1761"
+    ],
+    "notHere": [
+      {
+        "row": "SP-TO-102",
+        "reason": "Not MS-02: the row is about the buttons \"Add\" of the section \"Found in your agents\", which is MS-08, and MS-08 is Later."
+      },
+      {
+        "row": "SP-TO-146",
+        "reason": "SP-TO-153 replaces it, and MS-02 lists SP-TO-153."
+      },
+      {
+        "row": "HT-1317",
+        "reason": "Not MS-04: the case is about an `mcpServers` entry on Cursor, and the build writes no such entry (EN-02)."
+      },
+      {
+        "row": "AS-4201",
+        "reason": "Not MS-06: the row is about a pick of a command, such as `/model` and `/clear`. It is for CO-10. A pick of a Skill is in LP-289."
+      },
+      {
+        "row": "AS-6611",
+        "reason": "Not MS-02: the row is the field `level` of the Tool `mcp-servers`, which is MS-10b. SP-TO-153 gives MS-02 the state that the Tool makes."
+      },
+      {
+        "row": "MA-302",
+        "reason": "Not MS-02: the row is about the token of a server in a process that lives. It is for MS-07 and SE-05, and a switch of a Project changes no token."
+      },
+      {
+        "row": "MA-303",
+        "reason": "Not MS-02: the row is the proof that a server of a vendor works on each Harness with its token. It is for MS-07."
+      },
+      {
+        "row": "PO-52",
+        "reason": "Not MS-02: the row is about the servers in the configuration of the Harness (SP-05). It is for PS-12. MS-02 has only the servers of Cogwork."
+      },
+      {
+        "row": "AS-6603",
+        "reason": "Not MS-04: the row is about the MCP servers of an installed Plugin. It is for MS-07, MS-10a and MS-10b. MS-04 has only the Tool endpoint of Cogwork."
+      },
+      {
+        "row": "TO-A5",
+        "reason": "Not MS-04: the row is the input of the Tool `mark`, which is SA-06b."
+      },
+      {
+        "row": "MA-924",
+        "reason": "Not MS-04: the row is about a shell command that the agent starts in the background. It is for SA-04 and SA-06, and no Cogwork Tool has a part in it."
+      },
+      {
+        "row": "CS-01",
+        "reason": "Not MS-05: the field for folders is for the Skills of Cogwork and of a Plugin of Cogwork, and MS-06 lists the row. A plugin of a Harness loads from the configuration of that Harness."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "SP-TO-102",
+        "feature": "MS-08"
+      },
+      {
+        "row": "SP-TO-155",
+        "feature": "MS-07"
+      },
+      {
+        "row": "SP-Q324",
+        "feature": "MS-07"
+      },
+      {
+        "row": "PO-A3",
+        "feature": "MS-07"
+      },
+      {
+        "row": "MA-302",
+        "feature": "MS-07"
+      },
+      {
+        "row": "MA-303",
+        "feature": "MS-07"
+      },
+      {
+        "row": "AS-6501",
+        "feature": "MS-07"
+      },
+      {
+        "row": "SP-TO-155",
+        "feature": "AQ-09"
+      },
+      {
+        "row": "AS-6504",
+        "feature": "MS-10a"
+      },
+      {
+        "row": "MA-1005",
+        "feature": "MO-05"
+      },
+      {
+        "row": "MA-1206",
+        "feature": "MO-05"
+      },
+      {
+        "row": "MA-Q15",
+        "feature": "MO-05"
+      },
+      {
+        "row": "AM-04",
+        "feature": "MO-05"
+      },
+      {
+        "row": "EN-17",
+        "feature": "MO-05"
+      },
+      {
+        "row": "EN-18",
+        "feature": "MO-05"
+      },
+      {
+        "row": "EN-19",
+        "feature": "MO-05"
+      },
+      {
+        "row": "MA-1206",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-Q15",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-911",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "HT-406",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "EN-22",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "EN-23",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "MA-1030",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "HT-1202",
+        "feature": "PL-01"
+      },
+      {
+        "row": "EN-18",
+        "feature": "PL-01"
+      },
+      {
+        "row": "MA-Q3",
+        "feature": "PL-01"
+      },
+      {
+        "row": "MA-Q3",
+        "feature": "PL-05"
+      },
+      {
+        "row": "MA-1127",
+        "feature": "CO-10"
+      },
+      {
+        "row": "SP-TO-154",
+        "feature": "CO-10"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "CO-10"
+      },
+      {
+        "row": "MA-1127",
+        "feature": "CO-11"
+      },
+      {
+        "row": "HT-1102",
+        "feature": "CO-11"
+      },
+      {
+        "row": "HC-36",
+        "feature": "CO-11"
+      },
+      {
+        "row": "CD-02",
+        "feature": "CO-11"
+      },
+      {
+        "row": "SK-02",
+        "feature": "CO-11"
+      },
+      {
+        "row": "AS-6505",
+        "feature": "CO-11"
+      },
+      {
+        "row": "SK-10",
+        "feature": "PS-12"
+      },
+      {
+        "row": "CD-02",
+        "feature": "PS-12"
+      },
+      {
+        "row": "AS-6505",
+        "feature": "PS-12"
+      },
+      {
+        "row": "MA-1023",
+        "feature": "AU-17"
+      },
+      {
+        "row": "HE-09",
+        "feature": "TL-8"
+      },
+      {
+        "row": "MA-302",
+        "feature": "SE-05"
+      },
+      {
+        "row": "MA-303",
+        "feature": "SE-05"
+      },
+      {
+        "row": "TO-A1",
+        "feature": "SA-02"
+      },
+      {
+        "row": "PO-A3",
+        "feature": "TC-16"
+      }
+    ]
+  }
+]

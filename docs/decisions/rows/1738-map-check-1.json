@@ -1,0 +1,249 @@
+[
+  {
+    "id": "MA-1116",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The function that reads a setting gives a value with the type of the Setting definition that the caller passes, with no cast at the caller and no cast on a value inside the settings code. Ran: `expectTypeOf` proved it for a set of fixed words, a number or \"never\", a list of structs, a text or `null`, and a key with an identity.",
+    "reason": "SET-03 needs one function for the daemon and the window. The prototype proved that no cast is necessary.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1117",
+    "ticket": 1738,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When the watch of a Settings file fails, the daemon gives that failure as data in the state of the file, as it gives a file that does not parse, and Settings shows it. The watch of the prototype writes a debug log when `fs.watch` fails, and then it is silent: the build must not copy that.",
+    "reason": "With no message, a person edits the file and nothing changes. **Report a normal failure as data.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-for-the-build.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1118",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The default entry of `jsonc-parser` is a UMD file. A bundle for Node needs the `module` entry of the package: the build sets it in the bundler. `jsonc-parser` 3.3.1 passes the release-age gate of pnpm. `vscode-json-languageservice` is a dependency of the tests only. Ran.",
+    "reason": "The daemon is a bundle, and it reads and writes each Settings file with this package (SET-14).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-for-the-build.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MA-1119",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A key with an identity has the form `<family>.<identity>.<field>`. The family and the field have no dot, so the first dot and the last dot of a key give the three parts. A check of the table of Setting definitions fails when a family or a field has a dot, and when a fixed key is also a key of a family. Ran. The prototype used the families `mcp` and `repository`.",
+    "reason": "The rule of the first dot and the last dot (SF-01, SP-Q324) is correct only with this condition.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-schema-and-comments.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1120",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The daemon writes one JSON Schema for each kind of file to `cache/schemas/` at its start: `settings.schema.json`, `project-settings.schema.json`, `project-file.schema.json` and `keybindings.schema.json`. A new Settings file that the daemon makes gets a `$schema` key with a relative path from the file, such as `../../cache/schemas/project-settings.schema.json` in `projects/<ProjectId>/settings.jsonc`. `keybindings.jsonc` is a list and gets no `$schema` key. The daemon adds no `$schema` key to a file that exists. Ran.",
+    "reason": "An editor completes a key and shows a bad value only when it loads the schema (SET-16).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-schema-and-comments.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1121",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A Settings file can be a symbolic link to a file in another folder. The watch then also watches the folder of the target, because a save changes that folder and not the folder of the link. Ran. A write of the daemon goes to the target, and the link stays: the rename is in the folder of the target. Not verified: no test made this write.",
+    "reason": "A person can keep `settings.jsonc` with their dotfiles. A rename on the link itself would replace the link with a file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1122",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A Settings file that does not exist is not a fault. The person removed each value, so the defaults apply, and the daemon removes the copy of the last good values of that file. Ran.",
+    "reason": "The copy is for a file that does not parse (SET-24). Without this rule a deleted file would keep its old values.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1123",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A Settings file that exists and that Cogwork cannot read (for example, no permission) gives the fault \"Cogwork cannot read the file.\" and keeps the last good values, as a file that does not parse does (SET-24). Read in source of the prototype. Not verified: no test made this failure.",
+    "reason": "SET-24 names only a file that does not parse.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1124",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The function of SET-03 is `resolveSetting(definition, layers)`. It has no effect, and it gives `{ value, source, offered, problems }`. `source` is `default`, `machine`, `projectFile` or `project`. `offered` is the value of the Project file when that value is an Offer: the list of Project actions, which is never the value, or the text of a custom worktree command, which is the value only while the SHA-256 of its exact text is on. `problems` is a list with the kinds `UnknownKey`, `ScopeNotPermitted` and `ValueNotValid`, each with the file and the key. A read has no error: a problem is data. The daemon and the window call the same function on the same data, so the window makes no request for a read. Ran.",
+    "reason": "PF-09, PF-11, PF-12, SET-08. **Report a normal failure as data.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1125",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The settings store of the daemon has this interface: `snapshot` (the state of each file, and each later state as a stream), `get`, `set`, `reset` and `addKeybindingRule`. The prototype also has `turnOn`: it goes in the build, because the \"on\" row is in the Control store (PF-12). The target of a write is the machine or one Project. The Project file is not a target, so the type holds the rule that the daemon never writes it (PF-17). A write has one error type, `SettingsWriteRefused`, with four reasons: `file-not-valid`, `value-not-valid`, `scope-not-permitted` and `unknown-project`. Ran.",
+    "reason": "One deep module: the watch, the parse, the copy, the edit of the text and the JSON Schemas are behind this interface.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1126",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The watch of a Settings file has a debounce of 100 ms, which joins the events of one save. The number is a choice, not a measurement. The cases of the watch passed with it: 0 of 880 runs failed on macOS and Linux. Ran.",
+    "reason": "An editor can make more than one event for one save.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1137",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The three defects of `Jsonc.modify` that the edit of a Settings file must not have: (1) a new key takes the comment at the end of the line of the last key; (2) a removal of the first key removes the comments above the next key; (3) a removal of a later key removes the comment at the end of the line of the key before. A change of the value of a key that exists is correct. The edit also keeps the tabs and the line ends of the file, changes the last of two equal keys (the one that applies), and makes the object when the file is empty or holds only a comment. Ran, each with a test.",
+    "reason": "SET-08: Cogwork never deletes what a person wrote. SET-14 keeps the other text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1138",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`Jsonc.parse` returns a part of the value when the text has a fault. So the code uses the value only when the list of faults is empty. With one fault or more, the last good values stay (SET-24). Ran.",
+    "reason": "Without the check, a file with an error would change some settings and drop others.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1139",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The daemon reads a Settings file after its watch is in place, not before, so no change is lost between the first read and the start of the watch. The kind of an event has no meaning, because Node reports a save in place as a rename also: an event is only a reason to read the file again. Ran.",
+    "reason": "A wrong order loses a save with no error.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1140",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Before each write, the daemon reads the file again, because the watch can be late. When the text does not parse, the daemon puts the fault into the state first, and then it refuses the write. So the caller that is refused can show the line of the error. Ran: a test found a refusal with no fault in the state.",
+    "reason": "SET-24: the daemon does not write to a file that does not parse.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1141",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The copy of the last good values is plain JSON of the values that parsed, one file for each file of the person: `cache/settings/machine.json`, `cache/settings/keybindings.json`, `cache/settings/projects/<ProjectId>/project.json` and `cache/settings/projects/<ProjectId>/project-file.json`. The daemon writes a copy only when the values change, and it writes with a rename, so a reader never sees a part of the text. The keybindings thus follow SET-24 also. The restart ran. The write with a rename is read in source of the prototype.",
+    "reason": "SET-24.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1142",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The daemon adds `allowComments: true` and `allowTrailingCommas: true` to each JSON Schema after `Schema.toJsonSchemaDocument`. They are not JSON Schema. The JSON language service of VS Code reads them from the schema, and then it shows no warning for a comma after the last key. Read in source.",
+    "reason": "Without them, a `.jsonc` file that Cogwork accepts can show a warning in the editor.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-schema-and-comments.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1143",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified for the Settings files: Windows; the VS Code app and each other editor (only its JSON language service ran as a library); a network drive, and a folder that Docker shares; many Projects (one Project has up to 5 watches, and no test had more than one Project); and a save of the person between the read and the write of the daemon. The build ticket of the settings store proves many Projects.",
+    "reason": "SET-15 depends on the watch for each Project of the person.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-for-the-build.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-Q12",
+    "ticket": 1738,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "The key of an MCP server changes: `mcpServer.<name>.enabled`, in the form of `repository.<path>.ignored`. The keys of a Harness account do not change: `harnesses.accounts.<id>.enabled` and `harnesses.accounts.<id>.models.hidden`, `.order` and `.custom`, with the family `harnesses` (SP-HA-300, SP-Q324). The rule ran in the prototype, and nothing is released.",
+    "reason": "The question for the maintainer: A settings key with an identity divides at its first dot and its last dot, and the part before the first dot is the family (SF-01, ran in the settings files prototype). The accepted keys `harnesses.accounts.<id>.enabled`, `harnesses.accounts.<id>.models.hidden` and `mcp.servers.<name>.enabled` have more dots than that. Do the keys change, or does the rule change? What the answer changes: Keys change: SP-HA-35, SP-HA-252, SP-HA-300, SP-HA-322, SP-HA-323, SP-FR-193, SP-Q324 and SP-TO-28 get the new names, and the code of the prototype for the table, the JSON Schema and the lookup stays. Rule changes: the lookup must match the known family and field of each definition, the check \"no dot in a family\" goes, and SF-01, SP-Q324 and the new row MA-1119 get new words. These rows already state the recommended answer: MA-1119.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1738"],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  }
+]

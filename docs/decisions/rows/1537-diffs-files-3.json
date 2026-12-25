@@ -1,0 +1,381 @@
+[
+  {
+    "id": "DI-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch adds `new.ts`, changes `a.ts`, removes `old.ts` and renames `x.ts` to `y.ts`. A person opens the file tree of the tab \"Diff\". The tree shows \"A\" at `new.ts`, \"M\" at `a.ts`, \"D\" at `old.ts` and \"R\" at `y.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffFileTree.tsx#L78"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes only `src/lib/deep/a.ts`. A person opens the file tree of the tab \"Diff\". The tree shows the folders as one row `src/lib/deep` with `a.ts` below it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffFileTree.tsx#L100"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folders in the file tree of the tab \"Diff\" are open. A person clicks \"Collapse all folders\" at the top of the tree. The tree shows only its top folders, and the button becomes \"Expand all folders\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffFileTree.tsx#L251"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folders in the file tree of the tab \"Diff\" are closed. A person clicks \"Expand all folders\" at the top of the tree. The tree shows each changed file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffFileTree.tsx#L251"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes only `a.ts` at the top of the Repository. A person opens the file tree of the tab \"Diff\". The tree has no button \"Collapse all folders\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffFileTree.tsx#L243"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file tree of the tab \"Diff\" is open. A person drags its left edge (\"Resize Changes files\") 60 px to the left. The tree is 60 px wider.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L2079",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L80"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person made the file tree of the tab \"Diff\" 60 px wider, and starts the app again. The tree has the same width as before, and `settings.jsonc` has no key for it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L37"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": ["SET-07"]
+  },
+  {
+    "id": "DI-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is on the left edge of the file tree in the tab \"Diff\". A person presses the left arrow key. The tree is 16 px wider.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L92"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff has the word \"token\" three times, and one of them is in a closed row. A person clicks a line of the diff and presses `Mod+F`. A search field with the placeholder \"Search\" opens in the tab \"Diff\", and the field \"Find in thread\" does not open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": ["KB-12"]
+  },
+  {
+    "id": "DI-02.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff has the word \"token\" three times, and one of them is in a closed row. A person types \"token\" in the search field of the tab \"Diff\". The closed row opens, the matches have a colour, and the search field shows \"1 of 3\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the tab \"Diff\" shows \"1 of 3\". A person presses Enter. The field shows \"2 of 3\", and the diff scrolls to that match.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the tab \"Diff\" shows \"2 of 3\". A person presses Shift+Enter. The field shows \"1 of 3\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a word that is not in the diff in the search field of the tab \"Diff\". The field shows \"No results\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the tab \"Diff\" is open. A person presses Escape. The search field goes, and no match has a colour.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes `src/a.ts` and `src/a.test.ts`. A person clicks \"Hide test files\" in the header of the tab \"Diff\". The row of `src/a.test.ts` goes, and the row of `src/a.ts` stays.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1816"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes `src/a.ts` and `src/a.test.ts`. The test files are hidden in the tab \"Diff\". A person puts the pointer on the button of the test files. The tooltip is \"Show 1 hidden test file\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1823"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes `src/a.ts` and `src/a.test.ts`. The test files are hidden, and the file tree of the tab \"Diff\" is open. The tree shows `a.ts` and the count \"1\", and it does not show `a.test.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1034"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes only `src/a.ts`. A person opens the tab \"Diff\". The header of the tab has no button \"Hide test files\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1812"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes only `src/a.test.ts`, and the test files are hidden. A person opens the tab \"Diff\". The tab shows \"1 test file hidden\" and \"Show test files\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1938"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows \"1 test file hidden\". A person clicks \"Show test files\". The tab shows the row of `src/a.test.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1949"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hid the test files in the tab \"Diff\", and starts the app again. The test files are hidden in the tab \"Diff\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L304"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": ["SET-07"]
+  },
+  {
+    "id": "DI-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Diffs & pull requests\" of Settings. The page has the heading \"Diffs & pull requests\", the section \"Diffs\" with four rows, and the section \"Pull requests\" with one row.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L37"
+    ],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-24", "SP-FR-64", "SP-DI-1", "SP-DI-9", "SP-DI-14", "SP-Q103", "SP-CH-20"]
+  },
+  {
+    "id": "DI-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page \"Diffs & pull requests\" of Settings is open. A person opens the select of the row \"Diff layout\". The select has \"Stacked\" and \"Split\", and \"Stacked\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-2"]
+  },
+  {
+    "id": "DI-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of `src/a.ts` is open in the tab \"Diff\". A person selects \"Split\" for \"Diff layout\" on the page \"Diffs & pull requests\" and goes back to the thread. The diff shows the old lines at the left and the new lines at the right.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-2", "SP-DI-11"]
+  },
+  {
+    "id": "DI-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Split\" for \"Diff layout\". The file `settings.jsonc` has `diffs.layout` with the value `split`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-2"]
+  },
+  {
+    "id": "DI-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The value of \"Diff layout\" is \"Stacked\", and the row of `src/a.ts` is open in the tab \"Diff\". A person clicks \"Split diff view\" in the header of the tab. The row shows two columns, and `settings.jsonc` has `diffs.layout` with the value `split`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1773"
+    ],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-11", "SP-DI-2"]
+  },
+  {
+    "id": "DI-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The value of \"Diff layout\" is \"Split\", and the row of `src/a.ts` is open in the tab \"Diff\". A person clicks \"Stacked diff view\" in the header of the tab. The row shows the old and the new lines in one column.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1770"
+    ],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-11", "SP-DI-2"]
+  },
+  {
+    "id": "DI-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page \"Diffs & pull requests\" is open and shows \"Stacked\" for \"Diff layout\". The file `settings.jsonc` gets `diffs.layout` with the value `split` by a change by hand. The select of the row shows \"Split\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-11"]
+  },
+  {
+    "id": "DI-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes only the spaces at the start of a line in `src/a.ts`. A person did not change the setting \"Hide whitespace changes\", and opens the tab \"Diff\". The tab has no row for `src/a.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-3", "SP-DI-11"]
+  },
+  {
+    "id": "DI-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes only the spaces at the start of a line in `src/a.ts`. A person turns off \"Hide whitespace changes\" on the page \"Diffs & pull requests\", and opens the row of `src/a.ts` in the tab \"Diff\". The row shows the changed line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-3", "SP-DI-11"]
+  }
+]

@@ -1,0 +1,370 @@
+[
+  {
+    "id": "DI-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch has no commit of its own. A person opens \"Commits\" in the source menu of the tab \"Diff\". The list shows \"No commits on this branch.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1472"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread is a Repository whose remote is on GitHub, and the tab \"Diff\" shows a commit of it. A person clicks the SHA beside the source button. The system browser opens the page of the commit on GitHub.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1310"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["FS-A2"]
+  },
+  {
+    "id": "DI-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread is a Repository whose remote is on GitHub, and the menu \"Commits\" of the tab \"Diff\" shows its commits. A person clicks the SHA in the row of a commit. The system browser opens the page of the commit on GitHub.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1434"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["FS-A2"]
+  },
+  {
+    "id": "DI-01.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of a thread has no change. A person opens the tab \"Diff\". The tab shows \"No net changes in this selection.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1932"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn makes more than 10 MB of changed text. A person selects \"Latest turn\" in the source menu of the tab \"Diff\". The tab shows \"This preview exceeds the size limit. Changes shown are incomplete.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1890"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The source \"Uncommitted\" shows no file. A turn that adds the line `x` to `src/a.ts` ends. The tab \"Diff\" shows a row for `src/a.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["GC-44"]
+  },
+  {
+    "id": "DI-01.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The source \"Uncommitted\" shows a row for `src/a.ts`. A person commits this change with the commit action of the thread. The tab \"Diff\" shows \"No net changes in this selection.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["GC-44"]
+  },
+  {
+    "id": "DI-01.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The source \"Uncommitted\" shows a row for `src/a.ts`. A person commits this change with `git commit` in a program outside Cogwork. The tab \"Diff\" shows \"No net changes in this selection.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["GC-44"]
+  },
+  {
+    "id": "DI-01.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The value of \"Git fetch interval\" is 30 seconds, and the source \"Uncommitted\" shows no file. A person changes `src/a.ts` with an editor outside Cogwork, and 31 seconds go by. The tab \"Diff\" shows a row for `src/a.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["GC-44", "SP-SC-119"]
+  },
+  {
+    "id": "DI-01.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Git fetch interval\" is off, and the source \"Uncommitted\" shows no file. A person changes `src/a.ts` with an editor outside Cogwork, and 5 minutes go by. The tab \"Diff\" shows no row for `src/a.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["SP-SC-119"]
+  },
+  {
+    "id": "DI-01.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `web` and `api`. A person opens the tab \"Diff\". A Repository picker shows beside the source button, with the name of one Repository.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1497"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["MA-905"]
+  },
+  {
+    "id": "DI-01.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `web` and `api`. A person clicks the Repository picker of the tab \"Diff\". The menu has \"web\" and \"api\", and it has no \"All repositories\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1502"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["MA-905"]
+  },
+  {
+    "id": "DI-01.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `web` and `api`. A branch change is in `web/a.ts` and in `api/b.ts`. A person selects \"api\" in the Repository picker of the tab \"Diff\". The tab has a row for `b.ts` and no row for `a.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["MA-905"]
+  },
+  {
+    "id": "DI-01.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `web` and `api`. The last turn changed `web/a.ts` and `api/b.ts`. A person selects \"Latest turn\" in the source menu and \"web\" in the Repository picker. The tab \"Diff\" has a row for `a.ts` and no row for `b.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["MA-905"]
+  },
+  {
+    "id": "DI-01.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `web` and `api`. The tab \"Diff\" shows \"web\", and the last turn changed only a file of `api`. A person selects \"Latest turn\" in the source menu. The Repository picker shows \"api\", and the tab shows the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["AS-4402", "MA-905"]
+  },
+  {
+    "id": "DI-01.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has one Repository. A person opens the tab \"Diff\". The tab has no Repository picker.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1492"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["MA-905"]
+  },
+  {
+    "id": "DI-01.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repositories `web`, `api` and `old`, and `old` is an ignored Repository. A person opens the Repository picker of the tab \"Diff\" in a Local thread. The menu has \"web\" and \"api\", and it has no \"old\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["PM-20"]
+  },
+  {
+    "id": "DI-01.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the same folder. While a turn of the first thread runs, a turn of the second thread changes `src/b.ts`. A person selects \"Latest turn\" in the tab \"Diff\" of the first thread. A notice above the files shows \"Another thread worked in this folder during this turn. The diff can include its changes.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["AS-4401", "GC-43"]
+  },
+  {
+    "id": "DI-01.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One thread works in a folder, and its turn changed `src/a.ts`. A person selects \"Latest turn\" in the tab \"Diff\". The tab shows no notice about a different thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["AS-4401"]
+  },
+  {
+    "id": "DI-01.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on, and a changed line is longer than the tab is wide. A person opens the row of the file in the tab \"Diff\". The line shows on two or more lines.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L296"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-01.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is off, and a changed line is longer than the tab is wide. A person opens the row of the file in the tab \"Diff\". The line stays on one line, and the row scrolls to the side.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L296"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-01.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Separate fonts\" is off, and a person selects \"16 px\" in the row \"Monospace font\" on the page Appearance of Settings. The person opens the row of a file in the tab \"Diff\". The lines of the file have the font size 16 px.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["SP-AP-180", "SP-AP-136"]
+  },
+  {
+    "id": "DI-01.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Uncommitted\" in the tab \"Diff\" of a thread, opens a different thread, and goes back. The source button shows \"Uncommitted\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/diffPanelStore.ts#L47"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Uncommitted\" in the tab \"Diff\" of a thread, and starts the app again. The source button of the thread shows \"Uncommitted\", and `settings.jsonc` has no key for the source.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/diffPanelStore.ts#L47"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["SET-07"]
+  },
+  {
+    "id": "DI-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes `src/a.ts` and `docs/b.md`, and the file tree of the tab \"Diff\" is closed. A person clicks \"Show file tree\" in the header of the tab. A tree with the heading \"Files\" and the count \"2\" shows at the right of the diff, with the folders `docs` and `src`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L36",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1842",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffFileTree.tsx#L239"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the tab \"Diff\" for the first time. The file tree does not show, and the header of the tab has the button \"Show file tree\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L299"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file tree of the tab \"Diff\" is open. A person clicks \"Hide file tree\" in the header of the tab. The tree goes, and the diff takes its width.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1842"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows no changed file. The header of the tab has no button \"Show file tree\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1838"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file tree of the tab \"Diff\" is open. A person starts the app again and opens the tab \"Diff\". The file tree is open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L299"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": ["SET-07"]
+  },
+  {
+    "id": "DI-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file tree of the tab \"Diff\" is open, and the row of `src/a.ts` in the diff is closed. A person clicks `a.ts` in the tree. The diff scrolls to the row of `src/a.ts`, and the row shows its changed lines.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1050"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  }
+]

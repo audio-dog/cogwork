@@ -1,0 +1,302 @@
+[
+  {
+    "area": "settings-keybindings-app",
+    "round": 1,
+    "feature": "ST-03",
+    "read": "fec8c8cd",
+    "listed": 292,
+    "covered": 268,
+    "items": [
+      {
+        "words": "ST-03.187 says that the last item of the menu \"Command\" is \"Usage: Period: 90 days\". AS-3404 adds \"Workflows: Toggle\" (ST-03.282), which sorts after the usage block by label, so the last item is \"Workflows: Toggle\". The line fails. Change the last item (the first items stay).",
+        "source": "SP-KB-103",
+        "verdict": "wrong",
+        "rows": ["ST-03.187", "ST-03.282", "AS-3404", "SP-KB-103"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.187"]
+        }
+      },
+      {
+        "words": "ST-03.64 records A, Space, up arrow, F6, Enter, Tab and more \"one after the other on a row\". After the first key the row has a draft: a key with no modifier only starts a new recording and needs a second press (SP-KB-53), and Tab moves the focus and is not recorded (SP-KB-54). The Scenario cannot pass. Each key needs a recording that starts from a click, and Tab needs a recording that is not the state Draft.",
+        "source": "SP-KB-53",
+        "verdict": "wrong",
+        "rows": ["ST-03.64", "SP-KB-53", "SP-KB-54", "SP-KB-333"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.64"]
+        }
+      },
+      {
+        "words": "ST-03.21: with \"one rule for Sidebar: Toggle\" and the query \"default\", the page does not show the row \"Sidebar: Toggle\". One added rule keeps the default row (SP-Q501, ST-03.210), which has the source word \"Default\" and shows. The line is true only when the one rule replaces or removes the default: state the file (the remove rule and the new rule).",
+        "source": "SP-KB-8",
+        "verdict": "wrong",
+        "rows": ["ST-03.21", "ST-03.210"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.21"]
+        }
+      },
+      {
+        "words": "ST-03.196 and ST-03.197 quote the setting as \"{mod} + Enter always\". \"{mod}\" is a template: the window shows \"⌘ + Enter always\" on macOS, as CO-22.28, CO-22.29 and TC-04.21 write it. A Scenario cannot select an option with the text \"{mod}\".",
+        "source": "SP-CH-3",
+        "verdict": "wrong",
+        "rows": ["ST-03.196", "ST-03.197", "CO-22.28", "TC-04.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.196", "ST-03.197"]
+        }
+      },
+      {
+        "words": "SP-KB-208 asks to decide what a row with a draft does when its rule changes below it (editor or `settings` Tool). AS-3224 decides it for each text field of Settings: the draft stays while the file has the same value for that setting, and it drops when the file has a different value. AS-3224 is not in the bears of ST-03, and no line or assumption of ST-03 says it for the key field or the \"When\" draft.",
+        "source": "SP-KB-208",
+        "verdict": "not-covered",
+        "rows": ["AS-3224", "SP-FR-208", "SP-KB-208"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3224", "ST-03.289", "ST-03.290", "ST-03.291"]
+        }
+      },
+      {
+        "words": "After a restart with a `keybindings.jsonc` that does not parse, the last good rules (the copy in cache/) stay in use and on the page. ST-03.230 tests only a file that breaks while the app runs. A Scenario can do the restart.",
+        "source": "AS-3406",
+        "verdict": "not-covered",
+        "rows": ["AS-3406", "SET-24", "MA-1141", "ST-03.230"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.292"]
+        }
+      },
+      {
+        "words": "With a `keybindings.jsonc` that does not parse and no copy of the last good values (new Data folder, broken file at start), the default rules apply and show. No line.",
+        "source": "SET-24",
+        "verdict": "not-covered",
+        "rows": ["AS-3406", "SET-24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.293"]
+        }
+      },
+      {
+        "words": "The line of the parse problem in the banner: \"keybindings.jsonc does not parse (line <n>). <message of the parser>. Cogwork uses the last values that it read, and does not write to the file until it is repaired.\" ST-03.231 has only the title, the heading and the file name; SET-24 asks for the error with its line.",
+        "source": "SP-FR-131",
+        "verdict": "not-covered",
+        "rows": ["ST-03.231", "SP-FR-131", "SP-FR-140", "SET-24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.294"]
+        }
+      },
+      {
+        "words": "While the file does not parse, the row menus are disabled also. ST-03.235 names \"Add keybinding\", the key buttons and the condition buttons only.",
+        "source": "AS-3406",
+        "verdict": "in-part",
+        "rows": ["ST-03.235", "AS-3406"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.235"]
+        }
+      },
+      {
+        "words": "AS-3403 adds the App command `settings.open`, \"Settings: Open\", `Mod+,`, with a row on this page (ST-24.6 shows it in the group \"Other\"). AS-3403 is not in the bears of ST-03 and no ST-03 line knows it. It also contradicts AS-3215 (Settings has no App command) and ST-01.39 (a search for \"settings\" on this page gives no command that opens Settings), so one of the two assumptions has to go before a builder makes the list.",
+        "source": "AS-3403",
+        "verdict": "not-covered",
+        "rows": ["AS-3403", "AS-3215", "ST-24.6", "ST-01.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3215", "ST-03.318"]
+        }
+      },
+      {
+        "words": "The one-character defaults C, T, L do not run while a person types in a text field. ST-03.280 tests only with the Usage page closed, where `usagePageOpen` is false. With `ignoreInputs: false` (SP-KB-Q4) and the Usage page open, a \"c\" typed into a text field (for example the search of the command palette) runs \"Usage: Cost\" unless the `when` or the dispatch stops it. No line and no assumption.",
+        "source": "SP-KB-335",
+        "verdict": "not-covered",
+        "rows": ["SP-KB-335", "SP-KB-Q4", "ST-03.280"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3420", "ST-03.295", "ST-03.296"]
+        }
+      },
+      {
+        "words": "`previewFocus` needs a real value. Lines .259 to .279 cover the other context keys; no line has `previewFocus`, which the default of \"Chat: Find\" uses (AS-4503: the file viewer).",
+        "source": "SP-KB-227",
+        "verdict": "in-part",
+        "rows": ["SP-KB-227", "ST-03.259"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.297", "ST-03.298"]
+        }
+      },
+      {
+        "words": "The limit of a Project action id: 24 characters and the pattern `^[a-z0-9][a-z0-9-]*$`; a rule past it is a problem of the file. ST-03.248 covers key, condition and nesting only, and AS-3407 gives no kind or message for a bad action id.",
+        "source": "SP-KB-210",
+        "verdict": "not-covered",
+        "rows": ["SP-KB-210", "SP-KB-Q9", "AS-3407", "ST-03.248"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3407", "ST-03.299"]
+        }
+      },
+      {
+        "words": "An \"Unassigned\" row has the `when` text `false`, so the query \"false\" finds it. ST-03.25 tests only the key text of the default.",
+        "source": "SP-KB-8",
+        "verdict": "in-part",
+        "rows": ["SP-KB-8", "ST-03.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.300"]
+        }
+      },
+      {
+        "words": "The tooltip with the command id shows on hover of the title or of the badge. ST-03.41 has the title only.",
+        "source": "SP-KB-32",
+        "verdict": "in-part",
+        "rows": ["SP-KB-32", "ST-03.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.301"]
+        }
+      },
+      {
+        "words": "The badge \"Custom\" does not show on a row whose command id starts with `script.`. ST-03.43 names the badge \"Project\" and does not say that there is no \"Custom\".",
+        "source": "SP-KB-33",
+        "verdict": "in-part",
+        "rows": ["SP-KB-33", "ST-03.43"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.43"]
+        }
+      },
+      {
+        "words": "The row menu button always shows on a touch device. No line, and no assumption with a module test (a Scenario has no touch, AS-414).",
+        "source": "SP-KB-36",
+        "verdict": "not-covered",
+        "rows": ["SP-KB-36"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3412"]
+        }
+      },
+      {
+        "words": "The accessible name of the Project picker: \"Project scope: All projects\" or \"Project scope: {name}\". No line.",
+        "source": "SP-KB-3",
+        "verdict": "in-part",
+        "rows": ["SP-KB-3", "ST-03.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.302", "ST-03.303"]
+        }
+      },
+      {
+        "words": "The accessible name of the key button of an \"Unassigned\" row: \"Edit shortcut for {label}: Unassigned\". No line.",
+        "source": "SP-KB-63",
+        "verdict": "in-part",
+        "rows": ["SP-KB-63", "ST-03.113"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.304"]
+        }
+      },
+      {
+        "words": "The accessible name of the warning icon is the first sentence of its tooltip. No line states the name (ST-03.130 speaks of the first sentence of the warning).",
+        "source": "SP-KB-66",
+        "verdict": "in-part",
+        "rows": ["SP-KB-66", "ST-03.119"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.305"]
+        }
+      },
+      {
+        "words": "In the row \"New keybinding\" the condition button has the name \"Edit when clause for new keybinding\", or \"Edit when clause for {label}\" after a command is selected. No line.",
+        "source": "SP-KB-99",
+        "verdict": "not-covered",
+        "rows": ["SP-KB-99", "ST-03.199"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.306", "ST-03.307"]
+        }
+      },
+      {
+        "words": "The key field of the row \"New keybinding\" has the name \"Keybinding for new keybinding\", or \"Keybinding for {label}\". No line.",
+        "source": "SP-KB-106",
+        "verdict": "not-covered",
+        "rows": ["SP-KB-106", "ST-03.199"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.308", "ST-03.309"]
+        }
+      },
+      {
+        "words": "The warning icon \"Unknown condition\" at the end of the field can get the keyboard focus. No line.",
+        "source": "SP-KB-87",
+        "verdict": "not-covered",
+        "rows": ["SP-KB-87", "ST-03.161"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.310"]
+        }
+      },
+      {
+        "words": "The \"When\" popover has no \"Done\", \"Cancel\" or \"Apply\" button. No line.",
+        "source": "SP-KB-78",
+        "verdict": "not-covered",
+        "rows": ["SP-KB-78", "ST-03.136"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.311"]
+        }
+      },
+      {
+        "words": "The visual editor has no control that adds `!` to a group; the person types `!(…)` in the field. No line.",
+        "source": "SP-KB-95",
+        "verdict": "not-covered",
+        "rows": ["SP-KB-95"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.312"]
+        }
+      },
+      {
+        "words": "The search of the menu \"Command\" ignores accents. ST-03.185 tests case only.",
+        "source": "SP-KB-101",
+        "verdict": "in-part",
+        "rows": ["SP-KB-101", "ST-03.185"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.313"]
+        }
+      },
+      {
+        "words": "A rule with the condition `false` and a key that is no default has no key cap in the menu \"Command\". ST-03.192 tests an \"Unassigned\" row only.",
+        "source": "SP-KB-329",
+        "verdict": "in-part",
+        "rows": ["SP-KB-329", "ST-03.192"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.314"]
+        }
+      },
+      {
+        "words": "On macOS the page shows and writes the terminal keys in the canonical form `Mod+}` and `Mod+{` (Windows and Linux: `Mod+Alt+]`, `Mod+Alt+[`). TE-01.60 and .61 cover the display; no line covers the text that a write puts into the file (for example after \"Unassign\" of \"Terminal: Next\").",
+        "source": "KB-64",
+        "verdict": "in-part",
+        "rows": ["KB-64", "KB-66", "TE-01.60"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03.315", "ST-03.316"]
+        }
+      },
+      {
+        "words": "`files` lacks apps/web/src/shortcuts/dispatcher.ts, which holds the dispatch of a key press to a command (lines ST-03.253 to .281 need it).",
+        "source": "ST-03",
+        "verdict": "wrong",
+        "rows": ["ST-03.253", "ST-03.254"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["ST-03"]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "area": "subagents",
+    "round": 1,
+    "feature": "SA-01",
+    "read": "c17e2080",
+    "listed": 26,
+    "covered": 24,
+    "items": [
+      {
+        "words": "LP-223: the open group row gives, for each Subagent, its status, its summary and Stop while it runs. SA-01.5 states the title, the status and the elapsed time, and not the summary. Add the summary of an ended Subagent to the open row.",
+        "source": "LP-223",
+        "verdict": "in-part",
+        "rows": ["SA-01.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SA-01.18"]
+        }
+      },
+      {
+        "words": "SP-CH-14 and SP-CH-11: Mod-click and middle-click open a Subagent in the other place. For the row of a Subagent in the timeline, only Mod-click with \"Side panel\" has a line (SA-01.10). No line has a middle-click on the timeline row, or a Mod-click or middle-click with \"Main view\" (the right panel opens). TH-26 and SA-08 have these for the section \"Lineage\" and the tab, not for the timeline row.",
+        "source": "SP-CH-14",
+        "verdict": "in-part",
+        "rows": ["SA-01.10", "SA-01.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SA-01.19", "SA-01.20", "SA-01.21"]
+        }
+      },
+      {
+        "words": "SA-01.15 does not test its behaviour. It checks that no line \"Waiting · Read the logs\" shows while the turn runs. A Subagent of the running turn is not background work on any Harness (HI-60), and SA-06.2 shows that line only after the turn ends. So the step passes also when the Cursor adapter puts its Subagent into the background list. Use a state that differs: a Cursor turn with a Subagent ends, and the end of the timeline has no line of background work (BG-23); or prove BG-23 and HC-26 by the harness case only and remove the line.",
+        "source": "BG-23",
+        "verdict": "wrong",
+        "rows": ["SA-01.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      },
+      {
+        "words": "files of SA-01 do not have apps/web/src/components/chat/NativeChildWorkDialog.tsx. It is the read-only view \"Subagent work\" of what the children of a Harness Subagent did (\"Read only. These subagents cannot take messages.\"), and ChatView.tsx puts it into the actions of ProviderSubagentBar, which SA-01 lists.",
+        "source": "SA-01",
+        "verdict": "not-covered",
+        "rows": ["SA-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SA-01"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "subagents",
+    "round": 1,
+    "feature": "SA-02",
+    "read": "e5dcac07",
+    "listed": 36,
+    "covered": 34,
+    "items": [
+      {
+        "words": "AS-5301: with no `model`, the new thread takes the account, the model and the effort of the thread of the agent. No line has a `thread-start` with no `model`; SA-02.4 has an explicit model and SA-05.3 has only the default Permission mode.",
+        "source": "AS-5301",
+        "verdict": "in-part",
+        "rows": ["SA-02.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SA-02.19"]
+        }
+      },
+      {
+        "words": "AS-5303: with no `delivery`, a `thread-send` is a steer while a turn runs, and it starts a turn when no turn runs. SA-02.13 and SA-02.14 give `delivery` explicitly. No line has a `thread-send` with no `delivery` to a Subagent that works (the default that differs from the other choice, the queue).",
+        "source": "AS-5303",
+        "verdict": "in-part",
+        "rows": ["SA-02.13", "SA-02.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SA-02.20", "SA-02.21"]
+        }
+      },
+      {
+        "words": "Two assumptions give a different input of `thread-send`. AS-5303 (SA-02, cited by SA-02.13 and SA-02.14) has `thread`, `message`, `delivery`. AS-7305 (app control, proof module-test) has `thread`, `text`, `attachments`, `delivery`. A builder cannot make one Tool from both. Keep one: one field name for the text, and say if `attachments` is a field. AS-7305 and AS-5304 agree on `thread-stop`.",
+        "source": "AS-5303",
+        "verdict": "wrong",
+        "rows": ["AS-5303", "AS-7305", "SA-02.13", "SA-02.14"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-5303 has the lower number, so it stays. The fault is in AS-7305 of app-control: its field `text` is `message` in AS-5303. The entry for that area is written."
+        }
+      }
+    ]
+  },
+  {
+    "area": "subagents",
+    "round": 1,
+    "feature": "SA-03",
+    "read": "c2c9ca4c",
+    "listed": 5,
+    "covered": 5,
+    "items": []
+  },
+  {
+    "area": "subagents",
+    "round": 1,
+    "feature": "SA-04",
+    "read": "d671ec1c",
+    "listed": 24,
+    "covered": 21,
+    "items": [
+      {
+        "words": "AS-5304: `thread-stop` does what the Stop of a person does (HI-02), so it also stops the background work of the target thread: its commands, Monitors and Subagents, the delegated ones too. SA-04.11 to SA-04.13 and AU-14.48 check only a turn, a named Subagent and an idle thread. No line has a `thread-stop` on a thread with background work.",
+        "source": "AS-5304",
+        "verdict": "in-part",
+        "rows": ["SA-04.11", "SA-04.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SA-04.15"]
+        }
+      },
+      {
+        "words": "AS-5307: for a Subagent that Cursor started, the button \"Stop subagent {title}\" does not show in the timeline, in the section \"Lineage\" and in the tab \"Subagents\". SA-04.14 has the timeline and SA-08.7 has the tab. No line has the section \"Lineage\", and TH-42.11 states the button with no Harness.",
+        "source": "AS-5307",
+        "verdict": "in-part",
+        "rows": ["SA-04.14", "TH-42.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SA-04.16"]
+        }
+      },
+      {
+        "words": "AS-5307: on Cursor, a Stop of the turn stops the Subagent. No line has a Cursor thread with a Subagent that works and a click on \"Stop generation\".",
+        "source": "AS-5307",
+        "verdict": "not-covered",
+        "rows": ["SA-04.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SA-04.17"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "subagents",
+    "round": 1,
+    "feature": "SA-05",
+    "read": "cee862cf",
+    "listed": 13,
+    "covered": 13,
+    "items": []
+  }
+]

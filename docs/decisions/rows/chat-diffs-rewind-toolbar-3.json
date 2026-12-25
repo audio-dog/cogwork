@@ -1,0 +1,342 @@
+[
+  {
+    "id": "DI-11.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn changed `a.ts` with the edit tool of the Harness, and the right panel is closed. A person opens the row of the edit in the activity log and clicks \"Open diff\". The right panel opens on the tab \"Diff\", with the diff of `a.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L45"
+    ],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["LP-214", "GC-A1"]
+  },
+  {
+    "id": "DI-11.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel shows the tab \"Files\". A person clicks \"Open diff\" in the row of an edit. The right panel shows the tab \"Diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["LP-214"]
+  },
+  {
+    "id": "DI-11.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn changed `a.ts` with one edit and `b.ts` with a second edit. A person clicks \"Open diff\" in the row of the first edit. The tab \"Diff\" shows the change of `a.ts`, and it does not show `b.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["EF-1", "LP-214"]
+  },
+  {
+    "id": "DI-11.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Open diff\" in the row of an edit. The source picker of the tab \"Diff\" shows \"Tool call\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L700"
+    ],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["LP-214", "GC-A1"]
+  },
+  {
+    "id": "DI-11.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn changed the file `notes.txt` with the shell command `printf 'x' >> notes.txt` and with no edit tool. A person opens the row of the command in the activity log. The row shows the command and its output, and it has no button \"Open diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["MA-410"]
+  },
+  {
+    "id": "DI-11.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "On Cursor, a turn wrote the file `new.txt` with the write tool, which gives the text of the file and no diff. A person clicks \"Open diff\" in the row of the write. The tab \"Diff\" shows \"The provider recorded file content without a diff.\", then \"Recorded content after\", and then the text of the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1910",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/toolCallDiff.ts#L169"
+    ],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["EF-1"]
+  },
+  {
+    "id": "DI-11.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project has a turn that changed a file with the edit tool. A person opens the row of the edit in the activity log. The row shows the path of the file and the counts of lines, and it has no button \"Open diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["AS-4504", "AS-304", "GC-41"]
+  },
+  {
+    "id": "DI-11.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows an edit of the last turn with the source \"Tool call\". A person clicks \"Edit from here\" under the last sent message, and then \"Revert and keep changes\". The source picker of the tab shows \"Changes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L501"
+    ],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-11.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "On Codex, one edit changed `a.ts` with a diff of 300 KB, and then `b.ts` with a diff of one line. A person clicks \"Open diff\" in the row of the edit. A note above the diff shows \"This tool call changed 2 files. The recorded patch omits 1 of them.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1897",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/WireProjection.ts#L34"
+    ],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["GC-A1", "EF-1"]
+  },
+  {
+    "id": "DI-11.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One edit changed `a.ts` with a diff of 300 KB. A person clicks \"Open diff\" in the row of the edit. A note above the diff shows \"This preview exceeds the size limit. Changes shown are incomplete.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1890",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/WireProjection.ts#L34"
+    ],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["GC-A1", "EF-1"]
+  },
+  {
+    "id": "DI-11.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "On Claude Code, the edit tool failed for `a.ts`, so the Harness gave no diff and no text of the file. A person clicks \"Open diff\" in the row of the edit. The tab \"Diff\" shows \"No patch available for this selection.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1934"
+    ],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["GC-A1", "EF-1"]
+  },
+  {
+    "id": "DI-11.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "On Cursor, a turn wrote the empty file `empty.txt` with the write tool. A person clicks \"Open diff\" in the row of the write. The tab \"Diff\" shows \"Recorded content after\" and then \"Empty content.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1921"
+    ],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["GC-A1", "EF-1"]
+  },
+  {
+    "id": "DI-11.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Diff layout\" is \"Split\" on the page \"Diffs & pull requests\" of Settings. A person clicks \"Open diff\" in the row of an edit in the activity log. The tab \"Diff\" shows the old lines and the new lines of the edit side by side.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-11",
+    "cites": ["SP-DI-11"]
+  },
+  {
+    "id": "DI-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 12 lines to `a.ts` and removed 3 lines from it with one edit. A person opens the row of the edit in the activity log. The row shows \"+12\" and \"-3\", and the counts have the accessible name \"12 additions, 3 deletions\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["LP-214"]
+  },
+  {
+    "id": "DI-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 12 lines and removed 3 lines in two files. A person opens the tab \"Diff\" and selects the source \"Latest turn\". The toolbar shows \"+12\" and \"-3\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L46",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1713"
+    ],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["GC-43"]
+  },
+  {
+    "id": "DI-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 2 lines to `a.ts` with the edit tool, and it made the file `b.txt` of 5 lines with a shell command. A person selects the source \"Latest turn\" in the tab \"Diff\". The toolbar shows \"+7\" and \"-0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["GC-43", "HT-901", "HM-10"]
+  },
+  {
+    "id": "DI-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 2 lines to `a.ts`, and it merged a branch that adds the file `c.txt`. A person selects the source \"Latest turn\" in the tab \"Diff\". The toolbar shows \"+2\" and \"-0\", and the tab does not show `c.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["GC-43"]
+  },
+  {
+    "id": "DI-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 2 lines to `a.ts`. A person then adds 10 lines to `a.ts` by hand, and selects the source \"Latest turn\" in the tab \"Diff\". The toolbar shows \"+2\" and \"-0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["GC-43"]
+  },
+  {
+    "id": "DI-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 2 lines to `a.ts` and 5 lines to `b.ts`. A person selects the source \"Latest turn\" in the tab \"Diff\". The row of `a.ts` shows \"+2\", and the row of `b.ts` shows \"+5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["LP-150", "GC-43"]
+  },
+  {
+    "id": "DI-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Blue & orange\" in \"Diff colors\" on the page \"Diffs & pull requests\" of Settings, and opens the row of an edit in the activity log. The count of the added lines is blue, and the count of the removed lines is orange.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["SP-DI-11", "SP-DI-12", "SP-DI-5", "SP-DI-8"]
+  },
+  {
+    "id": "DI-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Blue & orange\" in \"Diff colors\", and opens the tab \"Diff\" of a thread. The counts in the toolbar have the same two colours as the added lines and the removed lines of the diff.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["SP-DI-11", "SP-DI-12"]
+  },
+  {
+    "id": "DI-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the same worktree folder. While a turn of the first thread adds 2 lines to `a.ts`, a turn of the second thread adds 5 lines to `b.ts`. A person selects the source \"Latest turn\" in the tab \"Diff\" of the first thread. The toolbar shows \"+7\" and \"-0\", and a notice above the files shows \"Another thread worked in this folder during this turn. The diff can include its changes.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["GC-43", "AS-4401"]
+  },
+  {
+    "id": "DI-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 1,234 lines to `a.ts` and removed 3 lines from it. A person selects the source \"Latest turn\" in the tab \"Diff\". The toolbar shows \"+1.2k\" and \"-3\", and the counts have the accessible name \"1234 additions, 3 deletions\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/DiffStatLabel.tsx#L6"
+    ],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["GC-43", "CD-04"]
+  },
+  {
+    "id": "DI-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One edit added 1,234 lines to `a.ts`. A person opens the row of the edit in the activity log. The row shows \"+1.2k\", and the counts have the accessible name \"1234 additions, 0 deletions\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/V2ItemInspector.tsx#L459"
+    ],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["LP-214", "CD-04"]
+  },
+  {
+    "id": "DI-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `api` and `web`. The last turn added 2 lines to a file of `api` and 5 lines to a file of `web`. A person selects the source \"Latest turn\" and the Repository `api` in the tab \"Diff\". The toolbar shows \"+2\" and \"-0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["MA-905", "GC-43"]
+  },
+  {
+    "id": "DI-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `api` and `web`. The tab \"Diff\" shows `web`, and the last turn added 2 lines to a file of `api` only. A person selects the source \"Latest turn\". The toolbar shows \"+2\" and \"-0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["AS-4402", "GC-43"]
+  },
+  {
+    "id": "DI-13.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is on the branch `feature`, and its base branch is `main`. A person opens the tab \"Diff\" with the source \"Changes\". The toolbar shows \"feature\", an arrow, and a button with the text \"main\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L21",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1561"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-44", "GC-A1"]
+  },
+  {
+    "id": "DI-13.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the source \"Changes\" of the branch `feature` against `main`. The button of the base ref has the accessible name \"Change comparison target. Currently main\". A person points at the name of the branch, and a tooltip shows \"feature → main\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1577",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1604"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  }
+]

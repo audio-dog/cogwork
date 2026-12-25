@@ -1,0 +1,41 @@
+[
+  {
+    "id": "MA-1205",
+    "ticket": 1761,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor, a Skill of the one folder (SK-02) has the name `<name>`, with no prefix. On Claude Code and Codex the same Skill has the name `cogwork:<name>`. Ran, with `.claude-plugin/plugin.json` in the folder. So the text that selects a Skill is `/<name>` on Cursor and `/cogwork:<name>` on Claude Code.",
+    "reason": "A menu or an adapter that uses one name for the three Harnesses sends a name that Cursor does not have.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-skill-to-each-harness/docs/research/cogwork-skill-to-each-harness-cursor-turns.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1206",
+    "ticket": 1761,
+    "kind": "finding",
+    "system": "shared",
+    "words": "What makes an approval request on Cursor, by the options of `@cursor/sdk` (ran, 1.6.0, folders below the home folder). With the sandbox on and `local.onToolApproval` set (Supervised and Auto with Auto-review on, Auto-accept edits with Auto-review off): the edit tool and the shell write in the working folder with no request; the edit tool makes a `write` request (\"Out of workspace\") for a file outside it; a shell command that writes outside the workspace folders fails with \"Operation not permitted\" and makes no request. With the sandbox on and no handler, the SDK refuses the write of the edit tool outside the working folder, and nobody is asked. With the sandbox off and no handler (Full access), each write works with no request. With the sandbox off and a handler set, each shell command makes a request (\"Not in allowlist\"), also in the working folder. So in Full access the adapter gives no `local.onToolApproval`.",
+    "reason": "CU-04 puts the approval request of Cursor in the first build. The last sentence is an inference from the last two cases; FK-22 used the same form for `bypassPermissions`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-skill-to-each-harness/docs/research/cogwork-skill-to-each-harness-cursor-turns.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-Q15",
+    "ticket": 1761,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Sandbox off and `local.onToolApproval` set for Supervised and Auto-accept edits. Sandbox on, Auto-review on and `local.onToolApproval` set for Auto. The picker or the documentation says that Cursor does not ask for an edit in the working folder, unless the build finds a way.",
+    "reason": "The question for the maintainer: Which options of the Cursor SDK does the adapter use below Full access? Supervised says \"Ask before commands and file changes.\", but with the options of ADR 0052 (sandbox on) a Cursor agent runs commands and edits files in the working folder with no request (ran). With the sandbox of the SDK off and the approval callback `local.onToolApproval` set, each shell command asks, but an edit in the working folder still does not. What the answer changes: Sandbox off: the person sees a card for each command, and no sandbox holds a command that the person approves. Sandbox on: almost no card shows on Cursor, a command that writes outside the workspace fails with \"Operation not permitted\", and Supervised does not do what its text says. The new rows MA-1005 (the table of native values: it has sandbox off for Supervised and sandbox on for Auto-accept edits) and MA-1006 (which action asks in each mode) already give an answer for Cursor, as an inference; they wait for this answer. MA-129 is the \"not verified\" finding that the answer closes. These rows already state the recommended answer: MA-1005, MA-1006.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1761"],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  }
+]

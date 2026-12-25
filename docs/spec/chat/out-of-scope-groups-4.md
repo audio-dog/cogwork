@@ -1,0 +1,155 @@
+# Out of scope groups: the next sections of the area (part 4)
+
+This file continues [out-of-scope-groups.md](out-of-scope-groups.md). It holds the next sections of that
+file.
+
+## Not in this spec: remote access, mobile and Windows backends
+
+<!-- decisions:out-of-scope RM-01, RM-02, RM-03, RM-04, RM-05, RM-06, RM-07, RM-08, RM-08a, RM-09, RM-10, RM-11, RM-12, RM-13, RM-14, RM-15, RM-16, RM-17, RM-18, RM-19, RM-20 -->
+<!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->
+<!-- prettier-ignore-start -->
+- **RM-01** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Relay that links the host to the other devices of the person · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: A relay links the host to the other devices of the person with no port forwarding. Free for 3 hosts.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/routes/connect.tsx`
+- **RM-02** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Pair a device on a LAN or Tailscale · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: A one-time pairing link or QR code connects a second device.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/routes/pair.tsx`
+- **RM-03** (feature, Out (map), chat only, proof: none, the answer is Out (map)) SSH environments · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: The desktop app installs and starts a server on an SSH host and forwards its port.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/packages/ssh/package.json`
+    - `.repos/t3code/packages/ssh/src/auth.ts`
+    - `.repos/t3code/packages/ssh/src/command.ts`
+    - `.repos/t3code/packages/ssh/src/config.ts`
+    - `.repos/t3code/packages/ssh/src/errors.ts`
+    - `.repos/t3code/packages/ssh/src/launcherTestHarness.ts`
+    - `.repos/t3code/packages/ssh/src/tunnel.ts`
+    - `.repos/t3code/packages/ssh/tsconfig.json`
+- **RM-04** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Many machines in one client · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: The person connects to more than one server. A picker under the composer selects the machine for a new thread. Routes fail over.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/components/BranchToolbarEnvironmentSelector.tsx`
+- **RM-05** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Load balancing between machines · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: New threads in shared projects go to a machine that the app selects.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/components/settings/LoadBalancingSettings.tsx`
+- **RM-06** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Linked environments · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: Agents on one machine start, message, and read threads on a second machine.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/components/settings/LinkedEnvironmentsSettings.tsx`
+- **RM-07** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Continue a thread on another machine · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: A thread moves to a linked machine with its conversation, its commits, and its uncommitted files.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/components/chat/ThreadHandoffDialog.tsx`
+- **RM-08** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Access management for paired devices · Reason: Remote access, multi-user · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: Settings list paired sessions and devices. The person revokes them, requires approval for new devices, and makes tokens with limited scopes.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/components/settings/AuthorizedClientsSettings.tsx`
+- **RM-08a** (feature, Later, chat only, proof: none, the answer is Later) List of local MCP clients, with revoke · Reason: Local part. With AU-09 · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - Rows that bear on it
+    - **AU-09** (feature, Later, AFK, proof: none, the answer is Later) Cogwork as an MCP server for outside agents · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+- **RM-09** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Hosted web app · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: `app.t3.codes` is the web client for a server on the machine of the person.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/components/HostedEmptyState.tsx`
+- **RM-10** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Desktop app as a remote only · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: A switch turns off the local server. The app then drives remote hosts only.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/components/settings/LocalEnvironmentSetting.tsx`
+- **RM-11** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Environments map · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: A map shows the machines and their links. The person drags from one machine to another to link them.
+  - Files of t3code to read before the build
+    - `.repos/t3code/apps/web/src/components/settings/EnvironmentsMap.tsx`
+- **RM-12** (feature, Later, chat only, proof: none, the answer is Later) WSL backend on Windows · Reason: Local · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: On Windows, the person selects a WSL distribution. Agents and projects run in it.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/install.md`
+    - `.repos/t3code/apps/desktop/src/wsl/DesktopWslBackend.ts`
+    - `.repos/t3code/apps/desktop/src/wsl/DesktopWslEnvironment.ts`
+    - `.repos/t3code/apps/desktop/src/wsl/DesktopWslServerTree.ts`
+    - `.repos/t3code/apps/desktop/src/wsl/wslPathParsing.ts`
+- **RM-13** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Mobile app · Reason: Mobile · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: iOS and Android apps drive a server on a second machine: threads, approvals, pull requests, settings. Drafts and queued messages work offline.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/install.md`
+- **RM-14** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Devices: simulators and emulators beside the thread · Reason: Mobile · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: An iOS Simulator, an Android Emulator, or an Android phone shows live beside the thread. The person clicks and types on it. Agents drive it with `device_*` tools.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/devices.md`
+    - `.repos/t3code/apps/web/src/components/device/DeviceAndroidFoldControls.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceControlsRail.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceDuoControls.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceDuoGlyph.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceDuoViewport.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceHostAvailability.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceHostUpdates.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceLoadingView.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DevicePanel.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DevicePhoneViewport.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceSetup.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceStreamView.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceToolVersions.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceToolsPanel.tsx`
+    - `.repos/t3code/apps/web/src/components/device/DeviceWorkspace.tsx`
+    - `.repos/t3code/apps/web/src/components/device/deviceFold.ts`
+    - `.repos/t3code/apps/web/src/components/device/deviceFrameLayout.ts`
+    - `.repos/t3code/apps/web/src/components/device/deviceHubApi.ts`
+    - `.repos/t3code/apps/web/src/components/device/deviceHubAtoms.ts`
+    - `.repos/t3code/apps/web/src/components/device/deviceModels.ts`
+    - `.repos/t3code/apps/web/src/components/device/deviceStreamScreen.ts`
+    - `.repos/t3code/apps/web/src/components/device/deviceStreamSession.ts`
+    - `.repos/t3code/apps/web/src/components/device/models/ipad-pro-13-m5-magic-keyboard.glb`
+    - `.repos/t3code/apps/web/src/components/device/models/ipad-pro-13-m5.glb`
+    - `.repos/t3code/apps/web/src/components/device/models/iphone-18-pro-max.glb`
+    - `.repos/t3code/apps/web/src/components/device/models/iphone-18-pro.glb`
+    - `.repos/t3code/apps/web/src/components/device/models/iphone-duo.glb`
+    - `.repos/t3code/apps/web/src/components/device/models/sources.json`
+    - `.repos/t3code/apps/web/src/components/device/mountDeviceViewer.ts`
+    - `.repos/t3code/apps/web/src/components/device/phoneTrackpad.ts`
+    - `.repos/t3code/apps/web/src/components/device/useDeviceControls.ts`
+- **RM-15** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Device hosts · Reason: Mobile, remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: Simulators on a second machine over SSH, or from a Simlock pool (alpha).
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/devices.md`
+    - `.repos/t3code/apps/web/src/components/settings/DeviceSourcesSettings.tsx`
+- **RM-16** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Add a machine by an email request (N) · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: `t3 connect --for <email>` prints a code. Within 7 days, the person approves the machine under "Machines waiting to join" on a signed-in device.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/server/src/cli/connectRequest.ts`
+    - `.repos/t3code/apps/web/src/components/cloud/HostRequests.tsx`
+- **RM-17** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Name and icon of an environment (N) · Reason: One machine · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: "Rename…", `t3 environment name`, or `environmentName` in `settings.json` names a machine on all devices. A menu sets the machine icon.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/components/settings/RenameEnvironmentDialog.tsx`
+    - `.repos/t3code/apps/web/src/components/settings/EnvironmentIconPicker.tsx`
+- **RM-18** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Pair directly on a found route (N) · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: On a route that T3 Code found for a T3 Connect machine, a button makes the route independent of T3 Connect.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/components/settings/EnvironmentRoutesList.tsx`
+- **RM-19** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Machines that are often offline (N) · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: A server measures its uptime. Below 22 hours on most days, clients do not wait for it, and load balancing selects it last. No setting.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/server/src/cloud/alwaysOn.ts`
+- **RM-20** (feature, Out (map), chat only, proof: none, the answer is Out (map)) Read a thread on a linked machine (N) · Reason: Remote access · Sources: [1](https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md) [2](https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697)
+  - In t3code: A delegated task or a thread link on a linked machine opens read-only in the right panel. "Connect to interact" pairs the client.
+  - Files of t3code to read before the build
+    - `.repos/t3code/docs/user/remote-access.md`
+    - `.repos/t3code/apps/web/src/routes/_chat.linked.$viaEnvironmentId.$linkedEnvironmentId.$linkedThreadId.tsx`
+<!-- prettier-ignore-end -->
+<!-- decisions:end -->

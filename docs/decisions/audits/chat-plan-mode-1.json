@@ -1,0 +1,181 @@
+[
+  {
+    "area": "plan-mode",
+    "round": 1,
+    "feature": "PL-01",
+    "read": "05733406",
+    "listed": 23,
+    "covered": 21,
+    "items": [
+      {
+        "words": "PM-35: the Cogwork Tool `projects` lists and reads in each Permission mode, and an add, a clone, a change and a remove need Full access outside plan mode. PL-01 does not list the row, and no feature lists it. PL-01 lists the same kind of refusal (AM-02, TO-09, GC-22). Link it, or hand it to the feature of the Tool.",
+        "source": "PM-35",
+        "verdict": "not-covered",
+        "rows": ["PM-35"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PM-35", "PL-01.11"]
+        }
+      },
+      {
+        "words": "DL-06: the action Start over of the `work-items` Tool is for a thread in Full access outside plan mode, so a thread in plan mode is refused. PL-01 does not list the row, and no feature lists it.",
+        "source": "DL-06",
+        "verdict": "not-covered",
+        "rows": ["DL-06"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DL-06", "PL-01.12"]
+        }
+      },
+      {
+        "words": "The prose of docs/spec/chat/plan-mode.md states behaviour, which write.md task 5 does not permit: 'A thread can start in plan mode, and its agent then writes a plan for the one who started the thread. The plan shows as a card in the timeline, and the row of the thread shows that the plan waits.' Also 'which is a part of the thread details card' and the lead sentences of the parts. Each claim has a row, so nothing is lost.",
+        "source": "FS-D6",
+        "verdict": "wrong",
+        "rows": ["PL-01.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      }
+    ]
+  },
+  {
+    "area": "plan-mode",
+    "round": 1,
+    "feature": "PL-02",
+    "read": "decd3f8c",
+    "listed": 16,
+    "covered": 14,
+    "items": [
+      {
+        "words": "LP-239: selected text gets a toolbar with 'Cite' and 'Ask in side chat'. PL-02.15 names only 'Cite' for text of a plan card, and no PL-02 line names 'Ask in side chat'. TH-37.1 has the two for a reply, not for a plan.",
+        "source": "LP-239",
+        "verdict": "in-part",
+        "rows": ["PL-02.15", "LP-239"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PL-02.15", "PL-02.19"]
+        }
+      },
+      {
+        "words": "LP-290: each quote chip has 'Add comment to citation'. PL-02.16 shows the chip with the quote and does not name the control.",
+        "source": "LP-290",
+        "verdict": "in-part",
+        "rows": ["PL-02.16", "LP-290"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PL-02.18"]
+        }
+      },
+      {
+        "words": "These lines state more than their cited rows. LP-240 gives no source for the title (PL-02.1 takes it from the first heading), and none of 'Save plan to workspace', 'Workspace path', 'Cancel', 'Save' (PL-02.11 to .13). The values agree with apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-plan.tsx and with t3code ProposedPlanCard.tsx, so the builder is not misled. The next agent can reject this with that reason, or add the prototype as a source.",
+        "source": "LP-240",
+        "verdict": "wrong",
+        "rows": ["PL-02.1", "PL-02.11", "PL-02.12", "PL-02.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PL-02.1", "PL-02.11", "PL-02.12", "PL-02.13"]
+        }
+      },
+      {
+        "words": "PL-02.10 ends in a downloaded file ('The computer gets a Markdown file'). 'What a Scenario can do' has no download, and AS-2321 replaces browser, editor, folder, notification and clipboard calls, not downloads. A blob download in Electron with no handler opens a native save dialog (inference; grep finds no will-download in apps/desktop/src). The verification-proof area needs a row for it, and the line needs the place and the name of the file.",
+        "source": "LP-240",
+        "verdict": "wrong",
+        "rows": ["PL-02.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PL-02.10"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "plan-mode",
+    "round": 1,
+    "feature": "PL-03",
+    "read": "3b5d7500",
+    "listed": 16,
+    "covered": 16,
+    "items": []
+  },
+  {
+    "area": "plan-mode",
+    "round": 1,
+    "feature": "PL-04",
+    "read": "efd7e750",
+    "listed": 12,
+    "covered": 12,
+    "items": [
+      {
+        "words": "These lines state more than their cited rows (LP-293, SP-AP-48, MA-412): the count form '1/3', the buttons 'Expand tasks, 1 of 3 completed' and 'Collapse tasks, 1 of 3 completed', 'All done', and that the section does not show with no list. No row holds them. All agree with TasksSection in layout-prototype-chrome-details-tasks-usage.tsx and with t3code ThreadDetailsTasks.tsx (PL-04.4 with ThreadDetailsPanel.tsx), so the builder is not misled. The next agent can reject this with that reason.",
+        "source": "LP-293",
+        "verdict": "wrong",
+        "rows": ["PL-04.1", "PL-04.4", "PL-04.5", "PL-04.6", "PL-04.9"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "LP-293 names Tasks as a part of the details card, and the prototype has the words and the states of that part. CD-06 says that the spec writes a line from the row or from the prototype. PL-04.1, PL-04.4, PL-04.5, PL-04.6 and PL-04.9 each have the file of the prototype in `sources`, and each value is in that file."
+        }
+      }
+    ]
+  },
+  {
+    "area": "plan-mode",
+    "round": 1,
+    "feature": "PL-05",
+    "read": "23110536",
+    "listed": 20,
+    "covered": 17,
+    "items": [
+      {
+        "words": "SL-05: a child thread cannot have more than its parent, and the row cites t3code delegatedTaskModes.ts. That file refuses a child in 'default' mode when the parent is in plan mode (interaction_mode_escalation_denied), and a child with no mode given inherits plan mode. No line has a plan-mode agent that calls thread-start. AM-03 names only the Permission mode, and AS-3001 gives an optional planMode with no default, so a builder can let a plan-mode agent start a child that edits files.",
+        "source": "SL-05",
+        "verdict": "not-covered",
+        "rows": ["SL-05", "AS-3001", "PL-05.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PL-05.15", "PL-05.16"]
+        }
+      },
+      {
+        "words": "WM-06 and SL-16: a thread that an agent started in plan mode gives its plan to the parent agent. Only the Subagent case has a line (PL-05.3). PL-05.2 starts a fork in plan mode, and no line or assumption says that the fork gives its plan to the parent. PL-03.1 and the reason of AS-3001 treat the fork only as a thread that waits for the person.",
+        "source": "WM-06",
+        "verdict": "in-part",
+        "rows": ["PL-05.3", "PL-05.2", "PL-03.1", "AS-3001"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PL-05.12", "PL-03.9", "AS-3001"]
+        }
+      },
+      {
+        "words": "WM-06 and MA-509: after the accept, the agent does the work in the same Run and gives its result. PL-05.9 checks the thread and the mode, and PL-05.11 checks one row in the filter Runs. One thread can hold two Runs in sequence (WR-G1), so both lines pass when Cogwork starts a second Run. No line shows the Run that ends as done with its result.",
+        "source": "MA-509",
+        "verdict": "in-part",
+        "rows": ["PL-05.9", "PL-05.11", "WM-06", "MA-509"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PL-05.13", "PL-05.14"]
+        }
+      },
+      {
+        "words": "AS-3001 assumes a new input planMode (true or false). CD-07 decides it: t3code has the input interactionMode ('plan', 'default', or for a child 'inherit') on delegate_task and t3_thread_launch, and the rows do not give a different one. The assumption also leaves out what a call with no value does. PL-05.1 and PL-05.2 use planMode. Only the question of fork plus plan mode in one call can stay open.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["AS-3001", "PL-05.1", "PL-05.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3001", "PL-05.1", "PL-05.2"]
+        }
+      },
+      {
+        "words": "PL-05.3 states that the parent gets 'the full text of the plan'. No cited row says it (WM-06, SL-16, TO-60). The reason of TO-60 says that t3code puts the result into the wake message up to 16,000 bytes. Only the open assumption AS-3002, which is about reminders and is not cited, says 'full text'. Decide the limit, or take 'full' out of the line.",
+        "source": "TO-60",
+        "verdict": "wrong",
+        "rows": ["PL-05.3", "AS-3002"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PL-05.3", "AS-3002"]
+        }
+      }
+    ]
+  }
+]

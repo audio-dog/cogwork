@@ -1,0 +1,289 @@
+[
+  {
+    "id": "MO-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"GPT-5.6\". A person opens the model picker of the composer. The column \"Effort\" has the lines \"Low\", \"Medium\", \"High\" and \"Extra High\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["SP-MP-27"]
+  },
+  {
+    "id": "MO-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Opus 5\" with the effort \"High\", and the default of the Harness is \"Medium\". A person opens the model picker of the composer. The line \"High\" has a check mark, and the line \"Medium\" has the text \"Default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["SP-MP-50"]
+  },
+  {
+    "id": "MO-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Composer 2.5\" of Cursor, which has no effort levels. A person opens the model picker of the composer. The column \"Effort\" shows \"No effort levels\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["SP-MP-50", "AS-3911"]
+  },
+  {
+    "id": "MO-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Composer 2.5\" of Cursor, which has no effort levels. A person looks at the footer of the composer. The model button shows \"Composer 2.5\" and no effort.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["HI-01", "LP-280"]
+  },
+  {
+    "id": "MO-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Opus 5\" with the effort \"Max\". A person selects \"GPT-5.6\" in the model picker of the composer. The model button shows \"GPT-5.6\" and \"Extra High\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["SP-MP-29"]
+  },
+  {
+    "id": "MO-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Opus 5\" with the effort \"Max\". A person selects \"Composer 2.5\" and then \"Opus 5\" in the model picker of the composer. The model button shows \"Opus 5\" and \"Max\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["SP-MP-29"]
+  },
+  {
+    "id": "MO-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Opus 5\" with the effort \"Max\", and \"Haiku 5\" has only the levels \"Low\", \"Medium\" and \"High\" with \"Medium\" as its default. A person selects \"Haiku 5\" in the model picker of the composer. The model button shows \"Haiku 5\" and \"Medium\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["AS-3903", "AS-212"]
+  },
+  {
+    "id": "MO-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the composer of an open thread on \"Opus 5\" with the effort \"High\". A person presses Cmd+Shift+E (Ctrl+Shift+E on Windows and Linux). The model picker opens with the keyboard focus on the line \"High\" of the column \"Effort\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/composerEventScope.ts#L79"
+    ],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["KB-39"]
+  },
+  {
+    "id": "MO-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the terminal of an open thread. A person presses Cmd+Shift+E (Ctrl+Shift+E on Windows and Linux). The model picker does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["KB-39"]
+  },
+  {
+    "id": "MO-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A rule gives \"Composer: Increase Effort\" the key F7, and an open thread has the effort \"Medium\". A person presses F7 in the composer. The model button of the composer shows \"High\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["KB-40"]
+  },
+  {
+    "id": "MO-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A rule gives \"Composer: Decrease Effort\" the key F6, and an open thread has the effort \"Medium\". A person presses F6 in the composer. The model button of the composer shows \"Low\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["KB-38"]
+  },
+  {
+    "id": "MO-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person has no Keybinding rule of their own. A person opens the page Keybindings of Settings. The list has no row \"Composer: Increase Effort\" and no row \"Composer: Decrease Effort\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["SP-KB-111", "KB-38", "KB-40"]
+  },
+  {
+    "id": "MO-03.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person has no Keybinding rule of their own. A person clicks \"Add keybinding\" on the page Keybindings of Settings and opens the menu \"Command\". The menu has \"Composer: Increase Effort\" and \"Composer: Decrease Effort\", each with no key cap.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["SP-KB-111", "KB-38", "KB-40"]
+  },
+  {
+    "id": "MO-03.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person saves the key F7 for \"Composer: Increase Effort\" on the page Keybindings of Settings. The group \"Composer\" has a row \"Composer: Increase Effort\" with the mark \"Custom\", and the menu of the row has only \"Remove\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-03",
+    "cites": ["SP-KB-111"]
+  },
+  {
+    "id": "MO-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model \"GPT-5.6\" has the speeds \"Standard\" and \"Fast\". A person opens the model picker of the composer, clicks \"Fast\" in the footer and sends a message. The fake Codex gets the turn with the service tier of \"Fast\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L623"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": ["HA-03"]
+  },
+  {
+    "id": "MO-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"GPT-5.6\", which has the speeds \"Standard\" and \"Fast\", with no change of the speed. A person opens the model picker of the composer. The footer has a group of choices with \"Standard\" and \"Fast\" at its left, and \"Standard\" is the selected one.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L623"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Claude model has the option \"Fast mode\". A person opens the model picker of the composer. The footer has a group of choices with \"Standard\" and \"Fast\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L647"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model \"GPT-5.6\" has a speed with a description. A person opens the model picker of the composer and puts the pointer on that speed. A tooltip shows the description.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L616"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"GPT-5.6\" with the speed \"Standard\". A person clicks \"Fast\" in the footer of the model picker. The model button of the composer shows a bolt after the effort.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L168"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"GPT-5.6\", which has the speed \"Ultrafast\". A person clicks \"Ultrafast\" in the footer of the model picker. The model button of the composer shows a double bolt after the effort.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/EffortGlyph.tsx#L88"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses a model with no speed option and no option \"Ultracode\". A person opens the model picker of the composer. The footer has only the button \"Permissions: Full access\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L629"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": ["HI-01"]
+  },
+  {
+    "id": "MO-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses a Claude model that has the option \"Ultracode\". A person opens the model picker of the composer and clicks \"Ultracode\" in the footer. The button \"Ultracode\" is pressed, and the model button of the composer shows a workflow icon.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L666"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses a model with a choice of the context window, and \"1M\" is selected. A person looks at the footer of the composer. The model button shows \"1M\" after the effort.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L172"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses a model of Codex that has the option \"Cyber Access\" with \"Standard\" and \"Daybreak Blue\". A person opens the model picker of the composer. A row below the effort levels shows \"Cyber Access\" and, below it, \"Standard\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L396"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  }
+]

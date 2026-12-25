@@ -1,0 +1,162 @@
+[
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-10",
+    "read": "01a79c28",
+    "listed": 28,
+    "covered": 27,
+    "items": [
+      {
+        "words": "LP-D5 says that a shelf shows only when it has threads, \"This includes Settled\", and its reason names the difference: \"t3code always shows Settled, because it is a drop target.\" The drop is a part of TH-10 (TH-10.16), and TH-10 does not list LP-D5. The files of TH-10 do the other thing: `Sidebar.tsx` (line 2255) always puts the header \"Settled\" into the list, and it shows a drop box \"Settled\" when no thread is settled. TH-10.16 starts with the shelf open, so no line gives the case with no settled thread. TH-08.12 proves that the header does not show at rest; what a drag has as its target in that state is open. Link LP-D5 to TH-10, and add a line for the drag: no thread is settled, a person drags an active card, and the list has no shelf \"Settled\" to drop it on. If the drop box of t3code stays during the drag, that needs an assumption, because it is a different thing than LP-D5.",
+        "source": "LP-D5",
+        "verdict": "not-covered",
+        "rows": ["TH-10", "TH-10.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-10.22", "TH-10.23"]
+        }
+      },
+      {
+        "words": "The `files` of TH-10 have `packages/client-runtime/src/state/threadOrder.ts`. No file of `apps/web` imports it: only the two mobile apps, `threadListV2.ts` and `threadOrderHold.ts` do, for \"Arrange threads\" and \"Move up\" and \"Move down\" of mobile. The drag of the web sidebar uses `planSidebarThreadDrop` in `Sidebar.logic.ts`, with `threadSort.ts` and `pinOrderKey.ts`, which the list has. Remove `threadOrder.ts`.",
+        "source": "TH-10",
+        "verdict": "wrong",
+        "rows": ["TH-10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-10"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-11",
+    "read": "19c8bafb",
+    "listed": 31,
+    "covered": 30,
+    "items": [
+      {
+        "words": "LP-92 says \"A new action replaces it\", with no exception, and the prototype keeps one record: the undo of the last action only. TH-11.6 and TH-11.7 show it only for two different actions (a settle, then an archive). For the same action two times, `showThreadUndoNotice.ts` of the `files` does a different thing: it counts the two (\"Settled 2,\") and \"Undo\" brings the two threads back. An agent that builds from that file passes each line and loses the decision. Add a line: a person settles a first and a second thread in 5 seconds, the footer row shows \"Settled,\" with no number, and \"Undo\" brings only the second thread back.",
+        "source": "LP-92",
+        "verdict": "in-part",
+        "rows": ["TH-11.6", "TH-11.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-11.23", "TH-11.24"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-12",
+    "read": "fe8e42a9",
+    "listed": 58,
+    "covered": 54,
+    "items": [
+      {
+        "words": "SP-TH-121 gives the effort of the text generation model the default `low`, and SP-TH-68 gives the model the default `codex:gpt-6-luna`, shown as \"GPT-5.6 mini\". TH-12.25 and TH-12.41 say \"the default model\" and \"the default effort\" with no value, and no other line of the feature gives the two values. \"The default effort\" has two meanings here: the default level of the Harness is \"Medium\" (TH-12.24, AS-212), and the default of the setting is \"Low\". State the values: after the reset the trigger shows \"GPT-5.6 mini\" and the effort button shows \"Low\".",
+        "source": "SP-TH-121",
+        "verdict": "in-part",
+        "rows": ["TH-12.25", "TH-12.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-12.25", "TH-12.41"]
+        }
+      },
+      {
+        "words": "AS-211 says that Cogwork ignores a text generation model that the machine does not have and uses the default model, and SP-FR-132 says that the value is ignored and the next source gives the value. TH-12.23 shows only the problem text and the trigger, and the trigger shows the ignored model \"Codex · gpt-0\". No line shows which model writes the title. Add a line: the machine Settings file has `codex:gpt-0`, a person chooses \"Regenerate title\" on a thread, and the fake Harness gets the request for the title with the default model.",
+        "source": "AS-211",
+        "verdict": "in-part",
+        "rows": ["TH-12.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-12.52"]
+        }
+      },
+      {
+        "words": "AS-212 has three statements for a stored effort that the Harness of the model does not have: the default level of the Harness applies to the text generation model, the effort button shows this level, and the file keeps its value. TH-12.24 has only the button. No line shows that the request for the title has this level, and no line shows that the machine Settings file still has `max`.",
+        "source": "AS-212",
+        "verdict": "in-part",
+        "rows": ["TH-12.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-12.53", "TH-12.54"]
+        }
+      },
+      {
+        "words": "SP-TH-4 says that each definition row of the page Threads is read-only when the file of the level does not parse, with the tooltip \"{path} does not parse. Repair the file to change this setting.\" The row \"Text generation model\" is such a row and is a part of TH-12. TH-12 does not list SP-TH-4. TH-12.36 has only the text area of \"Thread title instructions\", and SP-TH-75 says that this text area has no tooltip. No line has the model picker and the effort button of the row in this state, or their tooltip \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+        "source": "SP-TH-4",
+        "verdict": "not-covered",
+        "rows": ["TH-12", "TH-12.36"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-12.55", "TH-12.56"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-13",
+    "read": "0811f3dc",
+    "listed": 24,
+    "covered": 23,
+    "items": [
+      {
+        "words": "SP-GE-35 gives the real effect of each setting of the page General, and one of its clauses is of this feature: \"`sidebar.workingSection`: the Working section of the sidebar.\" TH-13 does not list the row. Only TH-10, TH-44 and TH-46 list it, for other clauses. The effect has a line, TH-13.11, which cites only SP-GE-19. Link SP-GE-35 to TH-13 and add it to the `cites` of TH-13.11.",
+        "source": "SP-GE-35",
+        "verdict": "not-covered",
+        "rows": ["TH-13", "TH-13.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-13", "TH-13.11"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 2,
+    "feature": "TH-14",
+    "read": "d120c429",
+    "listed": 36,
+    "covered": 34,
+    "items": [
+      {
+        "words": "SET-07 says that the choice in the View menu is not a setting: the app remembers it from use. TH-14 has the View menu and does not list SET-07. In t3code the two choices are settings of Labs, so an agent that builds from the `files` makes two settings. No line of TH-14 shows that the app remembers the choice. TH-47.32 shows it for the Worktree view only, and no line of a feature shows it for \"Two-line rows\". Link SET-07, and add a line: the view is \"Project\" and \"Two-line rows\" is on, a person starts the app again on the same Data folder, and the two choices are the same.",
+        "source": "SET-07",
+        "verdict": "not-covered",
+        "rows": ["TH-14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-14.26", "TH-14.27"]
+        }
+      },
+      {
+        "words": "LP-107 says that a folder header moves and fades by the same rules as a row. The folder header is a part of TH-14, and TH-14 does not list LP-107. It lists only LP-109, which says where a folder has no motion, so an agent reads that a folder never moves. TH-08 and TH-15 list LP-107, and their lines (TH-08.14, TH-15.6) have only the header of a shelf. Link LP-107, and add a line for the state after the motion: in the Project view, a Project with no open thread gets one, and its folder shows with the row of the thread.",
+        "source": "LP-107",
+        "verdict": "not-covered",
+        "rows": ["TH-14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-14.28"]
+        }
+      },
+      {
+        "words": "SP-GE-48 is in the `bears` of TH-14 and in the `cites` of TH-14.5, and it does not bear on TH-14: it takes one sentence out of the description of the setting \"Working section\", which TH-13.10 proves. TH-14.5 states nothing from it. Its reason says \"The Labs sidebar is TH-14, Later\", and TH-14 is In, so the ticket of TH-14 tells its agent that the feature is not for this build. Remove SP-GE-48 from the `bears` of TH-14 and from the `cites` of TH-14.5. TH-13 keeps it.",
+        "source": "SP-GE-48",
+        "verdict": "wrong",
+        "rows": ["TH-14", "TH-14.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-14", "TH-14.5"]
+        }
+      }
+    ]
+  }
+]

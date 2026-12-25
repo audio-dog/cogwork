@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SP-TO-78",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Message, field \"Command\"\n\"Enter the command that starts the server.\"\nCommand server, and the field is empty or has only spaces.\nSetting: not a setting",
+    "reason": "the same\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-79",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Message, field \"URL\"\n\"Enter the server's URL.\"\nURL server, and the field is empty or has only spaces.\nSetting: not a setting",
+    "reason": "the same\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

@@ -1,0 +1,361 @@
+[
+  {
+    "id": "AQ-04.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person dismissed a question that blocks the turn. The fake Harness gets an answer with no choice of the person, and the timeline shows the next reply of the same turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["AS-6103"]
+  },
+  {
+    "id": "AQ-04.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question with options that takes no own answer. The placeholder of the composer is \"Choose an option above\", and the composer takes no text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-parts-submit.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261", "LP-287"]
+  },
+  {
+    "id": "AQ-04.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question with no options. The placeholder of the composer is \"Type your answer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261", "LP-287"]
+  },
+  {
+    "id": "AQ-04.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question with options that takes an own answer. The placeholder of the composer is \"Type your own answer, or leave this blank to use the selected option\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261", "LP-287", "LP-D11"]
+  },
+  {
+    "id": "AQ-04.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks one question that blocks the turn and takes an own answer. A person types \"Keep it for two releases\" in the composer and presses Enter, and the fake Harness gets \"Keep it for two releases\" as the answer to the question, and no steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["HI-46", "AS-6102"]
+  },
+  {
+    "id": "AQ-04.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows the first of three questions, which takes an own answer. A person types \"Keep it\" in the composer and presses Enter, and the drawer shows \"2/3\", and the fake Harness got no answer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["AS-6102", "HI-46"]
+  },
+  {
+    "id": "AQ-04.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person answered \"No alias\" to the question \"Old name\", and \"Engine types\" and \"Docs and ADRs\" to the question \"Scope\" of one request. The timeline shows the line \"Answered questions · Old name: No alias · Scope: Engine types, Docs and ADRs\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person answered a question, and the app starts again on the same Data folder. The thread shows the line \"Answered questions\" with the answer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["MA-407"]
+  },
+  {
+    "id": "AQ-04.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two requests with a question each wait in a thread. The drawer shows the first one, and after its answer the drawer shows the second one.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["PO-60"]
+  },
+  {
+    "id": "AQ-04.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn did work and then asks a question. The timeline shows the work of the turn, and not the line \"Worked for\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-219"]
+  },
+  {
+    "id": "AQ-04.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Branch changed from\" shows above the composer, and the agent asks a question. The drawer of the question shows and the banner does not, and after the answer the banner shows again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-267", "LP-266"]
+  },
+  {
+    "id": "AQ-04.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Your next message starts a fresh session\" shows above the composer, and the agent asks a question. The drawer of the question shows and the banner does not, and after the answer the banner shows again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-267", "LP-266"]
+  },
+  {
+    "id": "AQ-04.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Replying to\" shows above the composer, and the agent asks a question. The drawer of the question shows and the banner does not, and after the answer the banner shows again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-267", "LP-266"]
+  },
+  {
+    "id": "AQ-04.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types in the composer, and the agent asks a question during the typing. The drawer shows only after the person typed nothing for 1.5 seconds.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-262"]
+  },
+  {
+    "id": "AQ-04.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Tool calls in chat\" is \"Hide all\", and the agent asks a question. The drawer above the composer shows the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["SP-CH-14"]
+  },
+  {
+    "id": "AQ-04.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question of the agent waits. A person clicks \"Stop generation\", and the drawer goes and the turn stops.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "AQ-04.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question of the agent waits. The clock moves 24 hours forward, and the drawer continues to show the question, and the fake Harness got no answer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["HI-44", "SL-19"]
+  },
+  {
+    "id": "AQ-04.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Claude Code thread in \"Full access\" asks a question. The drawer above the composer shows the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["HI-48"]
+  },
+  {
+    "id": "AQ-04.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread calls the Tool `ask-person` with a question. The drawer above the composer shows the question, and the clock moves 6 minutes forward. A person clicks an option, and the agent gets the option as the result of the call in the same turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["HI-48", "TO-21", "TO-11"]
+  },
+  {
+    "id": "AQ-04.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Cursor thread calls the Tool `ask-person` with a question. The drawer above the composer shows the question, and a person clicks an option. The agent gets the option as the result of the call in the same turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["CU-03", "HI-48", "TO-21"]
+  },
+  {
+    "id": "AQ-04.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread in plan mode asks a question with the tool of Codex. The drawer above the composer shows the question, and the answer of the person reaches the fake Harness.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["HI-48"]
+  },
+  {
+    "id": "AQ-04.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness ends a call of the Tool `ask-person` while the question waits. The drawer above the composer goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["EN-23"]
+  },
+  {
+    "id": "AQ-04.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Run asks a question, and a person opens the thread of the Run. The drawer above the composer shows the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["WR-64", "AM-10", "SL-19"]
+  },
+  {
+    "id": "AQ-04.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Run asks a question. The clock moves 3 hours forward, and the Run did not end and the question continues to wait.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["AM-10", "SL-19", "SP-12"]
+  },
+  {
+    "id": "AQ-04.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question of a Run waits. A person clicks an option in the thread of the Run, and the agent continues its turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["AM-10", "WR-64"]
+  },
+  {
+    "id": "AQ-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows a question that takes an own answer. The composer shows the button \"Attach files\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatComposer.tsx#L1467-L1471"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": ["LP-280", "LP-261"]
+  },
+  {
+    "id": "AQ-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows a question that takes an own answer. A person clicks \"Attach files\" in the composer and selects `log.txt`, and the composer shows a chip `log.txt` in its text, with the button \"Remove log.txt\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": ["LP-286", "AS-4102"]
+  },
+  {
+    "id": "AQ-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows a question that takes an own answer. A person pastes an image into the composer, and the composer shows a tile above the text with a visible picture.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": ["LP-286", "AS-4102", "MA-624"]
+  },
+  {
+    "id": "AQ-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows a question that takes an own answer. A person drops `log.txt` on the composer, and the composer shows a chip `log.txt` in its text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": ["LP-286", "AS-4102"]
+  },
+  {
+    "id": "AQ-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer shows the chip `log.txt` for the answer to a question. A person clicks \"Remove log.txt\", and the chip goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": ["LP-286", "AS-4102"]
+  },
+  {
+    "id": "AQ-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer shows the chip `log.txt` for the answer to a question. A person types \"See the log\" and presses Enter, and the fake Harness gets an answer with \"See the log\" and the path of the saved `log.txt`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": ["SS-21", "AS-4102"]
+  }
+]

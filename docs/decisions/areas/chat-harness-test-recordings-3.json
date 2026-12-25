@@ -1,0 +1,266 @@
+[
+  {
+    "slug": "harness-test-recordings",
+    "spec": "chat",
+    "about": "the Recordings, the replay, the live runs and the first prototypes of the Harness test set",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7801,
+      "to": 7899
+    },
+    "reads": [],
+    "notHere": [],
+    "toOthers": [
+      {
+        "row": "TS-05",
+        "feature": "TC-01"
+      },
+      {
+        "row": "TS-05",
+        "feature": "TC-03"
+      },
+      {
+        "row": "TS-05",
+        "feature": "TC-11"
+      },
+      {
+        "row": "TS-05",
+        "feature": "TC-12"
+      },
+      {
+        "row": "TS-05",
+        "feature": "SA-04"
+      },
+      {
+        "row": "TS-05",
+        "feature": "TH-28"
+      },
+      {
+        "row": "TS-05",
+        "feature": "DI-09"
+      },
+      {
+        "row": "TS-05",
+        "feature": "AQ-10"
+      },
+      {
+        "row": "TS-05",
+        "feature": "CO-10"
+      },
+      {
+        "row": "TS-05",
+        "feature": "PS-03"
+      },
+      {
+        "row": "TS-05",
+        "feature": "PS-05"
+      },
+      {
+        "row": "MA-101",
+        "feature": "AQ-02"
+      },
+      {
+        "row": "MA-101",
+        "feature": "AQ-03"
+      },
+      {
+        "row": "MA-101",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "MA-101",
+        "feature": "AQ-10"
+      },
+      {
+        "row": "MA-101",
+        "feature": "PL-01"
+      },
+      {
+        "row": "MA-101",
+        "feature": "PL-04"
+      },
+      {
+        "row": "MA-101",
+        "feature": "CO-11"
+      },
+      {
+        "row": "MA-101",
+        "feature": "DI-08"
+      },
+      {
+        "row": "MA-101",
+        "feature": "DI-09"
+      },
+      {
+        "row": "MA-101",
+        "feature": "DI-12"
+      },
+      {
+        "row": "MA-101",
+        "feature": "PS-01"
+      },
+      {
+        "row": "MA-101",
+        "feature": "PS-04"
+      },
+      {
+        "row": "MA-101",
+        "feature": "PS-05"
+      },
+      {
+        "row": "MA-101",
+        "feature": "MO-01"
+      },
+      {
+        "row": "MA-101",
+        "feature": "SA-01"
+      },
+      {
+        "row": "MA-101",
+        "feature": "SA-02"
+      },
+      {
+        "row": "MA-101",
+        "feature": "SA-04"
+      },
+      {
+        "row": "MA-101",
+        "feature": "SA-06"
+      },
+      {
+        "row": "MA-101",
+        "feature": "SA-08"
+      },
+      {
+        "row": "MA-101",
+        "feature": "TH-28"
+      },
+      {
+        "row": "MA-101",
+        "feature": "TL-8"
+      },
+      {
+        "row": "MA-101",
+        "feature": "TL-11"
+      },
+      {
+        "row": "MA-101",
+        "feature": "SH-04"
+      },
+      {
+        "row": "MA-101",
+        "feature": "MS-04"
+      },
+      {
+        "row": "MA-101",
+        "feature": "MS-06"
+      },
+      {
+        "row": "MA-101",
+        "feature": "TC-02"
+      },
+      {
+        "row": "MA-101",
+        "feature": "TC-03"
+      },
+      {
+        "row": "MA-101",
+        "feature": "TC-06"
+      },
+      {
+        "row": "MA-101",
+        "feature": "TC-09"
+      },
+      {
+        "row": "MA-101",
+        "feature": "TC-12"
+      },
+      {
+        "row": "MA-101",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-101",
+        "feature": "US-04"
+      },
+      {
+        "row": "MA-101",
+        "feature": "US-08"
+      },
+      {
+        "row": "TS-32",
+        "feature": "TC-01"
+      },
+      {
+        "row": "AS-7802",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-115",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-115",
+        "feature": "TC-03"
+      },
+      {
+        "row": "MA-413",
+        "feature": "TC-01"
+      },
+      {
+        "row": "CU-01",
+        "feature": "PS-03"
+      },
+      {
+        "row": "CU-01",
+        "feature": "MO-01"
+      },
+      {
+        "row": "CU-01",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "AS-7801",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-120",
+        "feature": "SA-06"
+      },
+      {
+        "row": "TM-01",
+        "feature": "TC-01"
+      },
+      {
+        "row": "TM-02",
+        "feature": "TC-01"
+      },
+      {
+        "row": "TM-03",
+        "feature": "TC-01"
+      },
+      {
+        "row": "TM-04",
+        "feature": "TC-01"
+      },
+      {
+        "row": "TM-05",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-1207",
+        "feature": "TC-01"
+      },
+      {
+        "row": "AS-7804",
+        "feature": "TH-18"
+      },
+      {
+        "row": "AS-7804",
+        "feature": "AU-22"
+      }
+    ]
+  }
+]

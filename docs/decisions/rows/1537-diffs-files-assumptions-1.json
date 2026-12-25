@@ -1,0 +1,69 @@
+[
+  {
+    "id": "AS-4401",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-43 says that the turn diff can hold the changes of a different thread in a shared folder, and that the turn says so. No row gives the text, and t3code shows none. The spec assumes that the tab \"Diff\" shows a notice above the files of a turn when a turn of a different thread worked in the same folder between the two checkpoints. The notice is \"Another thread worked in this folder during this turn. The diff can include its changes.\" The other choice: each turn of a folder that two threads share shows the notice.",
+    "reason": "GC-43 asks for a statement at the turn. A turn with no other work in its folder has a correct diff, so a notice there is noise.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4402",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-905 says that the diff pane works on one Repository at a time, and t3code shows \"All repositories\" for a turn. No row says which Repository the pane shows first. For \"Changes\", \"Uncommitted\" and a commit, the first Repository is as in t3code: the working folder when it is a Repository, and if not, the Repository that a turn changed last. For a turn, it assumes that the pane keeps the selected Repository when the turn changed a file there, and if not, selects the first Repository that the turn changed. The other choice: the pane always keeps the selected Repository, and shows an empty diff for it.",
+    "reason": "A person who opens the diff of a turn looks for its changes. An empty diff of a Repository with no change looks like a turn that changed nothing.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4403",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The feature inventory gives a Mermaid file (`.mmd`) in the list of DI-07. DI-07a (In) and DI-07b (Later) divide that list, and neither of the two names Mermaid. The spec assumes that the rendered view of a Mermaid file is a part of DI-07a. The other choice: a Mermaid file shows only its source, and the view comes with DI-07b.",
+    "reason": "BR-12 is In, so Cogwork has a renderer for Mermaid diagrams. DI-07b holds the kinds that need a new program for each format.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4404",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "DI-07b and DI-17 are Later: ZIP, Office, EPUB, notebooks, fonts, audio, video, SQLite, TAR and disk images. No row says what the file viewer shows for such a file. The spec assumes the view that t3code has for a file with no preview: \"No preview for this file\" and \"Save it to open in an app that supports {extension} files.\" A notebook shows this view also. A PDF with a password shows \"This file requires a password.\" with the button \"Save file\" and no field, because the password prompt is a part of DI-17. AS-4204 decides the same for the preview of an attached file. The other choice: the tab \"Files\" does not open such a file.",
+    "reason": "A click on a file with no answer looks like a fault. t3code has these words for each kind that it does not know (CD-08). The file viewer and the preview of an attached file use one part of t3code (`AttachmentFilePreview.tsx`), so the two show the same.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4405",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The page \"Diffs & pull requests\" has two states that no Scenario can reach (SP-GE-58, SP-FR-214). The spec assumes the states of AS-210 for this page. Before the daemon gave the values the first time, the page shows its headings and no value. When the save of a value fails, the row shows the value of the file again, and a toast shows \"Setting not saved\" with the cause as its description. The other choice: the page shows the default values while it loads.",
+    "reason": "It is the same frame and the same row as on the page Threads, so the two pages do the same.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-GE-58", "SP-FR-214"]
+  },
+  {
+    "id": "AS-4406",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A thread with no Project works in a Scratch folder (CM-41), and the tab \"Files\" shows that folder (AS-304). t3code has a hidden project with the name \"No project\" for such a thread, so its file picker works there. Cogwork has no hidden Project, and no row speaks of the picker. The file picker lists the files of the Scratch folder of the open thread. \"No project\" shows in each place that has the name of the Project: above the list of the picker, and as the first part of the path in the header of an open file. A new thread with no Project and no folder shows \"Open a project to search its files.\" The other choice: the picker shows that text in each thread with no Project.",
+    "reason": "GC-01: a thread has one working folder, and the picker opens the files of that folder. AS-6305 decides the same for the search in file contents. \"No project\" is the text of LP-128 in the top row of such a thread, and the result is that of t3code.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

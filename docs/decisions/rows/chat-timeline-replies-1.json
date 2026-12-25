@@ -1,0 +1,419 @@
+[
+  {
+    "id": "TL-1.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn made two Tool calls and wrote the reply \"The tests pass\", and it ended after 2 minutes and 10 seconds. The timeline shows the message of the person, then the line \"Worked for 2m 10s\", then the reply. The Tool calls do not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217", "LP-201"]
+  },
+  {
+    "id": "TL-1.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the closed line \"Worked for 2m 10s\". A person clicks it. The Tool calls of the turn show between the line and the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "TL-1.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the line \"Worked for 2m 10s\", and clicks it again. The Tool calls of the turn do not show, and the reply continues to show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "TL-1.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\". A turn with a Tool call started and ended at 16:30, and it is 17:00. A person puts the pointer on the line \"Worked for {time}\". \"16:30\" shows on the line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217", "MA-439"]
+  },
+  {
+    "id": "TL-1.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A completed turn has the text \"I look at the tests\", then a Tool call, then the text \"The tests pass\". The timeline shows \"The tests pass\" below the line \"Worked for {time}\", and it does not show \"I look at the tests\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217", "HE-18"]
+  },
+  {
+    "id": "TL-1.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn made a Tool call and gave a plan, and it ended. The line \"Worked for {time}\" is closed, and the plan card shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "TL-1.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn made a Tool call and an HTML render, and it ended. The line \"Worked for {time}\" is closed, and the HTML render shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "TL-1.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The conversation compacted in a turn that also made a Tool call, and the turn ended. The line \"Worked for {time}\" is closed, and the line \"Context compacted\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "TL-1.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn started with a lifecycle line for a change of the model, and it made a Tool call and ended. The line \"Worked for {time}\" is closed, and the lifecycle line shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "TL-1.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent on Codex made a Tool call and asked a question that does not block the turn. The turn ended, and nobody answered the question. The line \"Worked for {time}\" is closed, and the drawer above the composer continues to show the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "TL-1.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent answered with one text and made no Tool call, and the turn ended. The timeline shows the reply and no line \"Worked for {time}\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "TL-1.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent made a Tool call, and then asked for an approval. The approval request waits. The timeline shows the Tool call and no line \"Worked for {time}\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-219"]
+  },
+  {
+    "id": "TL-1.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent made a Tool call, and then asked a question that blocks the turn. The question waits. The timeline shows the Tool call and no line \"Worked for {time}\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-219"]
+  },
+  {
+    "id": "TL-1.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent made a Tool call and works, and a person clicks \"Stop generation\" after 41 seconds. The timeline shows the line \"You stopped after 41s\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-218", "HE-17", "MA-433"]
+  },
+  {
+    "id": "TL-1.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped a turn that made a Tool call. The person does not click the line \"You stopped after {time}\". The Tool call shows below the line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-218"]
+  },
+  {
+    "id": "TL-1.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The line \"You stopped after {time}\" is open. A person clicks it. The Tool calls of the turn do not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-218"]
+  },
+  {
+    "id": "TL-1.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent wrote a part of a reply, and a person clicks \"Stop generation\". The reply shows the badge \"interrupted\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-237", "MA-433"]
+  },
+  {
+    "id": "TL-1.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent sent a reply with no text, and the turn ended. The timeline shows \"(empty response)\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-237"]
+  },
+  {
+    "id": "TL-1.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent made a Tool call, then read a steer of the person, then made a second Tool call and wrote a reply. The turn ended 45 seconds after the steer. Below the steer, the timeline shows the line \"Continued for 45s\", then the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["AS-5602", "MA-427"]
+  },
+  {
+    "id": "TL-1.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn shows \"Worked for {time}\" above a steer and \"Continued for {time}\" below it, and the two are closed. A person clicks \"Continued for {time}\". The Tool call after the steer shows, and the Tool call before the steer does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["AS-5602"]
+  },
+  {
+    "id": "TL-1.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent on Cursor wrote \"I start with the parser\", and a person sends a steer with a file. In the place of that text, the timeline shows a box with a border and \"Attempt 1 · Cut off by a steer\". The text does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-220", "AS-5602", "HE-17"]
+  },
+  {
+    "id": "TL-1.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the closed box \"Attempt 1 · Cut off by a steer\". A person clicks it. The text that the agent wrote before the steer shows in the box.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-220"]
+  },
+  {
+    "id": "TL-1.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent made a Tool call and works, and a steer of the person waits to be read. The timeline shows the working row and no line \"Worked for {time}\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["MA-435"]
+  },
+  {
+    "id": "TL-1.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a completed turn with the line \"Worked for {time}\". A person sets \"Tool calls in chat\" to \"Zen\". The timeline shows the reply of that turn, and it does not show the line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["LP-224"]
+  },
+  {
+    "id": "TL-1.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has turns that are higher than the window, the timeline is at its end, and the agent works. A person clicks \"Stop generation\". The timeline stays at its end and shows the line \"You stopped after {time}\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["MA-630"]
+  },
+  {
+    "id": "TL-1.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The closed line \"Worked for {time}\" of an earlier turn is at the top edge of the timeline. A person clicks it. The line stays at its place in the window, and the Tool calls open below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["MA-630"]
+  },
+  {
+    "id": "TL-1.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is in dark mode, and a thread has a completed turn. A person opens the thread. The main view has a dark background, and the line \"Worked for {time}\" and the reply are light.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["MA-622", "LP-217"]
+  },
+  {
+    "id": "TL-1.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide, and the sidebar is closed. A thread has a completed turn with a long reply. A person opens the thread. The line \"Worked for {time}\" and the reply are inside the window, and no part of them is cut.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": ["MA-622", "LP-120"]
+  },
+  {
+    "id": "TL-1.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"Run the tests\", and the agent answered \"The tests pass\". The reply shows at the left of the timeline as text with no bubble: it has no fill and no border. The message of the person shows in a bubble at the right.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-messages.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TL-1",
+    "cites": []
+  },
+  {
+    "id": "TL-2.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has six turns, and a person opens it. The timeline starts with \"Load earlier turns\" between two rules, and then it shows the last 4 turns.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-2",
+    "cites": ["LP-205", "MA-431"]
+  },
+  {
+    "id": "TL-2.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has ten short turns, and the window is higher than eight of them. The timeline shows the last 4 turns, with \"Load earlier turns\" above them. A person clicks \"Load earlier turns\". The timeline shows the last 8 turns, and \"Load earlier turns\" continues to show above them.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-2",
+    "cites": ["LP-205"]
+  },
+  {
+    "id": "TL-2.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has six short turns, and the window is higher than the six. The timeline shows the last 4 turns, with \"Load earlier turns\" above them. A person clicks \"Load earlier turns\". The timeline shows the six turns, and \"Load earlier turns\" goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-2",
+    "cites": ["LP-205", "MA-431"]
+  },
+  {
+    "id": "TL-2.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has exactly four turns, and a person opens it. The timeline shows the four turns and no \"Load earlier turns\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-2",
+    "cites": ["LP-205", "MA-431"]
+  },
+  {
+    "id": "TL-2.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has ten turns, each higher than the window, and the bar \"Find in thread\" is open. A person scrolls to the top of the timeline and clicks \"Load earlier turns\". The turn that was first in view stays at its place in the window, and the earlier turns are above it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-2",
+    "cites": ["LP-205", "MA-630"]
+  },
+  {
+    "id": "TL-2.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has 40 turns, and only its first message has the word \"tokenizer\". A person opens \"Find in thread\" and finds \"tokenizer\". The timeline shows the first message, and \"Load skipped turns\" shows between it and the last turns.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/MessagesTimeline.tsx#L1850"
+    ],
+    "proof": "scenario",
+    "feature": "TL-2",
+    "cites": []
+  },
+  {
+    "id": "TL-2.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bar \"Find in thread\" is open, and the timeline shows \"Load skipped turns\" between two turns. A person clicks it. More of the skipped turns show at that place.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/MessagesTimeline.tsx#L1850"
+    ],
+    "proof": "scenario",
+    "feature": "TL-2",
+    "cites": []
+  },
+  {
+    "id": "TL-2.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has 20 turns, each higher than the window, and the timeline shows the last 4. A person scrolls up until the first of the 4 turns is at the top edge of the timeline, and clicks nothing. That turn stays at its place in the window, and the turns before it are above it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadHistoryAutoLoad.ts#L139"
+    ],
+    "proof": "scenario",
+    "feature": "TL-2",
+    "cites": ["LP-205", "MA-630"]
+  }
+]

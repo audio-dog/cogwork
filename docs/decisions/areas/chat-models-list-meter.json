@@ -1,0 +1,206 @@
+[
+  {
+    "slug": "models-list-meter",
+    "spec": "chat",
+    "about": "the list of models, the context window meter, titles by a Harness, and favourites",
+    "features": ["MO-09", "MO-10", "MO-11a", "MO-11b", "MO-12", "MO-14", "MO-15", "MO-16"],
+    "rows": ["SP-MP-70"],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4001,
+      "to": 4099
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-q204-to-sp-q209.md"
+    ],
+    "notHere": [
+      {
+        "row": "SP-Q221",
+        "reason": "The row is about the words of a form of the worktree commands that the maintainer rejected (SP-D17), so no feature needs it."
+      },
+      {
+        "row": "SP-Q209",
+        "reason": "The row is about the texts of an empty snooze list. TH-46 and TH-16 list it."
+      },
+      {
+        "row": "SP-SC-68",
+        "reason": "Not MO-11a: the row is about the reset button of the writing row, and SC-02 has it (SC-02.43 to SC-02.47). The reset of the writer model is in AS-4007."
+      },
+      {
+        "row": "SP-SC-75",
+        "reason": "Not MO-11a: the row is about the search result of the custom instructions, and SC-02 has it (SC-02.41, SC-02.42)."
+      },
+      {
+        "row": "SP-SC-112",
+        "reason": "Not MO-11a: the row is about the custom instructions as a setting with no reset button, and SC-02 has it (SC-02.46, SC-02.47)."
+      },
+      {
+        "row": "SP-Q306",
+        "reason": "Not MO-11a: the row is about the source mark and the reset of the custom instructions, and SC-02 has it (SC-02.47)."
+      },
+      {
+        "row": "SP-SC-123",
+        "reason": "Not MO-11a: the row is about the draft in the text area and in the key fields, and SC-02 has the text area (SC-02.51, SC-02.52)."
+      },
+      {
+        "row": "AS-4904",
+        "reason": "Not MO-11a: the assumption is about the draft in the text area and in the key fields, and SC-02 has the text area (SC-02.51, SC-02.52)."
+      },
+      {
+        "row": "SP-MP-70",
+        "reason": "Not MO-11a: SP-MP-71 replaces the row, and MO-11a has SP-MP-71."
+      },
+      {
+        "row": "SP-MP-50",
+        "reason": "Not MO-15: the row is about the parts of the composer picker that Settings does not show, and MO-03 and MO-05 have it. SP-AP-237 decides the form of the effort for MO-15."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "SP-Q220",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-Q222",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-Q223",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-PR-247",
+        "feature": "ST-32"
+      },
+      {
+        "row": "SP-PR-247",
+        "feature": "PJ-09"
+      },
+      {
+        "row": "SP-PR-248",
+        "feature": "PJ-06"
+      },
+      {
+        "row": "SP-PR-248",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-PR-249",
+        "feature": "PJ-08"
+      },
+      {
+        "row": "SP-PR-249",
+        "feature": "PJ-09"
+      },
+      {
+        "row": "SP-Q234",
+        "feature": "PJ-12"
+      },
+      {
+        "row": "SP-Q205",
+        "feature": "MO-05"
+      },
+      {
+        "row": "SP-Q205",
+        "feature": "MO-06"
+      },
+      {
+        "row": "SP-Q206",
+        "feature": "MO-06"
+      },
+      {
+        "row": "SP-Q208",
+        "feature": "GI-01"
+      },
+      {
+        "row": "SP-Q208",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-TH-118",
+        "feature": "MO-06"
+      },
+      {
+        "row": "SP-TH-118",
+        "feature": "MO-07"
+      },
+      {
+        "row": "SP-HA-263",
+        "feature": "MO-01"
+      },
+      {
+        "row": "SP-HA-320",
+        "feature": "MO-01"
+      },
+      {
+        "row": "SP-HA-320",
+        "feature": "MO-07"
+      },
+      {
+        "row": "SP-HA-320",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "SP-HA-262",
+        "feature": "MO-01"
+      },
+      {
+        "row": "SP-SC-120",
+        "feature": "GI-05"
+      },
+      {
+        "row": "SP-SC-120",
+        "feature": "GI-18"
+      },
+      {
+        "row": "SP-SC-121",
+        "feature": "GI-04"
+      },
+      {
+        "row": "HI-01",
+        "feature": "MO-03"
+      },
+      {
+        "row": "HI-01",
+        "feature": "MO-04"
+      },
+      {
+        "row": "HI-01",
+        "feature": "MO-05"
+      },
+      {
+        "row": "LP-126",
+        "feature": "MO-05"
+      },
+      {
+        "row": "SP-TH-83",
+        "feature": "MO-05"
+      },
+      {
+        "row": "MA-1005",
+        "feature": "MO-05"
+      },
+      {
+        "row": "MA-705",
+        "feature": "MO-05"
+      },
+      {
+        "row": "HI-51",
+        "feature": "MO-05"
+      },
+      {
+        "row": "AS-4003",
+        "feature": "MO-05"
+      },
+      {
+        "row": "AS-4005",
+        "feature": "MO-05"
+      },
+      {
+        "row": "AS-4008",
+        "feature": "PS-05"
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "MA-1313",
+    "ticket": 1532,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A Fake Harness CLI of `packages/harness-testing` answers more than the messages of a Recording. In a Scenario instance, the app asks the program before a turn. For `claude`: `--version` and `auth status --json` (HA-13 reads `authMethod`). For `codex`: `--version`, and `initialize` and `account/read` of `codex app-server`. The fixed fakes of `main` answer such calls today (read in source: `fake-claude.mjs`, `fake-codex.mjs`), and they go (MV-09). So the new fake answers them itself, with a version that Cogwork supports and an account that is signed in, and a Scenario can change the two values. MA-113 has the answers for the limit read. The build ticket that brings the fake of an adapter adds the answers for that Harness. Without them, the Harness shows as not installed or signed out in each Scenario, and no turn starts. Cursor has no such program: its check is two HTTP calls (HA-13). Not run.",
+    "reason": "RD-1902 said \"`--version` and `auth status` stay\", and then its verdict changed to \"Deleted\". A Recording holds only the messages of a case.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md",
+      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/claude-code/src/fixtures/fake-claude.mjs",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/codex-cli/src/fixtures/fake-codex.mjs"
+    ],
+    "proof": "module-test"
+  }
+]

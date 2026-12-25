@@ -110,7 +110,7 @@
     "ticket": 1750,
     "kind": "finding",
     "system": "shared",
-    "words": "**What a Harness writes.** Claude Code: `pluginUsage[\"cogwork@inline\"]` and `skillUsage[\"cogwork:<name>\"]` in `~/.claude.json`, and sometimes a backup copy of that file. Codex: only its logs and state; `~/.codex/config.toml` did not change. Cursor: nothing with the sources `[]`, `\"project\"` and `\"user\"`; the sources `\"team\"` and `\"plugins\"` make the SDK write in `~/.cursor`. The maintainer answered \"Acceptable\". So the `plugins` option is the path for Claude Code, and decision 1 of \"Decisions that this research does not make\" is closed.",
+    "words": "**What a Harness writes.** Claude Code: `pluginUsage[\"cogwork@inline\"]` and `skillUsage[\"cogwork:<name>\"]` in `~/.claude.json`, and sometimes a backup copy of that file. Codex: only its logs and state; `~/.codex/config.toml` did not change. Cursor: one transcript for each turn, `~/.cursor/projects/<name of the working folder>/agent-transcripts/agent-<id>/agent-<id>.jsonl`, and nothing more with the sources `[]`, `\"project\"` and `\"user\"`: no file in the working folder and no file in the folder of the Skills (ran, 22 runs with no write step). The sources `\"team\"` and `\"plugins\"` make the SDK write in `~/.cursor`. The maintainer answered \"Acceptable\". So the `plugins` option is the path for Claude Code, and decision 1 of \"Decisions that this research does not make\" is closed.",
     "reason": "[R] Change (2026-12-17): `~/.claude.json` is a state file of the Harness, and the person did not write it. Claude Code writes it in each run, for the plugins of the person too (ran).",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",

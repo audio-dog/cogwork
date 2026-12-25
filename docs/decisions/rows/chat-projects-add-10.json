@@ -1,0 +1,386 @@
+[
+  {
+    "id": "PJ-08.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Delete action \"Test\"?\" is open. A person clicks \"Cancel\". The editor of the action shows again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-118"]
+  },
+  {
+    "id": "PJ-08.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Delete action \"Test\"?\" is open. A person presses Escape. The editor of the action shows again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-118", "SP-PR-258"]
+  },
+  {
+    "id": "PJ-08.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Delete action \"Test\"?\" is open. A person clicks outside the dialog. The dialog stays open, and it has no close button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-258"]
+  },
+  {
+    "id": "PJ-08.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Delete action \"Test\"?\" is open. A person clicks \"Delete action\". The two dialogs are closed, and the section \"Actions\" has no row \"Test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-119"]
+  },
+  {
+    "id": "PJ-08.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person deleted the action \"Test\". The keyboard focus is on the button \"Add action\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-260", "AS-3722"]
+  },
+  {
+    "id": "PJ-08.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action editor has text in its fields. A person clicks \"Cancel\". The dialog closes, and the section \"Actions\" did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-111"]
+  },
+  {
+    "id": "PJ-08.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action editor has text in its fields. A person presses Escape with the keyboard focus in the field \"Name\". The dialog closes, Settings stays open, and the section \"Actions\" did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-114", "SP-PR-258"]
+  },
+  {
+    "id": "PJ-08.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the field \"Keybinding\" of the action editor. A person presses Escape. The dialog closes, and the section \"Actions\" did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-99", "SP-PR-114"]
+  },
+  {
+    "id": "PJ-08.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action editor has text in its fields. A person clicks outside the dialog. The dialog closes, and the section \"Actions\" did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-114"]
+  },
+  {
+    "id": "PJ-08.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action editor has text in its fields. A person clicks the close button of the dialog. The dialog closes, and the section \"Actions\" did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-114"]
+  },
+  {
+    "id": "PJ-08.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action editor opened from the button \"Add action\". A person clicks \"Cancel\". The keyboard focus is on the button \"Add action\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-260"]
+  },
+  {
+    "id": "PJ-08.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the action \"Test\", and the Project \"docs\" has no list of its own. A person selects \"docs\" on the page Projects of Settings. The section \"Actions\" shows \"Test\" and no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-62", "SP-PR-63", "PF-10", "SP-PR-237"]
+  },
+  {
+    "id": "PJ-08.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the action \"Test\", and the Project \"docs\" has no list of its own. A person selects \"docs\" and adds the action \"Lint\". The section \"Actions\" of \"docs\" shows \"Test\" and \"Lint\", and with \"All projects\" selected it shows only \"Test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-62", "SP-PR-113"]
+  },
+  {
+    "id": "PJ-08.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the actions \"Test\" and \"Lint\", and the Project \"docs\" has no list of its own. A person selects \"docs\" and deletes \"Lint\". The section \"Actions\" of \"docs\" shows only \"Test\", and with \"All projects\" selected it shows \"Test\" and \"Lint\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-62", "SP-PR-119", "SP-PR-75"]
+  },
+  {
+    "id": "PJ-08.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds an action with \"All projects\" selected, and a second action with the Project \"docs\" selected. The file `settings.jsonc` in the Data folder has a list with the first action, and the file `projects/<ProjectId>/settings.jsonc` of \"docs\" has a list with the two.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-207", "SP-PR-249"]
+  },
+  {
+    "id": "PJ-08.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has its own list of actions. A person puts the pointer on the button \"Reset Actions to default\" of the section \"Actions\". The tooltip \"Reset to inherited value\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-63", "SP-FR-109", "SP-FR-111"]
+  },
+  {
+    "id": "PJ-08.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has its own list of actions, and the machine has the action \"Test\". A person clicks the button \"Reset Actions to default\". No dialog opens, the section shows only \"Test\", and the file `projects/<ProjectId>/settings.jsonc` has no list of actions.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-63", "SP-FR-109", "SP-PR-207"]
+  },
+  {
+    "id": "PJ-08.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings is open with \"All projects\" selected, and the machine has the action \"Test\". A person looks at the section \"Actions\". The section has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-63"]
+  },
+  {
+    "id": "PJ-08.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the action \"Test\", and the Project \"docs\" has its own list with one action. A person deletes that action with \"docs\" selected. The section \"Actions\" shows \"No actions configured.\" and the button \"Reset Actions to default\", and no row \"Test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-253", "SP-PR-74"]
+  },
+  {
+    "id": "PJ-08.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has no list of its own, and the Project \"cogwork\" has one. A person adds the action \"Build\" with \"All projects\" selected. The section \"Actions\" of \"docs\" shows \"Build\", and the section of \"cogwork\" does not.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-254"]
+  },
+  {
+    "id": "PJ-08.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of the Project \"docs\" does not parse. A person selects \"docs\" on the page Projects of Settings and clicks \"Add action\". No dialog opens, and the tooltip of the button shows \"projects/<ProjectId>/settings.jsonc does not parse. Repair the file to change this setting.\" with the ID of the Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3713", "SP-PR-250"]
+  },
+  {
+    "id": "PJ-08.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of actions in the file `settings.jsonc` has an action with no name. A person opens the page Projects of Settings with \"All projects\" selected. The row \"Actions\" shows \"settings.jsonc Action 1 is not valid: the name is missing. Expected a list of up to 50 actions. The value is ignored.\", and the section shows \"No actions configured.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-261", "SP-FR-268", "AS-3714", "AS-3236", "SP-FR-146"]
+  },
+  {
+    "id": "PJ-08.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner of the page Projects lists the problem of the list of actions. A person clicks \"Show the setting\" in the banner. The page shows the row \"Actions\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-261", "SP-PR-251"]
+  },
+  {
+    "id": "PJ-08.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Actions\" shows 50 actions. A person puts the pointer on the button \"Add action\". The button is disabled, and its tooltip shows \"A list has 50 actions at most.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-266", "AS-3710"]
+  },
+  {
+    "id": "PJ-08.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action editor has a name and a command of 4,097 characters. A person clicks \"Save action\". The dialog stays open and shows \"Command is too long. Use 4,096 characters or fewer.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-266", "AS-3710"]
+  },
+  {
+    "id": "PJ-08.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings is open with \"All projects\" selected. The agent of a thread with Full access calls the Tool `settings` to add the action \"Build\" to the list of the machine. The section \"Actions\" of the open page has the row \"Build\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-213", "SP-PR-273", "FS-R2"]
+  },
+  {
+    "id": "PJ-08.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread below Full access calls the Tool `settings` to add an action. The agent gets a refusal, and the section \"Actions\" did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-213", "PF-13"]
+  },
+  {
+    "id": "PJ-08.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page General of Settings is open with \"All projects\" selected. A person types \"actions\" in the search field of Settings and clicks the result \"Actions\". The page Projects shows the row \"Actions\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-7"]
+  },
+  {
+    "id": "PJ-08.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the action \"Test\". A person opens a thread of \"docs\" and its details card. The card has the group \"Project scripts\" with the button \"Test\" and the menu button \"Script actions\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectScriptsControl.tsx#L333"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709", "SP-AP-39"]
+  },
+  {
+    "id": "PJ-08.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the action \"Test\", whose command writes a file `out.txt`. A person clicks the button \"Test\" in the details card of a Local thread of \"docs\". The terminal drawer opens with the command in it, and the file `out.txt` is in the Project folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L63"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-208", "AS-3709"]
+  },
+  {
+    "id": "PJ-08.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the action \"Test\", whose command writes a file `out.txt`. A person clicks the button \"Test\" in the details card of a thread with a worktree folder. The file `out.txt` is in the worktree folder of the thread, and not in the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-208", "SP-PR-61"]
+  },
+  {
+    "id": "PJ-08.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the actions \"Test\" and \"Lint\". A person opens the menu \"Script actions\" in the details card of a thread of \"docs\" and clicks \"Lint\". The terminal drawer opens and shows the command of \"Lint\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectScriptsControl.tsx#L215"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-208", "AS-3709"]
+  },
+  {
+    "id": "PJ-08.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the action \"Test\" with the shortcut Cmd+Shift+T. A person opens the menu \"Script actions\" in the details card of a thread of \"docs\". The menu has the item \"Test\" with its shortcut and the button \"Edit Test\", and then the item \"Add project script\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectScriptsControl.tsx#L215"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709"]
+  },
+  {
+    "id": "PJ-08.77",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Script actions\" of the details card is open. A person clicks \"Add project script\". The dialog \"Add Action\" opens over the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectScriptsControl.tsx#L268"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709"]
+  }
+]

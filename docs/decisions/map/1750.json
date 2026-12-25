@@ -1,0 +1,39 @@
+[
+  {
+    "ticket": 1750,
+    "read": "f4531bfa",
+    "statements": 33,
+    "items": [
+      {
+        "words": "Claude Code ... `plugins: [{ type: \"local\", path }]` ... Name in the lists: `cogwork:<name>`, with t",
+        "rows": ["MA-1127"]
+      },
+      {
+        "words": "No candidate needs a file in the working folder, and no candidate changes a file that the person wro",
+        "rows": ["MA-109"]
+      },
+      {
+        "words": "The field is a list of folders [I]. Each entry has one absolute path of a folder with the layout of",
+        "rows": ["MA-1129"]
+      },
+      {
+        "words": "The name of a Skill must say its task, and no skill of the person must have it: Cursor adds no prefi",
+        "rows": ["MA-1130"]
+      },
+      {
+        "words": "Write the Workflows spec: the list of the Skills and their names, the text of each, and the line of",
+        "rows": ["MA-1131"]
+      },
+      {
+        "words": "Grill: the test set that each Harness must pass: a case for \"the agent loads a Skill of Cogwork\" and",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set-checkpoint-account-skills.md (the index is docs/research/harness-test-set.md)"
+      },
+      {
+        "words": "SK-09 against ticket 1761, point 5",
+        "rows": [],
+        "none": "duplicate: The item \"Cursor: what a full turn writes\" of ticket 1761 in this file has the new words of SK-09."
+      }
+    ]
+  }
+]

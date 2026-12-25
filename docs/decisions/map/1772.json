@@ -1,0 +1,53 @@
+[
+  {
+    "ticket": 1772,
+    "read": "02578dd8",
+    "statements": 29,
+    "items": [
+      {
+        "words": "pnpm scenarios:live <scenario file> --harness <claude | claude-ramp-router | codex | cursor> runs on",
+        "rows": [],
+        "none": "agents-doc: packages/scenarios/AGENTS.md, \"Run a journey on a real Harness\"."
+      },
+      {
+        "words": "A journey can assert what Cogwork shows, not the words of a reply; the task has one correct result;",
+        "rows": [],
+        "none": "agents-doc: packages/scenarios/AGENTS.md, \"Write a journey that can pass on a real model\"."
+      },
+      {
+        "words": "Sign-in per Harness: Claude Code login keychain plus the variable USER; Codex ~/.codex/auth.json; Cu",
+        "rows": [],
+        "none": "agents-doc: packages/scenarios/AGENTS.md, \"The instance of a live run\", the table of `--harness`; the data is packages/scenarios/src/live-harness.mjs."
+      },
+      {
+        "words": "Ask the maintainer before a sign-in in a browser starts.",
+        "rows": [],
+        "none": "agents-doc: packages/scenarios/AGENTS.md, \"A missing sign-in\"."
+      },
+      {
+        "words": "When Cursor moves to @cursor/sdk, its sign-in is a key in the Credential store (HA-09), and the Curs",
+        "rows": ["MA-805"]
+      },
+      {
+        "words": "The model gpt-5.1-codex-mini of the Codex catalog is not for a ChatGPT account.",
+        "rows": ["MA-806"]
+      },
+      {
+        "words": "A real agent that uses gh (ADR 0057) cannot reach the fake GitHub in an instance today: gh is not on",
+        "rows": ["MA-807"]
+      },
+      {
+        "words": "Not verified: A journey with more than one turn, with a question, or with an approval.",
+        "rows": ["MA-823"]
+      },
+      {
+        "words": "Not verified: A sign-in that is only in the settings of Claude Code passes that check, and the insta",
+        "rows": ["MA-824"]
+      },
+      {
+        "words": "Codex on `main` cannot call an Engine tool: `publish-pull-request` needed an approval.",
+        "rows": ["AM-04"]
+      }
+    ]
+  }
+]

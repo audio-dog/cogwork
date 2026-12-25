@@ -1,0 +1,24 @@
+[
+  {
+    "id": "MA-1114",
+    "ticket": 1720,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A quit during the start of the app can hang. Ran: a SIGTERM that came while the app started did not stop it, its log stopped at \"Engine status changed: stopped\", and a second SIGTERM ended it. The cause is not found. The inference: the `will-quit` hold in `apps/desktop/src/main/quit.ts` waits for a runtime shutdown that does not finish during the start, and the hold has no time limit. A person who quits the app during its start can possibly see the same fault. The build ticket that changes the start or the stop of the daemon finds the cause and proves a quit during the start.",
+    "reason": "RD-1015 keeps `main/quit.ts`. The check of the map found no GitHub issue for it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1720#issuecomment-7784157316"],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1115",
+    "ticket": 1720,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`pnpm --filter <package> <script>` reports each failed script as exit code 1, not as the exit code of the script. A root script that calls `node` directly keeps the exit code. So a root script whose exit code has a meaning calls `node` directly, as `scenarios:prove` and `scenarios:live` do. `pnpm scenarios:open` uses `--filter`, so its caller sees 1 where `open.mjs` ends with 2 (OI-03): read the text of the command, not the code. Ran on pnpm 12.16.1.",
+    "reason": "The ticket left the check of the exit code table of `pnpm scenarios:prove` open. The table is correct.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1720#issuecomment-7784157316"],
+    "proof": {
+      "none": "a fact for the scripts of the repository"
+    }
+  }
+]

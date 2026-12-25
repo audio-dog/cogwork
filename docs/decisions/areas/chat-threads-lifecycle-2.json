@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "threads-lifecycle",
+    "spec": "chat",
+    "about": "pin, undo, rename, the Working section, folders, settle, snooze, archive, delete, automatic settlement, unread",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 201,
+      "to": 299
+    },
+    "reads": [],
+    "notHere": [
+      {
+        "row": "WM-46",
+        "reason": "Not TH-11: the dismiss of a Park, which AU-06 builds. WR-47 has the controls of a thread."
+      },
+      {
+        "row": "NW-05",
+        "reason": "Not TH-11: what a Park is, which AU-06 builds. WR-47 has the controls of a thread."
+      },
+      {
+        "row": "SP-PR-158",
+        "reason": "Not TH-18: the words of a settings row on the page Projects, which GI-10 builds. PF-11 has the rule for the delete."
+      }
+    ],
+    "toOthers": [
+      { "row": "WR-47", "feature": "AU-06" },
+      { "row": "WR-Q6", "feature": "AU-06" },
+      { "row": "NW-05", "feature": "AU-06" }
+    ]
+  }
+]

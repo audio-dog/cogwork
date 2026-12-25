@@ -1,0 +1,122 @@
+[
+  {
+    "area": "requests-other",
+    "round": 1,
+    "feature": "AQ-13",
+    "read": "ee8e9987",
+    "listed": 43,
+    "covered": 35,
+    "items": [
+      {
+        "words": "HI-46 is not in bears. A question that does not block its turn (Codex, AQ-06) gets its answer as a message. No line and no assumption says what thread-answer does with such a question of a second thread: the second thread gets the answer as a message. All 14 lines assume one kind of question.",
+        "source": "HI-46",
+        "verdict": "not-covered",
+        "rows": ["AQ-13.1", "AQ-13.3", "AS-6208"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["HI-46", "AQ-13.15"]
+        }
+      },
+      {
+        "words": "HI-63 is not in bears. No wake turn starts after a Stop. No line says that after a person stops the parent thread, a question of a child thread starts no wake turn in the parent. AQ-13.9 says that a new turn starts, with no such exception.",
+        "source": "HI-63",
+        "verdict": "not-covered",
+        "rows": ["AQ-13.9", "AM-13", "TO-61"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["HI-63", "AQ-13.16"]
+        }
+      },
+      {
+        "words": "HI-63 is not in bears. A wake turn goes after a turn that runs. AQ-13.9 to AQ-13.12 all have an ended parent turn. No line says that a question of a child that comes while the parent turn runs reaches the parent after that turn (MA-1004 and AM-13 give no other way).",
+        "source": "HI-63",
+        "verdict": "not-covered",
+        "rows": ["AQ-13.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-13.17"]
+        }
+      },
+      {
+        "words": "AS-6208: with answers and no request, thread-answer takes the open question when there is only one. No line makes this call. AQ-13.4 and AQ-13.13 say 'with the open question', and AQ-13.5 has no answers.",
+        "source": "AS-6208",
+        "verdict": "not-covered",
+        "rows": ["AQ-13.4", "AQ-13.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-13.18"]
+        }
+      },
+      {
+        "words": "AS-6208: a request that a person dismissed gives a Tool failure. Only the answered request has a line (AQ-13.6).",
+        "source": "AS-6208",
+        "verdict": "not-covered",
+        "rows": ["AQ-13.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-13.19"]
+        }
+      },
+      {
+        "words": "AS-6208: an answer can be a text of the agent in place of an option label. Each line answers with the label 'SQLite'.",
+        "source": "AS-6208",
+        "verdict": "not-covered",
+        "rows": ["AQ-13.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-13.20"]
+        }
+      },
+      {
+        "words": "AS-6208: answers has one entry for each question of the request, with its ID and the selected labels. No line has a request with two questions or with more than one selected label.",
+        "source": "AS-6208",
+        "verdict": "not-covered",
+        "rows": ["AQ-13.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-13.21"]
+        }
+      },
+      {
+        "words": "AQ-13.6 does not say which answer the person gave. TO-30 says that 'already so' is a success for a Tool that writes. If the person selected 'SQLite' and the agent sends 'SQLite', TO-30 and the line disagree. Give the person a different answer ('Postgres'), so that the failure of AS-6208 is the only correct result.",
+        "source": "TO-30",
+        "verdict": "wrong",
+        "rows": ["AQ-13.6", "AS-6208"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-13.6"]
+        }
+      },
+      {
+        "words": "AQ-13.12 starts from 'A thread that the agent of a parent thread started' and ends in 'Subagent needs input'. thread-start starts a delegated Subagent or a fork (TO-11, CM-30, AS-5704), and LP-274 gives the word 'Subagent' only for a Subagent. The start is to name a Subagent, as SA-09.5 does. The line also does not name the part (a line at the end of the timeline of the parent).",
+        "source": "LP-274",
+        "verdict": "wrong",
+        "rows": ["AQ-13.12", "SA-09.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SA-09.5"]
+        }
+      },
+      {
+        "words": "AQ-13.7 states 'Waiting for approval' and 'Approve'. No row in its cites has these labels. LP-255 has them and is not in cites or bears.",
+        "source": "LP-255",
+        "verdict": "wrong",
+        "rows": ["AQ-13.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-13.7", "LP-255"]
+        }
+      },
+      {
+        "words": "AQ-13.4 and AQ-13.13 state that the card moves to the shelf 'Working'. No cited row has a shelf rule (LP-62 gives only 'Input'; the shelf rows are of TH-13). The lines also do not say that the turn of the second thread continues after the answer (the Recording holds it); with an ended turn the card stays in the open list. The shelf 'Working' does not show with no working thread (TH-13.21), and the start names no thread in it.",
+        "source": "AQ-13",
+        "verdict": "wrong",
+        "rows": ["AQ-13.4", "AQ-13.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AQ-13.4", "AQ-13.13", "LP-33"]
+        }
+      }
+    ]
+  }
+]

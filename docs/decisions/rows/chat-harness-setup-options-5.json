@@ -1,0 +1,57 @@
+[
+  {
+    "id": "PS-14.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have no binary path of their own, and Claude 2.1.347 has a newer version, 2.1.350. A person opens the page \"Harnesses\". The rows \"Claude\" and \"Claude · Work\" of the list each show the button \"Update available, view details\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-226", "SP-HA-301", "SP-HA-24", "SP-HA-41"]
+  },
+  {
+    "id": "PS-14.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have no binary path of their own, and Claude has the version 2.1.300. A person opens the page \"Harnesses\". The rows \"Claude\" and \"Claude · Work\" of the list each show the button \"Unsupported version, view details\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-226", "SP-HA-301", "SP-HA-222", "AS-3601"]
+  },
+  {
+    "id": "PS-14.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.148.0, which is older than the oldest version that Cogwork supports, 0.149.0. A person clicks the version icon in the row \"Codex\" of the list. A popover opens with \"Unsupported version\" and \"Use v0.149.0 for full support.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-222", "MA-719", "AS-3601"]
+  },
+  {
+    "id": "PS-14.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.148.0, which is older than the oldest version that Cogwork supports, 0.149.0. A person opens a thread of the account \"Codex\". A banner at the top of the timeline shows \"Codex 0.148.0 is unsupported\" and \"Codex 0.148.0 does not work with this Cogwork release. Update Codex to 0.149.0, then retry.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["MA-719", "AS-3601"]
+  },
+  {
+    "id": "PS-14.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.148.0, which is older than the oldest version that Cogwork supports, 0.149.0. A person sends a message in a thread of the account \"Codex\". The fake Harness gets no message, and the banner \"Codex 0.148.0 is unsupported\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["MA-719", "AS-3601"]
+  }
+]

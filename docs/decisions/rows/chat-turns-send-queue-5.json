@@ -1,0 +1,197 @@
+[
+  {
+    "id": "TC-01.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Response streaming\" is \"Wait for the full response\". The agent wrote the full paragraph \"The first part is ready.\" and its turn continues, and the timeline does not show the paragraph.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["SP-TH-90"]
+  },
+  {
+    "id": "TC-01.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness of a new thread is Cursor. A person sends \"Explain this folder\", and the timeline shows the message and the reply of the agent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["MA-1111"]
+  },
+  {
+    "id": "TC-02.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", the turn of the thread ended, and a command of the agent runs in the background. A person sends \"What is the port?\", and the agent starts a turn with it and the timeline has no dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["HI-64"]
+  },
+  {
+    "id": "TC-02.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The message \"Start again\", which the person sent after \"/clear\", and then the message \"Also fix the footer\" wait in the queue. The turn ends while a command of the turn runs in the background, and the two messages stay as dashed cards and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["AS-6001"]
+  },
+  {
+    "id": "TC-02.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness of the thread is Claude Code, and the agent works on a goal. A person sends `/goal clear`, and the timeline has no dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["AS-5903"]
+  },
+  {
+    "id": "TC-03.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The steers \"Use tabs\" and \"Add a test\" wait to be read, and only \"Use tabs\" has a mark above it. A person clicks \"Stop generation\", and each of the two has the mark \"Steer · not delivered\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["HI-02", "LP-229", "AS-5801"]
+  },
+  {
+    "id": "TC-03.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness of the thread is Codex, the agent wrote \"The first part\" of a reply, and no command runs. The agent reads a steer and starts a new reply, and the timeline shows \"The first part\" above the steer, the new reply below it, and no box with \"Cut off by a steer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["AS-5602", "MA-427"]
+  },
+  {
+    "id": "TC-04.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and the agent works. A person types \"/compact\" and presses Mod+Enter, and it shows as a dashed card with \"/compact\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["HI-A1"]
+  },
+  {
+    "id": "TC-04.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `followUps.behavior` with the value `later`, and a person opens the page Chat. The row \"Follow-up behavior\" shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-FR-110", "SP-CH-20"]
+  },
+  {
+    "id": "TC-04.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and the keyboard focus is on the select of \"Follow-up behavior\". A person presses Space, and the list does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-FR-117", "SP-CH-16"]
+  },
+  {
+    "id": "TC-05.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, and two messages wait in the queue. A person puts the pointer on \"Send now\" of the first card, and the tooltip is \"Send into the current turn (⌘⇧↵)\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-queue.tsx#L70"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283"]
+  },
+  {
+    "id": "TC-05.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two messages wait in the queue. A person puts the pointer on the edit button of the first card, and the tooltip is \"Edit in the composer\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-queue.tsx#L90"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283"]
+  },
+  {
+    "id": "TC-05.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness of the open thread is Cursor and compacts its context, and a message waits in the queue. A person puts the pointer on \"Send now\" of its card, and the button is disabled with the tooltip \"The agent cannot take this message now. It starts after the current turn.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["HI-01", "HI-23", "AS-5804"]
+  },
+  {
+    "id": "TC-05.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Claude Code gives no `msg_lifecycle_v1`, and the agent works. A message waits in the queue, and its card has the edit button and the button \"Remove from queue\", and no button \"Send now\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["HI-01", "SL-39", "AS-5804"]
+  },
+  {
+    "id": "TC-05.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness of the open thread is Cursor and compacts its context, \"First\" waits in the queue, and the composer has the draft \"Later\". A person presses Mod+Shift+Enter in the composer, and \"First\" stays as a dashed card and the composer still has \"Later\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["KB-33", "AS-5804"]
+  },
+  {
+    "id": "TC-05.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The message \"First\" and then the slash command \"/compact\" wait in the queue, and the agent works. A person clicks \"Send now\" on the card \"/compact\", and \"/compact\" is the first dashed card, \"First\" is the second one, and the turn continues.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/QueuedRunsControl.tsx#L353"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["HI-A1"]
+  },
+  {
+    "id": "TC-05.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Send shortcut\" is \"⌘ + Enter always\", \"First\" waits in the queue, the agent works, and the composer has the draft \"Later\". A person presses Mod+Shift+Enter in the composer, and the timeline shows \"First\" with the mark of a steer and the composer still has \"Later\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/composer-logic.ts#L111"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["KB-33", "SP-KB-217"]
+  }
+]

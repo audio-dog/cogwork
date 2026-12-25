@@ -1,0 +1,396 @@
+[
+  {
+    "id": "CO-14.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"First\" in the open thread, and then sent \"Other\" in a different thread. The person opens the first thread again and presses the up arrow key in its empty composer. The composer shows \"First\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-14",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-14.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has 6 turns, each from one message of the person, and the timeline shows the last 4 turns. The person presses the up arrow key 6 times in the empty composer. The composer shows the first message of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-14",
+    "cites": ["LP-289", "LP-205"]
+  },
+  {
+    "id": "CO-14.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"First\" in the open thread, and pressed the up arrow key in the empty composer. The person presses Enter. The timeline shows a second message \"First\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-14",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-14.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"First\" in the open thread, and types \"New text\" in the composer. The person presses the up arrow key with the cursor at the start of the text. The composer continues to show \"New text\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L29"
+    ],
+    "proof": "scenario",
+    "feature": "CO-14",
+    "cites": []
+  },
+  {
+    "id": "CO-14.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"First\" in a thread, and then a different agent sent \"Report\" to this thread. The person presses the up arrow key one time in the empty composer. The composer shows \"First\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/composerPromptHistory.ts#L199"
+    ],
+    "proof": "scenario",
+    "feature": "CO-14",
+    "cites": ["CM-11"]
+  },
+  {
+    "id": "CO-18.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attaches the file `notes.md` in the composer and clicks the chip \"notes.md\" in the text. A dialog shows \"Draft\", \"notes.md\", the size of the file and the content of the file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L33",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerAttachmentStrip.tsx#L504"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["MA-621", "AS-4102"]
+  },
+  {
+    "id": "CO-18.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the attached file `data.json`. The bubble of the message shows the name \"data.json\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["MA-621"]
+  },
+  {
+    "id": "CO-18.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the attached file `data.json`. The person clicks \"data.json\" in the bubble. The right panel shows a tab \"data.json\" with the content of the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1845"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["MA-621"]
+  },
+  {
+    "id": "CO-18.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pasted a large text, which became an attachment, and sent the message. The person clicks \"Pasted text\" in the bubble. A dialog with the title \"Pasted text\" shows the text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["LP-232"]
+  },
+  {
+    "id": "CO-18.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of an attached Markdown file with a heading and a list. The preview shows the heading and the list with their format. A click on \"Show markdown source\" shows the Markdown text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L107"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of an attached HTML file. The preview shows the page. A click on \"Show HTML source\" shows the HTML text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L109"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of an attached CSV file with 2 columns and 3 rows. The preview shows a table with 2 columns. A click on \"Show source\" shows the text of the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L108"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of an attached TSV file with 2 columns and 3 rows. The preview shows a table with 2 columns.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of an attached PDF file with 2 pages. The preview shows the pages of the document.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of the attached file `a.ts`. The preview shows the text of the file with syntax colours.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L33"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Word wrap\" on the page Appearance of Settings is off. A person opens the preview of an attached text file with one line of 400 characters. The line does not wrap, and the preview scrolls sideways.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "CO-18.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Word wrap\" is on, and a person opens the preview of an attached text file with one line of 400 characters. The person clicks \"Disable word wrap\". The line does not wrap, and the button is \"Enable word wrap\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L523"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "CO-18.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Render math\" on the page Appearance of Settings is on. A person opens the preview of an attached Markdown file with the text `$x^2$`. The preview shows the formula and not its TeX source.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["SP-AP-57", "SP-AP-169"]
+  },
+  {
+    "id": "CO-18.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The code font size on the page Appearance of Settings is 18 px. A person opens the preview of the attached file `a.ts`. The text of the file has the size 18 px.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["SP-AP-136", "SP-AP-141", "SP-AP-180"]
+  },
+  {
+    "id": "CO-18.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of an attached text file and clicks \"Copy contents\". The clipboard has the text of the file, and the button is \"Copied\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L548"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": []
+  },
+  {
+    "id": "CO-18.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of the attached file `notes.md` and clicks \"Save file\". The disk has a new file `notes.md` with the same content.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L585"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": []
+  },
+  {
+    "id": "CO-18.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of the file `notes.md` that is attached in the composer, and clicks \"Remove from draft\". The dialog closes, and the composer has no chip \"notes.md\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L610"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4102"]
+  },
+  {
+    "id": "CO-18.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of the file `notes.md` that is attached in the composer, and clicks \"Close\". The dialog closes, and the composer continues to have the chip \"notes.md\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L616"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4102"]
+  },
+  {
+    "id": "CO-18.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of an attached Markdown file of 2,097,152 bytes. The preview shows \"Preview limited to the first 1 MB of a 2,097,152 byte file. Save the file to read it in full.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L640"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": []
+  },
+  {
+    "id": "CO-18.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attaches the file `logs.zip` and opens its preview. The preview shows \"No preview for this file\" and \"Save it to open in an app that supports zip files.\", and the button \"Save file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attaches a PDF file that has a password and opens its preview. The preview shows \"This file requires a password.\" and the button \"Save file\", and no field for a password.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-19.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply of the agent has an image of 2000 by 2000 pixels with the name \"chart\". The timeline shows the image with a width and a height of 30rem at most, and the image is the button \"Preview chart\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-249"]
+  },
+  {
+    "id": "CO-19.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has an image with the name \"chart\". A person clicks \"Preview chart\". A preview above the window shows the image in a larger size, with the name \"chart\" below it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L34"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-249"]
+  },
+  {
+    "id": "CO-19.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has three images, and a person opened the preview of the first one. The person clicks \"Next media\". The preview shows the second image.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-249"]
+  },
+  {
+    "id": "CO-19.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has three images, and a person opened the preview of the second one. The person clicks \"Previous media\". The preview shows the first image.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-249"]
+  },
+  {
+    "id": "CO-19.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the preview of an image and clicks the image. The image becomes larger. A second click on the image brings back the first size.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-249"]
+  },
+  {
+    "id": "CO-19.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has an image whose file is not on the disk. The timeline shows \"Image unavailable\" in place of the image.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-249"]
+  },
+  {
+    "id": "CO-19.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with one attached image of 800 by 600 pixels. The image shows above the bubble with a height of 192px. A click on the image opens its preview.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-232"]
+  }
+]

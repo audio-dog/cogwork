@@ -1,0 +1,41 @@
+[
+  {
+    "ticket": 1747,
+    "read": "29c2bc2d",
+    "statements": 26,
+    "items": [
+      {
+        "words": "Cursor.auth.login with a store in memory wrote no file of the SDK, and each call took an explicit ke",
+        "rows": ["MA-212"]
+      },
+      {
+        "words": "Agent.resume needs model for a local agent.",
+        "rows": ["MA-213"]
+      },
+      {
+        "words": "The folder function is one generic function with a layout as data, in the engine module harness-acco",
+        "rows": ["MA-319", "MA-320"]
+      },
+      {
+        "words": "The sign-in is one call of the adapter contract: it ends as signed in, cancelled or timed out; harne",
+        "rows": ["MA-321", "MA-335"]
+      },
+      {
+        "words": "The layout of the folder: Claude Code links settings.json, CLAUDE.md, skills, agents, commands, plug",
+        "rows": ["MA-218", "MA-219", "MA-220"]
+      },
+      {
+        "words": "A sign-in with a Claude Console account and no API key is kept in ~/.config/anthropic, outside the f",
+        "rows": ["MA-221"]
+      },
+      {
+        "words": "claude auth login --claudeai, with CLAUDE_CONFIG_DIR on the folder: two addresses",
+        "rows": ["MA-244"]
+      },
+      {
+        "words": "account/login/start gives authUrl and loginId, then the notification account/login/completed",
+        "rows": ["MA-245"]
+      }
+    ]
+  }
+]

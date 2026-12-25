@@ -1,0 +1,72 @@
+[
+  {
+    "area": "turns-send-queue",
+    "round": 1,
+    "feature": "TC-06",
+    "read": "cbc52750",
+    "listed": 34,
+    "covered": 34,
+    "items": [
+      {
+        "words": "TC-06.6 says that after a Stop the primary button of the composer is \"Submit message\". TC-08.1 says that after a Stop with an empty composer the primary button is \"Resume thread\". The two lines cite HI-02 and contradict. HI-02 gives Resume after a Stop, so TC-06.6 is the wrong line: name \"Resume thread\", or remove the clause on the button.",
+        "source": "HI-02",
+        "verdict": "wrong",
+        "rows": ["TC-06.6", "TC-08.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-06.6"]
+        }
+      },
+      {
+        "words": "TC-06.7 and TC-06.8 start from \"the fake Harness does not confirm the stop\". No row gives the fake this ability: \"What a Scenario can do\" does not have it, and the hold of AS-2309 does not say what the fake does with a stop call. TC-07 lines use the same start. The area verification-proof needs a row or an assumption for a fake that does not answer a stop.",
+        "source": "AS-2309",
+        "verdict": "wrong",
+        "rows": ["TC-06.7", "TC-06.8"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "LP-281 and LP-272 give the two states, so the two lines stay. AS-2309 of the area verification-proof gives the hold, and it does not say what the fake does with a stop call. The ability is that area's row to write, and this area asked for it."
+        }
+      },
+      {
+        "words": "TC-06.19 states the word \"Stopped\" on the card and that the Run banner has no button \"Stop run\". It cites only CM-03, which gives neither label. Add the rows that give them (WR-50 for \"Stopped\"; WR-G2 or WM-47 for \"Stop run\") to the cites and to the bears of TC-06.",
+        "source": "CM-03",
+        "verdict": "wrong",
+        "rows": ["TC-06.19", "WR-50", "WR-G2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-06.19"]
+        }
+      },
+      {
+        "words": "TC-06.15 states that the queued message stays as a \"dashed card\". HI-02 and SL-13, its only cites, say that the queue is held and give no card. LP-283 gives the dashed cards: cite it and add it to the bears of TC-06.",
+        "source": "LP-283",
+        "verdict": "wrong",
+        "rows": ["TC-06.15", "LP-283"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-06.15"]
+        }
+      },
+      {
+        "words": "TC-06.13 says only that the request has no buttons \"Approve\" and \"Decline\". It does not give the words that show, and a build that removes the request passes. AQ-01.35 gives the result: the request becomes the line \"Command approval · Cancelled\", with no button.",
+        "source": "HI-02",
+        "verdict": "wrong",
+        "rows": ["TC-06.13", "AQ-01.35"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-06.13"]
+        }
+      },
+      {
+        "words": "The files of TC-06 do not list apps/web/src/components/ChatView.tsx. It holds onInterrupt (the Stop call and the thread error \"Failed to interrupt the current turn.\"), the handler of the command thread.stop, and the condition that lets the thread be stopped.",
+        "source": "TC-06",
+        "verdict": "wrong",
+        "rows": ["TC-06"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-06"]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,381 @@
+[
+  {
+    "id": "SH-07.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the last reply of a completed turn. Below the reply, the button \"Copy message\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-236", "LP-231"]
+  },
+  {
+    "id": "SH-07.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last reply of a turn is \"The port is **9334**\". A person puts the pointer on the reply and clicks \"Copy message\". The clipboard has the text \"The port is **9334**\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-236", "LP-231"]
+  },
+  {
+    "id": "SH-07.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A completed turn has the text \"I look at the tests\", then a Tool call, then the text \"The tests pass\". A person puts the pointer on \"I look at the tests\". No button \"Copy message\" shows below that text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-236"]
+  },
+  {
+    "id": "SH-07.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline has the message \"What is the port?\" of the person. The person puts the pointer on the message and clicks \"Copy message\". The clipboard has the text \"What is the port?\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-231"]
+  },
+  {
+    "id": "SH-07.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a table. A person clicks \"Copy table\" below the table. A menu opens with \"Copy as Markdown\", \"Copy as CSV\", \"Copy as HTML\", \"Copy for chat apps\" and \"Copy as PNG\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-246"]
+  },
+  {
+    "id": "SH-07.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a table with the columns \"Name\" and \"Port\" and one row, \"web\" and \"9334\". A person clicks \"Copy table\" and then \"Copy as Markdown\". The clipboard has a Markdown table with \"Name\", \"Port\", \"web\" and \"9334\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-246"]
+  },
+  {
+    "id": "SH-07.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A cell of a table in a reply has the text \"web, api\". A person clicks \"Copy table\" and then \"Copy as CSV\". The clipboard has comma-separated lines, and \"web, api\" is one value of a line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-246"]
+  },
+  {
+    "id": "SH-07.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a table. A person clicks \"Copy table\" and then \"Copy as HTML\". The clipboard has the table as a `<table>` element.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-246"]
+  },
+  {
+    "id": "SH-07.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a table with the row \"web\" and \"9334\". A person clicks \"Copy table\" and then \"Copy for chat apps\". The clipboard has a plain text with \"web\" and \"9334\" in one line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-246"]
+  },
+  {
+    "id": "SH-07.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a table. A person clicks \"Copy table\" and then \"Copy as PNG\". The clipboard has a PNG image.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-246"]
+  },
+  {
+    "id": "SH-07.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Render math\" is on, and a reply has the formula `$x^2$`, which shows as math. A person selects the reply and copies it with `Mod+C`. The clipboard has the formula as the TeX `\\(x^2\\)`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L18",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/markdown/wordsHast.ts#L1038"
+    ],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": []
+  },
+  {
+    "id": "SH-07.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Render math\" is on, and a cell of a table in a reply has only the formula `$x^2$`. A person clicks \"Copy table\" and then \"Copy as CSV\". The value of that cell in the clipboard is `\\(x^2\\)`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L18",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/markdown/wordsHast.ts#L1038"
+    ],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-246"]
+  },
+  {
+    "id": "SH-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on \"Opus 5\" has one turn with the message \"The port is 9334\". A person selects \"GPT-5.6\" and sends \"Which port?\". With the message, the fake Harness of Codex gets a handoff that has \"The port is 9334\" and then \"User message:\" and \"Which port?\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["FS-D3", "PH-01", "PH-10", "PH-40"]
+  },
+  {
+    "id": "SH-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the Harness of a thread from Claude Code to Codex and sends the next message. The text that the fake Harness gets starts with \"Context handoff from Cogwork: the Harness of this thread changed.\" and the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-41", "AS-6406", "MA-246"]
+  },
+  {
+    "id": "SH-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on \"Opus 5\" has one turn. A person selects \"GPT-5.6\" in the model picker. A row above the composer shows \"Context handoff pending\" with \"Opus 5\" and \"GPT-5.6\", and no dialog opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-60"]
+  },
+  {
+    "id": "SH-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Context handoff pending\" shows above the composer of a thread on \"Opus 5\". A person selects \"Opus 5\" again. The row goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-60"]
+  },
+  {
+    "id": "SH-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on \"Opus 5\" has one turn. A person selects \"Sonnet 5.5\", a second model of Claude Code. No row \"Context handoff pending\" shows above the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-60", "PH-01"]
+  },
+  {
+    "id": "SH-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A new thread on \"Opus 5\" has no message. A person selects \"GPT-5.6\". No row \"Context handoff pending\" shows above the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-60"]
+  },
+  {
+    "id": "SH-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on \"Opus 5\" has one turn, and a person sends `/clear` and then selects \"GPT-5.6\". No row \"Context handoff pending\" shows above the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-60", "PH-12"]
+  },
+  {
+    "id": "SH-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question of the agent is open in a thread on \"Opus 5\". A person selects \"GPT-5.6\". While the question shows, no row \"Context handoff pending\" shows above the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["LP-267", "PH-60"]
+  },
+  {
+    "id": "SH-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Context handoff pending\" shows above the composer, and a person sends a message. The row above the composer goes, and the new turn starts with the line \"Context handoff\" with \"Opus 5\" and \"GPT-5.6\". The line shows no count.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-60", "PH-61", "AS-3905"]
+  },
+  {
+    "id": "SH-09.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code has one turn, and its native conversation is lost: the Harness answers the resume with \"No conversation found with session ID\". A person sends a message. The new turn starts with the line \"Recovered context\", and the reply of the agent is below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-61", "PH-03", "HT-713"]
+  },
+  {
+    "id": "SH-09.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The native conversation of a thread is lost, and the thread has the message \"The port is 9334\". A person sends \"Which port?\". The fake Harness gets a new session, and with the message it gets a handoff that has \"The port is 9334\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-03", "PH-10"]
+  },
+  {
+    "id": "SH-09.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread recovered from a lost native conversation with the line \"Recovered context\". A person sends a second message. The new turn has no line \"Recovered context\", and the fake Harness gets no resume of the lost session.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-51", "PH-61"]
+  },
+  {
+    "id": "SH-09.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run on Claude Code ended 31 days ago, and its native conversation is lost. A person sends a message in the thread. The new turn starts with the line \"Recovered context\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-03", "PH-61", "IN-02"]
+  },
+  {
+    "id": "SH-09.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forks a thread on Claude Code, and the Harness refuses the native fork. The person sends a message in the new thread. The first turn starts with the line \"Context handoff\", and the fake Harness gets the conversation of the first thread up to the fork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-A1", "PH-80", "PH-61"]
+  },
+  {
+    "id": "SH-09.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Cursor has two turns. A person chooses \"Edit from here\" on the second message and sends a new text. The new turn starts with the line \"Recovered context\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-A2", "PH-82", "PH-61"]
+  },
+  {
+    "id": "SH-09.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Cursor has the turns \"The port is 9334\" and \"The host is demo\". A person chooses \"Edit from here\" on \"The host is demo\" and sends \"Which port?\". With the message, the fake Harness gets a handoff that has \"The port is 9334\" and does not have \"The host is demo\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-82", "PH-10", "PH-21", "HM-16"]
+  },
+  {
+    "id": "SH-09.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a turn on \"Opus 5\". A person selects \"GPT-5.6\". The turn continues on Claude Code and completes with its reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-05"]
+  },
+  {
+    "id": "SH-09.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a turn on \"Opus 5\", and one message waits in the queue. A person selects \"GPT-5.6\", and the turn ends. The fake Harness of Codex gets the queued message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-05", "PH-70"]
+  },
+  {
+    "id": "SH-09.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent runs in the background of a thread on \"Opus 5\", and no turn runs. A person opens the model picker and puts the pointer on \"GPT-5.6\". The model is disabled, and the tooltip is \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5303"
+    ],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-05", "PO-04", "AS-3906"]
+  },
+  {
+    "id": "SH-09.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on \"Opus 5\" has the turn \"The port is 9334\", then `/clear`, then the turn \"The host is demo\". A person selects \"GPT-5.6\" and sends a message. With the message, the fake Harness gets a handoff that has \"The host is demo\" and does not have \"The port is 9334\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-12", "PH-10"]
+  },
+  {
+    "id": "SH-09.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the turn \"The port is 9334\" on Claude Code and then the turn \"The host is demo\" on Codex. A person selects \"Opus 5\" and sends a message. The fake Harness of Claude Code gets a resume of its first session, and a handoff that has \"The host is demo\" and does not have \"The port is 9334\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-11", "PH-10", "HM-27"]
+  }
+]

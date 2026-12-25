@@ -1,0 +1,329 @@
+[
+  {
+    "id": "PS-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One Harness is not ready. The Welcome page shows no button \"Set up all\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L749"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The program of Codex is not on the PATH, and a person clicks \"Set up\" in the row \"Codex\". The row opens and shows \"Step 1 of 2\", the current step \"Install Codex\", the text \"Installing…\" and the button \"Cancel\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L693",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L934",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L644"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-2331"]
+  },
+  {
+    "id": "PS-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The install of Codex works, and a person clicks \"Show command\" in its step. The step shows \"curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh\" and the button \"Hide command\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L993",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/vendorCliInstall.ts#L14"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Hide command\" in the step \"Install Codex\". The command goes, and the button is \"Show command\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L993"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The install of Codex on the Welcome page fails with the message \"curl: (7) Failed to connect\". The step \"Install Codex\" shows that message and the button \"Retry\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L972",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L988"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-2331"]
+  },
+  {
+    "id": "PS-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The step \"Install Codex\" shows the button \"Retry\", and a person clicks it. The step shows \"Installing…\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L987"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The install of Codex on the Welcome page completes with the version 0.178.0. The first step shows \"Installed · 0.178.0\" with a check mark, and the row shows \"Step 2 of 2\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L929"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-2331"]
+  },
+  {
+    "id": "PS-02.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is installed and signed out, and a person clicks \"Set up\" in its row. The first step shows the text \"Installed\" and a check mark, and the second step is the current step.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/welcomeSetup.logic.ts#L178",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L929"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The second step of \"Codex\" is current, and its sign-in gives an address of \"auth.openai.com\". The step shows \"Sign in at auth.openai.com\", \"This opens auth.openai.com in a new tab. Sign in with your account, then come back here.\" and the button \"Open auth.openai.com\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1079",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1106",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1115"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["HA-08a"]
+  },
+  {
+    "id": "PS-02.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in step of \"Codex\" shows the button \"Open auth.openai.com\". The browser of the system got no address before the person clicked it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1091"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Open auth.openai.com\". The browser of the system gets the sign-in address, and the step shows \"Finish signing in at auth.openai.com. This page updates when you are done.\" and the button \"Open again\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1105",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1092"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Codex\" that the Welcome page started completes. The steps close, and the row \"Codex\" shows \"Ready\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L584"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-2331"]
+  },
+  {
+    "id": "PS-02.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Codex\" on the Welcome page fails with the message \"Login was denied\". The step \"Sign in to Codex\" shows that message and the button \"Start again\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1051",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1065",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1023"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-2331"]
+  },
+  {
+    "id": "PS-02.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in step of \"Codex\" shows \"Start again\", and a person clicks it. The step shows the button \"Open auth.openai.com\" again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1064"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Cancel\" in the open row \"Codex\" of the Welcome page while its sign-in waits. The sign-in stops, the steps close, and the row shows \"Not set up\" and \"Set up\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L716"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Other ways to sign in\" in the sign-in step of \"Codex\". The step shows the button \"Device code\", and no button \"Use a terminal\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1387"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-3504", "AS-3505"]
+  },
+  {
+    "id": "PS-02.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Device code\" in \"Other ways to sign in\" of \"Codex\", and the code is \"ABCD-12345\". The row shows \"Step 2 of 3\", and the current step shows \"Copy your code\", \"ABCD-12345\" and the button \"Copy code\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1291",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1309"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-3505", "HA-08a"]
+  },
+  {
+    "id": "PS-02.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Copy code\" in the step \"Copy your code\". The clipboard has \"ABCD-12345\", the step shows \"Your code ABCD-12345\", and the next step shows \"Enter it at\" and the host of the sign-in page.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1287",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1194"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-3505"]
+  },
+  {
+    "id": "PS-02.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The step \"Enter it at auth.openai.com\" is current. It shows \"This opens auth.openai.com in a new tab. Paste your code there.\" and \"First time? Turn on device code sign-in in ChatGPT security settings.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1202",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1207"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-3505"]
+  },
+  {
+    "id": "PS-02.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is installed and signed out, \"Codex\" is not installed, and a person clicks \"Set up all\". The steps of \"Claude\" are open, and the row \"Codex\" is closed and shows \"Installing…\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L756",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/welcomeSetup.logic.ts#L258"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Set up all\" works, the steps of \"Claude\" are open, and the install of Codex completed. The row \"Codex\" shows \"Installed · up next\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L579"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Set up all\" works, and the sign-in of \"Claude\" completes. The row \"Claude\" shows \"Ready\", and the steps of \"Codex\" open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/welcomeSetup.logic.ts#L258"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is installed, signed in and off, and a person clicks \"Set up\" in its row on the Welcome page. The row shows \"Ready\", and on the page Harnesses with \"All projects\" selected the switch \"Enable Codex\" is on.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/welcomeSetup.logic.ts#L49",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L608"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["SP-HA-35", "SP-HA-252"]
+  },
+  {
+    "id": "PS-02.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Cursor\" is signed out, and a person clicks \"Set up\" in its row on the Welcome page. The row shows \"Step 1 of 1\" and a sign-in step. It has no install step, no field for an API key and no button \"Other ways to sign in\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L1079"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-3502", "AS-3505"]
+  }
+]

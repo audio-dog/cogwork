@@ -1,0 +1,53 @@
+[
+  {
+    "ticket": 1538,
+    "read": "289b5ae2",
+    "statements": 84,
+    "items": [
+      {
+        "words": "Each **In** row of the automation area (AU) belongs to this spec.",
+        "rows": [],
+        "none": "duplicate: The item \"Each **In** row belongs to this spec, but the **In** rows of the automation area (AU)\" of ticket 1537 in this batch."
+      },
+      {
+        "words": "each **Later** and **Never** row is in its Out of scope section, with its ID;",
+        "rows": [],
+        "none": "duplicate: The item with the same words of ticket 1537 in this batch."
+      },
+      {
+        "words": "**The Workflows spec takes the rows marked A.**",
+        "rows": [],
+        "none": "duplicate: The item \"**The chat spec takes the rows marked S and C.**\" of ticket 1537 in this batch."
+      },
+      {
+        "words": "**The inferences NW-A1 to NW-A7** for the Assumptions section.",
+        "rows": [],
+        "none": "duplicate: The item \"**The Assumptions section** takes HI-A1 to HI-A8\" of ticket 1537 in this batch has the question, and it names NW-A1 to NW-A7."
+      },
+      {
+        "words": "**The spec must write:** the instructions of the six templates (WM-08)",
+        "rows": ["MA-1305"]
+      },
+      {
+        "words": "**The spec must write:** … the Setting definitions of WM-28.",
+        "rows": ["MA-1306"]
+      },
+      {
+        "words": "[WM-28 against RD-1501, RD-116] The concurrency and the daily budget: a setting, or the table `daemo",
+        "rows": ["MA-Q17"]
+      },
+      {
+        "words": "[WM-28, SET-22, SP-FR-2] The Settings pages have no place for the settings of the Runs",
+        "rows": ["MA-Q18"]
+      },
+      {
+        "words": "One inference is not: AU-15 (an agent drafts a bug report) is a command that starts a thread, and it",
+        "rows": ["MA-1307"]
+      },
+      {
+        "words": "**Not verified:** the list at the end of the resolution. No rule ran in the engine.",
+        "rows": ["MA-1308"]
+      }
+    ]
+  }
+]

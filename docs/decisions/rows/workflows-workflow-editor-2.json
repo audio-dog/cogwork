@@ -1,0 +1,397 @@
+[
+  {
+    "id": "AU-05.35",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the conversation beside the editor replaced the text of \"Implement\". A person clicks \"Text\". The notice \"The chat agent changed this Workflow\" is above the text, with \"Undo\" and \"Keep\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-520", "WE-18"]
+  },
+  {
+    "id": "AU-05.36",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the conversation beside the editor replaced the text of \"Implement\" and changed one chip. The view \"Editor\" shows the notice \"The chat agent changed this Workflow\", and no chip and no part of the instructions has a mark of the change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-18", "WE-Q2", "WE-95"]
+  },
+  {
+    "id": "AU-05.37",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the conversation beside the editor changed \"Implement\" from revision 1 to revision 2. A person clicks \"Undo\" in the notice. The editor shows the text of revision 1 and \"Revision 3\", and the notice goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-18", "WE-Q3", "AS-2923"]
+  },
+  {
+    "id": "AU-05.38",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the conversation beside the editor changed \"Implement\" from revision 1 to revision 2. A person clicks \"Keep\" in the notice. The notice goes, and the header still shows \"Revision 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-18", "WE-Q3"]
+  },
+  {
+    "id": "AU-05.39",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "In the view \"Text\", a person writes a front matter that does not parse, and clicks \"Editor\". The view shows \"The settings of this Workflow do not parse\", the cause, and \"Open the text\". It shows no chip.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-20"]
+  },
+  {
+    "id": "AU-05.40",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Editor\" shows \"The settings of this Workflow do not parse\". A person clicks \"Open the text\". The view \"Text\" shows the front matter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-20"]
+  },
+  {
+    "id": "AU-05.41",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document of \"Review\" has `account: codex-2`, and no Harness account has that id. A person opens \"Review\". The red banner at the top shows `This Workflow does not run: No Harness account has the id \"codex-2\"`, with \"Show\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["HA-11", "AS-7013", "WE-19"]
+  },
+  {
+    "id": "AU-05.42",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Review\" selects a second Codex account. A person deletes that account on the page \"Harnesses\" of Settings and opens \"Review\". The model button in the footer of the card has a red tint and a red mark, and the red banner shows at the top.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["HA-11", "AS-7013", "WE-25", "WE-19", "SP-HA-254"]
+  },
+  {
+    "id": "AU-05.43",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The red banner of \"Review\" names its Harness account, and the footer of the card is out of view. A person clicks \"Show\" in the banner. The editor scrolls to the model button, and the button is marked.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-19", "AS-7013"]
+  },
+  {
+    "id": "AU-05.44",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow \"Review\" starts when a Run of \"Implement\" ended, and \"Implement\" declares no result. A person opens \"Implement\". The chip \"More\" has a small mark, and the view has no banner.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-26", "WE-25", "WE-27", "WE-68"]
+  },
+  {
+    "id": "AU-05.45",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The chip \"More\" of \"Implement\" has the mark of an advice. A person puts the pointer on the mark. A hover card shows `\"Review\" starts after this Workflow, and this Workflow declares no result`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-26", "WE-27"]
+  },
+  {
+    "id": "AU-05.46",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The instructions of \"Implement\" name the MCP server \"linear\", and `requires` does not list it. A person puts the pointer on the entry \"linear\" in the row \"Uses\". The hover card shows \"The instructions name this MCP server, and the Workflow does not require it.\" and the button \"Require it\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-uses.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-27", "WE-26", "WE-59"]
+  },
+  {
+    "id": "AU-05.47",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The hover card of the entry \"linear\" shows \"Require it\". A person clicks the button and opens the view \"Text\". The list `requires` in the front matter has \"linear\", and the entry has no mark of an advice.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-uses.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-27", "WM-25"]
+  },
+  {
+    "id": "AU-05.48",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The appearance of Cogwork is dark. A person opens \"Implement\" in the views \"Editor\" and \"Text\". The card, the chips, the gutter and the conversation show in the dark colours, and no part has a light background.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-539"]
+  },
+  {
+    "id": "AU-05.49",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The window is 1100 by 760 pixels. A person opens \"Implement\". The name, the save control, each control of the footer of the card and the composer of the conversation are in view, and no control is cut.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-539"]
+  },
+  {
+    "id": "AU-05.50",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has a change that is not saved. A person clicks the button \"Workflows\" in the footer of the sidebar two times. No prompt shows, and the editor shows \"Implement\" with the change, \"Discard\" and \"Save\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WR-72"]
+  },
+  {
+    "id": "AU-05.51",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has a change that is not saved. The app stops and starts again on the same Data folder. A person opens \"Implement\". The editor shows the change, \"Discard\" and \"Save\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7018"]
+  },
+  {
+    "id": "AU-05.52",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run of \"Implement\" works. A person deletes the Workflow. The Run banner of the thread shows \"Working\" and \"Implement\" with \"deleted\", and the Run ends as done when the agent gives a value.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7016", "WM-47", "WR-63"]
+  },
+  {
+    "id": "AU-05.53",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Start a Run\". The card shows the placeholder \"Tell the agent what to do\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-50", "WE-97"]
+  },
+  {
+    "id": "AU-05.54",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"Find the dead links.\" in the card of a new Workflow and opens the view \"Text\". The text \"Find the dead links.\" is below the front matter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-50", "WM-20"]
+  },
+  {
+    "id": "AU-05.55",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"`tdd`\" with its two backticks in the instructions, and \"tdd\" is a Skill. The text shows a chip with the icon of a Skill and \"tdd\". The view \"Text\" shows \"`tdd`\" with the backticks.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-51", "WE-53", "WE-D4", "WE-Q6"]
+  },
+  {
+    "id": "AU-05.56",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person pastes the text \"Call `result` at the end.\" into the instructions. The text shows a chip with the icon of a Cogwork Tool and \"result\" between the words.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-53", "WE-51"]
+  },
+  {
+    "id": "AU-05.57",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"`gh issue create`\" with its two backticks in the instructions. The text shows the words with the backticks, and no chip.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-53"]
+  },
+  {
+    "id": "AU-05.58",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The caret is directly after the chip \"tdd\" in the instructions. A person presses Backspace one time. The complete chip goes, and the other text stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-52"]
+  },
+  {
+    "id": "AU-05.59",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The caret is directly before the chip \"tdd\" in the instructions. A person presses the right arrow key one time and types \"x\". The \"x\" is after the chip, and the chip did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-52"]
+  },
+  {
+    "id": "AU-05.60",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The MCP server \"linear\" does not answer, and the instructions name it. A person opens the Workflow. The chip \"linear\" in the text has the warning colour, and the chip of a server that is ready does not.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-54"]
+  },
+  {
+    "id": "AU-05.61",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person puts the pointer on the chip \"tdd\" in the instructions. A tooltip shows the description of the Skill.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-prompt.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-Q18"]
+  },
+  {
+    "id": "AU-05.62",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"@\" in the instructions. A menu opens at the caret with the groups \"Cogwork Tools\", \"Skills\" and \"MCP servers\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-55"]
+  },
+  {
+    "id": "AU-05.63",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"@publish\" in the instructions. The menu shows \"publish-pull-request\" below \"Cogwork Tools\", and it does not show \"result\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-55"]
+  },
+  {
+    "id": "AU-05.64",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"@zzz\" in the instructions. The menu shows \"No Cogwork Tool, Skill or MCP server has this name.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-mention-menu.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-55"]
+  },
+  {
+    "id": "AU-05.65",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The menu of \"@\" is open, and its first row is highlighted. A person presses the down arrow key and then Enter. The text has the chip of the second row, and the menu closes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-55", "WE-57"]
+  },
+  {
+    "id": "AU-05.66",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"@tdd\" in the instructions and presses Tab. The text has the chip \"tdd\" and a space after it, and it has no \"@\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-55", "WE-57"]
+  },
+  {
+    "id": "AU-05.67",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The menu of \"@\" is open. A person presses Escape. The menu closes, and the \"@\" stays in the text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-55"]
+  },
+  {
+    "id": "AU-05.68",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The caret is in the last line of long instructions, at the bottom of the window. A person types \"@\". The menu opens above the line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-55"]
+  },
+  {
+    "id": "AU-05.69",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The MCP server \"sentry\" needs a sign-in, and the MCP server \"linear\" does not answer. A person types \"@\" in the instructions. The row \"sentry\" has \"Needs sign-in\" at its right, and the row \"linear\" has \"Not connected\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-56", "WE-55"]
+  }
+]

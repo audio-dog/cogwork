@@ -1,0 +1,401 @@
+[
+  {
+    "id": "TH-44.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Archive thread \"Old plan\"?\" shows. The person clicks \"Confirm\". The row of the thread leaves the sidebar.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L102"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["AS-408", "SP-GE-35"]
+  },
+  {
+    "id": "TH-44.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Archive thread \"Old plan\"?\" shows. The person clicks \"Cancel\". The row of the thread stays in the open list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L94"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["AS-408", "SP-GE-35"]
+  },
+  {
+    "id": "TH-44.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Delete thread \"Old plan\"?\" shows for a row of the open list, with the text \"This permanently clears conversation history for this thread.\" The person clicks \"Delete\". The row leaves the sidebar.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SS-A5", "SP-GE-35", "SP-AR-19", "SP-AR-14", "SP-AR-36", "SP-AR-15"]
+  },
+  {
+    "id": "TH-44.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Delete thread \"Old plan\"?\" shows for a row of the open list, with the text \"This permanently clears conversation history for this thread.\" The person clicks \"Cancel\". The row stays in the open list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-35", "SP-AR-18", "SP-AR-14", "SP-AR-36", "SP-AR-15"]
+  },
+  {
+    "id": "TH-44.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person confirms the delete of a thread in the open list. The footer of the sidebar shows no \"Undo\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SS-A5", "LP-95"]
+  },
+  {
+    "id": "TH-44.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete confirmation\" is off, and the open list has a thread with no worktree folder. The person clicks \"Delete\" in the context menu of its row. The row at once leaves the sidebar, and no dialog shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-23", "SP-GE-35", "LP-87", "GC-30"]
+  },
+  {
+    "id": "TH-44.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete confirmation\" is off, and the Archive page of Settings lists the thread \"Old plan\". The person clicks the button \"Delete Old plan\". The dialog \"Delete thread \"Old plan\"?\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-Q235", "SP-AR-55", "SP-AR-9", "SP-AR-14"]
+  },
+  {
+    "id": "TH-46.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Threads page of Settings is open with \"All projects\" selected and a new Data folder. The section \"Snooze\" shows the row \"Snooze options\" with the text \"Choices in every snooze menu, listed soonest first. Weekdays mean the next one after today.\" and five lines.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-37", "SP-TH-38", "SP-TH-94"]
+  },
+  {
+    "id": "TH-46.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Threads page of Settings is open with \"All projects\" selected. The person selects a Project in the picker of the page. The page has no section \"Snooze\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-37", "SP-TH-123"]
+  },
+  {
+    "id": "TH-46.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "It is Wednesday, 10:00, \"Time format\" is \"24-hour\", and the list \"Snooze options\" has the default options. The lines are, from the top: \"In\" 1 hour, \"In\" 3 hours, \"Today\" at 18:00, \"Tomorrow\" at 09:00, \"Monday\" at 09:00.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-125", "SP-TH-38", "SP-TH-40"]
+  },
+  {
+    "id": "TH-46.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "It is Wednesday, 19:00, and the list \"Snooze options\" has the default options. The person opens the Threads page. The last line is \"Today\" at 18:00 with the text \"Passed for today\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-125", "SP-TH-48"]
+  },
+  {
+    "id": "TH-46.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person opens the select \"When\" of the line. The options are \"In\", \"Today\", \"Tomorrow\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-41"]
+  },
+  {
+    "id": "TH-46.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person selects \"Tomorrow\" in the select \"When\". The line shows \"at\" and the time 09:00.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-41", "SP-TH-46"]
+  },
+  {
+    "id": "TH-46.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"Tomorrow\" at 09:00. The person selects \"In\" in the select \"When\". The line shows the amount 1 and the unit \"hour\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-41", "SP-TH-45"]
+  },
+  {
+    "id": "TH-46.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person selects \"Tomorrow\" and then \"In\" in the select \"When\". The line shows the amount 3 and the unit \"hours\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-41", "SP-TH-126"]
+  },
+  {
+    "id": "TH-46.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"Tomorrow\" at 14:00. The person selects \"In\" and then \"Tomorrow\" in the select \"When\". The line shows the time 14:00.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-41", "SP-TH-126"]
+  },
+  {
+    "id": "TH-46.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"Tomorrow\" at 14:00. The person selects \"Friday\" in the select \"When\". The line shows the time 14:00.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-41"]
+  },
+  {
+    "id": "TH-46.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person types 5 in the field \"Amount\" and presses Enter. The preview of the line shows \"In 5 hours\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-42", "SP-TH-47", "SP-TH-133"]
+  },
+  {
+    "id": "TH-46.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person types 5 in the field \"Amount\" and moves the focus to a different field. The preview of the line shows \"In 5 hours\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-42", "SP-TH-133"]
+  },
+  {
+    "id": "TH-46.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person types 2.6 in the field \"Amount\" and presses Enter. The field shows 3.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-42"]
+  },
+  {
+    "id": "TH-46.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person types 900 in the field \"Amount\" and presses Enter. The field shows 720.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-42", "SP-TH-95", "SP-TH-100"]
+  },
+  {
+    "id": "TH-46.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person makes the field \"Amount\" empty and presses Enter. The field shows 3.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-137", "AS-209"]
+  },
+  {
+    "id": "TH-46.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person clicks \"Decrease\". The field \"Amount\" shows 2.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-43", "SP-TH-98"]
+  },
+  {
+    "id": "TH-46.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 1 hour. The person looks at the button \"Decrease\". The button is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-43"]
+  },
+  {
+    "id": "TH-46.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person clicks \"Increase\". The field \"Amount\" shows 4.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-44", "SP-TH-98"]
+  },
+  {
+    "id": "TH-46.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 30 days. The person looks at the button \"Increase\". The button is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-44", "SP-TH-42"]
+  },
+  {
+    "id": "TH-46.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person selects \"days\" in the select \"Unit\". The line shows the amount 3 and the unit \"days\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-45"]
+  },
+  {
+    "id": "TH-46.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 40 hours. The person selects \"days\" in the select \"Unit\". The line shows the amount 30 and the unit \"days\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-45"]
+  },
+  {
+    "id": "TH-46.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 1 hour. The person opens the select \"Unit\". The options are \"minute\", \"hour\" and \"day\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-45"]
+  },
+  {
+    "id": "TH-46.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 2 hours. The person opens the select \"Unit\". The options are \"minutes\", \"hours\" and \"days\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-45"]
+  },
+  {
+    "id": "TH-46.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 59 minutes. The person clicks \"Increase\". The line shows the amount 60 and the unit \"minutes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-45"]
+  },
+  {
+    "id": "TH-46.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a snooze option of 120 minutes. The person opens the Threads page. The line shows the amount 2 and the unit \"hours\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-45"]
+  },
+  {
+    "id": "TH-46.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a snooze option of 90 minutes. The person opens the Threads page. The line shows the amount 90 and the unit \"minutes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-45"]
+  },
+  {
+    "id": "TH-46.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\", and the list \"Snooze options\" has the line \"Tomorrow\" at 09:00. The person types 14:30 in the field \"Time\". The preview of the line shows \"Tomorrow\" and \"14:30\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-46", "SP-TH-47", "SP-TH-133", "SP-TH-97"]
+  },
+  {
+    "id": "TH-46.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"Tomorrow\" at 09:00. The person clears the field \"Time\" and opens the page again. The line shows the time 09:00.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-46"]
+  }
+]

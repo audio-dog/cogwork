@@ -1,0 +1,367 @@
+[
+  {
+    "id": "PJ-01.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread with Full access calls the Tool `projects` with the action `add` and the folder `~/sites/docs`. The Projects menu of the sidebar has the row \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["PM-35", "FS-R2", "AS-7304"]
+  },
+  {
+    "id": "PJ-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread below Full access calls the Tool `projects` with the action `add` and the folder `~/sites/docs`. The agent gets a refusal, and the Projects menu of the sidebar has no row \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["PM-35", "AS-7304"]
+  },
+  {
+    "id": "PJ-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has no Project. A person opens the page Projects of Settings. The page shows \"Add a project from the sidebar to configure it here.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["SP-PR-206"]
+  },
+  {
+    "id": "PJ-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the command palette and clicks \"New project\". The text field is empty, has the placeholder \"Project name\", and has the button \"Create\" at its end.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L57",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1832"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows its sources. The row \"New project\" has the description \"Start a new Git repository from a name\", and a click on it shows the text field with the placeholder \"Project name\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1293"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has the value \"~/sites\", and the text field \"Project name\" is empty. The summary below the field shows \"New project\" and \"Goes in\" with the path of `~/sites`, and the button \"Create\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteAddProject.tsx#L118"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": ["MA-Q6"]
+  },
+  {
+    "id": "PJ-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has the value \"~/sites\". A person types \"My App\" in the text field \"Project name\". The summary shows \"My App\" and \"Creates\" with the path of `~/sites/my-app`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteAddProject.tsx#L118"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": ["MA-Q6"]
+  },
+  {
+    "id": "PJ-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has the value \"~/sites\", and the text field \"Project name\" has the text \"My App\". A person presses Enter. The folder `~/sites/my-app` is a Git repository with a `README.md` and one commit.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L57"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": ["MA-Q6", "PM-08"]
+  },
+  {
+    "id": "PJ-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has no value. A person makes a new Project with the name \"My App\". The folder `~/my-app` is on the disk, and the Data folder has no new folder with that name.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": ["MA-Q6"]
+  },
+  {
+    "id": "PJ-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folders `~/sites/my-app` and `~/sites/my-app-2` exist, and the setting \"Add project starts in\" has the value \"~/sites\". A person makes a new Project with the name \"My App\". The new Project is in the folder `~/sites/my-app-3`, and the two other folders did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": ["MA-Q6"]
+  },
+  {
+    "id": "PJ-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes a new Project with the name \"My App\". A toast shows \"Created My App\" with the path of the folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useNewProject.ts#L104"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes a new Project with the name \"My App\". The Projects menu of the sidebar has a row for it, and the main view shows the home screen of the new Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": ["PM-08"]
+  },
+  {
+    "id": "PJ-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Git has no name and no email on the machine. A person makes a new Project with the name \"My App\". A toast shows \"Created My App without a first commit\" with \"Git has no name or email on this machine. Set user.name and user.email, then commit. The project is in \" and the path of the folder, and the Projects menu has a row for the Project.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useNewProject.ts#L111",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/ManagedProjectFolders.ts#L216"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has a GitHub credential for the account \"octocat\". A person types \"My App\" in the text field \"Project name\". The group \"Options\" shows the row \"Create private repository on GitHub\" with \"octocat/my-app\", and its box is not checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2860"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": ["FS-A3"]
+  },
+  {
+    "id": "PJ-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person checks \"Create private repository on GitHub\" and makes a new Project with the name \"My App\". GitHub has the private repository \"octocat/my-app\" with the first commit, and a toast shows \"Published to GitHub\" with \"octocat/my-app\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useNewProject.ts#L66"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": ["FS-A3", "PM-08"]
+  },
+  {
+    "id": "PJ-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "GitHub has a repository \"octocat/my-app\" already. A person checks \"Create private repository on GitHub\" and makes a new Project with the name \"My App\". A toast shows \"Could not create the GitHub repository\" with the text of the failure and then \"Use Publish Repository in the Git menu to try again.\", and the Projects menu has a row for the new Project.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useNewProject.ts#L52"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has no GitHub credential. A person opens \"New project\" in the command palette. The palette shows no group \"Options\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/operations/projects.ts#L349"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-02.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off on the page \"Source control & issues\" of Settings. A person opens \"New project\" in the command palette. The palette shows no row \"Create private repository on GitHub\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": ["SP-SC-22", "SP-SC-86", "SP-Q302"]
+  },
+  {
+    "id": "PJ-02.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text field \"Project name\" shows in the Add Project browser. A person clicks the row \"Add existing project\" with the description \"Open a folder or clone a repository\", and the browser shows the heading \"Sources\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2848"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows its sources. It has two rows for a clone: \"Git URL\" with the description \"Clone from a remote URL\", and \"GitHub repository\" with the description \"Clone GitHub owner/repo\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1307"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["FS-A3"]
+  },
+  {
+    "id": "PJ-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows its sources. A person clicks \"Git URL\". The text field has the placeholder \"Enter Git clone URL\" and the button \"Continue\", and the list shows \"Enter a Git clone URL and press Enter to continue.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L941",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3601"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows its sources. A person clicks \"GitHub repository\". The text field has the placeholder \"Enter GitHub repository (owner/repo)\" and the button \"Lookup\", and the list shows \"Enter a repository path and press Enter to look it up.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L943",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3602"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["FS-A3"]
+  },
+  {
+    "id": "PJ-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has no value. A person types \"acme/example\" in the field for a GitHub repository and presses Enter. The browser shows the heading \"Repository\" with \"acme/example\" and its URL, the text field has the text \"~/example\", and the list has the heading \"Select where to clone\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2592"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["MA-Q6"]
+  },
+  {
+    "id": "PJ-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has the value \"~/sites\". A person types \"https://github.com/acme/example.git\" in the field for a Git URL and presses Enter. The text field has the text \"~/sites/example\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2549"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["SP-TH-79", "MA-Q6"]
+  },
+  {
+    "id": "PJ-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Clone into host folders\" is on, and the setting \"Add project starts in\" has the value \"~/sites\". A person types \"acme/example\" in the field for a GitHub repository and presses Enter. The text field has the text \"~/sites/github.com/acme/example\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["SP-TH-80", "SP-TH-10"]
+  },
+  {
+    "id": "PJ-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser asks where to clone \"acme/example\", and the text field has the text \"~/sites/example\". A person clicks the row \"work\" of the list. The text field has the path of the folder `work` with \"example\" at the end.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2721"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser asks where to clone \"acme/example\", and the folder of the text field is not on the disk. The button at the end of the field shows \"Create & Clone\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2968"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser asks where to clone \"acme/example\", and the text field has the text \"~/sites/example\". A person clicks \"Create & Clone\". The folder `~/sites/example` is a clone of \"acme/example\", and the Projects menu of the sidebar has the row \"example\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L58"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["PM-08"]
+  },
+  {
+    "id": "PJ-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser asks where to clone \"acme/example\". A person clicks \"Open in Finder\" in the footer and chooses the folder `~/work` in the folder dialog of the system. The folder `~/work/example` is a clone of \"acme/example\", and the Projects menu has the row \"example\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3363"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  }
+]

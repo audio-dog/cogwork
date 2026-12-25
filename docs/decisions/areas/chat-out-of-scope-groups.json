@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "out-of-scope-groups",
+    "spec": "chat",
+    "about": "the feature groups that the map cut or moved: remote, browser, config and others",
+    "features": [
+      "XX-3",
+      "XX-5",
+      "XX-6",
+      "XX-7",
+      "RM-01",
+      "RM-02",
+      "RM-03",
+      "RM-04",
+      "RM-05",
+      "RM-06",
+      "RM-07",
+      "RM-08",
+      "RM-08a",
+      "RM-09",
+      "RM-10",
+      "RM-10a",
+      "RM-11",
+      "RM-12",
+      "RM-13",
+      "RM-14",
+      "RM-15",
+      "RM-16",
+      "RM-17",
+      "RM-18",
+      "RM-19",
+      "RM-20",
+      "RM-21",
+      "RM-22",
+      "RM-24",
+      "RM-25",
+      "RM-26",
+      "RM-27",
+      "RM-28",
+      "RM-29",
+      "RM-30",
+      "BR-01",
+      "BR-02",
+      "BR-03",
+      "BR-04",
+      "BR-05",
+      "BR-06",
+      "BR-07",
+      "BR-08",
+      "BR-09",
+      "BR-10",
+      "BR-11",
+      "BR-12",
+      "BR-13",
+      "BR-14",
+      "BR-15",
+      "BR-16",
+      "BR-17",
+      "BR-18",
+      "BR-19",
+      "BR-20",
+      "BR-21",
+      "CF-01",
+      "CF-02",
+      "CF-03",
+      "CF-04",
+      "CF-05"
+    ],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6901,
+      "to": 6999
+    },
+    "reads": [],
+    "notHere": [
+      {
+        "row": "SP-CH-18",
+        "reason": "It is about the words of the setting \"Open subagents and side chats in\". It names RM-06 only as the reason, and TH-26 lists it."
+      },
+      {
+        "row": "AS-2327",
+        "reason": "It is an ability of the Scenario fixture, and the area verification-proof builds it. Not RM-10a: a Scenario of RM-10a uses the two calls, and AS-6901 holds what the close button does."
+      },
+      {
+        "row": "SP-AB-31",
+        "reason": "It is about the rows of the Settings page About. It names RM-13 only as the reason that the row \"Mobile app\" is not there."
+      },
+      {
+        "row": "SP-AP-190",
+        "reason": "It is about the list \"Thread details\" of the page Appearance. It names RM-24 only as the reason that \"Machine load\" is not there, and TH-24 lists it."
+      },
+      {
+        "row": "KB-12",
+        "reason": "It is about the command `chat.find` of SH-02. It names BR-01 only for the context key `previewFocus`."
+      },
+      {
+        "row": "SP-KB-314",
+        "reason": "It is about the condition select of the Keybindings page. It names BR-01 only as the reason that `previewOpen` is not there."
+      },
+      {
+        "row": "AS-5705",
+        "reason": "Not RM-07: it is about the line \"Thread moved\" in the timeline. It names RM-07 only as the reason that the line is not there."
+      },
+      {
+        "row": "AS-7207",
+        "reason": "Not RM-09: it is about the commands `cogwork` and `cogwork daemon`. It names RM-09 only as the reason, and RM-09 is not in the plan."
+      },
+      {
+        "row": "AS-3501",
+        "reason": "Not RM-13: it is about the list of agents on the Welcome page. It names RM-13 only as the reason that the section \"Phone\" is not there."
+      },
+      {
+        "row": "AS-7309",
+        "reason": "Not RM-26: it is about the daemon with no window, and AU-16 lists it. It names RM-26 only as the reason that there is no service."
+      },
+      {
+        "row": "AS-4503",
+        "reason": "Not BR-01: it is about the find in the file viewer of DI-16. It names BR-01 only as the reason that `preview.find` is not there."
+      },
+      {
+        "row": "AS-4505",
+        "reason": "Not BR-01: it is about a button in the header of the file viewer of DI-15, which opens the system browser because BR-01 is Later."
+      },
+      {
+        "row": "AS-4403",
+        "reason": "Not BR-12: it is about the rendered view of a `.mmd` file, and DI-07a builds that view with the renderer of BR-12."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "PO-A5",
+        "feature": "TC-09"
+      },
+      {
+        "row": "SP-GE-60",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-GE-60",
+        "feature": "AU-16"
+      },
+      {
+        "row": "AS-6901",
+        "feature": "AU-16"
+      },
+      {
+        "row": "SP-AP-169",
+        "feature": "ST-26"
+      },
+      {
+        "row": "SP-AP-169",
+        "feature": "ST-11"
+      },
+      {
+        "row": "LP-248",
+        "feature": "DI-07a"
+      },
+      {
+        "row": "SP-AP-57",
+        "feature": "DI-07a"
+      },
+      {
+        "row": "MA-628",
+        "feature": "CO-19"
+      },
+      {
+        "row": "KB-12",
+        "feature": "SH-02"
+      },
+      {
+        "row": "SP-KB-314",
+        "feature": "ST-03"
+      }
+    ]
+  }
+]

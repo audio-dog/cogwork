@@ -1,0 +1,49 @@
+[
+  {
+    "id": "AS-3205",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-KB-334 asks if a control that an App command runs (a button, a menu item) gets the attribute `aria-keyshortcuts` with the key that works now. It does not. Only a part that takes keys by itself has the attribute, for example the menu of the right panel with one letter for each item. The other choice: each such control gets the attribute, and the key in it changes with the rules of the person.",
+    "reason": "t3code gives no such control the attribute. It reads the attribute as \"this part takes the key\", and then a letter that the person types does not go to the composer (`composerFocusRedirect.ts`).",
+    "sources": [],
+    "proof": "module-test",
+    "cites": ["SP-KB-334"],
+    "state": "open"
+  },
+  {
+    "id": "AS-3225",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-44 and SP-FR-48 say what the keys of the Settings search do while an input method composes a character, and a Scenario cannot start an input method. A test of the module gives a key event with the mark of a composition. `Mod+F` and \"/\" then do not move the focus, and Arrow Up, Arrow Down and Enter do nothing in the list of the results. The other choice: no proof for this case.",
+    "reason": "SP-FR-44 and SP-FR-48 state the two cases.",
+    "sources": [],
+    "proof": "module-test",
+    "cites": ["SP-FR-44", "SP-FR-48"],
+    "state": "open"
+  },
+  {
+    "id": "AS-3262",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TS-33 says that one command makes the file of AS-3261 a recording, and no row gives the command. It is `pnpm --filter @cogwork/harness-testing record --from <file> --case <case>`. It puts the fixed values of TS-18 into a copy, writes the case into the first line, and saves the copy as a Recording. It does not change the file. It saves nothing, and names the cause, when the copy still holds a secret, the e-mail address of a sign-in or a path of the machine (CR-04). A test of the package gives it a file and reads the Recording. The other choice: a person edits the file by hand.",
+    "reason": "TS-36 puts the command that records into `harness-testing`. CR-04 gives the refusal for Cursor, and TS-18 has the same purpose for each Harness: a recording is a file in Git.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3240",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-157, SP-FR-159, SP-FR-198, SP-FR-205, SP-FR-235 and SP-FR-236 are about the tools and the fixtures of the Settings prototype, and they are not product. The built app has no prototype bar with the menu \"Files\" and the link \"Exit\", no fixture value of a Settings file, and no store that holds the three Settings files only in memory. The structure checks of RD-2105 and RD-2203 prove it. SP-FR-235 has nothing more to make: the app has the one word set of SP-D15 and the one display of a problem of SP-D16. The other choice: an acceptance line for each of the six rows.",
+    "reason": "Four of the six rows say \"not product\", or name a tool of the prototype. RD-2105 and RD-2203 delete the files that hold these parts.",
+    "sources": [],
+    "proof": "structure-check",
+    "cites": ["SP-FR-157", "SP-FR-159", "SP-FR-198", "SP-FR-205", "SP-FR-235", "SP-FR-236"],
+    "state": "open"
+  }
+]

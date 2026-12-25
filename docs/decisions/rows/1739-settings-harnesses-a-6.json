@@ -215,7 +215,7 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "The words for the two levels are those of t3code (set A).",
+    "words": "The words for the two levels are those of t3code (set A): \"Applying settings for\", \"All projects\", \"Reset to default\", \"Reset to inherited value\", \"Saved on this machine. Select All projects to change it.\" The Keybindings page has no reset tooltip and no read-only tooltip of the frame.",
     "reason": "The maintainer chose from three sets.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
@@ -261,7 +261,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Which sign-in methods does the select \"Sign-in method\" show for each Harness? The methods that the sign-in of the CLI offers for that Harness, given by its adapter. Cogwork keeps no list of its own. A Harness with one method has no select.",
-    "reason": "Change (2026-12-18): HA-08: Cogwork starts the sign-in of the CLI itself. **Name the authority; derive the rest.** The words in the prototype are fixture text.",
+    "reason": "Change (2026-12-18): HA-08: Cogwork starts the sign-in of the CLI itself. **Name the authority; derive the rest.** The words in the prototype are fixture text. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -276,7 +276,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Where does Cogwork keep the model choices of an account (hidden models, favourites, order, custom models): in the record or in settings keys? Can a Project change them? They are settings for the machine, with the identity of the account in the key (for example `harnesses.accounts.<id>.models.hidden`). A Project cannot override them. The favourites are one list for the machine, shared with the composer.",
-    "reason": "Change (2026-12-18): MO-09 has the mark (S): it is a setting. HA-04 lists the fields of the record, and the model choices are not in it.",
+    "reason": "Change (2026-12-18): MO-09 has the mark (S): it is a setting. HA-04 lists the fields of the record, and the model choices are not in it. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -291,7 +291,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Is an update a thing of one account or of one Harness? Of one CLI binary. Accounts with the same binary path have one version, one notice and one update. An account with a different binary path has its own. \"Update all\" updates each binary one time.",
-    "reason": "Change (2026-12-18): The version is a fact of the binary. **Name the authority; derive the rest.**",
+    "reason": "Change (2026-12-18): The version is a fact of the binary. **Name the authority; derive the rest.** Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -306,7 +306,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "What is the default of \"Usage access\" for a first account? Off. No value means \"not asked yet\": the Usage page asks one time for each account, and the switch records the answer.",
-    "reason": "Change (2026-12-18): t3code `contracts/src/providerInstance.ts:74-85`, `usage/UsageService.ts:703-704`. **Explicit over ambient.** The limits of HA-16 do not need this switch.",
+    "reason": "Change (2026-12-18): t3code `contracts/src/providerInstance.ts:74-85`, `usage/UsageService.ts:703-704`. **Explicit over ambient.** The limits of HA-16 do not need this switch. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -321,7 +321,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Where can a person read the id of an account, to write the settings key by hand (SET-06)? The editor of an account shows the id as text that a person can copy, below \"Display name\".",
-    "reason": "Change (2026-12-18): SET-06 puts the id in a key that a person can write by hand.",
+    "reason": "Change (2026-12-18): SET-06 puts the id in a key that a person can write by hand. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -335,7 +335,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fixture emails\n\"taylor@example.com\" (Codex, Claude); \"taylor@work.example.com\" (Claude · Work)\nThe row \"Status\" and the row \"Account\" show them. Cursor has none. After a sign-in completes in the prototype, an account with no email gets \"taylor@example.com\".",
+    "words": "Fixture emails\n\"taylor@example.com\" (Codex, Claude); \"taylor@work.example.com\" (Claude · Work)\nThe row \"Status\" and the row \"Account\" show them. Cursor has none. After a sign-in completes in the prototype, an account with no email gets \"taylor@example.com\".\nSetting: Live",
     "reason": "Cogwork (accounts, state)\nS: fixture text. The build shows the email that the Harness reports, or none.\nServes: PS-01, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
@@ -350,7 +350,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fixture sign-in addresses\nCodex: \"https://auth.openai.com/oauth/authorize?client_id=codex\". Claude: \"https://claude.ai/oauth/authorize?code=true\". Cursor: \"https://cursor.com/loginDeepControl?mode=login\"\n\"Copy sign-in link\" (SP-HA-108) copies this text.",
+    "words": "Fixture sign-in addresses\nCodex: \"https://auth.openai.com/oauth/authorize?client_id=codex\". Claude: \"https://claude.ai/oauth/authorize?code=true\". Cursor: \"https://cursor.com/loginDeepControl?mode=login\"\n\"Copy sign-in link\" (SP-HA-108) copies this text.\nSetting: Live",
     "reason": "Cogwork (data)\nS: made-up addresses. The build uses the address that the CLI or the SDK gives.\nServes: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"

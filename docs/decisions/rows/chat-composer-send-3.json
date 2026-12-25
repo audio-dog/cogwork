@@ -1,0 +1,282 @@
+[
+  {
+    "id": "CO-23.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Run banner of an open thread shows \"Not done\". A person rewinds the thread to the first message with \"Edit from here\". The Run banner still shows \"Not done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["GC-51"]
+  },
+  {
+    "id": "CO-23.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of an active Run is open, and the agent works. A person opens the folded message that the Trigger sent. \"Edit from here\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["GC-51", "LP-230"]
+  },
+  {
+    "id": "CO-23.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of an active Run is open. A person clicks \"Stop run\" in the Run banner, opens the folded message that the Trigger sent, and clicks \"Edit from here\". The dialog \"Edit from here?\" opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["GC-51"]
+  },
+  {
+    "id": "CO-27.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread of the Project \"cogwork\" is open, and the composer has the text \"Fix the test\". A person presses Mod+Alt+Enter in the composer. The main view shows the home screen with the Project \"cogwork\" and an empty composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "CO-27",
+    "cites": ["KB-44", "SP-KB-224"]
+  },
+  {
+    "id": "CO-27.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread is open, and the composer has the text \"Fix the test\". A person presses Mod+Alt+Enter in the composer, and then opens the same thread again. Its timeline shows the message \"Fix the test\", and its composer is empty.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "CO-27",
+    "cites": ["KB-44"]
+  },
+  {
+    "id": "CO-27.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread works, \"Follow-up behavior\" is \"Steer\", and the composer has the text \"Also run the lint\". A person presses Mod+Alt+Enter in the composer. The main view shows the home screen, and the agent of the thread gets the message \"Also run the lint\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-27",
+    "cites": ["KB-44", "LP-282"]
+  },
+  {
+    "id": "CO-27.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of an open thread has the text \"Fix the test\", and the keyboard focus is in the search field of the sidebar. A person presses Mod+Alt+Enter. The main view shows the same thread, the composer keeps its text, and the agent gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-27",
+    "cites": ["KB-44"]
+  },
+  {
+    "id": "CO-27.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\", and the composer of an open thread has the text \"Fix the test\". A person presses Mod+Alt+Enter in the composer. The main view shows the home screen with an empty composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-27",
+    "cites": ["KB-44", "SP-KB-217"]
+  },
+  {
+    "id": "CO-27.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the Keybindings page. The group \"Composer\" has the row \"Composer: Send and Start New Thread\" with the key caps of Mod+Alt+Enter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-27",
+    "cites": ["KB-44", "SP-KB-224"]
+  },
+  {
+    "id": "CO-28.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of the open thread ended. A person puts the pointer on the last reply of the turn. Below the reply, \"Reply to this response\" shows between \"Fork from this response\" and the time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["LP-236"]
+  },
+  {
+    "id": "CO-28.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last reply of a turn is \"The port is 9334.\" A person clicks \"Reply to this response\" below it. A banner above the composer card shows \"Replying to · The port is 9334.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["LP-271", "LP-236"]
+  },
+  {
+    "id": "CO-28.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Replying to\" is above the composer card, and the composer has the text \"Why?\". A person clicks \"Cancel reply\". The banner goes, and the composer keeps the text \"Why?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["LP-271"]
+  },
+  {
+    "id": "CO-28.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner above the composer shows \"Replying to\" with the start of the reply of the first turn. A person clicks \"Reply to this response\" below the reply of the second turn. The composer has one banner, and it shows \"Replying to\" with the start of the reply of the second turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["LP-271"]
+  },
+  {
+    "id": "CO-28.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner above the composer shows \"Replying to · The port is 9334.\", and a person sends \"Why?\". The fake Harness gets one message with \"Why?\", the start \"The port is 9334.\" and the id of that reply.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["TO-11", "MA-434"]
+  },
+  {
+    "id": "CO-28.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-read` with the thread and the id of the reply that a message answers. The call gives the full text of that reply.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["TO-11"]
+  },
+  {
+    "id": "CO-28.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner above the composer shows \"Replying to · The port is 9334.\", and a person sends \"Why?\". The banner goes. The message in the timeline shows \"The port is 9334.\" as the reply that it answers, and \"Why?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["MA-434", "LP-271"]
+  },
+  {
+    "id": "CO-28.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"Why?\" as an answer to the reply \"The port is 9334.\". The app restarts, and the person opens the thread. The message in the timeline shows \"The port is 9334.\" as the reply that it answers.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "CO-28.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Replying to\" is above the composer, and the agent asks a question that blocks the turn. The question shows above the composer, and the banner \"Replying to\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["LP-267"]
+  },
+  {
+    "id": "CO-28.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Replying to\" waits because a question is open. A person answers the question. The banner \"Replying to\" shows above the composer again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["LP-267"]
+  },
+  {
+    "id": "CO-28.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Usage limit reached\" is above the composer. A person clicks \"Reply to this response\" below a reply. The banner \"Replying to\" shows below the banner \"Usage limit reached\" and directly above the composer card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["LP-266", "LP-267"]
+  },
+  {
+    "id": "CO-31.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, its composer is empty, and the keyboard focus is outside each field after a click on the timeline. A person types \"hello\". The composer has the text \"hello\", and the keyboard focus is in the composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L17"
+    ],
+    "proof": "scenario",
+    "feature": "CO-31",
+    "cites": []
+  },
+  {
+    "id": "CO-31.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, its composer is empty, and the keyboard focus is outside each field after a click on the timeline. A person pastes \"The port is 9334\". The composer has the text \"The port is 9334\", and the keyboard focus is in the composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L17"
+    ],
+    "proof": "scenario",
+    "feature": "CO-31",
+    "cites": []
+  },
+  {
+    "id": "CO-31.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the keyboard focus is in the search field of the sidebar. A person types \"login\". The search field has the text \"login\", and the composer is empty.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L17"
+    ],
+    "proof": "scenario",
+    "feature": "CO-31",
+    "cites": []
+  },
+  {
+    "id": "CO-31.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question with three options that takes more than one answer is above the composer, the composer is empty, and the keyboard focus is outside each field. A person presses 2. The checkbox of the second option is checked, the question stays above the composer, and the composer has no \"2\" in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-31",
+    "cites": ["LP-261"]
+  }
+]

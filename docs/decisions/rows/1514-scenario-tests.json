@@ -127,13 +127,13 @@
   {
     "id": "SN-12",
     "ticket": 1514,
-    "kind": "rule",
     "system": "shared",
     "words": "A Scenario cannot seed data yet. The first Scenario that needs a Workspace adds that to the fixture.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365"],
     "proof": {
-      "none": "a rule for the first Scenario that needs a Workspace"
-    }
+      "none": "a fact of the fixture at the time of ticket 1514: the assumption AS-2301 replaces it"
+    },
+    "kind": "finding"
   },
   {
     "id": "SN-13",

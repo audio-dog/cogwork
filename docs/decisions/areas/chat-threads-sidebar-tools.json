@@ -1,0 +1,205 @@
+[
+  {
+    "slug": "threads-sidebar-tools",
+    "spec": "chat",
+    "about": "the timeline minimap, the Tool with which the agent changes threads, send then next thread, the sidebar search, the Project filter, the editor for a thread row, lineage, confirmations, snooze choices and title instructions, the Worktree view",
+    "features": [
+      "TH-32",
+      "TH-34a",
+      "TH-36",
+      "TH-38",
+      "TH-39",
+      "TH-40",
+      "TH-42",
+      "TH-44",
+      "TH-46",
+      "TH-47",
+      "TH-30",
+      "TH-31",
+      "TH-33",
+      "TH-34",
+      "TH-35",
+      "TH-41",
+      "TH-43",
+      "TH-45"
+    ],
+    "rows": [
+      "LP-162",
+      "LP-163",
+      "LP-164",
+      "LP-165",
+      "LP-166",
+      "LP-167",
+      "LP-168",
+      "LP-169",
+      "LP-170",
+      "LP-171"
+    ],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 401,
+      "to": 499
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-116-to-sp-ap-122.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7745841168",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7786209624",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7784808408"
+    ],
+    "notHere": [
+      {
+        "row": "LP-1",
+        "reason": "The two regions of the window at rest: the frame of the chat home (TH-25). No feature of the area changes the regions."
+      },
+      {
+        "row": "LP-2",
+        "reason": "The first screen of the app (TH-01). No feature of the area opens the app."
+      },
+      {
+        "row": "LP-3",
+        "reason": "The height of the top row of the window. No feature of the area has a part in the top row."
+      },
+      { "row": "LP-4", "reason": "The toggle that closes the sidebar (TH-09)." },
+      { "row": "LP-5", "reason": "The width of the sidebar (TH-09)." },
+      { "row": "LP-6", "reason": "The part of the top row that moves the window: the frame of the app." },
+      { "row": "LP-7", "reason": "The room for the window controls when the sidebar is closed (TH-09)." },
+      { "row": "LP-8", "reason": "The wordmark and the Back and Forward buttons: the frame of the app." },
+      {
+        "row": "LP-9",
+        "reason": "The icon buttons of the footer (ST-04, US-01). No feature of the area has a button in the footer."
+      },
+      { "row": "LP-11", "reason": "The row is replaced by WR-A8, which is about the Workflows button." },
+      {
+        "row": "LP-12",
+        "reason": "The fade at the edges of the thread list (TH-08). It is the same in each view and with each Project scope."
+      },
+      {
+        "row": "LP-D1",
+        "reason": "The row is replaced by WE-D5 and WE-D8, which are about the place of the Workflows."
+      },
+      {
+        "row": "LP-D11",
+        "reason": "The placeholder of the composer. No feature of the area has the composer."
+      },
+      {
+        "row": "LP-Q3",
+        "reason": "The Activity tab of the right panel goes. No feature of the area is in the right panel."
+      },
+      {
+        "row": "LP-168",
+        "reason": "The words on the buttons of a row in the shelves Snoozed and Settled (TH-15, TH-16)."
+      },
+      {
+        "row": "LP-G1",
+        "reason": "The look of the row of the open thread (LP-55, TH-08). The row layout of TH-40 does not change it."
+      },
+      {
+        "row": "LP-G3",
+        "reason": "A text button in a sentence, for the headline of the home screen (LP-116, LP-118)."
+      },
+      {
+        "row": "LP-G8",
+        "reason": "One tooltip provider at the root of the app: a change of the frame that no feature of the area makes."
+      },
+      {
+        "row": "MA-617",
+        "reason": "The numbers of the scheduler, which the sidebar does not show (TH-08). No feature of the area shows a number of the scheduler."
+      },
+      {
+        "row": "MA-618",
+        "reason": "A rule for each text of the app: no feature ID in a menu item. The prototype had the IDs in the menu of a thread row (TH-12)."
+      },
+      {
+        "row": "SP-CH-8",
+        "reason": "Not TH-36: the row is the description of \"Follow-up behavior\", for a message to a thread that works. TH-36 is for an idle thread."
+      },
+      {
+        "row": "LP-223",
+        "reason": "Not TH-42: the row \"{n} subagents\" of the timeline, which SA-01 and SA-04 build. LP-294 gives the rows and the Stop of the section \"Lineage\"."
+      }
+    ],
+    "toOthers": [
+      { "row": "LP-168", "feature": "TH-15" },
+      { "row": "LP-168", "feature": "TH-16" },
+      { "row": "LP-164", "feature": "AU-06" },
+      { "row": "LP-164", "feature": "US-01" },
+      { "row": "LP-10", "feature": "US-01" },
+      { "row": "LP-58", "feature": "TH-23" },
+      { "row": "LP-163", "feature": "TH-23" },
+      { "row": "LP-167", "feature": "TH-23" },
+      { "row": "LP-170", "feature": "TH-23" },
+      { "row": "LP-G4", "feature": "TH-23" },
+      { "row": "WR-44", "feature": "TH-23" },
+      { "row": "LP-169", "feature": "CO-21" },
+      { "row": "LP-162", "feature": "TH-08" },
+      { "row": "WR-30", "feature": "TH-08" },
+      { "row": "WR-31", "feature": "TH-08" },
+      { "row": "CD-01", "feature": "TH-17" },
+      { "row": "CD-01", "feature": "TH-18" },
+      { "row": "CD-01", "feature": "TH-27" },
+      { "row": "SP-AR-16", "feature": "TH-18" },
+      { "row": "SP-AR-17", "feature": "TH-18" },
+      { "row": "SP-AR-20", "feature": "TH-18" },
+      { "row": "SP-AR-37", "feature": "TH-18" },
+      { "row": "SP-AR-55", "feature": "TH-18" },
+      { "row": "SP-Q235", "feature": "TH-18" },
+      { "row": "WR-47", "feature": "TH-15" },
+      { "row": "WR-47", "feature": "TH-16" },
+      { "row": "WR-47", "feature": "TH-17" },
+      { "row": "WR-Q6", "feature": "TH-15" },
+      { "row": "WR-Q6", "feature": "TH-16" },
+      { "row": "WR-Q6", "feature": "TH-17" },
+      { "row": "SP-TH-99", "feature": "TH-16" },
+      { "row": "AS-409", "feature": "TH-16" },
+      { "row": "AS-410", "feature": "TH-16" },
+      { "row": "AS-403", "feature": "TH-23" },
+      { "row": "AS-404", "feature": "TH-14" },
+      { "row": "AS-413", "feature": "GI-03" },
+      { "row": "LP-42", "feature": "GI-03" },
+      { "row": "LP-75", "feature": "GI-03" },
+      { "row": "SP-TH-89", "feature": "TH-12" },
+      { "row": "SP-TH-89", "feature": "MO-11a" },
+      { "row": "SP-KB-217", "feature": "CO-22" },
+      { "row": "SP-KB-217", "feature": "TC-04" },
+      { "row": "SP-KB-217", "feature": "TH-04" },
+      { "row": "SP-KB-217", "feature": "ST-03" },
+      { "row": "SP-PR-200", "feature": "PJ-06" },
+      { "row": "LP-25", "feature": "PJ-06" },
+      { "row": "LP-26", "feature": "PJ-06" },
+      { "row": "LP-20", "feature": "PJ-01" },
+      { "row": "WR-23", "feature": "AU-06" },
+      { "row": "WR-47", "feature": "AU-06" },
+      { "row": "WR-Q6", "feature": "AU-06" },
+      { "row": "SP-GE-38", "feature": "PJ-16" },
+      { "row": "AS-416", "feature": "PJ-16" },
+      { "row": "AS-415", "feature": "TH-13" },
+      { "row": "WR-A9", "feature": "AU-06" },
+      { "row": "WE-G3", "feature": "MO-01" },
+      { "row": "WR-15", "feature": "AU-06" },
+      { "row": "WR-37", "feature": "AU-06" },
+      { "row": "SP-AP-195", "feature": "ST-06" },
+      { "row": "SP-AP-195", "feature": "ST-09" },
+      { "row": "SP-AP-195", "feature": "ST-11" },
+      { "row": "SP-AP-195", "feature": "ST-26" },
+      { "row": "SP-FR-112", "feature": "PJ-10" },
+      { "row": "LO-44", "feature": "PJ-10" },
+      { "row": "MA-617", "feature": "TH-08" },
+      { "row": "MA-618", "feature": "TH-12" },
+      { "row": "MA-619", "feature": "TH-08" },
+      { "row": "MA-619", "feature": "TH-23" },
+      { "row": "MA-629", "feature": "TH-23" },
+      { "row": "MA-629", "feature": "TH-14" },
+      { "row": "MA-1004", "feature": "TH-15" },
+      { "row": "MA-1004", "feature": "TH-17" },
+      { "row": "MA-424", "feature": "SA-01" },
+      { "row": "LP-128", "feature": "TH-01" }
+    ]
+  }
+]

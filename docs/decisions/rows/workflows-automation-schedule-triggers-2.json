@@ -1,0 +1,382 @@
+[
+  {
+    "id": "AU-01.32",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A person clicks the switch, and it has the word \"Off\". The time becomes 09:00. The thread gets no message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-11"]
+  },
+  {
+    "id": "AU-01.33",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" is on. A person clicks the switch of its header. The row of the Workflow in the list has \"Off\" at its right.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-6", "WE-11"]
+  },
+  {
+    "id": "AU-01.34",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" is off. A person clicks the switch, and it has the word \"On\". The time becomes the next 09:00 of a weekday. The thread gets the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-11"]
+  },
+  {
+    "id": "AU-01.35",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" is open, and its thread is idle. At 10:00 a person opens the menu \"…\" and clicks \"Run now\". The timeline of the thread shows the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-16", "WM-35"]
+  },
+  {
+    "id": "AU-01.36",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00. At 10:00 a person opens the menu \"…\" and clicks \"Run now\". The thread list shows a new thread of a Run of \"Check the links\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-16", "WM-35", "AS-7009"]
+  },
+  {
+    "id": "AU-01.37",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" is open. A person opens the menu \"…\" and clicks \"Delete\". No dialog shows, and the list of Workflows has no row \"Morning summary\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-header.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-16"]
+  },
+  {
+    "id": "AU-01.38",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00. The time becomes 17 December 09:00, the Run ends, and the time becomes 18 December 09:00. The thread list has two threads of \"Check the links\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-04", "WM-60", "WM-07"]
+  },
+  {
+    "id": "AU-01.39",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run of the Workflow \"Check the links\" works. A person clicks the switch of the Workflow, and it has the word \"Off\". The banner of the thread of the Run still shows \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-47", "WE-11"]
+  },
+  {
+    "id": "AU-01.40",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow sends a message with the Trigger \"One time, at 2026-12-17 09:00\". The time becomes 17 December 09:00 and then 18 December 09:00. The timeline of the thread has the message one time.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-32", "WM-60"]
+  },
+  {
+    "id": "AU-01.41",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow sends a message with the Trigger \"Each hour\", and a person turned it on at 10:00. The time becomes 11:00 and then 12:00, and each turn ends before the next time. The timeline of the thread has the message two times.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L19"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-32", "WM-60"]
+  },
+  {
+    "id": "AU-01.42",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" has the Projects chip \"cogwork\", works in a worktree, and starts a Run each day at 09:00. The time becomes 09:00. The new thread is in the Project \"cogwork\", and it works in a new worktree of that Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2904", "WM-26", "PM-31"]
+  },
+  {
+    "id": "AU-01.43",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" has the Projects chip \"Each Project\" and starts a Run each day at 09:00. The time becomes 09:00. One new thread shows, it has no Project, and it works in a Scratch folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2904", "PM-15"]
+  },
+  {
+    "id": "AU-01.44",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Time format\" is \"24-hour\". The Workflow \"Check the links\" started a Run at 09:00 with the Trigger \"Each day at 09:00\". A person opens the thread of the Run. The Run banner shows \"Check the links\", then \"Each day at 09:00\", and no Work item.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2905", "SP-GE-35"]
+  },
+  {
+    "id": "AU-01.45",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" started a Run at 09:00. A person looks at the row of its thread with the filter \"Runs\" on. The second line shows \"Check the links\" with no \"·\" and no Work item after it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2905"]
+  },
+  {
+    "id": "AU-01.46",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sent its message at 09:00. A person opens the Workflow at 10:00. The header shows \"Last sent 1h ago\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2906", "WE-12", "AS-2922"]
+  },
+  {
+    "id": "AU-01.47",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sent no message. A person opens the Workflow. The header shows \"Nothing sent yet\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2906", "WE-12"]
+  },
+  {
+    "id": "AU-01.48",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens Settings. The sidebar of Settings has no page \"Scheduled tasks\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["LO-14", "WM-04"]
+  },
+  {
+    "id": "AU-03.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Time format\" is \"24-hour\". The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A person opens the thread. The details card has the section \"Workflows\" with the row \"Morning summary\" and \"Each weekday at 09:00\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L21"
+    ],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["WE-106", "WM-60", "SP-GE-35"]
+  },
+  {
+    "id": "AU-03.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No Workflow sends a message to the open thread. A person looks at the details card. The card has no section \"Workflows\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["WE-106"]
+  },
+  {
+    "id": "AU-03.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflows \"Morning summary\" and \"Check the links\" send a message to the open thread, and \"Review\" starts a Run. The section \"Workflows\" of the details card has two rows: \"Morning summary\" and \"Check the links\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L21"
+    ],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["WE-106", "WM-60"]
+  },
+  {
+    "id": "AU-03.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends to the open thread, and a person turns it off. The row \"Morning summary\" in the section \"Workflows\" of the details card has \"Off\" at its right.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-details.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["WE-106"]
+  },
+  {
+    "id": "AU-03.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Time format\" is \"24-hour\". The section \"Workflows\" of the details card shows \"Morning summary\" with \"Each weekday at 09:00\". A person changes the time of the Trigger to 08:00, saves the Workflow, and opens the thread. The row shows \"Each weekday at 08:00\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["WE-106", "SP-GE-35"]
+  },
+  {
+    "id": "AU-03.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"Workflows\" of the details card shows \"Morning summary\". A person clicks the row. The sidebar shows the list of Workflows, and the main view shows the editor with \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["WE-106", "WR-79"]
+  },
+  {
+    "id": "AU-03.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Time format\" is \"24-hour\". A Trigger of \"Morning summary\" sent a message of three lines to the open thread. The timeline shows the message as one line: a calendar icon, \"Morning summary · Each weekday at 09:00\", and the first line of the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["LP-234", "WE-107", "AS-2907", "CM-11", "SP-GE-35"]
+  },
+  {
+    "id": "AU-03.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The timeline shows a folded message of \"Morning summary\". A person clicks it. The message opens and shows its full text and \"Open automation\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["LP-234"]
+  },
+  {
+    "id": "AU-03.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Trigger sent a message of 60 lines to the open thread. A person clicks the folded message. The text is at most 384 px high, and it scrolls.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["LP-234"]
+  },
+  {
+    "id": "AU-03.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A message of \"Morning summary\" is open in the timeline. A person clicks \"Open automation\". The sidebar shows the list of Workflows, and the main view shows the editor with \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["LP-234", "WR-79", "WE-107"]
+  },
+  {
+    "id": "AU-03.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Trigger of \"Morning summary\" sent a message to the thread, and then a person deleted the Workflow. The folded message shows \"Morning summary · deleted\" and its first line. A person clicks the message, and it has no \"Open automation\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["AS-2908", "WR-79"]
+  },
+  {
+    "id": "AU-03.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Time format\" is \"24-hour\". The Workflow \"Morning summary\" has the Triggers \"Each weekday at 09:00\" and \"One time, at 2026-12-19 12:00\", and it sends to the open thread. The row in the section \"Workflows\" shows \"Each weekday at 09:00 +1\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["AS-2909", "SP-GE-35"]
+  },
+  {
+    "id": "AU-03.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Time format\" is \"24-hour\". The Workflow \"Morning summary\" has the Triggers \"Each weekday at 09:00\" and \"One time, at 2026-12-19 12:00\". The time becomes 19 December 12:00. The folded message shows \"Morning summary · One time, at 2026-12-19 12:00\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["AS-2909", "CM-11", "SP-GE-35"]
+  },
+  {
+    "id": "AU-03.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Trigger sent a message to the open chat thread, and the agent works on it. A person looks at the thread. The thread shows no Run banner.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["CM-08"]
+  },
+  {
+    "id": "AU-03.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the open thread, and the details card shows the section \"Workflows\". A person right-clicks the card, and clicks \"Automations\" in the menu \"Show in thread details\". The card has no section \"Workflows\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["SP-AP-45", "WE-106", "AS-303"]
+  }
+]

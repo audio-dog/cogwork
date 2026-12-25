@@ -1,0 +1,382 @@
+[
+  {
+    "id": "MS-02.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The server \"postgres\" is off for the machine and on for the Project \"billing\", and \"billing\" is selected on the Tools page. A person clicks \"Reset Use postgres to default\". The switch \"Use postgres\" is off, and the file `projects/<ProjectId>/settings.jsonc` of \"billing\" does not have the key `mcpServer.postgres.enabled`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-32"]
+  },
+  {
+    "id": "MS-02.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"billing\" has a value of its own for the server \"postgres\". A person selects \"billing\" on the Tools page. The row of \"postgres\" shows the reset button, and it shows no icon and no text for the source of the value.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-34", "SP-TO-132"]
+  },
+  {
+    "id": "MS-02.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" has `\"mcpServer.sentry.enabled\": false`, and no other Settings file has a value for \"sentry\". A person selects \"docs\" on the Tools page. The switch \"Use sentry\" is on, and the row does not show \"Project file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-33", "SP-TO-34", "SP-TO-111", "SP-TO-28", "PF-05", "AS-6501", "SP-Q323"]
+  },
+  {
+    "id": "MS-02.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" has `\"mcpServer.sentry.enabled\": false`. A person selects \"docs\" on the Tools page. The page shows a banner with the title \"1 problem\" and the line \"mcpServer.sentry.enabled Key not permitted in this file. This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-FR-134", "SP-FR-144", "PF-16", "AS-6501", "SP-FR-141"]
+  },
+  {
+    "id": "MS-02.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" has `\"mcpServer.sentry.enabled\": false`, and the server \"sentry\" is on for the machine. A person sends a message in a new thread of \"docs\". The agent gets the MCP server \"sentry\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-FR-134", "AS-6501"]
+  },
+  {
+    "id": "MS-02.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use playwright\" is off for the Project \"docs\". A person selects \"All projects\", removes the server \"playwright\", and adds a server with the name \"playwright\" again. The switch \"Use playwright\" is on when the person selects \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-113"]
+  },
+  {
+    "id": "MS-02.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Tools page of Settings is open with the Project \"docs\" selected, and the switch \"Use playwright\" is on. A person puts `\"mcpServer.playwright.enabled\": false` by hand into the file `projects/<ProjectId>/settings.jsonc` of \"docs\". The switch on the open page goes off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-123"]
+  },
+  {
+    "id": "MS-02.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" does not parse, and \"docs\" is selected on the Tools page. A person clicks the switch \"Use playwright\". The switch does not change, and it shows at 50% opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-148"]
+  },
+  {
+    "id": "MS-02.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" does not parse, and \"docs\" is selected on the Tools page. A person puts the pointer on the switch \"Use playwright\". A tooltip shows \"projects/<ProjectId>/settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-148", "SP-FR-116", "SP-FR-172"]
+  },
+  {
+    "id": "MS-02.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcpServer.playwright.enabled\": \"no\"`, and the server \"playwright\" is off for the machine. A person selects \"docs\" on the Tools page. The switch \"Use playwright\" is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-149", "SP-FR-132"]
+  },
+  {
+    "id": "MS-02.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcpServer.playwright.enabled\": \"no\"`. A person selects \"docs\" on the Tools page. The page shows a banner with the title \"1 problem\" and the line \"mcpServer.playwright.enabled Value not valid. \"no\" is not valid. Expected true or false. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-149", "SP-FR-132", "SP-FR-144", "SP-FR-141"]
+  },
+  {
+    "id": "MS-02.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcpServer.playwright.enabled\": \"no\"`. A person selects \"docs\" on the Tools page. The row of the server \"playwright\" shows the warning \"projects/<ProjectId>/settings.jsonc \"no\" is not valid. Expected true or false. The value is ignored.\" below its name and its address.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-149", "SP-FR-132", "SP-FR-146", "AS-6606"]
+  },
+  {
+    "id": "MS-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message in a new thread on Claude Code. The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the name `thread-list` and with the title of the thread in its result.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["TO-21", "TO-12", "TO-11", "HE-09"]
+  },
+  {
+    "id": "MS-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message in a new thread on Codex. The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the name `thread-list` and with the title of the thread in its result.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["TO-21", "TO-12", "TO-11", "HE-09"]
+  },
+  {
+    "id": "MS-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message in a new thread on Cursor with the Permission mode \"Supervised\". The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the name `thread-list` and with the title of the thread in its result.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["EN-02", "TO-21", "CP-08", "HE-09"]
+  },
+  {
+    "id": "MS-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message in a new thread on Cursor with the Permission mode \"Full access\". The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the name `thread-list` and with the title of the thread in its result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["EN-02", "CP-08", "HE-09"]
+  },
+  {
+    "id": "MS-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs in a thread on Claude Code and, at the same time, in a thread on Codex. The agent of each thread calls the Tool `tell-person` with a text of its own. The timeline of each thread shows only the text of its own agent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["TO-20", "EN-10"]
+  },
+  {
+    "id": "MS-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex had a turn in which the agent called a Cogwork Tool. A person quits the app, starts it again, and sends a second message in the thread. The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["TO-20", "PO-50", "EN-14"]
+  },
+  {
+    "id": "MS-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Cursor had a turn in which the agent called a Cogwork Tool. A person quits the app, starts it again, and sends a second message in the thread. The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["MA-1019"]
+  },
+  {
+    "id": "MS-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread started a second thread with the Tool `thread-start`. The agent of the second thread calls the Tool `thread-start` to start a third thread. The Tool call completes, and the section \"Lineage\" of the details card of the second thread shows the third thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-08", "SL-40", "LP-294"]
+  },
+  {
+    "id": "MS-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread started a second thread with the Tool `thread-start` and ended its turn. The agent of the second thread calls the Tool `result` with the value \"3 tests failed\" and ends its turn. A new turn starts in the first thread with no act of a person, and the fake Harness gets \"3 tests failed\" with it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-08", "TO-60", "AS-7314"]
+  },
+  {
+    "id": "MS-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person started a thread. The agent calls the Tool `result` with a value, and the timeline shows the Tool call as failed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["TO-A1", "MA-1023"]
+  },
+  {
+    "id": "MS-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person started a thread on Claude Code. The agent calls the Tool `ask-person`, and the timeline shows the Tool call as failed and no question for the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["HI-48", "MA-1023", "TO-11"]
+  },
+  {
+    "id": "MS-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-read` with a thread that does not exist. The timeline shows the Tool call as failed with its cause, and the turn continues with a reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["TO-40"]
+  },
+  {
+    "id": "MS-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code has the Permission mode \"Supervised\". The agent calls the Tool `publish-pull-request` for a branch with no Git hooks. The fake GitHub has the pull request, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-04", "EN-18", "AS-6504"]
+  },
+  {
+    "id": "MS-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the Permission mode \"Supervised\". The agent calls the Tool `thread-read`. The Tool call completes, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-04", "EN-17", "TO-23", "AS-6504"]
+  },
+  {
+    "id": "MS-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the Permission mode \"Supervised\". The agent calls the Tool `tell-person` with a text. The timeline shows the text, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-04", "EN-17", "TO-23", "AS-6504"]
+  },
+  {
+    "id": "MS-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the Permission mode \"Supervised\". The agent calls the Tool `settings` to find a setting. The thread shows an approval request with the name of the Tool and its input.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AS-6504", "TO-23", "EN-17"]
+  },
+  {
+    "id": "MS-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the Permission mode \"Supervised\". The agent calls the Tool `publish-pull-request` for a branch with no Git hooks. The thread shows an approval request with the name of the Tool and its input, and the fake GitHub has no pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-04", "EN-17", "TO-23", "MA-911", "AS-6504", "LP-255"]
+  },
+  {
+    "id": "MS-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the Permission mode \"Auto-accept edits\". The agent calls the Tool `publish-pull-request` for a branch with no Git hooks. The thread shows an approval request, and the fake GitHub has no pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-04", "EN-17"]
+  },
+  {
+    "id": "MS-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex shows an approval request for the Tool `publish-pull-request`. A person clicks \"Approve\". The fake GitHub has one pull request for the branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-04", "HT-815", "LP-255"]
+  },
+  {
+    "id": "MS-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex shows an approval request for the Tool `publish-pull-request`. A person clicks \"Decline\". The fake GitHub has no pull request, and the turn continues with a reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-04", "HT-816", "LP-255"]
+  },
+  {
+    "id": "MS-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the Permission mode \"Auto\", and the reviewer agent of Codex permits the call. The agent calls the Tool `publish-pull-request` for a branch with no Git hooks. The fake GitHub has the pull request, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-04", "EN-17"]
+  },
+  {
+    "id": "MS-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the Permission mode \"Full access\". The agent calls the Tool `publish-pull-request`. The fake GitHub has the pull request, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-04", "EN-17", "BG-18", "MA-754"]
+  }
+]

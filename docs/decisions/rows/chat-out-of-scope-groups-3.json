@@ -1,0 +1,208 @@
+[
+  {
+    "id": "BR-10.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `show-html` with the title \"Layout sketch\" and a page with the text \"Two columns\", and then writes a reply. The timeline shows a frame with the text \"Two columns\" above the reply.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md"
+    ],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["TO-11", "LP-241", "AS-6902"]
+  },
+  {
+    "id": "BR-10.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `show-html` with a page that has the text \"Before\" and a script that changes the text to \"After\". The frame shows \"Before\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["LP-241"]
+  },
+  {
+    "id": "BR-10.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `show-html` with a page that is 900 px high. The frame is 900 px high, and it has no scroll bar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["LP-241"]
+  },
+  {
+    "id": "BR-10.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `show-html` with a page that has an image with an `https:` URL. The frame shows the image.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/html-renders.md#L11"
+    ],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["AS-6904", "MA-628"]
+  },
+  {
+    "id": "BR-10.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `show-html` with the title \"Layout sketch\" and a page with no content. The timeline shows \"Unable to load Layout sketch\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards.tsx",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/HtmlRenderFrame.tsx#L149-L155"
+    ],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["AS-6904"]
+  },
+  {
+    "id": "BR-10.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows an HTML page in a frame. A person moves the pointer on the frame. A button with the tooltip \"Open full screen\" shows at the top right of the frame.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["LP-241"]
+  },
+  {
+    "id": "BR-10.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows an HTML page with the title \"Layout sketch\" in a frame. A person clicks \"Open full screen\". A dialog shows the page, and below it the title \"Layout sketch\", the button \"Zoom out\", the zoom \"100%\" and the button \"Zoom in\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-html-render.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["LP-241"]
+  },
+  {
+    "id": "BR-10.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The full screen dialog of an HTML page is open, and it shows \"100%\". A person clicks \"Zoom in\" four times. The zoom is \"200%\", and the button \"Zoom in\" is disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-html-render.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["LP-241"]
+  },
+  {
+    "id": "BR-10.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The full screen dialog of an HTML page is open, and it shows \"100%\". A person clicks \"Zoom out\" two times. The zoom is \"50%\", and the button \"Zoom out\" is disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-html-render.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["LP-241"]
+  },
+  {
+    "id": "BR-10.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The full screen dialog of an HTML page is open, and the zoom is \"150%\". A person clicks \"150%\". The zoom is \"100%\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-html-render.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["LP-241"]
+  },
+  {
+    "id": "BR-10.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The full screen dialog of an HTML page is open. A person clicks \"Close\". The dialog closes, and the timeline shows the page in its frame.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-html-render.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["LP-241"]
+  },
+  {
+    "id": "BR-10.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent ran two commands and showed an HTML page in one turn, and the turn ended. The two commands fold into one line that starts with \"Worked for\". The frame with the HTML page stays in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["LP-217"]
+  },
+  {
+    "id": "BR-10.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"HTML preview width\" is \"Match chat\". The agent shows an HTML page. The frame is as wide as the replies of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["SP-AP-33", "SP-AP-169"]
+  },
+  {
+    "id": "BR-10.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"HTML preview width\" is \"Wide\", and the window is 1,920 px wide. The agent shows an HTML page. The frame is wider than the replies, and the replies stay centered.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["SP-AP-33", "SP-AP-169"]
+  },
+  {
+    "id": "BR-10.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 1,920 px wide, and a thread shows an HTML page with the setting \"HTML preview width\" at \"Wide\". A person changes the setting to \"Full\" and goes back to the thread. The frame is wider than before, and the replies stay centered.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["SP-AP-33", "SP-AP-169"]
+  },
+  {
+    "id": "BR-10.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has Full access. The agent calls the Tool `show-html` with the title \"Layout sketch\" and the path of an `.html` file of the Project that has the text \"Two columns\". The timeline shows a frame with the text \"Two columns\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["AS-6904"]
+  },
+  {
+    "id": "BR-10.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has Full access. The agent calls the Tool `show-html` with the title \"Layout sketch\" and the path of a file that does not exist. The timeline shows \"Unable to load Layout sketch\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "BR-10",
+    "cites": ["AS-6904"]
+  }
+]

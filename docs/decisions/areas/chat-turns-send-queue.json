@@ -1,0 +1,419 @@
+[
+  {
+    "slug": "turns-send-queue",
+    "spec": "chat",
+    "about": "send, stream, queue and steer a turn",
+    "features": ["TC-01", "TC-02", "TC-03", "TC-04", "TC-05", "TC-06"],
+    "rows": ["HI-08", "LP-141", "LP-142"],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5801,
+      "to": 5899
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7821315192"
+    ],
+    "notHere": [
+      {
+        "row": "LP-278",
+        "reason": "It is about the look of the composer card, and CO-21 has it."
+      },
+      {
+        "row": "LP-279",
+        "reason": "It is about the row below the composer of a new thread, and TH-01 has it."
+      },
+      {
+        "row": "LP-280",
+        "reason": "It is about the order of the controls in the footer of the composer. LP-281 gives the primary button to this area."
+      },
+      {
+        "row": "LP-284",
+        "reason": "It is about the model picker, and MO-01 has it."
+      },
+      {
+        "row": "LP-285",
+        "reason": "It is about the list of Permission modes, and MO-05 has it."
+      },
+      {
+        "row": "LP-286",
+        "reason": "It is about the attachments in the composer, and CO-03 has it."
+      },
+      {
+        "row": "LP-288",
+        "reason": "It is about the offer to compact before a send, and TC-12 has it."
+      },
+      {
+        "row": "LP-289",
+        "reason": "It is about the menus of the composer, and CO-05, CO-10 and CO-11 have it."
+      },
+      {
+        "row": "LP-290",
+        "reason": "It is about the quotes and the context chips in the composer, and CO-12 and CO-13 have it."
+      },
+      {
+        "row": "LP-291",
+        "reason": "It is about a thread that a person drops on the composer, and CO-06 has it."
+      },
+      {
+        "row": "LP-292",
+        "reason": "It is about the title menu of the thread, and TH-12 has it."
+      },
+      {
+        "row": "LP-293",
+        "reason": "It is about the parts of the details card, and TH-24 has it."
+      },
+      {
+        "row": "LP-294",
+        "reason": "It is about the lineage part of the details card, and TH-42 and SA-04 have it."
+      },
+      {
+        "row": "HI-04",
+        "reason": "It is about the activity that the status of a thread shows. The queue of this area does not read the activity (SL-24)."
+      },
+      {
+        "row": "HI-05",
+        "reason": "It is about the result of a Run, and AU-17 has it."
+      },
+      {
+        "row": "HI-06",
+        "reason": "It is about a thread that continues after a restart or after lost background work, and TC-09 has it."
+      },
+      {
+        "row": "HI-07",
+        "reason": "It gives the terms of the activity and of the requests. No feature of this area shows one of the terms."
+      },
+      {
+        "row": "HI-11",
+        "reason": "It is about how one function calculates the activity, and SA-06 and TH-23 have it."
+      },
+      {
+        "row": "HI-31",
+        "reason": "It is about Force stop, and TC-07 has it."
+      },
+      {
+        "row": "HI-40",
+        "reason": "It is about the model of a request, and AQ-01 and AQ-04 have it. HI-02 gives what a Stop does with a request."
+      },
+      {
+        "row": "HI-41",
+        "reason": "It is about the answers to an approval request, and AQ-01 has it."
+      },
+      {
+        "row": "HI-42",
+        "reason": "It is about the answer \"Always allow this session\", and AQ-01 has it."
+      },
+      {
+        "row": "HI-43",
+        "reason": "It is about answers that Cogwork does not offer, and AQ-01 has it."
+      },
+      {
+        "row": "HI-44",
+        "reason": "It is about a request with no timer, and AQ-01 and AQ-04 have it."
+      },
+      {
+        "row": "HI-45",
+        "reason": "It is about a message that declines an approval request, and AQ-10 has it. The steer that it sends is the steer of TC-03."
+      },
+      {
+        "row": "HI-46",
+        "reason": "It is about a send that answers a question of the agent, and AQ-04 and AQ-06 have it."
+      },
+      {
+        "row": "HI-47",
+        "reason": "It is about a request whose Harness process is gone, and AQ-12 has it."
+      },
+      {
+        "row": "HI-48",
+        "reason": "It is about the source of a question on each Harness, and AQ-04 has it."
+      },
+      {
+        "row": "HI-49",
+        "reason": "CU-04 replaced it."
+      },
+      {
+        "row": "HI-50",
+        "reason": "It is about the plan mode of a turn, and PL-01 has it."
+      },
+      {
+        "row": "HI-51",
+        "reason": "It is about the end of plan mode at a message of the person, and PL-01 has it."
+      },
+      {
+        "row": "HI-52",
+        "reason": "It is about a proposed plan, and PL-02 has it."
+      },
+      {
+        "row": "HI-53",
+        "reason": "It is about Resume of an interrupted turn, and TC-08 has it."
+      },
+      {
+        "row": "HI-54",
+        "reason": "It is about a turn that continues after a restart, and TC-09 has it."
+      },
+      {
+        "row": "HI-55",
+        "reason": "It is about compaction, goals, `/clear` and the restart of the session, and TC-11, TC-12, TC-13 and TC-16 have it."
+      },
+      {
+        "row": "HI-56",
+        "reason": "It is about a failed preparation of the working folder and the usage limit, and TC-10 and TC-14 have it."
+      },
+      {
+        "row": "HI-60",
+        "reason": "It is about the list of background work, and SA-06 has it. HI-30 gives what a Stop does with each item."
+      },
+      {
+        "row": "HI-61",
+        "reason": "It is about which background work holds a session, and SA-06 has it."
+      },
+      {
+        "row": "HI-62",
+        "reason": "It is about the mark Tool, and SA-06b has it."
+      },
+      {
+        "row": "HI-65",
+        "reason": "It is about background work that is lost when the process ends, and SA-06 has it."
+      },
+      {
+        "row": "HI-A6",
+        "reason": "It is about the time before Force stop shows, and TC-07 has it."
+      },
+      {
+        "row": "SL-04",
+        "reason": "It says that a chat does nothing before the start of a turn, and that the Claim, the slot and the budget are for a Run. AU-05 has it."
+      },
+      {
+        "row": "PO-34",
+        "reason": "Not TC-06: it is about the end of a Harness process, and a Stop of the turn follows the four steps of HI-32. TC-07 has it."
+      },
+      {
+        "row": "AS-5306",
+        "reason": "Not TC-06: it is about the button \"Stop\" of each item of background work, and SA-04 and SA-06 have it."
+      },
+      {
+        "row": "HT-201",
+        "reason": "Not TC-04: it proves that a steer joins the turn, and TC-03 has it. The setting of TC-04 only selects between a steer and a queued message."
+      },
+      {
+        "row": "RD-229",
+        "reason": "Not TC-01: the runner for Claude Code on Ramp Router goes with the build of PS-06, which gives a Harness account its environment variables (AS-7601, DL-17)."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "HI-03",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "HI-03",
+        "feature": "SA-06b"
+      },
+      {
+        "row": "HI-A3",
+        "feature": "AQ-10"
+      },
+      {
+        "row": "HI-A4",
+        "feature": "PL-01"
+      },
+      {
+        "row": "HI-A7",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "LP-287",
+        "feature": "CO-01"
+      },
+      {
+        "row": "MA-1006",
+        "feature": "MO-05"
+      },
+      {
+        "row": "MA-1006",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-1007",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-1007",
+        "feature": "AQ-11"
+      },
+      {
+        "row": "MA-1007",
+        "feature": "MO-05"
+      },
+      {
+        "row": "MA-404",
+        "feature": "DI-09"
+      },
+      {
+        "row": "SS-60",
+        "feature": "DI-09"
+      },
+      {
+        "row": "SS-60",
+        "feature": "TC-09"
+      },
+      {
+        "row": "MA-1008",
+        "feature": "CO-03"
+      },
+      {
+        "row": "HI-02",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "HI-02",
+        "feature": "AQ-04"
+      },
+      {
+        "row": "HI-A1",
+        "feature": "TC-11"
+      },
+      {
+        "row": "HI-A1",
+        "feature": "TC-12"
+      },
+      {
+        "row": "HI-A1",
+        "feature": "TC-13"
+      },
+      {
+        "row": "HI-24",
+        "feature": "TC-08"
+      },
+      {
+        "row": "HI-A8",
+        "feature": "TC-08"
+      },
+      {
+        "row": "HI-26",
+        "feature": "TC-08"
+      },
+      {
+        "row": "SL-13",
+        "feature": "TC-08"
+      },
+      {
+        "row": "SL-33",
+        "feature": "TC-08"
+      },
+      {
+        "row": "SL-33",
+        "feature": "TC-09"
+      },
+      {
+        "row": "SL-12",
+        "feature": "TC-07"
+      },
+      {
+        "row": "SL-30",
+        "feature": "TL-11"
+      },
+      {
+        "row": "SL-30",
+        "feature": "TC-08"
+      },
+      {
+        "row": "LP-220",
+        "feature": "TL-1"
+      },
+      {
+        "row": "HE-17",
+        "feature": "TL-1"
+      },
+      {
+        "row": "LP-229",
+        "feature": "TL-9"
+      },
+      {
+        "row": "MA-427",
+        "feature": "TL-9"
+      },
+      {
+        "row": "MA-435",
+        "feature": "TC-15"
+      },
+      {
+        "row": "MA-435",
+        "feature": "TL-1"
+      },
+      {
+        "row": "MA-433",
+        "feature": "TL-1"
+      },
+      {
+        "row": "SS-43",
+        "feature": "TC-17"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "CO-22"
+      },
+      {
+        "row": "SP-CH-15",
+        "feature": "CO-22"
+      },
+      {
+        "row": "SP-CH-21",
+        "feature": "CO-22"
+      },
+      {
+        "row": "SP-KB-217",
+        "feature": "CO-22"
+      },
+      {
+        "row": "SP-CH-15",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-217",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-111",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "MS-06"
+      },
+      {
+        "row": "MA-630",
+        "feature": "TL-1"
+      },
+      {
+        "row": "MA-630",
+        "feature": "TL-2"
+      },
+      {
+        "row": "MA-426",
+        "feature": "TC-09"
+      },
+      {
+        "row": "MA-429",
+        "feature": "TL-8"
+      },
+      {
+        "row": "MA-433",
+        "feature": "TC-08"
+      },
+      {
+        "row": "PO-04",
+        "feature": "MO-02"
+      },
+      {
+        "row": "MA-740",
+        "feature": "TC-07"
+      },
+      {
+        "row": "LP-272",
+        "feature": "TC-15"
+      }
+    ]
+  }
+]

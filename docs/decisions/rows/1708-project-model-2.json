@@ -97,7 +97,7 @@
     "ticket": 1708,
     "kind": "decision",
     "system": "shared",
-    "words": "**The move needs no code.** See \"The move\" below.",
+    "words": "**The move of the stored Workspaces needs no migration code.** The build renames the tables. A rename makes the boot move the Control store to a backup in `cache/backups/` and make a new one (ADR 0015). Then the maintainer does two things one time: he adds the Projects again, and he sets the issue tracker of each Project. On 2026-12-15 the store had two Workspaces: `~/sites/cogwork` (GitHub Issues) and `~/sites/colony` (Linear). There is no GitHub Connection to set, because a Project holds none (PM-24). Cogwork reads no `operating-instructions` from the overlay folder, so nothing copies `~/.cogwork/workspaces/<id>/` to `~/.cogwork/projects/<ProjectId>/`: the instructions are the body of each Workflow document (WM-23).",
     "reason": "Nothing is released.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": {
@@ -109,7 +109,7 @@
     "ticket": 1708,
     "kind": "decision",
     "system": "shared",
-    "words": "The glossary changes are in \"The glossary\" below.",
+    "words": "**The build changes these glossary terms.** Renames: Workspace becomes **Project**; Workspace input becomes **Project input**; Private workspace overlay becomes **Private project overlay**; Workspace registry becomes **Project registry**; Workspace selection becomes **Project selection**; Workspaces (the settings page) becomes **Projects**; the CLI group `workspace` becomes `project`. The text changes, and the term stays: **Issue tracker**, **Source control provider**, **Authoring tree**, **Data folder**. New entries: **Project**, **Repository**, **Project folder**, **External folder**, **Scratch folder**. Do not use the term \"code host\": the term is **Source control provider**. Each entry has a dated note on `main`, and it describes the code on `main` until the build ticket that replaces that code changes the entry. The notes of 2026-12-15 on **Source control provider** and **Workspaces** say that a Project holds the GitHub Connection: PM-24 replaced that.",
     "reason": "ADR 0049: the entries change with the build.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
     "proof": "document"

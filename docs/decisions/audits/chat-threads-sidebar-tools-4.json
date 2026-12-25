@@ -1,0 +1,91 @@
+[
+  {
+    "area": "threads-sidebar-tools",
+    "round": 4,
+    "feature": "TH-34a",
+    "read": "01935736",
+    "listed": 29,
+    "covered": 27,
+    "items": [
+      {
+        "words": "CD-01 is not in the `bears` of TH-34a, and no line has it: when the agent archives a parent thread with `thread-update` `archived: true`, Cogwork archives its side chats also, and a fork does not change. TH-17.5 is only the act of a person. A Tool handler that writes `archived` on one index entry passes TH-34a.9 and loses this.",
+        "source": "CD-01",
+        "verdict": "not-covered",
+        "rows": ["TH-34a.9", "TH-17.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-34a.30", "TH-34a.31"]
+        }
+      },
+      {
+        "words": "LP-90 is not in the `bears` of TH-34a, and no line has it: when the open thread is archived, the home screen shows. The agent can archive a thread that the person has open (a second thread; AS-402 refuses only its own). TH-17.4 is only the menu act of a person. Related open point for the same link: the agent can settle the open thread (TH-34a.17 is its own thread), and AS-214 (after a settle of the open thread the next one opens) does not say if this is also true for a settle by the agent.",
+        "source": "LP-90",
+        "verdict": "not-covered",
+        "rows": ["TH-34a.9", "TH-34a.17", "TH-17.4", "AS-214"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-34a.32", "TH-34a.33", "AS-422"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 4,
+    "feature": "TH-36",
+    "read": "277330ae",
+    "listed": 15,
+    "covered": 15,
+    "items": []
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 4,
+    "feature": "TH-38",
+    "read": "0b497538",
+    "listed": 22,
+    "covered": 21,
+    "items": [
+      {
+        "words": "LP-291 is not in the `bears` of TH-38, and no line has it: a sidebar row dropped on the composer becomes a thread chip. A search result is a row of the sidebar, and t3code lets a person drag a result out as chat context (`SidebarThreadRow.tsx`, the search result row: `useDraggable`). No line drags a result to the composer, so a result list with no drag passes each line.",
+        "source": "LP-291",
+        "verdict": "not-covered",
+        "rows": ["TH-38"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-38.55"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 4,
+    "feature": "TH-39",
+    "read": "31350445",
+    "listed": 56,
+    "covered": 55,
+    "items": [
+      {
+        "words": "AS-110 is not in the `bears` of TH-39, and no line has it: with no Project in the app, the header of the thread list has its four parts, so the Projects button shows (t3code hides it), and \"New thread\" is not disabled. The builder of TH-39 reads `SidebarThreadHeader.tsx`, which hides the button (`hasProjects ? projectScope : null`), and gets it wrong without the row.",
+        "source": "AS-110",
+        "verdict": "not-covered",
+        "rows": ["TH-39.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-39.56"]
+        }
+      },
+      {
+        "words": "SP-PR-199 is not in the `bears` of TH-39, and no line has it: a change of the name, the icon, the pin or the archive mark of a Project shows at once in each place that shows a Project, so also in the Projects menu of the sidebar and on its button. TH-39.27 and TH-39.28 have the pin and the archive mark as data before the menu opens; no line has a new name or a new icon.",
+        "source": "SP-PR-199",
+        "verdict": "not-covered",
+        "rows": ["TH-39.27", "TH-39.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-39.27", "TH-39.28", "TH-39.57", "TH-39.58"]
+        }
+      }
+    ]
+  }
+]

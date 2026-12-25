@@ -1,0 +1,158 @@
+[
+  {
+    "id": "TC-05.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The only queued message \"Fix the footer\" is in the composer for an edit. The turn of the agent ends, and no turn starts and the card still shows \"Editing in the composer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["AS-5805"]
+  },
+  {
+    "id": "TC-05.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of the agent ended while the queued message \"Fix the footer\" was in the composer for an edit. A person changes it to \"Fix the header\" and clicks \"Update queued message\", and the agent starts a turn with \"Fix the header\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["AS-5805"]
+  },
+  {
+    "id": "TC-05.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The messages \"First\" and \"Second\" wait in the queue, and \"First\" is in the composer for an edit. The turn of the agent ends, and the agent starts a turn with \"Second\" and the card \"First\" still shows \"Editing in the composer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["AS-5805"]
+  },
+  {
+    "id": "TC-05.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The message \"First\" waits in the queue, and the composer has the draft \"Later\". A person clicks the edit button of the card \"First\", and the composer has only the text \"First\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["AS-5806"]
+  },
+  {
+    "id": "TC-05.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer had the draft \"Later\" when a person started to edit the queued message \"First\". The person clicks \"Cancel\" on the card, and the composer has \"Later\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["AS-5806"]
+  },
+  {
+    "id": "TC-05.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer had the draft \"Later\" when a person started to edit the queued message \"First\". The person changes \"First\" to \"Changed\" and clicks \"Update queued message\", and the card shows \"Changed\" and the composer has \"Later\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["AS-5806"]
+  },
+  {
+    "id": "TC-05.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The queue was held after a Stop with the messages \"First\" and \"Second\", and a person clicked \"Send now\" on the card \"Second\". The turn with \"Second\" ends, and the agent starts a turn with \"First\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L17994"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["HI-02", "HI-A8"]
+  },
+  {
+    "id": "TC-05.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A queued message has a chip of the file `src/app.ts`. A person clicks the edit button of its card, and the composer shows the text of the message and the chip `src/app.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "TC-05.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the text of a queued message that has a chip of the file `src/app.ts`, and the turn of the agent ends. The agent starts a turn with the message, and the message in the timeline shows the new text and the chip `src/app.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "TC-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Claude Code gives no `msg_lifecycle_v1`, and the agent works on the first message of a thread. A person types a draft, and the composer has no button \"Steer message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-01",
+    "cites": ["TS-05"]
+  },
+  {
+    "id": "TC-02.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and the turn of a sent \"/compact\" runs in a thread on Claude Code. A person sends \"Also fix the footer\", and the message shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["AS-5908"]
+  },
+  {
+    "id": "TC-02.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and a \"Command approval\" waits in a thread on Codex. A person types \"Use pnpm\" and presses Mod+Enter, and \"Use pnpm\" shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["AS-6209"]
+  },
+  {
+    "id": "TC-03.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and Codex compacts its context by itself during a turn. A person types \"Use tabs\" and clicks \"Steer message\", and the timeline shows \"Use tabs\" with the mark of a steer and no dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["AS-5908", "HC-2"]
+  },
+  {
+    "id": "TC-04.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and a \"Command approval\" waits in a thread on Codex. A person types \"Use pnpm\" and presses Enter, and the timeline shows \"Use pnpm\" with the mark of a steer and no dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["AS-6209"]
+  }
+]

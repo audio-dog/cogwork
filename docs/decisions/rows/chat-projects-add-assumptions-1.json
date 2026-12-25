@@ -1,0 +1,168 @@
+[
+  {
+    "id": "AS-3701",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PM-08 says that a publish ends with the add of PM-05, and PM-05 refuses a folder that is a Project already. In t3code, a person publishes a Repository of a Project that exists, from the Git actions of a thread. The spec assumes the same: a publish makes the repository on GitHub and the remote, the Project stays the same, and no second Project is made. The other choice: the Add Project browser also publishes a folder that is no Project, and then adds it.",
+    "reason": "PJ-04 is about a local Repository with no remote, and PM-08 wants one path to a Project. The add of PM-05 occurred before the publish.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3702",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PM-05 says that Cogwork refuses a folder that is a Project already, and it copies the server of t3code. No row says what the person sees. The window of t3code opens the Project that has the folder, and it brings an archived Project back. The spec assumes the same: no second Project is made, the window opens the last thread of the Project, or the home screen with the Project when it has no open thread, and an archived Project is no longer archived. The other choice: a toast says that the folder is a Project already, and an archived Project stays archived.",
+    "reason": "The refusal of PM-05 stays: one folder has one Project. The person asked to work in the folder, and a refusal with only a text is a dead end for an archived Project, which no picker shows (SP-PR-200).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3703",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PM-05 says that Cogwork refuses a worktree folder that Cogwork made, and no row gives the words. t3code has no such refusal. The text is \"This folder is a worktree folder that Cogwork made. Add the Project folder instead.\" The toast has the title that t3code gives for each add that fails: \"Failed to add project\" for the Add Project browser, and \"Could not add \"{folder}\"\" for a folder that a person drops on the sidebar. The other choice: the row of the folder in the Add Project browser is disabled.",
+    "reason": "The title is that of t3code for each add that fails. The text names the cause and the next act, as t3code does for a folder that holds only worktrees.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3704",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "In t3code, a file that a person drops on the sidebar gives the toast \"Only folders can be added as projects\" with \"Drop files on a thread to attach them.\" The first build of Cogwork has no drop of a file on a thread row, so this text is not true for Cogwork. The second text is \"Drop files on the composer to attach them.\" The other choice: the toast has only the title.",
+    "reason": "A person attaches a file in the composer, and the feature list has the drop on a thread row as Later.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3705",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "Two rows give the letters of a Project with no icon. LP-30 gives the first letter and the first letter of the last word, or the last letter of a name with one word: \"CK\" for \"cogwork\". SP-PR-13, SP-PR-39 and SP-PR-40 give the first two letters or digits: \"CO\". The spec assumes the rule and the look of LP-30 in each place: the sidebar, the pickers, the row \"Project icon\" and the first value of \"Letters\". The other choice: the first two letters or digits in each place.",
+    "reason": "SP-PR-199 wants one icon of a Project in each place. t3code has one function for the two places (`packages/shared/src/projectMonogram.ts`), and the source of LP-30 is that function. The settings prototype has a simple form of it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3706",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-275 lets the build decide if each Repository of each Project is a result of the settings search, as SP-PR-255 shows it. SP-FR-223 wants a jump to select what its target needs. The spec assumes a result for each Repository and each External folder of each Project. A click on a result selects the Project of the Repository and shows the section \"Repositories\". The other choice: only the Repositories of the selected Project are results.",
+    "reason": "The prototype has a result for each path of each Project (SP-PR-255), and the maintainer accepted it. The result names one Project, so the jump can select it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3708",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-263 lets the build decide if the row \"Project file\" says why a Project whose `.cogwork` folder is the Data folder has no Project file. The row says only \"This file does not exist.\" The other choice: the row also says that the folder is the Data folder.",
+    "reason": "This is a rare case, and the text of the row is the same as for each other Project with no file (SP-PR-263).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3709",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-208 says that a person runs an action from the top bar, and SP-PR-92 has the same words. SP-AP-39 puts \"Project scripts\" into the thread details card, and the top bar of the chat prototype has no such control. The spec assumes that the control is in the details card, as in t3code, and that the top bar has none. The words of SP-PR-92 stay. The other choice: the top bar also has a button that runs an action.",
+    "reason": "t3code moved the control from the top bar to the details panel (`ThreadDetailsPanel.tsx`) and kept the old words in the editor. SP-AP-39 is a row of the menu that shows and hides the part.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3710",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-266 says that the limits of PF-18 need a disabled state or an error, and no row gives the words. With 50 actions in the list, \"Add action\", \"Add project script\" in the details card, and each item of the menu \"Import scripts\" are disabled with the tooltip \"A list has 50 actions at most.\" A command of more than 4,096 characters gives \"Command is too long. Use 4,096 characters or fewer.\" in the editor. An icon path of more than 512 characters in the Project file is a bad value (SP-FR-132), with the expected value \"a path of 512 characters or fewer\". A Project file of more than 1 MiB gives the problem \".cogwork/settings.jsonc is larger than 1 MiB.\", with the second sentence of a file that does not parse, and the last good values stay. The other choice: the controls stay enabled, and a save shows an error.",
+    "reason": "The button \"Add folder\" is disabled at its limit (SP-PR-122), and the editor shows its other errors in the same place (SP-PR-109). A file that is too large follows PF-16, as a file that does not parse.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3711",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-149 says that a path that is in the list already replaces its row, and SP-PR-274 says that \"Add folder\" refuses it with a text. No row gives the texts of SP-PR-274. The spec assumes the refusal: the dialog stays open and shows \"This folder is in the project already.\" or \"This folder is not on this machine.\" At the limit of 128, the button \"Add folder\" is disabled (SP-PR-122), so the dialog has no text for it. The other choice: the dialog closes, and the row of the path stays as it is.",
+    "reason": "SP-PR-274 is the later row: it says that the prototype replaces the row with no sign. The place is that of the text of SP-PR-145.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3712",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A save that lasts for an instant, and a save that fails inside Cogwork, are states that no Scenario can reach. The spec assumes a test of the module for them. While a save of an action runs, the submit button shows \"Saving…\", and the buttons of the editor and the button \"Import scripts\" are disabled. A save that fails shows \"Failed to save action.\", or the text of the error. A save of an action that is gone shows \"Script not found.\" An import that fails opens the editor with the values of the action and the error, or \"Failed to import action.\" On a touch device, the edit button of an action row always shows (SP-PR-73), and a Scenario has no such device. The other choice: no proof for these states.",
+    "reason": "The words are those of SP-PR-210, SP-PR-211 and SP-PR-73.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-PR-210", "SP-PR-211", "SP-PR-73"]
+  },
+  {
+    "id": "AS-3713",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-250 says that the section \"Actions\" stays in use when the Settings file of the Project does not parse, because the prototype does not write that file for an action. In the build, the list of actions of a Project is in that file (SP-PR-207), and Cogwork does not write a file that does not parse (SET-24). The spec assumes that each control that changes the list is then read-only for that Project, with the tooltip of SP-FR-172, as each other setting of the Project: \"Add action\", the edit button of a row, \"Import scripts\", and in the details card \"Add project script\" and the edit button. No reset button shows (SP-FR-112), and a person can still run an action. The other choice: the controls stay in use, and a save shows an error.",
+    "reason": "The reason of SP-PR-250 is only a limit of the prototype. SP-FR-116 makes each control of the level read-only while its file does not parse.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3714",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AS-3236 says that one item that is not valid makes the full list of actions a bad value. SP-PR-261 wants the problem to name the item, and no row gives the words. The problem is \"Action {n} is not valid: {cause}. Expected a list of up to 50 actions. The value is ignored.\" {n} is the place in the list of the first item that is not valid. The cause is \"the name is missing\", \"the command is missing\" or \"the command is longer than 4,096 characters\". The same rule applies to the list that the Project file offers: Cogwork then offers no action of the file. The other choice: Cogwork ignores only the item in the Project file, and offers the other actions.",
+    "reason": "SP-PR-261 wants the item in the problem, and an item with no name has only its place in the list. The last two sentences are those of SP-FR-132 with the expected value of AS-3236. PF-16: a bad value of the Project file follows the same rule as each other file.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3715",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PF-09 and PF-14 give the import of an action a menu in Settings. The control of t3code in the details card can also import an action of the file. The spec assumes that only the page Projects of Settings imports, and that the menu \"Script actions\" of the details card lists only the actions of the person. The other choice: the menu of the card also has a group with the actions of the Project file.",
+    "reason": "The words of PF-09 and PF-14 name Settings, and SP-PR-76 has the one button.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3716",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-266 says that the build states what a key shows when its thing does not exist now, and SP-PR-217 leaves open what occurs to the ignore of a Repository when the Repository goes. The spec assumes that the key `repository.<path>.ignored` stays in its file and gives no problem, and that it applies again when a Repository is at that path. The other choice: the banner shows the key as an unknown key.",
+    "reason": "SET-08: Cogwork never deletes what a person wrote. The folder of a Repository can be away for a short time, and a problem that goes away by itself teaches a person to ignore the banner.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "MD-01",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The list of the models of a Claude Code account or a Codex account comes from the Harness first, as in t3code. Codex gives its list with the request `model/list` of the app server. Claude Code gives the models that its SDK reports. The managed model catalog of the adapter package (RD-1907, RD-1913) stays. It is the list when the Harness reports none, and it holds the data that the Harness does not report: the context window, the release date, and the mark of an older model. So two accounts of one Harness can show different models, and the acceptance lines that name such lists run as they are written: MO-03.4 to MO-03.6, MO-09.1 to MO-09.3, MO-09.10, MO-09.12 to MO-09.14, MO-09.17, MO-09.27, MO-09.37, MO-09.38, MO-09.40, MO-09.41 and MO-09.45.",
+    "reason": "The maintainer decided (2026-12-24). A fixed list in each adapter package cannot show different models for two accounts of one Harness. RD-1907, RD-1913 and SP-Q409 do not change, and MA-806 stays true for the catalog.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test"
+  },
+  {
+    "id": "MD-02",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A build agent cannot make a live Recording of a Harness case when its shell has no sign-in (MA-114), or when the run needs a person, for example an approval in the browser or a second sign-in. The agent then marks the case as owed for that Harness (`recordingLater`), and it proves a sign-in flow with a test that uses a fake. Its pull request merges and closes its ticket with \"Closes #n\" (MA-802). No build ticket stays open, and no pull request stays an open draft, for a Recording that a person owes. One `ready-for-human` ticket for each Harness (Claude Code, Codex, Cursor) lists the Recordings that are owed, and a person makes them later. The adapter declares the capability of such a case at once, and the app shows its control (TS-05): the feature does not wait for the Recording. The maintainer decided this on 2026-12-24: do as t3code does. So that a later ticket can replay the case, the agent writes its Recording by hand from the types, with the origin `written` (TS-06). The live run of the person replaces that Recording with one of the origin `recorded`.",
+    "reason": "The maintainer decided (2026-12-24). This is as t3code does: a developer records by hand when the developer can. It is an exception to MA-102 and TS-06.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": {
+      "none": "a rule of the build process: no build proves it"
+    }
+  },
+  {
+    "id": "MD-03",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The check of NW-64 stays. Its ticket is a `ready-for-human` ticket, and not a ticket for a build agent. The maintainer starts it when the maintainer has used the rework build for 14 days. An agent then works with the maintainer on a read-only copy of the stores of the maintainer (`~/.cogwork/control.db`, `~/.cogwork/telemetry.db`). The agent writes new queries for the one count of NW-64, and it writes the report. The research of issue 1680 saved no query. Its method is in `docs/research/work-items-that-waited-with-no-run-method.md` on the branch `origin/research/work-items-that-waited`.",
+    "reason": "The maintainer decided (2026-12-24). The check builds no code, and it reads the stores of the maintainer. NW-64 does not change.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": {
+      "none": "a check after 14 days of use, not a build"
+    }
+  },
+  {
+    "id": "MD-04",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The ticket that deletes the Workflow store of `main` waits for the `ready-for-human` ticket of WI-11, in which the maintainer moves the custom Workflows of `main` by hand. The first start of the daemon after the merge of the deletion deletes the old table `workflows`, and the custom Workflows with it.",
+    "reason": "The maintainer decided (2026-12-24). ADR 0015 permits the loss, and it does not ask for it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": {
+      "none": "the order of two tickets: no build proves it"
+    }
+  },
+  {
+    "id": "MD-05",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "chat",
+    "words": "Cogwork builds three behaviours of t3code that no row decided. The output of a command shows the last state of a progress display that has more than one line. A click on a file name in a reply also finds the file in the folder of a different Project, and in a folder where the agent ran `cd`. On macOS and Windows a person can drag a file chip from a reply into a different app.",
+    "reason": "The maintainer decided (2026-12-24). Each of the three is a new ticket.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test"
+  },
+  {
+    "id": "MD-06",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "chat",
+    "words": "Cogwork does not build three behaviours of t3code that no row decided. Claude Code does not get a PDF as a `document` block: the agent gets the path of the file. The file viewer does not show the picture of a HEIC, HEIF or TIFF file: such a file shows \"Unable to load image.\" In a page of `show-html`, a click on an image and the app shortcuts do nothing.",
+    "reason": "The maintainer decided on 2026-12-24 that Cogwork does not build this. CD-07 does not apply to the three: each ticket keeps what it builds now.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": {
+      "none": "a decision not to build: no build proves it"
+    }
+  },
+  {
+    "id": "MD-07",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**At the limit of WM-45 the item is in \"Needs you\", whatever the end of its last Run was.** The limit alone makes the item wait for the person: its row has the reason of WM-45, \"{n} Runs in 24 hours\". WM-46, WR-33 and WR-A1 name a Park only after a Run that ended as not done, failed or cancelled: for the limit of WM-45 that condition does not hold. New input for the item starts no Run while the limit holds.",
+    "reason": "The maintainer decided (2026-12-24). The question: the item is at the limit, its last Run ended as done, and new input arrives. The ticket drafts gave no row for it (a Run that ended as done is no Park), so the new input waited with no row in a list. The answer: in \"Needs you\", as WM-45 says.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test"
+  },
+  {
+    "id": "MD-08",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The rules \"Never close a pull request, and never open again a pull request that closed without a merge\" and \"Never delete a branch\" hold for a Run only.** The agent of a chat thread closes a pull request, opens it again, or deletes a branch when the person asks for it, as it merges when the person asks (AM-06, SP-18). t3code has no such rule for its agent.",
+    "reason": "The maintainer decided (2026-12-24). The ticket draft of the stack procedure Skill kept the two sentences of `STACK-RULES.md` in the Skill for both agents. The answer: only for a Run.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MD-09",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The hover card of an MCP server in the row \"Uses\" shows the name of the server, \"MCP server\" and its state, and no names of tools.** t3code shows the names of the tools of an MCP server in no place of its window: Settings → Tools has the server, where it comes from, and its state. A list of the tools of a server stays Later (AM-12, MS-12). The acceptance line AU-05.82 and the prototype item WE-59 lose the words \"and the names of its tools\".",
+    "reason": "The maintainer decided (2026-12-24): \"How does t3code handle this? Let's copy that.\" Checked in `.repos/t3code` (`apps/web/src/components/settings/ToolsSettingsPanel.tsx`; `listTools` is only in `apps/server/src/mcpApps/McpAppRequests.ts`, for an MCP app of a live thread).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "scenario"
+  },
+  {
+    "id": "MD-10",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The check of NW-64 counts an item at the time of the check.** An item counts when its condition is true then, it has no Run, and nothing shows the person why it waits (AS-4911). An item that waited earlier in the 14 days and got a Run later is in a second list of the report, and it does not count against the target of 0.",
+    "reason": "The maintainer decided (2026-12-24). The other reading counted each item that waited at any time in the 14 days.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": {
+      "none": "a check after 14 days of use, not a build"
+    }
+  }
+]

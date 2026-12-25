@@ -1,0 +1,405 @@
+[
+  {
+    "id": "CO-21.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with the default model and the default Permission mode is open. The footer of the composer card shows the paperclip button \"Attach files\" at the left, and the model button and \"Submit message\" at the right.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L36"
+    ],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["LP-280"]
+  },
+  {
+    "id": "CO-21.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses \"Opus 5\" with the effort \"Medium\", and the setting \"Effort display\" is \"Word\". The model button of the composer shows the icon of the Harness, \"Opus 5\" and \"Medium\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["LP-280", "LP-D10", "SP-AP-237"]
+  },
+  {
+    "id": "CO-21.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses \"Opus 5\" with the effort \"Medium\". A person changes \"Effort display\" on the page Appearance of Settings to \"Bars\" and goes back to the thread. The model button of the composer shows \"Opus 5\" and the effort as bars, and it does not show the word \"Medium\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["SP-AP-237"]
+  },
+  {
+    "id": "CO-21.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the model button in the footer of the composer. The model picker opens.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L36"
+    ],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": []
+  },
+  {
+    "id": "CO-21.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The default Permission mode is \"Full access\", and the open thread has the Permission mode \"Full access\". The footer of the composer shows no Permission chip.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["LP-280"]
+  },
+  {
+    "id": "CO-21.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The default Permission mode is \"Full access\", and the open thread has the Permission mode \"Supervised\". The footer of the composer shows a Permission chip with \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["LP-280"]
+  },
+  {
+    "id": "CO-21.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project that has a Repository, on the branch \"main\". The row below the composer card shows \"Current checkout\", the branch \"main\" and the Permission mode. It shows no control for a machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L36",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-home.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["LP-169"]
+  },
+  {
+    "id": "CO-21.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of a Project that has a Repository is open, and the switch \"Composer context\" is off. No row shows below the composer card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["LP-279", "SP-AP-63"]
+  },
+  {
+    "id": "CO-21.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. The composer shows no voice button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["LP-169"]
+  },
+  {
+    "id": "CO-21.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of a Project that has a Repository is open, and the Project folder is on the branch \"main\". A person turns on \"Composer context\" on the page Appearance of Settings and goes back to the thread. The row below the composer card shows the workspace of the thread and the branch \"main\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["SP-AP-63", "SP-AP-169"]
+  },
+  {
+    "id": "CO-21.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Composer context\" is on, and an open thread shows the row below the composer card. A person turns the switch off and goes back to the thread. No row shows below the composer card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["SP-AP-63", "SP-AP-169", "LP-279"]
+  },
+  {
+    "id": "CO-21.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of the open thread is empty, and \"Submit message\" is disabled. The person types \"Fix the test\", and \"Submit message\" is enabled. The fill of the composer card is the same before and after the text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["LP-G9", "LP-278", "LP-D10"]
+  },
+  {
+    "id": "CO-21.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person presses Mod+Shift+M. The model picker opens.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L36"
+    ],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["KB-60"]
+  },
+  {
+    "id": "CO-21.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and its model has effort levels. A person presses Mod+Shift+E. The model picker opens, and the keyboard focus is in the column \"Effort\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L36",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatComposer.tsx#L4078"
+    ],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["KB-39"]
+  },
+  {
+    "id": "CO-21.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the Permission mode \"Supervised\", and the default is \"Full access\". A person presses Mod+Shift+A. The popover \"Permissions\" of the Permission chip opens.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L36"
+    ],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["KB-41"]
+  },
+  {
+    "id": "CO-21.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the default Permission mode \"Full access\", so the composer has no Permission chip. A person presses Mod+Shift+A. The model picker opens with its popover \"Permissions\" open, and \"Full access\" is the selected mode.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L36",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/composerControlsOwnership.ts#L28-L29"
+    ],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["KB-41", "LP-280"]
+  },
+  {
+    "id": "CO-21.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project that has a Repository. A person presses Mod+Shift+X. The menu of the workspace opens with \"Current checkout\" and \"New worktree\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L36"
+    ],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["KB-48"]
+  },
+  {
+    "id": "CO-21.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project that has a Repository. A person presses Mod+Shift+G. The branch picker opens.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L36"
+    ],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["KB-37"]
+  },
+  {
+    "id": "CO-21.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the terminal of the open thread. A person presses Mod+Shift+M. The model picker does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["KB-60"]
+  },
+  {
+    "id": "CO-21.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is in dark mode, and a thread is open with the text \"Fix the test\" in the composer. The composer card has a dark fill, and the text and the labels in the card are light.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "CO-21.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide, and a thread with the Permission mode \"Supervised\" is open. \"Attach files\", the model button, the Permission control and \"Submit message\" are inside the composer card, and no part of them is cut.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "CO-21.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 400 px wide, a thread is open, its composer is empty, and the keyboard focus is outside the composer. The composer card shows its text field and its footer, and it is not folded to one line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["MA-623", "MA-622"]
+  },
+  {
+    "id": "CO-22.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"Enter\", and an idle thread is open. A person types \"Fix the test\" and presses Enter. The timeline shows the message \"Fix the test\", and the composer is empty.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L37"
+    ],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-3", "SP-CH-14"]
+  },
+  {
+    "id": "CO-22.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"Enter\", and the composer has the text \"Fix the test\". A person presses Shift+Enter. The composer has a new line, and the timeline shows no new message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L37"
+    ],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-14"]
+  },
+  {
+    "id": "CO-22.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter for multiline prompts\", and the composer has a text of one line. A person presses Enter. The timeline shows the message, and the composer is empty.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-3", "SP-CH-14"]
+  },
+  {
+    "id": "CO-22.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter for multiline prompts\", and the composer has a text of two lines. A person presses Enter. The composer has a third line, and the timeline shows no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-3", "SP-CH-14"]
+  },
+  {
+    "id": "CO-22.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter for multiline prompts\", an idle thread is open, and the composer has a text of two lines. A person presses Mod+Enter. The timeline shows the message with its two lines, and the same thread stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-3", "SP-KB-217"]
+  },
+  {
+    "id": "CO-22.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\", and the composer has the text \"Fix the test\". A person presses Enter. The composer has a new line, and the timeline shows no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-3", "SP-CH-14"]
+  },
+  {
+    "id": "CO-22.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\", an idle thread is open, and the composer has the text \"Fix the test\". A person presses Mod+Enter. The timeline shows the message \"Fix the test\", and the same thread stays open.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L37"
+    ],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-3", "SP-CH-14", "SP-KB-217"]
+  },
+  {
+    "id": "CO-22.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\", and the composer has the text \"Fix the test\". A person presses Shift+Enter. The composer has a new line, and the timeline shows no new message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L37"
+    ],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-14"]
+  },
+  {
+    "id": "CO-22.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of `@` is open in the composer, and a file is highlighted. A person presses Enter. The composer has a chip for the file, and the timeline shows no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-22.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread is open, and the composer is empty. The button \"Submit message\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "CO-22.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread is open, and the composer has the text \"Fix the test\". A person clicks \"Submit message\". The timeline shows the message \"Fix the test\", and the composer is empty.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "CO-22.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person changed the setting \"Send shortcut\". A person opens the page Chat of Settings. The row \"Send shortcut\" shows the description \"Choose when Enter sends a prompt or inserts a new line\" and the value \"Enter\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-3"]
+  }
+]

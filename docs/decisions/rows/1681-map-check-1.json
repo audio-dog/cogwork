@@ -1,0 +1,95 @@
+[
+  {
+    "id": "MA-516",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Not built now: a stored history of each reason that a Work item waited.** The page of a Work item starts with the state of this moment, the Runs and the Parks. Do not design a table or an event for the earlier reasons.",
+    "reason": "This part only records, so it is safe to add later. Add it only when the data asks for it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7744346435"
+    ],
+    "proof": {
+      "none": "a scope line, nothing to build"
+    }
+  },
+  {
+    "id": "MA-523",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**What the generated test of NW-60 is.** The test makes many random sequences from a list of events, runs the real engine code on each one, and checks the two rules of NW-60 after each event, not only at the end. The events: a check fails, a check passes, a new commit arrives, a comment arrives, a Run ends with a value or with a failure, the release of a Claim fails, the daemon starts again, the person presses Stop, a Workflow goes off and on, and time passes. When a sequence breaks a rule, the test prints the shortest sequence that breaks it. The real parts: the Trigger source, the Trigger observation, the Coordination and the Scheduler. The fake parts: the provider and the agent. The test has no network. It uses the `TestClock` of Effect, so \"1 hour passes\" takes no real time.",
+    "reason": "A normal test protects only against the one sequence that a person wrote. The name of the method is property-based testing. `packages/engine/src/trigger-observation-latency.test.ts` on `main` has a test of this form for 10,000 items (read in source). The spike of #1694 ran it with a part of the events.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7744348252",
+      "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437",
+      "https://github.com/audio-dog/cogwork/blob/spike/1694-tanstack-oracles/docs/research/tanstack-oracles-spike.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-524",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The owner of a Work item is who must act next.** The Work item state gives it. \"Does not match\": no one. \"Waits in the queue\": Cogwork; for a shared problem, for example \"Claude is signed out\", the person who corrects the shared thing. \"A Run is active\": the agent. \"Needs you\": the person. The owner is not the assignee of the item on GitHub or Linear.",
+    "reason": "NW-01 says that each item that matches has one owner and one reason. Without the table, a builder can read \"owner\" as the assignee.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-525",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Not built now: the `result` Tool checks a \"done\" claim and sends the agent back 2 times.** The engine reads the Work item again after the Run (NW-03), and this gives the guarantee. That read counts how often an agent reports \"done\" while the condition is still true. Add the check in `result` only when this number is high.",
+    "reason": "TO-51: a failed result is always accepted, and the check of the end is not in `result`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7744346435",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": {
+      "none": "a scope line, nothing to build"
+    }
+  },
+  {
+    "id": "MA-526",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Not built now: a check of the rule of NW-01 at the end of each pass of the Scheduler.** The generated test (NW-60) checks the same rule before a merge.",
+    "reason": "Such a check in the running app only records. NW-11: keep the set of parts small.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": {
+      "none": "a scope line, nothing to build"
+    }
+  },
+  {
+    "id": "MA-527",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Withdrawn, and not added again without a new decision:** an objective in percent with an alert, for the time that a Work item waits; and a metric that counts the corrections of the full read of the provider.",
+    "reason": "An agent proposed them in #1681. The maintainer rejected them, or the agent withdrew them. NW-02: no watchdog and no alert for a late item.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": {
+      "none": "a scope line, nothing to build"
+    }
+  },
+  {
+    "id": "MA-1132",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "When a person asks why an item gets no Run (NW-08), a Workflow that is off also has an answer: \"does not match: the Workflow is off\". A Workflow that goes on, or that replaces a different one, reads the state of each item at that moment (ADR 0034), so an item that matched before does not stay behind.",
+    "reason": "The table \"The classes\" of the resolution, class W-18: 7 of 11 pending rows in the store were for a Workflow that a person switched off or replaced.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681"],
+    "proof": "module-test"
+  }
+]

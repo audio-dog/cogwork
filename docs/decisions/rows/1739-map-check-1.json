@@ -1,0 +1,28 @@
+[
+  {
+    "id": "MA-1144",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A row of t3code that a section \"Left out\" of the Settings pages catalog names with Defer or Reject is not an open detail: Cogwork does not build it, and CD-07 does not add it. The sections are in `docs/research/settings-pages-catalog-*.md`. Before a build ticket copies a detail of a t3code Settings page, the agent reads the sections of that page.",
+    "reason": "The maintainer accepted the catalog with the prototype on 2026-12-18 (SP-D18). CD-07 is of 2026-12-22, and it applies only where the rows leave a detail open.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog.md"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-1145",
+    "ticket": 1739,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The effort of the source control writer model (SP-MP-71) has no Setting definition: the accepted table has `sourceControl.writerModel` and no key for its effort. The build adds one, with the form of the three other effort settings (`low`, `medium`, `high`, `max`), the scope machine+Project, and the title \"Source control writer model effort\". The name of the key and its default are not decided: `sourceControl.writerModelEffort` and `low`, as the text generation model, are a proposal.",
+    "reason": "SP-MP-23 lists the effort keys of the three other model settings. SP-MP-71 came after the table.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-definitions-2.md"
+    ],
+    "proof": "module-test"
+  }
+]

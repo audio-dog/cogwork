@@ -1,0 +1,272 @@
+[
+  {
+    "area": "models-picker-permissions",
+    "round": 1,
+    "feature": "MO-01",
+    "read": "c63344aa",
+    "listed": 212,
+    "covered": 197,
+    "items": [
+      {
+        "words": "A thread that selects an account that is off shows the state of SP-MP-32 (SP-HA-324). No line has an open thread whose account is turned off: no line says what the model button and the picker show, and AS-3902 gives only the rail and the tab. It also needs an assumption if no row gives the button text.",
+        "source": "SP-HA-324",
+        "verdict": "not-covered",
+        "rows": ["MO-01.15", "MO-01.16", "MO-01.57", "AS-3902"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.76", "MO-01.77", "AS-3902"]
+        }
+      },
+      {
+        "words": "The model picker of the composer opens on the tab of the Harness account of the current model. MO-01.23 and MO-01.24 check this only for the row \"Model\" of Settings. No line opens the composer picker of a thread on Codex and checks the open tab.",
+        "source": "SP-MP-8",
+        "verdict": "not-covered",
+        "rows": ["MO-01.1", "MO-01.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.78"]
+        }
+      },
+      {
+        "words": "AS-3902: an account that is on and signed out has a rail button, its tab lists no model, and it has the status text and \"Open provider setup\". MO-01.18 has only the account that is not installed. No line has the signed-out account (HA-14: at the end date the account is signed out).",
+        "source": "AS-3902",
+        "verdict": "not-covered",
+        "rows": ["MO-01.18", "MO-01.19", "AS-3902"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.79"]
+        }
+      },
+      {
+        "words": "The tab of an account that is not installed or is signed out shows the status text of the account. MO-01.18 has the button and no status text, and it quotes none.",
+        "source": "AS-3902",
+        "verdict": "in-part",
+        "rows": ["MO-01.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.18", "MO-01.79", "AS-3902"]
+        }
+      },
+      {
+        "words": "The accessible name of the search field is \"Search models\". MO-01.25 has only the placeholder \"Search models...\". A picture does not show an accessible name.",
+        "source": "SP-MP-16",
+        "verdict": "not-covered",
+        "rows": ["MO-01.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.80"]
+        }
+      },
+      {
+        "words": "The accessible name of the rail is \"Providers\". No line has it.",
+        "source": "SP-MP-45",
+        "verdict": "not-covered",
+        "rows": ["MO-01.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.81"]
+        }
+      },
+      {
+        "words": "SP-MP-12 is not in bears. MO-01.7 names the rail button \"Favorites\"; its tooltip \"Favorites\", its click that clears the search text and its aria-pressed state are in this row. MO-12.11 has the clear.",
+        "source": "SP-MP-12",
+        "verdict": "not-covered",
+        "rows": ["MO-01.7", "MO-12.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.82", "MO-01.83"]
+        }
+      },
+      {
+        "words": "AS-211 is not in bears. MO-01.62 takes the trigger text \"Codex · gpt-0\" and the expected value \"a model of this machine\" from it, through AS-3903, and does not cite it.",
+        "source": "AS-211",
+        "verdict": "not-covered",
+        "rows": ["MO-01.62"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.62", "MO-01.91"]
+        }
+      },
+      {
+        "words": "The popover opens on the tab \"Favorites\" also for a model that the picker does not have. MO-01.24 has only \"Automatic\". No line opens the picker of a row whose file model is unknown or whose account is off.",
+        "source": "SP-MP-8",
+        "verdict": "in-part",
+        "rows": ["MO-01.24", "MO-01.58", "MO-01.62"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.84", "MO-01.85"]
+        }
+      },
+      {
+        "words": "The focus goes back to the trigger when the popover closes. MO-01.39 has only Escape on a Settings row. No line has the close of the composer picker.",
+        "source": "SP-MP-39",
+        "verdict": "in-part",
+        "rows": ["MO-01.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.86"]
+        }
+      },
+      {
+        "words": "The reset button of a model row has the tooltip \"Reset to default\" or \"Reset to inherited value\" and the name \"Reset {title} to default\". MO-01.49 quotes none for the row \"Model\", and MO-01.53 has only \"Reset to inherited value\".",
+        "source": "SP-TH-2",
+        "verdict": "in-part",
+        "rows": ["MO-01.49", "MO-01.53"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.88"]
+        }
+      },
+      {
+        "words": "On the page Projects, the row \"Model\" shows the status line of a Harness that is off, as SP-TH-15. No line has this on the page Projects.",
+        "source": "SP-PR-22",
+        "verdict": "in-part",
+        "rows": ["MO-01.57"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.89"]
+        }
+      },
+      {
+        "words": "When the Project Settings file does not parse, the effort button of the row \"Model\" is read-only also. MO-01.54 checks only the model trigger.",
+        "source": "SP-PR-250",
+        "verdict": "in-part",
+        "rows": ["MO-01.54"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.90"]
+        }
+      },
+      {
+        "words": "A model that is removed from the list is a model that the machine does not have: the row shows the bad-value problem (SP-TH-129, AS-3903). MO-01.64 checks only the trigger text and no problem line.",
+        "source": "SP-TH-129",
+        "verdict": "in-part",
+        "rows": ["MO-01.64"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.91"]
+        }
+      },
+      {
+        "words": "AS-3909: the model trigger shows nothing about an expiry. No line checks the model button of the composer or the trigger of Settings in the 7 days.",
+        "source": "AS-3909",
+        "verdict": "in-part",
+        "rows": ["MO-01.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.92", "MO-01.93"]
+        }
+      },
+      {
+        "words": "MO-01.60 has no start that selects \"docs-site\" on the page Threads. The problem text of .cogwork/settings.jsonc shows only for a file that the level of the page reads (SP-FR-146), so the line fails with \"All projects\". The line also does not name the page.",
+        "source": "SP-FR-146",
+        "verdict": "wrong",
+        "rows": ["MO-01.60"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.60"]
+        }
+      },
+      {
+        "words": "MO-01.6 (the composer picker stays open after a click on a model) and MO-01.28 (the search text stays) have no cited row that says so. SP-MP-9 says that a click on a model row closes the popover, and SP-MP-40 and SP-MP-41 say that Settings and the composer use one picker. The prototype and t3code (docked column) keep the composer picker open. No assumption records this, so a builder of one shared component can close it. It also decides if MO-01.72 can work.",
+        "source": "SP-MP-9",
+        "verdict": "wrong",
+        "rows": ["MO-01.6", "MO-01.28", "MO-01.72"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3912", "MO-01.6", "MO-01.28", "MO-01.72"]
+        }
+      },
+      {
+        "words": "MO-01.1 says that the picker opens above the button. It cites LP-280 and LP-284, which do not say so. SP-MP-59 does: add it to cites.",
+        "source": "SP-MP-59",
+        "verdict": "wrong",
+        "rows": ["MO-01.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-01.1"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "models-picker-permissions",
+    "round": 1,
+    "feature": "MO-02",
+    "read": "deb8b043",
+    "listed": 50,
+    "covered": 48,
+    "items": [
+      {
+        "words": "AS-3906 disables each model of a different account while background work runs. MO-02.16 tests only a different Harness. No line has a second account of the same Harness (for example \"Claude · Work\", which shares the native conversations): its models are disabled too.",
+        "source": "AS-3906",
+        "verdict": "in-part",
+        "rows": ["MO-02.16", "MO-02.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-02.22"]
+        }
+      },
+      {
+        "words": "AS-420 is not in bears: the agent cannot change the Harness of a thread with thread-update; the call gives a Tool failure. It is the twin of this feature (the same act by the agent). TH-34a and TL-7 list it.",
+        "source": "AS-420",
+        "verdict": "not-covered",
+        "rows": ["MO-02.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-02.24"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "models-picker-permissions",
+    "round": 1,
+    "feature": "MO-03",
+    "read": "c1dbfdaf",
+    "listed": 42,
+    "covered": 38,
+    "items": [
+      {
+        "words": "MO-03.7 shows the column \"Effort\" with \"No effort levels\" and cites HI-01, whose part 1 says that Cogwork does not show a control that the Harness never has (SP-MP-29 and SP-MP-24 also hide the effort button for Cursor). SP-MP-50 and the composer prototype give the empty text. No assumption records the contradiction.",
+        "source": "HI-01",
+        "verdict": "wrong",
+        "rows": ["MO-03.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3911", "MO-03.7"]
+        }
+      },
+      {
+        "words": "AS-212 is not in bears. AS-3903 says that its rule applies to the composer: a stored effort that the model does not have gives the default level, and the stored value stays. MO-03.11 cites only AS-3903.",
+        "source": "AS-212",
+        "verdict": "not-covered",
+        "rows": ["MO-03.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-03.11"]
+        }
+      },
+      {
+        "words": "The stored effort stays when the new model does not have the level. MO-03.11 shows \"Medium\" for \"Haiku 5\" and does not go back to \"Opus 5\" to show \"Max\" (MO-03.10 does this only for Cursor).",
+        "source": "AS-3903",
+        "verdict": "in-part",
+        "rows": ["MO-03.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-03.19"]
+        }
+      },
+      {
+        "words": "After \"Remove\" in the menu of the \"Custom\" row, the row of \"Composer: Increase Effort\" or \"Composer: Decrease Effort\" is gone again. MO-03.18 ends before this.",
+        "source": "SP-KB-111",
+        "verdict": "in-part",
+        "rows": ["MO-03.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-03.20"]
+        }
+      }
+    ]
+  }
+]

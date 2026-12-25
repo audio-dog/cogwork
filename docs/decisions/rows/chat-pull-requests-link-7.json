@@ -1,0 +1,254 @@
+[
+  {
+    "id": "SC-10.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12, and the fake GitHub gives an error for each read of it. The clock moves forward until Cogwork read it 8 times. The timeline shows \"#12: stopped watching, could not read it\", and the row of #12 has no icon \"Watching\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/PullRequestWatchReactor.ts#L377"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Subagent thread calls the Tool `thread-link` with the pull request #12 and `watch: true`. The Tool call gives a failure, and no thread shows the icon \"Watching\" for #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73", "TO-11"]
+  },
+  {
+    "id": "SC-10.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Subagent has the linked pull request #12, which is open. A person opens the menu \"Actions for #12\" in the tab \"Linked\" of that thread. The menu has no \"Watch for changes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/threadPullRequestCompatibility.ts#L17"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The linked pull request #12 is merged. A person opens the menu \"Actions for #12\" in the tab \"Linked\". The menu has no \"Watch for changes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L394"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12, and a turn of its thread is open. A check of #12 fails on the fake GitHub, and the clock moves 2 minutes forward. The turn does not get the message, and the agent starts a turn with it after the end of the open turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["HI-63", "GC-73"]
+  },
+  {
+    "id": "SC-10.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. A check of #12 fails on the fake GitHub, and the clock moves 2 minutes forward. The agent starts a turn in the same thread, and the filter \"Runs\" of the sidebar has no new Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Workflow of the Project with the name \"Follow-up\" and the Trigger \"The checks of a pull request failed\" is on. A person clicks \"Watch for changes\" for the pull request #12. The timeline of the thread shows \"Watching #12. The Workflow \"Follow-up\" also acts on this pull request.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73", "AS-4908"]
+  },
+  {
+    "id": "SC-10.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Workflow of the Project with the name \"Follow-up\" and the Trigger \"The checks of a pull request failed\" is on. The agent calls the Tool `thread-link` with #12 and `watch: true`. The timeline of the thread shows \"Watching #12. The Workflow \"Follow-up\" also acts on this pull request.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73", "AS-4908"]
+  },
+  {
+    "id": "SC-10.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Workflow with a pull request Trigger is on. A person clicks \"Watch for changes\" for the pull request #12. The timeline of the thread has no line about a Workflow.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73", "AS-4908"]
+  },
+  {
+    "id": "SC-10.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Workflow with the Trigger \"The checks of a pull request failed\" is on, and the agent of a chat thread watches the pull request #12. A check of #12 fails on the fake GitHub, and the clock moves 2 minutes forward. The agent of the chat thread starts a turn, and the thread list shows the thread of a new Run for #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12, \"Keep threads with a PR\" is off, and #12 does not change. The clock moves 8 days forward. The row of #12 in the tab \"Linked\" still has the icon \"Watching\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["AS-226"]
+  },
+  {
+    "id": "SC-10.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread watches the pull request #12, whose checks run, and no turn runs. A person looks at the sidebar. The card of the thread is in the open list, and the shelf \"Working\" does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["AS-4909", "MA-1004"]
+  },
+  {
+    "id": "SC-11a.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent runs `gh pr comment 12 --body \"Done\"` in a turn. The pull request #12 on the fake GitHub has the comment \"Done\" from the account of `gh`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md"
+    ],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["TO-02", "SP-17", "MA-807"]
+  },
+  {
+    "id": "SC-11a.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The pull request #12 of the fake GitHub has the title \"Fix the login\". The agent runs `gh pr view 12` in a turn. The output of the command has \"Fix the login\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md"
+    ],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["TO-02", "TO-03", "MA-807"]
+  },
+  {
+    "id": "SC-11a.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of a thread has a commit that is not on GitHub, and no pull request. The agent calls the Tool `publish-pull-request` with the title \"Fix the login\" and the body \"The login works again.\" The fake GitHub has an open pull request from that branch to \"main\" with this title and this body.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["TO-11", "MA-1009"]
+  },
+  {
+    "id": "SC-11a.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of a thread has the open pull request #12, which the connected account opened. The agent calls the Tool `publish-pull-request` with the title \"Repair the login\". The title of #12 on the fake GitHub is \"Repair the login\", and the branch has no second pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["TO-11", "MA-1009"]
+  },
+  {
+    "id": "SC-11a.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The connected account has the open pull request #12 from the branch \"part-one\". The agent of a thread on a different branch calls the Tool `publish-pull-request` with the base \"part-one\". The new pull request on the fake GitHub has the base \"part-one\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["MA-1009", "TO-11"]
+  },
+  {
+    "id": "SC-11a.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The remote branch of a thread has a commit that the local branch never held. The agent calls the Tool `publish-pull-request` with `force: true`. The Tool call gives a failure, and the remote branch still has the commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["MA-1009"]
+  },
+  {
+    "id": "SC-11a.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person \"hubot\" opened the pull request #12 for the branch of a thread. The agent calls the Tool `publish-pull-request` with a new title. The Tool call gives a failure, and #12 on the fake GitHub has its old title.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["SP-19"]
+  },
+  {
+    "id": "SC-11a.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The connected account opened the pull request #14, whose base is \"main\", and the open pull request #12 from the branch \"part-one\". The agent calls the Tool `restack-pull-request` for #14 with the base \"part-one\". The base of #14 on the fake GitHub is \"part-one\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["TO-11", "AS-7024"]
+  },
+  {
+    "id": "SC-11a.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person \"hubot\" opened the pull request #14. The agent calls the Tool `restack-pull-request` for #14. The Tool call gives a failure, and the base of #14 on the fake GitHub did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["SP-19"]
+  },
+  {
+    "id": "SC-11a.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The pull request #14 has the branch of the pull request #12 as its base. The agent of a thread on the branch of #14 calls the Tool `stack-state`. The Tool result that the fake Harness gets has #12 and #14, and the person who opened each one.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["TO-11", "AS-7024"]
+  }
+]

@@ -1,0 +1,360 @@
+[
+  {
+    "id": "MO-09.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The accounts \"Claude\" and \"Claude · Work\" have the model \"Haiku 5\". A person hides it in the account \"Claude · Work\". In the account \"Claude\", the switch of \"Haiku 5\" is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-300", "SET-06"]
+  },
+  {
+    "id": "MO-09.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" is selected on the page Harnesses. A person turns off the switch \"Show Haiku 5 in the model picker\" of the account \"Claude\", and then selects \"All projects\". The row \"Haiku 5\" is in the group \"Hidden from picker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-300", "SP-HA-3"]
+  },
+  {
+    "id": "MO-09.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hides \"Haiku 5\" of the account \"Claude\". The machine Settings file holds the slug of \"Haiku 5\" below a key that has the id of the account, and the folder of each Project in the Data folder has no such key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-300", "SET-06"]
+  },
+  {
+    "id": "MO-09.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hid \"Haiku 5\" and moved \"Sonnet 5.5\" above \"Opus 5\", and starts the app again. The section \"Models\" shows \"Sonnet 5.5\", then \"Opus 5\", and \"Haiku 5\" is in the group \"Hidden from picker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-300"]
+  },
+  {
+    "id": "MO-09.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hid \"Haiku 5\" of the account \"Claude\", signs the account out, and signs it in again. \"Haiku 5\" is in the group \"Hidden from picker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-308"]
+  },
+  {
+    "id": "MO-09.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" has an accent colour and the hidden model \"Haiku 5\". A person clicks \"Reset Claude account settings to default\" and then \"Reset\". The accent colour is gone, and \"Haiku 5\" is in the group \"Hidden from picker\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["SP-HA-60"]
+  },
+  {
+    "id": "MO-09.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person hid \"Haiku 5\" of the account \"Claude · Work\", and deletes the account. The machine Settings file has no key with the id of the account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-09",
+    "cites": ["AS-4008"]
+  },
+  {
+    "id": "MO-10.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Context window\" has a check in the menu of the details card. The agent completed a turn, and the last model request used 62,000 tokens of a window of 200,000. The details card shows the row \"Context\" with a bar and \"62k / 200k\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-tasks-usage.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["LP-293", "HE-10"]
+  },
+  {
+    "id": "MO-10.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Context window\" has a check in the menu of the details card. The last model request used 62,000 tokens of a window of 200,000. A person moves the pointer to the row \"Context\". A tooltip shows \"Context: 31% used\" and \"62,000 of 200,000 tokens\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-tasks-usage.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "MO-10.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change what the details card shows, and the agent completed a turn. The details card has no row \"Context\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["LP-293", "SP-AP-50"]
+  },
+  {
+    "id": "MO-10.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Context window\" has a check in the menu of the details card. The agent sends a second model request in the same turn, after a Tool call, and the turn continues. The row \"Context\" shows the tokens of the second request before the turn ends.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["HE-10"]
+  },
+  {
+    "id": "MO-10.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Codex, and \"Context window\" has a check in the menu of the details card. The thread used 90,000 tokens in total, and its last model request used 40,000 tokens. The row \"Context\" starts with \"40k /\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["MA-726", "HE-10"]
+  },
+  {
+    "id": "MO-10.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor, and \"Context window\" has a check in the menu of the details card. A turn has two model calls, of 40,000 and of 50,000 tokens. The row \"Context\" starts with \"50k /\", and not with \"90k /\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["IN-04"]
+  },
+  {
+    "id": "MO-10.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses a Cursor model that has a context window of 200,000 tokens in the Harness catalog, and \"Context window\" has a check in the menu of the details card. The agent completes a turn. The row \"Context\" ends with \"/ 200k\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["IN-01", "PH-34"]
+  },
+  {
+    "id": "MO-10.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses a Cursor model that has no context window in the Harness catalog, and \"Context window\" has a check in the menu of the details card. The agent completes a turn. The row \"Context\" ends with \"/ 128k\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["PH-34", "IN-01"]
+  },
+  {
+    "id": "MO-10.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness catalog has a window of 1,000,000 tokens for the Claude model of the open thread, and \"Context window\" has a check in the menu of the details card. Claude Code reports a window of 200,000 tokens with the result of a turn. The row \"Context\" ends with \"/ 200k\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["PH-34", "MA-250", "MA-1027"]
+  },
+  {
+    "id": "MO-10.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Context window\" has a check in the menu of the details card. The last model request of the open thread used 214,000 tokens of a window of 1,000,000. The row \"Context\" shows \"214k / 1000k\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-tasks-usage.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "MO-10.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Context window\" has a check in the menu of the details card. The last model request used 85% of the window. The bar and the numbers of the row \"Context\" have the warning colour.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-tasks-usage.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "MO-10.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Context window\" has a check in the menu of the details card. The last model request used 92% of the window. The bar and the numbers of the row \"Context\" have the destructive colour.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-tasks-usage.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "MO-10.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Context window\" has a check in the menu of the details card. The Harness compacts the conversation from 182,000 to 24,000 tokens, and the window has 200,000. The row \"Context\" shows \"24k / 200k\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-10",
+    "cites": ["HE-14"]
+  },
+  {
+    "id": "MO-11a.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use a separate source control writer model\" is off. A person sends the first message of a chat thread with a new worktree, and the Harness answers \"add-search\" to the request for a branch name. The branch of the thread is \"cogwork/add-search\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["GC-14", "SP-SC-121"]
+  },
+  {
+    "id": "MO-11a.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person commits the changes of a thread and leaves the message empty. The new commit has the message that the Harness wrote.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["GC-61", "SP-SC-120"]
+  },
+  {
+    "id": "MO-11a.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of a thread has a commit that is not on GitHub, and no pull request. A person clicks \"Push & create PR\". The fake GitHub gets the title and the description that the Harness wrote.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["GC-61", "SP-SC-120", "AS-4906"]
+  },
+  {
+    "id": "MO-11a.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person commits the changes of a thread with the message \"Fix the port\". The commit has this message, and the fake Harness gets no request for a commit message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-120", "GC-61"]
+  },
+  {
+    "id": "MO-11a.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Git configuration of the person has a name and an email. A person commits with an empty message. The author of the commit is that name and email, and the message has no line \"Co-Authored-By\" and no other trailer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-120", "GC-61"]
+  },
+  {
+    "id": "MO-11a.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Text generation model\" is \"GPT-5.6 mini\", and the switch \"Use a separate source control writer model\" is off. A person commits with an empty message. The fake Harness gets the request for the commit message with \"GPT-5.6 mini\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-TH-89", "SP-SC-72"]
+  },
+  {
+    "id": "MO-11a.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Text generation model\" is \"GPT-5.6 mini\", and \"Source control writer model\" is \"Sonnet 5.5\". A person commits with an empty message. The fake Harness gets the request for the commit message with \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-94", "SP-SC-72"]
+  },
+  {
+    "id": "MO-11a.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of a thread has a commit that is not on GitHub, and no pull request. \"Text generation model\" is \"GPT-5.6 mini\", and \"Source control writer model\" is \"Sonnet 5.5\". A person clicks \"Push & create PR\". The fake Harness gets the request for the text of the pull request with \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-94", "SP-SC-72", "AS-4906"]
+  },
+  {
+    "id": "MO-11a.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Text generation model\" is \"GPT-5.6 mini\", and \"Source control writer model\" is \"Sonnet 5.5\". A person sends the first message of a chat thread with a new worktree. The fake Harness gets the request for the branch name with \"Sonnet 5.5\" and the request for the title with \"GPT-5.6 mini\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-121", "SP-TH-89"]
+  },
+  {
+    "id": "MO-11a.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run started for the issue 12 in a new worktree. The branch of its thread has the number 12, and the fake Harness got no request for a branch name.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-121", "GC-14"]
+  },
+  {
+    "id": "MO-11a.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The writer model is \"Sonnet 5.5\" for the Project \"docs-site\" and \"Haiku 5\" for the machine. A person commits with an empty message in a thread of \"docs-site\" and then in a thread of \"cogwork\". The fake Harness gets the first request with \"Sonnet 5.5\" and the second with \"Haiku 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-94"]
+  }
+]

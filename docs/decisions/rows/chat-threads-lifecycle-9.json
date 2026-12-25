@@ -1,0 +1,276 @@
+[
+  {
+    "id": "TH-10.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" is open. A person drags an active card onto the shelf, and the thread has a row in the shelf and no card in the open list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": []
+  },
+  {
+    "id": "TH-10.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" is open. A person drags one of its rows between two active cards, and the thread has a card between the two and no row in the shelf.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": []
+  },
+  {
+    "id": "TH-10.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Snoozed\" is open. A person drags one of its rows between two active cards, and the thread has a card between the two and no row in the shelf.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": []
+  },
+  {
+    "id": "TH-10.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread, and the shelf \"Working\" is open. A person chooses \"Pin thread\" in the menu of its card, and the card is in the group of the pinned cards and not in the shelf.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["LP-33"]
+  },
+  {
+    "id": "TH-10.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended as done, and its card shows \"Done\". A person chooses \"Pin thread\" in the menu of the card, opens the thread and then opens a different thread, and the card stays in the open list with a pin icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["WR-Q12"]
+  },
+  {
+    "id": "TH-10.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Unpin confirmation\" is on, and a pinned thread is open. A person presses Cmd+Shift+P (Ctrl+Shift+P on Windows and Linux), and a confirmation dialog shows and the card still has its pin icon.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useThreadLifecycle.tsx#L734"
+    ],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["SP-GE-35", "SP-GE-21", "SP-KB-224", "KB-29"]
+  },
+  {
+    "id": "TH-11.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run that ended as failed has a card in the open list. A person chooses \"Archive thread\" in its menu and then clicks \"Undo\", and the card is again at its place in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["WR-47", "WR-Q6"]
+  },
+  {
+    "id": "TH-11.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person discards the draft of a new thread, and the footer row shows \"Discarded,\". A person clicks \"Undo\", and the thread list has the row of the draft with its text again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/discardComposerDraft.ts#L72"
+    ],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "TH-12.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"High\" in the effort button of \"Text generation model\" and chooses \"Regenerate title\" on a thread. The fake Harness gets the request for the title with the effort `high`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-89"]
+  },
+  {
+    "id": "TH-12.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Text generation model\" is a model of Claude with the effort \"Max\". A person selects a model of Codex in the row, and the effort button shows \"Extra High\" and the machine Settings file still has the effort `max`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-MP-29"]
+  },
+  {
+    "id": "TH-12.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Text generation model\" is a model of Claude with the effort \"Max\". A person selects a model of Cursor in the row, and the row has no effort button and the machine Settings file still has the effort `max`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-MP-29"]
+  },
+  {
+    "id": "TH-12.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed only the effort of \"Text generation model\". The row shows its reset button, and after a click on it the effort button shows \"Low\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-101", "AS-213", "SP-TH-121"]
+  },
+  {
+    "id": "TH-12.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page Threads, its Project file has the key `threads.textGenerationModel`, and the Harness Codex of the current value is turned off. The row \"Text generation model\" shows \"Codex is turned off.\" and then \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-124", "SP-FR-146", "SP-TH-128"]
+  },
+  {
+    "id": "TH-12.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run has a card in the thread list. A person right-clicks it, chooses \"Rename thread\", types a new title and presses Enter, and the card shows the new title.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["WR-47"]
+  },
+  {
+    "id": "TH-12.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run has a card in the thread list. A person right-clicks it and chooses \"Regenerate title\", and the card shows the title that the text generation model wrote.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["WR-47"]
+  },
+  {
+    "id": "TH-12.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Text generation model effort\" in Settings. The result \"Text generation model effort\" has \"Threads › Text generation\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-121"]
+  },
+  {
+    "id": "TH-12.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Text generation model effort\" in Settings and clicks the result. The page Threads shows with the focus on the row \"Text generation model\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-121"]
+  },
+  {
+    "id": "TH-12.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the model \"GPT-5.6\" and the effort \"High\" in the row \"Text generation model\". The accessible names of the two controls are \"Text generation model: GPT-5.6\" and \"Text generation model effort: High\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-69", "SP-MP-6", "SP-MP-25"]
+  },
+  {
+    "id": "TH-12.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the model picker of the row \"Model\" and then the one of \"Text generation model\" on the page Threads. The two pickers list the same models.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["SP-TH-69"]
+  },
+  {
+    "id": "TH-15.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has two cards, and no person moved a card. The shelf \"Settled\" is open, and its only thread is older than the two threads. A person clicks \"Un-settle\" on its row. The card of the thread is the first card of the open list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadSort.ts#L141",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5503"
+    ],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-71", "AS-225"]
+  },
+  {
+    "id": "TH-19.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in the shelf \"Settled\", because it had no activity for 8 days. A person clicks \"Un-settle\" on its row, and the clock moves 1 day forward. The card of the thread is in the open list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ThreadSettlementService.ts#L189",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5503"
+    ],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["SP-TH-88", "SP-TH-61"]
+  },
+  {
+    "id": "TH-19.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in the shelf \"Settled\", because its pull request merged on GitHub. A person clicks \"Un-settle\" on its row, and the clock moves 1 day forward. The card of the thread is in the open list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ThreadSettlementService.ts#L189",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5503"
+    ],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["SP-TH-88", "SP-TH-59"]
+  },
+  {
+    "id": "TH-19.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The automatic settlement put a thread into the shelf \"Settled\", and a person clicked \"Un-settle\" on its row. The person sends a message in the thread, the agent replies, and the clock moves 8 days forward. The thread is in the shelf \"Settled\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L8131"
+    ],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["SP-TH-88", "SP-TH-61"]
+  }
+]

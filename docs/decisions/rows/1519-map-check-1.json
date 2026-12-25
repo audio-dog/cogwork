@@ -1,0 +1,41 @@
+[
+  {
+    "id": "MA-705",
+    "ticket": 1519,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Claude Code adapter must let the CLI read the settings of the person. In the Claude Agent SDK, an omitted `settingSources` loads the user, project and local settings, and `[]` loads none (read in source). The adapter of the app omits the option (#1689). `main` passes `settingSources: []`, and that value goes. Without the user settings, a real turn fails on a machine where Claude Code reaches its model through a gateway that the user settings name (ran). Only a live run shows this; a fake CLI cannot. A case of the Harness test set passes `settingSources: []` as a launch input.",
+    "reason": "SP-05: the Harness configuration of the person applies. The TanStack adapter used `--setting-sources project` by default. t3code passes `[\"user\", \"project\", \"local\"]`, and `[\"project\", \"local\"]` for an own Claude home (read in source, `ClaudeAdapterV2.ts`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7562501875",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-706",
+    "ticket": 1519,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An approval request shows the full input of the tool call, because the approval permits the full input. The Harness adapter gives the full input of the tool call with the request. It does not cut it, and for a Bash call it does not give only the command. When a text is too long for the card, the card shows its beginning and its end, and a note says how many characters are not shown.",
+    "reason": "A security correction from the review of PR #1695: the first version cut the input at 500 characters and showed only the command of a Bash call. The part on a long text is `ApprovalText.tsx` of t3code (read in source: at most 100,000 characters, of which the last 4,000 are the end); LP-255 takes that component.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7562501875",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-cost.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-707",
+    "ticket": 1519,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An approval request shows each control character and each format character of the tool input as a visible name with its code point, for example `U+202E`. A new line and a tab stay as they are. So a hidden character cannot make a command look like a different command.",
+    "reason": "A security correction from the review of PR #1695. The patch replaces the Unicode classes `Cc` and `Cf`. t3code shows such a character by its name in a marked part of the text, and it leaves a joiner inside an emoji as it is (read in source, `threadRequests.ts`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7562501875",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-cost.md"
+    ],
+    "proof": "module-test"
+  }
+]

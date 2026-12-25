@@ -4,12 +4,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row prop `status`\nA line of small muted text below the description. A definition row uses it for the status of a value (SP-FR-95) and for the text of a problem (SP-FR-146).",
+    "words": "Row prop `status`\nA line of small muted text below the description. A definition row uses it for the status of a value (SP-FR-95) and for the text of a problem (SP-FR-146).\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -17,12 +19,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row prop `reset`\nA place of 20 × 20 px directly after the title, for the reset button (SP-FR-109). It takes no space when the row has no reset.",
+    "words": "Row prop `reset`\nA place of 20 × 20 px directly after the title, for the reset button (SP-FR-109). It takes no space when the row has no reset.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: SET-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -30,12 +34,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row prop `control`\nThe control of the row. A definition row puts the control of its kind here. A page can give a different control, or `null` for no control at the side.",
+    "words": "Row prop `control`\nThe control of the row. A definition row puts the control of its kind here. A page can give a different control, or `null` for no control at the side.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout, row) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -43,12 +49,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row prop `children`\nContent below the text and the control, as wide as the row: a large text field, a list, an editor. The row then has 12 px of padding above and 4 px below.",
+    "words": "Row prop `children`\nContent below the text and the control, as wide as the row: a large text field, a list, an editor. The row then has 12 px of padding above and 4 px below.\nSetting: not a setting",
     "reason": "`S/BranchNamingSettings.tsx` (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -56,12 +64,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row prop `id`\nThe id makes the row the target of a jump. A definition row has the id `setting-<key>`. Each row can get the focus from code.",
+    "words": "Row prop `id`\nThe id makes the row the target of a jump. A definition row has the id `setting-<key>`. Each row can get the focus from code.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout; definitions: `settingRowId`) | W | Serves: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -69,12 +79,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row layout, wide (the row is 512 px wide or more)\nTwo columns: the text takes the free width, and the control has its own width at the right. The gap is 32 px. The two are centred on the vertical axis. The rule reads the width of the row, not of the window (a container query, `32rem`).",
+    "words": "Row layout, wide (the row is 512 px wide or more)\nTwo columns: the text takes the free width, and the control has its own width at the right. The gap is 32 px. The two are centred on the vertical axis. The rule reads the width of the row, not of the window (a container query, `32rem`).\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -82,12 +94,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row layout, narrow (the row is less than 512 px wide)\nOne column: the text, then the control below it, 12 px below. The control area is as wide as the row.",
+    "words": "Row layout, narrow (the row is less than 512 px wide)\nOne column: the text, then the control below it, 12 px below. The control area is as wide as the row.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -95,12 +109,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Definition row: the description changes with the value\nA definition can give a different description for a value. For example \"Keep worktrees with\" shows \"Includes ignored files, except node_modules.\" for one value. With no entry for the value, the usual description shows.",
+    "words": "Definition row: the description changes with the value\nA definition can give a different description for a value. For example \"Keep worktrees with\" shows \"Includes ignored files, except node_modules.\" for one value. With no entry for the value, the usual description shows.\nSetting: (the setting of the row)",
     "reason": "`S/StorageSettings.tsx` (row) | W | Serves: ST-01, SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -108,12 +124,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Definition row: a status for a value\nA definition can give a status line for a value. For example a model of a Harness that is off shows \"OpenCode is turned off.\"",
+    "words": "Definition row: a status for a value\nA definition can give a status line for a value. For example a model of a Harness that is off shows \"OpenCode is turned off.\"\nSetting: (the setting of the row)",
     "reason": "`S/BranchNamingSettings.tsx` (row) | W | Serves: ST-01, SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -121,12 +139,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Definition row: aria label of the control\nThe `ariaLabel` of the definition, or the title\nThe control has the title of the setting as its name for a screen reader. A definition can give a longer name, for example \"Confirm thread deletion\".",
+    "words": "Definition row: aria label of the control\nThe `ariaLabel` of the definition, or the title\nThe control has the title of the setting as its name for a screen reader. A definition can give a longer name, for example \"Confirm thread deletion\".\nSetting: not a setting",
     "reason": "`S/SettingsPanels.tsx` (row: `labelOf`) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -134,12 +154,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch (`Switch`)\nAria label: the label of the row\nOn when the value is `true`. A click writes the opposite value at once. Valid values: `true`, `false`.",
+    "words": "Switch (`Switch`)\nAria label: the label of the row\nOn when the value is `true`. A click writes the opposite value at once. Valid values: `true`, `false`.\nSetting: a boolean",
     "reason": "`S/SettingsPanels.tsx` (row: `SwitchControl`) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -147,12 +169,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Select: the trigger (`Select`, small)\nThe label of the selected option. Aria label: the label of the row\nIt shows the icon of the selected option (muted) when the option has one, then the label, then the arrow. A definition can give the trigger a width, for example the full row when narrow and 224 px from the `sm` width (`w-full sm:w-56`). Valid values: the values of the options.",
+    "words": "Select: the trigger (`Select`, small)\nThe label of the selected option. Aria label: the label of the row\nIt shows the icon of the selected option (muted) when the option has one, then the label, then the arrow. A definition can give the trigger a width, for example the full row when narrow and 224 px from the `sm` width (`w-full sm:w-56`). Valid values: the values of the options.\nSetting: one value of a list",
     "reason": "`S/SettingsPanels.tsx` (row: `SelectControl`) | W | Serves: SET-01, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -160,12 +184,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Select: the list\nIt opens below the trigger, aligned with its right end. It does not put the selected item on top of the trigger. Its width follows the longest item: at least the width of the trigger, at most the free width of the window. The items are in a `SelectGroup`, which gives the inner padding. A check mark shows the selected item. A choice writes the value at once and closes the list.",
+    "words": "Select: the list\nIt opens below the trigger, aligned with its right end. It does not put the selected item on top of the trigger. Its width follows the longest item: at least the width of the trigger, at most the free width of the window. The items are in a `SelectGroup`, which gives the inner padding. A check mark shows the selected item. A choice writes the value at once and closes the list.\nSetting: (the setting of the row)",
     "reason": "`S/SettingsPanels.tsx` (row) | W | Serves: SET-01, SP-D5",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -173,12 +199,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Select: an option with a label only\nThe label of the option\nOne line. An icon shows before the label when the option has one (muted).",
+    "words": "Select: an option with a label only\nThe label of the option\nOne line. An icon shows before the label when the option has one (muted).\nSetting: (the setting of the row)",
     "reason": "`S/SettingsPanels.tsx` (row: `SelectOptionText`) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -186,12 +214,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Select: an option with a description\nThe label, and the description of the option\nTwo lines: the icon and the label in medium weight, then the description in small muted text that wraps, at most 288 px wide. The trigger shows only the icon and the label. Threads › Permissions uses this form.",
+    "words": "Select: an option with a description\nThe label, and the description of the option\nTwo lines: the icon and the label in medium weight, then the description in small muted text that wraps, at most 288 px wide. The trigger shows only the icon and the label. Threads › Permissions uses this form.\nSetting: (the setting of the row)",
     "reason": "`S/SessionPermissions.tsx` (row: `SelectOptionText`) | W | Serves: SET-01, SP-D7",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "layout"
   },
   {
@@ -199,12 +229,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Number: the field\nAria label: \"&lt;label of the row&gt; in &lt;unit&gt;\", for example \"Delete inactive worktrees in days\"\nA number field 80 px wide and 28 px high, with the text at the right. It has the minimum, the maximum and the step 1 of the definition. It shows only while the setting is on. It writes when the cursor leaves the field, and Enter does the same. The number is made a whole number and is put inside the range. A value that is not a number is ignored. An empty field gives the minimum.",
+    "words": "Number: the field\nAria label: \"&lt;label of the row&gt; in &lt;unit&gt;\", for example \"Delete inactive worktrees in days\"\nA number field 80 px wide and 28 px high, with the text at the right. It has the minimum, the maximum and the step 1 of the definition. It shows only while the setting is on. It writes when the cursor leaves the field, and Enter does the same. The number is made a whole number and is put inside the range. A value that is not a number is ignored. An empty field gives the minimum.\nSetting: a whole number in the range of the definition, or `null` for off",
     "reason": "`S/StorageSettings.tsx` (`RetentionControl`) (row: `NumberControl`) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-102-to-sp-fr-108.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -212,12 +244,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Number: the unit\nThe unit of the definition, for example \"days\". \"day\" when the value is 1\nSmall text after the field. A screen reader does not read it: the unit is in the aria label of the field. The prototype has only the unit \"days\", and the singular \"day\" is fixed in the code.",
+    "words": "Number: the unit\nThe unit of the definition, for example \"days\". \"day\" when the value is 1\nSmall text after the field. A screen reader does not read it: the unit is in the aria label of the field. The prototype has only the unit \"days\", and the singular \"day\" is fixed in the code.\nSetting: not a setting",
     "reason": "`S/StorageSettings.tsx` (row) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-102-to-sp-fr-108.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -225,12 +259,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Number: the on/off switch\nAria label: the label of the row\nAt the right of the field. Off writes `null`. On writes the number that the definition gives for \"turned on\" (`valueWhenTurnedOn`, for example 30).",
+    "words": "Number: the on/off switch\nAria label: the label of the row\nAt the right of the field. Off writes `null`. On writes the number that the definition gives for \"turned on\" (`valueWhenTurnedOn`, for example 30).\nSetting: (the setting of the row)",
     "reason": "`S/StorageSettings.tsx` (row) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-102-to-sp-fr-108.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -238,12 +274,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Number: the off state\n\"Off\"\nWhile the value is `null`, small muted text \"Off\" shows in the place of the field and the unit. The switch is off.",
+    "words": "Number: the off state\n\"Off\"\nWhile the value is `null`, small muted text \"Off\" shows in the place of the field and the unit. The switch is off.\nSetting: (the setting of the row)",
     "reason": "`S/StorageSettings.tsx` (row) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-102-to-sp-fr-108.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -251,12 +289,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text (`Input`)\nPlaceholder: the placeholder of the definition. Aria label: the label of the row\nOne line. No capital letter by the system and no spell check. It writes when the cursor leaves the field, with the spaces at the two ends removed, and only when the text changed. Enter does not write. Escape closes Settings: the field loses the focus first, so the text is written. No rule checks the text. The empty text is a valid value.",
+    "words": "Text (`Input`)\nPlaceholder: the placeholder of the definition. Aria label: the label of the row\nOne line. No capital letter by the system and no spell check. It writes when the cursor leaves the field, with the spaces at the two ends removed, and only when the text changed. Enter does not write. Escape closes Settings: the field loses the focus first, so the text is written. No rule checks the text. The empty text is a valid value.\nSetting: a text",
     "reason": "`S/BranchNamingSettings.tsx` (row: `TextControl`) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-102-to-sp-fr-108.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -264,12 +304,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Value as text (`formatSettingValue`)\nSwitch: \"On\", \"Off\". Select: the label of the option. Number: \"Off\", \"1 day\", \"&lt;n&gt; &lt;unit&gt;\". Text: the text, or \"Empty\"\nA page uses this text when it shows a value outside a control, for example in the trigger of a select with a \"Default\" badge, and in the model picker.",
+    "words": "Value as text (`formatSettingValue`)\nSwitch: \"On\", \"Off\". Select: the label of the option. Number: \"Off\", \"1 day\", \"&lt;n&gt; &lt;unit&gt;\". Text: the text, or \"Empty\"\nA page uses this text when it shows a value outside a control, for example in the trigger of a select with a \"Default\" badge, and in the model picker.\nSetting: not a setting",
     "reason": "Cogwork (definitions) | W | Serves: SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-102-to-sp-fr-108.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -277,12 +319,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A change writes at once\nNo page has a \"Save\" button for a Setting definition. Each change of a control writes the value to the writable file of the level, also when the value is equal to the default.",
+    "words": "A change writes at once\nNo page has a \"Save\" button for a Setting definition. Each change of a control writes the value to the writable file of the level, also when the value is equal to the default.\nSetting: (the setting of the row)",
     "reason": "`S/SettingsPanels.tsx` (provider: `setSetting`; resolve: `writeSetting`) | W | Serves: SET-01, SET-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-102-to-sp-fr-108.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -290,12 +334,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset button (ghost icon button, 20 × 20 px, a back arrow of 12 px, muted)\nAria label: \"Reset &lt;title&gt; to default\", for example \"Reset Branch prefix to default\". The aria label is the same for the machine and for a Project\nDirectly after the title of the row. A click removes the key from the writable file of the level. The row then shows the value of the next source. No confirmation.",
+    "words": "Reset button (ghost icon button, 20 × 20 px, a back arrow of 12 px, muted)\nAria label: \"Reset &lt;title&gt; to default\", for example \"Reset Branch prefix to default\". The aria label is the same for the machine and for a Project\nDirectly after the title of the row. A click removes the key from the writable file of the level. The row then shows the value of the next source. No confirmation.\nSetting: removes the key of the row",
     "reason": "`S/settingsLayout.tsx` (`SettingResetButton`) (layout, row) | W | Serves: SET-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   },
   {
@@ -303,12 +349,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset, machine form\nTooltip (above): \"Reset to default\"\nAt the machine level. It shows when the key is in the machine Settings file: also when the value is equal to the default, and also when the value is not valid.",
+    "words": "Reset, machine form\nTooltip (above): \"Reset to default\"\nAt the machine level. It shows when the key is in the machine Settings file: also when the value is equal to the default, and also when the value is not valid.\nSetting: removes the key from the machine file",
     "reason": "`S/settingsLayout.tsx` (row: `SettingReset`) | W | Serves: SET-10, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -316,12 +364,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset, Project form\nTooltip (above): \"Reset to inherited value\"\nFor a Project. It shows when the key is in the Settings file of the Project in the Data folder: when a person set a value for this Project in the app. It is the only sign on a row that the Project has its own value (SP-D1). A value from the Project file gives no reset: Cogwork does not write that file.",
+    "words": "Reset, Project form\nTooltip (above): \"Reset to inherited value\"\nFor a Project. It shows when the key is in the Settings file of the Project in the Data folder: when a person set a value for this Project in the app. It is the only sign on a row that the Project has its own value (SP-D1). A value from the Project file gives no reset: Cogwork does not write that file.\nSetting: removes the key from the Settings file of the Project",
     "reason": "`S/settingsLayout.tsx` (row) | W | Serves: SET-10, PJ-10, SP-D1, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
     ],
-    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
     "aspect": "words"
   },
   {
@@ -329,12 +379,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset: hidden states\nThe row has no reset when the key is not in the writable file, and when the row is read-only (SP-FR-115, SP-FR-116).",
+    "words": "Reset: hidden states\nThe row has no reset when the key is not in the writable file, and when the row is read-only (SP-FR-115, SP-FR-116).\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (row: `canReset`) | W | Serves: SET-10, SET-19",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "state"
   },
   {
@@ -342,25 +394,14 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset: the focus\nAfter a click the row gets the focus, because the button goes away. The page does not scroll.",
+    "words": "Reset: the focus\nAfter a click the row gets the focus, because the button goes away. The page does not scroll.\nSetting: not a setting",
     "reason": "`S/settingsLayout.tsx` (layout) | W | Serves: ST-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
     ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
-    "aspect": "behaviour"
-  },
-  {
-    "id": "SP-FR-114",
-    "ticket": 1739,
-    "kind": "prototype-item",
-    "system": "shared",
-    "words": "Reset of a row with more than one key\nA page can put the same button on a row of its own, with its own rule and aria label: for example a font row removes the key of the font and the key of the size. The catalog of each page has these rows.",
-    "reason": "`S/TypographySettings.tsx` (layout: `SettingResetButton`) | W | Serves: SET-10",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
-    ],
-    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
     "aspect": "behaviour"
   }
 ]

@@ -1,0 +1,391 @@
+[
+  {
+    "id": "TE-10.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A program runs in a terminal tab that a person added to the right panel of the thread \"A\", and the thread \"B\" is open. The person clicks the terminal icon on the card of \"A\". The main view shows \"A\" with the right panel open on that tab.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/revealThreadTerminal.ts#L9"
+    ],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": []
+  },
+  {
+    "id": "TE-10.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer of a thread has \"Terminal 1\" and \"Terminal 2\". A person starts \"sleep 600\" in \"Terminal 1\". The list of terminals shows \"sleep\" and \"Terminal 2\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/terminal/Manager.ts#L460"
+    ],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": []
+  },
+  {
+    "id": "TE-10.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of terminals of the drawer shows \"sleep\" and \"Terminal 2\". A person presses Ctrl+C in the terminal \"sleep\". The list shows \"Terminal 1\" and \"Terminal 2\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/terminalLabelsCopy.ts#L10"
+    ],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": []
+  },
+  {
+    "id": "TE-10.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tab that a person added to the right panel holds one terminal. The person starts \"sleep 600\" in it. The label of the tab is \"sleep\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/terminal/Manager.ts#L460"
+    ],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": ["AS-5401"]
+  },
+  {
+    "id": "TE-10.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Terminal\" of the right panel shows its only terminal. A person starts \"sleep 600\" in it. The label of the tab stays \"Terminal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": ["AS-5401"]
+  },
+  {
+    "id": "TE-11.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a terminal with no program that runs. A person clicks \"Settle\" on the card of the thread. The shell of the terminal does not run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": []
+  },
+  {
+    "id": "TE-11.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Terminal close confirmation\" is on, and a thread has a terminal with no program that runs. A person clicks \"Settle\" on the card of the thread. The thread is in the shelf \"Settled\", and no dialog shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": []
+  },
+  {
+    "id": "TE-11.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"sleep 600\" runs in one terminal of a thread, and a second terminal has no program that runs. A person clicks \"Settle\" on the card of the thread. The thread is in the shelf \"Settled\", \"sleep 600\" runs, and the shell of the second terminal does not run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": []
+  },
+  {
+    "id": "TE-11.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a terminal with no program that runs. The agent of a different thread calls the Tool `thread-update` with `settled: true` for the thread. The shell of the terminal does not run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": []
+  },
+  {
+    "id": "TE-11.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a terminal with no program that runs, and the thread has no activity. The clock moves 8 days forward. The thread is in the shelf \"Settled\", and the shell of the terminal does not run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["SP-TH-61", "SP-TH-88"]
+  },
+  {
+    "id": "TE-11.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"sleep 600\" runs in a terminal of a thread that has no activity. The clock moves 8 days forward. The card of the thread is in the open list, and not in the shelf \"Settled\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["SP-TH-61", "SP-TH-88"]
+  },
+  {
+    "id": "TE-11.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clock moved 8 days forward, and a program in a terminal kept a thread with no activity in the open list. A person ends the program, and the clock moves 1 hour forward. The thread is in the shelf \"Settled\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["SP-TH-61", "SP-TH-88"]
+  },
+  {
+    "id": "TE-11.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"sleep 600\" runs in a terminal of a thread that has a link to an open pull request. The pull request merges on GitHub. The card of the thread is in the open list, and not in the shelf \"Settled\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["SP-TH-59", "SP-TH-88"]
+  },
+  {
+    "id": "TE-11.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An action with \"Stop this action when the thread settles\" on runs in a terminal of a thread that has no activity. The clock moves 8 days forward. The thread is in the shelf \"Settled\", and the command of the action does not run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["SP-PR-208", "SP-PR-108", "SP-TH-61"]
+  },
+  {
+    "id": "TE-11.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An action with \"Stop this action when the thread settles\" off runs in a terminal of a thread. A person clicks \"Settle\" on the card of the thread. The command of the action runs.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["SP-PR-108", "SP-PR-208"]
+  },
+  {
+    "id": "TE-11.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended as done, \"sleep 600\" runs in a terminal of its thread, and the person did not read the thread. The person opens the thread, and then a different thread. The card of the thread is in the open list, and not in the shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["AS-5502", "WR-31", "WR-Q12"]
+  },
+  {
+    "id": "TE-11.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended as done, the person read its thread, and \"sleep 600\" in a terminal of the thread kept the thread in the open list. The person ends \"sleep 600\", and the clock moves 1 hour forward. The thread is in the shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["AS-5502", "WR-31", "WR-Q12"]
+  },
+  {
+    "id": "TE-11.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"sleep 600\" runs in a terminal of a thread that has a link to an open pull request. The pull request closes on GitHub with no merge. The card of the thread is in the open list, and not in the shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["SP-TH-59", "SP-TH-88"]
+  },
+  {
+    "id": "TE-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Text is selected in a terminal. A person right-clicks in the terminal. A menu shows \"Add to chat\", \"Copy\", \"Paste\", \"Select all\" and \"Jump to latest\", in this order.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L446"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No text is selected in a terminal. A person right-clicks in the terminal. In the menu, \"Add to chat\" and \"Copy\" are disabled, and \"Paste\", \"Select all\" and \"Jump to latest\" are not.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L446"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Text is selected on line 3 of \"Terminal 1\". A person right-clicks in the terminal and clicks \"Add to chat\". The composer shows the context chip \"Terminal 1 line 3\", and the terminal has no selection.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L440",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L984"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text \"hello\" is selected in a terminal. A person right-clicks in the terminal and clicks \"Copy\". The clipboard has the text \"hello\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L440",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L984"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clipboard has the text \"echo hello\". A person right-clicks in a terminal and clicks \"Paste\". The prompt of the terminal has the text \"echo hello\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L446",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L984"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal has 200 lines of output, more than it can show. A person right-clicks in the terminal, clicks \"Select all\", and presses Cmd+C (Ctrl+Shift+C on Windows and Linux). The clipboard has the first line and the last line of the output.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L446",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L984"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal has 200 lines of output and shows the first ones. A person right-clicks in the terminal and clicks \"Jump to latest\". The terminal shows the last line.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L446",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L984"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal has 200 lines of output, the numbers 1 to 200, and shows the last ones. A person presses Shift+PageUp in the terminal. The terminal shows lines that were above, and the number 200 is not in view.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminal/ghostty/surface.ts#L1175"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pressed Shift+PageUp one time in a terminal with 200 lines of output. The person presses Shift+PageDown. The terminal shows the last line.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminal/ghostty/surface.ts#L1175"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal has 200 lines of output and shows the last ones. A person presses Cmd+Shift+Home in the terminal (Ctrl+Shift+Home on Windows and Linux). The terminal shows the first line.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminal/ghostty/surface.ts#L1175"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal has 200 lines of output and shows the first ones. A person presses Cmd+Shift+End in the terminal (Ctrl+Shift+End on Windows and Linux). The terminal shows the last line.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminal/ghostty/surface.ts#L1175"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal has 200 lines of output, more than it can show. A person presses Cmd+A in the terminal (Ctrl+Shift+A on Windows and Linux), and then Cmd+C (Ctrl+Shift+C on Windows and Linux). The clipboard has the first line and the last line of the output.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminal/ghostty/surface.ts#L1164"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  }
+]

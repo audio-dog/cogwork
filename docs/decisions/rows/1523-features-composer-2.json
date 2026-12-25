@@ -1,0 +1,397 @@
+[
+  {
+    "id": "CO-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Preview of an image or a video",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A click opens media. The person saves it or copies its path.",
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/chat/ExpandedImageDialog.tsx",
+      "apps/web/src/components/chat/ExpandedImagePreview.tsx",
+      "apps/web/src/components/chat/ZoomableImage.tsx",
+      "apps/web/src/components/media/MediaActions.tsx",
+      "apps/web/src/components/media/mediaContent.ts",
+      "apps/web/src/components/media/MediaVideoPlayer.tsx",
+      "apps/web/src/components/chat/ChatMarkdownMedia.tsx",
+      "apps/web/src/components/chat/markdownImageGallery.ts",
+      "apps/web/src/components/chat/ComposerAttachmentStrip.tsx",
+      "apps/web/src/components/chat/TimelineUserMessageRow.tsx",
+      "apps/web/src/components/chat/TimelineWorkGroupRows.tsx"
+    ],
+    "bears": [
+      "LP-232",
+      "LP-249",
+      "LP-286",
+      "MA-624",
+      "LP-216",
+      "SS-51",
+      "AS-4204",
+      "AS-4102",
+      "MA-628",
+      "CS-05"
+    ]
+  },
+  {
+    "id": "CO-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Drafts",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Each thread keeps its draft. A new thread is a draft with its own route until the first send.",
+    "files": [
+      "apps/web/src/composerDraftStore.ts",
+      "apps/web/src/threadRoutes.ts",
+      "apps/web/src/hooks/useHandleNewThread.ts",
+      "apps/web/src/components/chat/composerImagePersistence.ts",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "apps/web/src/lib/discardComposerDraft.ts",
+      "apps/web/src/components/sidebar/SidebarDraftBlock.tsx",
+      "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+      "apps/web/src/components/ChatView.tsx",
+      "apps/web/src/components/Sidebar.tsx",
+      "apps/web/src/components/threadActionMenu.logic.ts"
+    ],
+    "bears": ["AS-219", "AS-4205", "AS-4102", "AS-4207", "MA-444", "MA-624", "MA-1101", "SP-FR-258"]
+  },
+  {
+    "id": "CO-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Controls bar",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Pickers for model, effort, permissions, workspace mode, branch, and machine sit under the composer. Each has a shortcut.",
+    "files": [
+      "docs/user/keybindings.md",
+      "apps/web/src/components/chat/ComposerControlsBar.tsx",
+      "apps/web/src/components/chat/ComposerFooterControls.tsx",
+      "apps/web/src/components/chat/composerControlsOwnership.ts",
+      "apps/web/src/components/chat/ComposerModelEffort.tsx",
+      "apps/web/src/components/chat/ComposerSurface.tsx",
+      "apps/web/src/components/chat/composerShortcuts.ts",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/BranchToolbar.tsx",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/BranchToolbarEnvModeSelector.tsx",
+      "apps/web/src/components/ComposerContextPermissions.tsx",
+      "apps/web/src/components/chat/composerEventScope.ts"
+    ],
+    "bears": [
+      "LP-278",
+      "LP-D10",
+      "SP-AP-237",
+      "LP-G9",
+      "LP-279",
+      "LP-280",
+      "LP-120",
+      "LP-169",
+      "SP-AP-63",
+      "SP-AP-169",
+      "KB-37",
+      "KB-39",
+      "KB-41",
+      "KB-48",
+      "KB-60",
+      "MA-622",
+      "MA-623",
+      "FS-D6",
+      "RD-1036",
+      "RD-2102",
+      "MA-328",
+      "AS-5402"
+    ]
+  },
+  {
+    "id": "CO-22",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Send key (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "`Enter` sends, or `mod+Enter` sends. `Shift+Enter` is a new line.",
+    "files": [
+      "docs/user/keybindings.md",
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "apps/web/src/composer-logic.ts",
+      "apps/web/src/components/chat/composerCommandKey.ts",
+      "apps/web/src/components/chat/ComposerPrimaryActions.tsx",
+      "packages/client-runtime/src/state/composerDispatch.ts",
+      "packages/shared/src/keybindings.ts",
+      "apps/web/src/components/settings/KeybindingsSettings.logic.ts"
+    ],
+    "bears": [
+      "SP-CH-3",
+      "SP-CH-8",
+      "SP-CH-14",
+      "SP-CH-15",
+      "SP-CH-17",
+      "SP-CH-21",
+      "SP-KB-217",
+      "LP-281",
+      "LP-282",
+      "LP-289",
+      "KB-43",
+      "AS-4301",
+      "LP-229",
+      "LP-283",
+      "SP-CH-20",
+      "SP-CH-22",
+      "KB-33"
+    ]
+  },
+  {
+    "id": "CO-23",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Sent message: Edit from here",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Under a sent message: Edit from here and Copy prompt link. Context chips stay visible.",
+    "files": [
+      "apps/web/src/components/chat/TimelineUserMessageRow.tsx",
+      "apps/web/src/components/chat/UserMessageContextChips.tsx",
+      "apps/web/src/components/chat/ChatOverlayHosts.tsx",
+      "apps/web/src/components/chat/useTimelineRewind.ts",
+      "apps/web/src/components/chat/chatViewSend.ts",
+      "apps/web/src/components/chat/MessagesTimeline.logic.ts",
+      "packages/client-runtime/src/state/threadCheckpoints.ts",
+      "apps/server/src/orchestration-v2/CheckpointRollbackService.ts",
+      "apps/server/src/orchestration-v2/CheckpointRestoreSafety.ts"
+    ],
+    "bears": [
+      "PH-82",
+      "PH-04",
+      "LP-230",
+      "GC-52",
+      "GC-A6",
+      "LP-231",
+      "LP-233",
+      "LP-234",
+      "MA-434",
+      "GC-50",
+      "GC-51",
+      "GC-53",
+      "HM-26",
+      "AS-4302",
+      "LP-206",
+      "PO-04",
+      "AS-4501",
+      "AS-4502",
+      "AS-4507"
+    ]
+  },
+  {
+    "id": "CO-23b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Sent message: copy a prompt link",
+    "reason": "Hosted site",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "CO-24",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Voice settings",
+    "reason": "Voice",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "Settings select where the audio goes, download a local transcription model, hold a dictionary of terms, clean the transcript with a model, and set the order of microphones. Changed: Settings → Voice now has a Read aloud section also. Evidence: S `web/components/settings/ReadAloudSettingsSection.tsx`.",
+    "files": [
+      "docs/user/voice-input.md",
+      "apps/web/src/components/settings/VoiceSettingsPanel.tsx",
+      "apps/web/src/components/settings/ReadAloudSettingsSection.tsx"
+    ],
+    "bears": []
+  },
+  {
+    "id": "CO-25",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Read replies aloud (N)",
+    "reason": "Voice",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A Read aloud button is beside a completed reply. The spoken word is highlighted. A small player pauses, stops, and sets the speed. A click on a word, or \"Read from here\" on a selection, starts there. Voices: system, local model, Grok TTS, OpenRouter, ElevenLabs. **Read aloud** below a reply speaks it. A player above the composer has pause, speed, and stop, and the word that is read is highlighted. Settings → Voice selects System voices, a local model, Grok TTS, OpenRouter, or ElevenLabs.",
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/chat/ReadAloudBar.tsx",
+      "packages/contracts/src/readAloud.ts"
+    ],
+    "bears": []
+  },
+  {
+    "id": "CO-27",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Send, then start a new thread (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "`mod+alt+Enter` in an existing thread sends, then opens a new draft.",
+    "files": [
+      "docs/user/keybindings.md",
+      "packages/shared/src/keybindings.ts",
+      "apps/web/src/composer-logic.ts",
+      "apps/web/src/components/chat/composerCommandKey.ts",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "apps/web/src/components/ChatView.tsx",
+      "apps/web/src/lib/chatThreadActions.ts",
+      "apps/web/src/hooks/useHandleNewThread.ts"
+    ],
+    "bears": ["KB-44", "SP-KB-224", "SP-KB-217", "LP-282"]
+  },
+  {
+    "id": "CO-28",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Reply to one response (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A Reply button below a reply adds a response chip to the composer. The agent reads that response again by its id.",
+    "files": [
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "packages/contracts/src/composerContext.ts",
+      "apps/web/src/lib/composerContextRecords.ts",
+      "apps/web/src/lib/assistantTextSelection.ts",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "packages/shared/src/composerContextReferences.ts",
+      "apps/web/src/components/chat/UserMessageContextChips.tsx",
+      "apps/web/src/components/chat/AssistantCitationChip.tsx",
+      "apps/web/src/lib/assistantCitationNavigation.ts",
+      "apps/web/src/composerDraftStore.ts",
+      "apps/web/src/components/ChatView.tsx"
+    ],
+    "bears": ["LP-236", "LP-271", "LP-266", "LP-267", "MA-434", "TO-11"]
+  },
+  {
+    "id": "CO-29",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Machine mention (N)",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "does": "`@` and a machine name adds a machine chip, when linked environments are available.",
+    "files": ["apps/web/src/components/chat/useComposerMenuItems.ts", "docs/user/composer.md"],
+    "bears": []
+  },
+  {
+    "id": "CO-30",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Draw on an attached image (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "In the preview of a draft image, \"Draw on image\" adds freehand lines, arrows, and text labels.",
+    "files": [
+      "apps/web/src/components/chat/ImageAnnotationOverlay.tsx",
+      "apps/web/src/components/chat/ExpandedImageDialog.tsx"
+    ],
+    "bears": []
+  },
+  {
+    "id": "CO-31",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Type or paste outside a field goes to the composer (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A character typed, or text pasted, outside a text field goes to the composer.",
+    "files": [
+      "apps/web/src/components/chat/composerFocusRedirect.ts",
+      "apps/web/src/components/chat/usePasteToFocusComposer.ts",
+      "apps/web/src/components/chat/useChatShortcuts.ts",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/lib/surfaceShortcutKey.ts",
+      "apps/web/src/lib/sideChatPane.ts"
+    ],
+    "bears": ["LP-261"]
+  },
+  {
+    "id": "CO-32",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Artifact template cards (N)",
+    "reason": "Codex only",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A reply shows a template card (document, presentation, spreadsheet, and more). \"Use template\" adds its prompt to the composer.",
+    "files": ["apps/web/src/components/ChatMarkdown.tsx", "packages/shared/src/codexArtifactTemplates.ts"],
+    "bears": []
+  }
+]

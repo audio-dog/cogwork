@@ -1,0 +1,132 @@
+[
+  {
+    "area": "search-activity",
+    "round": 1,
+    "feature": "SH-01",
+    "read": "e07fc1f2",
+    "listed": 15,
+    "covered": 15,
+    "items": [
+      {
+        "words": "SH-01.8 gives the two messages and no titles. A thread whose title holds \"login\" or \"test\" shows in the group \"Threads\" and not in \"In messages\" (SH-01.11), so the start does not give the result. State that no title has these words, as SH-01.6 does.",
+        "source": "SS-34",
+        "verdict": "wrong",
+        "rows": ["SH-01.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-01.8"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "search-activity",
+    "round": 1,
+    "feature": "SH-02",
+    "read": "cc261bee",
+    "listed": 28,
+    "covered": 28,
+    "items": [
+      {
+        "words": "`files` does not list `packages/shared/src/threadSearch.ts`, which holds the match rule of find (`countThreadSearchOccurrences`, `findThreadSearchOccurrences`) for the server and for the highlights. `apps/web/src/components/chat/threadFindPosition.ts` (the match at which find starts) is not listed also.",
+        "source": "LP-226",
+        "verdict": "wrong",
+        "rows": ["SH-02"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-02"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "search-activity",
+    "round": 1,
+    "feature": "SH-03",
+    "read": "00035d84",
+    "listed": 11,
+    "covered": 10,
+    "items": [
+      {
+        "words": "PM-19: an External folder is outside the Project folder. AS-6306 says that the dialog does not search an External folder that is outside the working folder. PM-19 is not in `bears` and no line has a word in an External folder that the dialog does not find.",
+        "source": "PM-19",
+        "verdict": "not-covered",
+        "rows": ["AS-6306", "SH-03.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-03.30"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "search-activity",
+    "round": 1,
+    "feature": "SH-04",
+    "read": "0c672465",
+    "listed": 28,
+    "covered": 24,
+    "items": [
+      {
+        "words": "MA-Q5 and HE-06: on Claude Code, a command that runs shows the live output that Cogwork reads from the private output file of the CLI. SH-04.17 and SH-04.18 have only the case with no file. SH-04.15 and SH-04.16 use Codex. No line has a Claude Code command that shows output before it ends.",
+        "source": "MA-Q5",
+        "verdict": "in-part",
+        "rows": ["SH-04.17", "SH-04.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-04.25"]
+        }
+      },
+      {
+        "words": "HE-09: a call of a Cogwork Tool shows one name form, and not `mcp__<server>__<tool>` (Claude Code, Codex) or `mcp` (Cursor). No line of SH-04 has a row of a Cogwork Tool call with its name.",
+        "source": "HE-09",
+        "verdict": "not-covered",
+        "rows": ["SH-04.22", "SH-04.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-04.26", "SH-04.27"]
+        }
+      },
+      {
+        "words": "LP-210: the list \"Tool calls\" is at most `min(18rem, 50dvh)`. SH-04.5 has only the 18rem case, in a window of 900 px. The case of half the window height (TL-8.13) is in no line of SH-04.",
+        "source": "LP-210",
+        "verdict": "in-part",
+        "rows": ["SH-04.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-04.28"]
+        }
+      },
+      {
+        "words": "MA-429: a tool with a new name also gets a card, not only a tool of an MCP server. SH-04.22 and SH-04.23 have only the MCP case. TL-8.19 has the new name, and no line of SH-04 has it.",
+        "source": "MA-429",
+        "verdict": "in-part",
+        "rows": ["SH-04.22", "SH-04.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-04.29", "SH-04.30"]
+        }
+      },
+      {
+        "words": "SH-04.7 ends in \"with a shimmer\", which is a motion. A Scenario cannot check it. State the state that a Scenario can check: the label \"Running pnpm\" of a call that did not end.",
+        "source": "LP-210",
+        "verdict": "wrong",
+        "rows": ["SH-04.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-04.7"]
+        }
+      },
+      {
+        "words": "SH-04.14 says \"the mark of a failed call\" and does not quote it. In t3code the mark has the accessible name \"Tool call failed\" (`TimelineWorkEntryRow.tsx`), and the label of the row ends with \", tool call failed\".",
+        "source": "MA-411",
+        "verdict": "wrong",
+        "rows": ["SH-04.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SH-04.14"]
+        }
+      }
+    ]
+  }
+]

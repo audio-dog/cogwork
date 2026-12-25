@@ -1,0 +1,27 @@
+[
+  {
+    "ticket": 1513,
+    "read": "e6175575",
+    "statements": 22,
+    "items": [
+      {
+        "words": "`cogwork.sock` | daemon socket (in the Data folder)",
+        "rows": [],
+        "none": "built: `packages/contracts/src/data-folder.ts`: `socket: path.join(root, \"cogwork.sock\")`, with a test in `data-folder.test.ts`. RD-309 and RD-410 keep the file and list what changes in it: the socket is not in that list. SS-57 and RD-221 keep the socket."
+      },
+      {
+        "words": "On macOS, keep the temp path short: `$TMPDIR` is about 49 bytes, and the socket path limit is 103 by",
+        "rows": [],
+        "none": "built: `packages/scenarios/src/instance.mjs` makes the folder with `mkdtemp(\"/tmp/cogwork-scenario-\")` and names the two numbers in a comment. SN-02 has the path `/tmp/cogwork-scenario-XXXXXX/`, DA-06 has the limit of 103 bytes, and `data-folder.ts` stops the start with an error that names the limit"
+      },
+      {
+        "words": "The `cogwork://` URL scheme: each instance calls `setAsDefaultProtocolClient`, so the last one to st",
+        "rows": ["MA-801"]
+      },
+      {
+        "words": "DA-08 against SP-06: a Harness does not get COGWORK_HOME",
+        "rows": ["MA-Q14"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "id": "MA-249",
+    "ticket": 1712,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The budget of a portable handoff against the setting is 4 bytes for each token of the setting, so the largest setting, 64,000 tokens, gives 256,000 bytes. Do not take the constant `HANDOFF_BYTE_CAP = 64_000` of t3code (`packages/provider-core/src/server/handoffBudget.ts`): it limits the text to 64,000 bytes, so a setting above 16,000 tokens has no effect. Read in source; the function of the prototype uses 256,000 bytes (ran).",
+    "reason": "PH-30 gives the setting a range of 1,024 to 64,000 tokens, and the maintainer kept the range on 2026-12-18.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477624",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7848206385",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-decisions-that-must-change.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-250",
+    "ticket": 1712,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Claude Code reports the size of the context window as `contextWindow` in the `modelUsage` of each `result` message. The value was 1,000,000 for `claude-sonnet-5-5`, `claude-opus-5-5` and `claude-haiku-5-5`. Ran through an API gateway. The adapter reads this field for PH-34. Not verified: the field `raw_max_tokens` that PH-34 names, and the value with the sign-in and no gateway.",
+    "reason": "PH-34: a value that the Harness reports at run time has priority over the Harness catalog.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7847422929",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-decisions-that-must-change.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-929",
+    "ticket": 1712,
+    "kind": "inference",
+    "system": "shared",
+    "words": "For a rewind, the event of the portable handoff (PH-50) also holds the result of the file restore: restored, not restored, or no checkpoint, and each Repository that the rewind skipped (GC-54). Its cause is \"rewind\".",
+    "reason": "The header of the portable handoff takes its sentence about the files from this result (PH-41). The agent of the prototype concluded it; it did not run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821314143",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-and-rewind-for-other-tickets.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-Q4",
+    "ticket": 1712,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "No. The first build uses the text on each Harness, and the capability \"history as messages\" stays off. The text ran on the three Harnesses, and one path has no state between the call and the turn.",
+    "reason": "The question for the maintainer: On Codex, a portable handoff can go as text before the message, or as real messages with the call `thread/inject_items`. The test of `thread/inject_items` passed on 2026-12-17, and the decision on \"history as messages\" (PH-43) left the choice to the chat spec. Does the first build use `thread/inject_items` on Codex? What the answer changes: No: PH-43 gets the sentence \"The first build does not use it\", and no code for the items is built. Yes: the Codex adapter makes the items itself, a call with an unknown result needs a new native conversation, PH-44 gets a second state, and the Harness test set runs its case for history as messages.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712"],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  }
+]

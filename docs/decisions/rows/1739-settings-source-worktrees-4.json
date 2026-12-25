@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description for \"Conventional Commits\"\n\"Conventional Commit prefixes, with short pull request titles and descriptions.\"\nReplaces the description at once when the value changes.",
+    "words": "Description for \"Conventional Commits\"\n\"Conventional Commit prefixes, with short pull request titles and descriptions.\"\nReplaces the description at once when the value changes.\nSetting: the same key",
     "reason": "the same\nW\nServes: SC-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description for \"Custom instructions\"\n\"Your instructions shape commit messages and pull request titles and descriptions.\"\nReplaces the description at once when the value changes.",
+    "words": "Description for \"Custom instructions\"\n\"Your instructions shape commit messages and pull request titles and descriptions.\"\nReplaces the description at once when the value changes.\nSetting: the same key",
     "reason": "the same\nW\nServes: SC-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text area for the custom instructions\nAria label: \"Custom commit and pull request instructions\". Placeholder: \"Keep commit subjects under 60 characters. Keep pull request descriptions short and plain.\"\nShows only when the select has \"Custom instructions\". 4 lines high, maximum width 42rem, 12 px above it and 14 px below it. The text saves when the cursor leaves the field, without the spaces at the ends. A text that did not change saves nothing. The text stays saved when the select goes to a different value, and it shows again when the select comes back to \"Custom instructions\". For a Project it shows and saves the text of that Project.",
+    "words": "Text area for the custom instructions\nAria label: \"Custom commit and pull request instructions\". Placeholder: \"Keep commit subjects under 60 characters. Keep pull request descriptions short and plain.\"\nShows only when the select has \"Custom instructions\". 4 lines high, maximum width 42rem, 12 px above it and 14 px below it. The text saves when the cursor leaves the field, without the spaces at the ends. A text that did not change saves nothing. The text stays saved when the select goes to a different value, and it shows again when the select comes back to \"Custom instructions\". For a Project it shows and saves the text of that Project.\nSetting: `sourceControl.writingInstructions`, default `\"\"`, machine+Project. The Project file cannot hold it (PF-05). It is a second setting with no row of its own.",
     "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control.tsx` `WritingInstructions`)\nW\nServes: MO-11a, SC-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Read-only state of the writing row\nTooltip on the select: \"${path} does not parse. Repair the file to change this setting.\"\nWhen the Settings file of the selected level does not parse, the select and the text area show at 50 % opacity and do not react. This section has no machine-only row, so a Project selection alone makes no row read-only. Shared rows: SP-FR-116 to SP-FR-118, SP-FR-172.",
+    "words": "Read-only state of the writing row\nTooltip on the select: \"${path} does not parse. Repair the file to change this setting.\"\nWhen the Settings file of the selected level does not parse, the select and the text area show at 50 % opacity and do not react. This section has no machine-only row, so a Project selection alone makes no row read-only. Shared rows: SP-FR-116 to SP-FR-118, SP-FR-172.\nSetting: the two keys",
     "reason": "Cogwork (`settings-prototype-row.tsx`)\nW\nServes: SET-24",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fold \"Advanced\", the last line of the card\n\"Advanced\"\nA line of 40 px with a right arrow and the word, 12 px, medium, muted; the text is the normal colour on hover. A click, or Enter or Space with the focus on it, opens or closes the fold. The arrow turns 90° when open (no motion when the system asks for less motion). Closed by default and after each visit to the page. A search result for a row in the fold opens it first. The fold holds SP-SC-71 and SP-SC-72, with a line between them. The shared part: SP-FR-120 to SP-FR-123.",
+    "words": "Fold \"Advanced\", the last line of the card\n\"Advanced\"\nA line of 40 px with a right arrow and the word, 12 px, medium, muted; the text is the normal colour on hover. A click, or Enter or Space with the focus on it, opens or closes the fold. The arrow turns 90° when open (no motion when the system asks for less motion). Closed by default and after each visit to the page. A search result for a row in the fold opens it first. The fold holds SP-SC-71 and SP-SC-72, with a line between them. The shared part: SP-FR-120 to SP-FR-123.\nSetting: not a setting: view state, not kept",
     "reason": "`settings/AdvancedSettings.tsx` (`settings-prototype-layout.tsx` `AdvancedSettings`)\nW\nServes: SC-02, MO-11a, SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row in the fold, with a switch\nTitle: \"Follow pull request templates\". Description: \"Use the repository's pull request template when it has one.\" Aria label of the switch: the title.\nDefault: on. Reset button and Project behaviour as each setting row. Hidden search words: \"repository pr pull request merge request change request description structure\".",
+    "words": "Row in the fold, with a switch\nTitle: \"Follow pull request templates\". Description: \"Use the repository's pull request template when it has one.\" Aria label of the switch: the title.\nDefault: on. Reset button and Project behaviour as each setting row. Hidden search words: \"repository pr pull request merge request change request description structure\".\nSetting: `sourceControl.followPullRequestTemplates`, default `true`, machine+Project. The Project file cannot hold it (PF-05)",
     "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control-data.ts`)\nW for the value. S for the effect.\nServes: SC-02, SET-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row in the fold\nTitle: \"Source control writer model\". Description: \"Model for commit messages, pull request text, and branch names. When disabled, use the text generation model.\"\nThe control is at the right: the model picker button SP-SC-74 (only when on), then the switch SP-SC-73, with a gap of 8 px. They wrap to two lines in a narrow row. Hidden search words: \"override generated commit change request pr titles descriptions branch\".",
+    "words": "Row in the fold\nTitle: \"Source control writer model\". Description: \"Model for commit messages, pull request text, and branch names. When disabled, use the text generation model.\"\nThe control is at the right: the model picker button SP-SC-74 and the effort button (SP-MP-71), only when on, then the switch SP-SC-73, with a gap of 8 px. They wrap to two lines in a narrow row. Hidden search words: \"override generated commit change request pr titles descriptions branch\".\nSetting: `sourceControl.writerModel`, default `\"off\"`, machine+Project. The Project file cannot hold it (PF-04, PF-05). Values: `\"off\"` or the id of a model.",
     "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control.tsx` `WriterModelControl`)\nW for the value (fixture models). S for the effect.\nServes: MO-11a, GC-14, GC-61, SET-01, SP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch in the row \"Source control writer model\"\nAria label: \"Use a separate source control writer model\"\nOff when the value is `\"off\"`. A turn on writes the model `claude:haiku` (\"Haiku 5\") and shows the picker button. A turn off writes `\"off\"` and hides the picker button. The prototype does not remember the model that was picked before a turn off.",
+    "words": "Switch in the row \"Source control writer model\"\nAria label: \"Use a separate source control writer model\"\nOff when the value is `\"off\"`. A turn on writes the model `claude:haiku` (\"Haiku 5\") and shows the picker button. A turn off writes `\"off\"` and hides the picker button. The prototype does not remember the model that was picked before a turn off.\nSetting: the same key",
     "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control.tsx`)\nW\nServes: MO-11a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Model picker button in the row\nAria label: \"Source control writer model: ${model}\". The button shows the mark of the Harness, the short model name such as \"Haiku 5\", and a down arrow.\nShows only when the switch is on. It is the model picker (SP-MP-1 to SP-MP-22): a click opens the picker of the chat composer in a popover below the button, aligned to its right edge. A pick writes the model and closes the popover. This row has no effort control (SP-MP-24). The Setting definition has a select with the option \"Off\" and one option for each model; the page never shows that select, and the word \"Off\" shows nowhere. Fixture models: \"Opus 5\", \"Sonnet 5.5\", \"Haiku 5\" (Claude), \"GPT-5.6\", \"GPT-5.6 mini\" (Codex), \"Composer 2.5\" (Cursor).",
+    "words": "Model picker button in the row\nAria label: \"Source control writer model: ${model}\". The button shows the mark of the Harness, the short model name such as \"Haiku 5\", and a down arrow.\nShows only when the switch is on. It is the model picker (SP-MP-1 to SP-MP-22): a click opens the picker of the chat composer in a popover below the button, aligned to its right edge. A pick writes the model and closes the popover. The effort button of the other model settings shows beside it (SP-MP-71). It hides for a model whose Harness has no effort levels (SP-MP-24). The Setting definition has a select with the option \"Off\" and one option for each model; the page never shows that select, and the word \"Off\" shows nowhere. Fixture models: \"Opus 5\", \"Sonnet 5.5\", \"Haiku 5\" (Claude), \"GPT-5.6\", \"GPT-5.6 mini\" (Codex), \"Composer 2.5\" (Cursor).\nSetting: the same key",
     "reason": "`settings/SourceControlWritingSettings.tsx` (`model-picker.tsx` `SettingsModelPicker`)\nW (fixture models)\nServes: MO-11a, SP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search entry for the custom instructions\nTitle: \"Custom commit and pull request instructions\"\nThe setting of the instructions has no row, so its search result goes to the row \"Commit and pull request writing\" (SP-SC-62). The text area shows there only when the value is \"Custom instructions\".",
+    "words": "Search entry for the custom instructions\nTitle: \"Custom commit and pull request instructions\"\nThe setting of the instructions has no row, so its search result goes to the row \"Commit and pull request writing\" (SP-SC-62). The text area shows there only when the value is \"Custom instructions\".\nSetting: `sourceControl.writingInstructions`",
     "reason": "Cogwork (`source-control-data.ts` `searchTargetId`)\nW\nServes: SET-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"

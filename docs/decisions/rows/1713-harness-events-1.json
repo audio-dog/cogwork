@@ -130,8 +130,8 @@
     "ticket": 1713,
     "kind": "finding",
     "system": "shared",
-    "words": "**The usage limit (US-08) differs much.** Claude: `rate_limit_event` with the window and the reset time, for a subscription only; the turn can wait and not stop. Codex: the error kind `usageLimitExceeded`, and `account/rateLimits/updated` with two windows. Cursor: an error class with no reset time; the windows come from an endpoint that is not documented.",
-    "reason": "[S]; no run reached a limit",
+    "words": "**The usage limit (US-08) differs much. No Harness holds a turn at a usage limit:** the turn fails immediately, and Cogwork continues it itself (HA-28). Claude Code: `rate_limit_event` with the reset time in seconds (a gateway account gets no such event), then a `result` with `is_error: true`, status 429 and `api_error: \"usage_limit_reached\"`, 0.4 s to 1.2 s after the start and with cost 0 (ran on 2026-12-17, Claude Code 2.1.351). The CLI holds a request only when `CLAUDE_CODE_RETRY_WATCHDOG` is set, and Cogwork does not set it. Codex: the error kind `usageLimitExceeded` with `willRetry: false`, then `turn/completed` with `failed`, and `account/rateLimits/updated` with two windows (read in source). Cursor: a run that resolves with `status: \"error\"` and the code `FREE_USER_USAGE_LIMIT` or `PRO_USER_USAGE_LIMIT`, with no reset time (read in source); the windows come from an endpoint that is not documented.",
+    "reason": "HE-11 (2026-12-16) was read in source, and no run reached a limit then. Change (2026-12-17): the prototype of #1748 ran a real limit stop on Claude Code [R]. The source of \"the turn can wait\" was the user document of t3code, which is not correct for an SDK session. Codex and Cursor: [S].",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {
       "none": "a finding, cited as input only"
@@ -142,7 +142,7 @@
     "ticket": 1713,
     "kind": "finding",
     "system": "shared",
-    "words": "**Reasoning text (SH-06) is not sure on any Harness.** Claude: the one real run with a reasoning block had no text; t3code sets `thinking.display: \"summarized\"`. Codex: no reasoning notification in 88 logs. Cursor: the probe drops `thinking-delta`.",
+    "words": "**Reasoning text (SH-06) comes on Codex and on Cursor. On Claude Code it needs an option, and it is not proven.** Codex: `item/reasoning/summaryTextDelta` came in later runs, for example 175 times in one log (Codex CLI 0.178.0, `gpt-6-luna`, effort `low`). The 88 earlier logs had none, and which setting makes Codex send it is not verified; the field `summary` of `turn/start` is a possible one. Cursor: `thinking-delta` came in later runs, so the adapter reads it. Claude Code: the one real run with a reasoning block that was examined had no text with the default options; t3code sets `thinking: { type: \"adaptive\", display: \"summarized\" }`. That option did not run.",
     "reason": "[R] the two absences; [S] the rest",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1713#issuecomment-7784732815"],
     "proof": {

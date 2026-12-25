@@ -1,0 +1,94 @@
+[
+  {
+    "ticket": 1528,
+    "read": "02a24557",
+    "statements": 144,
+    "items": [
+      {
+        "words": "Triage: the issue has the label `needs-triage`; a new comment from a person on an issue with `needs-",
+        "rows": ["MA-501"]
+      },
+      {
+        "words": "Implement: the issue has the label `ready-for-agent`; filters: not blocked, no open pull request. A",
+        "rows": ["MA-502"]
+      },
+      {
+        "words": "Follow-up: checks failed, conflicts with the base; a new review comment from a person, a new finding",
+        "rows": ["MA-503"]
+      },
+      {
+        "words": "Stacked implement: as Implement, with the filter 'the blockers have open pull requests'. Done: the p",
+        "rows": ["MA-504"]
+      },
+      {
+        "words": "Stacked follow-up: as Follow-up, and 'behind a merged pull request'.",
+        "rows": ["MA-505"]
+      },
+      {
+        "words": "Verify a pull request: A new pull request, a new commit. A worktree. A result with a value. It has i",
+        "rows": ["MA-506"]
+      },
+      {
+        "words": "Granola to Issue: A note is generated. Works in a Scratch folder. A result with a value. One agent m",
+        "rows": ["MA-507"]
+      },
+      {
+        "words": "Passed to Write the Workflows spec: ... the example documents as the start of the Scenarios.",
+        "rows": ["MA-508"]
+      },
+      {
+        "words": "Passed to Grill: the test set that each Harness must pass: the agent mark on each Harness (WM-38), a",
+        "rows": ["MA-509"]
+      },
+      {
+        "words": "The agent mark (WM-38) is an instruction. No Harness ran with it. The count to watch: the comments o",
+        "rows": ["MA-510"]
+      },
+      {
+        "words": "The names of the fields are working names.",
+        "rows": [],
+        "none": "process: The line says what the spec can change. WM-20 has the names with the change of 2026-12-16, and WE-10, WE-62, WE-85 and WE-Q7 use them. A builder takes the names of the rows."
+      },
+      {
+        "words": "A decoder for the union of the two forms names the wrong key. The build must select the form first,",
+        "rows": ["MA-511"]
+      },
+      {
+        "words": "`fromJsonSchemaDocument` ran with `type`, `required`, `properties`, `enum` and `items`. Its source s",
+        "rows": ["MA-512"]
+      },
+      {
+        "words": "Refused by the model: a key that is not in the schema (`a-transition.md`), an empty body (`no-instru",
+        "rows": ["MA-513"]
+      },
+      {
+        "words": "Only `GET /repos/{owner}/{repo}/collaborators/{username}/permission` tells write access precisely. `",
+        "rows": ["MA-514"]
+      },
+      {
+        "words": "The instructions of a Workflow must not push the agent to report success.",
+        "rows": ["MA-515"]
+      },
+      {
+        "words": "Do not design these in: ... a stored history of each reason that an item waited.",
+        "rows": ["MA-516"]
+      },
+      {
+        "words": "A Work item has a list of pull requests (GC-74). Decide what 'the Work item has an open pull request",
+        "rows": ["MA-Q2"]
+      },
+      {
+        "words": "a chat thread that points at the worktree folder of the Work item keeps its conversation, the previe",
+        "rows": ["MA-517"]
+      },
+      {
+        "words": "[check.mjs] const issueTriggers = (system, startedBy) => [ entry(`${system}.issue-has-label`, ...",
+        "rows": ["MA-537"]
+      },
+      {
+        "words": "WM-46 against WR-35: one group for the Parks with the same cause, or one flat list",
+        "rows": ["MA-Q1"]
+      }
+    ]
+  }
+]

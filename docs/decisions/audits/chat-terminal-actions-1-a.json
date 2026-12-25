@@ -1,0 +1,140 @@
+[
+  {
+    "area": "terminal-actions",
+    "round": 1,
+    "feature": "TE-08",
+    "read": "30c98219",
+    "listed": 9,
+    "covered": 9,
+    "items": []
+  },
+  {
+    "area": "terminal-actions",
+    "round": 1,
+    "feature": "TE-09",
+    "read": "14956d1b",
+    "listed": 13,
+    "covered": 13,
+    "items": []
+  },
+  {
+    "area": "terminal-actions",
+    "round": 1,
+    "feature": "TE-10",
+    "read": "31e93c5e",
+    "listed": 10,
+    "covered": 8,
+    "items": [
+      {
+        "words": "AS-5401 is not in the bears of TE-10. It decides that an added tab of the right panel has the name of its terminal. TE-10.10 states this for a running program and cites no row. Add AS-5401 to the bears and to the cites of TE-10.10.",
+        "source": "AS-5401",
+        "verdict": "not-covered",
+        "rows": ["AS-5401", "TE-10.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-10.10"]
+        }
+      },
+      {
+        "words": "AS-5401: the fixed tab \"Terminal\" of the right panel keeps the name \"Terminal\", and an added tab takes the name of its terminal. No line says that the fixed tab keeps the name \"Terminal\" while a program runs in it. A builder who labels each terminal tab with the running command (TE-10.10) renames the fixed tab also.",
+        "source": "AS-5401",
+        "verdict": "not-covered",
+        "rows": ["AS-5401", "TE-10.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-10.11"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "terminal-actions",
+    "round": 1,
+    "feature": "TE-11",
+    "read": "e96c9e26",
+    "listed": 11,
+    "covered": 9,
+    "items": [
+      {
+        "words": "SP-TH-88 says \"A closed pull request always settles\", and SP-TH-59 says \"Closed pull requests still settle automatically\". TE-11 says that a running program holds back automatic settlement. TE-11 has lines for inactivity (TE-11.6) and merge (TE-11.8) and none for a closed pull request. A builder can read \"always\" as: settle also with a program that runs. A line: a program runs in a terminal of the thread, the pull request closes without a merge, and the card stays in the open list.",
+        "source": "SP-TH-88",
+        "verdict": "in-part",
+        "rows": ["TE-11.8", "SP-TH-59", "SP-TH-88"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-11.13"]
+        }
+      },
+      {
+        "words": "AS-5502: the thread of a Run that ended as done goes to Settled when the program ends. TE-11.11 states only that the thread stays in the open list while the program runs. TE-11.7 is for inactivity, not for a read Run. No line ends the program of a read Run thread and finds it in the shelf \"Settled\".",
+        "source": "AS-5502",
+        "verdict": "in-part",
+        "rows": ["TE-11.11", "AS-5502"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-11.12"]
+        }
+      },
+      {
+        "words": "PO-02 and PO-03 are in the bears of TE-11 and do not bear on it. They are about the Harness process of a thread and its background work, not about the terminals of the person. No line of TE-11 cites them. A builder of TE-11 can read PO-03 (\"Settle ... stop the Harness process ... with its background work\") as a rule that Settle stops a running program in a terminal, which TE-11.3 denies. Remove them from the bears of TE-11.",
+        "source": "PO-03",
+        "verdict": "wrong",
+        "rows": ["PO-02", "PO-03", "TE-11.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      }
+    ]
+  },
+  {
+    "area": "terminal-actions",
+    "round": 1,
+    "feature": "TE-12",
+    "read": "13b6600c",
+    "listed": 17,
+    "covered": 14,
+    "items": [
+      {
+        "words": "KB-1 gives \"Command Palette: Toggle\" the condition `!terminalFocus`. TE-12.14 presses Cmd+K in a terminal and states only that the terminal clears. It does not state that the command palette does not open. A build that clears the terminal and also opens the palette passes a check of the terminal text.",
+        "source": "KB-1",
+        "verdict": "in-part",
+        "rows": ["TE-12.14", "KB-1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-12.14"]
+        }
+      },
+      {
+        "words": "AS-5409 is not in the bears of TE-12. It holds the module test for `Control+Alt+]` and `Control+Alt+[` on Windows and Linux, and no command from them on macOS. TE-12.21 and TE-12.22 state these keys for Windows and Linux, which a Scenario cannot run.",
+        "source": "AS-5409",
+        "verdict": "not-covered",
+        "rows": ["AS-5409", "TE-12.21", "TE-12.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-5409"]
+        }
+      },
+      {
+        "words": "AS-3405 is not in the bears of TE-12. It gives the defaults of \"Thread: Next\" and \"Thread: Previous\" the condition `!terminalFocus || !isMac`, so that on macOS `Meta+}` and `Meta+{` in a terminal go to the terminal (TE-12.21, TE-12.22). AS-314, which TE-12 lists, says that `Mod+}` and `Mod+{` have no condition. The two assumptions contradict.",
+        "source": "AS-3405",
+        "verdict": "not-covered",
+        "rows": ["AS-3405", "AS-314", "TE-12.21", "TE-12.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3405", "TE-12.21", "TE-12.22"]
+        }
+      },
+      {
+        "words": "TE-12.3 does not quote the label of the chip: it says \"a context chip whose label starts with \\\"Terminal 1\\\"\". The label has the form \"Terminal 1 line 3\" or \"Terminal 1 lines 2-4\" (TE-04.1, TE-04.2). Name the selected line in the start of the step and quote the full label.",
+        "source": "TE-12",
+        "verdict": "wrong",
+        "rows": ["TE-12.3", "TE-04.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-12.3"]
+        }
+      }
+    ]
+  }
+]

@@ -311,7 +311,7 @@
     "ticket": 1755,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "The groups of Runs are \"Needs you\", \"Working\", \"Queued\" and \"Finished\". It has the queued Runs. It has no shelves, and the View menu does not change it (WR-Q5). The View menu does not change Runs or Needs you. While one of them is on, the View button is disabled. A Run that ended is in \"Needs you\" only while it is a Park (WM-46): it ended as not done, failed or cancelled, the item still matches, no new input arrived, and the person did not dismiss it. A Run that ended and is not a Park is in \"Finished\".",
+    "words": "The groups of Runs are \"Needs you\", \"Working\", \"Queued\" and \"Finished\", in this order. It has the queued Runs. It has no shelves, and the View menu does not change it (WR-Q5). The View menu does not change Runs or Needs you. While one of them is on, the View button is disabled. A Run that ended is in \"Needs you\" only while it is a Park (WM-46): it ended as not done, failed or cancelled, the item still matches, no new input arrived, and the person did not dismiss it. A Run that ended and is not a Park is in \"Finished\".",
     "reason": "`runs-list.tsx`, `runs-data.ts` | W | Serves: LP-158, WR-A1 Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither. Change (2026-12-18): The Workflow filter does that job. A control with no effect is an error. **The ask bounds the design.**",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "MA-1002",
+    "ticket": 1526,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A person cannot take back a steer while the adapter delivers it. On Claude Code, the steer waits in the queue of the CLI until the next tool result, and `session.cancelInput` of `@tanstack/ai-harness` answers `rejected: not_waiting`. Ran. Codex has no request that takes back one steer. The CLI of Claude Code can remove a steer (`cancelAsyncMessage`), but the live turn contract has no call for it. So the app shows a pending steer with no control that removes it. Only a Stop cancels it (HI-02). The build does not change the contract for this. A queued message is different: TC-05 has its actions.",
+    "reason": "HI-01, part 1: a control that no Harness can do does not show. #1696 says about the change to the contract: 'Make it only when a build ticket needs it.' t3code has no such control (a search of its source).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7567067524",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7568644348",
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7567066775"
+    ],
+    "proof": {
+      "none": "a limit: the app has no control for it"
+    }
+  },
+  {
+    "id": "MA-1004",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The three values of the activity of a thread, in the order in which the function tests them. (1) *Waiting for a person*: a request that blocks the agent is open, also when no turn runs (PO-05), or the agent marked an item of background work as \"this needs the person\". This is true also while a turn runs. (2) *Working*: a turn runs, or background work holds the thread (HI-61), or a report waits for its wake turn. (3) *Idle*: each other case.",
+    "reason": "The maintainer decided the three values in the grill of #1526, and ADR 0053 records them. The order ran in the prototype of #1718.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0053-the-end-of-a-turn-is-not-the-end-of-the-work.md",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7812879369",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-activity.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1006",
+    "ticket": 1526,
+    "kind": "inference",
+    "system": "shared",
+    "words": "Which action causes an approval request in each Permission mode. The build confirms each cell on the installed versions.\n\n| Permission mode | Claude Code | Codex | Cursor |\n|---|---|---|---|\n| Supervised | A command and an edit | Each command that no exec policy rule of Codex permits (`echo` also) | Each shell command, file write, file delete, and read outside the work folder |\n| Auto-accept edits | A command | An action that needs more than the sandbox permits | An action that the sandbox of the SDK would refuse |\n| Auto | An action that the classifier of Claude Code does not permit | None for the person: the reviewer agent of Codex answers | An action that Auto-review and the sandbox would refuse |\n\nOn Codex with `workspaceWrite`, the network is off and `.git` is read-only. So an install, a `gh` call and a commit each fail first, and then the agent asks. An agent question comes in each Permission mode. A custom tool of Cursor never asks (EN-19).",
+    "reason": "From the mapping of ADR 0052. #1526 has the columns of Claude Code and Codex. CU-04 replaces the Cursor column of #1526 ('None. The sandbox blocks.'). The new cells are read in the types of `@cursor/sdk` 1.6.0 (`options.d.ts`, `onToolApproval`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599513831",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1007",
+    "ticket": 1526,
+    "kind": "finding",
+    "system": "shared",
+    "words": "In Full access, an approval request can still come to the person on Claude Code. The cause is an ask rule in the Claude settings of the person, or a safety check of Claude Code. So the adapter gives `canUseTool` in Full access also, and the app shows the request as in each other mode, with \"Why am I being asked this?\" (AQ-11). On Codex and Cursor, no request comes to the person in Full access. When Codex sends a request for a command or for a Cogwork Tool in Full access, the adapter accepts it with no person. Read in source and in docs. No run showed an ask rule or a safety check in Full access.",
+    "reason": "The mapping of ADR 0052 and the t3code adapters (`requiresClaudeApproval` in `ClaudeAdapterV2.ts`, `item/commandExecution/requestApproval` in `CodexAdapterV2.ts`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599513831",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1008",
+    "ticket": 1526,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: a steer with a file or an image on Claude Code and on Codex. No run sent one. t3code sends the attachments with the steer on the two Harnesses (read in source: `makeClaudeUserMessageWithAttachments` in `ClaudeAdapterV2.ts`, and the `input` of `turn/steer` in `CodexAdapterV2.ts`). On Claude Code, a steer is a user message of the Claude Agent SDK, so its content can have an image part. On Codex, the `input` of `turn/steer` is a list of the same parts as the `input` of `turn/start`. The build ticket for the steer runs the case on each of the two, before the adapter declares that capability. A Harness whose case does not pass gets the behaviour of Cursor (HI-A5): the turn stops and starts again with the message.",
+    "reason": "TS-05: an adapter declares a capability only when its case passed on the real Harness. The last sentence is an inference from HI-01, part 3: a send never fails.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "harness-case"
+  }
+]

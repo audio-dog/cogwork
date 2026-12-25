@@ -1,0 +1,58 @@
+[
+  {
+    "id": "KB-86",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workspace.focusNext`: an App command. Label: \"Focus Next Workspace Area\". Group on the Keybindings page: \"Other\". Default key: `F6`, in the form of the library. Condition (`when`): none, the rule always applies. The command has two default rules. The other one is `Mod+F6` with no condition (KB-87). Feature: ST-05.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. Rows that show the command: SP-Q507, SP-Q509.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-the-app-commands.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-87",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workspace.focusNext`: an App command. Label: \"Focus Next Workspace Area\". Group on the Keybindings page: \"Other\". Default key: `Mod+F6`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): none, the rule always applies. The command has two default rules. The other one is `F6` with no condition (KB-86). Feature: ST-05.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. Rows that show the command: SP-Q507, SP-Q509.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-the-app-commands.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-88",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workspace.focusPrevious`: an App command. Label: \"Focus Previous Workspace Area\". Group on the Keybindings page: \"Other\". Default key: `Shift+F6`, in the form of the library. Condition (`when`): none, the rule always applies. The command has two default rules. The other one is `Mod+Shift+F6` with no condition (KB-89). Feature: ST-05.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. Rows that show the command: SP-Q507, SP-Q509.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-the-app-commands.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-89",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workspace.focusPrevious`: an App command. Label: \"Focus Previous Workspace Area\". Group on the Keybindings page: \"Other\". Default key: `Mod+Shift+F6`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): none, the rule always applies. The command has two default rules. The other one is `Shift+F6` with no condition (KB-88). Feature: ST-05.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. Rows that show the command: SP-Q507, SP-Q509.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-the-app-commands.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

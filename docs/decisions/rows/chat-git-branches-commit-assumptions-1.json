@@ -1,0 +1,47 @@
+[
+  {
+    "id": "AS-4701",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-06 and PF-14 say that a prompt shows the worktree commands that are off when a person starts a worktree thread, and SP-PR-173 says that the prompt opens for a command that the start needs. The start needs only the create command, and no row says what occurs when only the remove command is off. The prompt opens when one of the two commands is off, and it shows only the commands that are off. When the person clicks \"Cancel\", no thread starts. The other choice: the prompt opens only when the create command is off.",
+    "reason": "SP-PR-178 lists the commands of the Project that have no permission, and PF-14 copies t3code. t3code asks when the create command or the remove command has no approval (`apps/web/src/worktreeLayoutApproval.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4702",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PF-18 says that a command gets the environment variables of t3code with the prefix `COGWORK_`. The fixture of SP-PR-172 uses `COGWORK_WORKTREE_PATH`, `COGWORK_BRANCH` and `COGWORK_BASE_REF` in the custom worktree commands, and t3code gives no variable with such a name to these commands. A custom worktree command gets the names of t3code with the prefix: `COGWORK_PROJECT_ROOT`, `COGWORK_WORKTREE_ROOT`, `COGWORK_WORKTREE_PROJECT_PATH`, `COGWORK_WORKTREE_BRANCH`, `COGWORK_WORKTREE_BASE` and `COGWORK_WORKTREE_REPOSITORIES`. It does not get `COGWORK_WORKTREE_PATH`. An action gets `COGWORK_PROJECT_ROOT`, and in a worktree folder also `COGWORK_WORKTREE_PATH`, as in t3code. The commands of the fixture are only an example. The other choice: the three names of the fixture, with new names for the other values.",
+    "reason": "PF-18 is the rule, and SP-PR-172 is a fixture that names PF-18 as its source. `docs/user/multi-repo-projects.md` of t3code has the six variables of a custom worktree command, and `packages/shared/src/projectScripts.ts` has the two variables of an action.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4703",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-21 says that Cogwork sends a message to the new process after `thread-move`, and that the agent does not continue by itself. No row gives the text. The input of `thread-move` has an optional continuation, which is the text of the work to do next. Its other inputs are those of t3code (CD-07). Cogwork sends the continuation as the message. With no continuation, the message is \"This thread now works in a new worktree folder, on the branch {branch}. Continue the task there.\" The timeline shows the message as a message that the agent sent. The other choice: with no continuation, Cogwork sends no message, and the thread waits for the person.",
+    "reason": "GC-21 sends the message in each case. t3code has the optional input `continuationPrompt` and records the message as made by the agent (`packages/contracts/src/worktreeMcp.ts`, `apps/server/src/orchestration-v2/Orchestrator.ts`). In t3code the thread waits when the input is not there, and GC-21 differs on purpose.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4704",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A Scenario cannot make the store of the permissions fail, and it cannot stop between a click and its result. SP-PR-220, SP-PR-218 and SP-PR-222 have such cases. A module test shows each of them. The button of a command row is disabled while the list loads and while a save runs. An approval that fails shows the toast \"Could not approve the command\", and a revoke that fails shows \"Could not revoke the approval\". The call that gives a permission sends the text that is on the screen: when the Project file changed since, the new text has no permission. A press that began on one request of the prompt does not answer the next request. The other choice: no proof for these cases.",
+    "reason": "The three rows give the behaviour and the words. \"What a Scenario can do\" excludes a fault inside Cogwork and a state that lasts for an instant.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-PR-220", "SP-PR-218"]
+  }
+]

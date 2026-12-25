@@ -1,0 +1,72 @@
+[
+  {
+    "id": "AS-2357",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "AS-2314 gives a list of models with their effort levels. The lines of MO-04 need the other options of a model, and the lines of MS-05 and MS-06 need the Skills that a Harness reports. The spec assumes more input for two lists of `cogwork.harnessState`. A model has `efforts`, which can be empty, `speeds`, and `options`: fast mode, Ultracode, thinking, Cyber Access and the context window. A speed and a choice of an option have a label, a description and if it is the default. `skills` is a list with the name, the aliases, the description and the path of each Skill. The fake gives them in its answer to `initialize` on Claude Code and to `skills/list` on Codex. The two lists can change while the app runs. For Cursor, the Skills are files (DL-08, AS-2329). `commands` is a third list: the name and the description of each slash command that Claude Code reports in its answer to `initialize`. The other choice: a Recording for each list.",
+    "reason": "HA-03 gives the options of a model, and SP-TO-154 gives the Skills of a plugin. It follows AS-2314.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2358",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "AS-2331 answers one sign-in for each Harness. AS-3505 gives \"Single sign-on\" of Claude and \"Device code\" of Codex, and a person can paste a code (SP-HA-236). The spec assumes that the fake also answers `claude auth login --sso` and the sign-in `chatgptDeviceCode` of Codex. `cogwork.harnessState({ signIn: { address, code, acceptedCode } })` gives the address that the next sign-in opens, the code that the device sign-in shows, and the code that the fake takes when a person pastes it. A correct code ends the sign-in as `done`, and a different code ends it as `failed`. The log of AS-2312 has the command. The other choice: no Scenario for these methods.",
+    "reason": "SP-HA-236 to SP-HA-238 are about these steps. The fake stays at the edge, as in AS-2331.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2359",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Two accounts of one Harness can use two CLIs (SP-HA-226), and AS-2314 has one CLI for each Harness. The spec assumes `cogwork.secondCli({ harness, version, latestVersion })`. It puts a second fake CLI of Claude or Codex below the instance folder, not in the `PATH`, and gives its path. The Scenario types the path into \"Binary path\" of an account. `cogwork.harnessState` and `cogwork.endHarnessAct` take `cli`, that path, and then change only this CLI: its version and its update. The log of AS-2312 has the path of the CLI of each process. A path in a line, such as \"/opt/codex/bin/codex\", stands for this path. The other choice: a test of a module for two CLIs.",
+    "reason": "SP-HA-301 gives one update for each CLI. A test cannot write into `/opt` on each machine.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2360",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "PJ-12 imports the conversations that Claude Code and Codex keep on the disk. The spec assumes `cogwork.harnessHistory({ harness, folder, at, messages, title, name })`. It writes one conversation into the history of that Harness in the home folder of the instance, in the form of the real CLI. `at` is the time of the last message, on the clock of AS-2305. `messages` is the list of the prompts, the replies and the tool calls, or a count of messages. `title` is the title that Claude Code gave, and `name` is the name that the person gave. The fake Claude Code continues such a conversation when Cogwork resumes it, as each session (AS-2306). The fake writes no file of a conversation (FK-20). So the native fork of Claude Code, which copies that file (PH-02), fails for a conversation that this call did not write, and it works for a conversation that this call wrote. The other choice: each Scenario writes these files as text (AS-2329).",
+    "reason": "FS-A4 gives the import. Each of about 50 lines starts from such a history, and one call keeps the two forms in one place. t3code reads the files of the two CLIs (read in source). Not ran. Not ran: a native fork with no file of the conversation.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionScanner.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2361",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Lines of the timeline start from the work of a turn with given content: commands, reads, searches, calls of other tools, and reasoning. AS-2308 names none of them, and AS-2352 gives only an edit. The spec assumes `cogwork.nextTurn({ work })`. `work` is a list in the order of the turn. An entry is a reasoning block with its text, which can be empty, or one tool call of the Harness: `command` (its text, its output, its exit code, and if it failed), `read` (the path), `search` (the pattern), `webSearch` (the query), `mcpTool` (the server, the tool, its arguments, and its result or its failure) or `tool` (a name that Cogwork does not know, with its arguments and its result). The fake puts these values into the `in` entries of a block or of a call of that kind (MV-07), and it plays the entries one time for each entry of the list. So one Recording with one command gives a turn with 40. The Recording has one block or one call of each kind that the list uses, and a kind that no Recording of the Harness has follows AS-2311. An entry of a tool call with `hold: true` is a hold of AS-2309: the fake sends the start of the call and stops before its result. For a command on Codex, which sends the live output in the stream, the fake sends the parts of `liveOutput` before that stop. The rules of AS-2307 and AS-2308 apply. The other choice: one Recording for each turn of a line.",
+    "reason": "It follows AS-2352: content is a value, and not a new kind of turn (AS-2311). EF-1 gives the kinds of a tool call. A strict replay does no action (FK-20), so the output and the result of a call are values also. On Claude Code the live output is the file of AS-2354. Not ran.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2362",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "An instance has a new Data folder with no Project (SN-02). When the Welcome page is built, the app shows that page at such a start, so each Scenario starts on it. The spec assumes the option `welcomePage` of a test. With `\"finished\"`, the default, the fixture finishes the page before it gives the window to the Scenario, as a person does with \"Start without an agent\": with the command of the app (AS-2301), or with a click when the act is no command. With `\"shown\"`, the fixture does nothing, and the Scenario starts on the Welcome page. The fixture does the act one time for each Data folder, and not after a restart (AS-2318). The option exists before the page, and until then the act does nothing. The ticket that builds the page fills the act in the same change, because each Scenario of a different feature fails without it. The other choice: each Scenario finishes the page in its first step.",
+    "reason": "It follows AS-2301: the fixture makes a state with the act that causes it, and writes no fact into a store. With the default, a Scenario of a different feature does not change when the page is built. t3code keeps the fact in its client settings (read in source). Not ran.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/firstRun.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  }
+]

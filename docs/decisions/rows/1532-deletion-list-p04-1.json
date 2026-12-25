@@ -100,7 +100,7 @@
     "ticket": 1532,
     "kind": "decision",
     "system": "shared",
-    "words": "`workspace.ts` | `WorkspaceConfig`, `WorkspaceRecord`, `WorkspaceRegistration`, `WorkspaceUpdate` in their form of today (PM-39). The required `issueTracker` (PM-05). `SourceControlConfig.connectionId` (GC-70). `WorktreeConfig.root` (GC-10), `reapAfterMillis` (GC-31). `OperationNeed`, `OperationNeedKind`: no importer. | The Project record with `ProjectId` (PM-01). The assignee allowlist (NW-23). `WorkspaceConcurrency` as the limit of a Project (PM-34). Ticket #1710 decides where `setup` and `linkPaths` are.",
+    "words": "`workspace.ts` | `WorkspaceConfig`, `WorkspaceRecord`, `WorkspaceRegistration`, `WorkspaceUpdate` in their form of today (PM-39). The required `issueTracker` (PM-05). `SourceControlConfig.connectionId` (GC-70). `WorktreeConfig.root` (GC-10), `reapAfterMillis` (GC-31), `linkPaths` (PF-07) and `setup` (PF-10), with the columns `worktree_link_paths` and `worktree_setup`: a Project action replaces the last two. `OperationNeed`, `OperationNeedKind`: no importer. | The Project record with `ProjectId` (PM-01). The assignee allowlist (NW-23). `WorkspaceConcurrency` as the limit of a Project (PM-34).",
     "reason": "Schemas that go and schemas that stay, by file",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-2.md"
@@ -112,7 +112,7 @@
     "ticket": 1532,
     "kind": "decision",
     "system": "shared",
-    "words": "`data-folder.ts` | `cache.runPlans`, the folder `cache/run-plans/` (DL-10). | `threads.db` (SS-11). `worktrees/` (GC-10). `scratch/` (PM-13). `settings.json` (SET-02). `keybindings.json` (SET-12). `projects/<ProjectId>/` with its `settings.json` (PM-37, SET-02). The process record at the root (PO-35, CS-18). In `cache/`: the last good settings (SET-24) and the backup of `threads.db` (SS-12).",
+    "words": "`data-folder.ts` | `cache.runPlans`, the folder `cache/run-plans/` (DL-10). | `threads.db` (SS-11). `worktrees/` (GC-10). `scratch/` (PM-13). `settings.jsonc` (SET-02). `keybindings.jsonc` (SET-12). `projects/<ProjectId>/` with its `settings.jsonc` (PM-37, SET-02). The process record at the root (PO-35, CS-18). In `cache/`: the last good settings (SET-24) and the backup of `threads.db` (SS-12).",
     "reason": "Schemas that go and schemas that stay, by file",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-2.md"

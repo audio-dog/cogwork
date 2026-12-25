@@ -1,0 +1,69 @@
+[
+  {
+    "id": "AS-3601",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-222 gives the notices for a version that is not good, CA-12 gives Claude Code 2.1.326 as the oldest version, and MA-719 asks for a refusal of an older Codex CLI with a clear text. No row says where the version ranges are, and t3code reads them from a file that it downloads (SP-Q409: Cogwork downloads no model catalog). The ranges are data of each Harness adapter, they come with a release of Cogwork, and Cogwork downloads no list. A version below the oldest version of its Harness has the notice \"Unsupported version\". The oldest version is 2.1.326 for Claude Code. For Codex it is 0.149.0 until the build ticket of the adapter proves a different one (MA-719). A thread of such an account shows the banner \"Claude 2.1.300 is unsupported\" with the text \"Claude 2.1.300 does not work with this Cogwork release. Update Claude to 2.1.326, then retry.\", and a message starts no turn. The tooltip of the status line in the list has the same text (SP-HA-223). A thread on an old Codex CLI does the same, with \"Codex\" and its versions. The other choice: Cogwork downloads the ranges, as t3code does, so a bad version gets its notice with no new release of Cogwork.",
+    "reason": "An adapter is built and tested against a range (CA-12, MA-719), so the range belongs to the adapter. The title of the banner and its text are those of t3code (CD-08). t3code warns for the status \"unsupported\" and refuses only for \"broken\". Here the adapter refuses, because CA-12 has a run that failed.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3602",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-221, SP-HA-222, SP-HA-223, SP-HA-225, SP-HA-227 and SP-HA-314 have states that no Scenario can reach: the version ranges of the first release name no version for \"Limited support\" and \"Known broken version\", no fixture gives an installation with a missing file or an update that changes nothing, an update has no message only for an instant, and a Scenario cannot make the clipboard or the start of an update fail. Tests of a module show these states. (1) The titles \"Limited support\" and \"Known broken version\", each with \"Use {version} for full support.\", or with \"Update for full support.\" when no version is known, and the list details \"Limited support\" and \"Incompatible\". (2) \"Reinstall needed\" with \"This installation is missing files it needs to start. Reinstall it to fix it.\" and the button \"Reinstall\". (3) An update that ends with the same version: the problem line shows its message, and the button is enabled again. (4) An update with no known version: \"Update available: install the latest Harness version.\" and the button \"Update now\". (5) The error toast \"Could not copy {name} update command\". (6) The status \"Updating · Starting update\", until the update has a message. (7) The error toast \"Could not update {name}\" with the error, or with \"The Harness update command could not be started.\" when there is no error text. It shows when a person starts the update of one Harness and Cogwork cannot start it. An update that started and then failed shows the problem line (SP-HA-225) and not this toast. The other choice: the fixture gets a state for each one, and each one is a line.",
+    "reason": "The words are those of SP-HA-221, SP-HA-222, SP-HA-223, SP-HA-224, SP-HA-227 and SP-HA-314. For (4) and (7), the word \"Harness\" is that of AS-3603. For (7), t3code shows the toast only when the call for the update fails (`ProviderSettingsPanel.tsx`), and no row says when it shows (CD-07).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-HA-221", "SP-HA-222", "SP-HA-223", "SP-HA-225", "SP-HA-227", "SP-HA-314"]
+  },
+  {
+    "id": "AS-3603",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-224 and SP-HA-314 ask for a Cogwork word in place of \"provider\" in the texts about an update, and no row gives it. The word is \"Harness\": \"Update available: install the latest Harness version.\", \"The Harness update command could not be started.\", \"Could not check Harness updates\". The toasts of t3code after \"Update all\" get the same word: \"Harness updated\", \"2 Harnesses updated\", \"New sessions will use the updated Harness.\", \"New sessions will use the updated Harnesses.\", \"Harness update failed\", \"Harness updates failed\", \"1 of 2 Harness updates failed\". \"Update all\" shows one toast for all its updates, also for one update, and it does not show \"Could not update {name}\". The other choice: \"account\", as in the texts about a sign-in.",
+    "reason": "The row of the setting is \"Harness update checks\" (SP-HA-212), and an update is a thing of the CLI and not of one account (SP-HA-301). The other words are those of t3code (CD-08). SP-HA-314 takes \"Could not update {name}\" from the update of one Harness (`ProviderSettingsPanel.tsx`), and \"Update all\" has its own toast there (`ProviderUpdateLaunchNotification.logic.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3604",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-314 has the toast \"Could not check provider updates\", and no row says which act shows it. In t3code the act is the update button of the sidebar, and the refresh button of the page writes only a log. The toast \"Could not check Harness updates\", with the error or \"Refresh failed.\", shows after a click on \"Refresh account status\" when Cogwork could not read the newest version of a CLI. A check that Cogwork starts by itself shows no toast. No Scenario can make the read of the newest version fail, so a test of a module shows it. The other choice: a failed read shows nothing.",
+    "reason": "A person who asks for a check gets an answer. A check each 5 minutes with no network would show the toast again and again (HA-13).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3605",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-228 says that no advisory shows while \"Harness update checks\" is off, and SP-HA-212 says that the setting is only about newer versions. SP-HA-222 puts \"Unsupported version\" with the advisories. While the setting is off, \"Update available\" does not show, and \"Unsupported version\" still shows. The other choice: no notice of any kind shows while the setting is off.",
+    "reason": "Cogwork starts no turn on such a version (AS-3601), so the person needs the cause. This notice needs no download: Cogwork knows the installed version and the range.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3606",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-210 has only \"after you return, or never\" for an idle thread, and LP-288 shows \"Compact\" only to a person who comes back. In t3code, \"When you return\" also sends `/compact` by itself after a scheduled task that sends its next message to the same thread later. Cogwork sends no `/compact` by itself, also not after a message of a Workflow to a thread. A test of a module shows that only the composer starts a compaction for an idle thread. The other choice: as t3code, a message of a Workflow with a later next time makes the context smaller after its turn.",
+    "reason": "SP-HA-293: the option that compacts with no act of the person is Later. The two descriptions name only the return of the person.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  }
+]

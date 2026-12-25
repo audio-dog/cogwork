@@ -1,0 +1,161 @@
+[
+  {
+    "id": "XX-3.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A page of Cogwork fails with the error message \"The page is broken\" while it opens. The window shows a screen with the title \"Something went wrong.\" and the text \"The page is broken\" below it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L277"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["RD-709", "AS-6903"]
+  },
+  {
+    "id": "XX-3.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A page of Cogwork fails with the error message \"The page is broken\" while it opens. The name \"Cogwork\" is at the top of the screen, above the title \"Something went wrong.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ui/standalone-page.tsx#L25-L34"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A page of Cogwork fails with the error message \"The page is broken\" while it opens. The screen has the buttons \"Try again\", \"Reload app\" and \"Copy error\", in this order. It has no button \"Use bundled frontend\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L279-L297"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["CF-02"]
+  },
+  {
+    "id": "XX-3.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The error screen with the title \"Something went wrong.\" is open. The page does not fail again, and a person clicks \"Try again\". The window shows the page.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L280-L287"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The error screen with the title \"Something went wrong.\" is open. The page fails again, and a person clicks \"Try again\". The error screen stays, with the text \"The page is broken\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L280-L287"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The error screen with the title \"Something went wrong.\" is open. A person clicks \"Reload app\". The window loads again and shows the home screen.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L288-L290"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A page of Cogwork fails with the error message \"The page is broken\" while it opens. Below the buttons, a part with the label \"Error report\" shows \"Cogwork\" with the version of the app, a line that starts with \"Path:\", a line that starts with \"Time:\", and the text \"The page is broken\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L299-L306",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L361-L376"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The error screen with the title \"Something went wrong.\" is open. A person clicks \"Copy error\". The clipboard has the text of the part \"Error report\", and the button shows \"Copied\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L311-L327"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window opens an address that is no page of Cogwork. The main view shows the title \"Page not found\" and the text \"This link doesn't point to a page in Cogwork. Go home to choose a project or start a thread.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L133-L145"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows \"Page not found\". A person clicks \"Go home\". The main view shows the home screen with the composer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L146-L148"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A page of Cogwork fails with an error that has no message. The window shows the title \"Something went wrong.\" and the text \"An unexpected router error occurred.\" below it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/__root.tsx#L267"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  },
+  {
+    "id": "XX-3.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Copy error\" on the error screen, and the button shows \"Copied\". 2 seconds pass. The button shows \"Copy error\" again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useCopyToClipboard.ts"
+    ],
+    "proof": "scenario",
+    "feature": "XX-3",
+    "cites": ["AS-6903"]
+  }
+]

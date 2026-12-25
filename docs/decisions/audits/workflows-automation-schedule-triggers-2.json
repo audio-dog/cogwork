@@ -1,0 +1,192 @@
+[
+  {
+    "area": "automation-schedule-triggers",
+    "round": 2,
+    "feature": "AU-01",
+    "read": "1433f29e",
+    "listed": 59,
+    "covered": 50,
+    "items": [
+      {
+        "words": "AU-01.37 says that \"Delete\" in the menu \"…\" removes the Workflow with no dialog. No row decides this: WE-16 gives only the menu items. The prototype deletes at once (`deleteWorkflow`), and t3code asks first: `Delete \"{title}\"?` / \"This cannot be undone.\" A destructive act with no confirmation needs a row or an assumption that names the choice.",
+        "source": "WE-16",
+        "verdict": "wrong",
+        "rows": ["AU-01.37"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "WE-16 gives \"Delete\", and the prototype, where the item works, deletes at once with no dialog. t3code shows a dialog. CD-06 decides the case: the prototype wins over t3code, and the spec writes no assumption for the difference. AU-01.37 names the prototype file in its sources."
+        }
+      },
+      {
+        "words": "AS-2924 and AU-01.65: a new Workflow with no save and with instructions, then the agent of the conversation creates \"Triage\" and the list gets one more row. WE-Q1 (the prototype behaviour is the default) says that with a change that is not saved the agent declines: \"This Workflow has a change that is not saved. Save it or discard it, then ask again.\" The prototype does this for this case (`hasDraft` in `variant-c-provider.tsx`, `answerRequest` in `variant-c-agent.ts`). The reason of AS-2924 says \"the script changes nothing\", and its statement then creates a Workflow.",
+        "source": "WE-Q1",
+        "verdict": "wrong",
+        "rows": ["AU-01.65", "AS-2924"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2924", "AS-2925", "AU-01.65"]
+        }
+      },
+      {
+        "words": "WE-10 is not in bears: the name of a Workflow is text that a person edits in place, and it writes `name`. No line lets a person name a scheduled task.",
+        "source": "WE-10",
+        "verdict": "not-covered",
+        "rows": ["AU-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.67", "AU-01.68"]
+        }
+      },
+      {
+        "words": "WE-13 is not in bears: with no change the header shows \"Revision {n}\" and \"Saved\"; with a change it shows \"Discard\" and \"Save\"; Cmd+S saves. AU-01.5, AU-01.15 and AU-03.5 use \"Save\" and \"Revision\", and no line has \"Saved\", \"Discard\" or Cmd+S.",
+        "source": "WE-13",
+        "verdict": "not-covered",
+        "rows": ["AU-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.68", "AU-01.69", "AU-01.70", "AU-01.71", "AU-01.72"]
+        }
+      },
+      {
+        "words": "WE-15 is not in bears: a save when a newer revision exists shows \"A newer revision exists\" and \"Reload\" in the place of the save control; \"Reload\" takes the newest text and drops the draft.",
+        "source": "WE-15",
+        "verdict": "not-covered",
+        "rows": ["AU-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.73", "AU-01.74"]
+        }
+      },
+      {
+        "words": "WE-20 is not in bears: a front matter that does not parse shows \"The settings of this Workflow do not parse\", the cause and \"Open the text\" in the editor view, and no chip.",
+        "source": "WE-20",
+        "verdict": "not-covered",
+        "rows": ["AU-01"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "WE-20 is the state of the editor view for a text that does not parse, in each form of a Workflow. A person repairs that text in the view \"Text\". That view and this state are the Workflow editor (AU-05), and no control of AU-01 shows them. The row is in `toOthers` for AU-05."
+        }
+      },
+      {
+        "words": "WE-83 is not in bears: the status line of the view \"Text\" shows line and column, \"Sends a message\" for this form, and \"Valid\" or the refusal with its line as a button that moves the caret.",
+        "source": "WE-83",
+        "verdict": "not-covered",
+        "rows": ["AU-01"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "WE-83 is the status line of the view \"Text\". AU-05 builds that view, and AU-01 only reads the front matter in it. WE-83 has the words of the two forms (\"Starts a Run\", \"Sends a message\"), so the builder of the line gets both. The row is in `toOthers` for AU-05."
+        }
+      },
+      {
+        "words": "WE-87 is not in bears: the two views read one text, and a chip writes one value and keeps the body, the comments and the order of the keys. This applies to the chips \"Sends to\" and \"New session\".",
+        "source": "WE-87",
+        "verdict": "not-covered",
+        "rows": ["AU-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.75", "AU-01.76"]
+        }
+      },
+      {
+        "words": "MA-520 (proof scenario) is not in bears: the name row, the save control, the switch \"Editor / Text\" and the agent notice stay above the two views, and the header of a message Workflow is the same as that of a Run Workflow. No line states it.",
+        "source": "MA-520",
+        "verdict": "not-covered",
+        "rows": ["AU-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.77", "AU-01.78"]
+        }
+      },
+      {
+        "words": "MA-519 is in AU-07a only: the editor view of a message Workflow is a composer card, with no form of rows and labels and no YAML. The builder of AU-01 makes this card (WE-72, WE-73).",
+        "source": "MA-519",
+        "verdict": "not-covered",
+        "rows": ["AU-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.79"]
+        }
+      },
+      {
+        "words": "WE-5 is in AU-03 and not in AU-01: a row of the list of Workflows has the name, then the sentence of the first Trigger, with \"+2\" for more, on one line. The list of scheduled tasks is AU-01.",
+        "source": "WE-5",
+        "verdict": "not-covered",
+        "rows": ["AU-01", "AU-03"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.80"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "automation-schedule-triggers",
+    "round": 2,
+    "feature": "AU-03",
+    "read": "e082f0d1",
+    "listed": 19,
+    "covered": 19,
+    "items": [
+      {
+        "words": "The notHere entry of AS-303 says \"Not AU-03: it is the menu that hides the section, and TH-24 has it\". AU-03.15 states exactly this behaviour (the item \"Automations\" hides the section \"Workflows\"), and only AS-303 decides it. AS-303 is not in the bears of AU-03 and AU-03.15 does not cite it, so the builder of AU-03 does not get the choice.",
+        "source": "AS-303",
+        "verdict": "wrong",
+        "rows": ["AU-03.15", "AS-303"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-03.15"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "automation-schedule-triggers",
+    "round": 2,
+    "feature": "AU-04",
+    "read": "e67bce9f",
+    "listed": 43,
+    "covered": 39,
+    "items": [
+      {
+        "words": "WE-93 is in no feature: in the conversation beside the editor, a turn of the agent shows one line of work (\"Read the Workflow\"), one row for the call of the `workflows` Tool, then one or two sentences that say what changed and why. AU-04 has lines for the card in a chat thread and for the notice, and none for this conversation.",
+        "source": "WE-93",
+        "verdict": "not-covered",
+        "rows": ["AU-04"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "WE-93 is the form of a turn in the conversation beside the editor. That conversation is a part of the Workflow editor (WE-D3, AU-05). AU-04 builds the Tool `workflows`, and the cards and the quiet lines of a chat thread (WE-100 to WE-105). The row is in `toOthers` for AU-05."
+        }
+      },
+      {
+        "words": "WE-94 is in no feature: the row of the call in that conversation shows \"workflows · replace\", the name and \"revision 1 → 2\", and a person can open it to see the document that the agent sent.",
+        "source": "WE-94",
+        "verdict": "not-covered",
+        "rows": ["AU-04"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "WE-94 is the row of the call in the conversation beside the editor, a part of the Workflow editor (WE-D3, AU-05). In a chat thread, the same call has the card of WE-102, which AU-04 has. The row is in `toOthers` for AU-05."
+        }
+      },
+      {
+        "words": "WE-95 is in no feature: each change of the agent in the conversation is a replace of the whole document and makes a new revision, and the editor then shows the notice of WE-18 and the marks of WE-84. Lines AU-04.29 to AU-04.32 start from an agent of a chat thread only.",
+        "source": "WE-95",
+        "verdict": "not-covered",
+        "rows": ["AU-04"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-04.50", "AU-04.51"]
+        }
+      },
+      {
+        "words": "WE-Q1 is in no feature: when a person has a change that is not saved and asks the chat agent for a change, the agent declines with \"This Workflow has a change that is not saved. Save it or discard it, then ask again.\" No line and no assumption has the case. AS-2924 goes against it (see AU-01).",
+        "source": "WE-Q1",
+        "verdict": "not-covered",
+        "rows": ["AU-04"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-04.49", "AS-2925"]
+        }
+      }
+    ]
+  }
+]

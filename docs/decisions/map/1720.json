@@ -1,0 +1,37 @@
+[
+  {
+    "ticket": 1720,
+    "read": "ec88445b",
+    "statements": 14,
+    "items": [
+      {
+        "words": "The window of an instance takes the focus of the person, as the window of a Scenario does.",
+        "rows": [],
+        "none": "agents-doc: `packages/scenarios/AGENTS.md`, \"Look at an instance\", on `main`: \"The window takes the focus of the person, as the window of a Scenario does.\""
+      },
+      {
+        "words": "`chrome-devtools-mcp` 1.16.0 connects to `--browser-url` at the first tool call, and it connects aga",
+        "rows": [],
+        "none": "agents-doc: `packages/scenarios/AGENTS.md`, \"Look at an instance\", step 2, on `main`: the server connects at the first tool call, and again after the instance restarts."
+      },
+      {
+        "words": "`pnpm` passes SIGTERM on to the script: a SIGTERM to the top `pnpm` process ended the app and its en",
+        "rows": [],
+        "none": "agents-doc: `packages/scenarios/AGENTS.md`, \"Look at an instance\", step 3, on `main`: \"A SIGTERM to `pnpm` reaches the app. The command stops the app and its daemon, then removes the instance folder.\""
+      },
+      {
+        "words": "The inference is that the `will-quit` hold in `apps/desktop/src/main/quit.ts` waits for a runtime sh",
+        "rows": ["MA-1114"]
+      },
+      {
+        "words": "When the port is busy, Electron writes \"Cannot start http server for devtools.\" and continues to run",
+        "rows": [],
+        "none": "built: `packages/scenarios/src/open.mjs` on `main` has `portBusy = /Cannot start http server for devtools/`, a comment with the fact, and the stop of the app on that line."
+      },
+      {
+        "words": "`pnpm --filter <package> <script>` reports a failed script as exit code 1 ... The exit code table of",
+        "rows": ["MA-1115"]
+      }
+    ]
+  }
+]

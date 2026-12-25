@@ -1,0 +1,341 @@
+[
+  {
+    "slug": "verification-proof",
+    "spec": "chat",
+    "about": "the Scenarios, the Recordings, the proof of a row and the live runs: rows that no feature lists",
+    "features": [],
+    "rows": [
+      "MA-Q14",
+      "MA-801",
+      "SN-01",
+      "SN-02",
+      "SN-03",
+      "SN-04",
+      "SN-05",
+      "SN-06",
+      "SN-07",
+      "SN-08",
+      "SN-09",
+      "SN-10",
+      "SN-11",
+      "SN-13",
+      "RC-01",
+      "RC-02",
+      "RC-03",
+      "RC-04",
+      "RC-05",
+      "RC-06",
+      "RC-07",
+      "RC-08",
+      "RC-09",
+      "RC-10",
+      "RC-11",
+      "DC-01",
+      "DC-02",
+      "DC-03",
+      "DC-04",
+      "DC-05",
+      "DC-06",
+      "DC-07",
+      "DC-08",
+      "DC-09",
+      "DC-10",
+      "DC-15",
+      "DC-16",
+      "DC-17",
+      "MA-821",
+      "MA-822",
+      "MA-1114",
+      "MA-1115",
+      "MA-812",
+      "MA-813",
+      "MA-814",
+      "MA-815",
+      "MA-816",
+      "MA-803",
+      "MA-804",
+      "MA-817",
+      "MA-818",
+      "MA-819",
+      "MA-820",
+      "MA-805",
+      "MA-806",
+      "MA-807",
+      "MA-823",
+      "MA-824",
+      "MA-808",
+      "MA-809",
+      "MA-810",
+      "MA-825",
+      "MA-329",
+      "LJ-01",
+      "LJ-02",
+      "LJ-03",
+      "LJ-04",
+      "LJ-05",
+      "LJ-06",
+      "LJ-07",
+      "LJ-08",
+      "LJ-09",
+      "LJ-10",
+      "LJ-11",
+      "LJ-12",
+      "LJ-13",
+      "LJ-14",
+      "LJ-15",
+      "LJ-16",
+      "LJ-17",
+      "FG-01",
+      "FG-02",
+      "FG-03",
+      "FG-04",
+      "FG-05",
+      "FG-06",
+      "FG-07",
+      "FG-08",
+      "OI-01",
+      "OI-02",
+      "OI-03",
+      "OI-04",
+      "OI-05",
+      "OI-06",
+      "TS-17",
+      "TS-20",
+      "TS-21",
+      "TS-22",
+      "TS-23",
+      "TS-24",
+      "MV-05",
+      "MV-06",
+      "MV-07",
+      "MV-08",
+      "MA-131",
+      "MA-1313",
+      "UP-07",
+      "UP-13",
+      "UP-14",
+      "UP-15",
+      "UP-18",
+      "OS-05",
+      "MV-01",
+      "MV-02",
+      "MV-03",
+      "MV-04",
+      "MV-09",
+      "MA-102",
+      "MA-123",
+      "MA-124",
+      "MA-114",
+      "MA-1025",
+      "MA-119",
+      "MA-121",
+      "MA-112",
+      "MA-113",
+      "FK-02",
+      "FK-03",
+      "FK-20",
+      "CR-01",
+      "TS-06",
+      "TS-13",
+      "TS-14",
+      "TS-16",
+      "TS-18",
+      "TS-19",
+      "TS-25",
+      "TS-26",
+      "TS-27",
+      "TS-28",
+      "TS-29",
+      "TS-30",
+      "TS-31",
+      "TS-36",
+      "TS-37",
+      "TS-39",
+      "FK-01",
+      "FK-04",
+      "FK-05",
+      "FK-06",
+      "FK-07",
+      "FK-14",
+      "FK-15",
+      "FK-18",
+      "FK-19",
+      "FK-21",
+      "FK-22",
+      "FK-23",
+      "FK-24",
+      "MA-125",
+      "MA-1303",
+      "CR-02",
+      "CR-03",
+      "CR-04",
+      "CR-05",
+      "CR-06",
+      "CR-07",
+      "CR-08",
+      "CR-09",
+      "CR-10",
+      "CR-11",
+      "CR-13",
+      "CR-14",
+      "EP-01",
+      "EP-02",
+      "EP-03",
+      "EP-04",
+      "EP-05",
+      "EP-06",
+      "EP-09",
+      "EP-10",
+      "UP-06",
+      "UP-08",
+      "UP-12",
+      "UP-17",
+      "TS-15",
+      "EP-07",
+      "EP-08",
+      "CR-12"
+    ],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 2301,
+      "to": 2399
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/main/index.ts",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/codex-cli/src/models.generated.ts",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/AGENTS.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/build-a-ticket.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/split-into-tickets.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/src/report.ts",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/scenarios/src/live-harness.mjs",
+      "https://github.com/audio-dog/cogwork/issues/1513",
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365",
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7561817530",
+      "https://github.com/audio-dog/cogwork/issues/1517",
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7821139458",
+      "https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7821138929",
+      "https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245",
+      "https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138",
+      "https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7853528227",
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505",
+      "https://github.com/audio-dog/cogwork/issues/1770",
+      "https://github.com/audio-dog/cogwork/issues/1770#issuecomment-7921060552",
+      "https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181",
+      "https://github.com/audio-dog/cogwork/issues/1776",
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7922061227"
+    ],
+    "notHere": [
+      {
+        "row": "HT-102",
+        "reason": "The case of one message and one reply is work of the Harness test set and of TC-01. This area only uses its Recording as the default turn of a Scenario."
+      },
+      {
+        "row": "SN-12",
+        "reason": "SN-12 is a fact of the fixture at the time of ticket 1514: a Scenario cannot seed data yet. AS-2301 replaces it, and the ticket of AS-2301 makes the data, so no ticket builds SN-12. A `rows` part of the spec has it beside AS-2301."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "HT-102",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-Q14",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-801",
+        "feature": "NO-01"
+      },
+      {
+        "row": "MA-803",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-806",
+        "feature": "MO-01"
+      },
+      {
+        "row": "MA-807",
+        "feature": "SC-11a"
+      },
+      {
+        "row": "MA-1114",
+        "feature": "AU-16"
+      },
+      {
+        "row": "MA-1114",
+        "feature": "RM-10a"
+      },
+      {
+        "row": "LJ-09",
+        "feature": "TC-14"
+      },
+      {
+        "row": "RC-01",
+        "feature": "ST-33"
+      },
+      {
+        "row": "RC-02",
+        "feature": "ST-33"
+      },
+      {
+        "row": "MA-1114",
+        "feature": "TC-09"
+      },
+      {
+        "row": "MA-112",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-112",
+        "feature": "US-08"
+      },
+      {
+        "row": "MA-113",
+        "feature": "TC-14"
+      },
+      {
+        "row": "MA-113",
+        "feature": "US-08"
+      },
+      {
+        "row": "FK-10",
+        "feature": "TC-03"
+      },
+      {
+        "row": "MA-130",
+        "feature": "TC-03"
+      },
+      {
+        "row": "MA-122",
+        "feature": "SA-06"
+      },
+      {
+        "row": "FK-25",
+        "feature": "SA-06"
+      },
+      {
+        "row": "TS-16",
+        "feature": "ST-33"
+      },
+      {
+        "row": "TS-18",
+        "feature": "ST-33"
+      },
+      {
+        "row": "FK-21",
+        "feature": "ST-33"
+      },
+      {
+        "row": "CR-04",
+        "feature": "ST-33"
+      },
+      {
+        "row": "EP-04",
+        "feature": "ST-33"
+      }
+    ]
+  }
+]

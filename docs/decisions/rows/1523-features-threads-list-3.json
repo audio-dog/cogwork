@@ -1,0 +1,54 @@
+[
+  {
+    "id": "TH-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Group threads in folders for each Project",
+    "reason": "A choice of the person, not a Labs setting (#1535 LP-165).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Active threads show in project folders that collapse. Changed: The switch is now on mobile also (",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/sidebarProjectGrouping.ts",
+      "apps/web/src/components/settings/LabsSettingsPanel.tsx",
+      "apps/web/src/components/Sidebar.tsx",
+      "apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx",
+      "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+      "packages/client-runtime/src/state/threadListV2.ts",
+      "apps/web/src/components/Sidebar.logic.ts",
+      "apps/web/src/uiStateStore.ts"
+    ],
+    "bears": [
+      "LP-17",
+      "LP-38",
+      "LP-40",
+      "LP-41",
+      "LP-42",
+      "LP-43",
+      "LP-46",
+      "LP-50",
+      "LP-51",
+      "LP-165",
+      "LP-Q1",
+      "LP-D5",
+      "WR-48",
+      "WR-Q17",
+      "WR-44",
+      "LP-109",
+      "AS-218",
+      "WR-Q5",
+      "AS-404",
+      "SET-07",
+      "LP-107",
+      "LO-15",
+      "MA-629",
+      "LP-15",
+      "AS-6104"
+    ]
+  }
+]

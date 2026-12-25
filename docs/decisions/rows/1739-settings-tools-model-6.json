@@ -151,7 +151,7 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "No \"Sign in\" button. The row stays in the group \"Needs sign-in\" with the text \"Sign in from a thread when an agent uses this server.\"",
+    "words": "No \"Sign in\" button. The row stays in the group \"Needs sign-in\" with the text \"Sign in from a thread when an agent uses this server.\" It has no status note. The t3code banner \"The MCP gateway is off, so you can't sign in here.\" with \"Open Labs\" does not show: Cogwork has no Labs page.",
     "reason": "This is the t3code state with the gateway off. Cogwork has no Labs page. Change (2026-12-18): The sign-in is in the thread (AQ-09). The sign-in of t3code on this page needs the MCP gateway, which is Later.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",

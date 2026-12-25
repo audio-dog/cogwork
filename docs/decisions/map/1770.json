@@ -1,0 +1,98 @@
+[
+  {
+    "ticket": 1770,
+    "read": "e303bfb9",
+    "statements": 38,
+    "items": [
+      {
+        "words": "LR-01 to LR-06 (place of the build rules; fourth reviewer's answer in the PR body; picture-compare r",
+        "rows": [],
+        "none": "duplicate: The 6 extra entries LR-01 to LR-06 of this file."
+      },
+      {
+        "words": "The engine's implement instructions do not point to `build-a-ticket.md`. A Run reads it only if its",
+        "rows": [],
+        "none": "agents-doc: packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md:45 and stacked-implement-agent/INSTRUCTIONS.md:51 on `main`: \"read the target repo's own guidance and follow it: `AGENTS.md`\". The root AGENTS.md, \"Decisions\": \"Read packages/decisions/build-a-ticket.md before you bui"
+      },
+      {
+        "words": "The sentence \"A headless run has no app to screenshot\" stays in the implement instructions (`INSTRUC",
+        "rows": ["MA-803"]
+      },
+      {
+        "words": "The pictures of a proof: the CI job `decisions` uploads the proofs as `scenario-proofs`. Whether a r",
+        "rows": ["MA-804"]
+      },
+      {
+        "words": "The spec also holds what the map Notes list: the domain model, the Out of scope part, the deletion l",
+        "rows": [],
+        "none": "process: packages/decisions/write-a-spec.md, \"What a spec is\". It changes one point: the build order is not a file of the spec."
+      },
+      {
+        "words": "The spec is complete when the script reports no gap for it, and the maintainer accepted or rejected",
+        "rows": [],
+        "none": "process: packages/decisions/write-a-spec.md on `main`, line 123."
+      },
+      {
+        "words": "each ticket has a `Serves:` line; a ticket that serves a part of a feature names the acceptance line",
+        "rows": [],
+        "none": "process: packages/decisions/split-into-tickets.md, \"Rules that /to-tickets does not have\"."
+      },
+      {
+        "words": "the split is complete when the script reports no **In** row with no ticket",
+        "rows": [],
+        "none": "process: packages/decisions/split-into-tickets.md, \"Steps\", the check of the cover."
+      },
+      {
+        "words": "`packages/scenarios/AGENTS.md` has the rules for a Scenario that must pass on a real model: a task w",
+        "rows": [],
+        "none": "agents-doc: packages/scenarios/AGENTS.md, \"Write a journey that can pass on a real model\": \"Give the task one correct result\"."
+      },
+      {
+        "words": "[The agent] asks the maintainer before a sign-in in a browser starts.",
+        "rows": [],
+        "none": "agents-doc: packages/scenarios/AGENTS.md, \"A missing sign-in\": \"Ask the maintainer before a sign-in in a browser starts.\""
+      },
+      {
+        "words": "A usage limit of Codex or of Cursor shows as \"failed\". The agent reads the events of the Run in the",
+        "rows": [],
+        "none": "agents-doc: packages/scenarios/AGENTS.md, \"A usage limit\": \"A limit of a different Harness shows as `failed`: read the events of the Run before you report a failure.\""
+      },
+      {
+        "words": "[The procedures] are temporary and go with `packages/decisions` (DS-22 of #1768).",
+        "rows": [],
+        "none": "duplicate: The entry DS-22 of this file."
+      },
+      {
+        "words": "LR-01: The rules for the agent that builds are in `packages/decisions/build-a-ticket.md`",
+        "rows": [],
+        "none": "agents-doc: The root AGENTS.md, \"Decisions\", points to packages/decisions/build-a-ticket.md."
+      },
+      {
+        "words": "LR-02: The fourth reviewer (DC-13) writes its answer for each acceptance line in the pull request bo",
+        "rows": ["MA-817"]
+      },
+      {
+        "words": "LR-03: A picture compare (DC-15) is a `picture-compare` result in `docs/decisions/results/*.json`",
+        "rows": ["MA-818"]
+      },
+      {
+        "words": "LR-04: A live run (DC-10) starts after the last feature of a journey merges.",
+        "rows": ["MA-819"]
+      },
+      {
+        "words": "LR-05: One agent for each spec area, each in its own worktree. The agents do not run `print`.",
+        "rows": [],
+        "none": "process: packages/decisions/write-a-spec.md: each area agent has its own worktree; on `main`, \"The agent does not run `pnpm decisions print`\"."
+      },
+      {
+        "words": "LR-06: Each journey goes to the build ticket that merges last among its features.",
+        "rows": [],
+        "none": "process: packages/decisions/split-into-tickets.md: \"A journey is served by the ticket that merges last among its features.\""
+      },
+      {
+        "words": "The proof of a deletion row is a structure check that names the row and passes only when the paths a",
+        "rows": ["MA-820"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "area": "turns-session-status",
+    "round": 1,
+    "feature": "TC-13",
+    "read": "d245273b",
+    "listed": 23,
+    "covered": 19,
+    "items": [
+      {
+        "words": "LP-270 (in bears, reason \"Serves: TC-13\"): the held send banner is lost. While an attached image is not ready, a send shows a banner above the composer: \"Sending once image is ready\" (\"Sending once {n} images are ready\" for more than one, \"Sending message\" for none; prototype heldSendLabel in layout-prototype-notices-composer-banners.tsx). No line of TC-13, CO-03, CO-10 or any other feature has these words.",
+        "source": "LP-270",
+        "verdict": "not-covered",
+        "rows": ["LP-270"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4106"]
+        }
+      },
+      {
+        "words": "LP-270: the held send banner has the text \"Edit or press Esc to cancel\" and the button \"Cancel\". A click on \"Cancel\" (or Esc) stops the send. No line has the text, the button or the key.",
+        "source": "LP-270",
+        "verdict": "not-covered",
+        "rows": ["LP-270"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4106"]
+        }
+      },
+      {
+        "words": "LP-267: while a question shows, the held send banner stays above the composer. TC-13.23 and TC-13.24 give only the half of the row on the fresh session banner; no line gives the half on the held send.",
+        "source": "LP-267",
+        "verdict": "not-covered",
+        "rows": ["TC-13.23", "TC-13.24", "LP-267"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4106", "TC-13.23", "TC-13.24"]
+        }
+      },
+      {
+        "words": "TC-13.11 does not quote the cause: \"with a cause that ends with ...\". CO-10.17 gives the same control the text \"Wait for them to finish, or press Stop, then try again.\" as the whole text. Write the line with the exact text of CO-10.17, or give the whole sentence if there is one.",
+        "source": "PO-04",
+        "verdict": "wrong",
+        "rows": ["TC-13.11", "CO-10.17", "PO-04"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-13.11"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "turns-session-status",
+    "round": 1,
+    "feature": "TC-14",
+    "read": "c8c34d68",
+    "listed": 38,
+    "covered": 34,
+    "items": [
+      {
+        "words": "TC-14.14 says that the person clicks \"Resume\" in an empty composer. No such button exists: the empty composer has \"Resume thread\" (TC-08.1, AS-5901; t3code ComposerPrimaryActions.tsx). \"Resume\" alone is the button of the error row, and AS-5901 says that a usage limit turn has no such row. The line cites no row; cite AS-5901 and use \"Resume thread\".",
+        "source": "AS-5901",
+        "verdict": "wrong",
+        "rows": ["TC-14.14", "TC-08.1", "AS-5901"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-14.14"]
+        }
+      },
+      {
+        "words": "AS-5901 bears on TC-14 and TC-14 does not list it: a turn that stopped at a usage limit has no error row with \"Resume\" (it has its own banner), and the empty composer has \"Resume thread\". No line of any feature states that the error row and its \"Resume\" do not show for a usage limit.",
+        "source": "AS-5901",
+        "verdict": "not-covered",
+        "rows": ["AS-5901", "TC-14.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-14.52", "AS-5906"]
+        }
+      },
+      {
+        "words": "TC-14.34 gives the disabled button \"Continue on GPT-5.6 (Codex)\" a cause that ends with \"Wait for them to finish, or press Stop, then try again.\" PJ-17.32 and AS-3810 give the same button the tooltip \"Background work still runs. Stop it to change the model.\" A builder cannot satisfy both. AS-3810 is not in the bears of TC-14.",
+        "source": "AS-3810",
+        "verdict": "wrong",
+        "rows": ["TC-14.34", "PJ-17.32", "AS-3810", "HA-25", "PO-04"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-14.34"]
+        }
+      },
+      {
+        "words": "HA-25: \"Continue on (model)\" is disabled only while background work runs AND the change needs a new process. No line has the other case: background work runs, the change needs no new process (a fallback model of the same Harness and account), and the button is enabled.",
+        "source": "HA-25",
+        "verdict": "not-covered",
+        "rows": ["TC-14.34", "HA-25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-14.50", "TC-14.51"]
+        }
+      },
+      {
+        "words": "AS-6003 decides again what AS-3810 (area of PJ-17) already assumes: the label \"Continue on {model} ({account})\". The two can be accepted or rejected apart, and only AS-3810 has the disabled tooltip. Link AS-3810 to TC-14 and keep in AS-6003 only the form of the account, or remove it.",
+        "source": "AS-3810",
+        "verdict": "wrong",
+        "rows": ["AS-6003", "AS-3810"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-14.21", "TC-14.22", "AS-3810"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "turns-session-status",
+    "round": 1,
+    "feature": "TC-15",
+    "read": "2f1aad97",
+    "listed": 14,
+    "covered": 12,
+    "items": [
+      {
+        "words": "LP-208: the working row \"Compacting for {time}\" shows with a shimmer. TC-15.6 and TC-15.7 give the text with no shimmer, and TC-12.6 also.",
+        "source": "LP-208",
+        "verdict": "in-part",
+        "rows": ["TC-15.6", "TC-15.7", "LP-208"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-15.6", "TC-15.7"]
+        }
+      },
+      {
+        "words": "LP-208: the working row shimmers only while it compacts or sets up a worktree. TC-15.8 (\"Setting up worktree…\") has no shimmer, and no line says that \"Working for\" has none.",
+        "source": "LP-208",
+        "verdict": "in-part",
+        "rows": ["TC-15.1", "TC-15.8", "LP-208"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-15.1", "TC-15.8"]
+        }
+      },
+      {
+        "words": "TC-15.5 describes and does not quote: \"The live row above \\\"Working for\\\" names the read of the file\". A Scenario cannot check it. Give the exact text of the live row for the read, in the form of SH-04.7 (\"Running pnpm\" with a shimmer) and SH-04.6.",
+        "source": "LP-210",
+        "verdict": "wrong",
+        "rows": ["TC-15.5", "SH-04.6", "SH-04.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-15.5"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "turns-session-status",
+    "round": 1,
+    "feature": "TC-16",
+    "read": "c82ab1b5",
+    "listed": 13,
+    "covered": 10,
+    "items": [
+      {
+        "words": "The feature says that the restart makes new Skills and MCP servers load. No line has a Skill: add a Skill, restart, send, and the new process has the Skill.",
+        "source": "TC-16",
+        "verdict": "not-covered",
+        "rows": ["TC-16.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-16.14"]
+        }
+      },
+      {
+        "words": "TC-16.7 passes also when the restart does nothing: PO-A3 says that a change of the MCP servers is a launch input, so the next turn gets a new process by itself. The case that only the restart gives is PO-A3 with background work: the process stays, and \"Restart agent session\" then makes the next message start a process with \"docs\".",
+        "source": "PO-A3",
+        "verdict": "wrong",
+        "rows": ["TC-16.7", "PO-A3", "PO-04"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-16.7"]
+        }
+      },
+      {
+        "words": "TC-16 has no prototype, so each state of the t3code palette action gets a line (CD-04). The action is found by the search words \"restart\", \"reset\", \"reload\", \"agent\", \"session\", \"skills\", \"plugins\", \"mcp\" (CommandPalette.tsx, action:restart-agent-session). The lines type only \"restart\".",
+        "source": "TC-16",
+        "verdict": "not-covered",
+        "rows": ["TC-16.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-16.13"]
+        }
+      },
+      {
+        "words": "TC-16.9 (no turn starts after a restart that loses a Subagent) cites HI-06, whose words say that a chat thread continues when the process ends and held background work is lost. The condition that makes the line true is in PO-41: \"When a process ends with no request\". PO-41 is not in the bears of TC-16 and not in the cites of the line, so a builder reads HI-06 and continues the thread.",
+        "source": "PO-41",
+        "verdict": "in-part",
+        "rows": ["TC-16.9", "HI-06", "PO-41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-16.9", "PO-41"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "turns-session-status",
+    "round": 1,
+    "feature": "TC-17",
+    "read": "c0bebcc9",
+    "listed": 22,
+    "covered": 21,
+    "items": [
+      {
+        "words": "LP-229: a steer has the mark \"Steer · waiting to be read\" until the agent reads it, then \"Steer\". TC-17.8 says that the steered message shows with the mark \"Steer\" and has no condition that the agent read it.",
+        "source": "LP-229",
+        "verdict": "in-part",
+        "rows": ["TC-17.8", "LP-229"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TC-17.8", "TC-17.18"]
+        }
+      }
+    ]
+  }
+]

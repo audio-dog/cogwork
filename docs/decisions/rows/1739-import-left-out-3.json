@@ -1,0 +1,17 @@
+[
+  {
+    "id": "LO-55",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Threads page and of the model picker of Settings: the options of a model other than effort, which t3code has in its traits picker. The catalog defers them: a model setting of Settings has the model and the effort only. So do not build them in Settings now; a later decision can add them. This is for Settings only: the speed and the other options of a model are In for the chat (MO-04).",
+    "reason": "The catalog names MO-07 (remembered defaults, In), which does not say that these options are left out. Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Defer): nothing to build"
+    }
+  }
+]

@@ -1,0 +1,363 @@
+[
+  {
+    "id": "TH-38.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person searched for \"login\" and then for \"parser\" in the sidebar, and cleared each search with \"Clear thread search\". The person clicks the button \"Recent searches\". The menu shows \"parser\" and then \"login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/searchQueryHistory.ts#L5"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Recent searches\" of the sidebar has \"parser\" and then \"login\". The person searches for \"login\" again, clicks \"Clear thread search\", and opens the menu. The menu shows \"login\" one time, and then \"parser\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/searchQueryHistory.ts#L5"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person made 11 different searches in the sidebar, one after the other, and cleared each one with \"Clear thread search\". The person clicks the button \"Recent searches\". The menu has the last 10 searches, and not the first one.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/searchQueryHistory.ts#L5"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread A has the word \"tokenizer\" only in a message, and the thread B has it in its title. The last message of A is newer than the last message of B. The person types \"tokenizer\" in the search field of the sidebar. The result B is before the result A.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L1500"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person looks at the search field of the sidebar. Its accessible name is \"Search threads\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L74"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has the thread \"Repair the login test\". The person types \"login\" in the search field of the sidebar. The list of the results has the accessible name \"Thread search results\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/Sidebar.tsx#L3554"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Recent searches\" of the sidebar is open and has the item \"login\". The person clicks \"login\". The keyboard focus is in the search field.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L95"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar has the text \"login\", and the menu \"Recent searches\" is open. The person clicks \"Clear search history\". The search field is empty.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L104"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-36.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has the idle threads A and B, and the home screen shows. The person types a message in the composer of the home screen and presses Mod+Enter. The main view shows the home screen, and not the thread A or the thread B.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["KB-45"]
+  },
+  {
+    "id": "TH-39.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu of the sidebar shows \"cogwork\" before \"docs\", and the Project scope has the two. The person looks at the Projects button of the sidebar. Its accessible name is \"Projects: cogwork, docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-28"]
+  },
+  {
+    "id": "TH-40.107",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the title \"Fix the flaky reconnect test and tighten the retry backoff\". The person selects \"Wrap to two lines\" for the chip \"Thread title\" of the dialog \"Sidebar thread rows\", and closes Settings. The card of the thread in the sidebar shows the title on two lines.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-172", "SP-AP-113"]
+  },
+  {
+    "id": "TH-40.108",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle chat thread has the branch \"fix/reconnect\", and the chip \"Branch and worktree\" of the dialog \"Sidebar thread rows\" is in the lane \"Bottom\". The person selects \"Icon only\" for the chip, and closes Settings. The card of the thread in the sidebar shows a branch icon on its third line, and not \"fix/reconnect\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-172", "SP-AP-115"]
+  },
+  {
+    "id": "TH-40.109",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout in the file `settings.jsonc` has a chip that Cogwork does not know. The person opens the Appearance page. The row \"Sidebar thread rows\" shows the reset button \"Reset sidebar thread rows to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-FR-110", "SP-AP-236", "SP-AP-195"]
+  },
+  {
+    "id": "TH-40.110",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout in the file `settings.jsonc` has a chip that Cogwork does not know, and the Appearance page is open. The person clicks the reset button of the row \"Sidebar thread rows\". The file has no layout of the thread rows, and the row shows no warning text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-FR-110", "SP-AP-236"]
+  },
+  {
+    "id": "TH-40.111",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Sidebar thread rows\" shows its reset button. The person changes the file `settings.jsonc` by hand, and the file does not parse. The row \"Sidebar thread rows\" shows no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-FR-112", "SP-AP-182", "SP-FR-116"]
+  },
+  {
+    "id": "TH-44.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Unpin thread \"Old plan\"?\" shows. The person presses Escape. The dialog closes, and the row of the thread has the pin icon.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L76"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "TH-44.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Archive thread \"Old plan\"?\" shows. The person presses Escape. The dialog closes, and the row of the thread stays in the open list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L76"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["AS-408", "SP-GE-35"]
+  },
+  {
+    "id": "TH-44.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opens the General page of Settings. In the section \"Confirmations\", the accessible names of the switches of \"Unpin confirmation\", \"Archive confirmation\" and \"Delete confirmation\" are \"Confirm thread unpinning\", \"Confirm thread archiving\" and \"Confirm thread deletion\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-21", "SP-GE-22", "SP-GE-23"]
+  },
+  {
+    "id": "TH-46.103",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has five lines. Each line is a group, and the accessible names of the groups are, from the top, \"Snooze option 1\", \"Snooze option 2\", \"Snooze option 3\", \"Snooze option 4\" and \"Snooze option 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-40"]
+  },
+  {
+    "id": "TH-46.104",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a list of 9 snooze options. The person opens the Threads page. The row \"Snooze options\" shows the reset button \"Reset snooze options to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-FR-110", "SP-TH-131", "AS-406"]
+  },
+  {
+    "id": "TH-46.105",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a list of 9 snooze options, and the Threads page is open. The person clicks the reset button of the row \"Snooze options\". The file has no snooze options, and the row shows no warning text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-FR-110", "SP-TH-131", "AS-406"]
+  },
+  {
+    "id": "TH-46.106",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"Tomorrow\" at 09:00. The person changes a lower line to \"Tomorrow\" at 09:00. The lower line shows \"Duplicate of an option above\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-49"]
+  },
+  {
+    "id": "TH-46.107",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "It is Wednesday, 10:00, \"Time format\" is \"24-hour\", and the list \"Snooze options\" has a line \"Today\" at 16:59. The preview of the line shows \"This afternoon\" and \"16:59\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-47"]
+  },
+  {
+    "id": "TH-46.108",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has 8 lines. The person looks at the button \"Add option\". The button is marked disabled (`aria-disabled`).",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-55"]
+  },
+  {
+    "id": "TH-46.109",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a snooze option of 0 minutes. The person opens the Threads page. The row \"Snooze options\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-95", "AS-407", "SP-FR-146"]
+  },
+  {
+    "id": "TH-46.110",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "It is Wednesday, 17:59, the list \"Snooze options\" has the default options, and the Threads page shows \"Menu now: In 1 hour · In 3 hours · This evening · Tomorrow · Next week · Indefinitely\". The clock goes to 18:01. The text is \"Menu now: In 1 hour · In 3 hours · Tomorrow · Next week · Indefinitely\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-96", "SP-TH-52", "AS-405"]
+  },
+  {
+    "id": "TH-47.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs\" have open threads, \"docs\" is pinned, and \"cogwork\" is not. The last message of the person is in a thread of \"cogwork\". The person selects \"Worktree\" in the View menu. The heading \"docs\" is before the heading \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["AS-418"]
+  },
+  {
+    "id": "TH-34a.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread uses Claude Code. The agent calls the Tool `thread-update` with that thread and a model of Codex. The Tool call gives a failure, and the composer of the second thread shows the same model as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-420", "PH-04", "TO-40"]
+  },
+  {
+    "id": "TH-34a.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of the agent has the Permission mode \"Supervised\", and a second thread has \"Full access\". The agent calls the Tool `thread-update` with the second thread and the title \"Repair the login test\". The row of the second thread in the sidebar shows \"Repair the login test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-419", "TO-10", "AM-03"]
+  },
+  {
+    "id": "TH-34a.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Working\" is open and has the row of a second thread, which works. The agent calls the Tool `thread-update` with that thread, the title \"Repair the login test\" and `settled: true`. The Tool call gives a failure, and the row in the shelf \"Working\" shows \"Repair the login test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-421", "AS-401", "TO-40", "WR-47"]
+  },
+  {
+    "id": "TH-34a.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Archive page of Settings lists a second thread. The agent calls the Tool `thread-update` with that thread, `archived: false` and `pinned: true`. The sidebar shows the row of that thread with the pin icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-421", "AS-401"]
+  }
+]

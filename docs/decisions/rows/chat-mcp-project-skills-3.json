@@ -1,0 +1,406 @@
+[
+  {
+    "id": "MS-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Cursor has the Permission mode \"Supervised\". The agent calls the Tool `publish-pull-request` for a branch with no Git hooks. The fake GitHub has the pull request, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AM-04", "EN-19"]
+  },
+  {
+    "id": "MS-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code is in plan mode. The agent calls the Tool `tell-person` with a text. The timeline shows the text, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["MA-Q3", "AM-04"]
+  },
+  {
+    "id": "MS-04.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex is in plan mode. The agent calls the Tool `tell-person` with a text. The timeline shows the text, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["MA-Q3", "EN-17"]
+  },
+  {
+    "id": "MS-04.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent used a Cogwork Tool in a thread. A person opens the Tools page of Settings. The list of MCP servers has no row \"cogwork\" and no row \"cogwork-direct\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["SP-TO-147"]
+  },
+  {
+    "id": "MS-04.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add an MCP server\" is open. A person types \"cogwork\" in the field \"Name\", fills the other fields, and submits the dialog. The dialog stays open and shows \"Use lowercase letters, digits, - and _, starting with a letter.\" below the field.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["SP-TO-76", "SP-TO-147"]
+  },
+  {
+    "id": "MS-04.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add an MCP server\" is open. A person types \"cogwork-direct\" in the field \"Name\", fills the other fields, and submits the dialog. The dialog stays open and shows \"Use lowercase letters, digits, - and _, starting with a letter.\" below the field.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["SP-TO-76", "SP-TO-147"]
+  },
+  {
+    "id": "MS-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness on Claude Code reports the Skill \"acme:release-notes\" of a plugin of the person. The person types \"/\" in the composer of a new thread on Claude Code. The menu shows the Skill \"acme:release-notes\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["SP-TO-154", "SP-05", "SK-04"]
+  },
+  {
+    "id": "MS-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness on Claude Code reports the Skill \"acme:release-notes\" of a plugin of the person. The person types \"$\" in the composer of a new thread on Claude Code. The menu shows the Skill \"acme:release-notes\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["SP-05", "SK-04", "LP-289"]
+  },
+  {
+    "id": "MS-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness on Codex reports the Skill \"acme:release-notes\" of a plugin of the person. The person types \"/\" in the composer of a new thread on Codex. The menu shows the Skill \"acme:release-notes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["SP-TO-154", "SP-05", "SK-04", "SK-03"]
+  },
+  {
+    "id": "MS-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/.cursor/plugins` has a plugin with the Skill \"release-notes\". A person types \"/\" in the composer of a new thread on Cursor. The menu shows the Skill \"release-notes\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["SP-TO-154", "AS-6505"]
+  },
+  {
+    "id": "MS-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/.cursor/plugins` has a plugin with the Skill \"release-notes\". A person types \"/\" in the composer of a new thread on Cursor with the Permission mode \"Supervised\". The menu shows the Skill \"release-notes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["SP-TO-154", "AS-6505"]
+  },
+  {
+    "id": "MS-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"/\" of a new thread on Claude Code shows the Skill \"acme:release-notes\" of a plugin. The person turns the plugin off with Claude Code, and the fake Harness then does not report the Skill. The person starts a new thread on Claude Code and types \"/\". The menu does not show \"acme:release-notes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["SP-TO-154", "SP-05"]
+  },
+  {
+    "id": "MS-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness on Claude Code reports the Skill \"acme:release-notes\" of a plugin of the person. The person types \"acme\" in the search field of Settings. The search shows no result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["SP-TO-154"]
+  },
+  {
+    "id": "MS-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The configuration of Claude Code has the plugin \"acme\", which has an MCP server. A person opens the Tools page of Settings. The section \"MCP servers\" has no row for the plugin and no row for its server.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["SP-TO-154"]
+  },
+  {
+    "id": "MS-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed no setting, and the fake Harness on Claude Code reports the Skill \"deploy\" of the Project. The person types \"/\" in the composer of a new thread on Claude Code. The menu shows the commands and the Skill \"deploy\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
+    ],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SP-CH-5", "SP-CH-14", "SK-04"]
+  },
+  {
+    "id": "MS-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness on Codex reports the Skill \"deploy\" of the Project. A person types \"/\" in the composer of a new thread on Codex. The menu shows the Skill \"deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SP-CH-5", "SK-04"]
+  },
+  {
+    "id": "MS-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file `.agents/skills/deploy/SKILL.md`. A person types \"/\" in the composer of a new thread on Cursor. The menu shows the Skill \"deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SP-CH-5", "DL-08", "SK-04"]
+  },
+  {
+    "id": "MS-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Show skills in slash menu\" is off, and the fake Harness on Claude Code reports the Skill \"deploy\". A person types \"/\" in the composer of a new thread on Claude Code. The menu shows \"/model\", and it does not show the Skill \"deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SP-CH-14", "SP-CH-5", "LP-289"]
+  },
+  {
+    "id": "MS-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Show skills in slash menu\" is off, and the fake Harness on Claude Code reports the Skill \"deploy\". A person types \"$\" in the composer of a new thread on Claude Code. The menu shows the Skill \"deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SP-CH-14", "SP-CH-5", "LP-289"]
+  },
+  {
+    "id": "MS-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"/\" of the composer shows the Skill \"deploy\", which the fake Harness on Claude Code reports. A person selects the Skill with the arrow keys and presses Enter. The composer shows a chip for the Skill, and the message is not sent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "MS-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat page of Settings is open, and a person changed no setting. The person opens \"Advanced\" in the section \"Composer\". The row \"Show skills in slash menu\" shows with \"Also include skills in the / command menu. Skills always appear when you type $.\" and a switch that is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SP-CH-5", "SP-CH-4"]
+  },
+  {
+    "id": "MS-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Composer\" is open. A person turns the switch \"Show skills in slash menu\" off. The file `settings.jsonc` in the Data folder has `\"composer.showSkillsInSlashMenu\": false`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SP-CH-5"]
+  },
+  {
+    "id": "MS-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Show skills in slash menu\" is off. A person clicks the button \"Reset to default\" of the row. The switch is on, and the file `settings.jsonc` does not have the key `composer.showSkillsInSlashMenu`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SP-CH-5", "SP-CH-20"]
+  },
+  {
+    "id": "MS-06.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Composer\" is closed. A person types \"dollar\" in the search field of Settings and clicks the result \"Show skills in slash menu\". \"Advanced\" is open, and the row \"Show skills in slash menu\" is in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SP-CH-4", "SP-CH-5"]
+  },
+  {
+    "id": "MS-06.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness on Claude Code reports a Skill that Cogwork ships as `cogwork:<name>` with the alias `<name>`. A person types \"/\" in the composer of a new thread on Claude Code. The menu shows one entry for the Skill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["MA-1127"]
+  },
+  {
+    "id": "MS-06.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"/\" of a thread on Claude Code shows a Skill that Cogwork ships. A person picks the Skill and sends the message. The agent gets the message `/cogwork:<name>`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["MA-1127", "MA-1205", "HT-1101", "SK-07"]
+  },
+  {
+    "id": "MS-06.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness on Claude Code reports the Skill `<name>` of the Project and the Skill `cogwork:<name>` that Cogwork ships. A person types \"/\" in the composer of a new thread on Claude Code. The menu shows two entries, one for the Skill of the Project and one for the Skill of Cogwork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["MA-1127"]
+  },
+  {
+    "id": "MS-06.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"/\" of a thread on Codex shows a Skill that Cogwork ships. A person picks the Skill and sends the message. The agent gets an input item of the type \"skill\" with the name `cogwork:<name>` and the path that `skills/list` gave.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SK-07", "SK-02", "HT-1101"]
+  },
+  {
+    "id": "MS-06.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Cursor has the Permission mode \"Full access\", and its menu \"/\" shows a Skill that Cogwork ships. A person picks the Skill and sends the message. The agent gets the message `/<name>`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["MA-1205", "SK-07", "HT-1101", "DL-08"]
+  },
+  {
+    "id": "MS-06.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A new thread on Cursor has the Permission mode \"Supervised\". A person types \"/\" in the composer. The menu shows the Skills that Cogwork ships.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["CD-02", "SK-04", "AS-4203"]
+  },
+  {
+    "id": "MS-06.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has a Skill \"deploy\" for Cursor with `disable-model-invocation: true` in its `SKILL.md`. A person picks \"deploy\" in the menu \"/\" of a thread on Cursor and sends the message. The message that the agent gets has the text of the `SKILL.md`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SK-07", "HT-1101"]
+  },
+  {
+    "id": "MS-06.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of a Project holds the Repository \"api\", and only `api/.agents/skills` has the Skill \"deploy\". A person types \"/\" in the composer of a new thread on Cursor that works in the Project folder. The menu does not show the Skill \"deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["PM-36"]
+  },
+  {
+    "id": "MS-06.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Cursor works in a worktree folder, and only the branch of that worktree has the file `.agents/skills/deploy/SKILL.md`. A person types \"/\" in the composer of the thread. The menu shows the Skill \"deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["PM-36", "DL-08"]
+  },
+  {
+    "id": "MS-06.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness on Claude Code reports the Skill \"deploy\" of the Project and a Skill that Cogwork ships. A person types \"/\" in the composer of a new thread on Claude Code. The menu shows \"deploy\" and the Skill that Cogwork ships.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["HT-1102", "SK-01"]
+  },
+  {
+    "id": "MS-06.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message in a new thread, and the agent has the Skills that Cogwork ships. The turn ends. The Project folder has no new file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["MA-109", "HT-1103"]
+  },
+  {
+    "id": "MS-06.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app ran one time, and a person changed the text of a `SKILL.md` below `cache/skills` in the Data folder. The person quits the app and starts it again. The file has the text that Cogwork ships.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["AS-6506"]
+  }
+]

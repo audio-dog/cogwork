@@ -1,0 +1,37 @@
+[
+  {
+    "ticket": 1689,
+    "read": "d662d398",
+    "statements": 84,
+    "items": [
+      {
+        "words": "The mapping from each mode to each Harness is the mapping of t3code. ADR 0052 has the table. The bui",
+        "rows": ["MA-1005"]
+      },
+      {
+        "words": "Only `GET /repos/{owner}/{repo}/collaborators/{username}/permission` tells write access precisely. `",
+        "rows": ["MA-514"]
+      },
+      {
+        "words": "The maintainer decided: the build ticket that deletes a layer closes its issues, with a link to this",
+        "rows": ["MA-309"]
+      },
+      {
+        "words": "[Deny RemoteTrigger and check Monitor idle in headless Claude Code Runs] (#1659): The question about",
+        "rows": ["MA-1016"]
+      },
+      {
+        "words": "A short list of variables that break a Harness can stay; that is a technical choice of the adapter t",
+        "rows": ["MA-1017"]
+      },
+      {
+        "words": "Not run: an approval of a file change, and `item/permissions/requestApproval`. The agent of this mac",
+        "rows": ["MA-1018"]
+      },
+      {
+        "words": "The adapter must set `user`, or the product must decide to use the reviewer.",
+        "rows": ["CX-03"]
+      }
+    ]
+  }
+]

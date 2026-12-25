@@ -1,0 +1,386 @@
+[
+  {
+    "id": "SA-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness starts three Subagents in one turn. The timeline of the thread shows one row \"3 subagents\" with a status summary, three avatars and the elapsed time.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L40"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["LP-223"]
+  },
+  {
+    "id": "SA-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness starts five Subagents in one turn. The row \"5 subagents\" in the timeline shows three avatars and \"+2\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log-subagents.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["LP-223"]
+  },
+  {
+    "id": "SA-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two of three Subagents work, and one completed its work. The row \"3 subagents\" in the timeline shows the summary \"2 working · 1 done\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log-subagents.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["LP-223"]
+  },
+  {
+    "id": "SA-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Three Subagents ended: two completed their work, and one failed. The row \"3 subagents\" in the timeline shows the summary \"2 done · 1 failed\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log-subagents.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["LP-223"]
+  },
+  {
+    "id": "SA-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the row \"3 subagents\". A person clicks the row, and it opens to one row for each Subagent, with its title, its status and its elapsed time.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log-subagents.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["LP-223"]
+  },
+  {
+    "id": "SA-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness starts one Subagent with the title \"Read the logs\". The timeline shows one row \"Read the logs\" with the status \"Running\", and it shows no row \"1 subagent\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log-subagents.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["LP-223"]
+  },
+  {
+    "id": "SA-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagent \"Read the logs\" completed its work with a result. Its row in the timeline shows the summary of the result and the elapsed time, and it has no button \"Stop subagent Read the logs\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log-subagents.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["LP-223"]
+  },
+  {
+    "id": "SA-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagent \"Read the logs\" failed. Its row in the timeline shows \"Failed\" in the destructive colour.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log-subagents.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["LP-223"]
+  },
+  {
+    "id": "SA-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread uses Claude Code, and the Harness started the Subagent \"Read the logs\", which writes the text \"The log has two errors\". The setting \"Open subagents and side chats in\" is \"Side panel\". A person clicks the row of the Subagent in the timeline. The right panel shows a tab \"Read the logs\", and its timeline has \"The log has two errors\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L40"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["SP-CH-14", "SP-CH-10", "HE-03", "MA-417"]
+  },
+  {
+    "id": "SA-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Side panel\", and the timeline shows the row of the Subagent \"Read the logs\". A person holds `Mod` and clicks the row. The main view shows the thread of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["SP-CH-14", "SP-CH-11"]
+  },
+  {
+    "id": "SA-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Main view\", and the timeline shows the row of the Subagent \"Read the logs\". A person clicks the row. The main view shows the thread of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["SP-CH-14", "SP-CH-10"]
+  },
+  {
+    "id": "SA-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows the thread of a Subagent that the Harness started. The thread has no composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L40"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["CM-30"]
+  },
+  {
+    "id": "SA-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent that the Harness started works, and the turn of its parent runs. A person sends \"Also read the errors\" in the composer of the parent. The timeline of the parent shows the message, and the timeline of the Subagent does not show it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L40"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["CM-30"]
+  },
+  {
+    "id": "SA-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread ends while the Subagent \"Read the logs\" works. The row \"Read the logs\" in the timeline continues to show \"Running\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["HI-60", "HI-61"]
+  },
+  {
+    "id": "SA-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness started a Subagent in the thread \"Fix the login\". The agent of a different thread calls the Tool `thread-send` with that Subagent and a message. The Tool call gives a failure, and the timeline of the Subagent does not show the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["TO-10"]
+  },
+  {
+    "id": "SA-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Tool calls in chat\" is \"Zen\", and the Harness starts three Subagents. The timeline shows no row \"3 subagents\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-work-log-subagents.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["LP-224"]
+  },
+  {
+    "id": "SA-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-start` with the title \"Check the tests\" and a message. The timeline of the thread shows a row \"Check the tests\" with the status \"Running\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L41"
+    ],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["TO-11", "LP-223", "AS-5301", "AS-5704"]
+  },
+  {
+    "id": "SA-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent started a Subagent with the Tool `thread-start`, and the main view shows the thread of the Subagent. The main view has the timeline of the Subagent and a composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L41"
+    ],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["CM-30"]
+  },
+  {
+    "id": "SA-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a Subagent that the agent started with the Tool `thread-start`. A person sends \"Skip the slow tests\" in its composer. The timeline of the Subagent shows the message, and the fake Harness of the Subagent gets it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L41"
+    ],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["CM-30"]
+  },
+  {
+    "id": "SA-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of the agent uses Claude Code. The agent calls the Tool `thread-start` with a model of Codex. The composer of the Subagent shows the model of Codex, and the fake Codex gets the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L41"
+    ],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["AS-5301"]
+  },
+  {
+    "id": "SA-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of the agent works in a worktree folder. The agent calls the Tool `thread-start` with no `worktree`. The Harness process of the Subagent starts in the same worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["GC-20"]
+  },
+  {
+    "id": "SA-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of the agent is on a commit that no remote branch has. The agent calls the Tool `thread-start` with `worktree: true`. The Harness process of the Subagent starts in a new worktree folder, and that folder is on the same commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["GC-20", "AS-5301"]
+  },
+  {
+    "id": "SA-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-start`. The Tool call completes before the Subagent ends, and the turn of the agent continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["TO-60"]
+  },
+  {
+    "id": "SA-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent started the Subagent \"Check the tests\" with the Tool `thread-start` and ended its turn. The Subagent ends with the reply \"All tests pass\". A new turn starts in the thread of the agent with no act of a person, and the fake Harness gets \"All tests pass\" with it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["TO-60", "CM-12", "HI-63", "AS-7314"]
+  },
+  {
+    "id": "SA-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent works. The agent that started it calls the Tool `thread-read` with the Subagent. The result has the activity *working*.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["TO-60", "HT-825", "AS-6403"]
+  },
+  {
+    "id": "SA-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent ended with the reply \"All tests pass\". The agent that started it calls the Tool `thread-read` with the Subagent. The result has \"All tests pass\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["TO-60", "AS-6403"]
+  },
+  {
+    "id": "SA-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Ten Subagents of a thread work, and the thread uses Claude Code in \"Supervised\". The agent calls the Tool `thread-start`. The tab \"Subagents\" shows the eleventh Subagent, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["AM-08"]
+  },
+  {
+    "id": "SA-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent started the Subagent \"Check the tests\" with the Tool `thread-start`, and that Subagent calls `thread-start` with the title \"Read the logs\". The tab \"Subagents\" of the first thread shows \"Read the logs\" below \"Check the tests\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["AM-08"]
+  },
+  {
+    "id": "SA-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent works. The agent that started it calls the Tool `thread-send` with the Subagent, the message \"Skip the slow tests\" and `delivery: \"steer\"`. The timeline of the Subagent shows the message in the turn that runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["SL-08", "TO-11", "AS-5303"]
+  },
+  {
+    "id": "SA-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent works. The agent that started it calls the Tool `thread-send` with the Subagent, the message \"Now write the report\" and `delivery: \"queue\"`. The timeline of the Subagent shows the message as a queued message until the turn ends, and then a turn starts with it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["TO-11", "AS-5303"]
+  },
+  {
+    "id": "SA-02.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagent \"Check the tests\" works, and the agent started it with the Tool `thread-start`. The clock moves 15 minutes forward. The row \"Check the tests\" in the timeline of the parent continues to show \"Running\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["DL-05"]
+  },
+  {
+    "id": "SA-02.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent started a Subagent with the Tool `thread-start` and ended its turn. The Subagent calls the Tool `result` with the value \"3 tests failed\" and ends its turn. A new turn starts in the thread of the agent, and the fake Harness gets \"3 tests failed\" with it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["AM-08", "TO-60", "AS-7314"]
+  }
+]

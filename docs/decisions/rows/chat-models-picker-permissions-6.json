@@ -1,0 +1,298 @@
+[
+  {
+    "id": "MO-05.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of a thread in \"Supervised\" works, and a person selects \"Full access\". The agent asks to run a command in the same turn. An approval request shows in the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-A1"]
+  },
+  {
+    "id": "MO-05.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of a thread in \"Supervised\" works, a person selects \"Full access\", and the turn ends. The person sends a message, and the agent runs a command with no approval request in the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-A1"]
+  },
+  {
+    "id": "MO-05.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Claude settings of the Project turn the mode Auto off, and a thread of the Project uses Claude Code. A person opens the Permissions popover of the composer. The choice \"Auto\" is disabled, and its tooltip is \"This project's Claude settings turn auto mode off.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/contractLabels.ts#L143"
+    ],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-15", "HI-01", "LP-126", "LP-285", "AS-4005"]
+  },
+  {
+    "id": "MO-05.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Claude settings of the Project turn the mode Auto off, and the Permissions popover of the composer shows \"Auto\" as disabled. A person selects a model of Codex. The choice \"Auto\" is not disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-15", "LP-126"]
+  },
+  {
+    "id": "MO-05.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Claude settings of the Project turn the bypass of permissions off, and a thread of the Project on Claude Code has the mode \"Full access\". A person sends a message. The timeline shows \"Cogwork could not confirm Claude bypass permissions here, so Full access is running with approval checks.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts#L15790"
+    ],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-15"]
+  },
+  {
+    "id": "MO-05.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Claude settings of the Project turn the bypass of permissions off, and a thread of the Project on Claude Code has the mode \"Full access\". A person sends a message, and the agent asks to run a command. An approval request shows in the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["SP-15"]
+  },
+  {
+    "id": "MO-05.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses Cursor. A person opens the Permissions popover of the composer. No choice is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["LP-126", "LP-285", "SP-TH-83"]
+  },
+  {
+    "id": "MO-05.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent works in the background of an open thread on Cursor with the Permission chip \"Supervised\", and no turn works. A person puts the pointer on the chip. The chip is disabled, and the tooltip is \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5303"
+    ],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["PO-04", "HI-01"]
+  },
+  {
+    "id": "MO-05.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent works in the background of an open thread on Cursor, and the Permission chip is disabled. The command ends. A person clicks the chip, and the Permissions popover opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["PO-04"]
+  },
+  {
+    "id": "MO-05.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent works in the background of a Claude Code thread that started in \"Full access\", and no turn works. A person selects \"Supervised\" in the Permissions popover. The composer shows the chip \"Supervised\", and the command continues to work.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["MA-Q13", "PO-22"]
+  },
+  {
+    "id": "MO-05.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent works in the background of an open thread on Codex, and no turn works. A person selects \"Supervised\" in the Permissions popover. The composer shows the chip \"Supervised\", and the command continues to work.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["PO-22"]
+  },
+  {
+    "id": "MO-05.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run works in its thread with the mode \"Supervised\", and the thread is open. A person puts the pointer on the Permission chip of the composer. The chip is disabled, and the tooltip is \"A Run keeps the Permission mode that it started with.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["AS-3907", "WM-54"]
+  },
+  {
+    "id": "MO-05.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended, and its thread with the mode \"Supervised\" is open. A person selects \"Full access\" in the Permissions popover of the composer and sends a message. The fake Harness gets the turn with the mode \"Full access\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["AS-3907", "CM-02"]
+  },
+  {
+    "id": "MO-05.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread has the mode \"Supervised\". A person starts the app again and opens the thread. The composer shows the Permission chip \"Supervised\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": []
+  },
+  {
+    "id": "MO-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Supervised\" in the row \"Permissions\" on the page Threads of Settings for all Projects and opens the home screen. The row below the composer shows \"Supervised\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-81", "AM-12", "SP-TH-17"]
+  },
+  {
+    "id": "MO-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Settings file has a value for the default Permission mode. A person opens the page Threads of Settings. The row \"Permissions\" shows \"Full access\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-03", "SP-TH-16", "SP-TH-22"]
+  },
+  {
+    "id": "MO-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the select of the row \"Permissions\" on the page Threads of Settings. The list has \"Supervised\", \"Auto-accept edits\", \"Auto\" and \"Full access\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-17", "SP-TH-19", "SP-TH-20", "SP-TH-21", "SP-TH-22", "SP-D7"]
+  },
+  {
+    "id": "MO-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the row \"Permissions\" on the page Threads of Settings is open. A person looks at the option \"Supervised\". It has the description \"Ask before commands and file changes.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-19", "SP-D7"]
+  },
+  {
+    "id": "MO-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the row \"Permissions\" on the page Threads of Settings is open. A person looks at the option \"Auto-accept edits\". It has the description \"Auto-approve edits, ask before other actions.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-20"]
+  },
+  {
+    "id": "MO-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the row \"Permissions\" on the page Threads of Settings is open. A person looks at the option \"Auto\". It has the description \"Supported providers approve routine actions; others still ask.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-21"]
+  },
+  {
+    "id": "MO-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the row \"Permissions\" on the page Threads of Settings is open. A person looks at the option \"Full access\". It has the description \"Allow commands and edits without prompts.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-22"]
+  },
+  {
+    "id": "MO-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has accounts of Claude, Codex and Cursor. A person clicks the select of the row \"Permissions\" on the page Threads of Settings. No option is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-138", "SP-TH-17"]
+  },
+  {
+    "id": "MO-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings. The select of the row \"Permissions\" has the accessible name \"Default permissions\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-17"]
+  },
+  {
+    "id": "MO-06.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected on the page Threads of Settings. A person looks at the row \"Permissions\". Its description is \"Default permissions for new threads. Projects can override them.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-16"]
+  },
+  {
+    "id": "MO-06.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" is selected on the page Threads of Settings. A person looks at the row \"Permissions\". Its description is \"Permissions for new threads in this project.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-16"]
+  },
+  {
+    "id": "MO-06.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Permissions\" has \"Full access\" for all Projects. A person selects the Project \"docs-site\" on the page Threads of Settings and selects \"Supervised\" in the row. A new thread of \"docs-site\" starts with \"Supervised\", and a new thread of a different Project starts with \"Full access\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-03", "SP-TH-81"]
+  }
+]

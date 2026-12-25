@@ -1,0 +1,178 @@
+[
+  {
+    "id": "MS-02.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine file `settings.jsonc` does not parse, and the Tools page of Settings is open with the Project \"docs\" selected. A person turns the switch \"Use playwright\" off. The switch is off, and the file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcpServer.playwright.enabled\": false`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-FR-116", "AS-6602"]
+  },
+  {
+    "id": "MS-02.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file `.cogwork/settings.jsonc` of \"docs\" does not parse, and the Tools page of Settings is open with \"docs\" selected. A person turns the switch \"Use playwright\" off. The switch is off, and the file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcpServer.playwright.enabled\": false`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-FR-116"]
+  },
+  {
+    "id": "MS-02.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use playwright\" is off for the Project \"docs\", and a person then changes the file `projects/<ProjectId>/settings.jsonc` of \"docs\" by hand so that it does not parse. The person selects \"docs\" on the Tools page. The row of \"playwright\" shows the switch off, and it shows no button \"Reset Use playwright to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["AS-6507", "SP-FR-112", "SP-TO-148", "AS-6602"]
+  },
+  {
+    "id": "MS-02.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Tools page of Settings is open with the Project \"docs\" selected. A person looks at the part that holds the button \"More\" of the server \"linear\". The part has the accessible name \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-37"]
+  },
+  {
+    "id": "MS-02.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The server \"sentry\" does not answer. A person selects the Project \"docs\" on the Tools page of Settings. The button \"Check again\" in the row of \"sentry\" has the accessible name \"Check sentry again\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-26"]
+  },
+  {
+    "id": "MS-02.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcpServer.figma.enabled\": false`, and Cogwork has no server \"figma\". A person selects \"docs\" on the Tools page. The page shows a banner with the title \"1 problem\" and the line \"mcpServer.figma.enabled Unknown key. Cogwork has no setting with this key. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-TO-149", "AS-6606", "SP-FR-133", "SP-FR-141"]
+  },
+  {
+    "id": "MS-02.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" has `\"mcpServer.sentry.enabled\": false`. A person selects \"docs\" on the Tools page. The row of the server \"sentry\" shows the warning \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-02",
+    "cites": ["SP-FR-134", "SP-FR-146", "SP-TO-149", "AS-6501"]
+  },
+  {
+    "id": "MS-04.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the Permission mode \"Supervised\". The agent calls the Tool `stack-state`. The Tool call completes, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-04",
+    "cites": ["AS-6504", "TO-23", "EN-17"]
+  },
+  {
+    "id": "MS-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/.cursor/plugins` has a plugin with the Skill \"release-notes\". A person types \"$\" in the composer of a new thread on Cursor. The menu shows the Skill \"release-notes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["AS-6505", "LP-289"]
+  },
+  {
+    "id": "MS-05.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness on Claude Code reports the Skill \"acme:release-notes\" of a plugin of the person. The person selects the Skill in the menu \"/\" of the composer and sends the message. The agent gets the message `/acme:release-notes`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["SP-TO-154", "SK-07"]
+  },
+  {
+    "id": "MS-05.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness on Codex reports the Skill \"acme:release-notes\" of a plugin of the person. The person selects the Skill in the menu \"/\" of the composer and sends the message. The agent gets an input item of the type \"skill\" with the name `acme:release-notes` and the path that `skills/list` gave.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["SP-TO-154", "SK-07"]
+  },
+  {
+    "id": "MS-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message in a new thread on Claude Code. The launch arguments that the fake Harness gets have no `--setting-sources`, or a `--setting-sources` with `user`, `project` and `local`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-05",
+    "cites": ["MA-705", "SP-05", "SP-A7"]
+  },
+  {
+    "id": "MS-06.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Composer\" is open, and the file `settings.jsonc` does not have the key `composer.showSkillsInSlashMenu`. A person looks at the row \"Show skills in slash menu\". The row has no button \"Reset to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SP-CH-20"]
+  },
+  {
+    "id": "MS-06.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"/\" of the composer shows the Skill \"deploy\", which the fake Harness on Claude Code reports. A person selects the Skill with the arrow keys and presses Tab. The composer shows a chip for the Skill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "MS-06.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message in a new thread on Claude Code with the Permission mode \"Supervised\". The allowed tools that the fake Harness gets have the rule `Read(/<folder>/**)` for the folder of the Skills that Cogwork ships.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["SK-16"]
+  },
+  {
+    "id": "MS-06.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Cursor has the Permission mode \"Supervised\", and its menu \"/\" shows a Skill that Cogwork ships. A person picks the Skill and sends the message. The agent gets the message `/<name>` with the text of the `SKILL.md` of the Skill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-06",
+    "cites": ["AS-4203", "CD-02"]
+  }
+]

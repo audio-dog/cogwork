@@ -1,0 +1,382 @@
+[
+  {
+    "id": "SC-11b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent merges a pull request or submits a review",
+    "reason": "Change (2026-12-14): The merge Tool and the review Tool go. An agent merges a pull request and submits a review with `gh`; `gh pr merge --match-head-commit` does the check that the head did not move. They get no Cogwork Tool. Reason: the reason of R2 is that the chat agent must control the app, and `gh` is not the app.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7602704771",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7717884709",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7717885095"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "The agent reads, opens, updates, comments on, and merges pull requests, and reads CI logs, with the sign-in of the person.",
+    "files": [
+      "apps/server/src/mcp/toolkits/pullRequests/handlers.ts",
+      "apps/server/src/mcp/toolkits/pullRequests/tools.ts"
+    ],
+    "bears": [
+      "AM-06",
+      "FS-R2",
+      "TO-01",
+      "TO-03",
+      "SP-17",
+      "GC-71",
+      "TO-04",
+      "SP-18",
+      "SP-20",
+      "CD-03",
+      "AS-5005"
+    ]
+  },
+  {
+    "id": "SC-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Start a thread on a pull request",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A dialog starts a worktree thread on the branch of a pull request.",
+    "files": [
+      "apps/web/src/components/PullRequestThreadDialog.tsx",
+      "apps/web/src/components/BranchToolbarBranchSelector.tsx",
+      "apps/web/src/components/chat/ChatOverlayHosts.tsx",
+      "apps/web/src/components/chat/usePullRequestDraftThread.ts",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "apps/web/src/components/pullRequest/pullRequestCheckoutToast.ts",
+      "apps/web/src/state/sourceControlActions.ts",
+      "packages/client-runtime/src/pullRequestLinkInput.ts",
+      "apps/server/src/git/GitManager.ts",
+      "apps/server/src/git/sharedCheckoutGuard.ts",
+      "apps/web/src/components/BranchToolbar.tsx"
+    ],
+    "bears": [
+      "GC-03",
+      "GC-A1",
+      "GC-60",
+      "GC-70",
+      "PM-24",
+      "GC-02",
+      "GC-05",
+      "GC-06",
+      "GC-10",
+      "GC-11",
+      "GC-12",
+      "GC-13",
+      "GC-14",
+      "GC-15",
+      "GC-17",
+      "GC-18",
+      "PF-11",
+      "PF-14",
+      "SP-PR-173",
+      "SP-PR-174",
+      "CM-42",
+      "GC-71",
+      "MA-905",
+      "AS-5002",
+      "AS-5003",
+      "AS-5004",
+      "PM-28",
+      "SP-PR-180"
+    ]
+  },
+  {
+    "id": "SC-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Pull request status on the thread",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "The thread row and the details card show the state and the checks of the linked pull request.",
+    "files": [
+      "apps/web/src/components/chat/ThreadDetailsPrRow.tsx",
+      "apps/web/src/components/chat/ThreadDetailsPrRows.tsx",
+      "apps/web/src/components/ThreadStatusIndicators.tsx",
+      "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+      "apps/web/src/components/pullRequest/pullRequestIcons.tsx",
+      "apps/web/src/components/pullRequest/pullRequestPresentation.tsx",
+      "apps/web/src/state/pullRequests.ts",
+      "apps/web/src/lib/openPullRequestLink.ts",
+      "packages/client-runtime/src/threadPullRequests.ts",
+      "packages/client-runtime/src/pullRequestChecks.ts",
+      "apps/server/src/orchestration-v2/PullRequestSyncReactor.ts"
+    ],
+    "bears": [
+      "GC-72",
+      "GC-A1",
+      "LP-293",
+      "SP-AP-40",
+      "SP-AP-82",
+      "CM-42",
+      "GC-71",
+      "GC-70",
+      "PM-24",
+      "AS-5001",
+      "RD-1801",
+      "RD-1445",
+      "RD-1446"
+    ]
+  },
+  {
+    "id": "SC-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Open pull request links in the app",
+    "reason": "Review in the app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "does": "A setting opens pull request and commit links in t3code, not in the external browser.",
+    "files": ["docs/user/diffs.md", "apps/web/src/components/settings/SettingsPanels.logic.ts"],
+    "bears": []
+  },
+  {
+    "id": "SC-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Remove agent credits on merge",
+    "reason": "Merge in the app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "does": "A setting removes agent co-author trailers from GitHub merge commits.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/settings/ProjectDefaultsSettings.tsx"],
+    "bears": []
+  },
+  {
+    "id": "SC-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Pull request sharing across machines",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "does": "One machine reads or acts on pull requests through a second machine that has the sign-in.",
+    "files": [
+      "docs/user/source-control.md",
+      "apps/web/src/components/settings/PullRequestRoutingSettings.tsx"
+    ],
+    "bears": []
+  },
+  {
+    "id": "SC-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Sign in with a GitHub app (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A button starts a device-code sign-in (**Copy code & open GitHub**). The person installs the app on an organization and signs out. The text promises a higher API rate limit than a token.",
+    "files": [
+      "apps/web/src/components/settings/SourceControlAppSignInSettings.tsx",
+      "packages/source-control-github/src/server/GitHubAppSignIn.ts"
+    ],
+    "bears": ["GC-70"]
+  },
+  {
+    "id": "SC-18a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Details card: Resolve, Fix, Ready, list of checks (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "The row shows one action for the state: **Resolve** (conflicts), **Ready**, **Fix** (failed checks), **Merge** (with confirm). Resolve and Fix put a task in the composer of the thread, or start a thread. A popover lists the checks. An eye icon stops the watch.",
+    "files": [
+      "apps/web/src/components/chat/ThreadDetailsPrRow.tsx",
+      "apps/web/src/components/chat/ThreadDetailsPrRows.tsx",
+      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts",
+      "apps/web/src/components/pullRequest/PullRequestChecksPopover.tsx",
+      "apps/web/src/components/pullRequest/pullRequestPresentation.tsx",
+      "apps/web/src/components/pullRequest/usePullRequestActions.ts",
+      "apps/web/src/hooks/usePullRequestChecksRefresh.ts",
+      "packages/client-runtime/src/pullRequestChecks.ts",
+      "apps/server/src/pullRequest/PullRequestService.ts",
+      "apps/server/src/orchestration-v2/PullRequestWatchReactor.ts"
+    ],
+    "bears": ["GC-72", "GC-A1", "LP-293", "CM-42", "GC-15", "GC-70", "GC-73", "TO-11", "LP-290", "SC-18b"]
+  },
+  {
+    "id": "SC-18b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Details card: Merge (N)",
+    "reason": "Merge stays on GitHub",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "does": "The row shows one action for the state: **Resolve** (conflicts), **Ready**, **Fix** (failed checks), **Merge** (with confirm). Resolve and Fix put a task in the composer of the thread, or start a thread. A popover lists the checks. An eye icon stops the watch.",
+    "files": [
+      "apps/web/src/components/chat/ThreadDetailsPrRow.tsx",
+      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts"
+    ],
+    "bears": []
+  },
+  {
+    "id": "SC-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Give a pull request to an agent from the pull request page (N)",
+    "reason": "Needs the page",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "does": "On the pull request: **Ask a question**, **Explain this PR**, fix the findings, **Resolve conflicts**. On a comment: **Fix in a thread**, **Add to chat**. On diff lines: **Add to agent**. On a guide stop: **Ask agent**. Each opens a thread with the context, or fills the composer.",
+    "files": [
+      "apps/web/src/components/pullRequest/PullRequestActionsMenu.tsx",
+      "apps/web/src/components/pullRequest/PullRequestReviewAnnotation.tsx",
+      "apps/web/src/components/pullRequest/PullRequestCodeTab.tsx",
+      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts"
+    ],
+    "bears": []
+  },
+  {
+    "id": "SC-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Cards on pull request links and issue links in messages (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A pull request link or an issue link in a message shows a card with its state. A click opens it in the app.",
+    "files": [
+      "apps/web/src/components/ChatMarkdown.tsx",
+      "apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx",
+      "apps/web/src/components/issue/IssueLinkPreview.tsx",
+      "apps/web/src/components/issue/issuePresentation.tsx",
+      "apps/web/src/components/pullRequest/pullRequestPresentation.tsx",
+      "apps/web/src/components/pullRequest/pullRequestIcons.tsx",
+      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts",
+      "apps/web/src/state/pullRequests.ts",
+      "packages/client-runtime/src/changeRequestLinks.ts",
+      "packages/client-runtime/src/issueLinks.ts",
+      "packages/shared/src/pullRequestAnchor.ts",
+      "apps/server/src/pullRequest/PullRequestService.ts",
+      "apps/server/src/issue/IssueService.ts"
+    ],
+    "bears": ["GC-A1", "FS-A2", "LP-250", "LP-254", "GC-70", "GC-72", "PM-22", "MA-614"]
+  },
+  {
+    "id": "SC-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Link a review on a host with no integration (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "The agent links a custom HTTP(S) review URL with a repository path and a number. The link is saved. No status shows.",
+    "files": ["docs/user/source-control.md", "apps/server/src/pullRequest/pullRequestTarget.ts"],
+    "bears": []
+  },
+  {
+    "id": "SC-22",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Default merge method (N)",
+    "reason": "Merge in the app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "does": "A setting gives the default (merge, squash, rebase, fast-forward) for an environment, with a project override.",
+    "files": [
+      "apps/web/src/components/settings/ProjectDefaultsSettings.tsx",
+      "packages/contracts/src/settings.ts"
+    ],
+    "bears": []
+  },
+  {
+    "id": "IS-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Issues page",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A page lists issues from all connected trackers, with filters, search, and saved views.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/issue/IssuesPage.tsx"],
+    "bears": []
+  },
+  {
+    "id": "IS-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Issue detail",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "The person reads an issue, comments, edits it, and moves it to a new state.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/issue/IssueDetailPanel.tsx"],
+    "bears": []
+  }
+]

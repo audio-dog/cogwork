@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The Permissions select with real Harnesses: the build decides if the default can be a mode that some Harness does not have, and what the option shows then (see SP-TH-83). The composer shows such a mode disabled, with the cause \"Cursor doesn't support approvals yet.\" below its label.",
+    "words": "The Permissions select with real Harnesses: the default can be each of the four Permission modes, and no option is disabled (SP-TH-17). Each of the three Harnesses has the four modes, because Cursor gets the approval request in the first build (CU-04). The composer does not show the cause \"Cursor doesn't support approvals yet.\".",
     "reason": "The Settings select has no Harness, so no option is disabled. | `layout-prototype-composer-model.tsx:123-136`, HI-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"

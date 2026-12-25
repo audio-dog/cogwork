@@ -1,0 +1,430 @@
+[
+  {
+    "id": "GI-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Workspace\" shows \"Previous worktree\" with \"fix/login\". A person selects it. The row below the composer card shows \"Current worktree\" and \"fix/login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.tsx#L737"
+    ],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": []
+  },
+  {
+    "id": "GI-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected \"Previous worktree\" with \"fix/login\" and sends a message. The agent starts in the worktree folder of `fix/login`, and the disk has no new worktree folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L17"
+    ],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["GC-03"]
+  },
+  {
+    "id": "GI-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No thread of a Project works in a worktree folder, and a thread of a different Project does. A person opens the menu \"Workspace\" on the home screen with the first Project. The menu has no \"Previous worktree\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L159"
+    ],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": []
+  },
+  {
+    "id": "GI-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The only thread of a Project that works in a worktree folder is archived. A person opens the menu \"Workspace\" on the home screen with that Project. The menu has no \"Previous worktree\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L173"
+    ],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": []
+  },
+  {
+    "id": "GI-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project whose newest worktree thread is on `fix/login`, and the keyboard focus is in the composer. A person presses Cmd+Shift+L (Ctrl+Shift+L on Windows and Linux). The row below the composer card shows \"Current worktree\" and \"fix/login\", and the focus stays in the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["KB-42"]
+  },
+  {
+    "id": "GI-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Composer\" has the row \"Composer: Previous Worktree\" with the key caps of `Mod+Shift+L`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["KB-42"]
+  },
+  {
+    "id": "GI-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs in a thread that works in a worktree folder. A person sends a message in a second thread on the same folder. The agent of the second thread starts at once, and the turn of the first thread continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["GC-05"]
+  },
+  {
+    "id": "GI-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run works in a worktree folder. A person sends a message in a chat thread on the same folder. The agent of the chat thread starts at once, and the Run stays active.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["GC-05"]
+  },
+  {
+    "id": "GI-03.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs in the thread \"Fix login\" in a worktree folder. A person opens a second thread on the same folder. A notice above the composer shows \"Fix login is working in this folder.\" and the button \"Open thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["AS-4601", "GC-05"]
+  },
+  {
+    "id": "GI-03.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Turns run in the threads \"Fix login\" and \"Add tests\", which work in one worktree folder. A person opens \"Fix login\" and then \"Add tests\". The first shows \"Add tests is working in this folder.\", and the second shows \"Fix login is working in this folder.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["AS-4601", "GC-05"]
+  },
+  {
+    "id": "GI-03.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The notice \"Fix login is working in this folder.\" shows above the composer. A person clicks \"Open thread\". The thread \"Fix login\" opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["AS-4601"]
+  },
+  {
+    "id": "GI-03.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The notice \"Fix login is working in this folder.\" shows above the composer. The turn of \"Fix login\" ends. The notice goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["AS-4601"]
+  },
+  {
+    "id": "GI-03.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn runs in the thread \"Fix login\" in a worktree folder. A person sends a message in a second thread on the same folder. The input that the fake Harness gets for the turn has the title \"Fix login\" and the message of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-03",
+    "cites": ["GC-05", "GC-A3"]
+  },
+  {
+    "id": "GI-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new. A person opens the page Worktrees of Settings. The section \"Branches\" has the row \"Worktree branch naming\" with \"Static prefix\" first, and then the row \"Branch prefix\" with \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-11", "SP-WT-12", "SP-WT-13", "SP-WT-15", "SP-WT-83", "SP-Q310"]
+  },
+  {
+    "id": "GI-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Worktrees of Settings. The row \"Worktree branch naming\" has the description \"Choose how new worktree branches are named from your first message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-12"]
+  },
+  {
+    "id": "GI-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the select \"Worktree branch naming\". It has the options \"Static prefix\", \"Semantic prefix\" and \"Custom instructions\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-13"]
+  },
+  {
+    "id": "GI-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Semantic prefix\" in \"Worktree branch naming\". The row shows \"The model chooses a prefix that describes the work, such as feat/add-search, fix/login-timeout, or refactor/auth.\" below its description, and the section has no row \"Branch prefix\" and no row \"Branch naming instructions\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-13", "SP-WT-14", "SP-WT-15", "SP-WT-18"]
+  },
+  {
+    "id": "GI-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Worktree branch naming\" has \"Static prefix\". A person looks at its row. The row does not show the text about the prefix that the model chooses.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-14"]
+  },
+  {
+    "id": "GI-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Static prefix\" in \"Worktree branch naming\". The row \"Branch prefix\" shows with the description \"For example, cogwork or cogwork/ produces cogwork/add-search. Leave empty for no prefix.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-15", "SP-WT-83"]
+  },
+  {
+    "id": "GI-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Custom instructions\" in \"Worktree branch naming\". The row \"Branch naming instructions\" shows with the description \"Appended to the naming prompt. The model returns the complete branch name; no prefix or suffix is added.\" and an empty text area with the placeholder \"Use julius/ followed by the issue ID and a short description.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-18", "SP-WT-19", "SP-Q309"]
+  },
+  {
+    "id": "GI-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Worktree branch naming\" has \"Custom instructions\". A person looks at the section \"Branches\". It has no row \"Branch prefix\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-15", "SP-WT-18"]
+  },
+  {
+    "id": "GI-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Branch prefix\" has \"ts\". A person selects \"Semantic prefix\" and then \"Static prefix\" in \"Worktree branch naming\". \"Branch prefix\" has \"ts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-13"]
+  },
+  {
+    "id": "GI-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \" ts \" into \"Branch prefix\" and moves the focus out of the field. `settings.jsonc` has \"ts\" for `worktrees.branchPrefix`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-16"]
+  },
+  {
+    "id": "GI-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"ts\" into \"Branch prefix\" and presses Enter. `settings.jsonc` has \"ts\" for `worktrees.branchPrefix`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-72"]
+  },
+  {
+    "id": "GI-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes \"Branch prefix\" empty and moves the focus out of the field. The field shows the placeholder \"No prefix\", and `settings.jsonc` has an empty text for `worktrees.branchPrefix`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-16"]
+  },
+  {
+    "id": "GI-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a text with a space at each end into \"Branch naming instructions\" and moves the focus out of the text area. `settings.jsonc` has the text without the two spaces.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-19"]
+  },
+  {
+    "id": "GI-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Worktree branch naming\" has \"Custom instructions\", and then `settings.jsonc` does not parse. A person clicks into the text area \"Branch naming instructions\" and types. The text area does not take the text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-19"]
+  },
+  {
+    "id": "GI-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`settings.jsonc` has \"custom\" for the naming, \"ts\" for the prefix, and a text for the instructions. A person clicks \"Reset Worktree branch naming to default\", which has the tooltip \"Reset to default\". The naming is \"Static prefix\", \"Branch prefix\" has \"ts\", and `settings.jsonc` still has the instructions.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-21"]
+  },
+  {
+    "id": "GI-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Branch prefix\" has \"ts\" for all Projects. A person clicks \"Reset Branch prefix to default\", which has the tooltip \"Reset to default\". The field shows \"cogwork\", and the button goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-22", "SP-WT-83"]
+  },
+  {
+    "id": "GI-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Branch naming instructions\" has a text for all Projects. A person clicks \"Reset Branch naming instructions to default\". The text area is empty, and the button goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-23"]
+  },
+  {
+    "id": "GI-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`settings.jsonc` has \"cogwork\" for `worktrees.branchPrefix`. A person opens the page Worktrees with \"All projects\". The row \"Branch prefix\" shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-85", "SP-WT-22"]
+  },
+  {
+    "id": "GI-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the Project \"docs-site\" on the page Worktrees and types \"docs\" into \"Branch prefix\". With \"All projects\", the field still shows \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-15", "SP-WT-16"]
+  },
+  {
+    "id": "GI-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Branch prefix\" has \"docs\" for the Project \"docs-site\" and \"cogwork\" for all Projects, and the Harness gives the name \"add search\". A person starts a thread with \"New worktree\" in \"docs-site\". Its branch is `docs/add-search`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-15", "SP-WT-58"]
+  },
+  {
+    "id": "GI-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"cogwork\" has `worktrees.branchPrefix` with \"team\". A person selects \"cogwork\" on the page Worktrees. The row \"Branch prefix\" shows \"cogwork\", and the warning \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-101", "SP-WT-15", "SP-FR-134"]
+  },
+  {
+    "id": "GI-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Worktree branch naming\" has \"Semantic prefix\". A person searches \"Branch prefix\" in Settings and clicks the result \"Branch prefix\". The page Worktrees shows with the focus on the row \"Worktree branch naming\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-17"]
+  },
+  {
+    "id": "GI-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Branch naming instructions\" in Settings and clicks the result. The page Worktrees shows with the focus on the row \"Worktree branch naming\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-20"]
+  },
+  {
+    "id": "GI-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"refactor\" in Settings. The results have \"Worktree branch naming\" with \"Worktrees › Branches\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["SP-WT-12"]
+  },
+  {
+    "id": "GI-04.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Branch prefix\" has \"cogwork\", and the Harness gives the name \"add search\". A person sends the first message of a thread with \"New worktree\". The branch of the worktree folder is `cogwork/add-search`, and the branch row of the details card shows \"cogwork/add-search\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "GI-04",
+    "cites": ["GC-14", "SP-WT-58", "GC-A2"]
+  }
+]

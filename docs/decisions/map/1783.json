@@ -1,0 +1,25 @@
+[
+  {
+    "ticket": 1783,
+    "read": "c14a6de3",
+    "statements": 26,
+    "items": [
+      {
+        "words": "A case fails when an edit [of the Cursor SDK patch] does not apply, but only by a time limit: the bu",
+        "rows": ["MA-120"]
+      },
+      {
+        "words": "A live run on Cursor leaves a folder in ~/.cursor/projects/. The live run must remove it.",
+        "rows": ["MA-121"]
+      },
+      {
+        "words": "The Codex driver lists each command as background work, also a foreground command. The adapter of th",
+        "rows": ["MA-122"]
+      },
+      {
+        "words": "RM-05 does not decide how a Scenario instance gives the input to the Cursor program of the app",
+        "rows": ["MA-131"]
+      }
+    ]
+  }
+]

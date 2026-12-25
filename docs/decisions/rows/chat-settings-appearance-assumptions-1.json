@@ -1,0 +1,193 @@
+[
+  {
+    "id": "AS-3301",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-236 and SP-AP-195 give the color scheme and the theme owners a Setting definition, a check of the value and the reset rule \"the file holds the key\", SP-AP-182 says that the tiles and the theme cards obey the read-only rule and show a problem, and the prototype shows none of these. No row gives the place or the words. The spec assumes that the two block headings do the work of a row title. The reset button \"Reset Color scheme to default\" is after \"Color scheme\", and the reset button \"Reset Themes to default\" is after \"Themes\". The reset of \"Themes\" removes the theme of light mode and the theme of dark mode, also when the file has only one of the two. The warning text of a value that is not valid shows below the heading. A theme that Cogwork does not have is not valid, the theme of that mode is \"Cogwork\", and the expected value in the text is \"a theme of this machine\". While the file does not parse, the tiles, the cards and their circles do not react, and a tooltip gives the reason. The other choice: each theme card that is an owner has its own reset button for its mode.",
+    "reason": "SP-Q106 says that each of the two is a setting because it has a default and a reset. SP-FR-109 puts the reset button after the title.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3303",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-214 leaves the place and the form of a custom theme to the build, MA-Q11 gives each custom theme one file in the Data folder, and LO-2 cuts the card of a published theme, which t3code keeps apart from a custom theme. The spec assumes one kind of custom theme. Each one is a file `themes/<theme id>.json` in the Data folder, in the JSON form of a t3code theme file. The theme editor, \"Add theme\" and the Tool `settings` write these files, and a person can write them by hand. The daemon watches the folder, so a change shows with no restart. Each custom theme has the card with four actions (SP-AP-226), whoever wrote it. A file that is not valid gives no card and changes no other theme. An image with the same base name is the background image of the theme. The other choice: a theme of an agent has a card with \"Duplicate theme\" only, as in t3code.",
+    "reason": "MA-Q11 says that the Tool and the theme editor write the same files. The folder `themes`, the form and the image are those of t3code (`environmentTheme.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3304",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-211, SP-AP-212, SP-AP-218, SP-AP-221 and SP-AP-229 give texts and states for faults that no Scenario can cause, and SP-AP-212 says that Cogwork writes its own second sentence. The spec assumes these texts. A new theme that Cogwork cannot write: the toast \"Could not save your theme\" with \"Cogwork could not write the theme to the Data folder, so the change was not kept.\" In the theme editor: \"Name your theme first.\", \"Could not save the theme.\" and \"Could not create the theme.\" A remove that fails: the toast \"Couldn’t remove theme\" with \"Try again.\" In the dialog \"Add a theme\", while Cogwork reads a file, the button \"Choose files\" is disabled and shows \"Reading…\", and the button \"Add theme\" is disabled. The other texts of the dialog are \"Could not read that file. Paste the JSON below instead.\", \"That theme file is invalid.\", \"{file name}: not a theme file\", \"{theme name}: could not install\", \"{theme name}: failed\", \"Open VSX search failed.\", \"Installed themes could not be read.\" and \"That theme could not be added.\" The other choice: the second sentence of t3code, which names the storage of the browser.",
+    "reason": "SP-AP-214 and MA-Q11 put a custom theme into the Data folder, so the sentence names that place. The other texts are those of the rows.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-AP-212", "SP-AP-229"]
+  },
+  {
+    "id": "AS-3305",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-209 gives the text of the fold \"Custom CSS\" with the sentence \"Web and desktop only.\", and Cogwork has no web client and no mobile app. The spec assumes that the text leaves this sentence out: \"Saved with this theme and included when you export it. Rules that load remote files are ignored.\" The other choice: the text of t3code with the sentence.",
+    "reason": "The sentence separates the web and the desktop from the mobile app of t3code. SP-AP-216 and SP-AP-212 also change a t3code text that is not true for Cogwork.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3306",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-27 says that a slider writes its value on each change of a drag, and SP-AP-170 says that Cogwork writes when the person releases the thumb and that `null` is not valid. SP-FR-132 gives the text \"Expected null or a number from …\" for each number. The spec assumes that SP-AP-170 wins. During a drag, the value box and the app change, and the file does not. The release of the thumb, and each key, writes the value. For the sliders and for the font sizes, the text of a value that is not valid is \"Expected a number from {minimum} to {maximum}.\", with no \"null\". The other choice: a write on each step, and the text of SP-FR-132.",
+    "reason": "SP-AP-170 is a row of the table \"The build must also make\", which corrects the prototype on purpose (AS-405).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3307",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-150 says that the pickers of the monospace, code and terminal fonts list only monospace fonts, and SP-AP-178 gives a toast for a person who picks a font that is not monospace. With the list of SP-AP-150 no person can pick one. The spec assumes that the list has only monospace fonts, and that the toast shows only when the test of the font at the pick says that it is not monospace. No Scenario can reach that case, so the test of AS-3311 has the toast. The other choice: the list has each font, and the toast is the only check, as in t3code.",
+    "reason": "The maintainer accepted the prototype, and its list has only monospace fonts. The toast stays for a font that the list got wrong.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3308",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-179 says that a row with a font that is not installed says so and names the font that the app uses, and no row gives the words. The spec assumes a warning text at the row: \"“{font}” is not installed on this machine. Cogwork uses {default font}.\" The button keeps the name of the stored font, and the value stays in the file. The other choice: no text, as in t3code.",
+    "reason": "t3code has no such text. The form is that of a problem at the row (SP-FR-146), but the value is valid, so the banner does not count it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3309",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-148 gives the first item of each font list the words \"System default\", and SP-AP-232 says that these words are not correct for \"Prompt font\", whose default is the interface font. The spec assumes the word \"default\" for the item of \"Prompt font\", and \"System default\" for the others. The other choice: \"Same as interface font\".",
+    "reason": "SP-AP-232 asks for clear words and gives none, and \"default\" is the word of t3code (CD-08).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3310",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-126, SP-AP-127, SP-AP-130 and SP-AP-148 show \"SF Pro\" as the name of the default interface font, and MA-604 gives Cogwork the font Public Sans, which the app contains (LP-171). The spec assumes that the default stays Public Sans, and that each of these places shows \"Public Sans\". The other choice: the default interface font becomes SF Pro.",
+    "reason": "The name in the prototype is a fixed text, and the prototype showed its own text in Public Sans. t3code shows the name of the font that the default gives (`resolveDefaultFamilyLabel`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3311",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-177 asks for the state of a font row while the list of fonts loads, and for the state when the app cannot get the list. No Scenario can reach the two. The spec assumes that the row shows a text field in both states, as in t3code. Its placeholder is the name of the default font. It shows as not valid while its text is not an installed font, or is not a monospace font in a row that needs one. When the list arrives, the picker takes the place of the field. The same test has the toast of AS-3307: a person picks a font of the list, and the test of the font says that it is not monospace. The toast shows \"“{font}” isn't monospace\" with \"Code and terminal need a fixed-width font, so the current font was kept.\", and the font of the row does not change. The other choice: a picker that is disabled while the list loads.",
+    "reason": "SP-AP-177 describes the text field of t3code, and t3code shows it also before the list arrives (`TypographySettings.tsx`).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-AP-177", "SP-AP-178"]
+  },
+  {
+    "id": "AS-3312",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-231 asks for \"Font smoothing\" on a system that is not macOS, and a Scenario has macOS as its platform (AS-2322). The spec assumes that on a different system the row does not show, the settings search does not find it, and a value of the key in the file has no effect and is no problem. The other choice: the search finds it and the row says that it is for macOS.",
+    "reason": "SP-AP-231 gives this result.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-AP-231"]
+  },
+  {
+    "id": "AS-3313",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-234 asks if the real panels ignore the time of \"Panel animations\" when the system asks for less motion, and a line cannot end in a motion. The spec assumes that they do: with less motion, each panel opens and closes at once. With no such request, the sidebar, the right panel and the terminal drawer take the number of milliseconds of the setting, and at 0 they change at once. The other choice: the setting has priority over the request of the system.",
+    "reason": "SP-AP-60 has this rule for the preview, and t3code has it for the panels (`panelAnimations.ts`).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-AP-234", "SP-AP-60"]
+  },
+  {
+    "id": "AS-3314",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-12 and SP-AP-20 take the colors of the card \"Cogwork\" from the data of the prototype, which has an indigo action color, and MA-604, MA-606 and MA-607 give the app a primary color with no tint. The spec assumes that the circles of the card \"Cogwork\" and the drawings of the tiles use the colors of MA-606 and MA-607, so a drawing looks like the app. The five other cards keep the colors of the prototype data. The other choice: the colors of the prototype data for the card \"Cogwork\" too.",
+    "reason": "The card shows the theme that a click selects. The data of the prototype comes from the standard theme of t3code.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3315",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "ST-08 names the t3code command `t3 theme set`, and no row gives the `cogwork` command line a command for themes. The spec assumes that Cogwork has none. A person selects a theme on the page Appearance, in the command palette or in the file `settings.jsonc`, and an agent uses the Tool `settings`. The other choice: `cogwork theme set`, `cogwork theme clear` and `cogwork theme show`.",
+    "reason": "SET-02 makes the Settings file the way to change a setting outside the app, and TO-11 gives the agent one Tool. A theme whose CSS hides the app is changed with `Mod+Alt+A` (KB-72) or in the file.",
+    "sources": [],
+    "proof": "structure-check",
+    "state": "open"
+  },
+  {
+    "id": "AS-3316",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SET-24 says that Cogwork does not write to a `settings.jsonc` that does not parse, and SP-FR-116 makes only the controls of Settings read-only. A key, the command palette, the theme editor and the dialog \"Add a theme\" also change the color scheme or the selected theme. The spec assumes that such a change then does nothing to the colors. For the App command \"Appearance: Cycle\" and for a theme or a color scheme of the command palette, a toast shows \"Couldn’t save theme selection\" with \"settings.jsonc does not parse. Repair the file to change this setting.\" A new theme in the theme editor shows \"Theme saved, but it could not be made active. Try again.\" and the editor stays open. An added theme shows \"Theme added, but it could not be selected. Try again.\" and the dialog stays open. In the two cases Cogwork removes the file of the new theme again, so that the second try works. The other choice: the second line of the toast is \"Try again.\" (SP-AP-166).",
+    "reason": "SP-AP-166, SP-AP-211 and SP-AP-221 give the titles and the texts, and t3code removes the new theme again. A second try cannot work before the person repairs the file, so the toast gives the sentence of SP-FR-172.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3317",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-236 asks for a check of the thread details items, SP-FR-132 needs the expected value in the problem text, and AS-3236 gives the rule for a list. No row gives the expected value for this list. The spec assumes \"a list of thread details items\". The other choice: \"a list\", with no name for the items.",
+    "reason": "AS-407 has the same form for two other lists: \"a list of up to 8 snooze options\".",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3318",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-76 says that each paragraph or code block appears as soon as it is complete, and LP-235 says that a reply streams one block at a time. In t3code, the text that is not complete also shows when the agent sends no new text for 800 ms, and no row speaks of that case. The spec assumes that Cogwork does not do this: a paragraph or a code block that is not complete stays out of the timeline while its message is open, for each length of the pause. It shows when it is complete, or when the message ends. The other choice: after a pause of 800 ms the timeline shows all text that the agent sent, as in t3code (`assistantStreaming.ts`).",
+    "reason": "The description of SP-TH-76 is the promise to the person, and a half code block breaks it. TC-01.8 has the same result.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

@@ -1,0 +1,369 @@
+[
+  {
+    "id": "DI-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/a.ts` is open in the right panel. A person types a text and opens a different file at once. The first file on the disk has the new text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/fileSaveSessions.ts#L211"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/a.ts` is open in the right panel. A person types a text and presses `Mod+Z`. The text goes from the file in the right panel and from the file on the disk.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1026"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/a.ts` is in the preview tab of the right panel. A person types a text in the file, and then clicks `b.ts` in the tab \"Files\". The right panel has a tab \"a.ts\" and a tab \"b.ts\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1357"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/a.ts` is open in the right panel. A turn changes the file on the disk. The right panel shows the new text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1630"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `locked.txt` of the working folder is open in the right panel, and the disk refuses a write to it. A person types a text. A toast shows \"Could not save file\", and the text of the person stays in the right panel.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/fileSaveSessions.ts#L202"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A file outside the working folder is open in the right panel. A person clicks in the text and types `x`. The text does not change.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L39",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2043"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A file outside the working folder is open in the right panel. The header of the file has no button \"Show file explorer\" and no button \"Hide file explorer\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1835",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/filePreviewMode.ts#L40"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/a.ts` is open in the right panel. The header shows the path as the parts \"cogwork\", \"src\" and \"a.ts\", with \"a.ts\" as the current part.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L314"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/lib/a.ts` is open in the right panel. A person clicks \"src\" in the path of the header. The right panel shows the files of the folder `src`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L287",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1608"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/a.ts` is open in the right panel. A person clicks the arrow \"Browse src\" in the path of the header. A menu shows the folders and then the files of `src`, and `a.ts` has the mark of the current file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L254",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L157"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Browse src\" of the path is open, and `src` has the folder `lib`. A person clicks `lib`. The menu shows \"Back to src\" and the files of `lib`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L122",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L185"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Browse src\" of the path is open. A person clicks `b.ts` in the menu. The right panel shows the text of `src/b.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L159"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `src` has the empty folder `tmp`, and `src/a.ts` is open in the right panel. A person clicks the arrow \"Browse src\" in the path of the header, and then `tmp` in the menu. The menu shows \"This folder is empty.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L150"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/a.ts` is open in the right panel. A person clicks \"Hide file explorer\" in the header of the file. The tree of the files beside the text goes, and the button becomes \"Show file explorer\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1837"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Hide file explorer\" in the header of a file, and starts the app again. The open file shows no tree beside its text, and `settings.jsonc` has no key for it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1310"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": ["SET-07"]
+  },
+  {
+    "id": "DI-05.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/a.ts` is open in the right panel. Its tree of the files is open, and the row of `src/a.ts` in the tree is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2091"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/gone.ts` is open in the right panel, and it goes from the disk. A person closes the tab and presses `Mod+Shift+T`. The panel shows \"The file could not be accessed or read. It may be missing or inaccessible.\", then \"Attempted path\" with the path, then \"Workspace folder:\" with the working folder and \"Check the link's path or locate the file in Files.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1986",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/filePreviewMode.ts#L33"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": ["KB-85", "AS-304"]
+  },
+  {
+    "id": "DI-05.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder has a text file of 5 MB. A person clicks it in the tab \"Files\". The right panel shows the text of the file up to its last line, and an `x` that the person types does not change it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L39",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1528",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1941"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder has an empty file. A person clicks it in the tab \"Files\" and types `x`. The file on the disk has the text `x`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2057"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on, and a line of an open file is longer than the panel is wide. The line shows on two or more lines.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1368"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-05.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is off, and a line of an open file is longer than the panel is wide. The line stays on one line, and the file scrolls to the side.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1368"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-05.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Separate fonts\" is off, and a person selects \"16 px\" in the row \"Monospace font\" on the page Appearance of Settings. The person opens `src/a.ts` in the right panel. The text of the file has the font size 16 px.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": ["SP-AP-180", "SP-AP-136"]
+  },
+  {
+    "id": "DI-05.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person scrolls an open file to line 200, opens a different tab of the right panel, and goes back. The file shows line 200.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L663"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a folder with the folder `src` and the file `README.md`. A person opens the tab \"Files\" of the right panel. The tab shows a tree with `src` and then `README.md`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L40",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L743"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["LP-148", "LP-153", "MA-616"]
+  },
+  {
+    "id": "DI-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the thread of a Run that works in a worktree folder, and opens the tab \"Files\". The tree shows the files of the worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["WR-67"]
+  },
+  {
+    "id": "DI-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project works in a Scratch folder with the file `notes.md`. A person opens the tab \"Files\". The tree shows `notes.md`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["AS-304", "LP-148"]
+  },
+  {
+    "id": "DI-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the tab \"Files\" for the first time. The folders of the tree are closed.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L347"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the closed folder `src` in the tab \"Files\". The files of `src` show below it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L458"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  }
+]

@@ -1,0 +1,388 @@
+[
+  {
+    "id": "TC-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, \"Send shortcut\" is \"Enter\", and a person opens the page Chat. The row \"Follow-up behavior\" has the description \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter to do the opposite for one message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-8", "SP-CH-21", "SP-CH-22", "AS-4301"]
+  },
+  {
+    "id": "TC-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, the page Chat is open, and a person selects \"⌘ + Enter for multiline prompts\" in the row \"Send shortcut\". The description of \"Follow-up behavior\" is at once \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter for single-line prompts or ⌘ + Shift + Enter for multiline prompts to do the opposite for one message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-8", "SP-CH-3", "SP-CH-15", "AS-4301"]
+  },
+  {
+    "id": "TC-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, the page Chat is open, and a person selects \"⌘ + Enter always\" in the row \"Send shortcut\". The description of \"Follow-up behavior\" is at once \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Shift + Enter to do the opposite for one message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-8", "SP-CH-3", "SP-CH-15", "AS-4301"]
+  },
+  {
+    "id": "TC-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and a person selects \"Queue\". The description of the row does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-8"]
+  },
+  {
+    "id": "TC-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Send shortcut\" is \"⌘ + Enter always\", \"Follow-up behavior\" is \"Steer\", the agent works, and the queue is empty. A person types \"Use tabs\" and presses Mod+Shift+Enter, and \"Use tabs\" shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-KB-217", "SP-CH-15"]
+  },
+  {
+    "id": "TC-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Send shortcut\" is \"⌘ + Enter always\", \"Follow-up behavior\" is \"Steer\", and the agent works. A person types \"Use tabs\" and presses Mod+Enter, and the timeline shows \"Use tabs\" with the mark of a steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-KB-217", "SP-CH-15"]
+  },
+  {
+    "id": "TC-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Send shortcut\" is \"⌘ + Enter for multiline prompts\", \"Follow-up behavior\" is \"Steer\", the agent works, and the queue is empty. A person types a message of two lines and presses Mod+Shift+Enter, and the message shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-KB-217", "SP-CH-8"]
+  },
+  {
+    "id": "TC-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Send shortcut\" is \"⌘ + Enter for multiline prompts\", \"Follow-up behavior\" is \"Steer\", and the agent works. A person types a message of one line and presses Mod+Enter, and the message shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-8"]
+  },
+  {
+    "id": "TC-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Send shortcut\" is \"⌘ + Enter always\", and a person opens the \"Command\" menu of \"Add keybinding\" on the page Keybindings. The item \"Composer: Opposite Queue or Steer Action\" shows the key label of Mod+Shift+Enter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-KB-217", "SP-CH-15", "SP-KB-104"]
+  },
+  {
+    "id": "TC-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Send shortcut\" is \"⌘ + Enter always\", and a person opens the page Keybindings. The key caps of the row \"Composer: Opposite Queue or Steer Action\" show Mod+Enter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-KB-217"]
+  },
+  {
+    "id": "TC-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Send shortcut\" is \"Enter\", and a person selects \"⌘ + Enter always\" on the page Chat. The keybindings file in the Data folder does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-KB-217"]
+  },
+  {
+    "id": "TC-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, \"Send shortcut\" is \"Enter\", and a person changed the key of \"Composer: Opposite Queue or Steer Action\" to Mod+J on the page Keybindings. The person opens the page Chat, and the description of \"Follow-up behavior\" is still \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter to do the opposite for one message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["AS-4301", "SP-CH-21"]
+  },
+  {
+    "id": "TC-04.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, \"Send shortcut\" is \"Enter\", and a person removed each key of \"Composer: Opposite Queue or Steer Action\" on the page Keybindings. The person opens the page Chat, and the description of \"Follow-up behavior\" is still \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter to do the opposite for one message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["AS-4301"]
+  },
+  {
+    "id": "TC-04.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected \"Queue\" in the row \"Follow-up behavior\", and puts the pointer on the reset button after its title. The tooltip is \"Reset to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-7", "SP-FR-110", "SP-CH-20"]
+  },
+  {
+    "id": "TC-04.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Follow-up behavior\" shows \"Queue\" and the button \"Reset Follow-up behavior to default\". A person clicks the button, and the select shows \"Steer\", the button goes away, and `settings.jsonc` has no key `followUps.behavior`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-FR-109", "SP-FR-112", "SP-CH-7"]
+  },
+  {
+    "id": "TC-04.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `followUps.behavior` with the value `steer`, and a person opens the page Chat. The row \"Follow-up behavior\" shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-FR-110", "SP-CH-7", "SP-CH-20"]
+  },
+  {
+    "id": "TC-04.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has no key `followUps.behavior`, and a person opens the page Chat. The row \"Follow-up behavior\" shows no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-FR-112", "SP-CH-20"]
+  },
+  {
+    "id": "TC-04.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and a person puts the pointer on the select of \"Follow-up behavior\". The select does not react, and the tooltip is \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-16", "SP-FR-116", "SP-FR-172"]
+  },
+  {
+    "id": "TC-04.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and a person moves the keyboard focus to the select of \"Follow-up behavior\". A focus ring shows around the select, and the tooltip is \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-16", "SP-FR-117", "SP-FR-172"]
+  },
+  {
+    "id": "TC-04.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Follow-up behavior\" shows \"Queue\" and its reset button. A person changes `settings.jsonc` by hand, the file does not parse, and the row still shows \"Queue\" and shows no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-16", "SP-FR-251", "SP-FR-112"]
+  },
+  {
+    "id": "TC-04.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and a person changes `settings.jsonc` by hand so that the file does not parse. The agent works and the person presses Enter with a draft, and the message shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-FR-251"]
+  },
+  {
+    "id": "TC-04.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `followUps.behavior` with the value `later`, and a person opens the page Chat. The row \"Follow-up behavior\" shows \"Steer\" and the warning text \"settings.jsonc \"later\" is not valid. Expected \"queue\", \"steer\". The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-16", "SP-FR-132", "SP-FR-146"]
+  },
+  {
+    "id": "TC-04.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is selected on the page Projects of Settings. A person opens the page Chat and selects \"Queue\" in the row \"Follow-up behavior\", and `settings.jsonc` at the root of the Data folder has the key `followUps.behavior` and the Settings file of \"docs\" does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-FR-69"]
+  },
+  {
+    "id": "TC-04.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"queue steer\" in the search field of Settings. The results have \"Follow-up behavior\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-7"]
+  },
+  {
+    "id": "TC-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, and one message waits in the queue. Its dashed card is at the end of the timeline and has the button \"Send now\", a button with the tooltip \"Edit in the composer (⌥↑)\", and a button with the tooltip \"Remove from queue\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283", "HI-24"]
+  },
+  {
+    "id": "TC-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two messages wait in the queue, and a person puts the pointer on \"Send now\" of the second card. The tooltip is \"Send into the current turn\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283"]
+  },
+  {
+    "id": "TC-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The messages \"First\" and \"Second\" wait in the queue, and the agent works. A person clicks \"Send now\" on the card \"Second\", and the timeline shows \"Second\" with the mark of a steer and \"First\" stays as a dashed card.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283", "LP-229", "HI-24"]
+  },
+  {
+    "id": "TC-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The queue is held after a Stop, and it has the message \"First\". A person clicks \"Send now\" on its card, and the agent starts a turn with \"First\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["HI-24"]
+  },
+  {
+    "id": "TC-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The message \"Fix the footer\" waits in the queue. A person clicks the edit button of its card, and the composer has the text \"Fix the footer\" and the keyboard focus.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283"]
+  },
+  {
+    "id": "TC-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked the edit button of a dashed card. The card shows \"Editing in the composer\" and \"Cancel\", and the primary button of the composer is \"Update queued message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283"]
+  },
+  {
+    "id": "TC-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer was empty, and the message \"Fix the footer\" is in it for an edit. A person changes it to \"Fix the header\" and clicks \"Update queued message\", and the dashed card shows \"Fix the header\" and the composer is empty.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283", "HI-24"]
+  },
+  {
+    "id": "TC-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the message \"Fix the footer\" to \"Fix the header\" in the queue, and the turn of the agent ends. The agent starts a turn with \"Fix the header\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["HI-24"]
+  },
+  {
+    "id": "TC-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The message \"Fix the footer\" is in the composer for an edit, and a person changed the text in the composer. The person clicks \"Cancel\" on the card, and the card shows \"Fix the footer\" and \"Send now\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283"]
+  },
+  {
+    "id": "TC-05.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The message \"First\" waits in the queue. A person clicks the button \"Remove from queue\" of its card, and the timeline has no dashed card.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L53"
+    ],
+    "proof": "scenario",
+    "feature": "TC-05",
+    "cites": ["LP-283", "HI-24"]
+  }
+]

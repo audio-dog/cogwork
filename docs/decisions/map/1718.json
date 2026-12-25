@@ -1,0 +1,50 @@
+[
+  {
+    "ticket": 1718,
+    "read": "12fa26b5",
+    "statements": 40,
+    "items": [
+      {
+        "words": "Not verified: \"A message of the person at the moment when Claude Code starts a turn by itself.\"",
+        "rows": ["MA-908"]
+      },
+      {
+        "words": "Not verified: \"A long time for background work (the longest command was 93 seconds), and a tool_time",
+        "rows": ["MA-909", "MA-910"]
+      },
+      {
+        "words": "\"Record the server name and the message of the elicitation, so that the adapter can show the name of",
+        "rows": ["MA-911"]
+      },
+      {
+        "words": "Stop of one item: Codex thread/backgroundTerminals/terminate (experimental), turn/interrupt for a Su",
+        "rows": ["MA-912", "MA-913"]
+      },
+      {
+        "words": "\"Below Full access item/started has processId: null: the adapter reads thread/backgroundTerminals/li",
+        "rows": ["MA-914"]
+      },
+      {
+        "words": "Cursor: \"After 211 s the SDK sent tool-call-started again with the same callId: an adapter must igno",
+        "rows": ["MA-915"]
+      },
+      {
+        "words": "Cursor: \"The child program must stop its shells itself. The SDK does not.\" and the owner \"must recor",
+        "rows": ["MA-916"]
+      },
+      {
+        "words": "Codex, step 1 of a Stop with a steer in delivery: \"the adapter sends turn/interrupt and waits for tu",
+        "rows": ["MA-917", "MA-918", "MA-919"]
+      },
+      {
+        "words": "For the Harness test set: \"the list of cases (BW-01 to BW-70)\"",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/background-work-wake-turn:docs/research/background-work-and-wake-turn-test-set.md"
+      },
+      {
+        "words": "Not run: two Monitors at once, a Monitor with a mark, a Claude cron job, Codex multi_agent_v2, nohup",
+        "rows": ["MA-920", "MA-921", "MA-922", "MA-923", "MA-924", "MA-925", "MA-926", "MA-927"]
+      }
+    ]
+  }
+]

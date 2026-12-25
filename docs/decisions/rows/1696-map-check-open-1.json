@@ -1,0 +1,58 @@
+[
+  {
+    "id": "MA-1309",
+    "ticket": 1696,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The pull request for the live turn to `TanStack/ai` is not a part of the two specs, and no build ticket opens it. #1696 opens it, with the maintainer, in the name of the maintainer. An agent opens no issue and no pull request in `TanStack/ai` alone. #1696 waits until the build does not change the patches again: not before the first full path of the chat runs on the patched packages (a person types a message, the daemon starts a real CLI, the reply shows, with a steer). The ticket split makes the build ticket of that path a blocker of #1696. Until TanStack AI releases the change, Cogwork keeps the patches of `@tanstack/ai` and `@tanstack/ai-harness`.",
+    "reason": "Each change after a pull request is open costs a second review there. The ticket names a wait of the live turn as a part of the path also, but PO-62 moved the waits into Cogwork.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1696",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"
+    ],
+    "proof": {
+      "none": "an act for the ticket split and for #1696, not a build"
+    }
+  },
+  {
+    "id": "MA-1310",
+    "ticket": 1696,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A turn of Claude Code can have two `result` frames: a steer that comes after the reply started gives a second reply with its own `result` (MA-757). Each frame has the `usage` of its own part. The tokens of the turn are the sum of the two. The patched adapter of TanStack AI lost the usage of the first frame, so the Claude Code adapter of Cogwork must add it. t3code keeps the usage of each earlier frame and adds it when the last frame ends the turn (read in source at `61ee644f`: `steeredSegmentUsage` and `absorbHeldResult` in `apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts`). Not verified: the sum in an adapter of Cogwork. The case HT-2-02 can check it.",
+    "reason": "The Usage page and the Run record take the tokens of a turn from `harness.usage` (SS-31, SS-33). A lost frame gives a number that is too small, with no error.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1696",
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7567066775",
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1311",
+    "ticket": 1696,
+    "kind": "finding",
+    "system": "shared",
+    "words": "What the frames of Claude Code say about a steer. Taken: a `command_lifecycle` frame with `state: \"started\"` and the uuid of the steer in `command_uuid`; or a message of the CLI that has the uuid in `user_message_uuids` (or in `user_message_uuid`). Removed before the agent read it: a `command_lifecycle` frame with `state` `\"cancelled\"`, `\"discarded\"` or `\"refused\"`. The steer then runs as the next turn (HI-21), but not after a Stop of the person (HI-02). `queued` and `completed` prove nothing. When a `result` frame came before, and the adapter waited only for this steer, the adapter then ends the turn with that `result`. Read in source of t3code at `61ee644f` (`markSteersAccepted` in `ClaudeAdapterV2.ts`). `started`, `cancelled` and `user_message_uuids` ran on the real CLI. `discarded` and `refused` are not verified: no run gave them. HT-13-02 is the case.",
+    "reason": "The maintainer decided on 2026-12-09 that a steer is delivered as in t3code. An adapter that does not know the states `discarded` and `refused` keeps the steer pending with no end.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7564006303",
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7567066775"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1312",
+    "ticket": 1696,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The build ticket of the Claude Code adapter removes the patch of `@tanstack/ai-claude-code` (RD-1923), which is the last user of the request part of the live turn (PO-62). So the same ticket makes the patches of `@tanstack/ai` and `@tanstack/ai-harness` again without the request part, and it keeps the steer part. The lines of the request part (read in source, in the patches of `main` on 2026-12-17): in `@tanstack/ai`, `d.ts` 13 to 22 and 36 to 38, and `src` 124 to 139 and 150 to 156; in `@tanstack/ai-harness`, the name `'adapter-request'` for `live.name`, and the request branch at `src` 382 to 388. The steer part is `liveSteers`, `deliverSteers` and the branch for `onSteer`. The ticket makes the change on the branch of the `TanStack/ai` clone (PT-09), and the new test of MA-304 proves the steer part. Not run.",
+    "reason": "PT-05: a smaller patch is a win for the maintainer. PO-62 kept the lines only because the patch of `@tanstack/ai-claude-code` called them.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7821003632",
+      "https://github.com/audio-dog/cogwork/issues/1735#issuecomment-7820986740",
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/docs/research/harness-interaction-prototype-results.md"
+    ],
+    "proof": "structure-check"
+  }
+]

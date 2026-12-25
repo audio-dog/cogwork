@@ -1,0 +1,103 @@
+[
+  {
+    "id": "XX-5",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Move threads from version 1 of t3code (N)",
+    "reason": "Only t3code has a version 1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Never"
+    },
+    "answer": "Never",
+    "does": "First start of version 2 copies and migrates the old database. Messages migrate; sessions, diffs, and tool activity do not.",
+    "files": ["docs/user/thread-migration.md"],
+    "bears": []
+  },
+  {
+    "id": "XX-6",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Open source licences page (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "Settings → About → View licenses, with search.",
+    "files": [
+      "docs/user/open-source-licenses.md",
+      "apps/web/src/routes/_chat.settings.open-source-licenses.tsx"
+    ],
+    "bears": []
+  },
+  {
+    "id": "XX-7",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Star us on GitHub\" prompt (N)",
+    "reason": "Marketing",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Never"
+    },
+    "answer": "Never",
+    "does": "A prompt asks the person to star the repository.",
+    "files": ["apps/web/src/components/GitHubStarPrompt.tsx"],
+    "bears": []
+  },
+  {
+    "id": "ST-33",
+    "ticket": 1531,
+    "kind": "feature",
+    "system": "shared",
+    "words": "Diagnostic setting \"Save the messages of each Harness process\", off by default (N) (S)",
+    "reason": "TS-33 and TS-34 of #1531. The maintainer accepted it as one new feature for the feature list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7849471083"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "TS-33",
+      "TS-34",
+      "MA-1306",
+      "RC-01",
+      "RC-02",
+      "TS-16",
+      "TS-18",
+      "FK-21",
+      "CR-04",
+      "EP-04",
+      "SET-01",
+      "SET-09",
+      "DF-03",
+      "DF-04",
+      "AS-3260",
+      "AS-3261",
+      "SP-FR-115",
+      "SP-HA-209",
+      "SP-HA-3",
+      "TS-36",
+      "RD-1005",
+      "RD-1012",
+      "RD-1020",
+      "RD-917",
+      "AS-7401",
+      "AS-3262"
+    ]
+  }
+]

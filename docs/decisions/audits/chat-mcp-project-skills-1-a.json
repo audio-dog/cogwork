@@ -1,0 +1,356 @@
+[
+  {
+    "area": "mcp-project-skills",
+    "round": 1,
+    "feature": "MS-02",
+    "read": "23468997",
+    "listed": 55,
+    "covered": 44,
+    "items": [
+      {
+        "words": "AS-6604: the empty state says \"Add one here.\" (MS-07.4 uses it). MS-02.4 says \"No MCP servers\" with \"Add one here, or from the servers your agents use below.\" The two lines cite SP-TO-45 and contradict. Link AS-6604 to MS-02 and change MS-02.4.",
+        "source": "AS-6604",
+        "verdict": "wrong",
+        "rows": ["MS-02.4", "MS-07.4", "SP-TO-45"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.4", "AS-6604"]
+        }
+      },
+      {
+        "words": "Line contradiction on the setting key. MS-02.12, .34, .36 to .40 and .43 to .45 use \"mcp.servers.<name>.enabled\" (SP-Q324). MS-07.48, .60, .138, .148, .150 and MS-10b.12, which cite the same rows, use \"mcpServer.<name>.enabled\" (MA-Q12, AS-6608). link/ lists MA-Q12 and AS-6608 for MS-02; this item is for the lines of MS-02, which then need the key \"mcpServer.<name>.enabled\".",
+        "source": "SP-Q324",
+        "verdict": "wrong",
+        "rows": [
+          "MS-02.12",
+          "MS-02.34",
+          "MS-02.36",
+          "MS-02.37",
+          "MS-02.38",
+          "MS-02.40",
+          "MS-02.43",
+          "MS-02.44",
+          "MS-02.45",
+          "MA-Q12",
+          "AS-6608"
+        ],
+        "resolution": {
+          "kind": "fixed",
+          "rows": [
+            "MS-02.12",
+            "MS-02.34",
+            "MS-02.36",
+            "MS-02.37",
+            "MS-02.38",
+            "MS-02.40",
+            "MS-02.43",
+            "MS-02.44",
+            "MS-02.45",
+            "AS-6501",
+            "MA-Q12"
+          ]
+        }
+      },
+      {
+        "words": "SP-TO-29: a person can edit and remove a server while it is off. MS-02.30 turns \"playwright\" off for \"docs\" only and opens \"More\" with \"All projects\", where the server is on. The line passes when an off server has no menu. The server must be off for the machine.",
+        "source": "SP-TO-29",
+        "verdict": "wrong",
+        "rows": ["MS-02.30"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.30"]
+        }
+      },
+      {
+        "words": "MS-02.42 states the tooltip \"<path> does not parse. Repair the file to change this setting.\" and cites only SP-TO-148, which has no such words. SP-FR-172 and SP-FR-116 hold them and are not in the bears of MS-02.",
+        "source": "SP-FR-172",
+        "verdict": "wrong",
+        "rows": ["MS-02.42", "SP-FR-116", "SP-TO-148"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.42", "SP-FR-116", "SP-FR-172"]
+        }
+      },
+      {
+        "words": "SP-FR-116: a machine Settings file that does not parse does not make the switches of a Project read-only, and a Project file that does not parse makes no row read-only. No line of MS-02 or of the Tools page has the first case. The row is not in bears. AS-6602 (\"the switches are read-only\") does not say the level.",
+        "source": "SP-FR-116",
+        "verdict": "not-covered",
+        "rows": ["SP-FR-116", "AS-6602", "MS-02.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.46", "MS-02.47", "SP-FR-116"]
+        }
+      },
+      {
+        "words": "SP-TO-148: when the Settings file of the Project does not parse, each reset button is at 50% opacity and does not react. SP-FR-112 (and AS-6602 for the machine file) says that the row has no reset button. No line of MS-02 states the reset button in this case, and no assumption decides it for a Project file. SP-FR-112 and AS-6602 are not in bears.",
+        "source": "SP-TO-148",
+        "verdict": "not-covered",
+        "rows": ["MS-02.41", "SP-FR-112", "AS-6602"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.48", "AS-6507", "SP-FR-112"]
+        }
+      },
+      {
+        "words": "SP-TO-37: the disabled \"More\" button has the aria label \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\" MS-02.8 to .10 give the tooltip only, and MS-07.14 and .15 too.",
+        "source": "SP-TO-37",
+        "verdict": "not-covered",
+        "rows": ["MS-02.8", "MS-02.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.49"]
+        }
+      },
+      {
+        "words": "SP-TO-26: the button \"Check again\" has the aria label \"Check ${server} again\", for example \"Check sentry again\". No line has it.",
+        "source": "SP-TO-26",
+        "verdict": "not-covered",
+        "rows": ["MS-02.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.50"]
+        }
+      },
+      {
+        "words": "SP-TO-149: a key in a Settings file of a Project for a server that Cogwork does not have is a problem. AS-6606 makes it \"Unknown key\" in the banner. No line has it, and AS-6606 is not in the bears of MS-02.",
+        "source": "SP-TO-149",
+        "verdict": "not-covered",
+        "rows": ["AS-6606"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.51", "AS-6606"]
+        }
+      },
+      {
+        "words": "SP-FR-134: \"The row of the setting shows the problem\" for a key that the file cannot hold, and SP-TO-149 gives the server row a place for it (SP-FR-146: \"<path> <message>\"). MS-02.36 and .37 show the switch and the banner only; MS-07.150 too. Add the warning at the row \"sentry\", or an assumption that a Project file key shows in the banner only.",
+        "source": "SP-FR-134",
+        "verdict": "not-covered",
+        "rows": ["MS-02.36", "MS-02.37", "SP-FR-146", "MS-07.150"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.52", "AS-6501", "SP-FR-146"]
+        }
+      },
+      {
+        "words": "SP-FR-132 gives the message \"<value as JSON> is not valid. Expected true or false. The value is ignored.\" MS-02.44 and .45 give only \"ends with ...\" and leave out the value \"\\\"no\\\"\". Quote the full text.",
+        "source": "SP-FR-132",
+        "verdict": "in-part",
+        "rows": ["MS-02.44", "MS-02.45"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.44", "MS-02.45"]
+        }
+      },
+      {
+        "words": "SP-FR-146: the warning at the server row is \"<path> <message>\", with the path of the file in the code font. MS-02.45 does not have the path (MS-07.148 has it for the machine). SP-FR-146 is not in bears.",
+        "source": "SP-FR-146",
+        "verdict": "in-part",
+        "rows": ["MS-02.45", "SP-FR-146"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-02.45", "SP-FR-146"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "mcp-project-skills",
+    "round": 1,
+    "feature": "MS-04",
+    "read": "f63b8506",
+    "listed": 34,
+    "covered": 30,
+    "items": [
+      {
+        "words": "The feature sentence says \"Turns continue when the server is not reachable.\" No line and no assumption says what a turn does when the Tool endpoint cannot be reached (for example the entry or token fails, MA-1034: a thread with no Cogwork Tool and no error). A Scenario cannot start from this fault, so it needs an assumption with the proof module-test.",
+        "source": "MS-04",
+        "verdict": "not-covered",
+        "rows": ["MA-1034", "HT-822"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-6508"]
+        }
+      },
+      {
+        "words": "HE-09: the adapter gives one name form for a Cogwork Tool call (Claude and Codex give mcp__<server>__<tool>, Cursor gives type mcp with args.toolName). No line states the name that the timeline shows; MS-04.1 to .4 say only \"the completed Tool call\".",
+        "source": "HE-09",
+        "verdict": "not-covered",
+        "rows": ["MS-04.1", "MS-04.2", "MS-04.3", "MS-04.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-04.1", "MS-04.2", "MS-04.3", "MS-04.4"]
+        }
+      },
+      {
+        "words": "AS-6502: the text of Cogwork names the Tools but leaves out thread-add-repository (PM-32, which AS-6504 counts as a Tool) and result (AM-08: a child thread gets it, also below a chat thread). CD-03 says that the text names the Cogwork Tools.",
+        "source": "CD-03",
+        "verdict": "in-part",
+        "rows": ["AS-6502", "PM-32", "AM-08"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-6502", "PM-32"]
+        }
+      },
+      {
+        "words": "AS-6502 says that \"settings, mcp-servers, projects, workflows and runs read and change Cogwork. A change needs Full access outside plan mode.\" AS-7302 says that runs lists, reads and stops a Run in each mode, also in plan mode, and that start has a different rule. The two assumptions contradict.",
+        "source": "AS-7302",
+        "verdict": "wrong",
+        "rows": ["AS-6502", "AS-7302"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-6502"]
+        }
+      },
+      {
+        "words": "AS-6504 says that each Tool other than publish-pull-request and restack-pull-request cannot destroy and does not reach an outside system. TO-23 says that each Tool says this truly. mcp-servers removes a server, thread-queue removes a queued message, settings resets a value, projects removes and clones (PM-35), and stack-state reads GitHub. The assumption contradicts TO-23; the maintainer needs to see it as a change of TO-23, or the values must be true.",
+        "source": "TO-23",
+        "verdict": "wrong",
+        "rows": ["AS-6504", "PM-35"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-6504", "MS-04.16", "MS-04.29"]
+        }
+      },
+      {
+        "words": "MS-04.8 quotes the section name \"Lineage\". No cited row (AM-08, SL-40) has it; LP-294 has it and is not in bears.",
+        "source": "LP-294",
+        "verdict": "wrong",
+        "rows": ["MS-04.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-04.8", "LP-294"]
+        }
+      },
+      {
+        "words": "MS-04.19 and .20 quote the buttons \"Approve\" and \"Decline\". No cited row (AM-04, HT-815, HT-816) has these labels; LP-255 has them and is not in bears.",
+        "source": "LP-255",
+        "verdict": "wrong",
+        "rows": ["MS-04.19", "MS-04.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-04.19", "MS-04.20", "LP-255"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "mcp-project-skills",
+    "round": 1,
+    "feature": "MS-05",
+    "read": "f98b4e27",
+    "listed": 10,
+    "covered": 7,
+    "items": [
+      {
+        "words": "A Scenario cannot do MS-05.1, .2, .3 and .6. The fake Harness gets the Skill list of Claude Code and Codex from a Recording (AS-2306), and no row says that it reads the plugin configuration or that a Recording has the plugin \"acme\". Add this ability to the area verification-proof, or give these lines a harness-case proof.",
+        "source": "AS-2306",
+        "verdict": "wrong",
+        "rows": ["MS-05.1", "MS-05.2", "MS-05.3", "MS-05.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-05.1", "MS-05.2", "MS-05.3", "MS-05.6"]
+        }
+      },
+      {
+        "words": "MS-05.3 says that the menu on Codex shows the Skill of a plugin as \"release-notes\". SK-03: Codex reads the Plugin manifest of a folder above the skill root and gives the Skill the prefix, so the name is probably \"<plugin>:release-notes\" (inference from SK-03, not run for an installed plugin).",
+        "source": "SK-03",
+        "verdict": "wrong",
+        "rows": ["MS-05.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-05.3"]
+        }
+      },
+      {
+        "words": "MS-05.2 types \"$\" and cites SP-05 and SK-04, which say nothing about \"$\". SP-CH-5 or LP-289 holds it, and neither is in the bears of MS-05.",
+        "source": "LP-289",
+        "verdict": "wrong",
+        "rows": ["MS-05.2", "SP-CH-5", "LP-289"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-05.2", "LP-289"]
+        }
+      },
+      {
+        "words": "AS-6505: the Skills of a Cursor plugin show in the \"/\" menu and in the \"$\" menu. MS-05.4 and .5 have \"/\" only; no line has \"$\" on Cursor.",
+        "source": "AS-6505",
+        "verdict": "in-part",
+        "rows": ["MS-05.4", "MS-05.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-05.9"]
+        }
+      },
+      {
+        "words": "The main act \"plugins load from the config\" has lines for the menus only. No line says that a turn gets the Skill or the MCP server of an installed plugin, and SP-05 does not name plugins.",
+        "source": "SP-TO-154",
+        "verdict": "not-covered",
+        "rows": ["SP-TO-154", "SP-05"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-05.10", "MS-05.11", "MS-05.12"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "mcp-project-skills",
+    "round": 1,
+    "feature": "MS-06",
+    "read": "f45efd09",
+    "listed": 26,
+    "covered": 22,
+    "items": [
+      {
+        "words": "A Scenario cannot do MS-06.1, .2, .4, .5, .6, .13 and .20 as written. They start from a Skill \"deploy\" of the Project for Claude Code or Codex (or no Harness named), but the fake Harness gets the list from a Recording (AS-2306), and no row says that it reads the Project folder or that a Recording has \"deploy\". The Cursor lines can run, because the adapter reads the folders.",
+        "source": "AS-2306",
+        "verdict": "wrong",
+        "rows": ["MS-06.1", "MS-06.2", "MS-06.4", "MS-06.5", "MS-06.6", "MS-06.13", "MS-06.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-06.1", "MS-06.2", "MS-06.4", "MS-06.5", "MS-06.6", "MS-06.13", "MS-06.20"]
+        }
+      },
+      {
+        "words": "SK-16: the Claude Code adapter adds Read(/<folder>/**) to allowedTools for each folder of Skills, so the read of a second file of a Skill makes no approval request. No line and no harness case has it. Add a line: a thread in Supervised loads a Skill of Cogwork that has a second file, and no approval request shows.",
+        "source": "SK-16",
+        "verdict": "not-covered",
+        "rows": ["SK-16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-06.25"]
+        }
+      },
+      {
+        "words": "SP-CH-5: the search words of the row are \"command menu dollar $ slash /\". MS-06.10 types \"slash\", which the title already has, so it passes without the search words. Use \"dollar\".",
+        "source": "SP-CH-5",
+        "verdict": "in-part",
+        "rows": ["MS-06.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-06.10"]
+        }
+      },
+      {
+        "words": "SP-CH-20: the reset button of the row shows only when the file holds the key. No line says that the row has no reset button before a change (MS-06.7).",
+        "source": "SP-CH-20",
+        "verdict": "in-part",
+        "rows": ["MS-06.7", "MS-06.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-06.23"]
+        }
+      },
+      {
+        "words": "LP-289: Enter or Tab picks. MS-06.6 has Enter only.",
+        "source": "LP-289",
+        "verdict": "in-part",
+        "rows": ["MS-06.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-06.24"]
+        }
+      }
+    ]
+  }
+]

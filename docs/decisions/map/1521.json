@@ -1,0 +1,41 @@
+[
+  {
+    "ticket": 1521,
+    "read": "c56d1e57",
+    "statements": 25,
+    "items": [
+      {
+        "words": "A second `agent.send` during a run throws `AgentBusyError`.",
+        "rows": ["MA-727"]
+      },
+      {
+        "words": "A steer during a Subagent waited 31 to 41 seconds in delivery, until the Subagent completed [R].",
+        "rows": ["MA-728"]
+      },
+      {
+        "words": "`run.steer` can answer `{ outcome: \"queued\" }`: the service made a follow-up run. The contract has n",
+        "rows": ["MA-729"]
+      },
+      {
+        "words": "Not verified: A steer that the service does not deliver, a steer during a wait",
+        "rows": ["MA-730", "MA-731"]
+      },
+      {
+        "words": "Instructions, Skills, Subagents, structured output, and the model list on the SDK. The earlier resea",
+        "rows": ["MA-732", "MA-733", "MA-734"]
+      },
+      {
+        "words": "A Cogwork adapter must start the SDK through the sandbox.",
+        "rows": ["CU-01"]
+      },
+      {
+        "words": "a plan that the service accepts: \"needs a paid plan\" when the service answers `plan_required`",
+        "rows": ["MA-755"]
+      },
+      {
+        "words": "CU-01 against PO-21: start the SDK \"through the sandbox\"",
+        "rows": ["CU-01"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,425 @@
+[
+  {
+    "id": "TH-16.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread that a person snoozed for 1 hour. The agent asks a question, and the card of the thread is in the open list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread that a person snoozed for 1 hour. The turn fails, and the card of the thread is in the open list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread that a person snoozed for 1 hour. The turn ends, and the thread is in the shelf \"Snoozed\" and its timeline has the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["PO-03"]
+  },
+  {
+    "id": "TH-16.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread waits for an approval. A person moves the pointer to its card, and the card has the button \"Settle\" and no button \"Snooze thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["WR-47", "WR-Q6"]
+  },
+  {
+    "id": "TH-16.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run that ended as failed has a card in the open list. A person chooses \"In 1 hour\" in the snooze menu of the card, and the thread is in the shelf \"Snoozed\" and has no card in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["WR-47", "WR-Q6"]
+  },
+  {
+    "id": "TH-16.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person snoozed the thread of a Run that ended as failed for 1 hour. The clock moves 61 minutes forward, and the card of the thread is in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["WR-47", "WR-Q6"]
+  },
+  {
+    "id": "TH-16.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clock is at 19:00. A person clicks \"Snooze thread\" on a card, and the menu has no \"This evening\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["SP-TH-48", "SP-TH-99"]
+  },
+  {
+    "id": "TH-16.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clock is at 10:00 on a Sunday. A person clicks \"Snooze thread\" on a card, and the menu has \"Tomorrow\" with \"9:00 AM\" and does not have \"Next week\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["SP-TH-50", "SP-TH-52", "SP-TH-99"]
+  },
+  {
+    "id": "TH-16.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds \"In 30 minutes\" to \"Snooze options\" on the page Threads of Settings. The first option of the snooze menu of a card is \"In 30 minutes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["SP-TH-38", "SP-TH-94", "SP-TH-99"]
+  },
+  {
+    "id": "TH-16.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes each line of \"Snooze options\" on the page Threads of Settings. The snooze menu of a card has only \"Custom…\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["AS-410", "SP-TH-53", "SP-TH-99", "SP-Q209"]
+  },
+  {
+    "id": "TH-16.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has a snooze option of 0 minutes. A person clicks \"Snooze thread\" on a card, and the menu has the five default options.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["AS-407", "SP-TH-95", "SP-TH-94"]
+  },
+  {
+    "id": "TH-16.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings. The last row of the section \"Usage limits\" is \"Snooze until limits reset\", with the description \"Snooze threads until their usage limits reset. Enable auto-resume to continue the agent after the reset.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["SP-TH-32", "SP-TH-25", "SP-Q203"]
+  },
+  {
+    "id": "TH-16.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings the first time. The switch \"Snooze until limits reset\" is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["SP-TH-33"]
+  },
+  {
+    "id": "TH-16.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Resume after usage limits\" is off. A person turns \"Snooze until limits reset\" on, and \"Resume after usage limits\" stays off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["SP-TH-33"]
+  },
+  {
+    "id": "TH-16.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Snooze until limits reset\" is on, and the turn of a thread stops at a usage limit with a reset time in 2 hours. The thread is in the shelf \"Snoozed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["SP-TH-86", "SP-TH-32"]
+  },
+  {
+    "id": "TH-16.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Snooze until limits reset\" is off, and the turn of a thread stops at a usage limit. The card of the thread stays in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["SP-TH-86", "SP-TH-33"]
+  },
+  {
+    "id": "TH-16.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page Threads. A person moves the pointer to the switch \"Snooze until limits reset\", which does not react, and the tooltip is \"Saved on this machine. Select All projects to change it.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["SP-TH-3", "SP-TH-32", "SP-TH-107"]
+  },
+  {
+    "id": "TH-16.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses \"Custom…\" in the snooze menu of a card. A dialog shows with the title \"Custom snooze\" and the text \"Choose when snoozed threads return to your inbox.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L89"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-72"]
+  },
+  {
+    "id": "TH-16.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the dialog \"Custom snooze\". The group \"Schedule type\" has \"Date and time\" and \"Duration\", and \"Date and time\" is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L98"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clock is at 9:51. A person opens the dialog \"Custom snooze\", and the field \"Date\" has the day of today and the field \"Time\" has 10:51.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L50"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the field \"Date\" in the dialog \"Custom snooze\". The calendar \"Choose snooze date\" opens, and each day before today is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L138"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The calendar \"Choose snooze date\" is open. A person clicks the day of tomorrow, and the calendar closes and the field \"Date\" has the day of tomorrow.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L146"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Duration\" in the dialog \"Custom snooze\". The dialog shows the field \"Snooze for\" with 2 and the select \"Unit\" with \"Hours\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L186"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Snooze for\" has 2. A person clicks the button \"Increase duration\", and the field has 3.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L191"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Snooze for\" has 2. A person clicks the button \"Decrease duration\", and the field has 1.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L189"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the select \"Unit\" in the dialog \"Custom snooze\". The options are \"Minutes\", \"Hours\" and \"Days\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L198"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Custom snooze\" has the day of tomorrow and 09:00. A person clicks \"Snooze\", and the dialog closes and the thread is in the shelf \"Snoozed\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L251"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Custom snooze\" has \"Duration\" with 30 and \"Minutes\". A person clicks \"Snooze\", and the row of the thread in the open shelf \"Snoozed\" shows \"30m\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L251"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clock is at 9:51, and the dialog \"Custom snooze\" has the day of today and 08:00. A person clicks \"Snooze\", and the dialog stays and shows \"Choose a valid date and time in the future.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L79"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Custom snooze\" has \"Duration\" with 0. A person clicks \"Snooze\", and the dialog stays and shows \"Enter a positive duration.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L80"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Custom snooze\" shows \"Enter a positive duration.\". A person changes the field \"Snooze for\", and the text does not show.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L182"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Cancel\" in the dialog \"Custom snooze\". The dialog closes, and the card of the thread stays in the open list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L248"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Edit snooze options\" in the dialog \"Custom snooze\". The page Threads of Settings opens with the row \"Snooze options\" in view.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CustomSnoozeDialog.tsx#L245"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-17.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks a card and chooses \"Archive thread\". The thread has no row in the thread list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-17",
+    "cites": ["LP-86", "LP-88"]
+  },
+  {
+    "id": "TH-17.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person archived a thread. A search for its title in the search field of the sidebar does not show the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-17",
+    "cites": []
+  }
+]

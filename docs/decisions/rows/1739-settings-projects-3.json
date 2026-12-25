@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Other ways to close\nEscape, and a click outside. Each one saves nothing.",
+    "words": "Other ways to close\nEscape, and a click outside. Each one saves nothing.\nSetting: not a setting",
     "reason": "same | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-51-to-sp-pr-59.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The files of the list (a fixture)\n\"icon.png\", \"favicon.svg\", \"apple-touch-icon.png\", \"logo.png\", \"logo-dark.png\" with their paths\nThe same five files for each Project.",
+    "words": "The files of the list (a fixture)\n\"icon.png\", \"favicon.svg\", \"apple-touch-icon.png\", \"logo.png\", \"logo-dark.png\" with their paths\nThe same five files for each Project.\nSetting: not a setting: fixture",
     "reason": "Cogwork | S: the build lists the image files of the Project folder. | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-icon-dialogs-sp-pr-51-to-sp-pr-59.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"Actions\"",
+    "words": "Section heading\n\"Actions\"\nSetting: not a setting",
     "reason": "`S/ProjectActionsSettings.tsx:40-219` (projects-actions) | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Header row \"Actions\"\nTitle: \"Actions\". Description: \"Commands that run in this project's checkout or its worktree, with optional shortcuts.\"\nThe first row of the section. The same words in the two states. At the right: the import menu button (when it shows), then \"Add action\".",
+    "words": "Header row \"Actions\"\nTitle: \"Actions\". Description: \"Commands that run in this project's checkout or its worktree, with optional shortcuts.\"\nThe first row of the section. The same words in the two states. At the right: the import menu button (when it shows), then \"Add action\".\nSetting: One setting whose value is a list (PF-10, ADR 0069). Working key name: `project.actions`. Default: an empty list. Scope `machine+Project`. The Project file holds the same key as an Offer: its actions never run, a person imports them (PF-09). t3code key: `defaultProjectScripts`. The prototype keeps the lists in memory with no key.",
     "reason": "`S/ProjectActionsSettings.tsx:120-183` (projects-actions) | W | Serves: PJ-08, PF-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Which list shows\n\"All projects\": the list of the machine. A Project with its own list: that list. A Project with no list of its own: the list of the machine. The first change with a Project selected (add, edit, import, delete) copies the list that shows, with the change, into the list of the Project.",
+    "words": "Which list shows\n\"All projects\": the list of the machine. A Project with its own list: that list. A Project with no list of its own: the list of the machine. The first change with a Project selected (add, edit, import, delete) copies the list that shows, with the change, into the list of the Project.\nSetting: as SP-PR-61",
     "reason": "`S/useProjectScriptSettings.ts` (projects-actions) | W | Serves: PF-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset button of the header row\nTooltip: \"Reset to inherited value\". Aria label: \"Reset Actions to default\".\nThe button of SP-FR-109 with the words of SP-FR-111 (SP-D15). It shows only when a Project is selected and the Project has its own list. A click removes the list of the Project, and the list of the machine shows again. No confirmation. With \"All projects\" no reset button shows.",
+    "words": "Reset button of the header row\nTooltip: \"Reset to inherited value\". Aria label: \"Reset Actions to default\".\nThe button of SP-FR-109 with the words of SP-FR-111 (SP-D15). It shows only when a Project is selected and the Project has its own list. A click removes the list of the Project, and the list of the machine shows again. No confirmation. With \"All projects\" no reset button shows.\nSetting: as SP-PR-61",
     "reason": "same (projects-actions) | W | Serves: PF-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Add action\"\n\"Add action\", with a plus icon\nA very small outline button. It opens the editor with empty fields (SP-PR-90).",
+    "words": "Button \"Add action\"\n\"Add action\", with a plus icon\nA very small outline button. It opens the editor with empty fields (SP-PR-90).\nSetting: as SP-PR-61",
     "reason": "`S/ProjectActionsSettings.tsx:120-183` (projects-actions) | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One row for each action\nSee SP-PR-66 to SP-PR-73\nA compact row (padding 2), in the order of the list. A new action goes to the end. The row is not a button: only the edit button opens the editor.",
+    "words": "One row for each action\nSee SP-PR-66 to SP-PR-73\nA compact row (padding 2), in the order of the list. A new action goes to the end. The row is not a button: only the edit button opens the editor.\nSetting: as SP-PR-61",
     "reason": "`S/ProjectActionsList.tsx:28-76` (projects-actions) | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Icon of the action, at the start of the title\nThe icon of the action (SP-PR-96), size 4, muted.",
+    "words": "Icon of the action, at the start of the title\nThe icon of the action (SP-PR-96), size 4, muted.\nSetting: as SP-PR-61",
     "reason": "same | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Name of the action\nThe name\nIt truncates with an ellipsis.",
+    "words": "Name of the action\nThe name\nIt truncates with an ellipsis.\nSetting: as SP-PR-61",
     "reason": "same | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Badge \"setup\"\n\"setup\"\nA very small outline badge after the name. It shows when \"Run automatically on worktree creation\" is on.",
+    "words": "Badge \"setup\"\n\"setup\"\nA very small outline badge after the name. It shows when \"Run automatically on worktree creation\" is on.\nSetting: as SP-PR-61",
     "reason": "`S/ProjectActionsList.tsx:38-52` (projects-actions) | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Badge \"on settle\"\n\"on settle\"\nIt shows when \"Run in the thread's worktree when the thread settles\" is on.",
+    "words": "Badge \"on settle\"\n\"on settle\"\nIt shows when \"Run in the thread's worktree when the thread settles\" is on.\nSetting: as SP-PR-61",
     "reason": "same | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Badge \"preview\"\n\"preview\"\nIt shows when the action has a preview URL.",
+    "words": "Badge \"preview\"\n\"preview\"\nIt shows when the action has a preview URL.\nSetting: as SP-PR-61",
     "reason": "same | W | Serves: PJ-08, A2",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Command of the action, below the name\nThe command text\nA code font, one line, truncated.",
+    "words": "Command of the action, below the name\nThe command text\nA code font, one line, truncated.\nSetting: as SP-PR-61",
     "reason": "same | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Shortcut of the action, at the right\nThe stored key text, for example \"mod+shift+t\"\nVery small, muted. It shows only when the action has a shortcut. The prototype shows the raw text.",
+    "words": "Shortcut of the action, at the right\nThe stored key text, for example \"mod+shift+t\"\nVery small, muted. It shows only when the action has a shortcut. The prototype shows the raw text.\nSetting: as SP-PR-61",
     "reason": "same | W; S for the form: see SP-PR-209. | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Edit button of an action row\nAria label: \"Edit {name}\". A gear icon.\nA very small ghost icon button at the end of the row. It is not visible until the pointer is on the row or the focus is inside the row. On a touch device it always shows. It opens the editor with the values of the action.",
+    "words": "Edit button of an action row\nAria label: \"Edit {name}\". A gear icon.\nA very small ghost icon button at the end of the row. It is not visible until the pointer is on the row or the focus is inside the row. On a touch device it always shows. It opens the editor with the values of the action.\nSetting: as SP-PR-61",
     "reason": "same | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Empty state of the list\n\"No actions configured.\"\nSmall, muted, in place of the rows.",
+    "words": "Empty state of the list\n\"No actions configured.\"\nSmall, muted, in place of the rows.\nSetting: not a setting",
     "reason": "`S/ProjectActionsList.tsx:22-27` (projects-actions) | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The actions of the machine at the start (a fixture)\n\"Test\" (`pnpm test`, test icon, shortcut \"mod+shift+t\"), \"Lint\" (`pnpm lint`, lint icon)\nNo Project has its own list at the start.",
+    "words": "The actions of the machine at the start (a fixture)\n\"Test\" (`pnpm test`, test icon, shortcut \"mod+shift+t\"), \"Lint\" (`pnpm lint`, lint icon)\nNo Project has its own list at the start.\nSetting: not a setting: fixture",
     "reason": "Cogwork (projects-state) | S | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Menu button \"Import scripts\"\n\"Import scripts\", with a chevron-down icon\nA very small ghost button, before \"Add action\". Its element id is `import-scripts`.",
+    "words": "Menu button \"Import scripts\"\n\"Import scripts\", with a chevron-down icon\nA very small ghost button, before \"Add action\". Its element id is `import-scripts`.\nSetting: not a setting",
     "reason": "`S/ProjectActionsSettings.tsx:79-171` (projects-actions) | W | Serves: PF-09, PF-14, PJ-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "When the button shows\nAll of these are true: a Project is selected; the Project has a Project file; the file parses; the file declares one action or more that the list on the screen does not have. If not, the button is not there (it is not disabled). It never shows with \"All projects\".",
+    "words": "When the button shows\nAll of these are true: a Project is selected; the Project has a Project file; the file parses; the file declares one action or more that the list on the screen does not have. If not, the button is not there (it is not disabled). It never shows with \"All projects\".\nSetting: not a setting",
     "reason": "same | W | Serves: PF-09, PJ-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "When the list \"has\" an action of the file\nAn action of the list has the same command text, or the same name (the name compare ignores case). So \"test\" of the file does not show when the list has \"Test\".",
+    "words": "When the list \"has\" an action of the file\nAn action of the list has the same command text, or the same name (the name compare ignores case). So \"test\" of the file does not show when the list has \"Test\".\nSetting: not a setting",
     "reason": "same | W | Serves: PF-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The menu\nA dropdown menu aligned to the end of the button. Width 80, and never wider than the window minus 2rem.",
+    "words": "The menu\nA dropdown menu aligned to the end of the button. Width 80, and never wider than the window minus 2rem.\nSetting: not a setting",
     "reason": "same | W | Serves: PF-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md"
@@ -334,7 +334,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Label at the top of the menu\n\"Import from .cogwork/settings.jsonc\"\nThe label of the first group.",
+    "words": "Label at the top of the menu\n\"Import from .cogwork/settings.jsonc\"\nThe label of the first group.\nSetting: not a setting",
     "reason": "same | W | Serves: PF-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md"
@@ -349,7 +349,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text below the label\n\"Add actions declared by this project without editing them first.\"\nSmall, muted. Not an item.",
+    "words": "Text below the label\n\"Add actions declared by this project without editing them first.\"\nSmall, muted. Not an item.\nSetting: not a setting",
     "reason": "same | W | Serves: PF-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md"
@@ -364,7 +364,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Separator\nA line between the text and the items.",
+    "words": "Separator\nA line between the text and the items.\nSetting: not a setting",
     "reason": "same | W | Serves: PF-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md"
@@ -379,7 +379,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One menu item for each action that the list does not have\nLine 1: the name. Line 2: the command.\nThe icon of the action (the play icon when the file gives none), size 4. The name in medium weight. The command in a code font, muted. Each line truncates.",
+    "words": "One menu item for each action that the list does not have\nLine 1: the name. Line 2: the command.\nThe icon of the action (the play icon when the file gives none), size 4. The name in medium weight. The command in a code font, muted. Each line truncates.\nSetting: not a setting",
     "reason": "same | W | Serves: PF-09, PF-14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md"
@@ -394,7 +394,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A click on an item\nThe action is copied to the end of the list at once. No editor opens and no confirmation shows. The copy has no link to the file: a later change of the file does not change it. The copy takes the name, the command, the icon, \"Run automatically on worktree creation\", \"Run in the thread's worktree…\", \"Stop this action…\" and the preview URL. \"Wait for it to finish…\" is on only when the file has `runOnWorktreeCreate: true` and `async: false`. The shortcut is empty. The menu closes. The item is not in the menu the next time. When no item is left, the button hides. With a Project selected, the copy makes the list of the Project (SP-PR-62).",
+    "words": "A click on an item\nThe action is copied to the end of the list at once. No editor opens and no confirmation shows. The copy has no link to the file: a later change of the file does not change it. The copy takes the name, the command, the icon, \"Run automatically on worktree creation\", \"Run in the thread's worktree…\", \"Stop this action…\" and the preview URL. \"Wait for it to finish…\" is on only when the file has `runOnWorktreeCreate: true` and `async: false`. The shortcut is empty. The menu closes. The item is not in the menu the next time. When no item is left, the button hides. With a Project selected, the copy makes the list of the Project (SP-PR-62).\nSetting: as SP-PR-61",
     "reason": "same | W | Serves: PF-09, PF-14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md"
@@ -409,7 +409,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The actions of the Project files (a fixture)\ncogwork: \"Install\" (`pnpm install --frozen-lockfile`, setup, waits), \"test\" (`pnpm vitest run`), \"Storybook\" (`pnpm --filter @cogwork/ui storybook`, preview URL `http://localhost:6006`), \"Clean\" (`pnpm clean`, on settle, stops on settle). billing-api: \"Migrate\" (`make migrate`, setup). docs-site: no file.\nFor cogwork the menu shows \"Install\", \"Storybook\" and \"Clean\".",
+    "words": "The actions of the Project files (a fixture)\ncogwork: \"Install\" (`pnpm install --frozen-lockfile`, setup, waits), \"test\" (`pnpm vitest run`), \"Storybook\" (`pnpm --filter @cogwork/ui storybook`, preview URL `http://localhost:6006`), \"Clean\" (`pnpm clean`, on settle, stops on settle). billing-api: \"Migrate\" (`make migrate`, setup). docs-site: no file.\nFor cogwork the menu shows \"Install\", \"Storybook\" and \"Clean\".\nSetting: not a setting: fixture",
     "reason": "Cogwork (projects-state) | S | Serves: PF-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md"
@@ -424,7 +424,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row for a Project file that does not parse\nTitle: \".cogwork/settings.jsonc is invalid\". Cogwork uses the last values that it read, and does not write to the file until it is repaired.\nOne row. It shows when the Project file has a parse error.",
+    "words": "Row for a Project file that does not parse\nTitle: \".cogwork/settings.jsonc is invalid\". Cogwork uses the last values that it read, and does not write to the file until it is repaired.\nOne row. It shows when the Project file has a parse error.\nSetting: not a setting: a state of the Project file",
     "reason": "`S/ProjectActionsSettings.tsx:197-203` (projects-actions) | W | Serves: PJ-09, PF-16 Change (2026-12-18): PF-16: a file that does not parse follows SET-24. The t3code words describe t3code, which drops the full file.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md",

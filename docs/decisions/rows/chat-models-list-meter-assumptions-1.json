@@ -1,0 +1,104 @@
+[
+  {
+    "id": "AS-4001",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MO-16 is In with a \"New\" badge and a group for older models, and no row says which model is new or older. t3code reads the two facts from a list of its own, which it also loads from the network. SP-Q409 says that Cogwork has no model catalog of its own that it loads, and that the models come from the Harness. The spec assumes that the Harness catalog (PH-34), which is in the adapter package of the Harness, has two more values for a model: its release date, and a mark for an older model. Cogwork loads no list from the network. The badge shows for 7 days from the release date. A model that the Harness gives and that the catalog does not have, and a custom model, have no badge and are not in the group. The other choice: MO-16 becomes Later, because no Harness gives the two values.",
+    "reason": "PH-34 and MA-313 put a fact of a model that the Harness does not give into the Harness catalog. The 7 days are of t3code.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4002",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-262 asks for a loading state of the model list on the page Harnesses, and t3code has none: it shows its empty text. The spec assumes that the section \"Models\" shows a spinner and the text \"Loading models\" until the first check of the account gives its models, and that it does not show \"No models reported for this account yet.\" in that time. A later check keeps the list in view. The other choice: the empty text shows until the check ends.",
+    "reason": "The empty text of SP-HA-168 says that the Harness reported no model, which is not known before the check ends.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-HA-262"]
+  },
+  {
+    "id": "AS-4003",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-15 gives a Permission mode that the Claude settings turn off as disabled with its cause, and a notice in the thread. No row gives the words of the cause for bypass or what the composer shows, and t3code has a cause only for its auto mode. The spec assumes these. The cause at \"Full access\" is \"Your Claude settings turn Full access off.\", and it starts with \"This project's Claude settings\" or \"Your organization's Claude settings\" when that file has the setting. A thread keeps the mode that the person selected. While that mode cannot run, the composer shows the mode that runs: \"Auto\" for \"Full access\", and \"Supervised\" when auto mode is off also, or for a thread in \"Auto\". The limit of a managed policy, which `does` of MO-14 names, is not built, because ST-13 is Out (map). The other choice: the composer shows the selected mode with the cause.",
+    "reason": "MA-1005 gives the mode that runs. HI-01 part 3 says that the composer shows the safe behaviour before the send, and the prototype shows the mode in which the thread really runs. The words of the cause follow those of t3code for auto mode. The notice in the thread is the text of t3code (CD-08).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4005",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-01 part 1 does not show a control for a thing that the Harness never has, and LP-126 disables \"a control that the Harness of the thread does not have\", with the cause. The spec assumes that LP-126 is part 2 of HI-01: it applies to a thing that the Harness has and that cannot run now, such as a Permission mode that the Claude settings turn off. A control for a thing that the Harness never has does not show. The other choice: each such control shows disabled.",
+    "reason": "LP-126 serves HI-01, and its only example that is built is a case of part 2 (CU-04).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4006",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-MP-71 gives the source control writer model an effort button, and MA-1145 says that the name and the default of its setting are not decided. The spec assumes the setting `sourceControl.writerModelEffort` with the title \"Source control writer model effort\", the values `low`, `medium`, `high` and `max`, the default `low`, and the scope machine+Project. The other choice: the writer model uses the effort of the text generation model.",
+    "reason": "MA-1145 proposes this name and this default. The three other effort settings have the same form.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4007",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-SC-96, SP-MP-36 and SP-MP-37 ask for the states of the row \"Source control writer model\": a model that the machine does not have, a Harness that is off, an effort that the model does not have, and the reset. The accepted form exists only for \"Text generation model\" (AS-211, AS-212, AS-213, AS-227, SP-TH-91). The spec assumes the same rules for the writer row: the same status line and problem text, the button with the Harness and the model of the file, the default effort of the model for a level that it does not have, and one reset for the model and its effort. While the writer model cannot run, the text generation model writes. The other choice: the row shows the switch as off for such a value.",
+    "reason": "The two rows are the same control. t3code also uses the text generation model when the writer model cannot run.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4008",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-253 lists what the delete of a Harness account removes, and it does not name the model choices, which SP-HA-300 makes settings with the id of the account in the key. The spec assumes that the delete also removes the hidden models, the order and the custom models of the account, and its favourites. The other choice: the values stay in the machine Settings file, and Settings shows each one as an unknown key.",
+    "reason": "SP-HA-253 removes each value of the switch of the account for the same reason. The person did not write these values by hand.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4009",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The row \"Source control writer model\" has a state that no Scenario can reach: the save fails. SP-SC-97 gives two titles for the toast, and it does not say when each one shows. The spec assumes that the switch, the model button and the effort button show the values of the file again, and that a toast shows the cause as its description. Its title is \"Writer model not saved\" after a click on the switch, and \"Source control writer model not saved\" after a pick of a model or of an effort. The other choice: one title for each act.",
+    "reason": "t3code uses the first title for the switch and the second one for a pick of a model. SP-MP-67 and AS-3908 give the same state for the other model settings.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-SC-97"]
+  },
+  {
+    "id": "AS-4010",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-MP-56 says that a press on a star in the model picker does not highlight the row. A pointer on the star is also on the row, and the list highlights the row under the pointer before the press, so no Scenario can see this clause. The spec assumes that a test of the module sends a press to the star with no move of the pointer, and that the highlight stays on the row that had it. The other choice: no proof for this clause.",
+    "reason": "The star of the prototype stops the press before it reaches the row, and the list of the prototype has the highlight under the pointer as its default (read in source, not run).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-MP-56"]
+  }
+]

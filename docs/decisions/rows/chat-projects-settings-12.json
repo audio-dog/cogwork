@@ -1,0 +1,310 @@
+[
+  {
+    "id": "PJ-12.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Welcome page found 5 folders and checked 2 of them by itself, and a person checked a third one. The person starts the app again on the same Data folder and opens the Welcome page. The page shows \"Import 3 projects and their threads\" and no button \"Find my projects\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L174",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L181"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Welcome page found 5 folders and checked 2 of them by itself, and a person checked a third one. The person opens Settings and then the Welcome page again. The same 3 folders are checked in the list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L174"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the checked folders on the Welcome page and imported them. The person opens the Welcome page from the page About of Settings. The section \"Projects\" shows the button \"Find my projects\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L233"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"import\" in the search of Settings and clicks the result \"Import projects and their threads\". The page Projects shows with the focus on the row \"Import projects and their threads\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["SP-PR-7"]
+  },
+  {
+    "id": "PJ-13.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has no thread. A person clicks \"Remove project\" in the section \"Danger\". The dialog has the title \"Remove project \"docs-site\"?\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-194", "SP-PR-241"]
+  },
+  {
+    "id": "PJ-13.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete worktrees with deleted threads\" is on, and a thread of \"docs-site\" is the only thread of a worktree folder with no changes. A person removes the Project, and the clock moves 1 hour forward. The worktree folder is not on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["AS-3806"]
+  },
+  {
+    "id": "PJ-13.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected in Settings. A person types \"remove project\" in the search of Settings and clicks the result \"Remove project\". The page Projects shows \"Choose a project to manage its name, icon, repositories and actions.\" The keyboard focus is on the Project picker.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["AS-3216"]
+  },
+  {
+    "id": "PJ-13.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the selected Project \"docs-site\" on the page Projects. The page shows only its title, the Project picker and \"This project is no longer available.\", and it has no button that brings the Project back.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-27", "SP-PR-26"]
+  },
+  {
+    "id": "PJ-14.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Workflow \"Triage\" has \"docs-site\" in its list of Projects. A person renames the Project to \"guides\". The text of the Workflow has \"guides\" in `projects`, and it does not have \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-14",
+    "cites": ["AS-7015"]
+  },
+  {
+    "id": "PJ-14.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected in Settings. A person types \"name\" in the search of Settings and clicks the result \"Name\" of the page Projects. The page Projects shows \"Choose a project to manage its name, icon, repositories and actions.\" The keyboard focus is on the Project picker.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-14",
+    "cites": ["AS-3216"]
+  },
+  {
+    "id": "PJ-16.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Project order\" is \"Manual\", \"cogwork\" is pinned, and \"docs-site\" is not. A person drags \"docs-site\" above \"cogwork\" in the Projects menu of the sidebar. The menu shows \"cogwork\" before \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-16",
+    "cites": ["AS-416", "SP-PR-200"]
+  },
+  {
+    "id": "PJ-16.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Project order\" is \"Manual\", and the Projects menu of the sidebar shows \"cogwork\" before \"docs-site\". A person pins \"docs-site\". The menu shows \"docs-site\" before \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-16",
+    "cites": ["AS-416", "SP-PR-200"]
+  },
+  {
+    "id": "PJ-16.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Project order\" is \"Created at\". The newest thread is a thread of \"cogwork\", and the last message of a person is in a thread of \"docs-site\". The person selects \"Worktree\" in the View menu. The heading \"cogwork\" is before the heading \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-16",
+    "cites": ["AS-418", "SP-GE-18"]
+  },
+  {
+    "id": "PJ-17.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home composer shows the fallback model \"GPT-5.6\" and the banner \"Using GPT-5.6\". A person clicks \"Dismiss fallback model notice\" in the banner. The banner goes, and the model button still shows \"GPT-5.6\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerUsageLimits.tsx#L127"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["HA-23"]
+  },
+  {
+    "id": "PJ-17.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person dismissed the banner \"Using GPT-5.6\" for a usage limit of \"Opus 5\" that resets at 14:05. The clock moves past 14:05, and the account of \"Opus 5\" then has no usage left until 19:05. The home screen shows the banner \"Using GPT-5.6\" again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3074"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["HA-23"]
+  },
+  {
+    "id": "PJ-17.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fallback model is \"Sonnet 5.5\" of the account \"Claude\". A thread of \"Opus 5\" on the same account stopped at a usage limit that is only for \"Opus 5\", and a command still runs in its background. The button \"Continue on Sonnet 5.5 (Claude)\" is not disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["HA-25", "PO-22"]
+  },
+  {
+    "id": "PJ-17.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine file has the fallback model \"GPT-5.6\" and the effort \"extreme\" for it, and the switch \"Enable Codex\" is off. A person opens the page Threads. The row \"Fallback model\" shows \"Codex is turned off.\" and below it \"settings.jsonc \"extreme\" is not valid. Expected \"low\", \"medium\", \"high\", \"max\". The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["SP-TH-124", "AS-3809"]
+  },
+  {
+    "id": "PJ-17.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine file has the fallback model `codex:gpt-0`, which the machine does not have, and the account of the default model \"Opus 5\" has no usage left. A person opens the home screen. The model button of the composer shows \"Opus 5\", and no banner \"Using …\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["AS-3809"]
+  },
+  {
+    "id": "PJ-17.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine file has the fallback model `codex:gpt-0`, which the machine does not have. A thread of \"Opus 5\" stops at a usage limit. The banner \"Usage limit reached\" has no button that starts with \"Continue on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["AS-3809"]
+  },
+  {
+    "id": "PJ-17.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine file does not parse. A person opens the page Threads and moves the pointer to the switch \"Runs use the fallback model\". The switch does not react, and the tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["SP-TH-4"]
+  },
+  {
+    "id": "PJ-17.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fallback model is \"GPT-5.6\". A person clicks the model button of the row \"Fallback model\". The picker opens on the tab \"Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["SP-MP-8"]
+  },
+  {
+    "id": "PJ-17.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fallback model is \"Opus 5\" with the effort \"Max\". A person selects \"GPT-5.6\" in the row \"Fallback model\". The effort button shows \"Extra High\", and `settings.jsonc` still has `max` for `threads.fallbackModelEffort`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["SP-MP-29", "SP-MP-23"]
+  },
+  {
+    "id": "PJ-17.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fallback model is \"Opus 5\" with the effort \"Max\". A person selects \"Composer 2.5\" in the row \"Fallback model\". The row has no effort button, and `settings.jsonc` still has `max` for `threads.fallbackModelEffort`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["SP-MP-29", "SP-MP-24"]
+  },
+  {
+    "id": "PJ-17.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fallback model is \"GPT-5.6\". A person selects \"docs-site\" on the page Threads and clicks the effort button of the row \"Fallback model\". No menu opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["SP-MP-51", "SP-MP-2"]
+  },
+  {
+    "id": "PJ-17.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Enable Codex\" is off. A person opens the picker of the row \"Fallback model\". The rail has no button \"Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["SP-HA-324", "AS-3902", "SP-MP-32"]
+  },
+  {
+    "id": "PJ-17.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fallback model is \"GPT-5.6\", and the switch \"Enable Codex\" is off. A person opens the page Threads. The model button of the row \"Fallback model\" shows \"Codex · GPT-5.6\", and the row has no effort button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["SP-HA-324", "SP-MP-3", "SP-MP-24"]
+  },
+  {
+    "id": "PJ-17.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fallback model is \"Opus 5\" of the account \"Claude · Work\", which has the id `claude-work`. A person deletes the account. The row \"Fallback model\" shows \"settings.jsonc \"claude-work:opus\" is not valid. Expected a model of this machine. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-17",
+    "cites": ["SP-HA-254", "AS-3809"]
+  }
+]

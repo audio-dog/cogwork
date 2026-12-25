@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Popover title\n\"Update available\"\nSemibold, 0.875rem.",
+    "words": "Popover title\n\"Update available\"\nSemibold, 0.875rem.\nSetting: Live",
     "reason": "`PST` (list)\nW\nServes: PS-14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Popover detail\n\"Update available: install v{version}.\" Fixture: \"Update available: install v0.180.0.\"\nMuted, 0.75rem. A long word can break.",
+    "words": "Popover detail\n\"Update available: install v{version}.\" Fixture: \"Update available: install v0.180.0.\"\nMuted, 0.75rem. A long word can break.\nSetting: Live",
     "reason": "`PST` (list)\nW\nServes: PS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Popover button\n\"Install v{version}\"\nOutline, small, full width, with a download icon. A click updates the CLI. Then the account has no update, and the icon and the popover go.",
+    "words": "Popover button\n\"Install v{version}\"\nOutline, small, full width, with a download icon. A click updates the CLI. Then the account has no update, and the icon and the popover go.\nSetting: Live",
     "reason": "`PIC` (list, state)\nS: the version changes at once. The build must run the update, show the busy state, and show a failure.\nServes: PS-07, ST-14a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Command box\nCodex: \"npm install -g @openai/codex@latest\". Claude: \"claude update\"\nMonospace, one line, cut with \"…\". Cursor has no command and no advisory.",
+    "words": "Command box\nCodex: \"npm install -g @openai/codex@latest\". Claude: \"claude update\"\nMonospace, one line, cut with \"…\". Cursor has no command and no advisory.\nSetting: Live: the update command of the Harness",
     "reason": "`PIC` (list, data)\nW; the build must confirm each command.\nServes: PS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Heading\nThe Harness icon (with the colour dot), then \"{name}\"\nOne line, cut with \"…\".",
+    "words": "Heading\nThe Harness icon (with the colour dot), then \"{name}\"\nOne line, cut with \"…\".\nSetting: Record",
     "reason": "`PIC` (editor)\nW\nServes: PS-01, HA-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Version, at the right\n\"v{version}\"\nCode style, muted, 0.75rem. Hides when no version is known.",
+    "words": "Version, at the right\n\"v{version}\"\nCode style, muted, 0.75rem. Hides when no version is known.\nSetting: Live",
     "reason": "`PIC` (editor)\nW\nServes: PS-14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Version advisory icon\nSee \"Version advisory\" in the list file\nShows when an update is available.",
+    "words": "Version advisory icon\nSee \"Version advisory\" in the list file\nShows when an update is available.\nSetting: Live",
     "reason": "`PIC` (editor)\nW\nServes: PS-07, PS-14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset button\naria-label \"Reset {name} account settings to default\"; tooltip \"Reset to default\"\nA small ghost icon button. It shows only for a first account that has saved fields: a label, a colour, a variable, or a runtime field that is not empty. A click opens the confirm dialog.",
+    "words": "Reset button\naria-label \"Reset {name} account settings to default\"; tooltip \"Reset to default\"\nA small ghost icon button. It shows only for a first account that has saved fields: a label, a colour, a variable, or a runtime field that is not empty. A click opens the confirm dialog.\nSetting: Record",
     "reason": "`PSP` (editor, accounts)\nW\nServes: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Delete button\naria-label \"Delete account {id}\". Fixture: \"Delete account claude-work\"\nA small ghost icon button with a red bin icon. No tooltip. It shows only for an account that is not the first. A click opens the confirm dialog.",
+    "words": "Delete button\naria-label \"Delete account {id}\". Fixture: \"Delete account claude-work\"\nA small ghost icon button with a red bin icon. No tooltip. It shows only for an account that is not the first. A click opens the confirm dialog.\nSetting: Record",
     "reason": "`PIC`, `PSP` (editor)\nW\nServes: PS-05, HA-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Reset\" in that dialog\n\"Reset\"\nDestructive style. It clears the label, the colour, each runtime field and each variable. It does not change the switch, the sign-in, \"Usage access\" or the model choices. Then the dialog closes, and the reset button of the header goes.",
+    "words": "Button \"Reset\" in that dialog\n\"Reset\"\nDestructive style. It clears the label, the colour, each runtime field and each variable. It does not change the switch, the sign-in, \"Usage access\" or the model choices. Then the dialog closes, and the reset button of the header goes.\nSetting: Record",
     "reason": "`PSP` (accounts)\nW\nServes: PS-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Remove\" in that dialog\n\"Remove\"\nDestructive style. The account goes from the list, and the first row becomes the selection.",
+    "words": "Button \"Remove\" in that dialog\n\"Remove\"\nDestructive style. The account goes from the list, and the first row becomes the selection.\nSetting: Record",
     "reason": "`PSP` (state)\nS: the build must also remove the secret, the folder that Cogwork made, and the values of the switch. See the notes file.\nServes: PS-05, HA-02",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -334,7 +334,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Sign out\" in that dialog\n\"Sign out\"\nDestructive style. The account is signed out and its expiry date is cleared. The status is \"Signed out\".",
+    "words": "Button \"Sign out\" in that dialog\n\"Sign out\"\nDestructive style. The account is signed out and its expiry date is cleared. The status is \"Signed out\".\nSetting: Live",
     "reason": "`PAS` (sign-in)\nS: the build must sign out the CLI and stop the threads.\nServes: PS-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -364,7 +364,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row title\n\"Status\"\nThe row has no control at the right. Its content is below the title, 0.75rem, muted.",
+    "words": "Row title\n\"Status\"\nThe row has no control at the right. Its content is below the title, 0.75rem, muted.\nSetting: Live",
     "reason": "`PIC` (editor)\nW\nServes: PS-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -379,7 +379,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Content: signed in, with an email\n\"Authenticated as {email} · {plan}\". Fixture: \"Authenticated as taylor@example.com · ChatGPT Pro\"\nShows when the account is on, the CLI is installed, the account is signed in, and an email is known. The email is plain text: no blur and no reveal button (SP-D12). No dot.",
+    "words": "Content: signed in, with an email\n\"Authenticated as {email} · {plan}\". Fixture: \"Authenticated as taylor@example.com · ChatGPT Pro\"\nShows when the account is on, the CLI is installed, the account is signed in, and an email is known. The email is plain text: no blur and no reveal button (SP-D12). No dot.\nSetting: Live",
     "reason": "`PIC` (which hides the email) (editor)\nW\nServes: PS-01, SP-D12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -394,7 +394,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Content: each other state\n\"Disabled\"; \"Not installed · CLI not detected on PATH.\"; \"Signed out\"; \"Authenticated · API key\"; \"Authenticated · {plan}\" (signed in, no email known)\nThe same state rules as the status line of the list. The dot (yellow or red) shows before the headline. The detail shows after \" · \".",
+    "words": "Content: each other state\n\"Disabled\"; \"Not installed · CLI not detected on PATH.\"; \"Signed out\"; \"Authenticated · API key\"; \"Authenticated · {plan}\" (signed in, no email known)\nThe same state rules as the status line of the list. The dot (yellow or red) shows before the headline. The detail shows after \" · \".\nSetting: Live",
     "reason": "`PIC`, `PST` (editor, accounts)\nW\nServes: PS-01, HA-15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
@@ -409,7 +409,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Update button in the row\n\"Install v{version}\"\nOutline, small, with a download icon, below the status text. It shows when an update is available, also for an account that is off. Same action as the button of the advisory popover.",
+    "words": "Update button in the row\n\"Install v{version}\"\nOutline, small, with a download icon, below the status text. It shows when an update is available, also for an account that is off. Same action as the button of the advisory popover.\nSetting: Live",
     "reason": "`PIC` (editor, list)\nS: as the popover button.\nServes: PS-07, ST-14a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"

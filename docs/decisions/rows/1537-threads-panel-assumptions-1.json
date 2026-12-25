@@ -1,0 +1,126 @@
+[
+  {
+    "id": "AS-301",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-12 gives \"Needs approval\" as the text of a thread with an approval request, and LP-61, WR-46 and WR-Q2 give \"Approval\" for each list row. The spec assumes that the row shows the short word \"Approval\", and that the long word \"Needs approval\" shows only in the banner of the thread of a Run (WR-62). The title of the window shows no status of the thread. The other choice: the row shows \"Needs approval\".",
+    "reason": "WR-Q2 is newer than SP-12: one table of words with two lengths, the short word on each list row and the long word in the banner. The status in the title of the window is ST-20, whose answer is Later.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-303",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The menu of the details card has the item \"Automations\" (SP-AP-45), and the card has the section \"Workflows\" (WE-106). No row connects the two, and the prototype of the card has the menu item \"Workflows\". The spec assumes that the item \"Automations\" shows and hides the section \"Workflows\", and that each one keeps its words. The other choice: the menu item is \"Workflows\" also.",
+    "reason": "SP-AP-45 is of the newer prototype, and the 14 items of SP-AP-190 have no second item for a Workflow.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-304",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-148 gives the right panel five tabs, and the menu of LP-149 cannot add \"Diff\", \"Files\", \"Subagents\" or \"Linked\" again. In t3code a person closes each tab. The spec assumes that these tabs always show and do not close, and that a tab that the person adds (a thread, a side chat, a terminal, a file) closes and opens again. GC-41 gives the one exception: a thread whose working folder has no Repository has no tab \"Diff\". The other choice: each tab closes, and the menu also lists the tabs that are closed.",
+    "reason": "LP-148 says that the five tabs exist, and MA-616 gives their layout to the t3code source, but no row says that they close. A closed tab that no control can add is a dead end.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-305",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The menu of the right panel has the item \"Thread\" (LP-149). t3code has no such item, and no row gives its effect. The spec assumes that \"Thread\" opens a list of the other threads with a search field, and that a choice opens that thread as a tab with its timeline and its composer. The header of the tab has the title of the thread, \"Open in main view\" and \"Close\". It has no status and no \"Back to subagents\", which the header of a Subagent has. The other choice: \"Thread\" starts a new thread in the tab.",
+    "reason": "TH-26 is \"a second thread as a tab beside the thread\", and the menu has \"Side chat\" for a new conversation. The thread is not a Subagent, so the two parts about Subagents have no meaning for it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-306",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The menu of the right panel has the item \"File\" (LP-149), beside the tab \"Files\" (LP-148). t3code has only \"Files\", and no row gives the effect of \"File\". The spec assumes that \"File\" opens the file picker of DI-06, and that a choice opens that file as a tab. The other choice: \"File\" opens the tab \"Files\".",
+    "reason": "The tab \"Files\" always shows, so a menu item for it has no effect.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-307",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The setting \"Open subagents, pull requests, and changes panels proactively\" (SP-DI-10, SP-DI-11) opens the panel of a linked pull request, and Cogwork has no tab for one pull request (SC-04 is out of scope). The spec assumes that the setting opens the tab \"Linked\". The other choice: the setting does nothing for a pull request, and its words do not name pull requests.",
+    "reason": "LP-152 puts the linked pull requests in the tab \"Linked\", and t3code opens its panel of linked items when it has no pull request panel.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-308",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PL-03 and HI-52 give \"Plan Ready\" as the status of a thread whose plan waits for the person, and WR-46 and WR-Q2 give each list row the short word \"Plan\". LP-59 to LP-66 name \"Plan\" only for the thread of a Run. The spec assumes that the row of a chat thread also shows \"Plan\" in the warning colour, under the conditions of HI-52. The other choice: the row of a chat thread shows \"Plan Ready\".",
+    "reason": "WR-Q2 is newer than PL-03 and HI-52: each list row uses the short word, and one status then has one word on each row.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-311",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-323 gives a Run the first status that is true, and \"Not done\" (3) is before \"Queued\" (7). WR-65 and WR-A3 say that the row of a thread whose Run waits for a retry time shows \"Queued\" with the reason. The spec assumes that the row shows \"Queued\" and \"Retry at 14:05\" while the Work item waits for the retry time, and not \"Not done\". The other choice: the row shows \"Not done\" until the new Run starts.",
+    "reason": "WR-65 names this case, and MA-323 gives the general order.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-312",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HT-1008 says that a turn that stops at a usage limit ends as failed, and LP-63 gives \"Failed\" in the destructive colour to a thread whose turn failed. TH-23 names \"limited\" as a status of a thread row, and LP-59 to LP-66 do not have it. The spec assumes that the row of a chat thread shows \"Limited\" in the warning colour after such a turn, and that the row of the thread of a Run that ended with the cause \"usage limit\" shows \"Failed\" (WR-51). A Run ends in this way only with \"Resume after usage limits\" off, or with no reset time (HA-28). With the setting on and a reset time, the Run waits, and the row shows \"Working\" (WR-56). The other choice: the row of a chat thread also shows \"Failed\".",
+    "reason": "MA-620 says that a thing that the prototype does not have is not a decision to leave it out, and that the feature rows decide. t3code shows \"Limited\" on the row. WR-51 and CM-15 decide the status of a Run that ended with the cause \"usage limit\".",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-313",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-289 says that a pick in the menu of the composer becomes a chip, and it lists `/side` and `/btw` in that menu. The prototype writes a text for these two commands. A pick of `/side` or `/btw` writes the command and a space into the composer as text, with no chip, and starts no side chat. The side chat starts when the person sends the message. The other choice: the pick becomes a chip, and the person types the question after it.",
+    "reason": "The prototype and t3code write the text, and the chips of the prototype are for a file, a thread and a Skill.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatComposer.tsx#L2401"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-314",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "KB-28 and KB-30 give `Mod+}` and `Mod+{` no condition, and AS-3405 gives them the condition `!terminalFocus || !isMac`. With the focus in a terminal, macOS gives the same keys to the commands of the terminal (KB-64, KB-66), and Windows and Linux do not (KB-63, KB-65). A Scenario runs with the platform macOS only (UP-14). The spec assumes a test of the module for the other platforms: with the focus in a terminal on Windows and on Linux, `Mod+}` gives the command `thread.next`, and `Mod+{` gives the command `thread.previous`. The other choice: no proof for this case.",
+    "reason": "The condition of AS-3405 is true on Windows and on Linux with the focus in a terminal, and AS-2322 gives no option of a Scenario that changes the platform.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["KB-28", "KB-30"]
+  }
+]

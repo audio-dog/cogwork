@@ -1,0 +1,65 @@
+[
+  {
+    "id": "MA-805",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When the Cursor Harness moves to `@cursor/sdk`, the row `cursor` of the table in `packages/scenarios/src/live-harness.mjs` changes. Today it has a link to `Library/Keychains` and the CLI `agent`. After the move, the sign-in of Cursor in a live run is the API key in the Credential store of the person, as the row `claude-ramp-router` takes its key from the Credential store.",
+    "reason": "HA-09: a Cursor account is one API key in the Credential store. Without the change, `pnpm scenarios:live --harness cursor` gives the instance a sign-in that the SDK does not use.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/scenarios/src/live-harness.mjs"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-806",
+    "ticket": 1772,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The model `gpt-5.1-codex-mini` is in the managed model catalog of Codex (`packages/codex-cli/src/models.generated.ts`), and Codex does not accept it with a ChatGPT account. Ran, 2026-12-18, codex-cli 0.179.0. A catalog that the new Codex adapter keeps (RD-1913) must not offer this model to an account with a ChatGPT sign-in.",
+    "reason": "Host login with a ChatGPT account is the usual sign-in of Codex. The last sentence is an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/codex-cli/src/models.generated.ts"
+    ],
+    "proof": {
+      "none": "a finding on the model catalog of Codex"
+    }
+  },
+  {
+    "id": "MA-807",
+    "ticket": 1772,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A real agent that uses `gh` cannot reach the fake GitHub in the instance of a live run. `gh` is not on the `PATH` of an instance. Not verified: that `gh` accepts the certificate authority of the Scenario through the HTTPS proxy. The first ticket that builds a journey where the agent must use `gh` (TO-01, TO-02) puts `gh` on the `PATH` of the instance, and proves with a run that `gh` reaches only the fake GitHub.",
+    "reason": "The map left it as \"Not yet specified\". ADR 0057 makes `gh` the general tool of the agent for GitHub. The last sentence is an inference.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-823",
+    "ticket": 1772,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: a live run of a journey with more than one turn, with an agent question, or with an approval request. The live runs of 2026-12-18 had one turn (`failed-check-starts-a-run.scenario.mjs`). The first journey with such a step proves it on each Harness.",
+    "reason": "From \"Not verified\" of the resolution.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-824",
+    "ticket": 1772,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The check of the sign-in before a live run asks the CLI in the home of the person. A Claude Code sign-in that is only in the settings of Claude Code passes this check, but the instance gets only a link to `Library/Keychains`, so its Claude Code has no sign-in. Not verified. The result is then \"failed\" and not \"not run\": test for this case before you report a failure of `--harness claude`.",
+    "reason": "From \"Not verified\" of the resolution. The last sentence is an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/scenarios/src/live-harness.mjs"
+    ],
+    "proof": {
+      "none": "a limit of the command, not verified"
+    }
+  }
+]

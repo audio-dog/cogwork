@@ -1,0 +1,220 @@
+[
+  {
+    "area": "automation-schedule-triggers",
+    "round": 1,
+    "feature": "AU-07a",
+    "read": "fca3a99b",
+    "listed": 118,
+    "covered": 105,
+    "items": [
+      {
+        "words": "MA-518 decides completion in the view 'Text' also after 'account' (the Harness accounts), 'model' (models of the selected account), 'permission-mode' (the four modes), 'works-in' ('worktree', 'project') and 'sends-to' (chat threads: the menu shows the title and writes the id). No line of any feature has these keys, and MA-518 is in no other 'bears'. Add lines, or give the row to AU-05 with 'toOthers'.",
+        "source": "MA-518",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.43", "AU-07a.45"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.83", "AU-07a.84", "AU-07a.85", "AU-07a.86", "AU-07a.87"]
+        }
+      },
+      {
+        "words": "Slack Triggers: AS-2912 adds them to the menu, but no row, assumption or line says what the row of a Slack Trigger shows (the prototype has no sentence, so it falls back to the key, and no group icon) or how a person sets 'channel' (required for 'Message in a channel', optional for 'I am mentioned') and 'emoji' (required for 'Reaction added'), which packages/engine/src/slack-source.ts on main has. t3code has no Slack Trigger, so CD-07 does not decide. Needs an assumption and lines.",
+        "source": "MA-537",
+        "verdict": "not-covered",
+        "rows": ["AS-2912", "AU-07a.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": [
+            "AS-2917",
+            "AU-07a.104",
+            "AU-07a.105",
+            "AU-07a.106",
+            "AU-07a.107",
+            "AU-07a.108",
+            "AU-07a.109"
+          ]
+        }
+      },
+      {
+        "words": "SP-08 names the person who caused the event only for an opened issue, a comment and a label. No row or assumption says whose write access is read for 'checks failed', 'conflicts with the base', 'behind a merged pull request' and 'a new commit', while WE-33 puts 'who can start a Run' on each GitHub Trigger. Lines 54 to 57 expect a Run and name no person. Needs an assumption (for example: the author of the pull request; for a new commit, the pusher).",
+        "source": "SP-08",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.54", "AU-07a.55", "AU-07a.56", "AU-07a.57"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": [
+            "AS-2918",
+            "AU-07a.54",
+            "AU-07a.55",
+            "AU-07a.56",
+            "AU-07a.57",
+            "AU-07a.59",
+            "AU-07a.101",
+            "AU-07a.102",
+            "AU-07a.103"
+          ]
+        }
+      },
+      {
+        "words": "WE-G8: a 'One time' Trigger starts with no date until a person sets one. No line sets it: no click on the date part of the sentence, no field 'Date and time', no sentence 'One time, at <date> <time>' after the choice. WE-31 names only label, interval, time, weekdays, bot and chain Workflow, so only the prototype component gives the control (variant-a-trigger-parts.tsx, DateTimePart).",
+        "source": "WE-G8",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.89", "AU-07a.90", "AU-07a.91"]
+        }
+      },
+      {
+        "words": "WE-27 advice: the Workflow has no 'result' and a different Workflow chains on this one (prototype message: '\"<name>\" starts after this Workflow, and this Workflow declares no result', a yellow mark at 'result', no banner). No line of any feature has it, and WE-27 is only in AU-07a.",
+        "source": "WE-27",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.36"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.92", "AU-07a.93"]
+        }
+      },
+      {
+        "words": "MA-518: a name that YAML does not read as plain text goes in with quotes (case: 'workflow: ' and a Workflow with a name such as 'Review: PR'). No line.",
+        "source": "MA-518",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.45"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.88"]
+        }
+      },
+      {
+        "words": "MA-518 order of the filtered menu: name starts with the text, then name has it, then description has it. AU-07a.46 leaves out the match on the description and its place last.",
+        "source": "MA-518",
+        "verdict": "in-part",
+        "rows": ["AU-07a.46"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.46"]
+        }
+      },
+      {
+        "words": "The optional label of 'A new comment from a person' (WE-31 'the label', MA-537): no line shows the quiet part 'with any label', clicks it, gets the field 'Only with the label', or empties it to return to each comment. AU-07a.53 only starts from a document that has the label.",
+        "source": "WE-31",
+        "verdict": "in-part",
+        "rows": ["AU-07a.3", "AU-07a.53"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.94", "AU-07a.95"]
+        }
+      },
+      {
+        "words": "WE-35 / WM-32 menu entries of the groups 'Granola' ('A note is generated', 'A note is edited') and 'Cogwork' ('A Run of a Workflow ended') are in no line. Pull request, Issue, Slack (here) and Schedule (AU-01.12) have their lines. No line adds a chain Trigger from the menu.",
+        "source": "WE-35",
+        "verdict": "in-part",
+        "rows": ["AU-07a.21", "AU-07a.23", "AU-07a.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.96", "AU-07a.97"]
+        }
+      },
+      {
+        "words": "AS-2913: the Assignee allowlist applies to each GitHub and Linear Trigger, and it stops pull requests also. AU-07a.81 tests only an issue. Add the pull request case.",
+        "source": "AS-2913",
+        "verdict": "in-part",
+        "rows": ["AU-07a.81"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2913", "AU-07a.99", "AU-07a.100"]
+        }
+      },
+      {
+        "words": "WE-19: 'Show' scrolls to the control AND marks it for a moment. AU-07a.39 has only the scroll.",
+        "source": "WE-19",
+        "verdict": "in-part",
+        "rows": ["AU-07a.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.39"]
+        }
+      },
+      {
+        "words": "WE-37: the menu of 'ended' has 'Ended with a value' and 'Failed'. AU-07a.10 quotes only 'Failed'; no line quotes 'Ended with a value' or goes back to 'ended'.",
+        "source": "WE-37",
+        "verdict": "in-part",
+        "rows": ["AU-07a.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.10", "AU-07a.98"]
+        }
+      },
+      {
+        "words": "AU-07a.38, .40, .41 and .42 describe the Diagnostic message and do not quote it. The prototype gives: 'The field \"verdict\" of \"Review\" cannot have the value \"rejected\"'; 'The result of \"Review\" has no field \"score\" that a match can read'; 'No Workflow has the name \"Review\"'; '\"Morning summary\" sends a message, and it starts no Run'; each after 'This Workflow does not run: '.",
+        "source": "WE-27",
+        "verdict": "wrong",
+        "rows": ["AU-07a.38", "AU-07a.40", "AU-07a.41", "AU-07a.42"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.38", "AU-07a.40", "AU-07a.41", "AU-07a.42"]
+        }
+      },
+      {
+        "words": "AU-07a.66 states the filter 'Runs' and the group 'Queued', which no cited row (WM-37, NW-33) has. Cite WR-54 (and WR-65), and put them in 'bears'.",
+        "source": "WR-54",
+        "verdict": "wrong",
+        "rows": ["AU-07a.66"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.66"]
+        }
+      },
+      {
+        "words": "AU-07a.71 states the Tool 'work-items', which no cited row (SP-08, NW-50, NW-01) has. NW-08 has it: cite it and put it in 'bears'. NW-08 is in no feature.",
+        "source": "NW-08",
+        "verdict": "wrong",
+        "rows": ["AU-07a.71"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.71", "AU-07a.110"]
+        }
+      },
+      {
+        "words": "AU-07a.28 quotes 'The save refused this text.' below the save control. The cited row WE-G8 does not have these words: WE-14 has them. Cite WE-14 and put it in 'bears'. WE-14 is in no feature.",
+        "source": "WE-14",
+        "verdict": "wrong",
+        "rows": ["AU-07a.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.28", "AU-07a.91"]
+        }
+      },
+      {
+        "words": "Not in 'bears': MA-519 (the Triggers are sentences in the section 'When', which is above the card; AU-07a.1 states 'Above the card' and does not cite it; no feature lists MA-519).",
+        "source": "MA-519",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.1"]
+        }
+      },
+      {
+        "words": "Not in 'bears': AS-2904 (which Project the Run of a schedule Trigger has). AU-07a.50, .51, .68 and .69 start such Runs.",
+        "source": "AS-2904",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.50", "AU-07a.51", "AU-07a.68", "AU-07a.69"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.50", "AU-07a.51"]
+        }
+      },
+      {
+        "words": "Not in 'bears': WM-04 (a Workflow that sends a message has only schedule Triggers). AU-07a.27 and .44 state it through WE-36 and MA-518 only.",
+        "source": "WM-04",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.27", "AU-07a.44"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-07a.27", "AU-07a.44"]
+        }
+      }
+    ]
+  }
+]

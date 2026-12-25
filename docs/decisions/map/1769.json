@@ -1,0 +1,99 @@
+[
+  {
+    "ticket": 1769,
+    "read": "2d47aac1",
+    "statements": 122,
+    "items": [
+      {
+        "words": "RD-1836, RD-1849: proof none until the Knip check decides.",
+        "rows": ["RD-1849"]
+      },
+      {
+        "words": "GC-52: Additions of 1530#7822631340 are an agent proposal. None ran. Reading 1: The row as it is, wi",
+        "rows": [],
+        "none": "duplicate: b09: its entries for comment 7822631340 of #1530 (three questions on the unit, the record of the request and the order of a rewind, and row MA-902 on the one write to the log)."
+      },
+      {
+        "words": "SK-09: A possible Cursor transcript change is not applied. Reading 2: Add the transcript path from #",
+        "rows": ["SK-09"]
+      },
+      {
+        "words": "Item 4 of the ticket body stays: an In row of the automation area (AU) belongs to the Workflows spec",
+        "rows": [],
+        "none": "process: It says which spec holds a feature. `packages/decisions/AGENTS.md` on `main`, section 'A spec file', has it: 'An In feature of the automation area (the IDs that start with `AU-`) belongs to the Workflows spec. Each other feature belongs to the chat spec.'"
+      },
+      {
+        "words": "#1772: The instance of a live run has three changes: the CLI of the one Harness is a link to the rea",
+        "rows": [],
+        "none": "agents-doc: `packages/scenarios/AGENTS.md` on `main`: section 'The instance of a live run' has the three changes. 'The CLI of the Harness on `PATH` is a link to the real CLI of the person. The two other CLIs stay fake.' The root `AGENTS.md` points to that file."
+      },
+      {
+        "words": "It can assert what Cogwork shows ... It cannot assert the words of a reply.",
+        "rows": [],
+        "none": "agents-doc: `packages/scenarios/AGENTS.md` on `main`: section 'Write a journey that can pass on a real model': 'Assert what Cogwork shows, not what the model says: a state, a row, a control, a count. Do not assert the text of a reply.' The root `AGENTS.md` points to that file."
+      },
+      {
+        "words": "The task must have one correct result.",
+        "rows": [],
+        "none": "agents-doc: `packages/scenarios/AGENTS.md` on `main`: the same section: 'Give the task one correct result.' The root `AGENTS.md` points to that file."
+      },
+      {
+        "words": "The task can use only the tools of the instance.",
+        "rows": [],
+        "none": "agents-doc: `packages/scenarios/AGENTS.md` on `main`: the same section: 'Give the task only the tools of the instance. `PATH` holds Git and the system tools. It does not hold `gh`.' The root `AGENTS.md` points to that file."
+      },
+      {
+        "words": "It waits for each end state, then asserts the good one.",
+        "rows": [],
+        "none": "agents-doc: `packages/scenarios/AGENTS.md` on `main`: the same section: 'Wait for each end state, then assert the good one.' The root `AGENTS.md` points to that file."
+      },
+      {
+        "words": "It selects the Harness of the run from cogwork.harness, and it uses cogwork.turnTimeout.",
+        "rows": [],
+        "none": "agents-doc: `packages/scenarios/AGENTS.md` on `main`: the same section: 'Use `cogwork.harness` (`name`, `label`) to select the Harness in the window' and 'Use `cogwork.turnTimeout` for a step that waits for a turn'. The root `AGENTS.md` points to that file."
+      },
+      {
+        "words": "Trigger catalog: Prose: the build takes the Trigger catalog from the engine.",
+        "rows": ["MA-322"]
+      },
+      {
+        "words": "Status \"Not done\" / \"Plan\": the status has no ID. Prose names it only. Two new Run-thread states hav",
+        "rows": ["MA-323", "MA-324", "MA-325"]
+      },
+      {
+        "words": "Text cells name items A to D. The legend is not a row. (RD-1822 to RD-1827: the rows keep the letter",
+        "rows": ["MA-326"]
+      },
+      {
+        "words": "Prose decisions, parts 18 and 19: Prose decides several files. No row. -- The two patches that stay",
+        "rows": [],
+        "none": "duplicate: The item of #1532 'The two patches that stay need a new proof (in harness-claude)': row MA-304. The other prose of part 18 is held: 'The package mechanism goes' in WM-23, the place of the text in RD-1822 to RD-1827."
+      },
+      {
+        "words": "Prose decisions, part 19: The permissions block of pnpm-workspace.yaml loses @tanstack/ai-sandbox an",
+        "rows": ["MA-327"]
+      },
+      {
+        "words": "Build this item 4: the rows of the deletion list. Index prose: The Activity session of the renderer",
+        "rows": [],
+        "none": "duplicate: The item of #1532 'The Activity session of the renderer goes, and 12 files that stay import it': row MA-305."
+      },
+      {
+        "words": "The rows of the deletion list (docs/spec/rework-deletion-list*.md). Prototypes: layout-prototype-nee",
+        "rows": ["RD-2103"]
+      },
+      {
+        "words": "Deletion list prototypes: pnpm knip shows what a build ticket must delete also, and a file that a di",
+        "rows": ["MA-328"]
+      },
+      {
+        "words": "Deletion list prototypes: A pull request that deletes a prototype screen compares its pictures with",
+        "rows": ["MA-329"]
+      },
+      {
+        "words": "WR-Q13: three variants behind the search param needsYou; the maintainer did not choose one yet.",
+        "rows": ["MA-Q1"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,239 @@
+[
+  {
+    "id": "PL-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in plan mode, and its agent ends the turn with a plan. The timeline shows the plan card.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L36"
+    ],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["HI-52"]
+  },
+  {
+    "id": "PL-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The plan of a thread in plan mode waits for the person. A person sends \"Go ahead\" in that thread. The fake Harness gets \"Go ahead\" in the default mode, and not in plan mode.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["HI-51", "HI-A4", "SL-16"]
+  },
+  {
+    "id": "PL-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"Go ahead\" in a thread in plan mode, and the turn of that message ended. The person sends \"Run the tests\". The fake Harness gets \"Run the tests\" in the default mode.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["HI-51", "HI-A4", "SL-16"]
+  },
+  {
+    "id": "PL-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with the Permission mode \"Supervised\" is in plan mode. A person opens the thread. The Permission mode control of the composer shows \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["HI-50", "MA-1005"]
+  },
+  {
+    "id": "PL-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with the Permission mode \"Supervised\" is in plan mode, and its plan waits for the person. A person sends \"Go ahead\". The fake Harness gets the message with the Permission mode \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["HI-50", "HI-51", "MA-1005"]
+  },
+  {
+    "id": "PL-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens a chat thread that is in plan mode. The composer shows no control with the word \"Plan\" or \"Plan mode\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["FS-D6"]
+  },
+  {
+    "id": "PL-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"/\" in the composer of a thread. The menu shows no item \"/plan\" and no item \"/default\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L36"
+    ],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["FS-D6"]
+  },
+  {
+    "id": "PL-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code is in plan mode, and its agent calls the Tool `tell-person` with \"I found the parser\". The timeline shows \"I found the parser\", and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["MA-Q3", "AM-04"]
+  },
+  {
+    "id": "PL-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent started a Subagent in plan mode with the Tool `thread-start`, and the Subagent gave its plan. The first agent is not in plan mode, and it calls the Tool `thread-send` with \"Go ahead\" for the thread of the Subagent. The fake Harness gets \"Go ahead\" in the default mode.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["AS-3003"]
+  },
+  {
+    "id": "PL-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in plan mode ended its turn with a plan, and no person sent a message after it. The fake Harness gets no new turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["HI-52"]
+  },
+  {
+    "id": "PL-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Full access is in plan mode, and it calls the Tool `projects` to add the folder \"parser\" as a Project. The call fails, and a list of the Projects from the same Tool does not have \"parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["PM-35", "AM-02"]
+  },
+  {
+    "id": "PL-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Work item has a worktree folder on the disk. The agent of a thread in Full access is in plan mode, and it calls the Tool `work-items` with the action \"Start over\" for that Work item. The call fails, and the worktree folder stays on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-01",
+    "cites": ["DL-06"]
+  },
+  {
+    "id": "PL-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent started a fork of its thread in plan mode with the Tool `thread-start`. The turn of the fork ends with a plan, and a different thread is open. The row of the fork in the list shows \"Plan\" in the warning colour, and it does not show \"Plan Ready\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L38"
+    ],
+    "proof": "scenario",
+    "feature": "PL-03",
+    "cites": ["HI-52", "AS-308", "AS-3001", "WR-46", "WR-Q2"]
+  },
+  {
+    "id": "PL-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a chat thread in plan mode gave a plan, and its turn continues. The Working shelf is open. The row of the thread in the shelf shows \"Working\", and it does not show \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-03",
+    "cites": ["HI-52", "AS-308"]
+  },
+  {
+    "id": "PL-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a chat thread in plan mode ended with a plan, and a Subagent that continues to work asks for an approval. The row of the thread in the list shows \"Approval\", and it does not show \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-03",
+    "cites": ["HI-52", "AS-308"]
+  },
+  {
+    "id": "PL-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a chat thread in plan mode ends with a reply and with no plan, and a different thread is open. The row of the thread in the list shows \"Done\", and it does not show \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-03",
+    "cites": ["HI-52", "AS-308"]
+  },
+  {
+    "id": "PL-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread on Claude Code is not in plan mode. Its agent gives a plan with `ExitPlanMode` and ends the turn, and a different thread is open. The row of the thread in the list shows \"Done\", and it does not show \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-03",
+    "cites": ["HI-52", "AS-308"]
+  },
+  {
+    "id": "PL-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a chat thread in the list shows \"Plan\". A person opens the thread, reads the plan, and opens a different thread. The row of the first thread shows \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-03",
+    "cites": ["HI-52", "AS-308"]
+  },
+  {
+    "id": "PL-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a chat thread in the list shows \"Plan\". A person sends \"Go ahead\" in the thread, and the turn of that message ends with a reply. The row of the thread does not show \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-03",
+    "cites": ["HI-52", "HI-51", "AS-308"]
+  },
+  {
+    "id": "PL-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The plan of a chat thread in plan mode waits for the person, and a second chat thread waits for an approval. A person clicks the filter \"Needs you\". The list has a row for the second thread, and no row for the first thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-03",
+    "cites": ["WR-39", "WR-A4"]
+  },
+  {
+    "id": "PL-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread that is not in plan mode started a fork of its thread in plan mode, and the row of the fork in the list shows \"Plan\". The agent calls the Tool `thread-send` with \"Go ahead\" for the fork, and the turn of that message ends with a reply. The row of the fork does not show \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-03",
+    "cites": ["HI-52", "AS-308", "AS-3003"]
+  }
+]

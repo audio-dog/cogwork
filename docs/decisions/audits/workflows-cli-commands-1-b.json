@@ -1,0 +1,192 @@
+[
+  {
+    "area": "cli-commands",
+    "round": 1,
+    "feature": "AU-13",
+    "read": "cc5d168c",
+    "listed": 57,
+    "covered": 45,
+    "items": [
+      {
+        "words": "AU-13.1: the list of `cogwork --help` is `app`, `daemon`, `doctor`, `project`, `runs`, `status`, `thread`, `workflow`. It omits commands that stay and that other lines run: `scheduling` (AU-13.11, AU-13.12; RD-138), `harness` (AU-13.13; RD-113), `worktree` (AU-13.36, AU-13.37; RD-151), `cancel`, `watch`, `start-over` (AU-08.41 to AU-08.59; RD-101, RD-147, RD-140), `metrics` (RD-137), `login`, `connection`, `plugin` (RD-117, RD-104, RD-132; see apps/cli/src/cli.ts). A builder can remove them, or a test of the list fails.",
+        "source": "RD-102",
+        "verdict": "wrong",
+        "rows": ["AU-13.1", "RD-102", "RD-137", "RD-138", "RD-113", "RD-151"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.1", "RD-137", "AS-7306"]
+        }
+      },
+      {
+        "words": "`project add`, `rename`, `re-bind` and `remove` with the app closed and no daemon have no line. t3code changes the data directly with no server (cli/project.ts `runProjectMutation`, `locally`, https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/project.ts#L370), so CD-07 says Cogwork does the same. AU-08.60 and AU-12.66 refuse the other commands with no daemon, so a builder will probably refuse these also. No assumption names a refusal.",
+        "source": "CD-07",
+        "verdict": "not-covered",
+        "rows": ["AU-13.14", "AU-13.24", "AU-13.30", "AU-13.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7210", "AU-13.50", "AU-13.51", "AU-13.52", "AU-13.53"]
+        }
+      },
+      {
+        "words": "`cogwork project add` (and `re-bind`) of a path that does not exist, or that is a file, has no line. The CLI has no UI prototype, so CD-04 asks for the states of t3code: exit 1 with \"Workspace root does not exist: <path>\" and \"Workspace root is not a directory: <path>\" (apps/server/src/workspace/WorkspacePaths.ts), with \"Project\" words for Cogwork.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["AU-13.14", "AU-13.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7210", "AU-13.54", "AU-13.55", "AU-13.58"]
+        }
+      },
+      {
+        "words": "AS-3703 gives the words of the refusal of a worktree folder that Cogwork made: \"This folder is a worktree folder that Cogwork made. Add the Project folder instead.\" AU-13.17 has only exit code 1 and no new Project, so it passes for any error. AS-3703 is not in the bears of AU-13.",
+        "source": "AS-3703",
+        "verdict": "not-covered",
+        "rows": ["AU-13.17", "AS-3703"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.17", "AS-3703"]
+        }
+      },
+      {
+        "words": "`cogwork project re-bind` prints no stated text. AU-13.34 has no output. The kept code prints \"Re-bound <name> (<id>) to <path>.\" (apps/cli/src/workspace-commands.ts), and `add`, `rename` and `remove` each have a line with their text.",
+        "source": "RD-150",
+        "verdict": "not-covered",
+        "rows": ["AU-13.34", "RD-150"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7210", "AU-13.56"]
+        }
+      },
+      {
+        "words": "AU-13.34: \"the app shows the problem of the missing folder\" and \"The app does not show the problem\" name no part of the window and quote no text. No line of the projects area shows this state, so a Scenario has nothing to check.",
+        "source": "PM-09",
+        "verdict": "wrong",
+        "rows": ["AU-13.34", "PM-09"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.34", "AU-13.57"]
+        }
+      },
+      {
+        "words": "PM-09: the Project stays and shows the problem. AU-13.34 does not say where or with which words the problem shows.",
+        "source": "PM-09",
+        "verdict": "in-part",
+        "rows": ["AU-13.34", "PM-09"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.34"]
+        }
+      },
+      {
+        "words": "AS-7209: `cogwork doctor` inspects each Settings file of the machine and of the Projects, and the keybindings file (SET-02 gives the three Settings files). AU-13.45 has only the file of the machine. No line has a Project settings file, a `.cogwork/settings.jsonc`, or `keybindings.jsonc` that does not parse.",
+        "source": "AS-7209",
+        "verdict": "in-part",
+        "rows": ["AU-13.45", "AS-7209", "SET-02"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.67", "AU-13.68", "AU-13.69", "SET-02", "SF-02"]
+        }
+      },
+      {
+        "words": "AS-7207: Cogwork has no command `serve` and no command `start`. AU-13.1 lists `serve` as absent, and not `start`.",
+        "source": "AS-7207",
+        "verdict": "in-part",
+        "rows": ["AU-13.1", "AS-7207"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.1"]
+        }
+      },
+      {
+        "words": "AS-3805: a remove of a Project deletes `projects/<ProjectId>/` of the Data folder and nothing outside it. The row is not in the bears of AU-13, and no line of `project remove` has it.",
+        "source": "AS-3805",
+        "verdict": "not-covered",
+        "rows": ["AU-13.30", "AU-13.31", "AS-3805"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.59", "AS-3805"]
+        }
+      },
+      {
+        "words": "AS-3806: a remove of a Project deletes no worktree folder. `cogwork project remove --force` has no line for it, and the row is not in the bears. AU-13.31 names only the Project folder.",
+        "source": "AS-3806",
+        "verdict": "not-covered",
+        "rows": ["AU-13.31", "AS-3806"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.60", "AS-3806"]
+        }
+      },
+      {
+        "words": "AS-3804: when the removed Project was the only one of a Workflow, the Workflow stops with a Diagnostic. AU-13.33 has only a list of two Projects, and the row is not in the bears. AS-3804 gives the message \"It has no project. Choose a project.\" and AS-7015 gives \"It lists no Project\" for the same state: the two contradict.",
+        "source": "AS-3804",
+        "verdict": "not-covered",
+        "rows": ["AU-13.33", "AS-3804", "AS-7015"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.61", "AS-3804"]
+        }
+      },
+      {
+        "words": "AS-7015: a new name of a Project goes into the text of each Workflow that lists it. `cogwork project rename` has no such result, and the row is not in the bears of AU-13.",
+        "source": "AS-7015",
+        "verdict": "not-covered",
+        "rows": ["AU-13.24", "AS-7015"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.62", "AS-7015"]
+        }
+      },
+      {
+        "words": "Errors of the t3code project commands with no line: \"Project identifier cannot be empty.\", \"'<id>' matches several projects (<paths>). Use a project id or one of those paths.\", \"--track folder path cannot be empty.\", and the limit of added folders (\"--track names N folders, but a project tracks at most 128.\"), in cli/project.ts.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["AU-13.21", "AU-13.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.63", "AU-13.64", "AU-13.65", "AU-13.66"]
+        }
+      },
+      {
+        "words": "AU-13.10: \"shows a budget of 0 of 7\" is a description. The status prints `budget <used>/<limit>` (apps/cli/src/status.ts `formatScheduler`), so the text is \"budget 0/7\".",
+        "source": "RD-142",
+        "verdict": "wrong",
+        "rows": ["AU-13.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13.10"]
+        }
+      },
+      {
+        "words": "AU-13.13: \"prints one line for each Harness account with its state\" gives no columns and no state word. Today a line is `<harness>\\t<enabled|disabled>\\t<state>`, and `SetHarnessEnabled` goes, so a builder cannot know if the column enabled stays.",
+        "source": "RD-113",
+        "verdict": "wrong",
+        "rows": ["AU-13.13", "RD-113", "RD-507"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7217", "AU-13.13", "AU-13.46", "AU-13.47"]
+        }
+      },
+      {
+        "words": "`files` is not complete. Missing: apps/server/src/bin.ts (the root command, the help and `serve`), apps/server/src/workspace/WorkspacePaths.ts (the folder checks and errors of `add`), apps/server/src/workspace/WorkspaceFolders.ts (`--track` and discovery), packages/shared/src/desktopAppControl.ts (the socket of `app`), apps/web/src/components/desktop/DesktopAppActivationCoordinator.tsx (the window side of `app`).",
+        "source": "files",
+        "verdict": "wrong",
+        "rows": ["AU-13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13"]
+        }
+      },
+      {
+        "words": "The prose of docs/spec/workflows/cli-commands.md states behaviour: \"The CLI is a client of the daemon that runs, and it is also the daemon host for a machine with no window.\" and \"a script or an agent runs the same command.\"",
+        "source": "write.md task 5",
+        "verdict": "wrong",
+        "rows": ["AU-13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-13"]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,355 @@
+[
+  {
+    "id": "MO-14.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the bypass mode and the auto mode of Claude off. A person sends a message in a thread of the Project in \"Full access\". The composer shows \"Supervised\", and the turn starts with the Claude mode `default`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["AS-4003", "SP-15", "SL-39"]
+  },
+  {
+    "id": "MO-14.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the auto mode of Claude off. A person sends a message in a thread of the Project in \"Auto\", and Claude asks to write a file. An approval request shows, and the timeline has the notice \"Asking about each action: this project's Claude settings turn auto mode off. Switch this thread to Supervised or Auto-accept edits, or change the setting.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts#L4360"
+    ],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["AS-4003", "HI-01"]
+  },
+  {
+    "id": "MO-14.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the bypass mode of Claude off, and a thread of the Project in \"Full access\" shows \"Auto\". A person removes the setting from the file and opens the Permissions of the composer. \"Full access\" is not disabled, and the next turn starts with the Claude mode `bypassPermissions`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["AS-4003"]
+  },
+  {
+    "id": "MO-14.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the bypass mode and the auto mode of Claude off, and the open thread of the Project uses Codex. A person opens the Permissions of the composer. No mode is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["SP-15"]
+  },
+  {
+    "id": "MO-14.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the auto mode of Claude off. A person clicks the select \"Permissions\" on the page Threads of Settings with the Project selected. The menu has the four modes, and none is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["SP-TH-138"]
+  },
+  {
+    "id": "MO-14.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor in the default mode \"Full access\", its turn ended, and background work runs. A person opens the model picker of the composer and moves the pointer to the button \"Permissions: Full access\" in its footer. The button is disabled, and a tooltip shows \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5303"
+    ],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["PO-04", "HI-01", "LP-126"]
+  },
+  {
+    "id": "MO-14.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor in the default mode \"Full access\", and its background work ends. A person opens the model picker of the composer and clicks the button \"Permissions: Full access\" in its footer. The Permissions popover opens, and no mode is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["PO-04"]
+  },
+  {
+    "id": "MO-14.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude and started in \"Full access\", its turn ended, and background work runs. A person opens the Permissions of the composer and clicks \"Auto-accept edits\". The thread has \"Auto-accept edits\", and the background work continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["MA-Q13", "PO-22"]
+  },
+  {
+    "id": "MO-14.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses a Cursor model that has no effort levels. The model button of the composer shows the name of the model, and no effort and no disabled control for it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["HI-01", "AS-4005", "SL-39"]
+  },
+  {
+    "id": "MO-15.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person changed \"Effort display\", and the thread uses \"Opus 5\" with the effort \"Medium\". The model button of the composer shows \"Opus 5\" and the word \"Medium\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["LP-280", "SP-AP-56"]
+  },
+  {
+    "id": "MO-15.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the select \"Effort display\" on the page Appearance of Settings. The menu has \"Word (default)\" and \"Bars\", and the closed select shows \"Word\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-56"]
+  },
+  {
+    "id": "MO-15.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread uses \"Opus 5\" with the effort \"Medium\". A person picks \"Bars\" in \"Effort display\" and goes back to the thread. The model button shows \"Opus 5\" and a group of bars, and it does not show the word \"Medium\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-237", "SP-AP-233", "SP-AP-169"]
+  },
+  {
+    "id": "MO-15.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Effort display\" is \"Bars\", and the thread uses \"Opus 5\" with the effort \"Medium\". A person changes the effort to \"High\". The model button has one more filled bar than before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-237", "SP-AP-233"]
+  },
+  {
+    "id": "MO-15.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Effort display\" is \"Bars\". A person selects the effort \"Max\" of \"Opus 5\". The model button shows the word \"Max\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-model.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-237"]
+  },
+  {
+    "id": "MO-15.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Effort display\" is \"Bars\", and the thread uses \"Opus 5\" with the effort \"Medium\". The accessible name of the model button is \"Opus 5, Medium\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-model.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-237"]
+  },
+  {
+    "id": "MO-15.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Effort display\" is \"Bars\". A person opens the page Threads of Settings. The effort button of the row \"Text generation model\" shows the word \"Low\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-237"]
+  },
+  {
+    "id": "MO-15.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Effort display\" is \"Bars\". A person picks \"Word (default)\". The model button of the composer shows the effort as a word again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-56", "SP-AP-169"]
+  },
+  {
+    "id": "MO-15.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person picks \"Bars\" in \"Effort display\" and starts the app again. The machine Settings file has `bars` for `interface.effortDisplay`, and the model button of the composer shows bars.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-56", "SP-AP-169"]
+  },
+  {
+    "id": "MO-15.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"thinking\" in the search field of Settings. The list of results has \"Effort display\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-15",
+    "cites": ["SP-AP-56"]
+  },
+  {
+    "id": "MO-16.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clock is 6 days after the release date that the Harness catalog has for a model. A person opens the model picker of the composer and the tab of its Harness. The row of the model has the badge \"New\", with the accessible name \"New model\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelListRow.tsx#L93"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["AS-4001"]
+  },
+  {
+    "id": "MO-16.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clock is 8 days after the release date that the Harness catalog has for a model. A person opens the model picker of the composer and the tab of its Harness. The row of the model has no badge \"New\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/provider/ModelManifest.ts#L40"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["AS-4001"]
+  },
+  {
+    "id": "MO-16.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness gives a model that the Harness catalog marks as older, and the thread uses a different model. A person opens the model picker and the tab of the Harness. The list does not have the older model, and its last row is \"Show more\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L1161"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["AS-4001"]
+  },
+  {
+    "id": "MO-16.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last row of the list of the model picker is \"Show more\". A person clicks it. The older models show below the other models, and the last row is \"Show less\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L1160"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": []
+  },
+  {
+    "id": "MO-16.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The older models show in the model picker. A person clicks \"Show less\". The older models do not show, and the last row is \"Show more\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L1160"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": []
+  },
+  {
+    "id": "MO-16.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the highlight of the model picker to \"Show more\" with the arrow keys and presses Enter. The older models show, and the picker stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L1125"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": []
+  },
+  {
+    "id": "MO-16.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness gives no model that the Harness catalog marks as older. The tab of the Harness in the model picker has no row \"Show more\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L751"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": ["AS-4001"]
+  },
+  {
+    "id": "MO-16.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses an older model that is not a favourite. A person opens the model picker. The list shows the older models, and its last row is \"Show less\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L473"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": []
+  },
+  {
+    "id": "MO-16.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An older model is a favourite. A person opens the model picker and the tab of its Harness. The model shows in the list, and it is not one of the models that \"Show more\" opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L748"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": []
+  },
+  {
+    "id": "MO-16.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An older model is a favourite, and a second older model is not. A person clicks \"Favorites\" in the rail of the model picker. The list has the first model, and it has no row \"Show more\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L741"
+    ],
+    "proof": "scenario",
+    "feature": "MO-16",
+    "cites": []
+  }
+]

@@ -1,0 +1,380 @@
+[
+  {
+    "id": "NO-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The Run of the thread \"Triage issue 12\" ends as failed. A system notification shows with the title \"Thread failed\" and the text \"Triage issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SL-37", "WM-51", "WM-41", "AS-5201"]
+  },
+  {
+    "id": "NO-01.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A Run ends as done. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SL-37", "WM-51"]
+  },
+  {
+    "id": "NO-01.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The Harness process of an active Run ends, and the Run continues in its thread. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["WM-51", "CM-04", "AS-5201"]
+  },
+  {
+    "id": "NO-01.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the Run of the thread \"Triage issue 12\" ended as done. A person sends a message in the thread and closes the window. The agent finishes its turn. A system notification shows with the title \"Thread completed\" and the text \"Triage issue 12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["CM-02", "AS-5201"]
+  },
+  {
+    "id": "NO-01.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A person stops an active Run with a command of the CLI, and the Run ends as cancelled. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["AS-5205"]
+  },
+  {
+    "id": "NO-01.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of the Run with the thread \"Triage issue 12\" calls the Tool `tell-person` with \"The build is green.\". A system notification shows with the title \"Triage issue 12\" and the text \"The build is green.\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["TO-A6", "SL-37", "WM-51", "AS-5203"]
+  },
+  {
+    "id": "NO-01.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of a chat thread calls the Tool `tell-person` with \"The build is green.\" and continues to work. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["AS-5203"]
+  },
+  {
+    "id": "NO-01.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The Workflow \"Triage\" has the Work item \"cogwork #12\" with no thread, and the item goes to \"Needs you\". A system notification shows with the title \"Cogwork needs you\" and the text \"Triage · cogwork #12: {reason}\", with the reason that \"Needs you\" shows for the item.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["WM-51", "PF-15", "WM-45", "AS-5202"]
+  },
+  {
+    "id": "NO-01.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A system notification shows for a Work item with no thread, and the window is closed. A person clicks the notification. The window shows, and the filter \"Needs you\" is on in the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["AS-5202"]
+  },
+  {
+    "id": "NO-01.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Resume after usage limits\" is on, \"Thread notifications\" is \"Notifications only\", and the window is closed. The turn of an active Run stops at a usage limit, and the limit has a reset time. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HA-28", "SL-31", "AS-5201"]
+  },
+  {
+    "id": "NO-01.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. Cogwork changes a thread to the fallback model, because its account has no usage left. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HA-32"]
+  },
+  {
+    "id": "NO-01.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. Three Workflows that are on select the account \"Claude · Work\". The account is signed out. A system notification shows with the title \"Cogwork needs you\" and the text \"Claude · Work is signed out. 3 Workflows wait for it.\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HA-15", "NW-07", "SP-HA-328", "AS-5212"]
+  },
+  {
+    "id": "NO-01.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. Two Work items of one Workflow that is on wait for the account \"Claude · Work\", which is signed out. One system notification shows for the account, and no notification shows for a Work item.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HA-15", "NW-07"]
+  },
+  {
+    "id": "NO-01.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. One Workflow that is on selects the account \"Claude · Work\". The CLI of the account is not installed. A system notification shows with the title \"Cogwork needs you\" and the text \"Claude · Work is not installed. 1 Workflow waits for it.\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HA-15", "SP-HA-328", "AS-3518", "AS-5212"]
+  },
+  {
+    "id": "NO-01.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. No Workflow that is on selects the account \"Claude · Work\". The account is signed out. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HA-15", "NW-07"]
+  },
+  {
+    "id": "NO-01.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A Workflow that is on selects the account \"Claude · Work\", and the account has no usage left. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HA-15", "HA-27", "NW-07"]
+  },
+  {
+    "id": "NO-01.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is closed, and a system notification shows for the account \"Claude · Work\". A person clicks the notification. The window shows the page \"Harnesses\" of Settings with the account \"Claude · Work\" selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["SP-HA-246", "AS-3518"]
+  },
+  {
+    "id": "NO-01.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A Workflow that is on selects the Cursor account \"Cursor\", and its sign-in expires in 8 days. The clock moves 1 day forward. A system notification shows with the title \"Cogwork needs you\" and the text \"The sign-in of Cursor expires on {day} {month}.\", with the date of the end of the sign-in.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HA-14", "SP-HA-245", "AS-3518", "AS-5212"]
+  },
+  {
+    "id": "NO-01.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A system notification showed for a sign-in that expires in 7 days. The clock moves 1 more day forward. No second system notification shows for the account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HA-14"]
+  },
+  {
+    "id": "NO-01.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The sign-in of a Cursor account expires in 8 days, and no Workflow that is on selects the account. The clock moves 1 day forward. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["HA-14", "SP-HA-245"]
+  },
+  {
+    "id": "NO-01.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Off\", and the window is closed. A Workflow that is on selects an account, and the account is signed out. No system notification shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-01",
+    "cites": ["AS-5204"]
+  },
+  {
+    "id": "NO-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent finishes its turn in one thread. The icon of the app shows the number 1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L43",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L112"
+    ],
+    "proof": "scenario",
+    "feature": "NO-02",
+    "cites": ["AS-5209"]
+  },
+  {
+    "id": "NO-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The icon of the app shows the number 1 for one thread. The agent of a second thread asks for an approval. The icon shows the number 2.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L112"
+    ],
+    "proof": "scenario",
+    "feature": "NO-02",
+    "cites": ["AS-5210"]
+  },
+  {
+    "id": "NO-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The agent of a Run calls the Tool `tell-person` two times. The icon of the app shows the number 1.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L104"
+    ],
+    "proof": "scenario",
+    "feature": "NO-02",
+    "cites": ["AS-5210"]
+  },
+  {
+    "id": "NO-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The icon of the app shows no number. A Workflow that is on selects an account, and the account is signed out. The icon shows the number 1.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-02",
+    "cites": ["AS-5210"]
+  },
+  {
+    "id": "NO-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is closed, and the icon of the app shows the number 2. A person opens the window. The icon shows no number.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L464"
+    ],
+    "proof": "scenario",
+    "feature": "NO-02",
+    "cites": ["AS-5210"]
+  },
+  {
+    "id": "NO-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is closed, two threads have a system notification, and the icon of the app shows the number 2. A person clicks one of the two notifications. The icon shows no number.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L464"
+    ],
+    "proof": "scenario",
+    "feature": "NO-02",
+    "cites": ["AS-5210"]
+  },
+  {
+    "id": "NO-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Sound only\", and the window is closed. The agent finishes its turn in a thread. The icon of the app shows no number.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadNotificationCoordinator.tsx#L462"
+    ],
+    "proof": "scenario",
+    "feature": "NO-02",
+    "cites": ["AS-5210"]
+  },
+  {
+    "id": "NO-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window has the focus. The agent finishes its turn in a thread that is not open. The icon of the app shows no number.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/ipc/methods/notificationBadge.ts#L62"
+    ],
+    "proof": "scenario",
+    "feature": "NO-02",
+    "cites": ["AS-5210"]
+  },
+  {
+    "id": "NO-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new. A person opens the page \"General\" of Settings. The section \"Notifications\" has the row \"In-app notifications\" with the text \"Show a toast when another thread finishes, fails, or needs input or approval while this app has focus.\", and its switch is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-14", "SP-GE-16"]
+  },
+  {
+    "id": "NO-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the switch \"In-app notifications\" on the page \"General\" of Settings. The switch is on, and `settings.jsonc` in the Data folder has `notifications.inApp` with the value `true`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-16"]
+  },
+  {
+    "id": "NO-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"toast popup\" in the search field of Settings. The results show \"In-app notifications\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-16"]
+  },
+  {
+    "id": "NO-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No setting of the page \"General\" was changed. A person turns on \"In-app notifications\". The button \"Reset In-app notifications to default\" shows after the title of the row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "NO-04",
+    "cites": ["SP-GE-50", "SP-GE-51"]
+  }
+]

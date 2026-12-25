@@ -24,7 +24,7 @@
     "ticket": 1520,
     "kind": "decision",
     "system": "shared",
-    "words": "**Set `approvalsReviewer: \"user\"`.** The adapter must set `user`, or the product must decide to use the reviewer.",
+    "words": "**The adapter sets `approvalsReviewer` on each turn.** The value is `\"auto_review\"` in the Permission mode Auto, and `\"user\"` in Supervised, Auto-accept edits and Full access. The adapter always sends a value, because a thread with no value gets the value of the Codex configuration of the person.",
     "reason": "The Codex configuration of this machine has `auto_review`, and a thread gets it when the adapter sends none [R].",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468",
@@ -85,7 +85,7 @@
     "ticket": 1520,
     "kind": "decision",
     "system": "shared",
-    "words": "**What Cogwork must write again.**\n\n- **Keep** (exports): `translateThreadEvents` of `@tanstack/ai-codex` with a map of about 130 lines, the session id event, and the Tool bridge of `@tanstack/ai-sandbox`.\n- **Write again**: the connection with JSON-RPC, the start of the thread and the turn, the live turn, the policy settings, and the error of a turn.\n- **Drop**: the projection of Skills and MCP, the schema file for structured output, the journal, the TOML text for MCP servers, and the hook wrapper.",
+    "words": "**What Cogwork writes for the Codex adapter.** Cogwork keeps no export of `@tanstack/ai-codex` and no export of `@tanstack/ai-sandbox`: the two packages go (DL-02).\n\n- **Write**: the connection with JSON-RPC, the start of the thread and the turn, the translation of the app-server notifications into chunks (HE-04), the session id event with the Codex thread id, the live turn, the policy settings, and the error of a turn.\n- **Drop**: `translateThreadEvents` and its map to the events of `codex exec`, the Tool bridge of `@tanstack/ai-sandbox` (PO-51: the daemon serves the Cogwork Tools from one MCP endpoint, TO-12), the projection of Skills and MCP, the schema file for structured output, the journal, the TOML text for MCP servers, and the hook wrapper.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"],
     "proof": "structure-check"
   },

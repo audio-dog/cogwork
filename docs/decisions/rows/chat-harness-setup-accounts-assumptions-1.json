@@ -1,0 +1,152 @@
+[
+  {
+    "id": "AS-3501",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The Welcome page has no UI prototype, and it lists each agent of t3code (CD-04). PS-08, PS-09, ST-17 and RM-13 are not In, and SP-AB-28 removes the phone from the text of the page. The spec assumes that the page has the rows \"Claude\", \"Codex\" and \"Cursor\", in this order and in each state. It has no row \"Add more agents\", no ACP Registry, no section \"Phone\", no text about usage data that the app collects, and no name of a different computer. The other choice: the row \"Add more agents\" stays, and it holds the Harness accounts that are off.",
+    "reason": "t3code puts Claude Code and Codex first, in this order. Cursor takes the third place, because it is the third Harness of Cogwork. Each part that goes belongs to a feature that is Later or out of the map.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3502",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "Cogwork uses the Cursor SDK and not a CLI (SP-HA-286), so a Cursor account has nothing to install. No row gives the steps of Cursor on the Welcome page. The spec assumes that Cursor has one step: the person opens the sign-in page of Cursor. The page has no field for a Cursor API key: that field is on the page Harnesses. While a different row is open, the row \"Cursor\" shows \"Up next\", and not \"Installed · up next\". The other choice: \"Other ways to sign in\" of Cursor also has a field for the API key.",
+    "reason": "The steps of t3code follow the sign-in that the Harness gives, and the browser sign-in of Cursor gives one address with no code (MA-212).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3503",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "t3code shows a second account of an agent on the Welcome page as a plain row, and it sets up only the first account there. No row says this for Cogwork. The spec assumes that each account that a person added has a row below the three rows, also when it is off. Its row shows \"Ready\", or its status in the words of the page Harnesses with one button that opens the page Harnesses with the account selected. The button is \"Sign in\" for an account that is signed out. For an account that is off, the button is \"Turn on\", and it turns the account on. The other choice: the Welcome page shows only the first account of each Harness.",
+    "reason": "t3code does this for an account that is on. The row for an account that is off takes the place of the row \"Add more agents\" (AS-3501).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3504",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The description of PS-03 names a setup terminal, and t3code offers \"Use a terminal\" and \"Open terminal\". HA-08 and HA-08a say that Cogwork starts the sign-in itself and does not run `codex login`, and SP-HA-238 builds only the sign-in types that the three Harnesses use. The spec assumes that the Welcome page and the page Harnesses have no terminal for an install or for a sign-in. The other choice: \"Other ways to sign in\" also has \"Use a terminal\".",
+    "reason": "The terminal of t3code is for a server that cannot install or sign in by itself, and Cogwork has no such server. The three sign-ins ran with no terminal (MA-212, MA-244, MA-245).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3505",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-Q412 lists the methods that the sign-in of the CLI offers, and no row names them. The spec assumes these methods. Claude: \"Claude subscription\" (`--claudeai`) and \"Single sign-on\" (`--sso`). Codex: \"ChatGPT account\" (`chatgpt`) and \"Device code\" (`chatgptDeviceCode`). Cursor: one method, so no select. \"Anthropic Console\" is not a method, because its sign-in is outside the folder of the account (MA-221). An API key of OpenAI is not a method, because Cogwork then reads a credential (HA-08). The first method of each list is the \"Harness default\". The other choice: Cogwork also offers \"Anthropic Console\" and \"API key\", as t3code does.",
+    "reason": "The names are those of t3code. The text \"Device code\" is of the kind of the sign-in (HA-08a): t3code has no name for it. A person who has an API key puts it into \"Variables\" of the account.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3506",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-321 gives the time limit of a sign-in to Cogwork, and only Codex has a number: 10 minutes, and 15 minutes for a device code. The spec assumes 10 minutes for Claude Code and for Cursor also. The other choice: 5 minutes for each sign-in, as in t3code.",
+    "reason": "One number for the browser sign-in of the three Harnesses. The 5 minutes of t3code are shorter than the limit of Codex itself.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3507",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-313 and SP-HA-266 ask for Cogwork words in texts of t3code that say \"provider\" or \"provider instance\". The spec assumes \"account\" in each one (SP-HA-271), and the name of the Harness where the text is about the program. The texts: \"Refreshing accounts\"; \"Account added\" with the description \"{name} was added.\"; \"Cursor needs a paid plan to run in Cogwork. Upgrade this account or sign in with a different one.\" for a browser sign-in; \"Cursor needs a paid plan to run in Cogwork. Upgrade the account that owns this API key or use a key from a paid account.\" for a pasted key. The other choice: the texts say \"Harness account\".",
+    "reason": "HA-01 gives the word \"account\" for the UI. The rest of each text is of t3code (CD-08). The text for a pasted key names no variable, because the key is a field of the account (SP-HA-285).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3508",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The page Harnesses has states that no Scenario can reach: a fault inside Cogwork, or a state between a click and its result. The spec assumes a test of the module for each. Before the first check: \"Checking account status\" with \"Waiting for the installation and sign-in state.\" and a yellow dot, and \"Checked unavailable\". When the check gives no message, \"Needs attention\" has the detail \"{Harness} is installed, but Cogwork could not fully verify it.\", and \"Unavailable\" has the detail \"The account failed its startup checks.\". While a check runs, the refresh button has a busy state and the text for a screen reader \"Refreshing accounts\". \"Available\" for an account that is ready with a sign-in state that is not known. \"Starting sign-in…\", \"Checking your account…\" and \"Discovering sign-in methods…\" with a disabled \"Sign in\". \"This sign-in link is not a web address, so it was not opened.\", \"Could not open the sign-in page. Copy the link and open it in your browser.\" and \"Could not copy the sign-in link.\". \"Setup failed. Try again.\", \"Retry setup status\" and \"Sign-in failed. Try again.\", when the failure has no text. \"Checking {Harness}.\" after the install script ends. \"Automatic installation unavailable. Set a binary path.\" on a platform with no install script. For an installation that misses files, the row \"Runtime\" has no button \"Reinstall {Harness}\", because the install script cannot reinstall. \"Sign in again\" is disabled for an account whose CLI is not installed. \"Adding…\" on the button of the dialog, and the toasts \"Could not add the account\", \"Could not update the account\", \"Could not delete the account\" and \"Could not reset the account\", each with the error or \"The update failed.\". After a failed delete, the account stays in the list. \"No accounts configured.\" for an empty list, which only a test of the module can make, because the first account of each Harness always exists (HA-02). The other choice: no proof for these states.",
+    "reason": "The rows of the catalog ask for these states, and give the texts of t3code. The word \"account\" is that of AS-3507.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": [
+      "SP-HA-53",
+      "SP-HA-218",
+      "SP-HA-219",
+      "SP-HA-220",
+      "SP-HA-227",
+      "SP-HA-230",
+      "SP-HA-232",
+      "SP-HA-234",
+      "SP-HA-235",
+      "SP-HA-242",
+      "SP-HA-251",
+      "SP-HA-266",
+      "SP-HA-307",
+      "SP-HA-313",
+      "SP-HA-317"
+    ]
+  },
+  {
+    "id": "AS-3509",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-8 says that a selection does not scroll to the editor in the one-column layout, and SP-HA-270 asks for a way to see the editor after a selection. The spec assumes that a click on a row of the list scrolls the page to the heading of the editor when the page has one column. The other choice: the page does not scroll, and the editor opens below the selected row.",
+    "reason": "SP-HA-270 is in the list of what the build must also make, and SP-HA-8 describes only the prototype.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3510",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-10 selects the first row when the selected account goes, and SP-HA-256 asks for the text \"This account is no longer available.\" when it goes while the page is open. The spec assumes that a delete by the person on this page selects the first row, and that a delete from outside the page (an agent) shows the text until the person selects a row. The other choice: the first row is selected in the two cases.",
+    "reason": "With a delete from outside, a person can type in a field of the editor at that moment. A change of the account below the hand of the person can put the text into a different account.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3511",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-257 asks for a maximum length of the label, and for the rule for two accounts with one name. The spec assumes no maximum length: the list and the heading cut a long name. Two accounts of a Harness can have the same name, also with no label, and no error shows. The id tells them apart (SP-HA-303). The other choice: Cogwork refuses a name that a different account of the Harness has.",
+    "reason": "t3code has no limit and no such check. SP-HA-78 permits an empty label.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3512",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-204 makes the id from the label, and SP-HA-258 asks for a check of the id against the rules of a settings key. A label with no letter a to z and no digit gives an empty part. The spec assumes that the id then is the Harness id, \"-\" and the first free number from 2, for example \"claude-2\". An id has only a to z, 0 to 9 and \"-\", with no \"-\" at an end. The other choice: the dialog refuses such a label.",
+    "reason": "A person writes the id into a settings key by hand (SET-06), so the id has only signs that are easy to type and no dot.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-HA-258"]
+  }
+]

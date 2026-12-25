@@ -1,0 +1,371 @@
+[
+  {
+    "id": "GI-10.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file declares a create command and a remove command. A person opens the page Projects of Settings and selects the Project. The section \"Worktree layout\" shows the row \"Create command\", then the row \"Remove command\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md"
+    ],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-152", "SP-PR-151", "SP-PR-157", "SP-PR-158", "PF-11"]
+  },
+  {
+    "id": "GI-10.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file declares a create command and no remove command. A person selects the Project on the page Projects of Settings. The section \"Worktree layout\" has the row \"Create command\" and no row \"Remove command\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-152"]
+  },
+  {
+    "id": "GI-10.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file declares no worktree command. A person selects the Project on the page Projects of Settings. The page has no heading \"Worktree layout\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-152"]
+  },
+  {
+    "id": "GI-10.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open on the page Projects, and the Project is selected. The create command has three lines, and no person approved it. The row \"Create command\" shows the badge \"Needs approval\", the button \"Approve\", and the exact text of the command with its line breaks.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-160", "SP-PR-161", "SP-PR-163", "SP-PR-172", "SP-D17", "SP-Q220"]
+  },
+  {
+    "id": "GI-10.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open on the page Projects, and the Project is selected. The row \"Create command\" shows \"Needs approval\". A person clicks \"Approve\". No confirmation shows, and the row shows the badge \"Approved\" and the button \"Revoke\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-161", "SP-PR-159", "SP-PR-162", "SP-PR-276", "SP-D17"]
+  },
+  {
+    "id": "GI-10.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open on the page Projects, and the Project is selected. The row \"Remove command\" shows \"Approved\". A person clicks \"Revoke\". No confirmation shows, and the row shows the badge \"Needs approval\" and the button \"Approve\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-162", "SP-PR-160"]
+  },
+  {
+    "id": "GI-10.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person approved the create command, and the app starts again on the same Data folder. The row \"Create command\" shows \"Approved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-12", "SP-PR-159"]
+  },
+  {
+    "id": "GI-10.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open on the page Projects, and the Project is selected. The row \"Create command\" shows \"Approved\". One character of the create command changes in the Project file on the disk. With no act of the person, the row shows the new text and \"Needs approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-164", "SP-PR-267", "FS-D2"]
+  },
+  {
+    "id": "GI-10.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open on the page Projects, and the Project is selected. The text of an approved create command changed, and the row shows \"Needs approval\". The Project file gets the approved text again, character for character. The row \"Create command\" shows \"Approved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-164"]
+  },
+  {
+    "id": "GI-10.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Projects declare the same create command, and a person approved it for the first Project. The person selects the second Project on the page Projects of Settings. The row \"Create command\" shows \"Needs approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-12"]
+  },
+  {
+    "id": "GI-10.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person approved the create command of a Project, removed the Project, and added the same folder again. The person selects the Project on the page Projects of Settings. The row \"Create command\" shows \"Needs approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-12", "SP-PR-224"]
+  },
+  {
+    "id": "GI-10.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open on the page Projects, and the Project is selected. A thread works in a worktree folder, and the create command changes in the copy of the Project file in that folder. The row \"Create command\" shows the text of the Project folder and \"Approved\", as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-264", "PF-02", "PM-36"]
+  },
+  {
+    "id": "GI-10.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open on the page Projects, and the Project is selected. The row \"Create command\" shows \"Approved\". The Project file on the disk then loses its last brace, and it does not parse. The row stays, with the last good command and \"Approved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-262", "SP-PR-278", "PF-16"]
+  },
+  {
+    "id": "GI-10.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file has a create command of 4,097 characters. A person selects the Project on the page Projects of Settings. The banner above the first section lists the problem of the command, and the page has no row \"Create command\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-18", "SP-PR-266", "SP-PR-251", "PF-16"]
+  },
+  {
+    "id": "GI-10.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cogwork has no permission of the file system to read the Project file. A person selects the Project on the page Projects of Settings. The section \"Worktree layout\" shows the row \"Could not load the worktree layout commands\" with the text \".cogwork/settings.jsonc: the file could not be read.\" and the button \"Retry\", and it shows no command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-170", "SP-PR-171", "SP-PR-243"]
+  },
+  {
+    "id": "GI-10.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Worktree layout\" shows \"Could not load the worktree layout commands\", and the Project file is now readable. A person clicks \"Retry\". The row goes, and the rows of the commands show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-171"]
+  },
+  {
+    "id": "GI-10.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"create command\" in the search field of Settings and selects the result \"Create command\". The page Projects shows, at the row \"Create command\" of the selected Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-7", "SP-PR-157"]
+  },
+  {
+    "id": "GI-10.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person approved the create command. A person sends the first message of a thread in \"New worktree\". A dialog opens with the title \"Let this project run its worktree commands?\" and a description that starts with the name of the Project, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-14", "GC-06", "SP-PR-173", "SP-PR-174", "SP-PR-175", "SP-PR-222"]
+  },
+  {
+    "id": "GI-10.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person approved the create command or the remove command. A person sends the first message of a thread in \"New worktree\". The dialog shows two blocks: \"Runs when a worktree thread starts, and when its folder is restored\" with the text of the create command, then \"Runs when a thread's worktree is removed\" with the text of the remove command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-178", "SP-PR-176", "SP-PR-177"]
+  },
+  {
+    "id": "GI-10.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The create command is approved, and the remove command is not. A person sends the first message of a thread in \"New worktree\". The dialog opens, and it shows only the block of the remove command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["AS-4701", "SP-PR-178", "GC-06"]
+  },
+  {
+    "id": "GI-10.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The two worktree commands are approved. A person sends the first message of a thread in \"New worktree\". No dialog opens, and the agent works in the new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-178", "PF-14"]
+  },
+  {
+    "id": "GI-10.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person approved the create command. A person sends the first message of a thread in \"Current checkout\". No dialog opens, and the agent works in the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-14"]
+  },
+  {
+    "id": "GI-10.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Let this project run its worktree commands?\" is open. A person clicks \"Approve and continue\". The dialog closes, and the thread starts in a new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-180", "PF-14"]
+  },
+  {
+    "id": "GI-10.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Let this project run its worktree commands?\" shows the two commands. A person clicks \"Approve and continue\", then opens the page Projects of Settings for that Project. The rows \"Create command\" and \"Remove command\" show \"Approved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-180"]
+  },
+  {
+    "id": "GI-10.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Let this project run its worktree commands?\" is open. A person clicks \"Cancel\". The dialog closes, no thread starts, and the composer still has the message.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useComposerSend.ts#L1131"
+    ],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-179", "SP-PR-222"]
+  },
+  {
+    "id": "GI-10.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Let this project run its worktree commands?\" is open. A person presses Escape. The dialog closes, and the row \"Create command\" in Settings still shows \"Needs approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-179", "SP-PR-258"]
+  },
+  {
+    "id": "GI-10.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Let this project run its worktree commands?\" is open. A person clicks outside the dialog. The dialog stays open, and it has no close button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-258"]
+  },
+  {
+    "id": "GI-10.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person approved the create command, and its text then changed in the Project file. The person sends the first message of a new thread in \"New worktree\". The dialog opens and shows the new text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-173", "PF-11", "FS-D2"]
+  },
+  {
+    "id": "GI-10.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The create command is approved. It makes the worktree on the branch of the thread, and it writes one more file into the worktree folder. A person sends the first message of a thread in \"New worktree\". The worktree folder on the disk has that file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md"
+    ],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-11", "SP-PR-221", "SP-PR-157"]
+  },
+  {
+    "id": "GI-10.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approved create command writes its environment to a file. A person starts a thread in \"New worktree\". The file has `COGWORK_PROJECT_ROOT`, `COGWORK_WORKTREE_ROOT`, `COGWORK_WORKTREE_PROJECT_PATH`, `COGWORK_WORKTREE_BRANCH`, `COGWORK_WORKTREE_BASE` and `COGWORK_WORKTREE_REPOSITORIES`, and it does not have `COGWORK_WORKTREE_PATH`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-18", "AS-4702"]
+  },
+  {
+    "id": "GI-10.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approved create command ends with exit code 1. A person starts a thread in \"New worktree\". The thread shows the setup card with the failure, \"Retry\", \"Work locally\" and \"Open terminal\", and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["GC-06", "NW-06"]
+  },
+  {
+    "id": "GI-10.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approved create command does not end. A person starts a thread in \"New worktree\", and 10 minutes pass. The setup card of the thread shows the failure.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-18", "SP-PR-266"]
+  },
+  {
+    "id": "GI-10.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approved remove command writes a line to a file in the Project folder. A person deletes the last thread of a worktree folder with \"Delete the worktree too?\" checked. The file has the line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["PF-11", "SP-PR-158", "GC-30"]
+  }
+]

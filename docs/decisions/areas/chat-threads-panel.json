@@ -1,0 +1,315 @@
+[
+  {
+    "slug": "threads-panel",
+    "spec": "chat",
+    "about": "the status on a thread row, the details card, the right panel, a second thread as a tab, side chat, fork, thread navigation, a side chat about selected text",
+    "features": ["TH-23", "TH-24", "TH-25", "TH-26", "TH-27", "TH-28", "TH-29", "TH-37"],
+    "rows": [
+      "CM-01",
+      "CM-02",
+      "CM-03",
+      "CM-04",
+      "CM-05",
+      "CM-06",
+      "CM-07",
+      "CM-08",
+      "CM-10",
+      "CM-11",
+      "CM-12",
+      "CM-13",
+      "CM-14",
+      "CM-15",
+      "CM-20",
+      "CM-21",
+      "CM-22",
+      "CM-23",
+      "CM-30",
+      "CM-31",
+      "CM-32",
+      "CM-40",
+      "CM-41",
+      "CM-42",
+      "CM-43",
+      "CM-50",
+      "CM-51",
+      "CM-52",
+      "CM-A1",
+      "CM-A2",
+      "CM-A3",
+      "CM-A4",
+      "CM-A5"
+    ],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 301,
+      "to": 399
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7717636448",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7745587552",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7746839688",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7784565509",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7851161689",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7607537309",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7745841168",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7786209624",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7745517718",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821025371",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102"
+    ],
+    "notHere": [
+      {
+        "row": "SP-AP-52",
+        "reason": "It is the reset button of the row \"Thread details\" on a page of Settings, which ST-11 lists."
+      },
+      {
+        "row": "SP-AP-53",
+        "reason": "It is the row \"Sidebar thread rows\" of Settings, which TH-40 lists."
+      },
+      {
+        "row": "SP-AP-54",
+        "reason": "It is the button \"Customize\" of the row \"Sidebar thread rows\", which TH-40 lists."
+      },
+      {
+        "row": "SP-AP-55",
+        "reason": "It is the reset button of the row \"Sidebar thread rows\", which TH-40 lists."
+      },
+      {
+        "row": "SP-AP-56",
+        "reason": "It is the setting for the effort in the composer (MO-15), and no feature of the area shows the effort."
+      },
+      {
+        "row": "FS-A7",
+        "reason": "It gives the names Thread, Session, Turn and Run for documents. No control of the area depends on it."
+      },
+      {
+        "row": "CM-01",
+        "reason": "It is the structure of the thread, the turn and the Run in the engine, which AU-05 lists."
+      },
+      {
+        "row": "CM-02",
+        "reason": "It lets a person continue the thread of a Run that ended, which is the composer of a Run thread (AU-05, AU-06)."
+      },
+      {
+        "row": "CM-04",
+        "reason": "It continues a Run after a restart of the daemon, which TC-09 lists. No feature of the area starts a turn."
+      },
+      { "row": "CM-05", "reason": "It gives the terms Thread, Session, Turn and Run, which TC-13 lists." },
+      {
+        "row": "CM-06",
+        "reason": "It is a direction for the list of the sidebar (TH-08). The status and the panel do not depend on it."
+      },
+      {
+        "row": "CM-07",
+        "reason": "It is about a link to a Work item or a pull request, which SC-09, IS-06 and SH-13 list."
+      },
+      {
+        "row": "CM-10",
+        "reason": "It defines the id of a turn in the engine. No feature of the area reads it."
+      },
+      { "row": "CM-11", "reason": "It is the sender of a message, which AU-03 and TL-9 list." },
+      {
+        "row": "CM-12",
+        "reason": "It says which Run owns a thread that an agent starts, which SA-02 and TH-42 list."
+      },
+      {
+        "row": "CM-14",
+        "reason": "It is the content of the Run record. The status of a row reads only the end of the Run (CM-15)."
+      },
+      {
+        "row": "CM-20",
+        "reason": "It is the authority of the session log for a turn, which is storage and not a part of these features."
+      },
+      {
+        "row": "CM-22",
+        "reason": "It is the content of a Session record, which TC-13 lists. The handoff rows give what a fork needs."
+      },
+      { "row": "CM-32", "reason": "It is the term Thread lineage for documents, which TH-42 lists." },
+      {
+        "row": "CM-41",
+        "reason": "It says that a thread has zero or one Project, which TH-02 and TH-03 list."
+      },
+      {
+        "row": "CM-43",
+        "reason": "It is about the holder of a Claim in the Coordination module, and no chat feature takes a Claim."
+      },
+      {
+        "row": "CM-50",
+        "reason": "It keeps the package word \"operation\" out of the Cogwork terms. It is a rule for documents."
+      },
+      {
+        "row": "CM-51",
+        "reason": "It removes the Approval and the Question of a Workflow. No feature of the area had them."
+      },
+      {
+        "row": "CM-52",
+        "reason": "It removes the term Run activity and the Activity tab. RD-601 deletes the tab, and TH-25 lists that row."
+      },
+      {
+        "row": "CM-A1",
+        "reason": "It is about a message of a person to a thread with an active Run (AU-05)."
+      },
+      { "row": "CM-A2", "reason": "It is the limit of the continuations of a Run (AU-05)." },
+      { "row": "CM-A3", "reason": "WR-D8 replaced it, and WR-D8 is about the list of the sidebar (TH-08)." },
+      { "row": "CM-A4", "reason": "It is the inference of CM-12, which SA-02 and TH-42 need." },
+      {
+        "row": "HI-06",
+        "reason": "It continues a chat thread after a restart or a lost process, which TC-09 lists."
+      },
+      { "row": "SL-32", "reason": "It is about a restart of the daemon during a turn, which TC-09 lists." },
+      {
+        "row": "SL-36",
+        "reason": "It is about a message and a Stop in the thread of a Run. CM-03 gives the part that the row shows."
+      },
+      {
+        "row": "SL-41",
+        "reason": "It says that the thread of a Run uses the store of a chat thread, which is storage."
+      },
+      {
+        "row": "SL-11",
+        "reason": "It is about a new Trigger event for a thread of a Run, which is an automation feature."
+      },
+      { "row": "SL-26", "reason": "It gives the ends of a Run. CM-15 gives them to TH-23." },
+      {
+        "row": "TO-22",
+        "reason": "It is the module that runs each Tool call. The Tools of the area need no rule of it."
+      },
+      { "row": "SL-35", "reason": "It says which threads of Runs the list of the sidebar has (TH-08)." },
+      { "row": "LP-Q2", "reason": "It says which threads of Runs the list of the sidebar has (TH-08)." },
+      { "row": "LP-45", "reason": "WR-D8 replaced it, and WR-D8 is about the list of the sidebar (TH-08)." },
+      { "row": "WR-D8", "reason": "It says which threads of Runs the list of the sidebar has (TH-08)." },
+      {
+        "row": "MA-604",
+        "reason": "It is the preset of the base colours of the full app, which is the work of ST-06."
+      },
+      {
+        "row": "MA-609",
+        "reason": "It is the syntax colours of code, and no feature of the area shows code."
+      },
+      {
+        "row": "MA-611",
+        "reason": "It is the class changes of an alert and of the scheduler controls, which are not in the area."
+      },
+      { "row": "MA-613", "reason": "It is the banner \"Paused\" of the scheduler." },
+      { "row": "MA-614", "reason": "It is the colour of links and file chips in a message (TL-5)." },
+      { "row": "MA-615", "reason": "It is red text on a red tint. The status on a row has no fill (LP-67)." },
+      { "row": "MA-812", "reason": "It is the form of a Scenario. TH-27 is only the ID of its example." },
+      {
+        "row": "AS-3001",
+        "reason": "Not TH-28: it is about plan mode in the input of `thread-start`, which PL-05 lists. TH-28 has AS-5301."
+      }
+    ],
+    "toOthers": [
+      { "row": "CD-01", "feature": "TH-17" },
+      { "row": "CD-01", "feature": "TH-18" },
+      { "row": "WR-D8", "feature": "TH-08" },
+      { "row": "SL-35", "feature": "TH-08" },
+      { "row": "WR-30", "feature": "TH-08" },
+      { "row": "WR-31", "feature": "TH-08" },
+      { "row": "WR-Q3", "feature": "TH-08" },
+      { "row": "SP-AP-175", "feature": "TH-40" },
+      { "row": "SP-AP-172", "feature": "TH-40" },
+      { "row": "WR-44", "feature": "TH-40" },
+      { "row": "SL-21", "feature": "AQ-09" },
+      { "row": "SL-21", "feature": "SA-09" },
+      { "row": "SP-12", "feature": "AQ-01" },
+      { "row": "SL-19", "feature": "AQ-01" },
+      { "row": "LP-150", "feature": "DI-01" },
+      { "row": "SP-DI-11", "feature": "DI-03" },
+      { "row": "SP-DI-15", "feature": "DI-03" },
+      { "row": "AS-307", "feature": "DI-03" },
+      { "row": "SP-DI-15", "feature": "SA-08" },
+      { "row": "WR-Q3", "feature": "SA-08" },
+      { "row": "CM-A4", "feature": "SA-02" },
+      { "row": "SP-AP-171", "feature": "ST-11" },
+      { "row": "SP-AP-190", "feature": "ST-11" },
+      { "row": "SP-Q104", "feature": "ST-11" },
+      { "row": "SP-Q106", "feature": "ST-11" },
+      { "row": "SP-AP-236", "feature": "ST-11" },
+      { "row": "SP-CH-14", "feature": "ST-12" },
+      { "row": "SP-CH-18", "feature": "ST-12" },
+      { "row": "SP-AP-45", "feature": "AU-03" },
+      { "row": "CM-04", "feature": "AU-05" },
+      { "row": "CM-08", "feature": "AU-05" },
+      { "row": "CM-12", "feature": "AU-05" },
+      { "row": "CM-14", "feature": "AU-05" },
+      { "row": "CM-15", "feature": "AU-05" },
+      { "row": "CM-43", "feature": "AU-05" },
+      { "row": "CM-A2", "feature": "AU-05" },
+      { "row": "SL-11", "feature": "AU-05" },
+      { "row": "SL-26", "feature": "AU-05" },
+      { "row": "SL-41", "feature": "AU-05" },
+      { "row": "CM-02", "feature": "AU-06" },
+      { "row": "CM-03", "feature": "AU-06" },
+      { "row": "CM-13", "feature": "AU-06" },
+      { "row": "CM-A1", "feature": "AU-06" },
+      { "row": "SL-19", "feature": "AU-06" },
+      { "row": "SL-36", "feature": "AU-06" },
+      { "row": "WR-50", "feature": "AU-06" },
+      { "row": "WR-51", "feature": "AU-06" },
+      { "row": "WR-52", "feature": "AU-06" },
+      { "row": "WR-53", "feature": "AU-06" },
+      { "row": "WR-54", "feature": "AU-06" },
+      { "row": "WR-55", "feature": "AU-06" },
+      { "row": "WR-56", "feature": "AU-06" },
+      { "row": "WR-60", "feature": "AU-06" },
+      { "row": "WR-66", "feature": "AU-06" },
+      { "row": "WR-G1", "feature": "AU-06" },
+      { "row": "WR-G4", "feature": "AU-06" },
+      { "row": "WR-Q3", "feature": "AU-06" },
+      { "row": "CM-10", "feature": "TC-01" },
+      { "row": "CM-20", "feature": "TC-01" },
+      { "row": "TO-22", "feature": "MS-04" },
+      { "row": "SP-AP-82", "feature": "SC-13" },
+      { "row": "WR-79", "feature": "AU-03" },
+      { "row": "WR-65", "feature": "AU-06" },
+      { "row": "WR-A3", "feature": "AU-06" },
+      { "row": "WR-60", "feature": "TE-01" },
+      { "row": "WR-46", "feature": "PL-03" },
+      { "row": "WR-Q2", "feature": "PL-03" },
+      { "row": "AS-308", "feature": "PL-03" },
+      { "row": "LP-129", "feature": "TE-01" },
+      { "row": "MA-604", "feature": "ST-06" },
+      { "row": "MA-605", "feature": "ST-06" },
+      { "row": "MA-606", "feature": "ST-06" },
+      { "row": "MA-607", "feature": "ST-06" },
+      { "row": "MA-608", "feature": "ST-06" },
+      { "row": "MA-609", "feature": "ST-06" },
+      { "row": "MA-610", "feature": "ST-06" },
+      { "row": "MA-612", "feature": "ST-06" },
+      { "row": "MA-615", "feature": "ST-06" },
+      { "row": "MA-609", "feature": "TL-4" },
+      { "row": "MA-614", "feature": "TL-5" },
+      { "row": "MA-611", "feature": "AU-06" },
+      { "row": "MA-613", "feature": "AU-06" },
+      { "row": "MA-629", "feature": "AU-06" },
+      { "row": "MA-323", "feature": "AU-06" },
+      { "row": "MA-324", "feature": "AU-06" },
+      { "row": "MA-325", "feature": "AU-06" },
+      { "row": "MA-532", "feature": "AU-06" },
+      { "row": "AS-311", "feature": "AU-06" },
+      { "row": "MA-629", "feature": "TH-16" },
+      { "row": "MA-619", "feature": "TH-08" },
+      { "row": "MA-622", "feature": "TH-08" },
+      { "row": "MA-1004", "feature": "SA-06" },
+      { "row": "MA-1004", "feature": "SA-09" },
+      { "row": "MA-616", "feature": "DI-01" },
+      { "row": "MA-616", "feature": "SA-08" },
+      { "row": "MA-616", "feature": "SC-09" },
+      { "row": "MA-246", "feature": "SH-09" },
+      { "row": "MA-404", "feature": "DI-09" },
+      { "row": "MA-431", "feature": "TL-2" },
+      { "row": "MA-434", "feature": "CO-13" },
+      { "row": "KB-64", "feature": "TE-01" },
+      { "row": "KB-66", "feature": "TE-01" },
+      { "row": "SP-FR-8", "feature": "ST-01" },
+      { "row": "SP-D14", "feature": "ST-01" },
+      { "row": "SP-FR-240", "feature": "ST-01" },
+      { "row": "SP-KB-224", "feature": "ST-04" },
+      { "row": "SP-KB-224", "feature": "ST-24" }
+    ]
+  }
+]

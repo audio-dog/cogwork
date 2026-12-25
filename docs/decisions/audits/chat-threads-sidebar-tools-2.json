@@ -1,0 +1,111 @@
+[
+  {
+    "area": "threads-sidebar-tools",
+    "round": 2,
+    "feature": "TH-32",
+    "read": "c6e5f15f",
+    "listed": 23,
+    "covered": 23,
+    "items": []
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 2,
+    "feature": "TH-34a",
+    "read": "ff9d0162",
+    "listed": 31,
+    "covered": 31,
+    "items": [
+      {
+        "words": "The link to the feature inventory in `sources` of seven lines is wrong. Line 104 of `agent-control.md` is MO-16, the \"New\" badge of a model. The Tools of t3code are in `docs/research/feature-inventory-audit/automation.md` of the same branch: line 104 is `t3_thread_organize` (\"pins, snoozes, settles, archives, marks unread\"), and line 91 is `t3_thread_update` (\"renames a thread\"). Change the link of TH-34a.3, TH-34a.5, TH-34a.7, TH-34a.9 and TH-34a.11 to `automation.md#L104`, and the link of TH-34a.1 and TH-34a.22 to `automation.md#L91`.",
+        "source": "TO-11",
+        "verdict": "wrong",
+        "rows": ["TH-34a.1", "TH-34a.3", "TH-34a.5", "TH-34a.7", "TH-34a.9", "TH-34a.11", "TH-34a.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-34a.1", "TH-34a.3", "TH-34a.5", "TH-34a.7", "TH-34a.9", "TH-34a.11", "TH-34a.22"]
+        }
+      },
+      {
+        "words": "Four lines state a status word that no row in their `cites` has, and the rows of the words are not in the `bears` of TH-34a. TH-34a.16 and TH-34a.19 state \"Approval\": LP-61. TH-34a.20 states \"Input\": LP-62. TH-34a.11 states \"Done\": LP-64, and LP-81 gives the condition of \"Mark unread\" (the thread does not work and is read). The words are correct. Add LP-61, LP-62, LP-64 and LP-81 to `bears`, and to the `cites` of these lines.",
+        "source": "LP-81",
+        "verdict": "wrong",
+        "rows": ["TH-34a.11", "TH-34a.16", "TH-34a.19", "TH-34a.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-34a.11", "TH-34a.16", "TH-34a.19", "TH-34a.20"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 2,
+    "feature": "TH-38",
+    "read": "20ce61ec",
+    "listed": 25,
+    "covered": 24,
+    "items": [
+      {
+        "words": "WR-A9 says that in the Workflows mode the search row and the filter row are not shown. TH-38.18 has only the four controls of the search row. No line says that the filter row (\"Chats\", \"Runs\", \"Needs you\") does not show. TH-38 is the only feature that lists WR-A9, and `toOthers` does not give the row to AU-06, the feature of the Workflows page. Add the filter row to a line, or give WR-A9 to AU-06 in `toOthers`.",
+        "source": "WR-A9",
+        "verdict": "in-part",
+        "rows": ["TH-38.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-38.19", "WR-A9"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 2,
+    "feature": "TH-39",
+    "read": "c5b89666",
+    "listed": 64,
+    "covered": 61,
+    "items": [
+      {
+        "words": "TH-39.23 says that the person clicks \"Pin docs\" and \"opens the menu again\". So the click on the pin closes the menu. No row says that, and TH-39.25 clicks \"Unpin docs\" and continues in the open menu. In the prototype (`layout-prototype-project-scope.tsx`) and in t3code (`ProjectPinButton.tsx`), a click on the pin does not close the menu. A Scenario cannot open a menu that is open. Write: the person clicks \"Pin docs\", closes the menu, and opens it again.",
+        "source": "LP-26",
+        "verdict": "wrong",
+        "rows": ["TH-39.23", "TH-39.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-39.23"]
+        }
+      },
+      {
+        "words": "WE-66 is about the composer of a Workflow in the Workflow editor: its Projects menu is the Projects menu of the thread list, and a click there selects the Projects of the Workflow. The lines of TH-39 that cite WE-66 prove only the thread list. TH-39 is the only feature that lists WE-66 and WE-G3 (one control, two places), so no ticket of the Workflows spec gets the two rows. Add WE-66 and WE-G3 to `toOthers` for AU-06.",
+        "source": "WE-66",
+        "verdict": "not-covered",
+        "rows": ["TH-39.4", "TH-39.7", "TH-39.8", "TH-39.11", "TH-39.13", "TH-39.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WE-66", "WE-G3"]
+        }
+      },
+      {
+        "words": "WR-15 says what the count of the chip \"Needs you\" is: the chat threads that wait for an approval or an answer, plus the Runs in the group \"Needs you\". TH-39.46 proves only that the count does not follow the Project scope, with two threads that wait for an approval. No line has the sum with a Run. The sum is a part of the filter row and not of TH-39, but TH-39 is the only feature that lists WR-15. Add WR-15 to `toOthers` for AU-06.",
+        "source": "WR-15",
+        "verdict": "in-part",
+        "rows": ["TH-39.46"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-15"]
+        }
+      },
+      {
+        "words": "WR-37 also gives the empty texts of the filters with no Project scope: \"No runs yet\" (Runs), \"Nothing needs you\" (Needs you), and \"No runs of {Workflow}\" (a Workflow filter that leaves no Run). TH-39 has only the texts with a scope, which is correct for TH-39. TH-39 is the only feature that lists WR-37. Add WR-37 to `toOthers` for AU-06.",
+        "source": "WR-37",
+        "verdict": "in-part",
+        "rows": ["TH-39.47", "TH-39.48"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-37"]
+        }
+      }
+    ]
+  }
+]

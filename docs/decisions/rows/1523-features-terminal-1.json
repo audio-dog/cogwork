@@ -1,0 +1,424 @@
+[
+  {
+    "id": "TE-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal drawer for each thread",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A drawer holds terminals that run on the machine of the thread. The person adds, splits, and closes them.",
+    "files": [
+      "docs/user/terminal.md",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/components/PersistentThreadTerminals.tsx",
+      "apps/web/src/components/chat/ChatTerminalDrawers.tsx",
+      "apps/web/src/components/chat/useChatTerminalActions.ts",
+      "apps/web/src/components/terminal/useThreadTerminalActions.ts",
+      "apps/web/src/terminalUiStateStore.ts",
+      "apps/web/src/components/chat/PanelLayoutControls.tsx",
+      "apps/web/src/lib/terminalFocus.ts",
+      "apps/web/src/lib/cycleThreadTerminal.ts",
+      "apps/web/src/lib/terminalCloseShortcut.ts",
+      "apps/web/src/terminal/ghostty/surface.ts",
+      "packages/shared/src/terminalLabels.ts",
+      "apps/server/src/terminal/Manager.ts",
+      "apps/server/src/terminal/NodePtyAdapter.ts",
+      "apps/server/src/workspace/restoreMissingWorktree.ts"
+    ],
+    "bears": [
+      "SP-A3",
+      "GC-06",
+      "TH-25",
+      "TH-27",
+      "WR-60",
+      "LP-129",
+      "KB-61",
+      "KB-62",
+      "KB-63",
+      "KB-64",
+      "KB-65",
+      "KB-66",
+      "KB-67",
+      "KB-68",
+      "KB-69",
+      "LP-D9",
+      "MA-620",
+      "GC-01",
+      "GC-16",
+      "MA-622",
+      "WR-G4",
+      "SP-KB-Q4",
+      "SP-KB-21",
+      "SP-KB-96",
+      "SP-KB-224",
+      "SP-KB-227",
+      "SP-KB-311",
+      "SP-AP-136",
+      "SP-AP-142",
+      "SP-AP-144",
+      "SP-AP-180",
+      "SP-AP-197",
+      "SP-AP-204",
+      "SET-07",
+      "AS-5402",
+      "AS-5409",
+      "AS-4610",
+      "AS-3313",
+      "AS-3405",
+      "CD-04",
+      "CM-41"
+    ]
+  },
+  {
+    "id": "TE-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Scrollback that stays",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Each terminal keeps 5,000 lines on the server. They are there after a reconnect.",
+    "files": [
+      "docs/user/terminal.md",
+      "apps/server/src/terminal/Manager.ts",
+      "apps/server/src/terminal/OutputProtocol.ts",
+      "apps/server/src/orchestration-v2/ResourceCleanupService.ts",
+      "packages/shared/src/terminalOutput.ts",
+      "packages/client-runtime/src/state/terminalOutput.ts",
+      "packages/client-runtime/src/state/terminalSession.ts",
+      "apps/web/src/state/terminalSessions.ts",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx"
+    ],
+    "bears": ["DF-03", "DF-04", "SS-03", "AS-5405"]
+  },
+  {
+    "id": "TE-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A terminal as a panel tab",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A terminal also opens as a tab in the right panel.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/RightPanelTabs.tsx",
+      "apps/web/src/rightPanelStore.ts",
+      "apps/web/src/components/PersistentThreadTerminals.tsx",
+      "apps/web/src/components/chat/RightPanelSurfaceContent.tsx",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/components/chat/useChatTerminalActions.ts",
+      "apps/web/src/components/terminal/useThreadTerminalActions.ts",
+      "apps/web/src/hooks/useRightPanelSurfaceClose.ts",
+      "apps/web/src/lib/cycleThreadTerminal.ts"
+    ],
+    "bears": [
+      "TH-25",
+      "LP-148",
+      "LP-153",
+      "LP-149",
+      "AS-304",
+      "WR-67",
+      "RD-718",
+      "GC-01",
+      "KB-61",
+      "KB-62",
+      "KB-63",
+      "KB-64",
+      "KB-65",
+      "KB-66",
+      "KB-67",
+      "KB-68",
+      "SP-KB-Q4",
+      "AS-5401",
+      "AS-5409"
+    ]
+  },
+  {
+    "id": "TE-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal text as context",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "The person selects terminal output and adds it to the composer as a chip.",
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/chat/TerminalContextInlineChip.tsx",
+      "apps/web/src/components/chat/ComposerPendingTerminalContexts.tsx",
+      "apps/web/src/components/chat/UserMessageContextChips.tsx",
+      "apps/web/src/components/composerContextPresentation.tsx",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/lib/terminalContext.ts",
+      "apps/web/src/lib/composerContextRecords.ts",
+      "apps/web/src/composerDraftStore.ts",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "apps/web/src/components/ChatView.logic.ts",
+      "packages/shared/src/composerContextReferences.ts"
+    ],
+    "bears": ["LP-233", "LP-290", "MA-434", "HI-46", "AS-4202"]
+  },
+  {
+    "id": "TE-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Links in the terminal",
+    "reason": "A URL opens the system browser",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A URL or a file path in the terminal opens in the browser panel or the file viewer.",
+    "files": [
+      "apps/web/src/terminal-links.ts",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/terminal/ghostty/surface.ts",
+      "apps/web/src/browser/useOpenInSystemBrowser.ts",
+      "apps/web/src/editorPreferences.ts",
+      "apps/web/src/hooks/useFileMetadata.ts",
+      "packages/shared/src/fileLinks.ts"
+    ],
+    "bears": ["FS-A2", "SP-Q511", "LP-251", "AS-5403"]
+  },
+  {
+    "id": "TE-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Running dev servers",
+    "reason": "A click opens the system browser",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "The thread details list the local servers that the terminals or the agent started, with ports. A click opens one in the browser panel. Stop ends it.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/chat/ThreadServersPanel.tsx",
+      "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
+      "apps/web/src/components/chat/threadDetailsItems.ts",
+      "apps/web/src/portDiscoveryState.ts",
+      "apps/server/src/preview/PortScanner.ts",
+      "apps/server/src/terminal/Manager.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
+      "apps/server/src/orchestration-v2/ProviderSessionManager.ts"
+    ],
+    "bears": [
+      "FS-A2",
+      "PO-31",
+      "SP-AP-34",
+      "SP-AP-44",
+      "SP-AP-171",
+      "LP-293",
+      "MA-1017",
+      "MA-1022",
+      "MA-1110",
+      "AS-5404",
+      "AS-5407",
+      "AS-2350"
+    ]
+  },
+  {
+    "id": "TE-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Shell selection",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "`T3CODE_TERMINAL_SHELL` sets the shell of new terminals.",
+    "files": ["docs/user/terminal.md", "apps/server/src/terminal/Manager.ts"],
+    "bears": ["PF-18", "RD-1003", "AS-5408"]
+  },
+  {
+    "id": "TE-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Run in terminal\" on a code block (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A code block in a message has \"Run in terminal\". The command runs in a terminal of the thread.",
+    "files": [
+      "apps/web/src/components/chat/MarkdownCodeBlock.tsx",
+      "apps/web/src/components/chat/useChatTerminalActions.ts",
+      "apps/web/src/components/ChatMarkdown.tsx",
+      "apps/web/src/components/chat/MarkdownCodeBlock.logic.ts",
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "apps/web/src/components/ChatView.tsx",
+      "apps/web/src/lib/projectScriptTerminal.ts",
+      "apps/web/src/components/terminal/useThreadTerminalActions.ts",
+      "apps/web/src/components/terminal/terminalInputWriter.ts"
+    ],
+    "bears": ["SP-A3", "LP-245", "LP-129", "CM-41", "GC-01"]
+  },
+  {
+    "id": "TE-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Confirmation before a terminal closes (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "t3code asks before it closes a terminal and stops its process. A setting turns this off.",
+    "files": [
+      "apps/web/src/lib/terminalCloseConfirm.ts",
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "apps/web/src/components/settings/settingsSearch.ts",
+      "apps/web/src/components/ConfirmDialogHost.tsx",
+      "apps/web/src/confirmDialog.ts",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/components/chat/useChatTerminalActions.ts",
+      "apps/web/src/hooks/useRightPanelSurfaceClose.ts",
+      "apps/web/src/components/chat/useChatShortcuts.ts",
+      "apps/web/src/lib/terminalCloseShortcut.ts",
+      "apps/web/src/components/terminal/useThreadTerminalActions.ts",
+      "apps/web/src/components/terminal/closingTerminals.ts"
+    ],
+    "bears": ["FS-R1", "SP-GE-24", "SP-GE-20", "SP-GE-35", "SET-02", "KB-61", "AS-304", "CD-04", "MA-1144"]
+  },
+  {
+    "id": "TE-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Running process indicator (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "The thread row shows \"Terminal process running\". The terminal label is the name of the running command.",
+    "files": [
+      "apps/web/src/components/ThreadStatusIndicators.tsx",
+      "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+      "apps/web/src/lib/revealThreadTerminal.ts",
+      "apps/web/src/lib/terminalFocus.ts",
+      "apps/web/src/state/terminalSessions.ts",
+      "apps/web/src/components/PersistentThreadTerminals.tsx",
+      "apps/web/src/components/RightPanelTabs.tsx",
+      "apps/server/src/terminal/Manager.ts",
+      "packages/client-runtime/src/state/terminalSession.ts",
+      "packages/shared/src/terminalLabelsCopy.ts"
+    ],
+    "bears": ["LP-98", "SP-AP-95", "SP-AP-80", "AS-403", "CD-04", "AS-5401"]
+  },
+  {
+    "id": "TE-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminals and settlement (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Settle closes idle terminals and the terminals of actions with `stopOnSettle`. A terminal that runs a program holds back automatic settlement.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/server/src/orchestration-v2/ThreadSettlementService.ts",
+      "apps/server/src/orchestration-v2/PendingSettleScripts.ts",
+      "apps/server/src/terminal/Manager.ts",
+      "apps/server/src/project/ProjectSetupScriptRunner.ts",
+      "apps/web/src/components/chat/useChatTerminalActions.ts"
+    ],
+    "bears": ["SP-PR-208", "SP-PR-108", "SP-TH-61", "SP-TH-59", "SP-TH-88", "WR-31", "WR-Q12", "AS-5502"]
+  },
+  {
+    "id": "TE-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal menu and keys (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Menu: Add to chat, Copy, Paste, Jump to latest. Keys scroll by page, jump to start or latest, select all, go to the next terminal. A split group holds 4 terminals.",
+    "files": [
+      "docs/user/terminal.md",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/terminal/ghostty/surface.ts",
+      "apps/web/src/keybindings.ts",
+      "apps/web/src/lib/cycleThreadTerminal.ts",
+      "apps/web/src/lib/terminalFocus.ts",
+      "apps/web/src/lib/terminalContext.ts",
+      "apps/web/src/components/chat/useChatTerminalActions.ts",
+      "apps/web/src/components/chat/useChatShortcuts.ts",
+      "apps/web/src/terminalUiStateStore.ts",
+      "apps/web/src/rightPanelStore.ts",
+      "apps/web/src/types.ts",
+      "packages/shared/src/keybindings.ts"
+    ],
+    "bears": [
+      "SET-11",
+      "SET-12",
+      "SP-KB-Q4",
+      "CD-04",
+      "KB-1",
+      "KB-63",
+      "KB-64",
+      "KB-65",
+      "KB-66",
+      "KB-67",
+      "KB-68",
+      "SP-KB-227",
+      "SP-KB-311",
+      "AS-314",
+      "AS-5409",
+      "AS-3405"
+    ]
+  },
+  {
+    "id": "TE-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal environment variables (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Each terminal has `T3CODE_THREAD_ID` and `TERM_PROGRAM=t3code`. Project actions also get `T3CODE_PROJECT_ROOT` and `T3CODE_WORKTREE_PATH`.",
+    "files": [
+      "apps/server/src/terminal/Manager.ts",
+      "packages/shared/src/projectScripts.ts",
+      "apps/web/src/components/terminal/useThreadTerminalActions.ts",
+      "apps/web/src/components/PersistentThreadTerminals.tsx",
+      "apps/server/src/preview/PortScanner.ts",
+      "apps/server/src/project/ProjectSetupScriptRunner.ts"
+    ],
+    "bears": ["DA-02", "PF-18", "GC-01", "CM-41", "AS-5501"]
+  }
+]

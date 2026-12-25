@@ -1,0 +1,357 @@
+[
+  {
+    "id": "AU-08.61",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" has the revision 1, and the editor has a change with no save. A person runs `cogwork workflow export Triage > triage.md`. The file has the text of the revision 1, with no part of the change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7003", "WM-05"]
+  },
+  {
+    "id": "AU-08.62",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflows \"Triage\" and \"Review\" exist. A person runs `cogwork workflow import triage.md --name Review`. The command ends with exit code 1 and prints \"A Workflow with the name Review exists. Pass --name <new name> to import a copy, or --replace to replace it.\" The list of Workflows has no new row, and \"Review\" keeps its revision.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WE-112", "AS-7203"]
+  },
+  {
+    "id": "AU-08.63",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow get Triage --json`. The command prints one JSON object that has the text, the on or off state, the revision and the Diagnostics of the Workflow.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201", "WM-70"]
+  },
+  {
+    "id": "AU-08.64",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow templates --json`. The command prints one JSON array that has the six templates.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201", "WM-08"]
+  },
+  {
+    "id": "AU-08.65",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow catalog --json`. The command prints one JSON array that has each entry of the Trigger catalog.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201", "WM-32"]
+  },
+  {
+    "id": "AU-08.66",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run for the issue #13 ended as done, and the agent gave a value. A person runs `cogwork runs show <run> --json`. The command prints one JSON object that has the end, the state of the Work item, the value of the result, and the ID of each thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201", "WM-70"]
+  },
+  {
+    "id": "AU-08.67",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow create-template Triage --form linear`. The view \"Text\" of the new Workflow has the Trigger `linear.issue-has-label` and no Trigger that starts with `github.`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-08", "AS-7201"]
+  },
+  {
+    "id": "AU-08.68",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork workflow create-template Triage` with no `--form`. The command ends with exit code 1, its error has the flag `--form`, and the list of Workflows has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201"]
+  },
+  {
+    "id": "AU-08.69",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Diagnostic stops the Workflow \"Check the links\", which starts a Run. A person runs `cogwork runs start \"Check the links\"`. The command ends with exit code 1 and prints the message of the Diagnostic, and the thread list has no new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-2921", "WM-22"]
+  },
+  {
+    "id": "AU-08.70",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Diagnostic stops the Workflow \"Check the links\", and `cogwork runs start \"Check the links\"` failed. A person corrects the Workflow and saves it. The thread list has no thread of a Run of \"Check the links\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-2921"]
+  },
+  {
+    "id": "AU-08.71",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The limit of Runs at the same time is 1, and one Run works. A person runs `cogwork runs start Implement --project <project> --item \"#13\"`. The command prints \"Waits in the queue: No free slot\" and ends with exit code 0, and the thread list has no thread of a Run for #13.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-70", "WM-50", "AS-7213"]
+  },
+  {
+    "id": "AU-08.72",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "`cogwork runs start Implement --project <project> --item \"#13\"` printed \"Waits in the queue: No free slot\". The Run that works ends. The thread list shows a thread for the Run of #13.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7213"]
+  },
+  {
+    "id": "AU-08.73",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The scheduling is paused. A person runs `cogwork runs start Implement --project <project> --item \"#13\"`. The command prints \"Waits in the queue: Runs are paused\", and the thread list has no thread of a Run for #13.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7008", "AS-7010", "AS-7213"]
+  },
+  {
+    "id": "AU-08.74",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" selects the account \"Claude\", which is signed out. A person runs `cogwork runs start Implement --project <project> --item \"#13\"`. The command prints \"Waits in the queue: Claude is signed out\", and the thread list has no thread of a Run for #13.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["NW-06", "WR-65", "AS-7213"]
+  },
+  {
+    "id": "AU-08.75",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run of the Workflow \"Review\" works on the issue #13. A person runs `cogwork runs start Implement --project <project> --item \"#13\"`. The command prints \"Waits in the queue: a Run is active\", and the thread list has no thread of a Run of \"Implement\" for #13.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["WM-37", "WM-50", "AS-7213"]
+  },
+  {
+    "id": "AU-08.76",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflows \"Implement\" and \"Triage\" have one Run each. A person runs `cogwork runs --workflow Implement`. The command prints one line for the Run of \"Implement\" and no line for the Run of \"Triage\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201", "WM-70"]
+  },
+  {
+    "id": "AU-08.77",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The issues #13 and #14 of the Project \"cogwork\" have one Run each. A person runs `cogwork runs --project <project> --item \"#13\"`. The command prints one line for the Run of #13 and no line for the Run of #14.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7201", "WM-70"]
+  },
+  {
+    "id": "AU-08.78",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The one Trigger of the Workflow \"Follow-up\" is a chain Trigger on \"Implement\", and the Triggers of \"Implement\" are for issues. #20 is a pull request. A person runs `cogwork runs start Follow-up --project <project> --item \"#20\"`. The command ends with exit code 1 and prints \"This Workflow does not start for a pull request.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7009", "AS-7213"]
+  },
+  {
+    "id": "AU-08.79",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the issues\" has a Trigger for an issue and the Trigger \"Each day at 09:00\". A person runs `cogwork runs start \"Check the issues\"` with no `--item`. The thread list shows a thread for the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7009"]
+  },
+  {
+    "id": "AU-08.80",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The local branch of the issue #13 has 2 commits that its remote does not have. A person runs `cogwork start-over --project <project> --item \"#13\"`. The preview shows \"Commits not pushed: 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["DL-06", "AS-7214"]
+  },
+  {
+    "id": "AU-08.81",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The preview of `cogwork start-over` shows for the issue #13. A person answers yes. The command prints \"Started over #13. Its Triggers admit it again on the next poll.\" and ends with exit code 0.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-08",
+    "cites": ["AS-7214"]
+  },
+  {
+    "id": "AU-12.67",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start --help`. The help lists `--account`, `--model`, `--option`, `--worktree`, `--branch`, `--title`, `--generate-title`, `--wait` and `--json`. It does not list `--provider` or `--output-schema`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7206", "AS-7313"]
+  },
+  {
+    "id": "AU-12.68",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread send --help`. The help lists `--wait` and `--json`, and it does not list `--output-schema`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7313"]
+  },
+  {
+    "id": "AU-12.69",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run works, and `cogwork thread start . \"Check the docs\"` runs in the working folder of its thread, as in a script of its agent. `cogwork runs show <run>` prints the ID of the thread of the Run, and it does not print the ID of the new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7205", "WM-01"]
+  },
+  {
+    "id": "AU-12.70",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. A person runs `cogwork thread start <project> \"Hello\" --worktree main`. The disk has a new worktree of `api` and a new worktree of `web`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/workspace/TaskFolders.ts#L704"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["PM-28", "PM-31"]
+  },
+  {
+    "id": "AU-12.71",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project folder holds 9 Repositories, and it is not a Repository itself. A person runs `cogwork thread start <project> \"Hello\" --worktree main`. No Repository of the Project has a new worktree.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/workspace/TaskFolders.ts#L704"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["PM-31"]
+  },
+  {
+    "id": "AU-12.72",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project folder holds the Repositories `api` and `web`, and it is not a Repository itself. Only `api` has the branch `develop`. A person runs `cogwork thread start <project> \"Hello\" --worktree develop`. The new worktree of `api` has the files of `develop`, and the new worktree of `web` has the files of its default branch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/workspace/TaskFolders.ts#L779"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["GC-13", "AS-7215"]
+  },
+  {
+    "id": "AU-12.73",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "Two folders are Git worktrees of one Repository, and they are the folders of the Projects \"cogwork\" and \"cogwork docs\". A person runs `cogwork thread start . \"Hello\"` in a third Git worktree of the Repository. The command ends with exit code 1, and its error has \"is in a git worktree shared by several projects:\", the name and the ID of each of the two Projects, and \"Pass a project id instead.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L486"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["PM-07"]
+  },
+  {
+    "id": "AU-12.74",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --account claude --model <a model of Claude> --option effort=high --option effort=low`. The command ends with exit code 1 and prints \"--option effort is given more than once.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L913"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7206"]
+  },
+  {
+    "id": "AU-12.75",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork thread start . \"Hello\" --title \" \"`. The command ends with exit code 1 and prints \"The title is empty.\", and the thread list has no new thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1059"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": []
+  },
+  {
+    "id": "AU-12.76",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A turn of the thread runs. A person runs `cogwork thread send <thread> \"Then run the tests\" --json`. The command prints one JSON object that has `threadId`, `turnId`, and `delivery` with the value \"queued\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/cli/thread.ts#L1197"
+    ],
+    "proof": "scenario",
+    "feature": "AU-12",
+    "cites": ["AS-7206"]
+  }
+]

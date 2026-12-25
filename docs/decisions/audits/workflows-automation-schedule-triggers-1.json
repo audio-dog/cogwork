@@ -1,0 +1,150 @@
+[
+  {
+    "area": "automation-schedule-triggers",
+    "round": 1,
+    "feature": "AU-01",
+    "read": "07b56bb0",
+    "listed": 51,
+    "covered": 45,
+    "items": [
+      {
+        "words": "WE-97: a new Workflow offers three requests as starting points, with the words \"Triage each new issue\", \"Review each pull request that an agent opens\" and \"Send me a summary each morning\". No line of the feature (or of the area) has them. WE-97 is in the bears of no other feature. The prototype has them in workflow-editor-prototype-variant-c-suggestions.ts.",
+        "source": "WE-97",
+        "verdict": "not-covered",
+        "rows": ["AU-01.2", "AU-01.3", "AU-01.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.49"]
+        }
+      },
+      {
+        "words": "WE-97: a click on one of the three starting points makes the agent write the whole document. No line has the click or its result (a turn of the fake Harness can do it).",
+        "source": "WE-97",
+        "verdict": "not-covered",
+        "rows": ["AU-01.2", "AU-01.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.50"]
+        }
+      },
+      {
+        "words": "WE-Q9: a person can turn on a Workflow that a Diagnostic stops (\"A Workflow that is stopped can go on\"). AU-01.14 has only the Workflow with no save. A builder can disable the switch for a stopped Workflow and each line still passes.",
+        "source": "WE-Q9",
+        "verdict": "not-covered",
+        "rows": ["AU-01.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.51"]
+        }
+      },
+      {
+        "words": "WE-16: \"Delete\". No row states if a confirmation shows. The prototype deletes at once (variant-a-header.tsx, actions.deleteWorkflow). t3code, which the files of the feature name, shows a dialog: 'Delete \"{title}\"?' and \"This cannot be undone.\" (ScheduledTasksSettings.tsx#L813-L818). AU-01.37 says \"When the Workflow is deleted\", so it decides nothing and a Scenario does not know the step after the click. State it: by CD-06 the prototype wins (no dialog), or write an assumption. Also check AU-05 for the same act.",
+        "source": "WE-16",
+        "verdict": "in-part",
+        "rows": ["AU-01.37"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.37", "AU-01.52"]
+        }
+      },
+      {
+        "words": "WE-19: the red banner has \"Show\", which scrolls to the control of the path of the Diagnostic and marks it for a moment. AU-01.28 and AU-01.29 quote the banner of a message Workflow with no \"Show\"; the path there is the chip \"Sends to\". Only AU-07a.39 has \"Show\", for a match of a chain Trigger.",
+        "source": "WE-19",
+        "verdict": "in-part",
+        "rows": ["AU-01.28", "AU-01.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.28", "AU-01.29", "AU-01.53"]
+        }
+      },
+      {
+        "words": "AS-2903: the message of a Trigger is sent again after a restart only when the queue was not held before the restart; a held one stays in the queue. AU-01.25 has no condition on the queue, and no line has the held case (AS-2903 has the proof scenario).",
+        "source": "AS-2903",
+        "verdict": "in-part",
+        "rows": ["AU-01.25", "AS-2903"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-01.25", "AU-01.54"]
+        }
+      },
+      {
+        "words": "AU-01.30 says that a schedule time that arrives while the thread is archived gives no message, also after the unarchive. Neither cited row (WM-60, WM-22) says it, no assumption says it, and the line has no source. WM-22 says the opposite for Runs (\"its Runs wait\"), and AS-2901 gives one late message for a time that passed while Cogwork did not run, so a builder can expect one late message here. Write an assumption (t3code records a failed run and goes to the next time) or remove the line.",
+        "source": "WM-22",
+        "verdict": "wrong",
+        "rows": ["AU-01.30"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2915", "AU-01.30", "AU-01.31"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "automation-schedule-triggers",
+    "round": 1,
+    "feature": "AU-03",
+    "read": "3defe1db",
+    "listed": 18,
+    "covered": 18,
+    "items": []
+  },
+  {
+    "area": "automation-schedule-triggers",
+    "round": 1,
+    "feature": "AU-04",
+    "read": "199d57bf",
+    "listed": 34,
+    "covered": 31,
+    "items": [
+      {
+        "words": "WE-Q3: after a change by the agent, \"Keep\" removes the notice and \"Undo\" makes a new revision. No line has \"Keep\" or the notice; AU-04.10 has only \"Undo\" of the card. The notice itself is WE-18 (\"The chat agent changed this Workflow\" or \"created\", \"See the change\", \"Undo\", \"Keep\") and the gutter marks are WE-84. WE-18 and WE-84 are in the bears of no feature and not in toOthers of this area; the prototype card and the editor share the same agent-change record.",
+        "source": "WE-Q3",
+        "verdict": "not-covered",
+        "rows": ["AU-04.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": [
+            "AU-04.29",
+            "AU-04.30",
+            "AU-04.31",
+            "AU-04.32",
+            "AU-04.33",
+            "AU-04.34",
+            "AU-04.35",
+            "AU-04.36"
+          ]
+        }
+      },
+      {
+        "words": "WE-104: \"Turn on\", \"turn off\" and \"delete\" stay in view when the work of the turn folds. AU-04.16 tests only \"Turned on\". No line shows that \"Turned off ...\" and \"Deleted ...\" stay in view.",
+        "source": "WE-104",
+        "verdict": "in-part",
+        "rows": ["AU-04.16", "AU-04.14", "AU-04.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-04.37", "AU-04.38"]
+        }
+      },
+      {
+        "words": "WE-Q12 with AS-2914: a create with the name of a Workflow that exists replaces it, and AS-2914 says that the daemon creates each Workflow of the Tool off. Nothing says if a replaced Workflow that is on goes off or stays on (on/off is not in the document, WE-11). AU-04.25 does not state the switch after the call. Also the create has no starting revision, so it passes the check of WM-21.",
+        "source": "WE-Q12",
+        "verdict": "in-part",
+        "rows": ["AU-04.25", "AS-2914"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2916", "AS-2914", "AU-04.25"]
+        }
+      },
+      {
+        "words": "AU-04.17 says \"one quiet line for the list and one quiet line for the read\" and quotes no words. The prototype gives them (workflow-editor-prototype-chat-quiet.tsx): \"Listed {n} Workflows\", \"Read {name}\", and \"Read {name} · 1 Diagnostic stops it\" or \"Read {name} · {n} Diagnostics stop it\".",
+        "source": "WE-104",
+        "verdict": "wrong",
+        "rows": ["AU-04.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-04.17", "AU-04.39", "AU-04.40"]
+        }
+      }
+    ]
+  }
+]

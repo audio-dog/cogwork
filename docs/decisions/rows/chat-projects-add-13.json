@@ -1,0 +1,101 @@
+[
+  {
+    "id": "PJ-09.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project has its own empty list of actions, and its Project file offers \"Install\" and \"test\". A person clicks \"Import scripts\". The menu has the items \"Install\" and \"test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-253"]
+  },
+  {
+    "id": "PJ-09.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Import scripts\" is open. A person presses Escape. The menu closes, Settings stays open, and the keyboard focus is on the button \"Import scripts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-260"]
+  },
+  {
+    "id": "PJ-09.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file offers a setup action that writes the file `setup.txt`, and no person imported it. A person sends the first message of a thread with \"New worktree\". The worktree folder has no file `setup.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["PF-09", "FS-D2"]
+  },
+  {
+    "id": "PJ-09.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person imported the action \"Install\" from the Project file. A pull changes the command of \"Install\" in the file. The row \"Install\" in the section \"Actions\" shows the command as it was at the import.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-267", "SP-PR-84", "PF-09"]
+  },
+  {
+    "id": "PJ-09.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows a Project, and the person has each action of its Project file. A pull adds the action \"Deploy\" to the file. The button \"Import scripts\" shows on the open page, and its menu has the item \"Deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-267", "PF-14"]
+  },
+  {
+    "id": "PJ-09.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has a Project file with comments. A person changes the row \"Workspace\", the switch \"Ignore\" of a Repository and the list of actions of the Project in Settings. The text of the file `.cogwork/settings.jsonc` did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["PF-17", "SP-FR-196"]
+  },
+  {
+    "id": "PJ-09.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the actions in the Project file has the valid action \"Build\" and then an action with no command, and the person has none of the two. A person selects the Project on the page Projects of Settings. The row \"Actions\" shows \".cogwork/settings.jsonc Action 2 is not valid: the command is missing. Expected a list of up to 50 actions. The value is ignored.\", and the section has no button \"Import scripts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["AS-3714", "SP-PR-261", "AS-3236"]
+  },
+  {
+    "id": "PJ-09.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file offers the action \"Build\", and the list of the person has 50 actions. A person opens the menu \"Import scripts\". The item \"Build\" is disabled, and its tooltip shows \"A list has 50 actions at most.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["AS-3710", "SP-PR-266"]
+  },
+  {
+    "id": "PJ-09.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" offers the action \"Build\". A person opens the details card of a thread of \"docs\" and the menu \"Script actions\". The menu has no item \"Build\" and no heading for the Project file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["AS-3715"]
+  }
+]

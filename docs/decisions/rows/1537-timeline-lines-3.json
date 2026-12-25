@@ -1,0 +1,351 @@
+[
+  {
+    "id": "TL-9.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends \"**Fix** the port\". The message shows in a bubble at the right of the timeline, and \"Fix\" is bold.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
+    ],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-228", "LP-227"]
+  },
+  {
+    "id": "TL-9.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message of 60 lines. The bubble shows the first 176 px of the text, and \"Show full message\" is below the text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
+    ],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-228"]
+  },
+  {
+    "id": "TL-9.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bubble of a message of 60 lines is folded. A person clicks \"Show full message\". The bubble shows the full text and the button \"Show less\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
+    ],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-228"]
+  },
+  {
+    "id": "TL-9.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bubble of a message of 60 lines is open. A person clicks \"Show less\". The bubble is 176 px of text high again and shows \"Show full message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-228"]
+  },
+  {
+    "id": "TL-9.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message whose text is 20rem high. The bubble shows the full text and has no \"Show full message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-228"]
+  },
+  {
+    "id": "TL-9.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent runs a command, and a person sends a steer. The steer shows in the timeline with the mark \"Steer · waiting to be read\" above it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
+    ],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-229", "HI-20", "SS-44"]
+  },
+  {
+    "id": "TL-9.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A steer shows \"Steer · waiting to be read\", and the agent reads it. The mark above the steer is \"Steer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-229", "HI-20", "SS-44"]
+  },
+  {
+    "id": "TL-9.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent runs a command, and a person sends two steers, one directly after the other. The first steer has a mark above it, and the second steer has no mark.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-229"]
+  },
+  {
+    "id": "TL-9.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent runs a command, reads a steer after the command, and then writes a text. The timeline shows the command, then the steer, then the text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["MA-427"]
+  },
+  {
+    "id": "TL-9.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent runs a command, and a steer waits below the text of the agent. The working row stays in the timeline, and the work of the turn does not fold.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["MA-435"]
+  },
+  {
+    "id": "TL-9.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A steer shows \"Steer · waiting to be read\", and a person clicks \"Stop generation\". The message stays in the timeline, and its mark is \"Steer · not delivered\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["HI-02", "HI-20", "AS-5801"]
+  },
+  {
+    "id": "TL-9.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\". The Workflow \"Morning summary\" with the Trigger \"Each weekday at 09:00\" sent a message of three lines to the open thread. The timeline shows the message as one line: a calendar icon, \"Morning summary · Each weekday at 09:00\", and the first line of the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
+    ],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-234", "WE-107", "AS-2907", "CM-11"]
+  },
+  {
+    "id": "TL-9.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the folded message of the Workflow \"Morning summary\", and the Workflow exists. A person clicks the message. The message opens and shows its full text and \"Open automation\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28"
+    ],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-234"]
+  },
+  {
+    "id": "TL-9.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Run now\" of the Workflow \"Fix bugs\", which has the Trigger \"Each weekday at 09:00\". The person opens the thread of the Run. The first message shows as one line: a calendar icon, \"Fix bugs\" and the first line of the message. It does not show \"Each weekday at 09:00\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["CM-11", "WM-40", "AS-2920"]
+  },
+  {
+    "id": "TL-9.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of the thread \"Plan the parser\" calls the Tool `thread-send` with \"Use the port 9334\" for a second thread, and a person opens the second thread. The message shows \"Plan the parser\" as its sender and \"Use the port 9334\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineUserMessageRow.tsx#L552"
+    ],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["CM-11"]
+  },
+  {
+    "id": "TL-9.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, and a person starts the app again. The turn continues with a continuation message, and the timeline shows that message with \"Sent by Cogwork\" above it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/userMessage.ts#L115"
+    ],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["AS-5706"]
+  },
+  {
+    "id": "TL-9.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the comment \"Use a constant\" on line 12 of `src/app.ts`. The person clicks the chip \"app.ts L12\" in the bubble of the message. A card shows the path `src/app.ts`, the comment \"Use a constant\" and the line of the diff.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L28",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/UserMessageReviewCommentCard.tsx#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "TL-9.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the chips of the file `src/app.ts`, the thread \"Fix the login\", the Skill `deploy` and the pull request #12, and starts the app again. The bubble shows the four chips, each with its icon. The icon of `app.ts` is the icon of a TypeScript file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["MA-434", "LP-233", "SP-AP-181"]
+  },
+  {
+    "id": "TL-9.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attaches the file `notes.pdf` and sends a message. The attachment of the message shows the name `notes.pdf`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["MA-621"]
+  },
+  {
+    "id": "TL-9.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\". The Trigger \"Each weekday at 09:00\" of the Workflow \"Fix bugs\" started a Run. A person opens the thread of the Run. The first message shows as one line: a calendar icon, \"Fix bugs · Each weekday at 09:00\" and the first line of the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["CM-11", "WM-40", "WE-107", "AS-2907"]
+  },
+  {
+    "id": "TL-9.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Trigger of the Workflow \"Morning summary\" sent a message to the open thread, and then the Workflow was deleted. The folded message shows \"Morning summary · deleted\" and its first line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["AS-2908"]
+  },
+  {
+    "id": "TL-9.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the folded message \"Morning summary · deleted\" of a deleted Workflow. A person clicks it. The message opens and shows its full text, and it has no \"Open automation\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["AS-2908"]
+  },
+  {
+    "id": "TL-9.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Trigger sent a message of 60 lines to the open thread. A person clicks the folded message. The text of the open message is at most 384 px high, and it scrolls.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-234"]
+  },
+  {
+    "id": "TL-9.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The bubble of a sent message has the chips of the file `src/app.ts`, the thread \"Fix the login\" and the pull request #12 \"Add the parser\". A person puts the pointer on each chip. The tooltips are \"src/app.ts\", \"Fix the login\" and \"Add the parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "TL-9.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"Change it\" with a quote \"the port is 9334\" of a reply, and starts the app again. The bubble of the message shows the quote \"the port is 9334\" and \"Change it\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "TL-9.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"Why?\" as an answer to the reply \"The port is 9334.\", and starts the app again. The message shows \"The port is 9334.\" as the reply that it answers.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "TL-9.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message with one attached image in the built app. The picture of the image is visible above the bubble, and it is 192 px high.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["LP-232", "MA-624"]
+  },
+  {
+    "id": "TL-9.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app is in dark mode, and a thread has a sent message of 60 lines and a steer. A person opens the thread. The main view has a dark background, and the text of the message, \"Show full message\" and the mark \"Steer\" are light.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "TL-9.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 px wide, and the sidebar is closed. A thread has a sent message of 60 lines with a file chip. A person opens the thread. The bubble is inside the window, and no part of its text, its chip or \"Show full message\" is cut at a side.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["MA-622"]
+  },
+  {
+    "id": "TL-9.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-move` with the continuation \"Add the search field\". The timeline shows \"Add the search field\" as a message that the agent sent, with no \"Sent by Cogwork\" above it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-9",
+    "cites": ["AS-4703", "AS-5706"]
+  }
+]

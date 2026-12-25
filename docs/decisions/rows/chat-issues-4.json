@@ -1,0 +1,200 @@
+[
+  {
+    "id": "IS-07.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run in Full access works on the issue #7. The agent of that Run calls Start over for the issue #7 with the Tool `work-items`. The agent gets a Tool failure, and the Run continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["AS-5113"]
+  },
+  {
+    "id": "IS-07.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread has a link to the issue #7. An agent in Full access starts the issue over with the Tool `work-items`. The tab \"Linked\" of the chat thread still shows the issue #7.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["AS-5114"]
+  },
+  {
+    "id": "IS-03a.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repository `acme/example` on GitHub and the Linear team \"Engineering\", and `acme/example` has the issue #7. A person clicks \"Disconnect Linear\", and the agent of a thread in the Project then calls the Tool `work-items` with `#7`. The agent gets a Tool failure, and not the issue #7 of `acme/example`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["PM-22", "AS-5101"]
+  },
+  {
+    "id": "IS-03a.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has one Repository, `acme/example` on GitHub, and no Linear team, and a person ignored `acme/example`. The agent of a thread in the Project calls the Tool `work-items` with `#7`. The agent gets a Tool failure, because the Project has no Issue tracker.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["PM-22", "PM-20", "AS-5101"]
+  },
+  {
+    "id": "IS-03a.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repositories `acme/example` and `acme/docs`. The Project file ignores `acme/docs`, and a person turned that ignore off in the app. The agent of a thread in the Project calls the Tool `work-items` with `acme/docs#3`. The agent gets the title \"Add the install page\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-03a",
+    "cites": ["PM-20", "PM-23"]
+  },
+  {
+    "id": "IS-04.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The cursor is in the field for the key, and a person typed a key that Linear accepts. The person selects the Project \"docs-site\" in the sentence below the heading. The row \"Linear\" shows \"Connected as Sam Rivera\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-123", "AS-4904"]
+  },
+  {
+    "id": "IS-04.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The cursor is in the field for the key, and a person typed a key that Linear accepts. The person opens the page \"Worktrees\" and then the page \"Source control & issues\". The row \"Linear\" shows \"Connected as Sam Rivera\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-123", "AS-4904"]
+  },
+  {
+    "id": "IS-04.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected, and the page \"Source control & issues\" is open. A person removes the key of Linear from the file `credentials.json` of the Data folder with an editor. The row \"Linear\" shows \"Not connected. Add your personal API key to list its issues.\", with no act of the person on the page.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-100", "SP-SC-45"]
+  },
+  {
+    "id": "IS-04.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Connections\" of Settings. The page shows \"Slack\", \"Granola\", \"Notion\" and \"Magic Patterns\", and it does not show \"Linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["AS-7402"]
+  },
+  {
+    "id": "IS-06.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Link issue\" is open. A person types \"#7\" and clicks \"Cancel\". The dialog closes, and the tab \"Linked\" has no row for the issue #7.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["AS-5108"]
+  },
+  {
+    "id": "IS-06.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a link to the Linear issue ENG-42. A person clicks the row of the issue in the tab \"Linked\". The page of ENG-42 on Linear opens in the browser.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["AS-5110"]
+  },
+  {
+    "id": "IS-06.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No thread is open. A person opens the command palette and types \"link issue\". The palette does not have \"Link issue to thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["AS-5108"]
+  },
+  {
+    "id": "IS-07.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Runs of the Workflow \"Implement\" for the issue #7 ended, the first as failed and the second as done. The agent of a chat thread calls the Tool `work-items` for the issue. The agent gets the two Runs, the first with the end \"failed\" and the second with the end \"done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["NW-08", "AS-5111"]
+  },
+  {
+    "id": "IS-07.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of the issue #7 has a commit that is not pushed. The agent of a chat thread in Full access calls the Tool `work-items` for a preview of Start over. The list of the things that go has that commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["DL-06", "AS-7119", "AS-5112"]
+  },
+  {
+    "id": "IS-07.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run works on the issue #7 in the thread \"Implement · #7\". The agent of a chat thread in Full access calls the Tool `work-items` for a preview of Start over. The preview names the active Run and the thread \"Implement · #7\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["DL-06", "AS-5112"]
+  },
+  {
+    "id": "IS-07.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Assignee allowlist of the Project has only \"octocat\", and the issue #9 has the assignee \"hubot\". No Run worked on #9. The agent of a chat thread calls the Tool `work-items` for the issue. For the Workflow \"Implement\", the agent gets the state \"Does not match\", with the Assignee allowlist as the cause.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["NW-50", "NW-08", "NW-01", "WM-55"]
+  },
+  {
+    "id": "IS-07.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex is not installed, and the issue #12 waits in the queue for the Workflow \"Implement\", which uses Codex. The agent of a chat thread on Claude Code calls the Tool `work-items` for the issue. For \"Implement\", the agent gets the state \"Waits in the queue\", the reason \"Codex is not installed\", and the person as the owner.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["AS-7010", "NW-08", "MA-524", "WM-55"]
+  },
+  {
+    "id": "IS-07.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Workflow \"Implement\" is off, and the issue #9 has the label of its Trigger. The agent of a chat thread calls the Tool `work-items` for the issue. For \"Implement\", the agent gets the state \"Does not match\" and the reason \"the Workflow is off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["MA-1132", "NW-08", "WM-55", "AS-5111"]
+  }
+]

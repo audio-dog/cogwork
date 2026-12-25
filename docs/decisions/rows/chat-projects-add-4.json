@@ -1,0 +1,376 @@
+[
+  {
+    "id": "PJ-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person published the branch `main` of a Repository as \"octocat/shop\". The step \"Summary\" shows \"Repository published\", \"main is now live on GitHub.\" and \"octocat/shop\", with the buttons \"Open on GitHub\" and \"Done\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L898"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The step \"Summary\" of the dialog \"Publish repository\" shows \"Repository published\". A person clicks \"Open on GitHub\". The browser of the system opens the page of the repository.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L922"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": ["FS-A2"]
+  },
+  {
+    "id": "PJ-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Repository has no commit and no remote. A person publishes it as \"octocat/shop\". The step \"Summary\" shows \"Repository created\" and \"Remote \"origin\" is set up. Make a commit and push it to share your code.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L911"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "GitHub has a repository \"octocat/shop\" already. A person publishes a Repository as \"octocat/shop\". The step \"Repository\" shows \"Publish failed\" with the text of the failure, and the dialog stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L885"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Publish repository\" shows the step \"Repository\". A person clicks \"Back\". The dialog shows the step \"Provider\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L950"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Publish repository\" shows the step \"Provider\". A person clicks \"Cancel\". The dialog closes, and the Repository has no remote.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L950"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The step \"Summary\" of the dialog \"Publish repository\" shows \"Repository published\". A person clicks \"Done\". The dialog closes, and the menu of the Git actions has no item \"Publish repository...\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L944"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has no GitHub credential. A person opens the dialog \"Publish repository\". The card \"GitHub\" has the button \"Setup Required\", and the button \"Next\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L667"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card \"GitHub\" of the dialog \"Publish repository\" has the button \"Setup Required\". A person clicks the button. The page \"Source control & issues\" of Settings opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L617"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off on the page \"Source control & issues\" of Settings. A person opens the dialog \"Publish repository\". The step \"Provider\" has no card \"GitHub\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": ["SP-SC-22", "SP-SC-86", "SP-Q302"]
+  },
+  {
+    "id": "PJ-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Repository of the Project \"shop\" has no remote. A person publishes the Repository. The Projects menu of the sidebar has one row \"shop\", and no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": ["AS-3701", "PM-08"]
+  },
+  {
+    "id": "PJ-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"shop\" has the Repositories \"api\" and \"web\", and the two have no remote. A person selects \"api\" for the Git actions and publishes it. The Repository \"api\" has the remote `origin`, and the Repository \"web\" has no remote.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": ["MA-905"]
+  },
+  {
+    "id": "PJ-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/sites/shop` has no `.git` folder, and its child folders `api` and `web` each have their own Git history. A person adds `~/sites/shop` as a Project and selects it on the page Projects of Settings. The section \"Repositories\" has the rows \"api\" and \"web\", each with the badge \"Git repository\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L60"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["PM-17", "SP-PR-214", "SP-PR-124", "SP-PR-125"]
+  },
+  {
+    "id": "PJ-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has no Project file. A person selects it on the page Projects of Settings. The page shows, in this order: the row \"Import projects and their threads\", the alert \"Can't find a setting? Keep this project picked above and hop to any other settings page.\", the rows \"Name\", \"Project icon\", \"Pin\" and \"Archive\", and the sections \"New threads\", \"Actions\", \"Repositories\", \"Files\" and \"Danger\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-2", "SP-PR-6"]
+  },
+  {
+    "id": "PJ-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"cogwork\" declares a custom worktree command. A person selects \"cogwork\" on the page Projects of Settings. The section \"Worktree layout\" is after the section \"Repositories\" and before the section \"Files\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-2"]
+  },
+  {
+    "id": "PJ-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the Project \"cogwork\" has a `.git` folder. A person selects the Project on the page Projects of Settings. The first row of the section \"Repositories\" has the title \"Project folder\" and the path of the folder, and it has no switch \"Ignore\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-121", "SP-PR-120", "SP-Q226", "SP-Q227", "SP-PR-231"]
+  },
+  {
+    "id": "PJ-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The child folder `src` of a Project folder is not a Repository, and `src/api` has its own Git history. A person selects the Project on the page Projects of Settings. The section \"Repositories\" has the row \"api\" with the path \"src/api\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["PM-17", "SP-PR-214", "SP-PR-126"]
+  },
+  {
+    "id": "PJ-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project folder has a Repository in `.tools/lint`, one in `node_modules/kit`, a submodule in `vendor/sdk`, and a linked worktree of a different Repository in `trees/fix`. A person selects the Project on the page Projects of Settings. The section \"Repositories\" has no row for the four folders.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["PM-17", "PM-18", "SP-PR-214"]
+  },
+  {
+    "id": "PJ-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Repositories\" of a Project was open one time. A person clones a Repository into the Project folder with Git and opens the section again. The section has a row for the new Repository.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-214", "PM-03"]
+  },
+  {
+    "id": "PJ-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Repositories\" of a Project is open. A folder in the Project folder gets its own Git history, and one minute goes by. The section has a row for the folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-214", "PM-03", "PM-A4"]
+  },
+  {
+    "id": "PJ-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project folder has no Repository inside, and the Project has no added folder. A person selects the Project on the page Projects of Settings. The section \"Repositories\" shows \"Repositories inside this folder are part of the project as soon as they are there. Add a folder to bring in one from somewhere else.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-123"]
+  },
+  {
+    "id": "PJ-05.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows a Project. A person clicks \"Add folder\" in the row \"Project folder\". The dialog \"Add folder\" opens with \"Track a repository or folder anywhere on this machine.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-122", "SP-PR-137", "SP-PR-138", "SP-PR-139", "SP-PR-229"]
+  },
+  {
+    "id": "PJ-05.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has 128 Repositories. A person selects the Project on the page Projects of Settings. The button \"Add folder\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-122", "PM-18", "SP-PR-274", "AS-3711"]
+  },
+  {
+    "id": "PJ-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the Project \"cogwork\" is `~/sites/cogwork`, and `~/sites` has the folders \"cogwork\", \"design-tokens\" and \"docs\". A person opens the dialog \"Add folder\" of the Project. The field \"Folder path\" has the text \"~/sites/\", and the list shows \"..\", \"cogwork\", \"design-tokens\" and \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-141", "SP-PR-140", "SP-PR-142", "SP-PR-143"]
+  },
+  {
+    "id": "PJ-05.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add folder\" shows the folders \"design-tokens\" and \"docs\" of `~/sites`. A person types \"~/sites/des\" in the field \"Folder path\". The list has the row \"design-tokens\" and no row \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-140", "SP-PR-143", "SP-PR-216"]
+  },
+  {
+    "id": "PJ-05.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Folder path\" of the dialog \"Add folder\" has the text \"~/sites/\". A person clicks the row \"..\". The field has the text \"~/\", and the list shows the folders of the home folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-142", "SP-PR-216"]
+  },
+  {
+    "id": "PJ-05.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"/\" in the field \"Folder path\" of the dialog \"Add folder\". The list has no row \"..\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-142"]
+  },
+  {
+    "id": "PJ-05.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Folder path\" of the dialog \"Add folder\" has the full path of the folder \"design-tokens\". A person looks at the list. The list has no row \"design-tokens\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-143"]
+  },
+  {
+    "id": "PJ-05.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add folder\" shows the folders of `~/sites`. A person clicks the row \"design-tokens\". The field \"Folder path\" has the text \"~/sites/design-tokens\", and the dialog stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-144"]
+  },
+  {
+    "id": "PJ-05.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/many` has 130 folders. A person types \"~/many/\" in the field \"Folder path\" of the dialog \"Add folder\". The list ends with \"{count} more. Keep typing to narrow the list.\", and the count and the number of the folders in the list are 130 together.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ProjectRepositoriesSettings.tsx#L258"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-216"]
+  },
+  {
+    "id": "PJ-05.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the field \"Folder path\" of the dialog \"Add folder\". A person presses Tab until the focus is on the row \"design-tokens\" and presses Enter. The field has the full path of the folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-216"]
+  },
+  {
+    "id": "PJ-05.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"sites/design-tokens\" in the field \"Folder path\" of the dialog \"Add folder\". The button \"Add folder\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-148"]
+  }
+]

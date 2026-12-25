@@ -1,0 +1,379 @@
+[
+  {
+    "id": "AU-05.173",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The step \"Review\" of an import is open. A person clicks \"Change the text\". The first step shows with the text in its field.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-provider.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-111"]
+  },
+  {
+    "id": "AU-05.174",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops the file `morning-summary.md`. The header of the step \"Review\" shows \"Morning summary\" and \"Sends a message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-111", "WM-04"]
+  },
+  {
+    "id": "AU-05.175",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops the file `morning-summary.md`, whose thread is not on this machine. The section \"Where the message goes\" shows \"This machine has no chat thread\" with the id of the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-agent.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-111"]
+  },
+  {
+    "id": "AU-05.176",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the name \"Implement\" exists. A person drops the file `implement-github.md`. The section \"Name\" shows the warning \"A Workflow with the name Implement exists.\", \"Import as a copy\" with a field that has \"Implement copy\", and \"Replace Implement\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-provider.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-112"]
+  },
+  {
+    "id": "AU-05.177",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The import has \"Import as a copy\" selected. A person types \"Implement in docs\" in its field and clicks \"Import\". The list of Workflows has the rows \"Implement\" and \"Implement in docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-112"]
+  },
+  {
+    "id": "AU-05.178",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" exists, and the import has \"Import as a copy\" selected. A person types \"Implement\" in its field. \"Import\" is disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-sections.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-112"]
+  },
+  {
+    "id": "AU-05.179",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has the revision 1, and it is on. A person imports a file with the same name, chooses \"Replace Implement\" and clicks \"Import\". The editor shows the text of the file with \"Revision 2\" and \"Off\", and the list has one row \"Implement\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7002", "WE-112"]
+  },
+  {
+    "id": "AU-05.180",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No Workflow has the name of the file. A person looks at the step \"Review\" of the import. It has no section \"Name\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-sections.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-112"]
+  },
+  {
+    "id": "AU-05.181",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops the file `implement-github.md`. The section \"What starts it\" shows \"An issue has the label ready-for-agent\", \"Only when: Not blocked · Has no open pull request\" and \"A person with write access can start a Run.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-sections.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-113"]
+  },
+  {
+    "id": "AU-05.182",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file of a Workflow with `started-by: anyone`. The section \"What starts it\" shows \"Each person can start a Run.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-sections.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-113"]
+  },
+  {
+    "id": "AU-05.183",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file with \"account: codex\", \"permission-mode: full-access\", \"works-in: worktree\" and \"projects: each\". The section \"What the agent can do\" shows \"Codex\", \"Full access\", \"A worktree of the Project, one for each Run\" and \"Each Project of this machine\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-agent.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-114"]
+  },
+  {
+    "id": "AU-05.184",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file with \"permission-mode: full-access\". Below the Permission mode, a warning shows \"The agent can do what you can do on this machine.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-114"]
+  },
+  {
+    "id": "AU-05.185",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file with \"permission-mode: supervised\". The section \"What the agent can do\" shows \"Supervised. The agent asks before it runs a command or changes a file.\" and no warning.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-agent.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-114"]
+  },
+  {
+    "id": "AU-05.186",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file with \"permission-mode: auto-accept-edits\". The section \"What the agent can do\" shows \"The agent changes files with no question. It asks before it runs a command.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-agent.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-114"]
+  },
+  {
+    "id": "AU-05.187",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file with \"permission-mode: auto\". The section \"What the agent can do\" shows \"The agent works with no question. A safety check stops a command that has a risk.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-agent.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-114"]
+  },
+  {
+    "id": "AU-05.188",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file with no `permission-mode` and no `works-in`. The section \"What the agent can do\" shows \"The default of this machine\" for each of the two.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-agent.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-114"]
+  },
+  {
+    "id": "AU-05.189",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops the file `verify-a-pull-request.md`. The section \"What the agent can do\" shows \"1h for each Run\", \"At most 20 for each item\" and \"It declares a result: passed, evidence\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-agent.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-114", "MA-506"]
+  },
+  {
+    "id": "AU-05.190",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file with \"projects: [colony]\", and this machine has no such Project. The section \"What the agent can do\" shows the warning \"This machine has no Project colony.\" and a picker \"Use a Project of this machine\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-agent.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-115"]
+  },
+  {
+    "id": "AU-05.191",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The import warns that this machine has no Project \"colony\". A person chooses \"docs-site\" in the picker and clicks \"Import\". The Projects chip of the new Workflow shows \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-115", "WE-Q14"]
+  },
+  {
+    "id": "AU-05.192",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The import warns that this machine has no Project \"colony\", and \"colony\" is the only Project of the file. A person clicks \"Import\" and chooses no Project. The editor shows the Workflow, off, with the red banner `This Workflow does not run: No Project has the name \"colony\"`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-Q14", "AS-7015"]
+  },
+  {
+    "id": "AU-05.193",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops the file `granola-to-issue-linear.md`, and the MCP server \"linear\" needs a sign-in. The section \"What it needs\" shows \"Linear\", \"Needs sign-in\" and \"No Run starts until it is ready.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-sections.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-116"]
+  },
+  {
+    "id": "AU-05.194",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file with an MCP server in `requires` that this machine does not have. The section \"What it needs\" shows the name of the server and \"Not on this machine\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-sections.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-116"]
+  },
+  {
+    "id": "AU-05.195",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file whose `requires` is empty. The section \"What it needs\" shows \"No MCP server\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-sections.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-116"]
+  },
+  {
+    "id": "AU-05.196",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops the file `implement-github.md`. The section \"What it tells the agent\" shows all of the instructions with a chip for `result`, and a click in the text gives no caret.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-117", "WE-D4"]
+  },
+  {
+    "id": "AU-05.197",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops the file `morning-summary.md`. The section with the text of the message has the title \"What it sends\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-117"]
+  },
+  {
+    "id": "AU-05.198",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file whose chain Trigger names a Workflow that does not exist, and whose instructions name a server that is not in `requires`. Below the instructions, the section \"Diagnostics\" shows the first with \"Stops\", and then the second with \"Advice\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-sections.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-117", "WE-27"]
+  },
+  {
+    "id": "AU-05.199",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person drops a file whose text does not decode. The step \"Review\" shows \"This text does not decode\", the reason, and the text with the line of the refusal marked. \"Import\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-118"]
+  },
+  {
+    "id": "AU-05.200",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The step \"Review\" of an import is open. A person looks at its footer. It shows \"It stays off until you turn it on.\", \"Cancel\" and \"Import\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-119"]
+  },
+  {
+    "id": "AU-05.201",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"Import\" in the footer of the step \"Review\". The editor shows the new Workflow with \"Off\" and \"Revision 1\", and the list of Workflows has its row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-119", "WM-05", "WM-21"]
+  },
+  {
+    "id": "AU-05.202",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The step \"Review\" of an import is open. A person clicks \"Cancel\". The list of Workflows has no new row, and the main view shows the editor.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-119"]
+  },
+  {
+    "id": "AU-05.203",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The step \"Review\" of an import is open. A person clicks the button \"Workflows\" in the footer of the sidebar two times. The step \"Review\" shows again with the same text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WR-72"]
+  }
+]

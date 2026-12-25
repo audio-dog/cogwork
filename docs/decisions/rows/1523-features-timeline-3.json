@@ -1,0 +1,80 @@
+[
+  {
+    "id": "BR-18",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "New-tab page with local servers and recent URLs (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "An empty tab lists the live local servers and the recently used URLs. The person removes a URL from the history.",
+    "files": [
+      "apps/web/src/components/preview/PreviewEmptyState.tsx",
+      "apps/web/src/components/preview/PreviewRecentUrlCard.tsx"
+    ],
+    "bears": []
+  },
+  {
+    "id": "BR-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Page dialogs, HTTP sign-in, file chooser, downloads (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "The panel shows a page dialog, an HTTP sign-in form, a file chooser, select options, and a download card. On a tab of the agent the person clicks Take control first. The agent answers a dialog with `preview_dialog`. HTTP sign-in is for the person only.",
+    "files": [
+      "apps/web/src/browser/ServerBrowserSurface.tsx",
+      "apps/web/src/components/preview/PreviewUnreachable.tsx",
+      "apps/server/src/mcp/toolkits/preview/tools.ts"
+    ],
+    "bears": []
+  },
+  {
+    "id": "BR-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Agent cursor on the page (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A pointer on the page shows where the agent clicks.",
+    "files": ["apps/web/src/components/preview/AgentBrowserCursor.tsx"],
+    "bears": []
+  },
+  {
+    "id": "BR-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "More browser Tools for the agent (N) (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "The agent runs JavaScript (`preview_evaluate`), records the tab (`preview_recording_start/stop`), resizes it, sets light or dark, uploads files, drags, waits, opens a dev server by port, and lists and closes tabs (`t3_preview_list`, `t3_preview_close`).",
+    "files": [
+      "apps/server/src/mcp/toolkits/preview/tools.ts",
+      "packages/provider-cursor/src/server/adapter.ts"
+    ],
+    "bears": ["TO-11"]
+  }
+]

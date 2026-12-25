@@ -32,8 +32,8 @@
     "ticket": 1697,
     "kind": "decision",
     "system": "shared",
-    "words": "**Keep** (exports): the translator, `buildPrompt`, the session id event, and the Tool bridge and `resolveApproval` of `@tanstack/ai-sandbox`.",
-    "reason": "A correction to this ticket: the installed `@tanstack/ai-claude-code` also exports `translateSdkStream` [S]. It is the largest file of the adapter (710 lines), and the probe uses it with no change [R].",
+    "words": "Cogwork keeps no export of `@tanstack/ai-claude-code` and no export of `@tanstack/ai-sandbox` in the Claude Code adapter: the two packages go (DL-02). The adapter has its own code for the translation of the frames of the Claude Agent SDK into chunks, the prompt of a turn, the session id event, and the answer to an approval request. The adapter does not use the Tool bridge (PO-51): the daemon serves the Cogwork Tools from one MCP endpoint (TO-12).",
+    "reason": "CA-04 is of 2026-12-09: it kept the translator, `buildPrompt`, the session id event, and the Tool bridge and `resolveApproval` of `@tanstack/ai-sandbox`. Change (2026-12-16): DL-02 removes the two packages, and RD-1928 confirms it. `translateSdkStream` of `@tanstack/ai-claude-code` 1.2.0 (710 lines) fits the frames with no change [R], but it reads too little for the timeline (HE-03, HE-07, HE-19).",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
     "proof": "structure-check"
   },

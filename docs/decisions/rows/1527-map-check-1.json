@@ -1,0 +1,116 @@
+[
+  {
+    "id": "MA-1009",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The input of `publish-pull-request` has `title`, `body`, `base` and `force`. The agent chooses the `base`: the base branch of the Repository, or the head branch of an open pull request. With no `base`, the Tool takes the top of the stack that `stack-state` gives, or else the base branch. `force: true` always pushes with a lease: the Tool refuses when the remote branch has a commit that this branch never held or that the last fetch did not see. The Tool never force pushes the base branch. The code on `main` has this behaviour, and the move to the module `cogwork-tools` keeps it.",
+    "reason": "ADR 0045: the Engine computes, the agent decides, Tools act, GitHub is the authority. A lease never deletes a commit that a person added.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7490698721",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/engine/src/publish-pull-request-tool.ts"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1010",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "Text for the stack procedure Skill and the two stacked templates, rule 1 of ADR 0045: the agent can move its own pull request at any time, also after the review started. It can force push when it judges that this is necessary for a correct branch and pull request. It then writes a comment on the pull request that says what moved and why.",
+    "reason": "The maintainer decided it on 2026-12-07. ADR 0052 keeps it as text only (SP-A6). `STACK-RULES.md` on `main` has the text, and RD-1827 makes it a Skill.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7490698721",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-1011",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "Text for the stack procedure Skill and the two stacked templates, rule 3 of ADR 0045: a Run can join two stacks. It can move the pull requests of other Work items with `restack-pull-request`, when the account that Cogwork uses for GitHub opened each pull request in the line. The Tool takes the Branch lease of each branch that it changes (GC-25) and writes a comment on each pull request that it moves. When one pull request in the line belongs to a different person, the agent does not join. It stops with a note that names the pull request.",
+    "reason": "The maintainer decided it on 2026-12-07. A Run that joins two stacks needs a fact that one agent cannot see, so the stack Tools stay.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7490698721",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-1012",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "Text for the stack procedure Skill and the two stacked templates, rule 4 of ADR 0045: `publish-pull-request` is the normal push path. The shell is the fallback, when the Tool cannot do what is necessary. A force push from the shell uses `--force-with-lease`. A push goes only to a branch that this Run can change by rules 1 and 3. It never goes to `main`, to the base branch, or to the branch of a different person. The agent lists each push in its result.",
+    "reason": "The maintainer decided it on 2026-12-07. Cogwork enforces nothing in the shell (SP-20), so only the instructions hold this rule. The text on `main` about a blocked push URL goes with SP-06.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7490698721",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-1013",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The build removes these glossary entries in the change that deletes their mechanism. In `packages/contracts/GLOSSARY-operations.md`: **Output action**, **Action plan**, **Agent input** and **Question**. In `packages/contracts/GLOSSARY-human-touchpoints.md`: **Approval** and **Choose an answer**. In `packages/engine/GLOSSARY-runs.md`: **Action entry** and **Refused result**. The index `packages/contracts/GLOSSARY.md` loses the same names. No code, text or glossary uses \"Engine tool\": the term is **Cogwork Tool** (TO-70). An **approval request** and an **agent question** are different terms, and they stay.",
+    "reason": "The deletion list of #1527, row 'Terms'. The entries describe the code on `main` until then.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/contracts/GLOSSARY-operations.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/contracts/GLOSSARY-human-touchpoints.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/engine/GLOSSARY-runs.md"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-1032",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "Text for the stack procedure Skill and the two stacked templates, rule 2 of ADR 0045: the agent never writes to a pull request that a different person opened. It makes no push, no base change, no stack write and no comment there. It can publish its own pull request on top of that pull request. When the pull request of a different person is the problem, the agent stops with a note that names the pull request, its author and the necessary write.",
+    "reason": "The maintainer decided it on 2026-12-07. The stack Tools also refuse such a pull request (SP-19). The shell does not, so the text must say it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7490698721",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-Q3",
+    "ticket": 1527,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "The adapter accepts it at once, only for the server `cogwork`, and the person sees nothing. Codex and Cursor ask nobody in plan mode, and the Tool host still refuses in plan mode each Tool that must not run there (AM-02) and still asks before a push that runs hooks. A Workflow step can set plan mode (HI-50), and then no person is there to answer.",
+    "reason": "The question for the maintainer: In plan mode, Claude Code sends an approval request for each Cogwork Tool that does not only read, for example `mark`, `tell-person` and `thread-start` (EN-18, ran). No allow rule, policy or hook stops this request. Does the person answer it, or does the Claude Code adapter accept it? What the answer changes: The adapter: one rule in `canUseTool` and one case of the Harness test set; `mark` and `tell-person` work in plan mode as in each other mode. The person: an approval card comes for each such call, as in t3code (read in source, `ClaudeAdapterV2.ts`), and a Run in plan mode (WM-06) waits for a person at such a call. With no answer, the rule \"do as t3code does\" (CD-07) gives the person.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527",
+      "https://github.com/audio-dog/cogwork/issues/1730"
+    ],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "MA-Q11",
+    "ticket": 1527,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Yes to both, as t3code does with `t3_theme_read` and `t3_theme_set`: the agent reads a theme and a guide to the color roles, and writes a theme file with an id. The same id changes the theme, and the Tool then selects it. The rule of AM-02 applies: Full access, not in plan mode.",
+    "reason": "The question for the maintainer: The feature \"the agent restyles the app\" (ST-08) is In. The `settings` Tool can select a theme, but no Tool of the catalog can create or change the content of a custom theme. Does the `settings` Tool also write a custom theme, and is each custom theme one file in the Data folder? What the answer changes: Yes: the `settings` Tool gets one action for the content of a theme, the daemon owns a folder of theme files, and the theme editor (ST-07) writes the same files. No: ST-08 loses its Tool part, the agent can only select a theme, and the place of a custom theme (SP-AP-214) is a detail of the theme editor.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527"],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  }
+]

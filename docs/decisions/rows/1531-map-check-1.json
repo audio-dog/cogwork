@@ -1,0 +1,220 @@
+[
+  {
+    "id": "MA-101",
+    "ticket": 1531,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: 29 cases of the Harness test set have a `?`: the sources do not say if the Harness has the behaviour, or the class of the case is in doubt. The cases: HT-1-03, HT-1-04, HT-1-05, HT-4-05, HT-4-08, HT-4-09, HT-5-02, HT-5-06, HT-5-16, HT-5-17, HT-5-18, HT-5-19, HT-6-10, HT-6-11, HT-7-17, HT-7-18, HT-8-22, HT-8-25, HT-9-01, HT-10-04, HT-10-09, HT-10-11, HT-10-15, HT-11-01, HT-13-02, HT-13-03, HT-13-15, HT-13-20, HT-13-21. The build ticket that builds one of these cases runs it on the real Harness. Then it records if the Harness has the behaviour, or runs the absent form of the case, or if the case does not apply.",
+    "reason": "Most of them are a form of a Subagent. The list was made from prototype results and from the scenarios of t3code, and no run settled these cells.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-102",
+    "ticket": 1531,
+    "system": "shared",
+    "words": "A feature on a Harness is not done until its case of the Harness test set has a Recording for that Harness. The build ticket of the feature makes the live run that saves the Recording. A Recording that a person owes does not keep the ticket open: it is owed in the `ready-for-human` ticket of the Harness (MD-02). The agent then writes the Recording of that case by hand, with the origin `written` (TS-06), and names the Harness in `recordingLater` of the case, so that a test or a Scenario of a later ticket can replay the case.",
+    "reason": "The Recording is the proof that the case passed on the real Harness (TS-14). For a state that nobody can cause on request, the Recording has the origin `written` (TS-06). ADR 0072, decided with the maintainer on 2026-12-18.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0072-each-harness-adapter-passes-one-test-set-and-a-recording-is-the-proof-of-a-live-run.md",
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"
+    ],
+    "proof": "harness-case",
+    "kind": "rule",
+    "when": "harness-case"
+  },
+  {
+    "id": "MA-123",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The replay of a Recording has one mode, and it is strict (TS-19). Cogwork does not build the loose replay of t3code, which does not compare what the adapter sends.",
+    "reason": "A second mode is a second thing to keep true. ADR 0072 rejected it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0072-each-harness-adapter-passes-one-test-set-and-a-recording-is-the-proof-of-a-live-run.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MA-124",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A live run does not use an API key that is paid for each token. The maintainer rejected it. The one exception is Ramp Router for Claude Code until 2027-01-01 (TS-26). The accepted cost: the live runs use the usage limit of the person.",
+    "reason": "The sign-in of the person pays. The maintainer decided this on 2026-12-18.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0072-each-harness-adapter-passes-one-test-set-and-a-recording-is-the-proof-of-a-live-run.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-125",
+    "ticket": 1531,
+    "kind": "inference",
+    "system": "shared",
+    "words": "In a replay, the fake makes no file (FK-20). So in a replay HT-9-01 (the turn diff) cannot check the two files. It checks that Cogwork takes a checkpoint at the end of the turn that the adapter reports. The check of the files and of the line counts is for the live run. The tests `CR-2` to `CR-5` of the Git module check the turn diff with no Harness.",
+    "reason": "The note of HT-9-01 (2026-12-18) says that the fake must make the file changes. The later input of #1782 (2026-12-21) says that a check of a file is for a live run only. The later one applies.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md",
+      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922471538",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-103",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each limit read and each check of a Harness account has a deadline at its port. When the deadline passes, the limits of the account are \"not known\", and the account does not fail for this reason. There is no second try in one check: the next check comes after 5 minutes (HA-13). t3code uses these values: Claude Code 25 seconds for the start and 4 seconds for the read, Codex 20 seconds, Cursor 10 seconds. Read in source. Not verified: no prototype ran a time-out. The case is HT-10-02.",
+    "reason": "A call to a Harness has a deadline (`docs/agent-patterns/effect-time-bounds.md`). \"Not known\" counts as \"has usage\" (HA-18), so a slow read stops no turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7817512446",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-104",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Cursor key that is not valid gives the account state \"signed out\". It does not give a usage limit, and it does not give only \"not known\". Two answers of the check mean this (ran). The exchange of the key, `POST https://api2.cursor.sh/auth/exchange_user_api_key`, gives HTTP 401 with `{ \"code\": \"error\", \"message\": \"Invalid User API Key\" }`. The read gives HTTP 401 with `code: \"unauthenticated\"` and the detail `ERROR_NOT_LOGGED_IN`. t3code gives `probeFailed` for each failure of this read, so a copy of t3code hides a key that is not valid. The case is HT-10-07.",
+    "reason": "HA-13 says that a check of Cursor is two HTTP calls, and not how the check finds a sign-in that is not valid.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7817512446",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-cursor.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-105",
+    "ticket": 1531,
+    "kind": "finding",
+    "system": "shared",
+    "words": "How an adapter knows that the native conversation is lost (PH-03). Ran on each Harness (Claude Code 2.1.337, Codex CLI 0.178.0, `@cursor/sdk` 1.5.5). Claude Code: the resume gives one `result` message with `subtype: \"error_during_execution\"`, `is_error: true`, `num_turns: 0` and `errors: [\"No conversation found with session ID: <id>\"]`, and no `system` message comes before it. Only the text of `errors[0]` tells it. Codex: `thread/resume` fails with the code `-32600` and the text `no rollout found for thread id <id>`. Only the text tells it, because `-32600` is the code of each refused request. Codex `thread/read` does not tell it: it still gives the thread from its index after the file of the thread is gone. Cursor: `Agent.resume` throws `AgentNotFoundError` with `code: \"agent_not_found\"`. The map from the error to \"lost\" is one function in each adapter. The exact text is a part of the case HT-7-13 for Claude Code and Codex.",
+    "reason": "Claude Code and Codex have no error code for this state.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7820972679",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-details.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-106",
+    "ticket": 1531,
+    "kind": "inference",
+    "system": "shared",
+    "words": "Each result of a resume that is not one of the known \"lost\" errors is \"unknown\": the process ended before the answer (ran on Codex), a deadline passed, or the error has a different text. The turn then fails with an error row (PH-03), and the adapter does not report \"lost\". So a new error text of a Harness version makes a turn fail, and it does not split the conversation. The case is HT-7-14.",
+    "reason": "The prototype note names this as the safe direction.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-details.md",
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7820972679"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-107",
+    "ticket": 1531,
+    "kind": "inference",
+    "system": "shared",
+    "words": "On Claude Code, two `result` messages with `num_turns: 0` can come after a resume, and they have different meanings. With `is_error: true` and the text `No conversation found with session ID: <id>` the native conversation is lost (PH-03). The empty `result` with no error, which comes before the CLI reads the input, is not the end of a turn (PO-16). So the adapter looks for the \"lost\" error first, and then it ignores an empty `result`. Not verified: no run had the two rules in one adapter.",
+    "reason": "Concluded from two prototypes. An adapter that ignores each `result` with `num_turns: 0` waits for a turn that never starts.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-details.md",
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/docs/research/harness-interaction-prototype-results.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-108",
+    "ticket": 1531,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Claude Code, the rewind point (the value of `resumeSessionAt`) is the uuid of the last entry of the last turn that stays. The adapter refuses a point that is an `assistant` entry with a `tool_use` part. Ran: a rewind to such an entry gave no error, but a later plain resume knew the removed tool result again. Not verified: the refusal, because the probe adapter had no such check. The case is HT-13-04.",
+    "reason": "The CLI gives a tool call its result again when it loads the file (inference). The documentation of the SDK gives the same rule for `resumeSessionAt`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7821315621",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/claude/FINDINGS-case-12.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-plan-mode-and-one-harness.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-109",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When a Harness adapter gives the Skills of Cogwork to a Harness, it writes no file in the working folder of the thread, and it changes no file that the person wrote. It gives the Skills through the native option of the Harness (SK-01) or, on Cursor below Full access, through a custom tool of the SDK (CD-02). The records that Claude Code itself writes in `~/.claude.json` are permitted (SK-09): that file is a state file of the Harness, and the maintainer accepted the records on 2026-12-17. The case is HT-11-03.",
+    "reason": "Each Harness has a native option that takes the folder of the Skills (SK-01), so no file is necessary. Ran on the three Harnesses. The maintainer accepted the records of Claude Code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7822350404",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-110",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Before each process start of a second Harness account of Claude Code or Codex, the folder function (HA-07b) examines each entry of the account folder that holds the sign-in. When such an entry is a link, the account does not start, and Cogwork shows a problem of the account. The entries of the prototype: Claude Code `.credentials.json*`, `.oauth_refresh.lock` and `.claude.json`; Codex `auth.json`, `auth.lock`, `auth.json.lock`, `models_cache.json` and `models_cache.*.json`.",
+    "reason": "Through a link, the second account uses or changes the sign-in of the first account, which is the sign-in of the person. The prototype function fails with the reason `private-entry-is-a-link`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7846273328",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/packages/harness-account-prototype/src/account-folder.ts",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-111",
+    "ticket": 1531,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Claude Code: the case HT-10-12 (a thread changes from the first account to the second, the same Session continues, and the reply uses a fact of the first turn) with the sign-in of the accounts. Ran on 2026-12-18 with a gateway token in the second folder: the reply had the word of the first turn, with and without `--allow-account-switch`. With the sign-in, the request held the full conversation, and the service answered 429, because the account was at its spend limit. When the Claude Code sign-in can run again (2027-01-01, TS-26), HT-10-12 is the first case that runs on Claude Code. Not verified also: two different claude.ai accounts, because the maintainer has only one paid account.",
+    "reason": "The source comment of 2026-12-18 asks that this case runs first. The later ticket #1763 ran a part of it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7846273328",
+      "https://github.com/audio-dog/cogwork/issues/1763#issuecomment-7848705668",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-112",
+    "ticket": 1531,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The messages of a turn that stops at a usage limit are in three files on the branch `prototype/1748-harness-limit-reads`, folder `packages/engine/prototype-usage-limits/fixtures/`. They are the source for the Recordings of HT-10-08. `claude-usage-limit-stop.ndjson`: the lines of the real CLI 2.1.351 at a limit, from `claude -p --output-format stream-json --verbose` (ran); the ids and the folder are replaced, and the `init` line is short. Keep it: an account must be at its limit to make a new one. `codex-usage-limit-stop.ndjson` and `cursor-usage-limit-stop.json`: made from the types, because no account was at a limit (read in source). The three files hold only messages of the Harness. They are not in the format of a Recording (TS-16), so the build makes a Recording from each one by hand, with the origin `written` (TS-06, TS-28), in the adapter package of its Harness (TS-37). The branch is not for merge: a build ticket copies the three files before the branch goes.",
+    "reason": "The command that records cannot make a limit stop on request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7817512446",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-usage-state.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-113",
+    "ticket": 1531,
+    "kind": "finding",
+    "system": "shared",
+    "words": "What a fake sends for a usage limit. Claude Code: it answers the control requests `initialize` and `get_usage` (`subscription_type`, `rate_limits_available`, `rate_limits`). For the turn it sends `system`/`init`, `rate_limit_event`, `assistant` and `result`, and it stays open until the input ends. Codex: it answers `initialize`, `account/read` and `account/rateLimits/read`. After the answer to `turn/start` it sends `turn/started`, `account/rateLimits/updated`, `thread/status/changed`, `error` with `usageLimitExceeded`, and `turn/completed` with `failed`. A second form has no `account/rateLimits/updated`: it is the case with no reset time (HT-13-13). Cursor: `run.wait()` resolves with `status: \"error\"` and `error: { message, code: \"PRO_USER_USAGE_LIMIT\" }`, and it does not throw; its stream ends with a `status` message with `ERROR`. In a Scenario, the reset time must be after the clock of the Scenario. The limit read of Cursor is HTTP, so a Scenario needs a local address for its two calls, or a double of the read. Ran for the Claude Code messages; read in source for the others. No such fake was built.",
+    "reason": "A Scenario for HA-23 to HA-30 needs a turn that stops at a limit and a check before it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7817512446",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-usage-state.md"
+    ],
+    "proof": "harness-case"
+  }
+]

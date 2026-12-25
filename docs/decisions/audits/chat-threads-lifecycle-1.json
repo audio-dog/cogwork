@@ -1,0 +1,372 @@
+[
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-10",
+    "read": "cdbbda6a",
+    "listed": 25,
+    "covered": 20,
+    "items": [
+      {
+        "words": "The main act is that a person drags threads between groups (`does`; docs/user/thread-sidebar.md names Pinned, Active, Settled, and a drag out of Snoozed). Lines cover only Pinned and Active. No line of this or of a different feature has: a drag of a card onto the Settled shelf settles it; a drag out of Settled un-settles it; a drag of a row out of Snoozed wakes it (t3code Sidebar.drag.ts, the plans settle, unsettle and unsnooze in Sidebar.tsx).",
+        "source": "TH-10",
+        "verdict": "in-part",
+        "rows": ["TH-10.7", "TH-10.8", "TH-10.9", "TH-10.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-10.16", "TH-10.17", "TH-10.18"]
+        }
+      },
+      {
+        "words": "LP-33 says that a pinned thread stays in the open list also while it works. This is an effect of the pin. LP-33 is not in the bears of TH-10. TH-13.4 has the line.",
+        "source": "LP-33",
+        "verdict": "not-covered",
+        "rows": ["TH-10", "TH-13.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["LP-33", "TH-10.19"]
+        }
+      },
+      {
+        "words": "WR-Q12 says that a pin keeps a done thread of a Run in the open list. WR-Q12 is not in the bears of TH-10. TH-19.40 has the line.",
+        "source": "WR-Q12",
+        "verdict": "not-covered",
+        "rows": ["TH-10", "TH-19.40"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-Q12", "TH-10.20"]
+        }
+      },
+      {
+        "words": "SP-GE-35 decides that 'Unpin confirmation' asks before an unpin. TH-10 builds the unpin (pin icon, menu, key, drag) and lists only the Settings row SP-GE-21, not SP-GE-35.",
+        "source": "SP-GE-35",
+        "verdict": "not-covered",
+        "rows": ["TH-10", "TH-44.6", "TH-44.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-GE-35", "TH-10.21"]
+        }
+      },
+      {
+        "words": "The default rule of 'Thread: Pin' is Mod+Shift+P. TH-10.13 gives only Cmd+Shift+P and not Ctrl+Shift+P on Windows and Linux (other lines, for example TH-01.5, give the two). SP-KB-224, the list of App commands with their default rules, is not in the bears of TH-10, and the line cites no row.",
+        "source": "SP-KB-224",
+        "verdict": "in-part",
+        "rows": ["TH-10.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-KB-224", "TH-10.13"]
+        }
+      },
+      {
+        "words": "The assumption asks if a person can order the active threads. `does` of TH-10 says that the order by hand of the active threads works, and CD-07 gives the detail to t3code. No choice is open for the maintainer. The storage key is a choice of the agent who builds.",
+        "source": "AS-201",
+        "verdict": "wrong",
+        "rows": ["AS-201", "TH-10.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-10.8", "TH-10.11", "TH-10.12"]
+        }
+      },
+      {
+        "words": "The prose of docs/spec/chat/threads-lifecycle.md states a behaviour: 'The order is the order that a person made.' TH-10.12 says that a thread that returns from Working goes to the top with no act of the person.",
+        "source": "TH-10",
+        "verdict": "wrong",
+        "rows": ["TH-10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-10"]
+        }
+      },
+      {
+        "words": "`files` lacks apps/web/src/components/chat/useThreadLifecycle.tsx, which holds the key command 'thread.pin' (pin or unpin the open thread, with the unpin confirmation). TH-10.13 builds this command.",
+        "source": "TH-10",
+        "verdict": "wrong",
+        "rows": ["TH-10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-10"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-11",
+    "read": "e224c7b6",
+    "listed": 25,
+    "covered": 22,
+    "items": [
+      {
+        "words": "TH-11.20: no Scenario can do it. No row, line or prototype gives a draft row in the sidebar or a control that discards a draft, so 'A person discards the draft of a new thread' has no start. LP-91 names four notices and not 'Discarded,'. The line needs the control with its exact words ('Discard draft' on the draft row, t3code SidebarDraftBlock.tsx) and a decision of where the draft row comes from, or an assumption.",
+        "source": "TH-11",
+        "verdict": "wrong",
+        "rows": ["TH-11.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-11.20", "TH-11.22", "AS-219"]
+        }
+      },
+      {
+        "words": "WM-46 says that Settle or Archive of the thread of a Run is the dismiss, and that Undo removes the dismiss. TH-11.19 covers Settle then Undo. No line covers Archive then Undo: the Park shows again in 'Needs you'.",
+        "source": "WM-46",
+        "verdict": "in-part",
+        "rows": ["TH-11.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-11.21"]
+        }
+      },
+      {
+        "words": "The default rule of 'Thread: Undo' is Mod+Z. TH-11.18 gives only Cmd+Z and not Ctrl+Z on Windows and Linux. SP-KB-224 is not in the bears of TH-11.",
+        "source": "SP-KB-224",
+        "verdict": "in-part",
+        "rows": ["TH-11.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-KB-224", "TH-11.18"]
+        }
+      },
+      {
+        "words": "The prose says 'It replaces a dialog before the action.' This states a behaviour, and it is not true: SP-GE-21 and SP-GE-22 give a confirmation before an unpin and an archive (TH-44.6).",
+        "source": "TH-11",
+        "verdict": "wrong",
+        "rows": ["TH-11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-11"]
+        }
+      },
+      {
+        "words": "`files` lacks apps/web/src/lib/discardComposerDraft.ts (the discard of a draft and its Undo) and apps/web/src/components/sidebar/SidebarDraftBlock.tsx (the draft row and its 'Discard draft' control).",
+        "source": "TH-11",
+        "verdict": "wrong",
+        "rows": ["TH-11", "TH-11.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-11"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-12",
+    "read": "c4d15930",
+    "listed": 59,
+    "covered": 46,
+    "items": [
+      {
+        "words": "SP-MP-29 (the rules SP-MP-1 to SP-MP-30 apply to this picker, SP-TH-69) says that a change from Claude to Codex with `max` shows 'Extra High' and that the stored level stays. AS-212 and TH-12.24 say that a level that the Harness does not have shows the default level of the Harness. For Codex with `max` the line gives a different button text. SP-MP-29 is not in the bears of TH-12.",
+        "source": "SP-MP-29",
+        "verdict": "wrong",
+        "rows": ["TH-12.24", "AS-212"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-MP-29", "AS-212", "TH-12.24", "TH-12.39", "TH-12.40"]
+        }
+      },
+      {
+        "words": "SP-TH-136 asks for a length limit for 'Thread title instructions', and SP-FR-225 asks for a limit on the length of a text. TH-12.35 states that there is no limit (5,000 characters go to the file in full) and cites SP-TH-136 as its source. SP-TH-74 gives 'no limit' as the behaviour of the prototype. t3code has no limit. The two need one assumption; no assumption has this question.",
+        "source": "SP-TH-136",
+        "verdict": "wrong",
+        "rows": ["TH-12.35"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-220", "TH-12.35"]
+        }
+      },
+      {
+        "words": "SP-TH-89 says that the effort of the text generation model is used for thread titles. No line selects an effort in 'Text generation model' and shows that the request for a title has it. TH-12.17 checks only the model.",
+        "source": "SP-TH-89",
+        "verdict": "not-covered",
+        "rows": ["TH-12.17", "TH-12.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-12.38"]
+        }
+      },
+      {
+        "words": "SP-TH-74: the text of 'Thread title instructions' is saved with the spaces at the two ends removed. No line has it. The row has the aspect `words`, but a picture compare cannot show this.",
+        "source": "SP-TH-74",
+        "verdict": "not-covered",
+        "rows": ["TH-12.32"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "TH-46.83 has it: SP-TH-74 serves TH-46, and a behaviour between two features gets one line (write.md)."
+        }
+      },
+      {
+        "words": "SP-TH-74: Enter in the text area makes a new line and does not save. No line has it. A picture compare cannot show this.",
+        "source": "SP-TH-74",
+        "verdict": "not-covered",
+        "rows": ["TH-12.32"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "TH-46.84 has it: SP-TH-74 serves TH-46, and a behaviour between two features gets one line (write.md)."
+        }
+      },
+      {
+        "words": "A Project can override 'Thread title instructions' (SP-TH-73, scope machine+Project). No line shows that a title of a thread of that Project gets the text of the Project. TH-12.18 covers only the model.",
+        "source": "SP-TH-73",
+        "verdict": "not-covered",
+        "rows": ["TH-12.33", "TH-12.34"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "TH-46.88 has it: the text of the Project goes to the request for the title (SP-TH-73, SP-TH-89)."
+        }
+      },
+      {
+        "words": "TH-12.23 describes 'the problem text of the value' and does not quote it. SP-FR-132 and SP-FR-146 give it: '<path> <value as JSON> is not valid. Expected <expected>. The value is ignored.'",
+        "source": "SP-TH-129",
+        "verdict": "in-part",
+        "rows": ["TH-12.23", "AS-211"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-12.23", "AS-211"]
+        }
+      },
+      {
+        "words": "SP-TH-101 asks for a reset of the effort. TH-12.25 changes model and effort. SP-MP-30 shows the reset button only when the file holds the model key. No line or assumption says that the button shows when the person changed only the effort.",
+        "source": "SP-TH-101",
+        "verdict": "in-part",
+        "rows": ["TH-12.25", "AS-213"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-213", "TH-12.41"]
+        }
+      },
+      {
+        "words": "SP-TH-93 asks also for an error for each other row whose write fails. AS-210 names the toast of the text generation model only. 'Thread title instructions' has no error text and no line.",
+        "source": "SP-TH-93",
+        "verdict": "in-part",
+        "rows": ["AS-210"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-210"]
+        }
+      },
+      {
+        "words": "WR-47 says that the context menu works on a Run thread as on a chat thread, so 'Rename thread' and 'Regenerate title' work there. WR-47 is not in the bears of TH-12, and no line has it.",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": ["TH-12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-47", "TH-12.43", "TH-12.44"]
+        }
+      },
+      {
+        "words": "SP-TH-124 (in notHere, 'MO-01 builds it') gives the order of the status texts of the row 'Text generation model': first '{Harness} is turned off.', then each problem text in the warning colour. TH-12 builds this row (TH-12.20, TH-12.23).",
+        "source": "SP-TH-124",
+        "verdict": "not-covered",
+        "rows": ["TH-12.20", "TH-12.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-TH-124", "TH-12.42"]
+        }
+      },
+      {
+        "words": "SP-TH-121 (in notHere, 'MO-11a builds it'): a search of 'Text generation model effort' has the path 'Threads › Text generation' and jumps to the row 'Text generation model'. No line of this or of a different feature has it. TH-12 builds the row and its effort.",
+        "source": "SP-TH-121",
+        "verdict": "not-covered",
+        "rows": ["TH-12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-TH-121", "TH-12.45", "TH-12.46"]
+        }
+      },
+      {
+        "words": "SP-TH-69 (in notHere) gives the names 'Text generation model: {name}' and 'Text generation model effort: {level}' of the two controls of the row that TH-12 builds. It is not in the bears of TH-12. SP-TH-67, the section 'Text generation', is in notHere also, and TH-12.26 and TH-12.27 use that section.",
+        "source": "SP-TH-69",
+        "verdict": "not-covered",
+        "rows": ["TH-12.17", "TH-12.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-TH-69", "SP-TH-67", "TH-12.26", "TH-12.47", "TH-12.48"]
+        }
+      },
+      {
+        "words": "`files` lacks apps/web/src/components/chat/useThreadLifecycle.tsx (the key command 'thread.regenerateTitle') and packages/provider-core/src/server/textGenerationPrompts.ts (buildThreadTitlePrompt: the prompt of a title and where the instructions go).",
+        "source": "TH-12",
+        "verdict": "wrong",
+        "rows": ["TH-12", "TH-12.15", "TH-12.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-12"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-13",
+    "read": "24126a60",
+    "listed": 23,
+    "covered": 22,
+    "items": [
+      {
+        "words": "LP-38 says that the Project view has no Working shelf, also with 'Working section' on. LP-38 is not in the bears of TH-13. TH-14.5 has the line.",
+        "source": "LP-38",
+        "verdict": "not-covered",
+        "rows": ["TH-13", "TH-14.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["LP-38", "TH-13.14"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-14",
+    "read": "2e9a1e2b",
+    "listed": 37,
+    "covered": 34,
+    "items": [
+      {
+        "words": "LP-41: the warning dot is for approval or input. TH-14.8 covers approval. No line has a closed folder with a thread that waits for input (status 'Input').",
+        "source": "LP-41",
+        "verdict": "in-part",
+        "rows": ["TH-14.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-14.22"]
+        }
+      },
+      {
+        "words": "WR-Q5: while 'Runs' or 'Needs you' is on, the View button is disabled and the View menu does not change these lists. WR-Q5 is not in the bears of TH-14. TH-47.29 and TH-47.30 cover it from the Worktree view only.",
+        "source": "WR-Q5",
+        "verdict": "not-covered",
+        "rows": ["TH-14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-Q5", "TH-14.23", "TH-14.24"]
+        }
+      },
+      {
+        "words": "AS-404 (the one-line row and the slim row do not follow the row layout of Settings) bears on TH-14 per threads-sidebar-tools, and TH-14 does not list it. The area check reports this gap.",
+        "source": "AS-404",
+        "verdict": "not-covered",
+        "rows": ["TH-14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-404", "TH-14.25"]
+        }
+      },
+      {
+        "words": "`files` lacks apps/web/src/components/Sidebar.logic.ts (groupSidebarThreadsByProject and the keys of the open state) and apps/web/src/uiStateStore.ts (which folders are closed, stored across a restart).",
+        "source": "TH-14",
+        "verdict": "wrong",
+        "rows": ["TH-14", "TH-14.6", "TH-14.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-14"]
+        }
+      }
+    ]
+  }
+]

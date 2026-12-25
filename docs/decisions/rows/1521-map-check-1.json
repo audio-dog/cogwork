@@ -1,0 +1,114 @@
+[
+  {
+    "id": "MA-727",
+    "ticket": 1521,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor, a second `agent.send` while a run is active throws `AgentBusyError` (read in source, `@cursor/sdk` 1.5.5). A message during a run goes through `run.steer`. Before each `agent.send`, also for a wake turn and for a turn that starts again after a stop, the Cursor program waits until the run before it ended.",
+    "reason": "The SDK has one active run for each agent. The last sentence is a conclusion, and it did not run.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7562503062"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-728",
+    "ticket": 1521,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor, a steer that comes while a Subagent runs waits until the Subagent completed. It waited 31 to 41 seconds in the runs (ran, `@cursor/sdk` 1.6.0). `run.steer` stays pending for all of that time. So the steer shows as pending, and the adapter puts no short time limit on the delivery. A Stop in that time follows the usual four steps of a Stop with a steer in delivery.",
+    "reason": "A Subagent of the Cursor SDK runs in the turn of its parent (BG-23). HI-32 has the four steps.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7812881750"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-729",
+    "ticket": 1521,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor, `run.steer` can answer `{ outcome: \"queued\", run }` (read in the types of `@cursor/sdk` 1.5.5). The service took the message as a follow-up, and `run` is the run that the follow-up starts; `run` can be absent. Cogwork must not send this message again. The adapter must also read the events of that follow-up run. t3code reads each answer other than `complete_delivered` as \"not taken\" and sends the message again, so do not copy that part. No run gave this answer.",
+    "reason": "The types say: ownership of the message transfers on `complete_delivered` and on `queued`. The probe also resolved the delivery on `queued`, so that the text does not go two times.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-decision.md",
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-730",
+    "ticket": 1521,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor, `run.steer` answers `revert_to_followup` when the service did not take the steer: after 15 seconds, or at the end of the run (read in source, `@cursor/sdk` 1.5.5). Then the steer runs as the next turn. This path ran only with a stand-in SDK, and not with the real service. In the stand-in run, the delivery rejected, the steer stayed, and the adapter sent it as a follow-up run on the same agent.",
+    "reason": "HI-21: a steer that the Harness removes runs as the next turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7562503062",
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-proof.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-731",
+    "ticket": 1521,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: a steer on Cursor while a request waits, for example an approval request or a question of the Cogwork question Tool. No run sent a steer in that state. A message of the person while an approval request waits declines the request and goes to the agent as a steer, so the build ticket of the approval request on Cursor runs that case.",
+    "reason": "HI-45 is the rule. CU-04 puts the approval request on Cursor into the first build.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-decision.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-732",
+    "ticket": 1521,
+    "kind": "inference",
+    "system": "shared",
+    "words": "On Cursor, the instructions of a Workflow go into the text of the first message of the Session. They do not go through the option `systemPrompt` of `@cursor/sdk`: the service permits it only for some accounts, and for the others the first `send` fails with \"Custom system prompt is not enabled for this account\" (ran for the account of the maintainer; the text is read in the types of 1.6.0). t3code puts its own instructions into the text of the message also, and it sends them again only when they changed (read in source, `packages/provider-cursor/src/server/adapter.ts`). No run sent the instructions of a Workflow on Cursor.",
+    "reason": "WM-40: the instructions of a Workflow are the instructions of the session. SK-10: the system prompt is not a path on Cursor. CD-07: where no row decides, Cogwork does as t3code does.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-decision.md",
+      "https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-733",
+    "ticket": 1521,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: structured output on Cursor. `agent.send` takes `outputSchema`, a JSON Schema whose root has `type: \"object\"`, and the result of the run has `structuredOutput` (read in the types of `@cursor/sdk` 1.6.0; 1.5.5 does not have it). Only Claude, GPT and Grok models support it. On another model the run fails with `InvalidArgument` before the model call. A reply that does not match ends the run with the status `error` and the code `structured_output_not_json` or `structured_output_schema_mismatch`. The result of a Run does not use this: the agent gives it with the Tool `result`.",
+    "reason": "MO-11a: a Harness writes titles, commit text and pull request text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-decision.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-cost.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-734",
+    "ticket": 1521,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: the model list on Cursor. `Cursor.models.list()` gives the models of the account (read in the types of `@cursor/sdk`). It takes the place of `models.generated.ts` of `packages/cursor-acp`. No run called it.",
+    "reason": "The models of an account come from its Harness (SP-Q409).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-decision.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-cost.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-755",
+    "ticket": 1521,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A Cursor account can have a valid sign-in and still not have the right to use the SDK: the service answers `plan_required`. t3code then tells the person that this Harness needs a paid plan (read in source, `packages/provider-cursor/src/server/status.ts`). Cogwork shows this state on the account, and it is not \"signed out\". Not verified: no run used a free Cursor account.",
+    "reason": "The account of the probe had a plan.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-cost.md"
+    ],
+    "proof": "module-test"
+  }
+]

@@ -1,0 +1,371 @@
+[
+  {
+    "id": "AU-14.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00. At 10:00 the agent of a chat thread in Full access calls the Tool `runs` to start \"Check the links\" now. The thread list shows a new thread of a Run of \"Check the links\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L32"
+    ],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["WM-35", "WM-70", "TO-11", "AS-7301"]
+  },
+  {
+    "id": "AU-14.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts on an issue with the label \"ready-for-agent\", and the issue 12 does not have the label. The agent of a chat thread calls the Tool `runs` to start \"Implement\" now for the issue 12. The thread list shows a new thread of a Run of \"Implement\" for the issue 12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["WM-35", "WM-70", "WM-A11"]
+  },
+  {
+    "id": "AU-14.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts on an issue. The agent of a chat thread calls the Tool `runs` to start \"Implement\" now for the pull request 14. The call fails, and the thread list has no new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["WM-35"]
+  },
+  {
+    "id": "AU-14.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts on an issue. The agent of a chat thread calls the Tool `runs` to start \"Implement\" now, with no Work item. The call fails, and the thread list has no new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["WM-70", "AS-7301"]
+  },
+  {
+    "id": "AU-14.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" is off. The agent of a chat thread calls the Tool `runs` to start \"Check the links\" now. The thread list shows a new thread of a Run, and the switch of the Workflow still has the word \"Off\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/scheduledTasks/ScheduledTaskService.ts#L1986"
+    ],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["WM-35"]
+  },
+  {
+    "id": "AU-14.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00. The agent of a chat thread calls the Tool `runs` to start it now, and a person opens the thread of the new Run. The Run banner shows \"Check the links\", and it shows no sentence of a Trigger.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-2920"]
+  },
+  {
+    "id": "AU-14.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Diagnostic stops the Workflow \"Check the links\", which starts a Run. The agent of a chat thread calls the Tool `runs` to start \"Check the links\" now. The call fails with the message of the Diagnostic, and the thread list has no new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-2921", "WM-22"]
+  },
+  {
+    "id": "AU-14.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The limit of Runs at the same time is 1, and one Run works. The agent of a chat thread calls the Tool `runs` to start \"Implement\" now for the issue 12. The result that the agent gets has the state \"Waits in the queue\" with the reason \"No free slot\", and it has no id of a Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7301", "WM-55", "WR-65", "AS-7010"]
+  },
+  {
+    "id": "AU-14.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "One Run of \"Implement\" for the issue 12 works, and one Run of \"Check the links\" ended as done. The agent of a chat thread calls the Tool `runs` to list the Runs. The agent gets the id of each Run, \"Implement\" with the issue 12 and its state, and \"Check the links\" with the end \"Done\" and no Work item.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["WM-70", "AS-7301"]
+  },
+  {
+    "id": "AU-14.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run of \"Implement\" for the issue 12 ended as done with a value. The agent of a chat thread calls the Tool `runs` to read the Run. The agent gets the state of the Work item, the end \"Done\", the value, and the threads of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["WM-70", "WM-41"]
+  },
+  {
+    "id": "AU-14.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run of \"Implement\" ended as failed because the agent gave no result. The agent of a chat thread calls the Tool `runs` to read the Run. The agent gets the end \"Failed\" with the cause \"the agent gave no result\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["WM-70", "WM-41", "TO-08", "AS-7011"]
+  },
+  {
+    "id": "AU-14.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run works. The agent of a chat thread calls the Tool `runs` to stop the Run. The turn of the Run stops in the fake Harness, and the row of its thread shows \"Stopped\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["WM-47", "WM-70", "CM-03"]
+  },
+  {
+    "id": "AU-14.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a chat thread on Claude Code in Supervised calls the Tool `runs` to stop a Run that works. The row of the thread of the Run shows \"Stopped\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7302", "WM-47"]
+  },
+  {
+    "id": "AU-14.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a chat thread on Claude Code in Supervised calls the Tool `runs` to list the Runs and then to read one. The agent gets the list, and then the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7302", "TO-11"]
+  },
+  {
+    "id": "AU-14.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" has the Permission mode Full access. The agent of a chat thread on Claude Code in Supervised calls the Tool `runs` to start it now. The call fails, and the thread list has no new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AM-03", "AS-7302"]
+  },
+  {
+    "id": "AU-14.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" has the Permission mode Supervised. The agent of a chat thread on Claude Code in Supervised calls the Tool `runs` to start it now. The thread list shows a new thread of a Run of \"Check the links\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7302", "AM-03"]
+  },
+  {
+    "id": "AU-14.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" is not in plan mode. The agent of a chat thread that is in plan mode calls the Tool `runs` to start it now. The call fails, and the thread list has no new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7302"]
+  },
+  {
+    "id": "AU-14.18",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\", which is in Full access. The agent of a different thread on Claude Code in Supervised calls the Tool `runs` to start \"Morning summary\" now. The call fails, and the timeline of \"Fix the layout\" has no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AM-03", "AS-7302"]
+  },
+  {
+    "id": "AU-14.19",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run of \"Implement\" for the issue 12 ended as not done, and the issue still matches. The agent of a chat thread calls the Tool `runs` to start again from that Run. The thread of that Run works again, and the thread list has no new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7303", "WM-07"]
+  },
+  {
+    "id": "AU-14.20",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The issue 12 matches the Workflow \"Implement\" and waits in the queue because no slot is free. The agent of a chat thread calls the Tool `work-items` for the issue 12. The agent gets, for \"Implement\", the state \"Waits in the queue\" with the reason \"No free slot\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["NW-08", "WM-55", "WR-65", "AS-7010", "AS-5111"]
+  },
+  {
+    "id": "AU-14.21",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app has the Projects \"cogwork\" and \"docs-site\". A thread on Codex in Supervised shows an approval request for a call of the Tool `projects` that lists the Projects. A person approves the request. The agent gets the two Projects, each with its name and its folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35", "AS-7304", "AS-6504"]
+  },
+  {
+    "id": "AU-14.22",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Full access calls the Tool `projects` to add the folder \"docs-site\". The Projects menu of the sidebar shows the row \"docs-site\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L32"
+    ],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35", "AS-7304"]
+  },
+  {
+    "id": "AU-14.23",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The folder \"notes\" is not a Repository. The agent of a thread in Full access calls the Tool `projects` to add it. The Projects menu of the sidebar shows the row \"notes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35", "PM-05"]
+  },
+  {
+    "id": "AU-14.24",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The folder \"cogwork\" is a Project. The agent of a thread in Full access calls the Tool `projects` to add the same folder. The call fails, and the Projects menu has one row \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-05"]
+  },
+  {
+    "id": "AU-14.25",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Full access calls the Tool `projects` to add a worktree folder that Cogwork made. The call fails, and the Projects menu has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-05"]
+  },
+  {
+    "id": "AU-14.26",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Full access calls the Tool `projects` to clone \"acme/example\" into a new folder. The folder on the disk has the files of the Repository, and the Projects menu shows a row for it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35", "PM-08", "AS-7304"]
+  },
+  {
+    "id": "AU-14.27",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Auto calls the Tool `projects` to add the folder \"docs-site\". The call fails, and the Projects menu has no row \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35", "AM-02"]
+  },
+  {
+    "id": "AU-14.28",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Full access is in plan mode, and it calls the Tool `projects` to add the folder \"docs-site\". The call fails, and the Projects menu has no row \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35", "AM-02"]
+  },
+  {
+    "id": "AU-14.29",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Auto calls the Tool `projects` to clone \"acme/example\" into a new folder. The call fails, and the disk has no new folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35"]
+  },
+  {
+    "id": "AU-14.30",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Full access calls the Tool `projects` to change the name of the Project \"docs-site\" to \"Docs\". The Projects menu shows \"Docs\", and the folder on the disk still has the name \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35", "PM-11"]
+  },
+  {
+    "id": "AU-14.31",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The folder of the Project \"docs-site\" is at a new path, and the Project shows the problem. The agent of a thread in Full access calls the Tool `projects` to change the folder to the new path. The Project does not show the problem, and it still has its threads.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-09", "AS-7304"]
+  },
+  {
+    "id": "AU-14.32",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Full access calls the Tool `projects` to add an External folder to the Project \"docs-site\". The Settings page of the Project shows the folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-19", "AS-7304"]
+  },
+  {
+    "id": "AU-14.33",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Auto calls the Tool `projects` to change the name of the Project \"docs-site\". The call fails, and the Projects menu still shows \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35"]
+  }
+]

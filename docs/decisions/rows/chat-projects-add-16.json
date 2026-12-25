@@ -1,0 +1,313 @@
+[
+  {
+    "id": "PJ-08.110",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the Project \"docs\" is not on the disk. A person clicks \"Test\" in the details card of a Local thread of \"docs\". A banner in the thread shows \"Terminal folder does not exist: \" with the path of the folder, and then \"Restore the folder at this path before retrying.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/terminal.ts#L515",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatTerminalActions.ts#L276"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3709"]
+  },
+  {
+    "id": "PJ-08.111",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" and the machine have no action, and the Project file of \"docs\" offers the action \"Build\". A person opens the details card of a thread of \"docs\". The card has the button \"Add project script\" and no button \"Actions\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3715", "AS-3709"]
+  },
+  {
+    "id": "PJ-08.112",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has 50 actions. A person opens the menu \"Script actions\" in the details card of a thread of \"docs\". The item \"Add project script\" is disabled, and its tooltip shows \"A list has 50 actions at most.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3710", "SP-PR-266"]
+  },
+  {
+    "id": "PJ-08.113",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of the Project \"docs\" does not parse, and \"docs\" has the action \"Test\". A person selects \"docs\" on the page Projects of Settings and clicks \"Edit Test\". No dialog opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3713"]
+  },
+  {
+    "id": "PJ-08.114",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of the Project \"docs\" does not parse, and its Project file offers the action \"Build\". A person selects \"docs\" on the page Projects of Settings and clicks \"Import scripts\". No menu opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3713"]
+  },
+  {
+    "id": "PJ-08.115",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has its own list with the action \"Test\". A person changes the file `projects/<ProjectId>/settings.jsonc` of \"docs\" so that it does not parse. The section \"Actions\" of the page Projects of Settings still shows \"Test\", and it has no button \"Reset Actions to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3713", "SP-FR-112"]
+  },
+  {
+    "id": "PJ-08.116",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of the Project \"docs\" does not parse. A person opens the menu \"Script actions\" in the details card of a thread of \"docs\" and clicks \"Add project script\". No dialog opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3713", "AS-3709"]
+  },
+  {
+    "id": "PJ-08.117",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The App command \"Sidebar: Toggle\" has the key Cmd+B. A person presses Cmd+B in the field \"Keybinding\" of the action editor. The editor shows the warning \"Conflicts with Sidebar: Toggle. The most recent matching binding wins when both conditions can apply.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-209", "SP-KB-220", "SP-KB-68"]
+  },
+  {
+    "id": "PJ-08.118",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add Action\" is open over a thread, the sidebar is open, and the keyboard focus is in the field \"Keybinding\". A person presses Cmd+B. The field shows the key label of Cmd+B, and the sidebar is still open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-99"]
+  },
+  {
+    "id": "PJ-08.119",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the field \"Keybinding\" of the action editor. A person presses Cmd+Escape. The dialog stays open, and the field shows the key label of Cmd+Escape.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-99", "SP-PR-114"]
+  },
+  {
+    "id": "PJ-08.120",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add Action\" is open. A person looks at the switch \"Run automatically on worktree creation\". The text below it is \"It does not run when an agent without Full access makes the worktree.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3721", "SP-PR-269"]
+  },
+  {
+    "id": "PJ-08.121",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An action has \"Run in the thread's worktree when the thread settles\" on, and its command writes the file `settled.txt`. A person settles a Local thread. The Project folder has no file `settled.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-107", "SP-PR-208"]
+  },
+  {
+    "id": "PJ-08.122",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the action \"Test\" with the command \"pnpm test\", and the Project \"docs\" has no list of its own. A person selects \"docs\", changes the command of \"Test\" to \"pnpm vitest\" and clicks \"Save changes\". The row \"Test\" of \"docs\" shows \"pnpm vitest\", and with \"All projects\" selected it shows \"pnpm test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-62"]
+  },
+  {
+    "id": "PJ-08.123",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action editor opened from the button \"Edit Test\" of the row \"Test\". A person clicks \"Cancel\". The keyboard focus is on the button \"Edit Test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-260"]
+  },
+  {
+    "id": "PJ-08.124",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The icon popover of the action editor is open. A person clicks \"Build\". The popover closes, and the keyboard focus is on the button \"Choose icon\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-260"]
+  },
+  {
+    "id": "PJ-08.125",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the action \"Test\", and the home screen shows with no open thread. A person opens the command palette and types \"run script\". The palette has no row \"Run Script: Test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3202", "SP-KB-232"]
+  },
+  {
+    "id": "PJ-08.126",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the action \"Storybook\", and the Project \"cogwork\" does not. A person opens the command palette in a thread of \"cogwork\" and types \"storybook\". The palette has no row \"Run Script: Storybook\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["AS-3202", "SP-KB-Q1"]
+  },
+  {
+    "id": "PJ-08.127",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The action \"Dev\" has the shortcut Cmd+Shift+Y. A person types \"mod+shift+y\" in the search field of Settings. The results show \"Run Script: Dev\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-KB-216"]
+  },
+  {
+    "id": "PJ-09.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home folder is a Project, the Data folder is the folder `.cogwork` in the home folder, and the file `settings.jsonc` of the Data folder has the mode New worktree. A person selects the Project on the page Projects of Settings. The page has no button \"Import scripts\" and no section \"Worktree layout\", and the row \"Workspace\" has no text \"Project file\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-263", "PF-01"]
+  },
+  {
+    "id": "PJ-09.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file has the key `sourceControl.autoPull`. A person selects the Project on the page Projects of Settings. The section \"Actions\" has the row \".cogwork/settings.jsonc cannot hold `sourceControl.autoPull`\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-SC-115", "SP-PR-88", "SP-PR-268"]
+  },
+  {
+    "id": "PJ-09.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file offers the action \"Build\" with a command of 4,097 characters. A person selects the Project on the page Projects of Settings. The row \"Actions\" shows \".cogwork/settings.jsonc Action 1 is not valid: the command is longer than 4,096 characters. Expected a list of up to 50 actions. The value is ignored.\", and the section has no button \"Import scripts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-266", "PF-18", "AS-3714"]
+  },
+  {
+    "id": "PJ-09.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows a Project whose Project file has no custom worktree command. A pull adds a create command to the file. The section \"Worktree layout\" shows on the open page, and no toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-267"]
+  },
+  {
+    "id": "PJ-09.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file names the sparse pattern file `.cogwork/sparse`, which is on the disk. A person selects the Project on the page Projects of Settings and then on the page Worktrees. The two pages have no row for the sparse pattern file, no banner of problems, and no row for a key that the file cannot hold.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-WT-90", "SP-WT-98"]
+  },
+  {
+    "id": "PJ-09.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file does not parse. A person selects the Project on the page Projects of Settings. The button \"Open\" of the row \"Project file\" is not disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-189"]
+  },
+  {
+    "id": "PJ-09.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file has the value \"cloud\" for the default workspace mode. A person selects the Project on the page Projects of Settings. The banner shows \"1 problem\", and the section \"Actions\" has no row for the value.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-88", "SP-FR-144"]
+  },
+  {
+    "id": "PJ-05.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"cogwork\" sets the ignore of \"vendor/sdk\" to `true`. A person selects \"cogwork\" on the page Projects of Settings. The section \"Repositories\" has the row \"sdk\", and no row with the badge \"Prototype option\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-135"]
+  },
+  {
+    "id": "PJ-08.128",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds the action \"Lint\" with \"All projects\" selected on the page Projects of Settings. The app starts again. The section \"Actions\" shows \"Lint\" with its command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-256", "SP-PR-207"]
+  },
+  {
+    "id": "PJ-09.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file offers the actions \"Install\", \"test\", \"Storybook\" and \"Clean\", and the person has only the action \"Test\". A person selects the Project on the page Projects of Settings and clicks \"Import scripts\". The menu has the items \"Install\", \"Storybook\" and \"Clean\", and no item \"test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-85", "SP-PR-78"]
+  }
+]

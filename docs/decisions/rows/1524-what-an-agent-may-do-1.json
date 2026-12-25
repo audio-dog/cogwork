@@ -34,7 +34,7 @@
     "ticket": 1524,
     "kind": "decision",
     "system": "shared",
-    "words": "**Each Harness applies its own rule to a call of a Cogwork Tool.** Claude gets an allow rule for the Cogwork Tools, so a call does not ask in any mode. On Codex, the rule of Codex for an MCP tool applies. One Tool asks by itself: a push that runs local Git hooks, below Full access (AQ-07). In Full access the expected result was \"no approval request\". Codex sends one for each Tool that is not read-only, because the granular policy of ADR 0052 has `mcp_elicitations: true`. The adapter must accept it, as t3code does [S]. **A Tool with no MCP annotation counts as destructive and open-world** [S]. So each Cogwork Tool must send its annotations, or a read-only Tool asks the person below Full access.",
+    "words": "**Each Harness applies its own rule to a call of a Cogwork Tool.** On Claude Code, the adapter gives the allow rule `mcp__cogwork`, so a call does not ask in the four Permission modes. In plan mode, this rule does not stop the request: Claude Code sends an approval request for each Cogwork Tool with `readOnlyHint: false` (for example `mark`, `tell-person` and `thread-start`), and a Tool that only reads runs with no request (EN-18). On Codex, the rule of Codex for an MCP tool applies (EN-17). In Full access the expected result was \"no approval request\", but Codex also sends a request there for each Tool that is not read-only and that is destructive or open-world, because the granular policy of ADR 0052 has `mcp_elicitations: true`. The adapter must accept it with no person, as t3code does [S]. On Cursor, nobody asks about a Cogwork Tool, in each mode (EN-19). One Tool asks by itself: a push that runs local Git hooks, below Full access (AQ-07). **A Tool with no MCP annotation counts as destructive and open-world** [S]. So each Cogwork Tool must send its annotations, or a read-only Tool asks the person below Full access.",
     "reason": "Exact copy [S]. Cogwork does not emulate a mode (SP-02).",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332",
@@ -125,7 +125,7 @@
     "ticket": 1524,
     "kind": "decision",
     "system": "chat",
-    "words": "**What the person sees and changes:** the Permission mode picker, the default mode, and the Settings page for MCP servers (MS-07, MS-08, MS-02). A switch for an MCP server on one thread, and a list of the tools of a server, are Later.",
+    "words": "**What the person sees and changes:** the Permission mode picker, the default mode, the Settings page for MCP servers (MS-07), and the MCP servers for one Project (MS-02). \"Found in your agents\" (MS-08) is Later: DL-08 removes the scan that it reads. A switch for an MCP server on one thread, and a list of the tools of a server, are also Later.",
     "reason": "t3code has the page [S]. It has no view of the servers of one thread [R].",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
     "proof": "scenario"

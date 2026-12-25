@@ -1,0 +1,58 @@
+[
+  {
+    "id": "MA-1019",
+    "ticket": 1698,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Cursor adapter gives the custom tools at each `Agent.create` and at each `Agent.resume`. `@cursor/sdk` does not keep them. A resumed program with no custom tools has no Cogwork Tool, and no error comes. Ran.",
+    "reason": "EN-14 has the same rule for the MCP server entry of Claude Code and Codex. The defect is silent.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821444556",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745263590",
+      "https://github.com/audio-dog/cogwork/issues/1759#issuecomment-7824030507",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1020",
+    "ticket": 1698,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: if a new Claude Code process that resumes the session knows an earlier \"Always allow this session\" answer. On Codex the answer is gone with the process (ran). PO-01 and PO-40 say that the answer ends with the process on each Harness. Case 15 of #1735 ran it on Claude Code, but its record does not show if Claude Code asked again. The build ticket for the approvals runs the case: answer \"Always allow this session\", end the process, resume, and run the same command. If Claude Code does not ask again, the statement of PO-01 is not true for Claude Code, and the maintainer must know it.",
+    "reason": "HI-42: the Harness is the authority for this answer, and Cogwork keeps no second list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1735#issuecomment-7820986740",
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/docs/research/harness-interaction-prototype-results.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1034",
+    "ticket": 1698,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The order for the token of PO-50. (1) The module makes the token. (2) It starts the Harness process: Claude Code and Codex connect to the endpoint before the first turn, 0.1 to 0.2 seconds after the start on Claude Code. (3) The process ends. (4) The module revokes the token. An entry with a token that is not valid gives a thread with no Cogwork Tool, and Codex does not try again. A revoke while the process lives stops its Cogwork Tools, and a Codex process cannot get them back. Ran.",
+    "reason": "A wrong order gives a thread with no Tools and no clear error.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821444556",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-Q13",
+    "ticket": 1698,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Yes. PO-04 is a rule for \"a change that needs a new process\", and this change does not need one. The words of PO-04 become: \"the Permission mode on Cursor, the Harness, and `/clear`\", and on Claude Code only when the process did not start with the permission to skip.",
+    "reason": "The question for the maintainer: While background work runs, Cogwork disables the Permission mode control on Claude Code and Cursor, because the change needed a new process (PO-04, 2026-12-15). A later run showed that Claude Code changes the mode in the live process, so the background work continues (PO-22, 2026-12-17). Is the control on Claude Code usable while background work runs? What the answer changes: Yes: a person can change the mode on Claude Code during background work, and only Cursor shows the disabled control. No: the control is disabled on the two, as in t3code, and PO-22 gives nothing to the person in this case. The decision list of #1769 (2026-12-21) kept PO-04 with no edit and gave no reason, so neither row is clearly the later one.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698"],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  }
+]

@@ -1,0 +1,458 @@
+[
+  {
+    "id": "ST-03.287",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Needs you\" of the sidebar is on, and a person presses `Mod+Shift+J`, the saved key of \"Thread Filter: Needs You\". The filter goes off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-03",
+    "cites": ["WR-Q11", "AS-3203"]
+  },
+  {
+    "id": "ST-14a.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.178.0, and the version 0.180.0 is available. The page Harnesses shows the button \"Update all\", and a click on it updates the CLI of Codex.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L30"
+    ],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-13"]
+  },
+  {
+    "id": "ST-14a.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Harness CLI has an update. The page Harnesses has no button \"Update all\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-13"]
+  },
+  {
+    "id": "ST-14a.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Update all\" on the page Harnesses. The button shows \"Updating…\" while the update runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-314", "SP-HA-225"]
+  },
+  {
+    "id": "ST-14a.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The update of Codex to the version 0.180.0 ends after a click on \"Update all\". The account \"Codex\" shows \"v0.180.0\", and the button \"Update all\" goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-13", "SP-HA-225"]
+  },
+  {
+    "id": "ST-14a.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex and Claude each have an update, and a person clicks \"Update all\". The two CLIs get their update.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-13", "SP-HA-314"]
+  },
+  {
+    "id": "ST-14a.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The version 0.180.0 of Codex is available, and a person opens the popover \"Update available\" of the account \"Codex\". The popover has the button \"Install v0.180.0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-45"]
+  },
+  {
+    "id": "ST-14a.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Install v0.180.0\" in the popover of the account \"Codex\", and the update ends. The account shows \"v0.180.0\", and the icon and the popover go.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-45", "SP-HA-225"]
+  },
+  {
+    "id": "ST-14a.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The version 0.180.0 of Codex is available, and a person selects the account \"Codex\" on the page Harnesses. The row \"Status\" has the button \"Install v0.180.0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-69"]
+  },
+  {
+    "id": "ST-14a.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Install v0.180.0\" in the row \"Status\" of the account \"Codex\", and the update ends. The button goes, and the account shows \"v0.180.0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-69", "SP-HA-225"]
+  },
+  {
+    "id": "ST-14a.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The version 0.180.0 of Codex is available, and the account \"Codex\" is off. The row \"Status\" of the account has the button \"Install v0.180.0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-69"]
+  },
+  {
+    "id": "ST-14a.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The update of Codex runs. The status line of the account \"Codex\" shows \"Updating · \" and the progress of the update.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-221", "SP-HA-225"]
+  },
+  {
+    "id": "ST-14a.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The update of Codex fails after a click on \"Update all\", and no other CLI has an update. A toast with the title \"Harness update failed\" shows, with a line that has \"Codex\" and the text of the failure.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-225", "AS-3603"]
+  },
+  {
+    "id": "ST-14a.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The update of Codex fails after a click on \"Install v0.180.0\". The account \"Codex\" shows a problem line with the message of the failure, and its version stays \"v0.178.0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-225"]
+  },
+  {
+    "id": "ST-14a.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the section \"Advanced\" of the page Harnesses with no value set. The row \"Harness update checks\" has the switch \"Check Harness versions\", and the switch is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-213", "SP-HA-212", "SP-HA-294"]
+  },
+  {
+    "id": "ST-14a.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The version 0.180.0 of Codex is available, and a person turns \"Check Harness versions\" off. The page Harnesses has no button \"Update all\" and no icon \"Update available, view details\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-228", "SP-HA-213", "SP-HA-41"]
+  },
+  {
+    "id": "ST-14a.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Check Harness versions\" is off, and a newer version of Codex comes. The page Harnesses shows no update for Codex.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-228"]
+  },
+  {
+    "id": "ST-14a.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Check Harness versions\" is off, and a person turns it on while the version 0.180.0 of Codex is available. The page Harnesses shows the button \"Update all\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-228", "SP-HA-213"]
+  },
+  {
+    "id": "ST-14a.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Codex accounts use the same CLI, and a person clicks \"Install v0.180.0\" of one account. The two accounts show \"v0.180.0\", and the update command ran one time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-301", "SP-HA-226"]
+  },
+  {
+    "id": "ST-14a.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Codex accounts use the same CLI, and a person clicks \"Update all\". The update command of Codex runs one time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-301", "SP-HA-226"]
+  },
+  {
+    "id": "ST-14a.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Codex accounts have different binary paths, and each binary has an update. A person clicks \"Update all\", and each binary gets its update one time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-301", "SP-HA-226"]
+  },
+  {
+    "id": "ST-14a.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Codex accounts have different binary paths, and only the binary of the second account is old. Only the second account shows the icon \"Update available, view details\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["SP-HA-301", "SP-HA-226", "SP-HA-41"]
+  },
+  {
+    "id": "ST-14a.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The version 0.180.0 of Codex is available, and a thread is open. The footer of the sidebar shows the icon button \"Update\" at its right end.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L30"
+    ],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["AS-3401"]
+  },
+  {
+    "id": "ST-14a.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Harness CLI has an update. The footer of the sidebar has no button \"Update\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["AS-3401"]
+  },
+  {
+    "id": "ST-14a.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Codex accounts and one Claude account have an update, and the pointer is on the button \"Update\" of the sidebar. The tooltip is \"Update Codex, Claude\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["AS-3401", "SP-HA-14"]
+  },
+  {
+    "id": "ST-14a.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the button \"Update\" of the sidebar. Each CLI with an update gets it, with no dialog, and the button goes when the updates end.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["AS-3401"]
+  },
+  {
+    "id": "ST-14a.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The update of Codex fails after a click on the button \"Update\" of the sidebar, and no other CLI has an update. The button stays, and a toast with the title \"Harness update failed\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["AS-3401", "AS-3603"]
+  },
+  {
+    "id": "ST-14a.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Check Harness versions\" is off, and the version 0.180.0 of Codex is available. The footer of the sidebar has no button \"Update\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-14a",
+    "cites": ["AS-3401", "SP-HA-228"]
+  },
+  {
+    "id": "ST-24.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The menu bar has the menus \"File\", \"Edit\", \"View\" and \"Window\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L278",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L314",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L345",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L427"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["RD-1026"]
+  },
+  {
+    "id": "ST-24.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The menu bar has no item \"Check for Updates...\" and no menu \"Help\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["AS-3402"]
+  },
+  {
+    "id": "ST-24.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The menu bar has the item \"Settings...\" with the key of `Mod+,`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L284"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["AS-3215", "SP-FR-229"]
+  },
+  {
+    "id": "ST-24.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses \"Settings...\" in the menu bar while a thread is open. The window shows Settings.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/desktop/src/window/DesktopApplicationMenu.ts#L284"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-FR-229", "AS-3215"]
+  },
+  {
+    "id": "ST-24.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Keybindings of Settings is open, and a person chooses \"Settings...\" in the menu bar. The page Keybindings stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/AppSidebarLayout.tsx#L310"
+    ],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": []
+  },
+  {
+    "id": "ST-24.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"zoom in\" in the search field of the page Keybindings. The page shows \"No keybindings match your search.\", because the item \"Zoom In\" of the menu bar has a fixed key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["AS-3421", "SP-KB-224"]
+  },
+  {
+    "id": "ST-24.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changes the key of \"Settings: Open\" to `Mod+Shift+J` on the page Keybindings and clicks \"Save\". The item \"Settings...\" of the menu bar shows the key of `Mod+Shift+J`, with no restart.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-KB-230", "AS-3215", "SET-11"]
+  },
+  {
+    "id": "ST-24.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a rule to the file `keybindings.jsonc` with an editor, which gives `settings.open` the key `Mod+Shift+J` with no condition. The item \"Settings...\" of the menu bar shows the key of `Mod+Shift+J`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-KB-230", "AS-3215"]
+  },
+  {
+    "id": "ST-24.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `keybindings.jsonc` has two rules for `settings.open`: `Mod+Shift+J` with no condition, and after it `Mod+Shift+K` with `rightPanelOpen`. The item \"Settings...\" shows the key of `Mod+Shift+J`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-KB-Q5", "SP-KB-230"]
+  },
+  {
+    "id": "ST-24.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `keybindings.jsonc` removes the default of `settings.open`, and has the rules `Mod+Shift+J` with `composerFocus` and after it `Mod+Shift+K` with `rightPanelOpen`. The item \"Settings...\" shows the key of `Mod+Shift+K`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-KB-Q5", "SP-KB-230"]
+  },
+  {
+    "id": "ST-24.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `keybindings.jsonc` has two rules with no condition for `settings.open`: `Mod+Shift+J`, and after it `Mod+Shift+K`. The item \"Settings...\" shows the key of `Mod+Shift+K`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["SP-KB-Q5", "SP-KB-230"]
+  },
+  {
+    "id": "ST-24.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Unassign\" in the menu of the row \"Settings: Open\" on the page Keybindings. The item \"Settings...\" of the menu bar shows no key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-24",
+    "cites": ["AS-3421", "SP-KB-230"]
+  }
+]

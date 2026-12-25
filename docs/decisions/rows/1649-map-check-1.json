@@ -1,0 +1,31 @@
+[
+  {
+    "id": "MA-521",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The body of a Remaining-work ticket names the Work item that it came from.** The instructions of Implement and Stacked implement say this. The relation to that item is a different decision: the agent selects it, and Cogwork adds none (WI-04).",
+    "reason": "Rule 4 of ADR 0047, which the change of 2026-12-14 keeps. Some remaining work does not build on the item, so a \"blocked by\" relation is not always correct, and the text is then the only link.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792",
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7717885484",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-522",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**An agent files a Remaining-work ticket during the Run, with the label `needs-triage`.** On GitHub it uses `gh issue create`, and on Linear the Linear MCP server. The instructions of Implement and Stacked implement say this. No Engine action and no Cogwork Tool files the ticket.",
+    "reason": "The ticket goes to Triage like each other new item. ADR 0047 gave the label, TO-04 removed the filing Tool, and the example document of Implement (2026-12-15) says it for the agent.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792",
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7717885484",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/implement-github.md"
+    ],
+    "proof": "document"
+  }
+]

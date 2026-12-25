@@ -1,0 +1,235 @@
+[
+  {
+    "slug": "composer-commands-drafts",
+    "spec": "chat",
+    "about": "the composer: slash commands, Skills, chips, quotes, previews and drafts",
+    "features": [
+      "CO-10",
+      "CO-11",
+      "CO-12",
+      "CO-13",
+      "CO-14",
+      "CO-15",
+      "CO-16",
+      "CO-17",
+      "CO-18",
+      "CO-19",
+      "CO-20"
+    ],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4201,
+      "to": 4299
+    },
+    "reads": ["https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646"],
+    "notHere": [
+      {
+        "row": "AS-7018",
+        "reason": "Not CO-20: the row is about a change of a Workflow in the editor (AU-05), and it names CO-20 only as an example."
+      },
+      {
+        "row": "MA-614",
+        "reason": "Not CO-11: the row gives the colour of links and file chips, and a Skill chip is neither one. CO-12 and TL-5 have it."
+      },
+      {
+        "row": "HT-1101",
+        "reason": "Not CO-10: the row is about the message that a selected Skill sends. MS-06 has it for the `/` menu, and CO-11 for the `$` menu."
+      },
+      {
+        "row": "MA-1205",
+        "reason": "Not CO-10: the row is about the name of a Skill in the message on each Harness. MS-06 has it for the `/` menu, and CO-11 for the `$` menu."
+      },
+      {
+        "row": "SK-07",
+        "reason": "Not CO-10: the row is about how a selected Skill loads. MS-06 has it for the `/` menu, and CO-11 for the `$` menu."
+      },
+      {
+        "row": "MA-101",
+        "reason": "Not CO-10: the row lists the cases that no run settled, and HT-7-15, the only case of CO-10, is not in the list. A different feature of the area lists the row for HT-11-01."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "MA-732",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-1206",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-1206",
+        "feature": "MO-05"
+      },
+      {
+        "row": "SK-18",
+        "feature": "MO-05"
+      },
+      {
+        "row": "SK-06",
+        "feature": "MS-04"
+      },
+      {
+        "row": "MA-1127",
+        "feature": "MS-06"
+      },
+      {
+        "row": "MA-1205",
+        "feature": "MS-06"
+      },
+      {
+        "row": "CD-02",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-01",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-02",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-10",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-13",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-16",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-17",
+        "feature": "MS-06"
+      },
+      {
+        "row": "MA-109",
+        "feature": "MS-06"
+      },
+      {
+        "row": "MA-1129",
+        "feature": "MS-06"
+      },
+      {
+        "row": "HC-36",
+        "feature": "MS-06"
+      },
+      {
+        "row": "PM-36",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SP-TO-154",
+        "feature": "MS-06"
+      },
+      {
+        "row": "AS-4203",
+        "feature": "MS-06"
+      },
+      {
+        "row": "HC-20",
+        "feature": "SH-09"
+      },
+      {
+        "row": "AS-4201",
+        "feature": "TC-13"
+      },
+      {
+        "row": "AS-4202",
+        "feature": "CO-05"
+      },
+      {
+        "row": "SP-AP-181",
+        "feature": "CO-05"
+      },
+      {
+        "row": "SP-D10",
+        "feature": "CO-05"
+      },
+      {
+        "row": "AS-4202",
+        "feature": "CO-06"
+      },
+      {
+        "row": "AS-4202",
+        "feature": "CO-09"
+      },
+      {
+        "row": "MA-434",
+        "feature": "CO-09"
+      },
+      {
+        "row": "AS-4202",
+        "feature": "TE-04"
+      },
+      {
+        "row": "MA-434",
+        "feature": "TE-04"
+      },
+      {
+        "row": "AS-4202",
+        "feature": "DI-04"
+      },
+      {
+        "row": "MA-434",
+        "feature": "DI-04"
+      },
+      {
+        "row": "MA-434",
+        "feature": "CO-28"
+      },
+      {
+        "row": "MA-434",
+        "feature": "CO-23"
+      },
+      {
+        "row": "LP-233",
+        "feature": "CO-23"
+      },
+      {
+        "row": "MA-434",
+        "feature": "TC-05"
+      },
+      {
+        "row": "MA-621",
+        "feature": "CO-03"
+      },
+      {
+        "row": "MA-624",
+        "feature": "CO-03"
+      },
+      {
+        "row": "MA-444",
+        "feature": "CO-03"
+      },
+      {
+        "row": "MA-614",
+        "feature": "TL-5"
+      },
+      {
+        "row": "SP-AP-181",
+        "feature": "TL-5"
+      },
+      {
+        "row": "SP-AP-181",
+        "feature": "ST-09"
+      },
+      {
+        "row": "SP-AP-57",
+        "feature": "DI-07a"
+      },
+      {
+        "row": "AS-4205",
+        "feature": "TH-11"
+      }
+    ]
+  }
+]

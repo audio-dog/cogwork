@@ -1,0 +1,476 @@
+[
+  {
+    "slug": "threads-start",
+    "spec": "chat",
+    "about": "a new thread, a thread with no Project, the sidebar sections, the size of the sidebar",
+    "features": ["TH-01", "TH-02", "TH-03", "TH-04", "TH-07", "TH-08", "TH-09", "TH-05", "TH-06"],
+    "rows": [
+      "LP-D1",
+      "LP-D2",
+      "LP-D3",
+      "LP-D4",
+      "LP-D5",
+      "LP-D6",
+      "LP-D7",
+      "LP-D8",
+      "LP-D9",
+      "LP-D10",
+      "LP-D11",
+      "LP-Q1",
+      "LP-Q2",
+      "LP-Q3",
+      "LP-G2",
+      "LP-G3",
+      "LP-G5",
+      "LP-G1",
+      "LP-G4",
+      "LP-G6",
+      "LP-G8",
+      "LP-1",
+      "LP-2",
+      "LP-3",
+      "LP-4",
+      "LP-5",
+      "LP-6",
+      "LP-7",
+      "LP-8",
+      "LP-9",
+      "LP-10",
+      "LP-11",
+      "LP-12",
+      "LP-13",
+      "LP-14",
+      "LP-15",
+      "LP-16",
+      "LP-17",
+      "LP-18",
+      "LP-19",
+      "LP-20",
+      "LP-21",
+      "LP-22",
+      "LP-23",
+      "LP-24",
+      "LP-25",
+      "LP-26",
+      "LP-27",
+      "LP-28",
+      "LP-29",
+      "LP-30",
+      "LP-31",
+      "LP-32",
+      "LP-33",
+      "LP-34",
+      "LP-35",
+      "LP-36",
+      "LP-37",
+      "LP-38",
+      "LP-39",
+      "LP-40",
+      "LP-41",
+      "LP-42",
+      "LP-43",
+      "LP-44",
+      "LP-45",
+      "LP-46",
+      "LP-47",
+      "LP-48",
+      "LP-49",
+      "LP-50",
+      "LP-51",
+      "LP-52",
+      "LP-53",
+      "LP-54",
+      "LP-55",
+      "LP-56",
+      "LP-57",
+      "LP-58",
+      "LP-59",
+      "LP-60",
+      "LP-61",
+      "LP-62",
+      "LP-63",
+      "LP-64",
+      "LP-65",
+      "LP-66",
+      "LP-G9"
+    ],
+    "assumptionIds": { "prefix": "AS", "from": 101, "to": 199 },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7607537309",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7745517718",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7747674889",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7784808408",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102"
+    ],
+    "notHere": [
+      { "row": "CM-A3", "reason": "WR-D8 replaces it, and TH-08 lists WR-D8." },
+      {
+        "row": "LP-D1",
+        "reason": "WE-D5 and WE-D8 replace it, and its subject is the place of the Runs, which AU-06 builds."
+      },
+      {
+        "row": "LP-G2",
+        "reason": "It is the input of the search field of the thread list, which TH-38 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-Q3",
+        "reason": "It is about the Activity tab of the old right panel, and no feature of the area has a right panel."
+      },
+      {
+        "row": "LP-G4",
+        "reason": "It is the card that shows on hover of a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-G5",
+        "reason": "It is the trigger of the Projects menu, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-G9",
+        "reason": "It is the surface of the composer card, which the features of the composer build (CO-01, CO-21)."
+      },
+      {
+        "row": "LP-11",
+        "reason": "WR-A8 replaces it, and its subject is a mark on the Workflows button, which AU-06 builds."
+      },
+      {
+        "row": "LP-14",
+        "reason": "It is about the search field of the thread list, which TH-38 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-17",
+        "reason": "It is about the View menu and the choice of a view, which TH-14 and TH-47 build."
+      },
+      {
+        "row": "LP-18",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-19",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-20",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-21",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-22",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-23",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-24",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-27",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-28",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-29",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-38",
+        "reason": "It is about a view of the thread list that is not the Status view, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-39",
+        "reason": "It is about the Worktree view, which TH-47 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-40",
+        "reason": "It is about a view of the thread list that is not the Status view, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-41",
+        "reason": "It is about the count and the dot of a closed folder in the Project view and the Worktree view, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-42",
+        "reason": "It is about the button in a folder header of the Project view and the Worktree view, and TH-14 has the act of the person (threads-lifecycle)."
+      },
+      {
+        "row": "LP-43",
+        "reason": "It is about a view of the thread list that is not the Status view, which TH-14 builds (threads-lifecycle)."
+      },
+      { "row": "LP-45", "reason": "WR-D8 replaces it, and TH-08 lists WR-D8." },
+      {
+        "row": "LP-50",
+        "reason": "It is the one-line row of a folder, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-51",
+        "reason": "It is the two-line row of a folder, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-54",
+        "reason": "It is about the strength of a card that works, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-57",
+        "reason": "It is about the text of a title that a model writes, which TH-12 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-59",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-60",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-61",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-62",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-63",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-64",
+        "reason": "It is about the status of a result that the person did not read, which TH-21 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-66",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-67",
+        "reason": "It is about the mark of a result that the person did not read, which TH-21 and TH-23 build."
+      },
+      {
+        "row": "LP-157",
+        "reason": "WR-D2 replaces it, and its subject is an inbox of the Runs, which AU-06 builds."
+      },
+      {
+        "row": "LP-158",
+        "reason": "WR-D2 replaces it, and its subject is a list of the Runs, which AU-06 builds."
+      },
+      {
+        "row": "LP-159",
+        "reason": "WR-D7 replaces it, and its subject is the view of a Run, which AU-06 builds."
+      },
+      { "row": "LP-165", "reason": "It is about the View button, which TH-14 builds (threads-lifecycle)." },
+      {
+        "row": "LP-166",
+        "reason": "It is about the Worktree view, which TH-47 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-167",
+        "reason": "It is about the colour of a status, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-168",
+        "reason": "It is about the buttons to wake and to un-settle a thread, which TH-15 and TH-16 build (threads-lifecycle)."
+      },
+      {
+        "row": "LP-169",
+        "reason": "It is about controls that the composer, the hover card and the thread menu do not have, and no feature of the area builds one of them."
+      },
+      {
+        "row": "LP-170",
+        "reason": "It is about the card that shows on hover of a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "PM-24",
+        "reason": "It is about the source of the pull requests of a Project, and no feature of the area reads a pull request."
+      },
+      {
+        "row": "SET-02",
+        "reason": "It is about the form and the place of the Settings files, which ST-32 builds."
+      },
+      {
+        "row": "WE-1",
+        "reason": "WR-D6 replaces it, and its subject is the layout of the Workflows, which AU-06 builds."
+      },
+      {
+        "row": "WE-2",
+        "reason": "WR-D6 replaces it, and its subject is the layout of the Workflows, which AU-06 builds."
+      },
+      {
+        "row": "LP-25",
+        "reason": "It is about the two icon buttons of a Project row in the Projects menu, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-26",
+        "reason": "It is about the pin of a Project in the Projects menu, which TH-39 builds (threads-sidebar-tools)."
+      },
+      { "row": "MA-604", "reason": "It is about the colour tokens of the app, which ST-06 builds." },
+      { "row": "MA-605", "reason": "It is about the colour tokens of the app, which ST-06 builds." },
+      { "row": "MA-606", "reason": "It is about the colour tokens of the app, which ST-06 builds." },
+      { "row": "MA-607", "reason": "It is about the colour tokens of the app, which ST-06 builds." },
+      { "row": "MA-608", "reason": "It is about the colour tokens of the app, which ST-06 builds." },
+      { "row": "MA-610", "reason": "It is about the colour tokens of the app, which ST-06 builds." },
+      { "row": "MA-612", "reason": "It is about the colour tokens of the app, which ST-06 builds." },
+      { "row": "MA-615", "reason": "It is about the colour tokens of the app, which ST-06 builds." },
+      { "row": "MA-609", "reason": "It is about the syntax colours of code, which ST-06 and TL-4 build." },
+      {
+        "row": "MA-611",
+        "reason": "It is about the colours of an alert and of the scheduler parts, which ST-06 builds."
+      },
+      { "row": "MA-613", "reason": "It is about the colour of the banner \"Paused\", which ST-06 builds." },
+      {
+        "row": "MA-614",
+        "reason": "It is about the links and the file chips in messages, which TL-5 and TL-9 build."
+      },
+      {
+        "row": "MA-621",
+        "reason": "It is about file names and times in the timeline, which TL-9 and SH-04 build."
+      },
+      { "row": "MA-630", "reason": "It is about the scroll of the timeline, which TL-1 to TL-3 build." },
+      {
+        "row": "AS-7115",
+        "reason": "Not TH-08: it gives the view at the start of the app. TH-01 lists it for the home screen, and AU-06 for the Workflows."
+      },
+      {
+        "row": "AS-5705",
+        "reason": "Not TH-06: it is about a line of the timeline, which TL-7 builds, and TH-06 is Later."
+      },
+      {
+        "row": "AS-4205",
+        "reason": "Not TH-08: it is about the draft of a thread that exists. CO-20 builds the icon and the button on the card."
+      },
+      {
+        "row": "WR-71",
+        "reason": "Not TH-08: it gives the icon and the on state of the Workflows button, which AU-06 builds. TH-08 has its place and its tooltip (WR-70)."
+      },
+      {
+        "row": "WR-A8",
+        "reason": "Not TH-08: it is about a mark on the Workflows button, which AU-06 builds."
+      }
+    ],
+    "toOthers": [
+      { "row": "LP-D11", "feature": "CO-01" },
+      { "row": "LP-G9", "feature": "CO-21" },
+      { "row": "LP-G2", "feature": "TH-38" },
+      { "row": "LP-G4", "feature": "TH-23" },
+      { "row": "LP-65", "feature": "TH-23" },
+      { "row": "LP-101", "feature": "TH-23" },
+      { "row": "LP-G5", "feature": "TH-39" },
+      { "row": "LP-25", "feature": "TH-39" },
+      { "row": "LP-25", "feature": "PJ-06" },
+      { "row": "LP-26", "feature": "TH-39" },
+      { "row": "LP-26", "feature": "PJ-06" },
+      { "row": "LP-30", "feature": "PJ-07" },
+      { "row": "LP-G6", "feature": "PJ-07" },
+      { "row": "LP-279", "feature": "CO-21" },
+      { "row": "SP-PR-200", "feature": "PJ-06" },
+      { "row": "SP-PR-199", "feature": "PJ-06" },
+      { "row": "SP-PR-199", "feature": "PJ-07" },
+      { "row": "SP-PR-199", "feature": "PJ-14" },
+      { "row": "SP-PR-271", "feature": "PJ-05" },
+      { "row": "SP-TH-81", "feature": "MO-07" },
+      { "row": "SP-TH-81", "feature": "MO-06" },
+      { "row": "SP-TH-81", "feature": "GI-01" },
+      { "row": "SP-TH-83", "feature": "MO-06" },
+      { "row": "SP-TH-83", "feature": "MO-14" },
+      { "row": "SP-TH-84", "feature": "PJ-17" },
+      { "row": "SP-KB-224", "feature": "ST-03" },
+      { "row": "SP-KB-227", "feature": "ST-03" },
+      { "row": "SP-KB-229", "feature": "ST-03" },
+      { "row": "SP-KB-217", "feature": "TC-04" },
+      { "row": "SP-KB-217", "feature": "TH-36" },
+      { "row": "SP-KB-217", "feature": "CO-22" },
+      { "row": "SP-FR-7", "feature": "ST-01" },
+      { "row": "SP-FR-9", "feature": "ST-01" },
+      { "row": "SP-FR-10", "feature": "ST-01" },
+      { "row": "SP-FR-230", "feature": "ST-01" },
+      { "row": "SP-FR-259", "feature": "ST-01" },
+      { "row": "SP-FR-272", "feature": "ST-01" },
+      { "row": "WR-5", "feature": "AU-06" },
+      { "row": "WR-16", "feature": "AU-06" },
+      { "row": "WR-41", "feature": "AU-06" },
+      { "row": "WR-72", "feature": "AU-06" },
+      { "row": "WR-73", "feature": "AU-06" },
+      { "row": "WR-80", "feature": "AU-06" },
+      { "row": "WR-A7", "feature": "AU-06" },
+      { "row": "WR-D4", "feature": "AU-06" },
+      { "row": "WR-D6", "feature": "AU-06" },
+      { "row": "WR-D7", "feature": "AU-06" },
+      { "row": "WR-Q12", "feature": "TH-19" },
+      { "row": "WR-Q12", "feature": "TH-21" },
+      { "row": "PM-10", "feature": "GI-01" },
+      { "row": "PM-21", "feature": "GI-01" },
+      { "row": "PM-15", "feature": "AU-05" },
+      { "row": "RD-1228", "feature": "AU-05" },
+      { "row": "SP-WT-89", "feature": "GI-09" },
+      { "row": "SP-WT-97", "feature": "GI-09" },
+      { "row": "SP-WT-92", "feature": "GI-23" },
+      { "row": "SP-TO-112", "feature": "MS-02" },
+      { "row": "RD-928", "feature": "TH-39" },
+      { "row": "RD-639", "feature": "TH-29" },
+      { "row": "WR-3", "feature": "AU-06" },
+      { "row": "AS-104", "feature": "TH-23" },
+      { "row": "SP-KB-224", "feature": "CO-27" },
+      { "row": "SP-FR-11", "feature": "ST-01" },
+      { "row": "AS-106", "feature": "ST-01" },
+      { "row": "SP-PR-226", "feature": "GI-01" },
+      { "row": "SP-PR-226", "feature": "PJ-09" },
+      { "row": "MA-604", "feature": "ST-06" },
+      { "row": "MA-605", "feature": "ST-06" },
+      { "row": "MA-606", "feature": "ST-06" },
+      { "row": "MA-607", "feature": "ST-06" },
+      { "row": "MA-608", "feature": "ST-06" },
+      { "row": "MA-609", "feature": "ST-06" },
+      { "row": "MA-610", "feature": "ST-06" },
+      { "row": "MA-611", "feature": "ST-06" },
+      { "row": "MA-612", "feature": "ST-06" },
+      { "row": "MA-613", "feature": "ST-06" },
+      { "row": "MA-615", "feature": "ST-06" },
+      { "row": "MA-1101", "feature": "ST-06" },
+      { "row": "MA-609", "feature": "TL-4" },
+      { "row": "MA-614", "feature": "TL-5" },
+      { "row": "MA-614", "feature": "TL-9" },
+      { "row": "MA-621", "feature": "TL-9" },
+      { "row": "MA-621", "feature": "CO-18" },
+      { "row": "MA-621", "feature": "SH-04" },
+      { "row": "MA-621", "feature": "SA-06" },
+      { "row": "MA-630", "feature": "TL-1" },
+      { "row": "MA-630", "feature": "TL-2" },
+      { "row": "MA-630", "feature": "TL-3" },
+      { "row": "MA-629", "feature": "TH-16" },
+      { "row": "MA-629", "feature": "TH-21" },
+      { "row": "MA-619", "feature": "TH-23" },
+      { "row": "MA-622", "feature": "CO-01" },
+      { "row": "MA-622", "feature": "TL-1" },
+      { "row": "MA-1004", "feature": "TH-13" },
+      { "row": "MA-1004", "feature": "TH-23" },
+      { "row": "MA-1004", "feature": "SA-06" },
+      { "row": "MA-532", "feature": "TH-13" },
+      { "row": "MA-532", "feature": "TH-23" },
+      { "row": "MA-532", "feature": "AU-06" },
+      { "row": "MA-323", "feature": "TH-23" },
+      { "row": "MA-323", "feature": "AU-06" },
+      { "row": "MA-324", "feature": "TH-23" },
+      { "row": "MA-324", "feature": "AU-06" },
+      { "row": "MA-325", "feature": "TH-23" },
+      { "row": "MA-325", "feature": "AU-06" },
+      { "row": "MA-Q6", "feature": "PJ-02" },
+      { "row": "CM-06", "feature": "AU-06" },
+      { "row": "MA-1101", "feature": "TH-25" },
+      { "row": "WR-70", "feature": "US-01" },
+      { "row": "WR-70", "feature": "AU-06" }
+    ]
+  }
+]

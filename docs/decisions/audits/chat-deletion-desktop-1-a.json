@@ -1,0 +1,101 @@
+[
+  {
+    "area": "deletion-desktop",
+    "round": 1,
+    "read": "05d8c5d5",
+    "listed": 46,
+    "covered": 37,
+    "items": [
+      {
+        "words": "AS-7401 contradicts AS-6901 (feature RM-10a, lines RM-10a.9). AS-6901 says that `closeToHide` has the key `background.closeToHide`, the mark \"file only\" and no row on a Settings page. AS-7401 adds the row \"Close to hide\" to the section \"Background activity\" of General and does not name AS-6901. A builder of ST-01, ST-33 or RM-10a gets two opposite statements. Keep one of the two, and use the key `background.closeToHide` in it.",
+        "source": "AS-6901",
+        "verdict": "wrong",
+        "rows": ["AS-7401", "AS-6901", "RM-10a.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7401"]
+        }
+      },
+      {
+        "words": "MA-305 goes only to AU-06 (Workflows spec). The builders that rework the 12 files that import the Activity session need it too: XX-3 and TH-01 (`engine-gate.tsx`, `features/engine-gate.ts`), MS-07 (`connections-provider.tsx`, `configuration-provider.tsx`), PS-01 (`providers-settings-provider.tsx`), PJ-01 and PJ-10 (`workspaces-provider.tsx`, `register-workspace-dialog.tsx`, `workspace-settings.tsx`), TH-08 (`routes/__root.tsx`), AU-05 (`routes/settings/scheduling.tsx`, `features/workflow-session.tsx`). They must read the Board atom, and the first of them to be built needs it to exist. It is a rule for each ticket that replaces one of the 12 files. The prose \"The feature that removes the last user also has these rows\" is not true in the record.",
+        "source": "MA-305",
+        "verdict": "not-covered",
+        "rows": ["MA-305", "RD-801", "RD-802"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-305"]
+        }
+      },
+      {
+        "words": "RD-925: `daemon/process-health.ts` stays, but its function `recordDaemonEventsApplied` has one caller, `features/activity-session.tsx` (line 466), which RD-802 deletes. The builder of the Board atom (AU-06, RD-802 and MA-305) does not get RD-925 and can drop the call, so the performance sensor (DL-15) loses the count of applied daemon events. Hand RD-925 to AU-06, or name the call in MA-305 or in an assumption.",
+        "source": "RD-925",
+        "verdict": "not-covered",
+        "rows": ["RD-925", "RD-802", "MA-305"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["RD-925"]
+        }
+      },
+      {
+        "words": "AS-7401 leaves open what the change of \"Profiling\" does, and no row or second assumption has it. On `main` (`main/ipc.ts`, `main/index.ts`) a change restarts the engine that the app started; turning it on with a standalone daemon fails with \"Stop the standalone daemon before enabling profiling\"; and at the start with an adopted daemon the app sets it to off. t3code has no such setting, so CD-07 does not decide it.",
+        "source": "RD-917",
+        "verdict": "not-covered",
+        "rows": ["AS-7401", "RD-917", "RD-1012"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7401"]
+        }
+      },
+      {
+        "words": "AS-7401 gives no setting key for \"Profiling\" (or for \"Close to hide\", which AS-6901 names `background.closeToHide`), although it makes the two values Setting definitions (SET-01 needs a key).",
+        "source": "SET-01",
+        "verdict": "wrong",
+        "rows": ["AS-7401"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7401"]
+        }
+      },
+      {
+        "words": "AS-7402 tells the builder to use the words of the page Connections of `main`. Those words are not correct for the new page: the description is \"Accounts Cogwork can use for issue trackers and Plugins.\" (GitHub and Linear are not on the page), and the alert is \"Workspaces need a Connection\" (Project replaces Workspace, PM-39). The assumption must give the description, and say if the alert stays and with which words.",
+        "source": "PM-39",
+        "verdict": "wrong",
+        "rows": ["AS-7402", "RD-622"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7402"]
+        }
+      },
+      {
+        "words": "AS-7402 and AS-7403 add the pages \"Connections\" and \"Plugins\" and give no page id (SP-FR-2: a value of `page` that is not in the sidebar opens General) and no icon (SP-FR-21 to SP-FR-33 give each page an icon). No row and no file of t3code gives them.",
+        "source": "SP-FR-2",
+        "verdict": "not-covered",
+        "rows": ["AS-7402", "AS-7403"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7402", "AS-7403"]
+        }
+      },
+      {
+        "words": "AS-7405 assumes a thing that the row FS-A8 already decides: the tabs \"Needs you\", \"All runs\" and \"Definitions\" go, the page has only the Workflows, and the Runs are in the main view with filters. Cite FS-A8 and remove the assumption, or give FS-A8 to AU-06 with AS-7405 reduced to what FS-A8 leaves open.",
+        "source": "FS-A8",
+        "verdict": "wrong",
+        "rows": ["AS-7405", "RD-912", "RD-902"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["FS-A8"]
+        }
+      },
+      {
+        "words": "The prose of `deletion-desktop-2.md` says \"No feature takes the job of a file in this part, and no feature removes its last user.\" No row holds this, and it is not true on `main`: the last users of `store/local-storage-runtime.ts` (RD-930) that stay are in `store/right-panel.ts` (TH-25), and the one importer of `features/use-now.ts` (RD-836) that stays is `routes/settings/providers.tsx` (PS-01), which with `pull-request.tsx` is also the last user of `features/format.ts` (RD-818). The three files of RD-813, RD-818 and RD-836 also move, so they do not \"stay\" in place. Remove the sentence or hand the rows to these features.",
+        "source": "RD-930",
+        "verdict": "wrong",
+        "rows": ["RD-930", "RD-836", "RD-818"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["RD-813", "RD-818", "RD-836", "RD-930"]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "ticket": 1714,
+    "read": "e6547941",
+    "statements": 27,
+    "items": [
+      {
+        "words": "Acceptance line: one sentence pair under a feature: 'A person does X. The window shows Y.'",
+        "rows": [],
+        "none": "process: packages/decisions/write-a-spec.md on `main`, line 79: \"A person does X. The window shows Y.\""
+      },
+      {
+        "words": "Printed view: text that the script writes from the rows. No person and no agent edits it.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"The words\": \"No person and no agent edits it.\""
+      },
+      {
+        "words": "Item 4 stays: an In row of the automation area (AU) belongs to the Workflows spec, each other In row",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"A spec file\"."
+      },
+      {
+        "words": "A build ticket names its features in one line: `Serves: TH-27, TH-37`. The script reads that line fr",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"A build ticket\", and the root AGENTS.md, \"Decisions\"."
+      },
+      {
+        "words": "The script exits with an error when it finds a gap, so that a spec ticket can use it as its completi",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, the table of the exit codes and the line `pnpm decisions report --spec chat`."
+      },
+      {
+        "words": "Each Later and Never ID is in the spec in its Out of scope section.",
+        "rows": [],
+        "none": "process: packages/decisions/AGENTS.md, \"A spec file\", the part `out-of-scope`, and the report, link 1."
+      },
+      {
+        "words": "DC-16 lets a build ticket write a component again when the component does not meet the coding standa",
+        "rows": ["MA-821"]
+      },
+      {
+        "words": "No Run started a Scenario inside its sandbox in this session.",
+        "rows": ["MA-822"]
+      }
+    ]
+  }
+]

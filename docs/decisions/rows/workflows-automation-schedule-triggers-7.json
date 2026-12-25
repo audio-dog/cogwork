@@ -1,0 +1,354 @@
+[
+  {
+    "id": "AU-04.39",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "One Diagnostic stops the Workflow \"Fix the findings\". The agent calls the Tool `workflows` to read it. The timeline shows the quiet line \"Read Fix the findings · 1 Diagnostic stops it\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-quiet.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-104", "WM-22"]
+  },
+  {
+    "id": "AU-04.40",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "Two Diagnostics stop the Workflow \"Fix the findings\". The agent calls the Tool `workflows` to read it. The timeline shows the quiet line \"Read Fix the findings · 2 Diagnostics stop it\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-quiet.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-104", "WM-22"]
+  },
+  {
+    "id": "AU-07a.83",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" shows a Workflow that starts a Run. A person types \"account: \" in the front matter. The menu at the caret has each Harness account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518"]
+  },
+  {
+    "id": "AU-07a.84",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The front matter in the view \"Text\" has \"account: codex\". A person types \"model: \" on the next line. The menu at the caret has the models of that account, and no model of a different account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518"]
+  },
+  {
+    "id": "AU-07a.85",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" shows a Workflow that starts a Run. A person types \"permission-mode: \" in the front matter. The menu at the caret has the four modes \"Supervised\", \"Auto-accept edits\", \"Auto\" and \"Full access\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-completion.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518"]
+  },
+  {
+    "id": "AU-07a.86",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" shows a Workflow that starts a Run. A person types \"works-in: \" in the front matter. The menu at the caret has \"worktree\" and \"project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518"]
+  },
+  {
+    "id": "AU-07a.87",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" shows a Workflow that sends a message. A person types \"sends-to: \", and the menu at the caret shows the titles of the chat threads. The person chooses \"Fix the parser\". The text has the id of that thread after \"sends-to: \".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518"]
+  },
+  {
+    "id": "AU-07a.88",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the name \"Review: PR\" starts a Run. In the view \"Text\", a person types \"workflow: \" below the `when` of a chain Trigger and chooses \"Review: PR\". The text has `workflow: \"Review: PR\"`, with the quotes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518"]
+  },
+  {
+    "id": "AU-07a.89",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"+ Trigger\" and then \"One time\". The section \"When\" has one more row, \"One time, at a date and a time\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-G8"]
+  },
+  {
+    "id": "AU-07a.90",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Time format\" is \"24-hour\". The section \"When\" shows \"One time, at a date and a time\". A person clicks \"a date and a time\" and sets 19 December 2026, 12:00 in the field \"Date and time\". The row shows \"One time, at 2026-12-19 12:00\", and \"Save\" saves the Workflow.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-G8", "WM-32", "SP-GE-35"]
+  },
+  {
+    "id": "AU-07a.91",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person adds the Trigger \"One time\" and sets no date. Before a save, one quiet line below the save control shows \"A save refuses this text. Line\", then the number of the line and the reason.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-14", "WE-G8"]
+  },
+  {
+    "id": "AU-07a.92",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" declares no result, and \"Review\" starts when a Run of \"Implement\" ended. A person opens \"Implement\". The chip \"More\" has a small mark, and the editor has no red banner.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-27", "WE-26", "WE-25"]
+  },
+  {
+    "id": "AU-07a.93",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The chip \"More\" of the Workflow \"Implement\" has the mark of an advice, because \"Review\" chains on it. A person puts the pointer on the mark. A hover card shows `\"Review\" starts after this Workflow, and this Workflow declares no result`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-27", "WE-26"]
+  },
+  {
+    "id": "AU-07a.94",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"A person wrote a comment on an issue with any label\". A person clicks the quiet part \"with any label\" and types \"needs-info\" in the field \"Only with the label\". The row shows \"A person wrote a comment on an issue with the label needs-info\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-31", "MA-537"]
+  },
+  {
+    "id": "AU-07a.95",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"A person wrote a comment on an issue with the label needs-info\". A person clicks the label and empties the field \"Only with the label\". The row shows \"A person wrote a comment on an issue with any label\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-31", "MA-537"]
+  },
+  {
+    "id": "AU-07a.96",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The menu \"+ Trigger\" is open. A person looks at the groups \"Granola\" and \"Cogwork\". \"Granola\" has \"A note is generated\" and \"A note is edited\", \"Cogwork\" has \"A Run of a Workflow ended\", and each one has the quiet word \"Occurrence\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-35", "WM-32"]
+  },
+  {
+    "id": "AU-07a.97",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts a Run, and the open Workflow is the only other one. A person clicks \"+ Trigger\" and then \"A Run of a Workflow ended\". The section \"When\" has one more row, \"A Run of Implement ended\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-35", "WE-37"]
+  },
+  {
+    "id": "AU-07a.98",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"A Run of Implement failed\". A person clicks \"failed\" and chooses \"Ended with a value\". The row shows \"A Run of Implement ended\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-37", "WM-33"]
+  },
+  {
+    "id": "AU-07a.99",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Assignee allowlist of the Project has only \"octocat\", and a Workflow starts when the checks of a pull request failed. The checks fail on a pull request that closes an issue of the assignee \"hubot\", and on one that closes an issue of the assignee \"octocat\". A Run starts only for the second.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2913", "NW-23"]
+  },
+  {
+    "id": "AU-07a.100",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Assignee allowlist of the Project has only \"octocat\", and a Workflow starts when the checks of a pull request failed. \"hubot\" and \"octocat\" have write access, and each one has a pull request that closes no issue. The checks of the two fail. A Run starts only for the pull request of \"octocat\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2913"]
+  },
+  {
+    "id": "AU-07a.101",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"The checks of a pull request failed\" is on. A check fails on the open pull request of a person with no write access. No Run starts for the pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2918", "SP-08"]
+  },
+  {
+    "id": "AU-07a.102",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"A new commit on a pull request\" is on. A person with write access pushes a commit to the open pull request of a person with no write access. No Run starts for the pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2918", "SP-08"]
+  },
+  {
+    "id": "AU-07a.103",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Trigger \"The checks of a pull request failed\" has \"Each person\" for who can start a Run. A check fails on the open pull request of a person with no write access. The thread list shows the thread of a Run for the pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2918", "SP-08", "WE-33"]
+  },
+  {
+    "id": "AU-07a.104",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"+ Trigger\" and then \"I am mentioned\". The section \"When\" has one more row, with the Slack icon and \"I am mentioned in Slack, in any channel\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2917", "AS-2912"]
+  },
+  {
+    "id": "AU-07a.105",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"+ Trigger\" and then \"Message in a channel\". The section \"When\" has one more row, with the Slack icon and \"A message in a channel\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2917", "AS-2912"]
+  },
+  {
+    "id": "AU-07a.106",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person adds the Trigger \"Message in a channel\", sets no channel, and clicks \"Save\". The red line \"The save refused this text.\" shows below the save control, with the line and the reason.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2917", "WE-14"]
+  },
+  {
+    "id": "AU-07a.107",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"+ Trigger\" and then \"Reaction added\". The section \"When\" has one more row, with the Slack icon and \"I reacted with an emoji to a message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2917", "AS-2912"]
+  },
+  {
+    "id": "AU-07a.108",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"I reacted with an emoji to a message\". A person clicks \"an emoji\" and types \"eyes\" in the field \"Emoji\". The row shows \"I reacted with :eyes: to a message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2917"]
+  },
+  {
+    "id": "AU-07a.109",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The text of a Workflow has the Trigger `slack.reaction-added` with `emoji` and `catch-up-at-most`. A person opens the Workflow. The row shows \"I reacted with :eyes: to a message\" and no words for `catch-up-at-most`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2917"]
+  },
+  {
+    "id": "AU-07a.110",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person with no write access opened an issue, and no Run started. The agent of a chat thread asks for the cause with the Tool `work-items`. The issue on GitHub has no new comment and no new label.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["NW-08", "NW-50"]
+  }
+]

@@ -1,0 +1,231 @@
+[
+  {
+    "area": "threads-panel",
+    "round": 2,
+    "feature": "TH-23",
+    "read": "e1de3ac3",
+    "listed": 73,
+    "covered": 65,
+    "items": [
+      {
+        "words": "WR-65 (also WR-A3, and WR-54 with its table row \"Queued, with the reason of the wait\"): when the Work item of a Run waits for a retry time (WM-43), the thread of the earlier Run exists, and its row shows \"Queued\" with the reason, for example \"Retry at 14:05\". WR-65, WR-A3 and WR-54 are not in the bears of TH-23, and no line has the word \"Queued\". Link WR-65 and WR-54, and write: a Run ended as not done with a retry time of 14:05, and the row of its thread shows \"Queued\" and \"Retry at 14:05\" with a clock icon in the muted colour. WR-65 is in no feature and in no toOthers: AU-06 needs it also, for the queued entry with no thread.",
+        "source": "WR-65",
+        "verdict": "not-covered",
+        "rows": ["TH-23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.58"]
+        }
+      },
+      {
+        "words": "AS-301 and TH-23.7 put \"Needs approval\" into the title of the window. No row decides that. WR-Q2 gives the long word to the Run banner, and only its reason names the window title, as a fact of t3code. In t3code the status is in the window title only when the setting \"Screen reader window title\" is on; its default is off (packages/contracts/src/settings.ts line 580, apps/web/src/appInit.tsx line 186). That setting is ST-20, whose does is \"put the thread status in the window title\", and its answer is Later. So the line builds a feature that is not In. Correct AS-301: the row shows \"Approval\", the long word \"Needs approval\" shows only in the banner of a Run thread (WR-62), and the title of the window has no status. Remove TH-23.7 or replace it.",
+        "source": "ST-20",
+        "verdict": "wrong",
+        "rows": ["AS-301", "TH-23.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-301", "TH-23.6"]
+        }
+      },
+      {
+        "words": "The does of TH-23 has \"plan ready\" for each thread, and HI-52 gives its condition: plan mode, no turn runs, a plan that the person did not act on, and no request waits. TH-23.21 has \"Plan\" only for the thread of a Run. No line and no assumption says what the row of a chat thread shows, and the rows give two texts: PL-03 and HI-52 say \"Plan Ready\", and WR-46 and WR-Q2 say that each list row uses the short word \"Plan\". An agent can start a chat thread in plan mode (PL-05). Add an assumption for the word, give WR-46 and WR-Q2 to PL-03 in toOthers, and write the line for a chat thread, or name PL-03 as its owner.",
+        "source": "HI-52",
+        "verdict": "in-part",
+        "rows": ["TH-23.21", "TH-23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.59", "AS-308"]
+        }
+      },
+      {
+        "words": "WR-G1: the status of a row comes from the latest Run that points at the thread, in the order of the status table, and WR-46 says that \"Stopped\" comes first, from the state of the Run. TH-23.16 cites WR-G1 and has one Run only. No line shows a thread with two Runs. Write: a person stopped the Run of a thread and then used \"Try again\"; the new Run works in the same thread, and the row shows \"Working\" and not \"Stopped\".",
+        "source": "WR-G1",
+        "verdict": "in-part",
+        "rows": ["TH-23.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.60"]
+        }
+      },
+      {
+        "words": "WR-46 gives the row of a Run thread the status \"Waiting {time}\". The table that WR-Q2 links says when: the turn of the Run ended while background work continues. TH-23.2 and TH-23.3 are chat threads, and TH-23.23 has only \"Working 5m\". WR-56 says that each other case of an active Run is \"Working\", so a builder can lose \"Waiting\". Write a line: the turn of a Run ended while a Subagent works, and the row of its thread shows \"Waiting\" and the time in the muted colour.",
+        "source": "WR-46",
+        "verdict": "in-part",
+        "rows": ["TH-23.23", "TH-23.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.61"]
+        }
+      },
+      {
+        "words": "The status table that WR-Q2 links gives \"Not done\" the icon RiCloseCircleLine in the warning colour, and \"Plan\" the icon RiFileListLine in the warning colour. TH-23.18 and TH-23.21 give the word only. Each other line for a Run (TH-23.16, TH-23.17, TH-23.19, TH-23.20, TH-23.22) has its icon and its colour.",
+        "source": "WR-Q2",
+        "verdict": "in-part",
+        "rows": ["TH-23.18", "TH-23.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.18", "TH-23.21"]
+        }
+      },
+      {
+        "words": "SL-21 (and AM-10): during a Run, the agent needs a person for an agent question, a secret request, a Git hooks request, or the mark \"needs the person\", and the Run shows that it needs the person. The lines for a Run thread have only an approval (TH-23.19) and a question (TH-23.20). TH-23.5 has the mark in a chat thread only. No line says what the row of a Run thread shows for a secret request, for a request of push hooks, and for the mark, and no row gives the word (\"Input\" or \"Approval\"). Write the three cases, with an assumption for the words if t3code does not decide them.",
+        "source": "SL-21",
+        "verdict": "in-part",
+        "rows": ["TH-23.5", "TH-23.19", "TH-23.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.62", "TH-23.63", "TH-23.64"]
+        }
+      },
+      {
+        "words": "LP-99 lists five facts that are not on the hover card, and says that the build decides four of them: the worktree path, the pull requests, the host pressure, and \"Usage limit reached\". No line and no assumption has them. The t3code card shows all four (SidebarThreadRow.tsx, from line 347: the worktree path, SidebarThreadHostPressureLine, ThreadPullRequestsMiniList, and \"Usage limit reached\" in place of \"Error occurred\"). So CD-07 says \"show them\", and the first words of the row say \"Not on the card\": the builder cannot know which. Host pressure is TH-31, whose answer is Later, so that line does not show. Write the choice for each of the four. Also, no line says that the hover card shows no machine (LP-99, LP-163): TH-23.26 says it only for the third line of the row.",
+        "source": "LP-99",
+        "verdict": "in-part",
+        "rows": ["TH-23.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.65", "TH-23.66", "TH-23.67", "TH-23.68", "AS-309"]
+        }
+      },
+      {
+        "words": "TH-23.16 adds the condition \"and the person did not read its last reply\". No cited row has it: LP-65, WR-46 and WR-50 say only that a person stopped the Run, and \"Stopped\" is the first status that applies. TH-08.40 states the same behaviour with no such condition. Only \"Done\" depends on what the person read (WR-Q12). Remove the condition.",
+        "source": "LP-65",
+        "verdict": "wrong",
+        "rows": ["TH-23.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.16"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 2,
+    "feature": "TH-24",
+    "read": "ee87cf3f",
+    "listed": 47,
+    "covered": 45,
+    "items": [
+      {
+        "words": "SP-Q106: the thread details items are a key of settings.jsonc, a Setting definition for the machine, and a Project cannot override it. TH-24.11 and TH-24.12 show a second thread and a restart, and they pass also with a store in the browser. No line says that the file settings.jsonc of the Data folder has the items after a change, and no line says that a value in the Settings file of a Project or in the Project file has no effect. TH-40.86, TH-40.98 and TH-40.99 state the three facts for the layout of the rows, for the same row.",
+        "source": "SP-Q106",
+        "verdict": "in-part",
+        "rows": ["TH-24.11", "TH-24.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-24.24", "TH-24.25", "TH-24.26"]
+        }
+      },
+      {
+        "words": "TH-24.21 describes a text and does not quote it: \"the sentence of its schedule\". WE-107 gives the words for the same Workflow: \"Morning summary · Each weekday at 09:00\". The line needs \"Each weekday at 09:00\".",
+        "source": "WE-106",
+        "verdict": "in-part",
+        "rows": ["TH-24.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-24.21"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 2,
+    "feature": "TH-25",
+    "read": "c33fad3d",
+    "listed": 31,
+    "covered": 29,
+    "items": [
+      {
+        "words": "WR-60 has three panel controls, and TH-25.1 shows \"Toggle terminal drawer\". No line of any feature says what a click on it does, and the sources contradict: the prototype opens the right panel on the tab \"Terminal\", and a second click closes the panel (layout-prototype-parts.tsx, PanelControls; the reason of LP-129 says that the bottom drawer is not built); CD-04, LP-D9 and TE-01 say that the terminal drawer is In and comes from the UI of t3code. No assumption names the choice, and WR-60 is not in toOthers for TE-01. Write the assumption, and give WR-60 to TE-01.",
+        "source": "WR-60",
+        "verdict": "in-part",
+        "rows": ["TH-25.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-25.33", "AS-310"]
+        }
+      },
+      {
+        "words": "SP-DI-11: when a turn ends, open the panel of active subagents or of the linked pull request first; if there is none, open Changes. TH-25.29 and TH-25.32 add the condition that the thread gets the link \"in that turn\". No row has it. t3code does have it: it opens a pull request only when the link is new (ChatView.logic.ts, shouldOpenProactivePullRequest), and it opens nothing when the link is older. No line and no assumption says what occurs when a turn that edits 3 files ends in a thread that had its pull request before. By CD-06 the row wins, so the tab \"Linked\" opens: write that line, or write the assumption for the choice.",
+        "source": "SP-DI-11",
+        "verdict": "in-part",
+        "rows": ["TH-25.29", "TH-25.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-25.29", "TH-25.32"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 2,
+    "feature": "TH-27",
+    "read": "fdab8322",
+    "listed": 31,
+    "covered": 29,
+    "items": [
+      {
+        "words": "PH-81: \"At each turn, the side chat gets the activity of the parent after the start of the side chat\", with the pointer to thread-read. TH-27.12 and TH-27.13 have one message, so a build that gives the activity only at the first turn passes them. Write: a side chat has one completed turn, the main thread completes a turn after that, and the person sends a second message in the side chat; with it, the fake Harness gets the activity of the new turn and the pointer.",
+        "source": "PH-81",
+        "verdict": "in-part",
+        "rows": ["TH-27.12", "TH-27.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-27.41"]
+        }
+      },
+      {
+        "words": "The side chat pane has no prototype, and the lines take its states from t3code (task 4 of write.md). Two sets of states are not complete. The tab of a side chat has three states in t3code: \"needs approval\", \"needs input\" and \"running\" (RightPanelTabs.tsx, SIDE_CHAT_STATE_LABELS). TH-27.31 has only the first; TH-26.18 to TH-26.20 have all three for a Subagent. The line at the end of the timeline has \"Side chat needs input\" with \"Open question\" (TH-27.32), and not \"Side chat needs approval\" with \"Open approval\" (threadShell.ts, childThreadInputsTitle; ThreadActivityBanners.tsx, childInputNowItem).",
+        "source": "TH-27",
+        "verdict": "in-part",
+        "rows": ["TH-27.31", "TH-27.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-27.42", "TH-27.43", "TH-27.44"]
+        }
+      },
+      {
+        "words": "The files of TH-27 do not have the code of SP-CH-14, which TH-27 lists and which TH-27.17 and TH-27.18 state: where a click, a Mod-click and a middle-click open a side chat. It is in apps/web/src/hooks/useSideThreadTrigger.ts and apps/web/src/lib/sideChatPane.ts (openSideThread). TH-26 and TH-42 have at least one of the two. Add both.",
+        "source": "SP-CH-14",
+        "verdict": "wrong",
+        "rows": ["TH-27", "TH-27.17", "TH-27.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-27"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 2,
+    "feature": "TH-28",
+    "read": "ec751fa8",
+    "listed": 25,
+    "covered": 24,
+    "items": [
+      {
+        "words": "SS-02 is not in the bears of TH-28: Cogwork removes the conversation of the thread of a Run 30 days after the Run ends, and when a thread that is not deleted shows that conversation through a chain of forks, Cogwork hides the removed thread and keeps its log and its attachments until the last such fork is deleted. TH-28 lists the same rule for a delete by a person (SS-03) and for the checkpoints (GC-34), and TH-28.14 makes a fork from the thread of a Run. Only AU-22 lists SS-02. Its proof is module-test, so it needs the link and no line.",
+        "source": "SS-02",
+        "verdict": "not-covered",
+        "rows": ["TH-28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-28"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 2,
+    "feature": "TH-37",
+    "read": "19b3a4e2",
+    "listed": 12,
+    "covered": 12,
+    "items": []
+  }
+]

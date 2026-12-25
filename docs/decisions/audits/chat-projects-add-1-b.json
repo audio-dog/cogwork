@@ -1,0 +1,272 @@
+[
+  {
+    "area": "projects-add",
+    "round": 1,
+    "feature": "PJ-05",
+    "read": "14120014",
+    "listed": 92,
+    "covered": 85,
+    "items": [
+      {
+        "words": "SP-PR-216: the dialog \"Add folder\" shows \"Loading folders…\" while the list loads. No line and no assumption names this state. A Scenario cannot reach it: write one module-test assumption that cites SP-PR-216 and put it in the bears of PJ-05.",
+        "source": "SP-PR-216",
+        "verdict": "not-covered",
+        "rows": ["PJ-05"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3717"]
+        }
+      },
+      {
+        "words": "SP-PR-215: a load error of the Repository list shows as an alert line below the rows. No line or assumption has it, and the prototype has no load, so no picture proves it.",
+        "source": "SP-PR-215",
+        "verdict": "not-covered",
+        "rows": ["PJ-05"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3717"]
+        }
+      },
+      {
+        "words": "SP-PR-215: a failed add shows the toast \"Failed to add folder\". No line or assumption has it, and the prototype cannot fail, so no picture proves it. AS-3812 does not name SP-PR-215.",
+        "source": "SP-PR-215",
+        "verdict": "not-covered",
+        "rows": ["PJ-05", "AS-3812"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3717"]
+        }
+      },
+      {
+        "words": "SP-PR-215: a failed remove shows the toast \"Failed to remove folder\". No line or assumption has it, and no picture proves it.",
+        "source": "SP-PR-215",
+        "verdict": "not-covered",
+        "rows": ["PJ-05", "AS-3812"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3717"]
+        }
+      },
+      {
+        "words": "SP-PR-278: when the Project file does not parse, the last good values of its settings keys stay, so an ignore from the file stays in effect. PJ-05 does not list SP-PR-278 (toOthers of projects-settings names PJ-07, PJ-08, PJ-09, GI-10 only) and no line keeps the switch \"Ignore\" on in this state.",
+        "source": "SP-PR-278",
+        "verdict": "not-covered",
+        "rows": ["PJ-05"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-05.70"]
+        }
+      },
+      {
+        "words": "SP-PR-148: \"Add folder\" is enabled only when the path has a last part that is not empty, so \"/\" and \"~/\" leave it disabled. PJ-05.20 to .23 test a relative path, a trailing \"/\" and a path inside the Project folder, not this case.",
+        "source": "SP-PR-148",
+        "verdict": "in-part",
+        "rows": ["PJ-05.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-05.71", "PJ-05.72"]
+        }
+      },
+      {
+        "words": "SP-PR-7: a settings search for \"ignore\" or \"repository\" leads to the section \"Repositories\". PJ-05.57 to .59 type \"ignore\" only.",
+        "source": "SP-PR-7",
+        "verdict": "in-part",
+        "rows": ["PJ-05.57", "PJ-05.59"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-05.69"]
+        }
+      },
+      {
+        "words": "PJ-05.18 states a list limit of 100 (\"130 folders\", \"30 more\"). No cited row gives the number: SP-PR-216 gives only \"{count} more\". It is the BROWSE_SUGGESTION_LIMIT of t3code. Make the line independent of the number, or record the number in an assumption.",
+        "source": "SP-PR-216",
+        "verdict": "wrong",
+        "rows": ["PJ-05.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-05.18"]
+        }
+      },
+      {
+        "words": "PJ-05.43 describes \"the list of the Repositories\" and does not quote the control. GI-11.1 and GI-11.3 give the control \"All repositories\" below the composer, whose menu holds the Repositories.",
+        "source": "SP-PR-217",
+        "verdict": "wrong",
+        "rows": ["PJ-05.43", "GI-11.1", "GI-11.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-05.43"]
+        }
+      },
+      {
+        "words": "PJ-05.55 states that the switch \"Ignore web\" is on again after the Repository comes back. It cites only SP-PR-217, which says that the build decides this. The decision is AS-3716, which the line does not cite.",
+        "source": "AS-3716",
+        "verdict": "wrong",
+        "rows": ["PJ-05.55"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-05.55"]
+        }
+      },
+      {
+        "words": "PJ-05.60 quotes the message '\"yes\" is not valid. Expected true or false. The value is ignored.' from no cited row. The words are those of SP-FR-132 in the form of SP-FR-146. Cite both and add them to the bears of PJ-05.",
+        "source": "SP-FR-146",
+        "verdict": "wrong",
+        "rows": ["PJ-05.60", "SP-FR-132", "SP-FR-146"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-05.60", "SP-FR-132", "SP-FR-146"]
+        }
+      },
+      {
+        "words": "PM-29 is in the bears of PJ-05 and does not bear on it: it decides the folder and the worktree of a Run, not a thing of the Repositories of a Project (AU-05 has it).",
+        "source": "PM-29",
+        "verdict": "wrong",
+        "rows": ["PJ-05"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      },
+      {
+        "words": "PM-22 is in the bears of PJ-05 and does not bear on it: it decides the count of Issue trackers of a Project.",
+        "source": "PM-22",
+        "verdict": "wrong",
+        "rows": ["PJ-05"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      },
+      {
+        "words": "The files of PJ-05 do not hold apps/web/src/components/settings/trackedFolders.logic.ts: the path that a row of the list shows, and the rule that turns the typed path into the folder to add.",
+        "source": "PJ-05",
+        "verdict": "wrong",
+        "rows": ["PJ-05"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-05"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "projects-add",
+    "round": 1,
+    "feature": "PJ-06",
+    "read": "e80daeb3",
+    "listed": 35,
+    "covered": 28,
+    "items": [
+      {
+        "words": "SP-PR-201: a failed pin shows the toast \"Failed to pin project\". No line has it. AS-3812 cites SP-PR-201 for the rename and remove toasts only and is not in the bears of PJ-06. The prototype cannot fail, so no picture proves it.",
+        "source": "SP-PR-201",
+        "verdict": "not-covered",
+        "rows": ["PJ-06", "AS-3812"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3718"]
+        }
+      },
+      {
+        "words": "SP-PR-201: a failed unpin shows the toast \"Failed to unpin project\". No line or assumption has it.",
+        "source": "SP-PR-201",
+        "verdict": "not-covered",
+        "rows": ["PJ-06", "AS-3812"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3718"]
+        }
+      },
+      {
+        "words": "SP-PR-201: a failed archive shows the toast \"Failed to archive project\". No line or assumption has it.",
+        "source": "SP-PR-201",
+        "verdict": "not-covered",
+        "rows": ["PJ-06", "AS-3812"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3718"]
+        }
+      },
+      {
+        "words": "SP-PR-201: a failed unarchive shows the toast \"Failed to unarchive project\". No line or assumption has it.",
+        "source": "SP-PR-201",
+        "verdict": "not-covered",
+        "rows": ["PJ-06", "AS-3812"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3718"]
+        }
+      },
+      {
+        "words": "SP-PR-200: an archived Project is in no Project picker. The palette \"New thread in...\" lists the Projects (ST-04.44) and no line says that an archived Project is absent there. PJ-06.8 has the home menu and the sidebar menu only.",
+        "source": "SP-PR-200",
+        "verdict": "not-covered",
+        "rows": ["PJ-06.8", "ST-04.44"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-06.22"]
+        }
+      },
+      {
+        "words": "SP-PR-200: pinned Projects come first in each Project picker. No line has a pinned Project in the palette \"New thread in...\": ST-04.51 and .52 order by \"Project order\" with no pin, so a builder can put a pinned Project below.",
+        "source": "SP-PR-200",
+        "verdict": "not-covered",
+        "rows": ["ST-04.51", "ST-04.52"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-06.23"]
+        }
+      },
+      {
+        "words": "SP-PR-250: the rows \"Pin\" and \"Archive\" both stay in use when the Settings file of the Project does not parse. PJ-06.17 tests \"Pin\" only.",
+        "source": "SP-PR-250",
+        "verdict": "in-part",
+        "rows": ["PJ-06.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-06.21"]
+        }
+      },
+      {
+        "words": "PJ-06.2 starts with '\"docs\" is the last item in the menu of the Project name'. The last item of that menu is \"No project\" (TH-01.9, LP-117, and the prototype layout-prototype-composer-home.tsx), so a Scenario cannot reach the start. Say that \"docs\" is the last Project.",
+        "source": "LP-117",
+        "verdict": "wrong",
+        "rows": ["PJ-06.2", "TH-01.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-06.2"]
+        }
+      },
+      {
+        "words": "PJ-06.5 ends with '\"docs\" is the last item in the menu of the Project name'. The last item is \"No project\", so the result is false (TH-01.9, LP-117). Say that \"docs\" is the last Project.",
+        "source": "LP-117",
+        "verdict": "wrong",
+        "rows": ["PJ-06.5", "TH-01.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-06.5"]
+        }
+      },
+      {
+        "words": "AS-3807 (pinned Projects first in the Project picker of Settings, with a divider line) bears on PJ-06 and is not in its bears. PJ-06.12 opens that picker.",
+        "source": "AS-3807",
+        "verdict": "wrong",
+        "rows": ["PJ-06", "PJ-06.12", "PJ-10.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-06.24", "AS-3807"]
+        }
+      },
+      {
+        "words": "The files of PJ-06 do not hold apps/web/src/components/CommandPalette.tsx, which has the commands \"Pin project\" and \"Unpin project\", leaves archived Projects out of its Project choice, and brings an archived Project back when its folder is added again.",
+        "source": "PJ-06",
+        "verdict": "wrong",
+        "rows": ["PJ-06"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-06"]
+        }
+      }
+    ]
+  }
+]

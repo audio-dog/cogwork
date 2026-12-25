@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SP-FR-57",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search and the level\nThe search gives the same results for the machine and for each Project. It does not search the values, the descriptions or the option labels.\nSetting: not a setting",
+    "reason": "Cogwork (search) | W | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-58",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "To open a result (the jump)\nThe text of the field is removed and the nav groups come back. The page of the result opens, with the id of the target row in the `jump` param. The selected Project does not change.\nSetting: not a setting",
+    "reason": "`S/SettingsSidebarNav.tsx`, `S/settingsLayout.tsx` (sidebar: `openResult`; provider: `jumpTo`) | W | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

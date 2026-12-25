@@ -1,0 +1,123 @@
+[
+  {
+    "id": "SA-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"3 subagents\" in the timeline is open, and the Subagent \"Read the logs\" completed its work with the result \"The log has two errors\". The row \"Read the logs\" shows \"The log has two errors\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["LP-223"]
+  },
+  {
+    "id": "SA-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Side panel\", and the timeline shows the row of the Subagent \"Read the logs\". A person clicks the row with the middle button of the mouse. The main view shows the thread of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["SP-CH-14", "SP-CH-11"]
+  },
+  {
+    "id": "SA-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Main view\", and the timeline shows the row of the Subagent \"Read the logs\". A person holds `Mod` and clicks the row. The right panel shows a tab \"Read the logs\" with the timeline of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["SP-CH-14", "SP-CH-11"]
+  },
+  {
+    "id": "SA-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Main view\", and the timeline shows the row of the Subagent \"Read the logs\". A person clicks the row with the middle button of the mouse. The right panel shows a tab \"Read the logs\" with the timeline of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-01",
+    "cites": ["SP-CH-14", "SP-CH-11"]
+  },
+  {
+    "id": "SA-02.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of a thread shows a model and an effort level that are not the defaults. The agent of the thread calls the Tool `thread-start` with no `model`. The composer of the Subagent shows the same model and the same effort level.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["AS-5301"]
+  },
+  {
+    "id": "SA-02.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent works. The agent that started it calls the Tool `thread-send` with the Subagent, the message \"Skip the slow tests\" and no `delivery`. The timeline of the Subagent shows the message in the turn that runs, and it shows no queued message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["TO-11", "AS-5303"]
+  },
+  {
+    "id": "SA-02.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent that the agent started with the Tool `thread-start` ended its turn. The agent calls the Tool `thread-send` with the Subagent, the message \"Also check the docs\" and no `delivery`. A turn starts in the thread of the Subagent with the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["TO-11", "AS-5303"]
+  },
+  {
+    "id": "SA-02.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-start` with `fork: true` and the title \"Try a second parser\". The timeline shows the row \"Created thread · Try a second parser\", and the tab \"Subagents\" shows no row for the fork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-02",
+    "cites": ["AS-5704", "AS-5301"]
+  },
+  {
+    "id": "SA-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No turn runs in the thread \"Fix the login\", and a command and a Subagent run in its background. The agent of a different thread calls the Tool `thread-stop` with \"Fix the login\". The line about the background work goes from the end of the timeline of \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["AS-5304", "HI-02", "TO-10"]
+  },
+  {
+    "id": "SA-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread uses Cursor, its Subagent \"Read the logs\" works, and the details card is open. The person puts the pointer on its row in the section \"Lineage\". The row has no button \"Stop subagent Read the logs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["AS-5307", "HI-01"]
+  },
+  {
+    "id": "SA-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread uses Cursor, and its Subagent \"Read the logs\" works. A person clicks \"Stop generation\" in the composer. The row \"Read the logs\" in the timeline shows \"Stopped\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-04",
+    "cites": ["AS-5307", "HI-02", "BG-23"]
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "AS-6001",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PO-04 refuses `/clear` while background work runs, and HI-25 says that background work does not delay the next queued message. A person can use `/clear` during a turn, and the turn can then leave background work. The message that starts the new Session waits in the queue until no background work runs, and then the new Session starts with it. A later message waits behind it. The same applies when the person sends the message after `/clear` and background work runs at that moment: the send does not fail. The other choice: the new Session starts at once and ends the background work, as t3code does for a queued message.",
+    "reason": "PO-04 protects the background work of the person, and HI-01 says that a send never fails. AS-2902 has the same rule for the message of a Trigger with `new-session`.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6002",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SL-15 gives `/clear` and the restart of the session to the chat, and it says \"None\" for the AFK system. No row says if a person can use them in the thread of a Run. While the Run is active, the menu of the composer has no `/clear`, and the command palette has no \"Restart agent session\". After the Run ended, the thread has the two again (CM-02). The other choice: a person can use the two in the thread of an active Run.",
+    "reason": "A new Session during a Run loses the Work context, which is the first message of the Run (SL-01). A restart ends the Harness process, which counts as a failure of the Run (WM-42).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6004",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-28 gives what a Run does at a usage limit in the middle, and HA-24 and HA-25 give the banner for a chat thread. No row says what the banner is in the thread of a Run. While the Run waits for the reset, its thread shows the same banner. \"Cancel auto-resume\" ends the Run as failed with the cause \"usage limit\", and the Park has \"Try again\". A button \"Continue on\" with a usable fallback model continues the Run on that model, also with \"Runs use the fallback model\" off. When the Run ended as failed with the cause \"usage limit\", its thread has no \"Resume at reset\". The other choice: the thread of a Run shows no banner and only the Run banner.",
+    "reason": "SP-TH-30 says that a person can cancel auto-resume in each thread, and HA-28 gives the end of a Run with no resume. HA-29 is for a change with no person there; here the person chooses. An automatic turn after the end of the Run is work with no Run and no Claim.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6005",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-queue`. The input has `thread` (optional: with no value, the thread of the agent) and `action`: `list`, `edit`, `remove`, `reorder`, `send-now` or `steer`. `list` gives the queued messages in their order, each with its ID, its text and its sender, and says if the queue is held. Each other action takes `message`, the ID of a queued message. `edit` also takes `text`, and the attachments and the sender stay. `reorder` also takes `before`, the ID of a queued message, or `null` for the end. `steer` gives the message to the turn that runs, and it is a Tool failure when no turn runs. `send-now` starts a turn when no turn runs, and does what `steer` does when a turn runs. Each action but `list` is a Tool failure for a thread with a broader Permission mode (AM-03), and for a message that is not in the queue. The other choice: the actions of `t3_queue` of t3code (`list`, `read`, `edit`, `cancel`, `reorder`, `promote_to_steer`), with no `send-now`.",
+    "reason": "TO-11 and HI-24 name the actions: edit, remove, reorder, send now, change to a steer. An agent needs the IDs, so `list` is there. AS-401 has the same form for `thread`.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-6006",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that an agent sends a queued message now, and HI-A8 says that only the person releases a held queue. `send-now` on a held queue starts a turn with that one message. The other messages stay held until the person sends a message or presses Resume. The other choice: `send-now` is a Tool failure while the queue is held.",
+    "reason": "Each of the two rows stays true: the agent sends one message, and it does not release the queue.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

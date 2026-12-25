@@ -1,0 +1,121 @@
+[
+  {
+    "id": "MA-747",
+    "ticket": 1697,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Three things that the Claude Code adapter uses are not in the types of the Claude Agent SDK 0.3.337 (read in source): the method `cancelAsyncMessage(uuid)` of the query, the option `cancelQueued` of `interrupt`, and the frame `command_lifecycle`, which is not in `SDKMessage`. They work at run time (ran). The adapter decodes the frame with an own Schema, and it declares the two calls in one place. An update of the SDK can remove them with no type error, so a case of the Harness test set covers each one.",
+    "reason": "The two calls are control requests of the CLI. t3code reads the frame with `Reflect.get`. CA-14 needs `interrupt({ cancelQueued: true })`, and HI-20 needs the frame.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-decision.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-748",
+    "ticket": 1697,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork pins the version of `@anthropic-ai/claude-agent-sdk`, and it does not pin the version of Claude Code, which the person installs and updates. The version of the SDK follows the version of the CLI: SDK 0.3.337 belongs to Claude Code 2.1.337, and `claudeCodeVersion` in its `package.json` names it. A pinned SDK with a newer CLI is the usual state. One such pair ran: SDK 0.3.321 with Claude Code 2.1.337. An update of the SDK is a dependency update.",
+    "reason": "A technical decision of the note, which the maintainer reviews. A new SDK came on three days in a row in December 2026. TS-30: an update of the SDK needs no new recording.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-decision.md",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-wire-and-versions.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MA-749",
+    "ticket": 1697,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: a Claude Code account that uses an Anthropic API key on the Claude Agent SDK. Such an account has `ANTHROPIC_API_KEY` in its environment variables. Host login and Claude Code through a gateway (Ramp Router) ran on the SDK; an API key did not. The build ticket of the Harness accounts runs one turn with an API key.",
+    "reason": "HA-04: an account has environment variables. DL-17: an account with environment variables replaces the second Claude Code runner.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-756",
+    "ticket": 1697,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A steer on Claude Code is a user message with an own `uuid` and `priority: \"next\"`. Claude Code then takes it after the tool call that runs (ran). The value `\"now\"` makes Claude Code cancel the tool calls that run (read in source, t3code), so the adapter never uses it for a steer. The CLI writes a `command_lifecycle` frame with this uuid in `command_uuid`, with the states `queued`, `started`, `completed` or `cancelled` (ran). `queued` and `completed` alone do not prove that the agent got the steer.",
+    "reason": "HI-20: the steer is delivered at `started`. t3code: \"Completed alone is not proof of acceptance: Claude also completes prompts it never started.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7564006303",
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7567066775",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-757",
+    "ticket": 1697,
+    "kind": "finding",
+    "system": "shared",
+    "words": "When a steer comes after the reply of Claude Code started, one process writes two results (ran): a first `result` frame whose `user_message_uuids` has only the prompt; then `command_lifecycle` with `started` for the steer, a second `init` frame, the second reply, and a second `result` whose `user_message_uuids` has the steer. When the steer comes during a tool call, there is one `result`, and its `user_message_uuids` has the two ids. So the adapter compares `user_message_uuids` with the messages that it sent. It does not end the turn at the first `result` while a steer that it sent has the state `queued`.",
+    "reason": "HI-22: a late steer on Claude Code is delivered. The last sentence is a conclusion for one turn with two results.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-758",
+    "ticket": 1697,
+    "kind": "finding",
+    "system": "shared",
+    "words": "After `interrupt({ cancelQueued: true })`, the turn of Claude Code ends with a `result` of the subtype `error_during_execution`. If the adapter then ends the input, the CLI exits with code 1 and the SDK throws `Claude Code process exited with code 1` (ran). After a Stop of the person, the adapter reads these as the normal end of a cancelled turn, and not as a failed turn or a crash.",
+    "reason": "CA-14 has the call. PO-41 is for a process that ends with no request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-wire-and-versions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-759",
+    "ticket": 1697,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Two options of the Claude Agent SDK let the Harness interaction module start the installed CLI. `spawnClaudeCodeProcess` is a function that gets the command, the arguments, the folder and the environment, and returns the process; the adapter starts it there with `ChildProcessSpawner`. `pathToClaudeCodeExecutable` is the path of the Claude Code that the person installed, or the binary path of the account. Without the path, the SDK looks for its own binary, and Cogwork does not install that binary.",
+    "reason": "The probe ran `spawnClaudeCodeProcess` with a process of the sandbox (ran). `ChildProcessSpawner` replaced the sandbox (PO-21). CA-11 and CA-16: Cogwork uses the CLI of the person and removes the eight binary packages.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/issues/1697"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-760",
+    "ticket": 1697,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Claude Agent SDK takes a JSON Schema in the option `outputFormat`, and the last `result` frame then has the object (ran). The adapter writes no schema file. Cogwork uses this only where it asks a Harness for a short structured text, such as a title or a commit message. The result of a Run does not use it: the agent gives that result with the Tool `result`.",
+    "reason": "CA-06 drops the runner file for the schema. MO-11a, HI-05, WM-34.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-cost.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-761",
+    "ticket": 1697,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: what the code of the Claude Agent SDK does in the daemon process apart from the transport to the CLI: network calls, files, or usage data. The SDK has a proprietary license and runs inside the daemon. The build ticket of the Claude Code adapter runs one turn and records each network connection and each file write of the daemon process.",
+    "reason": "t3code runs some calls of the SDK in a worker process (read in source). CA-11: Cogwork does not read or store the credentials of the CLI.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-decision.md"
+    ],
+    "proof": {
+      "none": "a check of the build ticket, with no test that stays"
+    }
+  }
+]

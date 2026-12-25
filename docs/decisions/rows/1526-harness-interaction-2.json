@@ -106,10 +106,15 @@
     "ticket": 1526,
     "kind": "decision",
     "system": "chat",
-    "words": "**Cursor has no approval request in the first build.** No control shows (HI-01 part 1), and the mode picker says \"blocks, does not ask\" (SP-16).",
-    "reason": "[#1521](https://github.com/audio-dog/cogwork/issues/1521); SP-16.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
-    "proof": "scenario"
+    "words": "Replaced by CU-04.",
+    "reason": "[#1521](https://github.com/audio-dog/cogwork/issues/1521); SP-16. Change (2026-12-21): The approval request for Cursor is in the first build (CU-04).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"
+    ],
+    "proof": {
+      "none": "replaced by CU-04"
+    }
   },
   {
     "id": "HI-50",
@@ -126,7 +131,7 @@
     "ticket": 1526,
     "kind": "decision",
     "system": "chat",
-    "words": "**A message of the person to a thread in plan mode runs in the default mode.** On Claude, the end of plan mode does not need a new process: t3code changes the mode in the live session with `setPermissionMode` (read in source, `ClaudeAdapterV2.ts` 15086–15101). A new process is for a change of the Permission mode, the Harness instance or the working folder. PO-22 and PO-23 give the rule: each adapter declares what it can change in a live process.",
+    "words": "**A message of the person to a thread in plan mode runs in the default mode.** On Claude Code, `setPermissionMode` changes the mode in the live process: plan mode, and each Permission mode when the process started with the permission to skip (ran for `default`, `plan` and `bypassPermissions`). So on Claude Code the end of plan mode and a change of the Permission mode need no new process. Codex takes the mode on each turn. Each adapter declares what it can change in a live process (PO-22). A change that the adapter cannot make in the live process, such as the working folder, gets a new process that resumes the Session (PO-23).",
     "reason": "t3code [S]. Change (2026-12-16): **`setPermissionMode` of the Claude Agent SDK changes each mode in the live process** (PO-22) [R].",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",

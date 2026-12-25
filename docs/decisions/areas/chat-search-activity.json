@@ -1,0 +1,197 @@
+[
+  {
+    "slug": "search-activity",
+    "spec": "chat",
+    "about": "search in threads and files, the activity log and reasoning text",
+    "features": ["SH-01", "SH-02", "SH-03", "SH-04", "SH-05", "SH-06"],
+    "rows": [
+      "SS-01",
+      "SS-04",
+      "SS-10",
+      "SS-11",
+      "SS-12",
+      "SS-13",
+      "SS-20",
+      "SS-23",
+      "SS-A7",
+      "SS-31",
+      "SS-32",
+      "SS-33",
+      "SS-40",
+      "SS-41",
+      "SS-42",
+      "SS-43",
+      "SS-45",
+      "SS-46",
+      "SL-41",
+      "SS-05",
+      "SS-50",
+      "SS-51",
+      "SS-52",
+      "SS-53",
+      "SS-54",
+      "SS-55",
+      "SS-56",
+      "SS-57",
+      "SS-58",
+      "SS-59",
+      "SS-60",
+      "MA-735",
+      "MA-736",
+      "MA-737",
+      "MA-738",
+      "MA-739",
+      "MA-740",
+      "MA-741",
+      "MA-742",
+      "MA-743",
+      "MA-744",
+      "MA-745",
+      "MA-746",
+      "MA-1202",
+      "MA-1203",
+      "MA-424"
+    ],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6301,
+      "to": 6399
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md",
+      "https://github.com/audio-dog/cogwork/issues/1522#issuecomment-7599314991",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7599389513",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7745586967",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7821774019",
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7821773470"
+    ],
+    "notHere": [
+      {
+        "row": "WR-Q17",
+        "reason": "The flash icon before the title of the row of a Run thread. TH-14, TH-15 and TH-23 list it, and a result of the palette is not such a row."
+      },
+      { "row": "WR-G5", "reason": "The colour tokens for the status of a row. TH-23 lists it." },
+      {
+        "row": "CM-52",
+        "reason": "The removal of the old Activity tab. The spec of threads-panel has the row in a `rows` part."
+      },
+      {
+        "row": "SS-02",
+        "reason": "The removal of the conversation of an old Run. AU-22 and TH-28 list it. The search needs no rule: the index is derived from the log."
+      },
+      {
+        "row": "SS-03",
+        "reason": "What the delete of a thread removes. TH-18, TH-28, US-01 and US-11 list it."
+      },
+      { "row": "SS-22", "reason": "How Cogwork removes the conversation of an old Run. AU-22 lists it." },
+      { "row": "SS-44", "reason": "The state of a steer. TC-03 lists it." },
+      { "row": "SS-A5", "reason": "The confirmation before a delete. TH-11, TH-18 and TH-44 list it." },
+      {
+        "row": "AS-4504",
+        "reason": "Not SH-04: the button \"Open diff\" and the row of an edit are DI-11, which lists the row and has the line (DI-11.7)."
+      },
+      {
+        "row": "MA-1207",
+        "reason": "Not SH-01: the ticket that builds the projector measures the append, and TC-01 builds it (SS-30). SH-01 reads the index."
+      },
+      {
+        "row": "MA-701",
+        "reason": "Not SH-01: the row is a rule for the code that reads the stream of `chat()`, and TC-01 builds the projector and lists it. SH-01 reads the index."
+      },
+      {
+        "row": "CM-10",
+        "reason": "The id of a turn. TC-01 lists it, and `threads-panel` has it in `rows`. No search reads the id of a turn."
+      },
+      {
+        "row": "CM-14",
+        "reason": "The content of the Run record. AU-05, AU-06 and AU-22 list it, and `threads-panel` has it in `rows`."
+      },
+      {
+        "row": "CM-20",
+        "reason": "The authority for the facts of a turn. TC-01, US-01 and AU-05 list it. The rule of the search index is SS-30, which SH-01 lists."
+      },
+      {
+        "row": "CM-21",
+        "reason": "The fields of the thread record. TH-12, TH-27 and TH-28 list it, and `threads-panel` has it in `rows`."
+      },
+      {
+        "row": "CM-31",
+        "reason": "The relation of a delegated thread. TH-27, TH-28 and SA-02 list it, and `threads-panel` has it in `rows`."
+      }
+    ],
+    "toOthers": [
+      { "row": "WR-Q1", "feature": "AU-06" },
+      { "row": "WR-Q2", "feature": "AU-06" },
+      { "row": "WR-Q3", "feature": "AU-06" },
+      { "row": "WR-Q5", "feature": "AU-06" },
+      { "row": "WR-Q6", "feature": "AU-06" },
+      { "row": "WR-Q7", "feature": "AU-06" },
+      { "row": "WR-Q8", "feature": "AU-06" },
+      { "row": "WR-Q9", "feature": "AU-06" },
+      { "row": "WR-Q10", "feature": "AU-06" },
+      { "row": "WR-Q11", "feature": "AU-06" },
+      { "row": "WR-Q12", "feature": "AU-06" },
+      { "row": "WR-Q13", "feature": "AU-06" },
+      { "row": "WR-Q14", "feature": "AU-06" },
+      { "row": "WR-Q15", "feature": "AU-06" },
+      { "row": "WR-Q16", "feature": "AU-06" },
+      { "row": "WR-Q18", "feature": "AU-06" },
+      { "row": "WR-G1", "feature": "AU-06" },
+      { "row": "WR-G2", "feature": "AU-06" },
+      { "row": "WR-G3", "feature": "AU-06" },
+      { "row": "WR-G4", "feature": "AU-06" },
+      { "row": "WR-G6", "feature": "AU-06" },
+      { "row": "WR-G7", "feature": "AU-06" },
+      { "row": "WR-G8", "feature": "AU-06" },
+      { "row": "WR-G9", "feature": "AU-06" },
+      { "row": "WR-G10", "feature": "AU-06" },
+      { "row": "WR-G11", "feature": "AU-06" },
+      { "row": "WR-G12", "feature": "AU-06" },
+      { "row": "WR-Q3", "feature": "SA-08" },
+      { "row": "WR-Q11", "feature": "ST-03" },
+      { "row": "WR-G2", "feature": "US-01" },
+      { "row": "MA-401", "feature": "US-11" },
+      { "row": "MA-424", "feature": "SA-01" },
+      { "row": "MA-424", "feature": "SA-02" },
+      { "row": "MA-735", "feature": "TC-01" },
+      { "row": "MA-735", "feature": "TC-09" },
+      { "row": "MA-736", "feature": "TC-01" },
+      { "row": "MA-742", "feature": "AU-05" },
+      { "row": "CM-14", "feature": "AU-05" },
+      { "row": "CM-14", "feature": "AU-06" },
+      { "row": "CM-14", "feature": "AU-22" },
+      { "row": "HI-47", "feature": "AQ-01" },
+      { "row": "HI-47", "feature": "AQ-04" },
+      { "row": "SL-41", "feature": "AU-05" },
+      { "row": "SS-31", "feature": "US-01" },
+      { "row": "SS-33", "feature": "AU-05" },
+      { "row": "SS-42", "feature": "TL-7" },
+      { "row": "SS-42", "feature": "AQ-12" },
+      { "row": "SS-43", "feature": "SC-09" },
+      { "row": "SS-43", "feature": "IS-06" },
+      { "row": "SS-45", "feature": "AQ-12" },
+      { "row": "SS-45", "feature": "AQ-01" },
+      { "row": "SS-45", "feature": "AQ-04" },
+      { "row": "SS-46", "feature": "TC-09" },
+      { "row": "SS-46", "feature": "SA-06" },
+      { "row": "SS-50", "feature": "TC-01" },
+      { "row": "SS-51", "feature": "TC-01" },
+      { "row": "SS-51", "feature": "CO-03" },
+      { "row": "SS-52", "feature": "AQ-01" },
+      { "row": "SS-52", "feature": "DI-09" },
+      { "row": "SS-60", "feature": "TC-09" },
+      { "row": "SS-60", "feature": "DI-09" },
+      { "row": "SS-A1", "feature": "AU-22" },
+      { "row": "SS-A2", "feature": "AU-22" },
+      { "row": "SS-A6", "feature": "TC-01" },
+      { "row": "MA-429", "feature": "TL-8" },
+      { "row": "HE-09", "feature": "TL-8" },
+      { "row": "LP-224", "feature": "TL-1" },
+      { "row": "LP-224", "feature": "TC-15" },
+      { "row": "SP-CH-14", "feature": "ST-12" },
+      { "row": "MA-411", "feature": "SH-09" }
+    ]
+  }
+]

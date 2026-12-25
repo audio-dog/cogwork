@@ -1,0 +1,384 @@
+[
+  {
+    "id": "TC-07.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread, and the Harness does not confirm a Stop. A person clicks \"Stop generation\", and the clock moves 10 seconds forward. The end of the timeline shows \"Agent not responding to Stop\", \"It may be short on memory. Force stop kills its processes.\" and the button \"Force stop\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L55",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L54"
+    ],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["HI-31", "HI-A6", "LP-272"]
+  },
+  {
+    "id": "TC-07.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread, and the Harness does not confirm a Stop. A person clicks \"Stop generation\", and the clock moves 9 seconds forward. The end of the timeline shows \"Stopping\" and the time since the click, and no button \"Force stop\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["HI-31", "HI-A6", "LP-272"]
+  },
+  {
+    "id": "TC-07.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness does not confirm a Stop, and the primary button of the composer shows \"Stopping…\". The clock moves 10 seconds forward after the click. The primary button is \"Stop generation\" again, with the tooltip \"Interrupt\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["LP-281", "HI-31"]
+  },
+  {
+    "id": "TC-07.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Stop generation\", and the Harness confirms the Stop. The clock moves 10 seconds forward. The timeline does not show \"Agent not responding to Stop\" or \"Force stop\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["HI-31", "LP-272"]
+  },
+  {
+    "id": "TC-07.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The end of the timeline shows \"Agent not responding to Stop\". A person clicks \"Force stop\". The Harness process of the thread ends.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L55"
+    ],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["HI-31", "PO-33", "LP-272"]
+  },
+  {
+    "id": "TC-07.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The end of the timeline shows \"Agent not responding to Stop\". A person clicks \"Force stop\". The status line goes, and the row of the thread in the sidebar does not show \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["HI-31", "LP-272"]
+  },
+  {
+    "id": "TC-07.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The end of the timeline shows \"Agent not responding to Stop\", and a message waits in the queue. A person clicks \"Force stop\". The message stays in the queue, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["HI-02", "HI-31"]
+  },
+  {
+    "id": "TC-07.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The end of the timeline shows \"Agent not responding to Stop\", and a command of the agent runs in the background. A person clicks \"Force stop\". The end of the timeline shows no background work.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["HI-02", "HI-31", "PO-41"]
+  },
+  {
+    "id": "TC-07.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Force stop\" in a thread. The person sends a message. The agent replies in the same thread, and the earlier messages are in the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["PO-33"]
+  },
+  {
+    "id": "TC-07.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness does not confirm a Stop, and a person ends the turn with \"Force stop\". The timeline shows a line that starts with \"You stopped after\", and the fold of the turn is open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["LP-218", "HI-31"]
+  },
+  {
+    "id": "TC-07.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in the thread of an active Run, and the Harness does not confirm a Stop. A person clicks \"Force stop\" in the thread. The row of the thread in the sidebar shows \"Stopped\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-07",
+    "cites": ["CM-03", "SL-12", "LP-65"]
+  },
+  {
+    "id": "TC-08.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped a turn, and the composer is empty. The primary button of the composer is \"Resume thread\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L56",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerPrimaryActions.tsx#L404"
+    ],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "TC-08.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped a turn, and the composer is empty. The person clicks \"Resume thread\". The agent works again in the thread, and the timeline shows no new message of the person.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L56",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/composer.md#L164"
+    ],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["HI-53", "HI-02"]
+  },
+  {
+    "id": "TC-08.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The primary button of the composer is \"Resume thread\". A person types \"Use the second plan\" into the composer. The primary button is \"Submit message\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L56"
+    ],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-08.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn ended with no Stop and no error, and the composer is empty. The primary button of the composer is \"Submit message\", and no button \"Resume thread\" shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L56"
+    ],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-08.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, and a message waits in the queue. A person clicks \"Stop generation\". The message stays in the queue, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["HI-02", "SL-13"]
+  },
+  {
+    "id": "TC-08.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped a turn, and a message waits in the held queue. The person clicks \"Resume thread\". The stopped turn continues, and after its end the message of the queue starts a turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "TC-08.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped a turn, and a message waits in the held queue. The person sends a new message. The agent gets the new message and the message of the queue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "TC-08.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped a turn, and a message waits in the held queue. The app starts again on the same Data folder. The message is in the queue, no turn starts, and the primary button of the composer is \"Resume thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["HI-24", "HI-02"]
+  },
+  {
+    "id": "TC-08.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness reports an error during a turn, and the turn fails. The timeline shows an error row with the button \"Resume\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["SL-30", "AS-5703"]
+  },
+  {
+    "id": "TC-08.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness process ended by itself while a turn ran, and the composer is empty. The primary button of the composer is \"Resume thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["AS-5906", "AS-5703", "PO-41"]
+  },
+  {
+    "id": "TC-08.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness reported an error during a turn, and the timeline shows an error row with the button \"Resume\". A person clicks \"Resume\". The agent works again in the thread, and the timeline shows no new message of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["SL-30", "AS-5703", "HI-53"]
+  },
+  {
+    "id": "TC-08.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Continue threads after restarts\" is on. The app starts again 4 times while one turn runs, each time 1 minute after the time before. After the fourth start the agent does not work, and the timeline shows an error row with \"Cogwork continued this turn 3 times in a row and stopped.\" and the button \"Resume\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["PO-06", "AS-5905", "PO-45"]
+  },
+  {
+    "id": "TC-08.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Continue threads after restarts\" is on. The app starts again 4 times while one turn runs, each time 6 minutes after the time before. After the fourth start the agent works again in the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["PO-06"]
+  },
+  {
+    "id": "TC-08.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the error row of 3 continuations in a row. A person clicks \"Resume\" in the row. The agent works again in the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["PO-06"]
+  },
+  {
+    "id": "TC-08.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped the Run of a thread, and the Run banner shows \"Stopped\". The person clicks \"Resume thread\". The agent works again in the thread, the Run banner shows \"Stopped\", and no new Run starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["CM-02", "CM-03", "WR-50"]
+  },
+  {
+    "id": "TC-08.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness lost its conversation of a thread whose turn a person stopped. The person clicks \"Resume thread\". The agent continues the turn in the thread, and the timeline shows no error row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-08",
+    "cites": ["PH-03"]
+  },
+  {
+    "id": "TC-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread. A person quits the app and starts it again on the same Data folder. The agent works again in the thread with no act of the person, and the turn ends with its reply.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L57"
+    ],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["HI-06", "SL-32", "PO-A5", "SP-TH-87"]
+  },
+  {
+    "id": "TC-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread. A person quits the app. The app closes and shows no question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["PO-A5"]
+  },
+  {
+    "id": "TC-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The daemon stops by a crash while the agent writes a reply, and the window stays open. The agent continues in the thread, and the timeline shows the full reply with no lost and no repeated text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SS-60", "HI-06", "SP-TH-87", "MA-426"]
+  },
+  {
+    "id": "TC-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The daemon stops after the Harness took the message of a person, and it starts again. The Harness gets a message that starts with \"Continue where you left off.\", and it does not get the message of the person a second time.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/RestartContinuation.ts#L39"
+    ],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["HI-54", "PO-44"]
+  },
+  {
+    "id": "TC-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The daemon stops before the Harness took the message of a person, and it starts again. The Harness gets the message of the person, and the timeline shows that message one time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["HI-54", "PO-43", "PO-44"]
+  },
+  {
+    "id": "TC-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread, and a message waits in the queue. The app starts again on the same Data folder. The turn continues and ends, and the message is still in the queue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SL-33", "HI-24"]
+  }
+]

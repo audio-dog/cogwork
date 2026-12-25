@@ -1,0 +1,384 @@
+[
+  {
+    "id": "US-01.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Tokens\", and a turn in a different thread completes. A person clicks the button \"Refresh usage\". The large number includes the tokens of the turn.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L466"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 700 pixels wide, and the page Usage shows the view \"Cost\". The header has a select \"Usage period\" with \"30 days\" and a select \"Usage metric\" with \"Cost\" in the place of the two groups.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L484"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage is open. Its header shows \"Usage\" and the menu \"All providers\", and it has no menu \"All environments\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1399"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["AS-6804"]
+  },
+  {
+    "id": "US-01.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The price list has the price $3 for 1,000,000 input tokens of the model `claude-haiku-5-5`, and the model has no custom price. A turn on Claude Code used 1,000,000 input tokens and no other token, and the Harness gave the cost $2.00. The row \"claude-haiku-5-5\" in the section \"Breakdown\" shows \"$2.00\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/usage/usagePricing.ts#L386"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["AS-6802"]
+  },
+  {
+    "id": "US-01.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom price of a model is $1 for input, $5 for output, $0.10 for cache read and $1.25 for cache write. One turn used 1,000,000 cached input tokens and wrote 400,000 tokens to the cache. \"Cost by type\" in the view \"Cost\" shows \"Cache read\" with \"$0.10\" and \"Cache write\" with \"$0.50\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usageBreakdown.ts#L69"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["AS-6802"]
+  },
+  {
+    "id": "US-01.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code ran with a model that has no price in the price list and no custom price, and the Harness gave the cost $2.00. \"Cost by type\" in the view \"Cost\" shows \"Other\" with \"$2.00\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usageBreakdown.ts#L80"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["AS-6802"]
+  },
+  {
+    "id": "US-01.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One turn ran, on Codex with the model `test-model`, which has no price in the price list and no custom price, and the Harness gave no cost. The page Usage shows the view \"Tokens\". The row \"test-model\" in the section \"Breakdown\" shows \"Unpriced\" in the column \"Cost\" and \"100.0%\" in the column \"Share\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usageBreakdown.ts#L39"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model `test-model` of a turn on Codex has no price in the price list and no custom price, and the Harness gave no cost. A person clicks its row in the section \"Breakdown\" of the view \"Cost\". The dialog shows the description \"Codex\", with no percentage of the cost.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L91"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model `test-model` had one turn today on Codex, with 100,000 tokens. It has no price in the price list and no custom price, and the Harness gave no cost. Its dialog is open in the view \"Cost\". A person moves the pointer to the last day of the chart in the dialog. The tooltip shows \"Codex\" with \"100K\", and no amount in dollars.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L114"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Codex ran at the speed \"Fast\", and the price list has a higher price of the model for this speed. A person opens the dialog of the model on the page Usage. The dialog has \"Cost by speed\" with \"Fast\", and with \"Premium\" and the amount that the speed added.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L136"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Cost\". A person moves the pointer to each choice of the group \"Usage period\". The tooltip shows the label of the choice and its key in parentheses: the key of `Mod+Shift+1` for \"Past 24h\", of `Mod+Shift+2` for \"7 days\", of `Mod+Shift+3` for \"30 days\" and of `Mod+Shift+4` for \"90 days\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L443"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["KB-81", "KB-82", "KB-83", "KB-84"]
+  },
+  {
+    "id": "US-01.77",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"12-hour\", and it is 10:00. A turn completed at 9:20 today, and a turn completed at 15:20 yesterday. A person moves the pointer to the hour of each turn in the chart of the page Usage with the period \"Past 24h\". The tooltip shows \"9 AM today\" for the first turn and \"3 PM yesterday\" for the second turn.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageProviderChart.tsx#L460"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.78",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"12-hour\", and it is 10:00. A turn on Claude Code completed at 9:20 today, and one completed at 15:20 yesterday. The page Usage has the period \"Past 24h\". A person clicks \"Hour\" in the section \"Breakdown\". The table has the columns \"Hour\", \"Claude Code\", \"Total\" and \"Tokens\", and its rows are \"9 AM\" and then \"3 PM\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1040"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.79",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model `model-a` used 100,000 tokens and cost $6.00, and the model `model-b` used 900,000 tokens and cost $2.00. The table of the section \"Breakdown\" in the view \"Cost\" shows \"1\" for \"model-a\" and \"2\" for \"model-b\", in this order.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L685"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.80",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model `model-a` used 100,000 tokens and cost $6.00, and the model `model-b` used 900,000 tokens and cost $2.00. The table of the section \"Breakdown\" in the view \"Tokens\" shows \"1\" for \"model-b\" and \"2\" for \"model-a\", in this order.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usageBreakdown.ts#L32"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.81",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the icon button \"Usage\" in the footer of the sidebar. The tooltip shows \"Usage\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["LP-9"]
+  },
+  {
+    "id": "US-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Harness account has an answer for \"Usage access\". A person opens the page Usage. The page shows the heading \"Show agent usage?\" and the text \"Cogwork reads these from each agent, system-wide. Pick which agents to allow.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L196",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L200"
+    ],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302"]
+  },
+  {
+    "id": "US-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Harness account has an answer for \"Usage access\". The page Usage shows one row for each account, with the name of the account, a description and a switch. Each switch is on.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L140"
+    ],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302"]
+  },
+  {
+    "id": "US-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage asks for the account \"Codex\". The row \"Codex\" of the question has the description \"Session history\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/usageAccess.ts#L76"
+    ],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302"]
+  },
+  {
+    "id": "US-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage asks for the account \"Claude\". The row \"Claude\" of the question has the description \"Session history and sign-in\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/usageAccess.ts#L76"
+    ],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302"]
+  },
+  {
+    "id": "US-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage asks for the account \"Cursor\". The row \"Cursor\" of the question has the description \"Account usage from Cursor\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/usageAccess.ts#L76"
+    ],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302"]
+  },
+  {
+    "id": "US-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows \"Show agent usage?\" with each switch on. A person clicks \"Allow\". The page shows the view \"Limits\", and the question goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L217"
+    ],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302", "SP-HA-250"]
+  },
+  {
+    "id": "US-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows \"Show agent usage?\". A person turns the switch of \"Codex\" off and clicks \"Allow\". On the page Harnesses of Settings, \"Usage access\" is off for \"Codex\" and on for \"Claude\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L77"
+    ],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302", "SP-HA-91"]
+  },
+  {
+    "id": "US-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows \"Show agent usage?\". A person turns each switch off. The button \"Allow\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L214"
+    ],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": []
+  },
+  {
+    "id": "US-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows \"Show agent usage?\" with each switch on. A person clicks \"Don't allow\". The question goes, and \"Usage access\" is off for each account on the page Harnesses of Settings.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L211"
+    ],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302"]
+  },
+  {
+    "id": "US-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Don't allow\" on the page Usage and closed the page. The app starts again, and the person opens the page Usage. The page does not show \"Show agent usage?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302"]
+  },
+  {
+    "id": "US-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows \"Show agent usage?\". A person closes the page with no answer and opens it again. The page shows \"Show agent usage?\" again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L223"
+    ],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302"]
+  },
+  {
+    "id": "US-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Claude\" has an answer for \"Usage access\". A person adds the account \"Claude · Work\" and opens the page Usage. The question \"Show agent usage?\" has one row, \"Claude · Work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-302", "SP-HA-91"]
+  },
+  {
+    "id": "US-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No account has an answer for \"Usage access\". A person opens the account \"Claude\" on the page Harnesses of Settings. The switch \"Usage access for Claude\" is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-91", "SP-HA-302"]
+  },
+  {
+    "id": "US-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the account \"Codex\" on the page Harnesses of Settings. The row \"Usage access\" has the description \"Reads its session history.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-02",
+    "cites": ["SP-HA-88"]
+  }
+]

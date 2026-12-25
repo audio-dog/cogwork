@@ -229,8 +229,8 @@
     "ticket": 1536,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "Below the instructions, in the card, the quiet row \"Uses\": one entry for each Cogwork Tool, Skill and MCP server that the instructions name. A hover card gives the description; for an MCP server it gives the state and the names of its tools.",
-    "reason": "`variant-a-uses.tsx` | W | Serves: WM-25, AM-01",
+    "words": "Below the instructions, in the card, the quiet row \"Uses\": one entry for each Cogwork Tool, Skill and MCP server that the instructions name. A hover card gives the description; for an MCP server it gives the state.",
+    "reason": "`variant-a-uses.tsx` | W | Serves: WM-25, AM-01 Change (2026-12-24): The maintainer. The hover card of an MCP server shows no names of tools (MD-09).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
     ],
@@ -274,7 +274,7 @@
     "ticket": 1536,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "A choice of a model writes `harness` and `model`. A choice of an effort writes `model-options`. With no value in the document, the picker shows the default.",
+    "words": "A choice of a model writes `account` and `model`. A choice of an effort writes `model-options`. With no value in the document, the picker shows the default.",
     "reason": "`variant-a-chips.tsx` | W | Serves: WM-20, WM-28",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"

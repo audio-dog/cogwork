@@ -1,0 +1,136 @@
+[
+  {
+    "id": "AS-7101",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-61 and LP-277 put \"Stop run\" on the Run banner, and no row says if a dialog asks first. t3code asks before it cancels a run, because \"the run cannot be resumed\". In Cogwork a Run that a person stopped is a Park, and \"Try again\" continues its thread (WM-07, CM-03). A click on \"Stop run\" stops the Run at once, with no dialog. The other choice: a dialog asks first, as in t3code.",
+    "reason": "The reason of the dialog of t3code is not true in Cogwork. The Stop of a chat thread has no dialog.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/workflows/WorkflowRunFeed.tsx#L303"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7102",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "MA-Q1 chooses groups by cause for \"Needs you\" (variant B of the prototype), WR-35 describes one flat list with no groups, and no row gives the words of the groups. WR-15 and WR-A4 say that the count is the waiting chat threads plus the Runs, and HA-15 also puts an entry for a shared problem into the list. The list \"Needs you\" has these groups, in this order, and a group with no row does not show. \"Problems\": one entry for each shared problem. \"Waiting for your answer\": the chat threads that wait for an approval or an answer (also a thread of AS-5310), and the Runs that wait for an approval, an answer or a plan. One group for each cause that two or more Parks have, with the name of the cause as its heading. AS-7011 has the names, for example \"The check is still red\" and \"The agent did not do it\". When the agent reported done and a different condition is still true, the names are \"The conflict is still there\", \"The branch is still behind\" and \"The label is still on the item\". A Park of a limit has the text of AS-7010, for example \"5 Runs in 24 hours\". \"Ended with work left\": each other Park. Each heading shows the count of its rows. In a group, the most recent activity is first. The count of the filter \"Needs you\" is the number of these rows. A shared problem thus adds one to the count of WR-15 and WR-A4. The other choice: the flat list of WR-35, in which each Park has its own \"Try again\", and the count of WR-15.",
+    "reason": "The words, the order and the count are those of variant B, and MA-Q1 is the default answer. WM-46, NW-05 and WM-A9 also ask for one group for each cause. WR-39 leaves out each other chat thread, also one whose plan waits.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-needs-you-variant-b.tsx",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-needs-you-state.ts"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7103",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "HA-15 gives the entry of a Harness account in \"Needs you\", AS-3518 gives its words for an account that is not installed, and NW-04, NW-06, PF-15 and WM-53 name more shared problems with no words. The prototype shows a different text for the account (\"5 Work items wait · Settings · Harnesses\"). Each shared problem has one entry in the form of HA-15: \"{the problem}. {n} Workflows wait for it.\" The number is the count of the Workflows that are on and need the thing, also when no Work item waits. The other problems have the texts of AS-7010: \"The MCP server {name} is not ready\", \"The folder of {Project} is missing\" and \"The create command of {Project} is off\", each with the button \"Open settings\". The button opens the page of Settings that has the thing. A Workflow that a Diagnostic stops has no entry, because the list of Workflows shows its mark. The other choice: only a Harness account and the create command have an entry.",
+    "reason": "NW-07 says that a shared problem shows one time and before a Run needs it. HA-15 wins over the text of the prototype.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-needs-you-variant-b.tsx"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7105",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-54 says that the row of a queued entry shows the reason of its wait, and WR-40 gives the row two lines with no place for the reason. Variant B of the prototype, which MA-Q1 chooses, puts the entries of \"Queued\" below one line for each reason. The group \"Queued\" of Runs has a line for each reason, with the reason and the count of its entries, and the entries below it. The line of a shared problem also has its action, for example \"Sign in\". The first line of an entry shows its title and \"Queued\", and its second line shows the reason, then \"{Workflow} · {item}\". The other choice: one list with no line for each reason.",
+    "reason": "One shared problem can put many rows into \"Queued\" (WR-Q13). The second line is that of variant A, because WR-54 wins over variant B, where the row has no reason.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-needs-you-variant-b.tsx",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-needs-you-variant-a.tsx"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7106",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-47 gives a Park one more action, \"Try again\", and no row gives its place. WR-43 makes a row of Runs and of \"Needs you\" the same part as the card. \"Try again\" is at four places: a button of a hot row in Runs and in \"Needs you\", before the buttons of the card; the heading of a group of Parks, for each Park of the group; the Run banner, after the state and the cause; and the context menu of the thread, in each list. The second line of a Park row in a group is \"{Workflow} · {item} · {the cause in full}\": the reason of the agent, or a text of AS-7011. For a Park below \"Ended with work left\" and in Runs, it is \"{name of the cause} · {Workflow} · {item}\", with the name that a group of this cause has. The Run banner shows the cause in full. The other choice: only the heading and the row have \"Try again\".",
+    "reason": "The first three places and the second lines are those of the prototype. A Park also has a card in the list with no filter (WR-31), and the card needs the action.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-needs-you-rows.tsx",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-notices.tsx"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7107",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-A8 gives \"Try again\", and no row says what shows when the new Run cannot start at once, or what a Park is when its Workflow is off or deleted. After \"Try again\", a Work item that must wait has the row of its thread in \"Queued\" with the reason, and a click opens the thread, as WR-65 says for a retry time. A Park of a Workflow that a person turned off or deleted is not a Park: the Run is in \"Finished\", with no \"Try again\". When the Workflow is on again and the item still matches, the Run is a Park again. The other choice: the Park stays, and \"Try again\" starts a Run of a Workflow that is off.",
+    "reason": "NW-20 applies the rule to a Workflow that is on, and MA-1132 says \"does not match: the Workflow is off\". The row of a queued thread follows AS-311.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7108",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-43 gives the rows of Runs and of \"Needs you\" the drag of a card, and WR-Q7 gives these lists a fixed order: the most recent activity first. A drag of a card changes its place or pins it. The spec assumes that a drag in Runs and in \"Needs you\" does not change the order of the list, and that the row goes back to its place. The other choice: a row of these lists has no drag.",
+    "reason": "WR-Q7 wins for the order, because a place that a person gave would not stay after the next activity.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7109",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "NW-08 asks for a page for one Work item that the person finds by URL, number or title. No row gives its place, the prototype has no such page, and WR-Q13 leaves it open. The page shows in the main view in place of a thread, and the sidebar stays. Four ways open it: a click on the Work item in the Run banner; the item \"Open Work item\" in the context menu of the thread of a Run; the button \"Open Work item\" in the notice of a queued entry; and the command \"Open Work item\" in the command palette. The command shows a field with the placeholder \"URL, number or title\". A number gives one result for each Project that has it, a part of a title gives the Work items that Cogwork knows, and a URL gives the item that it names. When nothing agrees, the list shows \"No Work item found\". The other choice: the right panel of the thread shows the Work item in a tab.",
+    "reason": "WR-D7 puts a Run in the main view, and an item with no Run has no thread and no right panel. LP-161 removed the old Item tab.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7110",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "NW-08 gives the page of a Work item one sentence for each Workflow, the Runs and the Parks, and no row gives its words or its form. The top bar has the breadcrumb \"{Project} / {title}\" and no panel controls. The head of the page has the title, the item as a link to its tracker, each pull request of the item (GC-74), and the button \"Start over\". The section \"Workflows\" has one line for each Workflow that starts a Run, on or off, in the order of the list of Workflows: the name, then \"Does not match: {the part of the Trigger that fails}\", \"Waits in the queue: {the reason}\", \"A Run is active\" or \"Needs you: {the cause}\". The section \"Runs\" has the rows of the filter \"Runs\" for this item, the most recent first, and a Park has \"Try again\" there. With no Run it shows \"No runs yet\". For a Workflow with more than one Trigger, the line names the part that fails of the first Trigger for this kind of item. The other choice: one line for each Trigger.",
+    "reason": "The four values are the names of the Work item state (WM-55), and \"does not match: the Workflow is off\" (MA-1132) and \"does not match: Project P owns this item\" (WM-27) have this form. The page uses the parts that exist.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7112",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "NW-09 says that Cogwork tells the person at the start \"Cogwork did not run from A to B, and N items waited\". No row gives its place, and each start comes after some time with no daemon. The text shows in a toast that stays until the person closes it. It shows only when one or more Work items matched a Workflow that is on in that time. A and B have the date and the time in the form of \"Time format\", for example \"Dec 16, 10:00\". For one item the text ends \"and 1 item waited\". The other choice: the text shows at each start, also with 0 items.",
+    "reason": "A text at each start is noise. The toast is the part of the app for a message with no place of its own.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7114",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "HA-32 says that the row of a Run shows the model that the Run used, and WR-40, which is newer, gives the two lines of the row with no model. The spec assumes that the card that shows when the pointer is on the row has the model with the icon of the Harness (LP-98), and that it is the model that the latest turn used, also after a change to the fallback model. The other choice: the second line of the row also shows the model.",
+    "reason": "WR-40 is the accepted prototype, and WR-43 gives the row this card. t3code shows no model on a row.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

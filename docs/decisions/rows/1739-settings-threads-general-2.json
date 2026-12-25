@@ -21,7 +21,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "The daemon reads it and keeps the machine awake. It is a machine setting (Sys S).",
-    "reason": "Is \"Keep awake while agents work\" a setting that the engine reads, or a thing of the app window? Change (2026-12-18): AU-16 is \"Daemon with no window; keep awake\": the behaviour must work with no window, so the window cannot own it. **Put the decision where the information is.**",
+    "reason": "Is \"Keep awake while agents work\" a setting that the engine reads, or a thing of the app window? Change (2026-12-18): AU-16 is \"Daemon with no window; keep awake\": the behaviour must work with no window, so the window cannot own it. **Put the decision where the information is.** Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-notes-sp-ge-51-to-sp-q107.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"

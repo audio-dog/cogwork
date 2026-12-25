@@ -1,0 +1,152 @@
+[
+  {
+    "id": "SC-20.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project with the Repository `acme/example` has no Issue tracker, and a reply in its thread has a link to issue #7 of `acme/example`. A person puts the pointer on the link. A card shows \"#7\" and the title of the issue.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L31",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L165"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Issue tracker of a Project with the Repository `acme/example` is Linear, and a reply in its thread has a link to issue #7 of `acme/example`. A person puts the pointer on the link. A card shows \"#7\" and the title of the issue.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L31",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L165"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to a comment on the open pull request #12 of `acme/example`. \"mona\" wrote the comment \"This breaks the sign-in.\" 2 hours before. A person puts the pointer on the link. The card shows \"acme/example\", \"#12\", \"Open\", \"mona\", \"commented\", \"2h ago\" and \"This breaks the sign-in.\", and it does not show the title of the pull request.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L204"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to a commit of the open pull request #12 of `acme/example`. \"octocat\" made the commit with the message \"Repair the login test\" 2 hours before. A person puts the pointer on the link. The card shows \"acme/example\", \"#12\", \"Open\", \"Repair the login test\", the first 7 characters of the commit, \"octocat\" and \"2h ago\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L243"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to `https://github.com/acme/example/pull/99`, and GitHub has no pull request and no issue #99. A person puts the pointer on the link. A tooltip shows \"https://github.com/acme/example/pull/99\", and no card shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L120"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to `https://github.com/other/tool/pull/3`, and no Project has the Repository `other/tool`. A person puts the pointer on the link. A tooltip shows \"https://github.com/other/tool/pull/3\", and no card shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/changeRequestLinks.ts#L128",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatMarkdown.tsx#L1724"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has the bare URL `https://github.com/acme/example/pull/12` in its text. A person puts the pointer on the link. A card shows \"#12\" and the title of the pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": ["LP-250"]
+  },
+  {
+    "id": "SC-20.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to pull request #12. A person clicks the link. The pull request opens on GitHub in the system browser, and the right panel does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": ["FS-A2", "LP-250"]
+  },
+  {
+    "id": "SC-20.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to issue #7 of `acme/example`. A person clicks the link. The issue opens on GitHub in the system browser.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": ["FS-A2", "LP-250"]
+  },
+  {
+    "id": "SC-20.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to pull request #12. A person right-clicks the link. A menu shows \"Open in system browser\" and \"Copy Link\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": ["LP-250"]
+  },
+  {
+    "id": "SC-20.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has the text \"See #12 for the change.\" with no link, and `acme/example` has pull request #12. A person puts the pointer on \"#12\". The text \"#12\" is no link, and no card shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": ["LP-254"]
+  },
+  {
+    "id": "SC-20.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the URL of pull request #12. The person puts the pointer on the URL in the message. A card shows \"#12\" and the title of the pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L24",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineUserMessageRow.tsx#L1351"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  }
+]

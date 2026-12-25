@@ -1,0 +1,331 @@
+[
+  {
+    "area": "verification-proof",
+    "round": 2,
+    "read": "38d44e3a",
+    "listed": 223,
+    "covered": 151,
+    "items": [
+      {
+        "words": "No part: a hand-made Recording only for a state no one can cause; origin `written`.",
+        "source": "TS-06",
+        "verdict": "not-covered",
+        "rows": ["TS-06"],
+        "resolution": { "kind": "fixed", "rows": ["TS-06"] }
+      },
+      {
+        "words": "No part: one case definition, run live or as a replay.",
+        "source": "TS-13",
+        "verdict": "not-covered",
+        "rows": ["TS-13"],
+        "resolution": { "kind": "fixed", "rows": ["TS-13"] }
+      },
+      {
+        "words": "No part: a Recording is saved only when the live case passes.",
+        "source": "TS-14",
+        "verdict": "not-covered",
+        "rows": ["TS-14"],
+        "resolution": { "kind": "fixed", "rows": ["TS-14"] }
+      },
+      {
+        "words": "No part: format of a Recording and its first line. Also for ST-33.",
+        "source": "TS-16",
+        "verdict": "not-covered",
+        "rows": ["TS-16"],
+        "resolution": { "kind": "fixed", "rows": ["TS-16"] }
+      },
+      {
+        "words": "No part: the recorder replaces paths, names, ids and removes secrets. Also for ST-33.",
+        "source": "TS-18",
+        "verdict": "not-covered",
+        "rows": ["TS-18"],
+        "resolution": { "kind": "fixed", "rows": ["TS-18"] }
+      },
+      {
+        "words": "No part: strict replay with a named list of ignored fields.",
+        "source": "TS-19",
+        "verdict": "not-covered",
+        "rows": ["TS-19"],
+        "resolution": { "kind": "fixed", "rows": ["TS-19"] }
+      },
+      {
+        "words": "No part: an agent starts a live run by itself.",
+        "source": "TS-25",
+        "verdict": "not-covered",
+        "rows": ["TS-25"],
+        "resolution": { "kind": "fixed", "rows": ["TS-25"] }
+      },
+      {
+        "words": "No part: sign-in for a live run; Ramp Router for Claude until 2027.",
+        "source": "TS-26",
+        "verdict": "not-covered",
+        "rows": ["TS-26"],
+        "resolution": { "kind": "fixed", "rows": ["TS-26"] }
+      },
+      {
+        "words": "No part: no MCP server or hook of the person in a live run; `light` model.",
+        "source": "TS-27",
+        "verdict": "not-covered",
+        "rows": ["TS-27"],
+        "resolution": { "kind": "fixed", "rows": ["TS-27"] }
+      },
+      {
+        "words": "No part: a replay failure needs a new live run; a hand edit is `written`.",
+        "source": "TS-28",
+        "verdict": "not-covered",
+        "rows": ["TS-28"],
+        "resolution": { "kind": "fixed", "rows": ["TS-28"] }
+      },
+      {
+        "words": "No part: a new `@cursor/sdk` version needs new Recordings; CI fails.",
+        "source": "TS-29",
+        "verdict": "not-covered",
+        "rows": ["TS-29"],
+        "resolution": { "kind": "fixed", "rows": ["TS-29"] }
+      },
+      {
+        "words": "No part: a Claude Agent SDK update needs no new Recording.",
+        "source": "TS-30",
+        "verdict": "not-covered",
+        "rows": ["TS-30"],
+        "resolution": { "kind": "fixed", "rows": ["TS-30"] }
+      },
+      {
+        "words": "No part: no version gate for `claude`, `codex`; the table shows the version.",
+        "source": "TS-31",
+        "verdict": "not-covered",
+        "rows": ["TS-31"],
+        "resolution": { "kind": "fixed", "rows": ["TS-31"] }
+      },
+      {
+        "words": "No part: one command makes the capability table; CI fails when stale.",
+        "source": "TS-35",
+        "verdict": "not-covered",
+        "rows": ["TS-35"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "TS-35: one command makes the table of capability by Harness from the declarations of the adapters, the cases and the Recordings. It is a part of the Harness test set, with TS-01 to TS-05 and the cases HT-*. That is an area that is not written yet."
+        }
+      },
+      {
+        "words": "No part: package `harness-testing`, its contents and imports.",
+        "source": "TS-36",
+        "verdict": "not-covered",
+        "rows": ["TS-36"],
+        "resolution": { "kind": "fixed", "rows": ["TS-36"] }
+      },
+      {
+        "words": "No part: Recordings live in the adapter package.",
+        "source": "TS-37",
+        "verdict": "not-covered",
+        "rows": ["TS-37"],
+        "resolution": { "kind": "fixed", "rows": ["TS-37"] }
+      },
+      {
+        "words": "No part: no scheduled run uses a real CLI.",
+        "source": "TS-39",
+        "verdict": "not-covered",
+        "rows": ["TS-39"],
+        "resolution": { "kind": "fixed", "rows": ["TS-39"] }
+      },
+      {
+        "words": "No part: in a replay an early steer or answer waits in the pipe.",
+        "source": "FK-01",
+        "verdict": "not-covered",
+        "rows": ["FK-01"],
+        "resolution": { "kind": "fixed", "rows": ["FK-01"] }
+      },
+      {
+        "words": "No part: event order differs between live run and replay.",
+        "source": "FK-04",
+        "verdict": "not-covered",
+        "rows": ["FK-04"],
+        "resolution": { "kind": "fixed", "rows": ["FK-04"] }
+      },
+      {
+        "words": "No part: a check does not compare event places across the two writers.",
+        "source": "FK-05",
+        "verdict": "not-covered",
+        "rows": ["FK-05"],
+        "resolution": { "kind": "fixed", "rows": ["FK-05"] }
+      },
+      {
+        "words": "No part: replayed approval request can come before its tool call.",
+        "source": "FK-06",
+        "verdict": "not-covered",
+        "rows": ["FK-06"],
+        "resolution": { "kind": "fixed", "rows": ["FK-06"] }
+      },
+      {
+        "words": "No part: entry order differs between two live runs.",
+        "source": "FK-07",
+        "verdict": "not-covered",
+        "rows": ["FK-07"],
+        "resolution": { "kind": "fixed", "rows": ["FK-07"] }
+      },
+      {
+        "words": "No part: the steer command in the move checklist (MV-02).",
+        "source": "FK-10",
+        "verdict": "not-covered",
+        "rows": ["FK-10"],
+        "resolution": { "kind": "fixed", "rows": ["FK-10"] }
+      },
+      {
+        "words": "No part: a callback answer is in the Recording and compared.",
+        "source": "FK-14",
+        "verdict": "not-covered",
+        "rows": ["FK-14"],
+        "resolution": { "kind": "fixed", "rows": ["FK-14"] }
+      },
+      {
+        "words": "No part: a Cursor Tool call is a callback and its answer, no `call` entry.",
+        "source": "FK-15",
+        "verdict": "not-covered",
+        "rows": ["FK-15"],
+        "resolution": { "kind": "fixed", "rows": ["FK-15"] }
+      },
+      {
+        "words": "No part: Cursor background work needs the SDK patch (MV-02).",
+        "source": "FK-16",
+        "verdict": "not-covered",
+        "rows": ["FK-16"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "FK-16: the three edits of the patch of `@cursor/sdk` (BG-01) match one time in version 1.6.1. The patch is work of the Cursor adapter, with BG-01, CU-05 and HT-13-16. That is an area that is not written yet. FK-18, which is placed here, has what the two new calls change in a Recording."
+        }
+      },
+      {
+        "words": "No part: a patch edit that fails gives only a time limit (MV-02).",
+        "source": "FK-17",
+        "verdict": "not-covered",
+        "rows": ["FK-17"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "FK-17: when an edit of the patch does not apply, HT-5-01 fails by a time limit. It is the cause of MA-120, about the patch of the Cursor adapter (BG-01). That is an area that is not written yet."
+        }
+      },
+      {
+        "words": "No part: two more SDK calls in each Cursor Recording (MV-02).",
+        "source": "FK-18",
+        "verdict": "not-covered",
+        "rows": ["FK-18"],
+        "resolution": { "kind": "fixed", "rows": ["FK-18"] }
+      },
+      {
+        "words": "No part: replay is strict for approval, Tool answer, steer.",
+        "source": "FK-19",
+        "verdict": "not-covered",
+        "rows": ["FK-19"],
+        "resolution": { "kind": "fixed", "rows": ["FK-19"] }
+      },
+      {
+        "words": "No part: recorder replaces two work folder forms and the uid. Also for ST-33.",
+        "source": "FK-21",
+        "verdict": "not-covered",
+        "rows": ["FK-21"],
+        "resolution": { "kind": "fixed", "rows": ["FK-21"] }
+      },
+      {
+        "words": "No part: the configuration and modes of the live runs.",
+        "source": "FK-22",
+        "verdict": "not-covered",
+        "rows": ["FK-22"],
+        "resolution": { "kind": "fixed", "rows": ["FK-22"] }
+      },
+      {
+        "words": "No part: a failed live case saves no Recording.",
+        "source": "FK-23",
+        "verdict": "not-covered",
+        "rows": ["FK-23"],
+        "resolution": { "kind": "fixed", "rows": ["FK-23"] }
+      },
+      {
+        "words": "No part: a Cursor live run leaves a folder in `~/.cursor/projects`.",
+        "source": "FK-24",
+        "verdict": "not-covered",
+        "rows": ["FK-24"],
+        "resolution": { "kind": "fixed", "rows": ["FK-24"] }
+      },
+      {
+        "words": "No part: Codex list of background work took foreground commands (MV-02).",
+        "source": "FK-25",
+        "verdict": "not-covered",
+        "rows": ["FK-25"],
+        "resolution": { "kind": "fixed", "rows": ["FK-25"] }
+      },
+      {
+        "words": "No part: the patch guard case names the patch and the edit.",
+        "source": "MA-120",
+        "verdict": "not-covered",
+        "rows": ["MA-120"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-120: the case HT-13-16, which guards the patch of `@cursor/sdk`, names the patch and the edit in its failure. It is a case of the Harness test set for the patch of the Cursor adapter (BG-01). That is an area that is not written yet."
+        }
+      },
+      {
+        "words": "No part: only a background command is background work on Codex.",
+        "source": "MA-122",
+        "verdict": "not-covered",
+        "rows": ["MA-122"],
+        "resolution": { "kind": "fixed", "rows": ["MA-122"] }
+      },
+      {
+        "words": "No part: a replayed turn diff case checks no file.",
+        "source": "MA-125",
+        "verdict": "not-covered",
+        "rows": ["MA-125"],
+        "resolution": { "kind": "fixed", "rows": ["MA-125"] }
+      },
+      {
+        "words": "No part: a steer through the session has no Recording yet; HT-2-01 proves it.",
+        "source": "MA-130",
+        "verdict": "not-covered",
+        "rows": ["MA-130"],
+        "resolution": { "kind": "fixed", "rows": ["MA-130"] }
+      },
+      {
+        "words": "No part: an `@cursor/sdk` update is its own pull request with Recordings.",
+        "source": "MA-1303",
+        "verdict": "not-covered",
+        "rows": ["MA-1303"],
+        "resolution": { "kind": "fixed", "rows": ["MA-1303"] }
+      },
+      {
+        "words": "No part: the format of a Cursor Recording.",
+        "source": "CR-02",
+        "verdict": "not-covered",
+        "rows": ["CR-02"],
+        "resolution": { "kind": "fixed", "rows": ["CR-02"] }
+      },
+      {
+        "words": "No part: Cursor needs no ignored field.",
+        "source": "CR-03",
+        "verdict": "not-covered",
+        "rows": ["CR-03"],
+        "resolution": { "kind": "fixed", "rows": ["CR-03"] }
+      },
+      {
+        "words": "No part: recorder replaces paths and the Cursor API key. Also for ST-33.",
+        "source": "CR-04",
+        "verdict": "not-covered",
+        "rows": ["CR-04"],
+        "resolution": { "kind": "fixed", "rows": ["CR-04"] }
+      },
+      {
+        "words": "No part: changed Cursor Recordings fail the replay.",
+        "source": "CR-05",
+        "verdict": "not-covered",
+        "rows": ["CR-05"],
+        "resolution": { "kind": "fixed", "rows": ["CR-05"] }
+      },
+      {
+        "words": "No part: the Cursor fake checks the SDK version itself.",
+        "source": "CR-06",
+        "verdict": "not-covered",
+        "rows": ["CR-06"],
+        "resolution": { "kind": "fixed", "rows": ["CR-06"] }
+      }
+    ]
+  }
+]

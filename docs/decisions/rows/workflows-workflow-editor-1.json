@@ -1,0 +1,386 @@
+[
+  {
+    "id": "AU-05.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Data folder has the Workflow of the example document `implement-github.md`, and it is on. A person with write access adds the label \"ready-for-agent\" to an open issue. The thread list shows a new thread, the agent gets the instructions of the Workflow, and the agent opens a pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L23"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WM-01", "MA-508", "WM-40"]
+  },
+  {
+    "id": "AU-05.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "Three Workflows exist. A person clicks the button \"Workflows\" in the footer of the sidebar. The sidebar shows the heading \"Workflows\" with the count \"3\" and the buttons \"New\" and \"Import\", and the main view shows the editor.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-3", "WR-D6", "WE-D8", "WR-79"]
+  },
+  {
+    "id": "AU-05.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" in the heading of the list and then \"Start a Run\". The editor shows a new Workflow with the switch \"Off\", and the list of Workflows has the row \"New Workflow\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-data.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-4", "WE-97", "WM-04"]
+  },
+  {
+    "id": "AU-05.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Data folder has the Workflow of the example document `triage-github.md`. A person opens the Workflows. Its row in the list shows \"Triage\", and then \"An issue has the label needs-triage +1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-5", "MA-501"]
+  },
+  {
+    "id": "AU-05.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" is off. A person opens the Workflows. The row \"Implement\" in the list has \"Off\" at its right.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-6"]
+  },
+  {
+    "id": "AU-05.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The row \"Implement\" in the list has \"Off\" at its right. A person opens the Workflow and clicks the switch. The header shows \"On\" and the same revision, and the row has no \"Off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-6", "WE-11", "WM-20", "WM-21"]
+  },
+  {
+    "id": "AU-05.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Review\" starts when a Run of \"Implement\" ended. A person deletes \"Implement\". The row \"Review\" in the list has the warning mark.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-6", "WM-22"]
+  },
+  {
+    "id": "AU-05.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens \"Implement\", clicks the name in the header, types \"Implement an issue\", and opens the view \"Text\". The front matter has the line \"name: Implement an issue\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-10", "WM-20"]
+  },
+  {
+    "id": "AU-05.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person made a new Workflow that starts a Run, and did not save it. A person puts the pointer on the switch. The switch is disabled, and its tooltip is \"Save the Workflow first.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-Q9"]
+  },
+  {
+    "id": "AU-05.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Diagnostic stops the Workflow \"Review\", and the Workflow is off. A person clicks the switch. The switch has the word \"On\", and the red banner still shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-Q9", "WE-19", "WM-22"]
+  },
+  {
+    "id": "AU-05.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Diagnostic stops the Workflow for the label \"ready-for-agent\", and the Workflow is on. A person with write access adds the label to an issue. No Run starts for the issue. A person corrects the cause and clicks \"Save\". The thread list shows the thread of a Run for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WM-22", "NW-06", "SL-39"]
+  },
+  {
+    "id": "AU-05.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" started no Run. A person opens it. The header shows \"No Run yet\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-12"]
+  },
+  {
+    "id": "AU-05.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" started a Run at 09:00. A person opens the Workflow at 09:12. The header shows \"Last run 12m ago\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-12", "AS-2922"]
+  },
+  {
+    "id": "AU-05.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has the revision 1. A person opens it and changes nothing. The right of the header shows \"Revision 1\" and \"Saved\", and no \"Discard\" and no \"Save\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-13"]
+  },
+  {
+    "id": "AU-05.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has the revision 1. A person changes one word of the instructions. The right of the header shows \"Discard\" and the button \"Save\", and it does not show \"Saved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-13"]
+  },
+  {
+    "id": "AU-05.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has the revision 1. A person changes one word of the instructions and presses Cmd+S. The header shows \"Revision 2\" and \"Saved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-13", "WM-21"]
+  },
+  {
+    "id": "AU-05.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has a change that is not saved. A person clicks \"Discard\". The instructions show the earlier word, and the header shows \"Revision 1\" and \"Saved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-13"]
+  },
+  {
+    "id": "AU-05.18",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has a change that is not saved. A person looks at the header and opens its menu \"…\". The header has \"Save\", and \"Publish\" is not in the header and not in the menu.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WM-A1", "WE-13", "WE-16"]
+  },
+  {
+    "id": "AU-05.19",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "In the view \"Text\", a person adds the line \"transitions: []\" to the front matter of \"Implement\". Before a save, one quiet line below the save control shows \"A save refuses this text. Line\", then the number of that line and the reason.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-14", "MA-513"]
+  },
+  {
+    "id": "AU-05.20",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The front matter of \"Implement\" has the key \"transitions\". A person clicks \"Save\". The red line below the save control starts with \"The save refused this text.\", and the header still shows \"Revision 1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-14", "WM-22", "MA-513"]
+  },
+  {
+    "id": "AU-05.21",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person removes all of the instructions of \"Implement\" and clicks \"Save\". The red line below the save control starts with \"The save refused this text.\" and ends with \"A Workflow needs instructions\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-read.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-14", "MA-513"]
+  },
+  {
+    "id": "AU-05.22",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "In the view \"Text\", a person adds \"started-by: anyone\" to a schedule Trigger. The quiet line below the save control starts with \"A save refuses this text.\" and ends with \"Only a GitHub Trigger says who can start a Run\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-read.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-14", "MA-513"]
+  },
+  {
+    "id": "AU-05.23",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "In the view \"Text\", a person writes \"time-limit: 2 hours\" in the front matter. The quiet line below the save control starts with \"A save refuses this text.\" and ends with \"Use a number and m, h or d, for example 30m\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-read.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-14", "WM-20"]
+  },
+  {
+    "id": "AU-05.24",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "In the view \"Text\", a person gives the JSON Schema of `result` the keyword \"if\", and clicks \"Save\". The red line below the save control starts with \"The save refused this text.\" and names the line of `result`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-512", "WE-14", "WM-22"]
+  },
+  {
+    "id": "AU-05.25",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has the revision 1, and a person changes one word and does not save it. The agent of a chat thread replaces the text of the Workflow. The person clicks \"Save\". In the place of \"Save\", the header shows \"A newer revision exists\" and the button \"Reload\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-15", "WM-21"]
+  },
+  {
+    "id": "AU-05.26",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The header of \"Implement\" shows \"A newer revision exists\". A person clicks \"Reload\". The editor shows the newest text, the word that the person changed is not in it, and the header shows \"Revision 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-15"]
+  },
+  {
+    "id": "AU-05.27",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens the menu \"…\" in the header of \"Implement\". The menu has \"Run now\", \"Export\" and \"Delete\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-16"]
+  },
+  {
+    "id": "AU-05.28",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens the menu \"…\" of \"Implement\" and clicks \"Delete\". The list of Workflows has no row \"Implement\". A person with write access then adds the label \"ready-for-agent\" to an issue, and no Run starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-16"]
+  },
+  {
+    "id": "AU-05.29",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has the revision 2. A person clicks \"Export\" in the menu \"…\" and saves the file. The file \"Implement.md\" has the text of revision 2, with its front matter and its comments.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WM-05", "WE-16", "AS-7003"]
+  },
+  {
+    "id": "AU-05.30",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has the revision 2, and a person changed one word and did not save it. The person clicks \"Export\" and saves the file. The file has the text of revision 2, and not the changed word.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7003"]
+  },
+  {
+    "id": "AU-05.31",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person made a new Workflow and did not save it. A person opens the menu \"…\". The item \"Export\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7003"]
+  },
+  {
+    "id": "AU-05.32",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens \"Implement\", clicks \"Text\" in the switch \"Editor / Text\" below the name row, and then opens \"Triage\" in the list. The main view shows the text of \"Triage\", not the view \"Editor\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-17", "WE-D2", "WR-79"]
+  },
+  {
+    "id": "AU-05.33",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens \"Implement\". The section \"When\" is above the card, the card has the instructions and the chips, and the conversation with the chat agent is at the right. The view \"Editor\" shows no front matter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-519", "WE-D1", "WE-D3"]
+  },
+  {
+    "id": "AU-05.34",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has a change that is not saved. A person clicks \"Text\" in the switch \"Editor / Text\". Above the text, the header still shows the name, the switch for on and off, \"Discard\" and \"Save\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-520", "WE-17"]
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "ticket": 1514,
+    "read": "d1f2f5a9",
+    "statements": 20,
+    "items": [
+      {
+        "words": "Each instance calls `setAsDefaultProtocolClient(\"cogwork\")`, so the last instance that started recei",
+        "rows": ["MA-801"]
+      },
+      {
+        "words": "A Scenario imports `test` and `expect` from `./cogwork.mjs`. The fixture gives `cogwork.window` ...",
+        "rows": [],
+        "none": "agents-doc: packages/scenarios/AGENTS.md, \"Write a Scenario\": the import from \"./cogwork.mjs\", `cogwork.window`, `cogwork.capture(\"label\")`, the picture with the label `end`, \"One file holds one test\"."
+      },
+      {
+        "words": "The proof is `packages/scenarios/.prove/proof.md`. The pictures are local files; nothing puts them i",
+        "rows": [],
+        "none": "agents-doc: packages/scenarios/AGENTS.md, \"Prove a change\": \"The proof is packages/scenarios/.prove/proof.md\"."
+      },
+      {
+        "words": "`prove` needs a commit for each side. A side that is not the clean checkout costs one worktree, one",
+        "rows": [],
+        "none": "agents-doc: packages/scenarios/AGENTS.md, \"Prove a change\": \"Commit the change first: a commit that is not the clean checkout runs in a temporary worktree.\""
+      }
+    ]
+  }
+]

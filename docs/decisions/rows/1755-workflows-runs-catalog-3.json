@@ -223,7 +223,7 @@
     "ticket": 1755,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "A person stopped the Run: it ended as cancelled (CM-03, WM-41)",
+    "words": "Rule 1 of 9 for the status of a Run; the first rule that matches gives the status (WR-Q2). When: a person stopped the Run: it ended as cancelled (CM-03, WM-41). Group in Runs: \"Needs you\" while it is a Park (WM-46), then \"Finished\". Each list row: \"Stopped\". Banner: \"Stopped\". Icon: `RiStopCircleLine`, still. Colour: warning.",
     "reason": "`runs-data.ts` | W | Needs you while it is a Park, then Finished | Stopped | Stopped | `RiStopCircleLine` | warning Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
@@ -239,7 +239,7 @@
     "ticket": 1755,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "The Run ended as failed (WM-41)",
+    "words": "Rule 2 of 9 for the status of a Run; the first rule that matches gives the status (WR-Q2). When: the Run ended as failed (WM-41). Group in Runs: \"Needs you\" while it is a Park (WM-46), then \"Finished\". Each list row: \"Failed\". Banner: \"Failed\". Icon: `RiErrorWarningLine`, still. Colour: destructive.",
     "reason": "`runs-data.ts` | W | Needs you while it is a Park, then Finished | Failed | Failed | `RiErrorWarningLine` | destructive Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
@@ -255,7 +255,7 @@
     "ticket": 1755,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "The agent waits for an approval",
+    "words": "Rule 4 of 9 for the status of a Run; the first rule that matches gives the status (WR-Q2). When: the agent waits for an approval. Group in Runs: \"Needs you\". Each list row: \"Approval\". Banner: \"Needs approval\". Icon: `RiShieldKeyholeLine`, still. Colour: warning.",
     "reason": "`runs-data.ts` | W | Needs you | Approval | Needs approval | `RiShieldKeyholeLine` | warning Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
@@ -271,7 +271,7 @@
     "ticket": 1755,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "The agent waits for an answer",
+    "words": "Rule 5 of 9 for the status of a Run; the first rule that matches gives the status (WR-Q2). When: the agent waits for an answer. Group in Runs: \"Needs you\". Each list row: \"Input\". Banner: \"Needs input\". Icon: `RiQuestionLine`, still. Colour: info.",
     "reason": "`runs-data.ts` | W | Needs you | Input | Needs input | `RiQuestionLine` | info Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
@@ -287,7 +287,7 @@
     "ticket": 1755,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "The Work item waits in the queue for the Workflow (WM-55)",
+    "words": "Rule 7 of 9 for the status of a Run; the first rule that matches gives the status (WR-Q2). When: the Work item waits in the queue for the Workflow (WM-55). Group in Runs: \"Queued\". Each list row: \"Queued\", with the reason of the wait (NW-22). Banner: no banner. Icon: `RiTimeLine`, still. Colour: muted.",
     "reason": "`runs-data.ts` | W | Queued | Queued, with the reason of the wait (NW-22) | No banner | `RiTimeLine` | muted Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
@@ -303,7 +303,7 @@
     "ticket": 1755,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "The Run ended as done (WM-41)",
+    "words": "Rule 8 of 9 for the status of a Run; the first rule that matches gives the status (WR-Q2). When: the Run ended as done (WM-41). Group in Runs: \"Finished\". Each list row: \"Done\". Banner: \"Done\". Icon: `RiCheckboxCircleLine`, still. Colour: success.",
     "reason": "`runs-data.ts` | W | Finished | Done | Done | `RiCheckboxCircleLine` | success Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",

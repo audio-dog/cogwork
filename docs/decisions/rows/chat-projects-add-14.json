@@ -1,0 +1,364 @@
+[
+  {
+    "id": "PJ-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/sites/docs` is a Project already, and each of its threads is in the shelf \"Settled\". A person adds the same folder with the Add Project browser. The main view shows the home screen with the headline \"What should we build in docs?\", and the Projects menu has one row for the folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2301"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["AS-3702", "PM-05"]
+  },
+  {
+    "id": "PJ-01.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows the folders of `~/sites`, and the row \"docs\" has the highlight. A person presses Enter. The text field has the text \"~/sites/docs/\", and the Projects menu of the sidebar has no row \"docs\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3205"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text field of the Add Project browser has the text \"~/sites/\", and the row \"docs\" of the list has the highlight. A person presses Cmd+Enter on macOS. The Projects menu of the sidebar has the row \"sites\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3121"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in the worktree folder `fix-login` that Cogwork made. A person drops that folder on the sidebar. A toast shows \"Could not add \"fix-login\"\" with \"This folder is a worktree folder that Cogwork made. Add the Project folder instead.\", and the Projects menu has no new row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarFolderDrop.tsx#L80"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["PM-05", "AS-3703"]
+  },
+  {
+    "id": "PJ-01.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/sites` has the folders \".archive\" and \"docs\". A person opens `~/sites` in the Add Project browser. The list has the row \"docs\" and no row \".archive\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/filesystem.ts#L107"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/sites` has the folder \".archive\". A person types \"~/sites/.\" in the text field of the Add Project browser. The list has the row \".archive\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/filesystem.ts#L106"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-02.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has the path of a file. A person makes a new Project with the name \"My App\". A toast shows \"Could not create the project\" with \"Failed to create the project folder.\", and the Projects menu has no row \"My App\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useNewProject.ts#L90",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/ManagedProjectFolders.ts#L95"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-02.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text field \"Project name\" has the text \"My App\", and the row \"Create private repository on GitHub\" has the highlight. The footer shows the hint \"Toggle\" for the key \"Enter\", and the button at the end of the field shows \"Create\" and the key \"⌘ Enter\" on macOS.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3465",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2976"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-02.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Create private repository on GitHub\" has the highlight, and its box is not checked. A person presses Enter. The box is checked, and the text field \"Project name\" still shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2902"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-02.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text field \"Project name\" has the text \"My App\", and the row \"Create private repository on GitHub\" has the highlight. A person presses Cmd+Enter on macOS. The Projects menu of the sidebar has the row \"My App\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3108"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-02",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Remove project \"example\"?\" is open. A person clicks \"Remove project\" in the dialog. The Projects menu of the sidebar has no row \"example\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useRemoveClonedProject.ts#L20"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["PM-12", "SP-PR-241"]
+  },
+  {
+    "id": "PJ-03.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of a new Project failed, and a person puts the file `notes.txt` into the folder of the Project. The person removes the Project with \"Remove project\" in the banner and in the dialog. The folder and the file are on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["PM-12"]
+  },
+  {
+    "id": "PJ-03.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of a new Project failed, and the composer of the Project has a text. The send button is disabled, and its reason is \"Repository not cloned\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useProjectCloneBanner.tsx#L58"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person cancelled the clone of a new Project, and the composer of the Project has a text. The send button is disabled, and its reason is \"Repository not cloned\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useProjectCloneBanner.tsx#L58"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of \"acme/example\" runs, and the server sent no object. A person looks at the banner \"Cloning acme/example\" above the composer. The banner shows \"Connecting\" below its title.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/contractLabels.ts#L51"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of \"acme/example\" runs, and the server sent a part of the objects. A person looks at the banner \"Cloning acme/example\" above the composer. The banner shows \"Receiving objects · \" and then a percent below its title.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/contractLabels.ts#L64"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of \"acme/example\" runs, and the server sent no object. The clock moves 21 seconds forward. The banner above the composer shows \"Connecting · Stalled\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/ProjectCloneTracker.ts#L76",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/contractLabels.ts#L71"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of \"acme/example\" runs, and the server sent no object. A person opens a thread of a different Project. The toast \"Cloning acme/example\" shows \"Connecting\" below its title.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectCloneToastCoordinator.tsx#L161"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/sites/example` has a file, and the Add Project browser asks where to clone \"acme/example\". A person types \"~/sites/example\" in the text field and clicks \"Clone\". A toast shows \"Clone failed\" with \"Destination path already exists and is not empty.\" at the end of its text, and the Projects menu has no row \"example\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2677",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/sourceControl/SourceControlRepositoryService.ts#L337"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of a different Project is open, and the toast \"Cloning acme/example\" shows. A person clicks \"Cancel\" in the toast. The toast shows \"Cancelled cloning acme/example\" with the path of the folder and the buttons \"Remove project\" and \"Retry\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectCloneToastCoordinator.tsx#L200"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser asks where to clone \"acme/example\", and the folder of the text field is on the disk. The button at the end of the field shows \"Clone\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2969"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` is not on the machine, and no GitHub token is saved. A person puts the pointer on \"Setup Required\" in the row \"GitHub repository\" of the Add Project browser. The tooltip shows \"Install the GitHub command-line tool (`gh`) via https://cli.github.com/ or your package manager (for example `brew install gh`).\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1332",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/contractLabels.ts#L249"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Git action of the details card is \"Publish repository\". A person clicks it. The dialog \"Publish repository\" opens with the step \"Provider\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1399"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text field of the step \"Repository\" has the text \"octocat/shop\" and the keyboard focus. A person presses Enter. The step \"Summary\" shows \"Repository published\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L744"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` is not on the machine, and no GitHub token is saved. A person puts the pointer on \"Setup Required\" in the card \"GitHub\" of the dialog \"Publish repository\". The tooltip shows \"Install the GitHub command-line tool (`gh`) via https://cli.github.com/ or your package manager (for example `brew install gh`).\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L690",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/contractLabels.ts#L249"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-05.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the Repository \"vendor/sdk\", and \"docs\" is selected in Settings. A person types \"repository\" in the search field of Settings and clicks the result \"Ignore vendor/sdk\". The page Projects shows the section \"Repositories\" of \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-7", "SP-PR-255", "AS-3706"]
+  },
+  {
+    "id": "PJ-05.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"cogwork\" sets the ignore of \"vendor/sdk\" to `true`, and the page Projects of Settings shows \"cogwork\". A person changes the Project file so that it does not parse. The switch \"Ignore sdk\" is still on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-278"]
+  },
+  {
+    "id": "PJ-05.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"/\" in the field \"Folder path\" of the dialog \"Add folder\". The button \"Add folder\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-148"]
+  }
+]

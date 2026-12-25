@@ -1,0 +1,72 @@
+[
+  {
+    "id": "MA-528",
+    "ticket": 1694,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**In the generated test, an item that waits in the queue while a slot is free breaks the owner rule.** The reason of an item must be true at that moment. \"No free slot\" with a free slot is a reason that is not true, so it counts as no reason.",
+    "reason": "This clause found the test gap of #1753: a Scheduler that keeps the slot after a Run ends leaves the next Work item in the queue with no end, and the 20 present test files that depend on `scheduler.ts` pass (ran).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437",
+      "https://github.com/audio-dog/cogwork/blob/spike/1694-tanstack-oracles/docs/research/tanstack-oracles-spike.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-529",
+    "ticket": 1694,
+    "kind": "finding",
+    "system": "afk",
+    "words": "`it.effect.prop` of `@effect/vitest` gives one `Scope` and one `TestClock` to all runs of a property. So each sequence must get its own: run the program of one sequence with `Effect.scoped` and `Effect.provide(TestClock.layer())`. Without this, the clock and the services of one sequence go into the next one. Ran on Effect 4.2.1. `it.effect.prop` uses `effect/Arbitrary` and takes a `Schema`. The options of the spike: `{ timeout: 120_000, arbitrary: { runs: 100, size: 14, seed: 1694 } }`.",
+    "reason": "The example is `packages/engine/src/trigger-to-run.prop.test.ts` on the branch `spike/1694-tanstack-oracles`. `docs/agent-patterns/effect-test-layers.md` says only that `it.effect` gives a `Scope` and a `TestClock`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437",
+      "https://github.com/audio-dog/cogwork/blob/spike/1694-tanstack-oracles/docs/research/tanstack-oracles-spike.md",
+      "https://github.com/audio-dog/cogwork/blob/spike/1694-tanstack-oracles/packages/engine/src/trigger-to-run.prop.test.ts"
+    ],
+    "proof": {
+      "none": "a finding for the build of the generated test (NW-60)"
+    }
+  },
+  {
+    "id": "MA-530",
+    "ticket": 1694,
+    "kind": "finding",
+    "system": "afk",
+    "words": "TanStack Oracles does not take `it.effect`. Its `oracleProperty` registers its own tests, and its driver returns a Promise (read in source, 0.0.7). A driver runs the Effect program with `Effect.runPromise`, `Effect.scoped` and `TestClock.layer()`; `TestClock.adjust` works in it (ran on Vitest 5.1.0 and Effect 4.2.1). Its peer `fast-check` 4.11.0 is a new dev dependency, because Effect 4.2.1 does not use it. The lint rules of the tool are for ESLint, and this repository uses Oxlint.",
+    "reason": "OS-03 permits the tool for one kind of code. These facts are for an agent that uses it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437",
+      "https://github.com/audio-dog/cogwork/blob/spike/1694-tanstack-oracles/docs/research/tanstack-oracles-spike.md"
+    ],
+    "proof": {
+      "none": "a finding about a tool that is permitted and not required"
+    }
+  },
+  {
+    "id": "MA-531",
+    "ticket": 1694,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The generated test of NW-60 starts from the harness of the branch `spike/1694-tanstack-oracles`.** The branch is not for merge: the build copies the files and changes them. In `packages/engine/src/`: `trigger-to-run-rules.ts` (the two rules, with no engine import), `trigger-to-run-harness.ts` (the scripted GitHub client and the fake agent around the real engine code), `trigger-to-run-history-schema.ts` (the events), and `trigger-to-run.prop.test.ts` and `trigger-to-run-owner.prop.test.ts` (the tests with `it.effect.prop`). The harness has six events, one Trigger, one Workflow, two pull requests and one slot. The build adds the events of NW-60: Stop, \"Try again\", a dismiss, a retry time, the limit of 5 Runs, and a chain. The Control store and `workflow-run.ts` are not in its path.",
+    "reason": "`main` has no code for the added events, so the spike could not run them. The `*.oracle.test.ts` files and `trigger-to-run-oracle-parts.ts` are only for TanStack Oracles, which is not required (OS-03).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437",
+      "https://github.com/audio-dog/cogwork/blob/spike/1694-tanstack-oracles/docs/research/tanstack-oracles-spike.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-536",
+    "ticket": 1694,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The known bad sequences are fixed cases of the generated test (OS-02).** 1. A check of a pull request fails, the same job runs again on the same commit and fails while the Run is active, and the Run ends as done: the second failure is a new input, and the item must have an owner (the bug of `62cb5a624`). 2. A check fails, the Run ends as done and the release of its Claim fails, a heartbeat, the check fails again, a heartbeat: the Claim must not stay with no Run (the bug of `e8e73aa15`). 3. A check fails, and the Run ends as done while the check is still failed: the item must go to the person (NW-03). `main` breaks this case by design. 4. Two Work items wait, one slot is free, and the first Run ends: the second Run must start (the test gap of #1753). 5. Three Runs of one item end as failed: the item is a Park. With `it.effect.prop` and no fixed case, 100 random sequences did not find 1 and 2, and 500 to 2,000 did (ran).",
+    "reason": "What made the test fail at a small number of runs was a sequence that a person wrote. Case 5 is the state that 1,000 random sequences did not reach. In the rework a continuation in one Run replaces a new Run after a Harness failure (WM-42), so the build writes case 5 with the ends of WM-41.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437",
+      "https://github.com/audio-dog/cogwork/blob/spike/1694-tanstack-oracles/docs/research/tanstack-oracles-spike.md"
+    ],
+    "proof": "module-test"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "MA-1109",
+    "ticket": 1705,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A new Cursor program continues an SDK agent only when it gets the agent id for `Agent.resume` and the same store folder of the SDK as the program that made the agent. So the store folder outlives the process, and the adapter gives its path in the `open` request each time. Ran: a follow-up turn passed in the same program, and in a new program after the first one ended (`open` took 1.4 s). The probe used a JSONL store in its own folder. t3code uses one `SqliteLocalAgentStore` for each working folder. No decision says where the folder is in the Data folder.",
+    "reason": "A thread gets a new process after an idle time, after a daemon restart, and for a change of its inputs (PO-23). Without the store, the conversation of the agent is gone.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-child-process-proof.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1110",
+    "ticket": 1705,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor, the environment of the program is not the full environment of a command of the agent. The SDK starts the shell of the person (`/bin/zsh`), and that shell reads `~/.zshrc`. Ran: the program had 9 variables, and the shell of the agent had 44. A variable that the engine does not give to the program does not reach the agent from the engine, but a variable that `~/.zshrc` exports does. The build, its texts and its tests must not describe the environment of the program as the environment of the agent.",
+    "reason": "Cogwork has no restriction layer of its own (SP-06), so this is a fact and not a fault.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-child-process-environment.md"
+    ],
+    "proof": {
+      "none": "a fact for the build"
+    }
+  },
+  {
+    "id": "MA-1111",
+    "ticket": 1705,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: which Node.js program starts the Cursor program in the built app. The probe used the Node.js of its driver. A person can have no Node.js on the machine, so the build cannot use `node` from `PATH` with no check. t3code starts its worker with the Electron binary and `ELECTRON_RUN_AS_NODE` set, and removes that variable inside the worker, so that a command of the agent does not get it (read in source). The build ticket of the Cursor adapter proves the start in the packaged app.",
+    "reason": "CP-01 and CP-05 need this program in the built app.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-child-process-adapter.md"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-1133",
+    "ticket": 1705,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Two rules of the Cursor program that the build must keep. (1) A request on stdin does not wait for the request before it: a `steer` and a `cancel` arrive while `send` and a custom tool wait. (2) The program sends each other write of its process to stderr, so that stdout has only JSON-RPC lines. Ran.",
+    "reason": "The SDK and its dependencies can write to stdout. A queue of requests would hold a cancel until the turn ends.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-child-process-proof.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1134",
+    "ticket": 1705,
+    "kind": "finding",
+    "system": "shared",
+    "words": "After `Agent.resume`, the Cursor program gives the options of the agent again: the store of the SDK keeps no URL and no header of an MCP server, only a mark that the run needs `mcpServers`. The same is true for the custom tools, which are functions of the program. Read in source (the store files of one case), and an inference for the custom tools.",
+    "reason": "A new process resumes the agent (PO-23). Without the options, the agent loses its MCP servers with no error.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-child-process-proof.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1135",
+    "ticket": 1705,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified for the Cursor program: a steer that the service does not deliver (the answers `revert_to_followup` and `queued`); a cancel that the program does not answer (the adapter of the probe stops the program 5 seconds after the cancel, and no run reached that time); the Auto-review option of the SDK; and Windows and Linux. The build does not depend on Auto-review. The build ticket of the Cursor adapter proves the first two.",
+    "reason": "HI-20 and HI-30 depend on the steer answer and on the cancel.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-child-process-adapter.md"
+    ],
+    "proof": "harness-case"
+  }
+]

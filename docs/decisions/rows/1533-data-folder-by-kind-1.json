@@ -18,7 +18,7 @@
     "ticket": 1533,
     "kind": "decision",
     "system": "shared",
-    "words": "Files that the person writes stay in `workspaces/<WorkspaceId>/`.",
+    "words": "The files that the person writes for one Project are in `projects/<ProjectId>/` in the Data folder (`workspaces/<WorkspaceId>/` on `main`).",
     "reason": "It was already one folder with one kind. Cogwork removes a folder only when the person deregisters the Workspace (read in source).",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
     "proof": "structure-check"

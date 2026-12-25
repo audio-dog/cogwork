@@ -1,0 +1,178 @@
+[
+  {
+    "id": "PS-06.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the editor of \"Claude\". The row \"Launch arguments\" has no placeholder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-292"]
+  },
+  {
+    "id": "PS-06.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"/opt/codex/bin/codex\" into \"Binary path\" of \"Codex\" and leaves the field. The row \"Runtime\" of the section \"Setup\" shows \"Uses the custom binary path below. Installation keeps that path.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-96"]
+  },
+  {
+    "id": "PS-06.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the value of \"Binary path\" of \"Claude\" and leaves the field. The placeholder \"claude\" shows, and the next turn starts the program \"claude\" of the PATH.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-121", "SP-HA-123"]
+  },
+  {
+    "id": "PS-06.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude · Work\" is signed in, and a person types \"/tmp/empty-claude\", a folder with no sign-in, into its \"CLAUDE_CONFIG_DIR path\" and leaves the field. The row \"Claude · Work\" in the list shows \"Signed out\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-325", "SP-Q404"]
+  },
+  {
+    "id": "PS-06.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Claude · Work\". The placeholder of \"CLAUDE_CONFIG_DIR path\" is \"~/.cogwork/harness-accounts/claude-work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-Q404", "SP-HA-125"]
+  },
+  {
+    "id": "PS-06.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Claude\". The placeholder of \"CLAUDE_CONFIG_DIR path\" is \"~/.claude\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-Q404", "SP-HA-125"]
+  },
+  {
+    "id": "PS-06.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has no variable. The section \"Environment\" shows only the row \"Variables\" with \"API keys, base URLs, and other per-account CLI settings.\" and \"Add variable\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-143"]
+  },
+  {
+    "id": "PS-06.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add variable\" in the editor of \"Codex\", which has no variable. An empty box shows with the fields \"Environment variable name 1\", with the placeholder \"VARIABLE_NAME\", and \"Environment variable value 1\", an empty password field with the placeholder \"value\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-134", "SP-HA-136", "SP-HA-139", "SP-D12"]
+  },
+  {
+    "id": "PS-06.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"1BAD\" into the name of a variable and leaves the field. The field has the attribute \"aria-invalid\" and shows the text \"Start with a letter or \"_\", then use only letters, digits and \"_\". The variable was not saved.\", and the next process of the Harness gets no variable \"1BAD\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-136", "SP-HA-259", "AS-3513"]
+  },
+  {
+    "id": "PS-06.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has the variable \"FOO\", and a person types \"FOO\" into the name of a second variable. The second box shows \"This name is already used above.\", and Cogwork does not save it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-259", "AS-3513"]
+  },
+  {
+    "id": "PS-06.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The variable \"FOO\" is plain with the value \"1\", and a person removes the text of its value and leaves the field. The field shows \"1\" again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-138", "SP-HA-259", "AS-3513"]
+  },
+  {
+    "id": "PS-06.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Remove environment variable FOO\". The box goes with no dialog, and the next process of the Harness gets no variable \"FOO\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-137"]
+  },
+  {
+    "id": "PS-06.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The name of the second variable is empty. Its remove button has the name \"Remove environment variable 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-137"]
+  },
+  {
+    "id": "PS-06.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"CODEX_HOME\" into the name of a variable of \"Codex\" and leaves the field. The box shows \"Use the field \"CODEX_HOME path\" for this value.\", and Cogwork does not save the variable.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-327", "AS-3514"]
+  },
+  {
+    "id": "PS-06.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"CURSOR_API_KEY\" into the name of a variable of \"Cursor\" and leaves the field. The box shows \"Use the field \"Cursor API key\" for this value.\", and Cogwork does not save the variable.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-327", "AS-3514"]
+  },
+  {
+    "id": "PS-06.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is signed in, and the refresh button of the section \"Accounts\" shows \"Checked 2m ago\". A person adds the variable \"OPENAI_BASE_URL\" to \"Codex\" and leaves its value field. The refresh button shows \"Checked just now\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-325", "SP-HA-15"]
+  }
+]

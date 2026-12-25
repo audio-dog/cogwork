@@ -1,0 +1,24 @@
+[
+  {
+    "id": "AS-4301",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-CH-3 and SP-CH-8 give the words \"{mod} + Enter\" for the options of \"Send shortcut\" and for the description of \"Follow-up behavior\". SP-CH-21 asks for the key formatter of the Keybindings page in these texts, and that formatter shows Enter as \"↵\" (SP-KB-41). SP-CH-21 also asks what the description shows after a person changed the key of the opposite action by hand. The spec assumes that the formatter gives only the modifier (\"⌘\" on macOS, \"Ctrl\" on the other systems), that the words \"+ Enter\" and \"+ Shift + Enter\" stay, and that the description follows only \"Send shortcut\": a changed key on the Keybindings page does not change it. The other choice: the formatter gives the full key text (\"⌘↵\"), and the description shows the key that works now.",
+    "reason": "SP-CH-3 and SP-CH-8 give the exact words, and SP-CH-8 says that the text changes with \"Send shortcut\". t3code also has these fixed words (`apps/web/src/components/settings/SettingsPanels.tsx`). SP-CH-15 says that the pages Chat and Keybindings do not disagree. Its subject is the keybindings that \"Send shortcut\" changes, and SP-CH-21 leaves the key that a person changed by hand open. For that key, SP-CH-15 supports the other choice.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4302",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HM-26 says that Cogwork refuses a rewind while the thread has a queued message, and a Stop keeps a queued message held (HI-02), so an idle thread can have one. LP-230 disables \"Edit from here\" only while the thread works, and no row says what a person sees for the queued message. The spec assumes that \"Edit from here\" is disabled while the thread has a queued message, with the tooltip \"Send or remove the queued messages first\". The other choice: the button is enabled, and the refusal shows as an error after the person chose in the dialog \"Edit from here?\".",
+    "reason": "HI-01 gives the form for an action that is not available now: the control shows disabled, with the cause. t3code has no such refusal, so it has no words for it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

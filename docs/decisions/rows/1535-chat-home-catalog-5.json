@@ -384,7 +384,7 @@
     "ticket": 1535,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A control that the Harness of the thread does not have is disabled, with the cause in a tooltip. Example: the Permission mode on Cursor, \"Cursor doesn't support approvals yet.\"",
+    "words": "A control that the Harness of the thread does not have is disabled, with the cause in a tooltip. Example: a Permission mode that the Claude settings of the person turn off (MO-14, SP-15). The example of the prototype, \"Cursor doesn't support approvals yet.\", is not built: Cursor gets the approval request in the first build (CU-04).",
     "reason": "Cogwork rule | W | Serves: HI-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md"
@@ -415,14 +415,14 @@
     "ticket": 1535,
     "kind": "prototype-item",
     "system": "chat",
-    "words": "Replaced by LP-201 to LP-294.",
+    "words": "Top row, left: the breadcrumb. The Project (mark and name, muted; \"No project\" with no Project), \"/\", the parent thread as a link when the thread is a fork, \"/\", the title in the text colour. 14px medium, 12px between items. On the home screen: the Project, \"/\" and \"New thread\". The title of an open thread is the menu button of LP-292.",
     "reason": "`chat/ChatHeader.tsx`, `WorkspaceBreadcrumb.tsx` | W | Serves: TH-42",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
       "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
     ],
     "proof": {
-      "none": "replaced by LP-201 to LP-294"
+      "none": "a picture compare must agree (DC-15)"
     },
     "aspect": "layout"
   },
@@ -431,14 +431,14 @@
     "ticket": 1535,
     "kind": "prototype-item",
     "system": "chat",
-    "words": "Replaced by LP-201 to LP-294.",
+    "words": "Top row, right: three icon buttons, 28px, 4px between them, each with a pressed state and a tooltip below it: \"Toggle thread details\", \"Toggle terminal drawer\", \"Toggle right panel\". \"Toggle thread details\" opens and closes the details card (LP-293). \"Toggle right panel\" opens and closes the right panel (LP-147). \"Toggle terminal drawer\" opens and closes the terminal drawer (TE-01). In the prototype the terminal button opens the Terminal tab of the right panel, because the prototype has no drawer: do not copy that.",
     "reason": "`chat/PanelLayoutControls.tsx` | details and panel W; the terminal button opens the Terminal tab, and the bottom drawer of t3code is not built | Serves: TH-24, TH-25, TE",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
       "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
     ],
     "proof": {
-      "none": "replaced by LP-201 to LP-294"
+      "none": "a picture compare must agree (DC-15)"
     },
     "aspect": "layout"
   },

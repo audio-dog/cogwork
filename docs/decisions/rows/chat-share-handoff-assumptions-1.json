@@ -1,0 +1,69 @@
+[
+  {
+    "id": "AS-6402",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "PH-30 makes the budget of a portable handoff a setting for the machine and for a Project, and no row gives its key, its title or its page. The key is `threads.handoffTokens`, a whole number from 1,024 to 64,000 with the default 16,000. The title is \"Portable handoff size\". The description is \"About how many tokens of the earlier conversation the agent gets when a thread continues on a different Harness.\" The setting has the mark \"file only\", so no Settings page has a row for it. The other choice: a row on the page \"Threads\".",
+    "reason": "The accepted Settings prototype has no row for it, and t3code has only an environment variable. SET-09 asks for a place on a page or the mark. SET-17 permits a setting in the file only.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6403",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "PH-91 names the inputs of the Tool `thread-read` and leaves the exact input to the spec. The input has these optional fields. `thread`: a thread ID; with no value, the thread of the agent. `item`: the reference of one item. `textOffset`: the position in the text of that item from which the result continues. `attachment`: the name of an attachment of that item. `view`: `messages` or `activity`; the default is `messages`. `after` and `before`: a position in the timeline. `limit`: the count of items, 100 at most. `maxCharsPerItem`: 20,000 at most. `search`: a text; the result then has only the items that have it. With no `item`, the result has the newest items, and also the state of the thread and its last result. A text that is cut has the next `textOffset`. The other choice: one Tool for one item and one Tool for the thread.",
+    "reason": "The names and the limits are those of `t3_thread_read` of t3code, with the two additions of PH-91: the search and the attachment. TO-60 gives the state and the result to this Tool.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6404",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "TO-11 gives the list and the search of threads to one Tool, `thread-list`, and no row gives its input. The input has these optional fields. `search`: a text of 2 to 200 characters. `project`: the ID of a Project, or `all`; with no value, the Project of the thread of the agent, and each Project when that thread has none. `status`: a list of states; a state is a value of the activity (HI-04). `settled` and `snoozed`: true or false. `cursor` and `limit`: 100 threads at most. The result has for each thread its ID, its link (AS-6405), its title, its Project, its state, its Harness and model, its branch, its linked pull requests, and if it is settled or snoozed. With `search`, a match of the title, the branch, the pull request or the Project comes first, and then a match in a message, with a part of that message. A `search` with fewer or more characters gives a Tool failure. For the thread of a Run, the Workflow and the Work item match also. With no `search`, the newest thread is first. An archived thread, a side chat and the thread of a Subagent are not in the result. The other choice: two Tools, as `t3_thread_list` and `t3_thread_search` of t3code.",
+    "reason": "TO-11 has one Tool for the two acts. The order and the fields are those of the two Tools of t3code. WR-Q4 adds the Workflow and the Work item for the search in the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6405",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SH-10 copies a thread link, LP-252 shows it as a chip, and no row gives its form. In t3code it is a web address of its hosted app, which Cogwork does not have. The link is `cogwork://thread/` and the thread ID. In the composer and in a message it becomes the chip of LP-252. When a different app opens the link, Cogwork opens the thread. The other choice: the clipboard gets only the thread ID, with a hidden format that only the composer of Cogwork reads.",
+    "reason": "The desktop app takes `cogwork://` links today (MA-801). The answer \"Later\" is only for a link that holds a prompt. A text that a person can paste into each app is what t3code gives.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6406",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "PH-41 says that the exact text of the header is a bundled instruction of the spec, and MA-246 has the text that ran, with no text for a rewind. The text of MA-246 is the bundled instruction for each cause but a rewind. For a rewind, the second line is: \"The items below are the part of this conversation that stays. They are not a new request. Do not do a task of them again. A standing instruction of the user in them still applies.\" The last line is \"The tool calls and the reasoning of the earlier agent are not replayed.\" and then one of these: \"The files in the working folder are restored to the end of the last turn below.\"; \"The files in the working folder are not restored. They can hold changes of turns that the person removed.\"; \"The files in the working folder have no checkpoint. They can hold changes of turns that the person removed.\" When the rewind skipped a Repository, this follows: \"These Repositories are not restored: <names>.\" The other choice: the builder writes the text for a rewind.",
+    "reason": "PH-40 and PH-41 give the content of the text for a rewind, and a stricter sentence stopped an agent in the prototype.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-6407",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-231 says that \"Copy message\" and the time always show on a touch screen, and a Scenario has no touch screen. The spec assumes a test of the module for this case: on a touch screen, \"Copy message\" and the time show below a message of the person and below the last reply of a turn, with no pointer on the message. The other choice: no proof for the touch screen.",
+    "reason": "LP-231 names the touch screen. The lines SH-07.1 and SH-07.4 prove the case with a pointer.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["LP-231"]
+  }
+]

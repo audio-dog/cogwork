@@ -1,0 +1,110 @@
+[
+  {
+    "area": "terminal-drawer",
+    "round": 1,
+    "feature": "TE-01",
+    "read": "2a1e179b",
+    "listed": 53,
+    "covered": 50,
+    "items": [
+      {
+        "words": "LP-129: the enabled button \"Toggle terminal drawer\" has a tooltip below it. No line has it (a picture compare does not show a tooltip); TE-01.19 has only the tooltip of the disabled button. t3code PanelLayoutControls.tsx#L105 adds the key: \"Toggle terminal drawer (⌘J)\". Add a line: the pointer on the button shows that tooltip below it.",
+        "source": "LP-129",
+        "verdict": "not-covered",
+        "rows": ["LP-129", "TE-01.19"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "TH-25.40 has this behaviour: the pointer on the second icon button shows the tooltip \"Toggle terminal drawer\" below it. A behaviour is written one time. LP-129 gives the text with no key, and a prototype row wins over t3code (CD-06)."
+        }
+      },
+      {
+        "words": "AS-5402: the spec assumes that `Mod+J` too opens a drawer on the home screen. TE-01.17 uses only the button. Add a line: the home screen shows with the Project \"docs\", a person presses `Mod+J`, the terminal drawer opens with a terminal.",
+        "source": "AS-5402",
+        "verdict": "in-part",
+        "rows": ["AS-5402", "TE-01.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-01.77"]
+        }
+      },
+      {
+        "words": "AS-3313 decides that the terminal drawer takes the time of \"Panel animations\", changes at once at 0, and opens and closes at once when the system asks for less motion. It is in the bears of ST-11 only, not of TE-01, so the ticket of the drawer does not get it and no line of TE-01 has the state. Add it to the bears of TE-01.",
+        "source": "AS-3313",
+        "verdict": "not-covered",
+        "rows": ["AS-3313"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3313"]
+        }
+      },
+      {
+        "words": "Task 4 (t3code surface, CD-04): with two or more terminals the buttons at the top right of the drawer go, and \"Split Terminal Horizontally\", \"Split Terminal Vertically\", \"New Terminal\" and \"Close Terminal\" (with their shortcut tooltips) are in the header above the list of terminals (ThreadTerminalDrawer.tsx#L2045); the close button on the active row of the list is \"Close Terminal 2 (⌘W)\" (#L1561). No line states either. TE-12.27 to .29 name only the split buttons above the list, for a full group.",
+        "source": "TE-01",
+        "verdict": "not-covered",
+        "rows": ["TE-01.30", "TE-01.40", "TE-01.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-01.78", "TE-01.79", "TE-01.80", "TE-01.81", "TE-01.82", "TE-01.83", "TE-01.84"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "terminal-drawer",
+    "round": 1,
+    "feature": "TE-02",
+    "read": "0e719df7",
+    "listed": 9,
+    "covered": 9,
+    "items": []
+  },
+  {
+    "area": "terminal-drawer",
+    "round": 1,
+    "feature": "TE-03",
+    "read": "3de9a85c",
+    "listed": 22,
+    "covered": 21,
+    "items": [
+      {
+        "words": "AS-304: the tab \"Terminal\" always shows and does not close, and a terminal tab that a person adds closes with its close control. No line of TE-03 states that \"Terminal\" has no close control, or closes a single added tab with its close control (TE-03.9 uses `Mod+W`, TE-03.10 `exit`; TE-09.12 is for a tab with two terminals and the confirmation off).",
+        "source": "AS-304",
+        "verdict": "in-part",
+        "rows": ["AS-304", "TE-03.9", "TE-03.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-03.16", "TH-25.17"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "terminal-drawer",
+    "round": 1,
+    "feature": "TE-04",
+    "read": "ea19677c",
+    "listed": 8,
+    "covered": 8,
+    "items": []
+  },
+  {
+    "area": "terminal-drawer",
+    "round": 1,
+    "feature": "TE-05",
+    "read": "e77ad05d",
+    "listed": 6,
+    "covered": 6,
+    "items": [
+      {
+        "words": "TE-05.9 starts from \"The machine has no editor\", which a Scenario on macOS cannot reach: t3code lists the file manager as an editor (packages/contracts/src/editor.ts, id \"file-manager\"), and it is always available on macOS (externalLauncher.ts#L383). With no code editor, the preferred editor is the file manager, and no line \"[terminal] No available editor can open\" shows. SP-Q511 says \"the first editor that the machine has\". Replace the line: with no code editor, a click on the path reaches the file manager; or move the error to a module test.",
+        "source": "AS-5403",
+        "verdict": "wrong",
+        "rows": ["TE-05.9", "SP-Q511", "AS-5403"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-05.9"]
+        }
+      }
+    ]
+  }
+]

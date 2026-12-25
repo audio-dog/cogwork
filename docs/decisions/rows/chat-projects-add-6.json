@@ -1,0 +1,371 @@
+[
+  {
+    "id": "PJ-05.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds the folder `~/sites/design-tokens` to a Project with the dialog \"Add folder\" and turns on its switch \"Ignore design-tokens\". The file `projects/<ProjectId>/settings.jsonc` has a key with the full path of the folder, and the row has the reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-217", "SP-PR-136", "SF-01"]
+  },
+  {
+    "id": "PJ-05.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Ignore web\" is on. A person deletes the folder `web`, opens the section again, and clones the Repository into `web` again. The switch \"Ignore web\" is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-217", "AS-3716"]
+  },
+  {
+    "id": "PJ-05.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"sites\" and \"cogwork\" hold the same Repository. A person turns on its switch \"Ignore\" in the Project \"sites\". The switch of the Repository in the Project \"cogwork\" is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-272", "PM-07"]
+  },
+  {
+    "id": "PJ-05.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs\" have Repositories, and \"docs\" is selected in Settings. A person types \"ignore\" in the search field of Settings. The results show \"Ignore vendor/sdk\" of \"cogwork\" with the second line \"Projects › Repositories\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-255", "SP-PR-275", "SP-PR-7", "AS-3706"]
+  },
+  {
+    "id": "PJ-05.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"docs\" is selected in Settings, and the search results show \"Ignore vendor/sdk\" of the Project \"cogwork\". A person clicks the result. The page Projects shows \"cogwork\" and the section \"Repositories\" with the row \"sdk\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-275", "SP-PR-255", "AS-3706"]
+  },
+  {
+    "id": "PJ-05.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page General of Settings is open with \"All projects\" selected. A person types \"ignore\" in the search field of Settings and clicks the result \"Ignore vendor/sdk\". The page Projects opens with the Project of the Repository selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["AS-3706", "SP-PR-275", "SP-PR-255"]
+  },
+  {
+    "id": "PJ-05.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"cogwork\" has the text \"yes\" for the ignore of \"vendor/sdk\". A person selects \"cogwork\" on the page Projects of Settings. The row \"sdk\" shows \".cogwork/settings.jsonc \"yes\" is not valid. Expected true or false. The value is ignored.\", and its switch is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-261", "SP-FR-132", "SP-FR-146"]
+  },
+  {
+    "id": "PJ-05.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner of the page Projects lists a problem of the key of the ignore of \"vendor/sdk\". A person clicks \"Show the setting\" in the banner. The page shows the row \"sdk\" of the section \"Repositories\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-261", "SP-PR-251"]
+  },
+  {
+    "id": "PJ-05.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the Project \"shop\" is not on the disk. A person selects \"shop\" on the page Projects of Settings. The row \"Project folder\" shows the badge \"Missing\" and the button \"Change project folder\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-271", "PM-09", "AS-101"]
+  },
+  {
+    "id": "PJ-05.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Project folder\" shows the badge \"Missing\". A person clicks \"Change project folder\" and selects the new folder with the Repositories \"api\" and \"web\". The section \"Repositories\" has the rows \"api\" and \"web\", and the values that the person set for the Project did not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-271", "PM-09", "AS-101"]
+  },
+  {
+    "id": "PJ-05.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows the section \"Repositories\" of the Project \"cogwork\". The agent of a thread with Full access calls the Tool `settings` to ignore \"vendor/sdk\" for \"cogwork\". The switch \"Ignore sdk\" on the open page is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-273"]
+  },
+  {
+    "id": "PJ-05.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows the section \"Repositories\" of the Project \"cogwork\". A person changes the ignore of \"vendor/sdk\" in the Project file to `true`. The switch \"Ignore sdk\" on the open page is on, and no toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-267"]
+  },
+  {
+    "id": "PJ-05.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows a Project. A person adds the folder `~/sites/design-tokens` with the dialog \"Add folder\" and types \"design-tokens\" in the search field of Settings. The results show \"Ignore\" with the path of the folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-FR-266", "AS-3706"]
+  },
+  {
+    "id": "PJ-05.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Ignore web\" is on. A person deletes the folder `web` from the disk and opens the page Projects of Settings again. The page shows no banner of problems, and the section \"Repositories\" has no row \"web\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["AS-3716", "SP-FR-266", "SP-PR-217"]
+  },
+  {
+    "id": "PJ-05.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows the section \"Repositories\" of a Project. The agent of a thread with Full access calls the Tool `projects` to add the folder `~/sites/design-tokens` to the Project. The section has the row \"design-tokens\" with the button \"Remove\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["PM-35", "FS-R2", "SP-PR-273", "AS-7304"]
+  },
+  {
+    "id": "PJ-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a Project and selects it on the page Projects of Settings. The row \"Pin\" shows \"Pinned projects come first in project pickers.\", and its switch \"Pin project\" is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-17", "SP-PR-18", "SP-PR-246"]
+  },
+  {
+    "id": "PJ-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs\" exist, and \"docs\" is the last Project in the menu of the Project name on the home screen. A person turns on the switch \"Pin project\" of \"docs\" on the page Projects of Settings and opens that menu. \"docs\" is the first item.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L61"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-18", "SP-PR-200"]
+  },
+  {
+    "id": "PJ-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns on the switch \"Pin project\" of the Project \"docs\" on the page Projects of Settings. The row \"docs\" in the Projects menu of the sidebar shows the filled pin icon \"Unpin docs\" and is the first Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["LP-26", "SP-PR-199", "SP-PR-200"]
+  },
+  {
+    "id": "PJ-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is not pinned, and the highlight is on its row in the Projects menu of the sidebar. A person clicks the icon button \"Pin docs\". The switch \"Pin project\" of \"docs\" on the page Projects of Settings is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["LP-25", "SP-PR-199"]
+  },
+  {
+    "id": "PJ-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs\" exist, \"docs\" is pinned, and it was the last Project before the pin. A person turns off its switch \"Pin project\" and opens the menu of the Project name on the home screen. \"docs\" is the last Project of the menu, before the item \"No project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-200", "SP-PR-18", "LP-117"]
+  },
+  {
+    "id": "PJ-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows a Project that is not archived. The row \"Archive\" shows \"Hides the project from project pickers. Threads and files are kept.\" and the button \"Archive\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-19", "SP-PR-20", "SP-PR-246"]
+  },
+  {
+    "id": "PJ-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows the Project \"docs\". A person clicks the button \"Archive\". No dialog opens, the row shows \"Hidden from project pickers. Threads and files are kept.\", and the button is \"Unarchive\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-20", "SP-PR-19"]
+  },
+  {
+    "id": "PJ-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person archives the Project \"docs\". The menu of the Project name on the home screen and the Projects menu of the sidebar have no item \"docs\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L61"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-200", "SP-PR-199"]
+  },
+  {
+    "id": "PJ-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has a thread in the open list. A person archives the Project. The card of the thread is still in the open list, and a click on it opens the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-200", "SP-PR-19"]
+  },
+  {
+    "id": "PJ-06.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person archives the Project \"docs\". The folder of the Project and its files are on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-200", "SP-PR-19"]
+  },
+  {
+    "id": "PJ-06.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is archived. A person opens the Project picker of Settings. The picker has the option \"docs\" with the second line \"Archived · \" and the folder of the Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-248", "SP-FR-257"]
+  },
+  {
+    "id": "PJ-06.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"alpha\" and \"docs\" exist, and \"docs\" is not pinned. A person opens the Project picker of Settings and clicks the pin button of the option \"docs\". The row \"docs\" is the first Project in the Projects menu of the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-FR-257", "SP-PR-200", "LO-53"]
+  },
+  {
+    "id": "PJ-06.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is archived. A person selects it in the Project picker of Settings and clicks \"Unarchive\" on the page Projects. The Projects menu of the sidebar has the row \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-20", "SP-PR-248", "SP-PR-200"]
+  },
+  {
+    "id": "PJ-06.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is archived, and one of its threads was archived. A person opens the page Archive of Settings. The thread shows in a section with the heading \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-AR-35"]
+  },
+  {
+    "id": "PJ-06.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is archived. A person adds the folder of the Project with the Add Project browser. The Projects menu of the sidebar has one row \"docs\", and the button on the page Projects of Settings is \"Archive\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2284"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["AS-3702"]
+  },
+  {
+    "id": "PJ-06.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is pinned, and the Project \"old\" is archived. The app starts again. \"docs\" is the first Project in the Projects menu of the sidebar, and the menu has no row \"old\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-199"]
+  },
+  {
+    "id": "PJ-06.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of the Project \"docs\" in the Data folder does not parse. A person turns on the switch \"Pin project\" of \"docs\". The switch is on, and \"docs\" is the first Project in the Projects menu of the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-250"]
+  },
+  {
+    "id": "PJ-06.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Projects of Settings shows the Project \"docs\". The agent of a thread with Full access calls the Tool `projects` with the action `change` and `pinned` for \"docs\". The switch \"Pin project\" on the open page is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-06",
+    "cites": ["SP-PR-273", "PM-35", "FS-R2", "AS-7304"]
+  }
+]

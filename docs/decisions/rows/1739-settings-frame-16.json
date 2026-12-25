@@ -1,0 +1,17 @@
+[
+  {
+    "id": "SP-FR-187",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `control`\nOne of four kinds. `switch`. `select`: the options, each with a value, a label, an optional description and an optional icon, and an optional width of the trigger. `number`: the unit, the minimum, the maximum, the value when turned on. `text`: the placeholder. The kind also gives the rule for a valid value.\nSetting: (itself)",
+    "reason": "Cogwork (definitions: `SettingControl`) | W | Serves: SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

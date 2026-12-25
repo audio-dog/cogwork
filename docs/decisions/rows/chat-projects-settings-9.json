@@ -1,0 +1,35 @@
+[
+  {
+    "id": "PJ-18.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"docs-site\" on the page Threads. The field \"Add project base directory\" and the switch \"Clone into host folders\" do not react, and the tooltip of each is \"Saved on this machine. Select All projects to change it.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-18",
+    "cites": ["SP-TH-8", "SP-TH-10", "SP-TH-3"]
+  },
+  {
+    "id": "PJ-18.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"clone\" in the search of Settings and clicks the result \"Clone into host folders\". The page Threads shows with the focus on the row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-18",
+    "cites": ["SP-TH-6"]
+  },
+  {
+    "id": "PJ-18.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine file does not parse. A person moves the pointer to the field \"Add project base directory\". The field takes no text, and the tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-18",
+    "cites": ["SP-TH-4"]
+  }
+]

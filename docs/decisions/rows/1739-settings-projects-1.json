@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "State \"All projects\"\nThe page shows, in this order: the import row (SP-PR-3), the section \"Actions\" for the list of the machine (SP-PR-60 and the rows after it), the text SP-PR-5. No other section shows.",
+    "words": "State \"All projects\"\nThe page shows, in this order: the import row (SP-PR-3), the section \"Actions\" for the list of the machine (SP-PR-60 and the rows after it), the text SP-PR-5. No other section shows.\nSetting: not a setting",
     "reason": "`S/ProjectsSettings.tsx:66-75` (projects) | W | Serves: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "State \"one Project\"\nThe page shows, in this order: the import row, the alert SP-PR-6, the rows of the Project record with no visible title (Name, Project icon, Pin, Archive), then the sections \"New threads\", \"Actions\", \"Repositories\", \"Worktree layout\" (only when the Project file declares a command), \"Files\", \"Danger\".",
+    "words": "State \"one Project\"\nThe page shows, in this order: the import row, the alert SP-PR-6, the rows of the Project record with no visible title (Name, Project icon, Pin, Archive), then the sections \"New threads\", \"Actions\", \"Repositories\", \"Worktree layout\" (only when the Project file declares a command), \"Files\", \"Danger\".\nSetting: not a setting",
     "reason": "`S/ProjectSettingsPanel.tsx:265-769` (projects) | W | Serves: PJ-05 to PJ-14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Import row, the first block of the page in the two states\nTitle: \"Import projects and their threads\"\nOne row in its own bordered group, with no section title and no description.",
+    "words": "Import row, the first block of the page in the two states\nTitle: \"Import projects and their threads\"\nOne row in its own bordered group, with no section title and no description.\nSetting: not a setting: an action",
     "reason": "`S/ProjectsSettings.tsx:45-57` (projects) | S | Serves: PJ-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Open\" of the import row\n\"Open\"\nA small outline button. A click does nothing in the prototype. In t3code it opens the page `/welcome` at the import part.",
+    "words": "Button \"Open\" of the import row\n\"Open\"\nA small outline button. A click does nothing in the prototype. In t3code it opens the page `/welcome` at the import part.\nSetting: not a setting",
     "reason": "`S/ProjectsSettings.tsx:45-57` (projects) | S: the build decides what opens (see \"Still open\"). | Serves: PJ-12",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text below \"Actions\", state \"All projects\"\n\"Choose a project to manage its name, icon, repositories and actions.\"\nSmall, muted, with the side padding of a row. The last item of the page in this state.",
+    "words": "Text below \"Actions\", state \"All projects\"\n\"Choose a project to manage its name, icon, repositories and actions.\"\nSmall, muted, with the side padding of a row. The last item of the page in this state.\nSetting: not a setting",
     "reason": "`S/ProjectsSettings.tsx:70-75` (projects) | W",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Alert, state \"one Project\", after the import row\n\"Can't find a setting? Keep this project picked above and hop to any other settings page.\"\nAn alert of the default (neutral) kind with an information icon. It cannot be closed.",
+    "words": "Alert, state \"one Project\", after the import row\n\"Can't find a setting? Keep this project picked above and hop to any other settings page.\"\nAn alert of the default (neutral) kind with an information icon. It cannot be closed.\nSetting: not a setting",
     "reason": "`S/ProjectSettingsPanel.tsx:546-555` (projects) | W",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Search targets of the page\n\"Import projects and their threads\", \"Name\", \"Project icon\", \"Pin\", \"Archive\", \"Actions\", \"Create command\", \"Remove command\", \"Project file\", \"Project settings\", \"Remove project\", and the rows of \"New threads\"\nA result of the settings search opens the page and scrolls to the row. A search for a Repository (\"ignore\", \"repository\") jumps to the section \"Repositories\". Most targets exist only when a Project is selected.",
+    "words": "Search targets of the page\n\"Import projects and their threads\", \"Name\", \"Project icon\", \"Pin\", \"Archive\", \"Actions\", \"Create command\", \"Remove command\", \"Project file\", \"Project settings\", \"Remove project\", and the rows of \"New threads\"\nA result of the settings search opens the page and scrolls to the row. A search for a Repository (\"ignore\", \"repository\") jumps to the section \"Repositories\". Most targets exist only when a Project is selected.\nSetting: not a setting",
     "reason": "`S/settingsSearch.ts` (projects-data) | W | Serves: ADR 0062",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -109,7 +109,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Name\"\nTitle: \"Name\". Description: \"The shared name for this project group in the sidebar and thread lists.\"\nNo reset button.",
+    "words": "Row \"Name\"\nTitle: \"Name\". Description: \"The shared name for this project group in the sidebar and thread lists.\"\nNo reset button.\nSetting: not a setting: the name in the Project record",
     "reason": "`S/ProjectSettingsPanel.tsx:564-603` (projects) | W | Serves: PJ-14, PM-11",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -124,7 +124,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Text input of \"Name\"\nAria label: \"Project name\"\nHeight 7, width 64 (full width when the window is narrow). It shows the name. It saves when the focus leaves it. Enter takes the focus away, so Enter saves too. The spaces at the two ends are removed. An empty text is not saved, and no message shows. The new name shows in the confirmation of \"Remove project\". In the prototype the Project picker and the Archive page keep the first name.",
+    "words": "Text input of \"Name\"\nAria label: \"Project name\"\nHeight 7, width 64 (full width when the window is narrow). It shows the name. It saves when the focus leaves it. Enter takes the focus away, so Enter saves too. The spaces at the two ends are removed. An empty text is not saved, and no message shows. The new name shows in the confirmation of \"Remove project\". In the prototype the Project picker and the Archive page keep the first name.\nSetting: as SP-PR-8",
     "reason": "same (projects) | W | Serves: PJ-14",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Project icon\"\nTitle: \"Project icon\"\nThe description shows the current icon (SP-PR-11, SP-PR-12). At the right: the preview, then two buttons.",
+    "words": "Row \"Project icon\"\nTitle: \"Project icon\"\nThe description shows the current icon (SP-PR-11, SP-PR-12). At the right: the preview, then two buttons.\nSetting: not a setting: the icon in the Project record",
     "reason": "`S/ProjectSettingsPanel.tsx:604-649` (projects) | W | Serves: PJ-07, PF-19",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -154,7 +154,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description of \"Project icon\"\n\"Automatic\". For an icon: \"{icon name} · {colour}\", for example \"rocket · blue\". For a monogram: \"{letters} · {colour}\". For an emoji: the emoji. For a file: the path of the file.\nIt changes when a dialog saves.",
+    "words": "Description of \"Project icon\"\n\"Automatic\". For an icon: \"{icon name} · {colour}\", for example \"rocket · blue\". For a monogram: \"{letters} · {colour}\". For an emoji: the emoji. For a file: the path of the file.\nIt changes when a dialog saves.\nSetting: as SP-PR-10",
     "reason": "same (projects-icon) | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -169,7 +169,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description when the icon comes from the Project file\n\"{path} · .cogwork/settings.jsonc\", for example \"apps/desktop/resources/icon.png · .cogwork/settings.jsonc\"\nIt shows when the person chose no icon (\"Automatic\") and the Project file gives an icon path. The preview then shows the file icon. An icon that the person chooses in the app wins over the file. Fixture: cogwork.",
+    "words": "Description when the icon comes from the Project file\n\"{path} · .cogwork/settings.jsonc\", for example \"apps/desktop/resources/icon.png · .cogwork/settings.jsonc\"\nIt shows when the person chose no icon (\"Automatic\") and the Project file gives an icon path. The preview then shows the file icon. An icon that the person chooses in the app wins over the file. Fixture: cogwork.\nSetting: not a setting: the icon path of the Project file",
     "reason": "Cogwork (projects) | W | Serves: PF-19",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Preview of the icon, before the buttons\nA square of size 6. \"Automatic\": the first two letters or digits of the name, in capitals, very small and semibold, on a muted rounded square. An icon: the icon in its colour. A monogram: white letters on a square of its colour. An emoji: the emoji. A file: a general image icon (the prototype does not load the image).",
+    "words": "Preview of the icon, before the buttons\nA square of size 6. \"Automatic\": the first two letters or digits of the name, in capitals, very small and semibold, on a muted rounded square. An icon: the icon in its colour. A monogram: white letters on a square of its colour. An emoji: the emoji. A file: a general image icon (the prototype does not load the image).\nSetting: as SP-PR-10",
     "reason": "`S/ProjectFaviconThumbnail.tsx` (projects-icon) | W; S for a file: the build shows the image. | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -199,7 +199,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset button of \"Project icon\"\nTooltip: \"Reset to default\". Aria label: \"Reset project icon to default\".\nThe button of SP-FR-109, with the tooltip of the machine form also when a Project is selected. It shows when the person chose an icon (the value is not \"Automatic\"). A click gives \"Automatic\".",
+    "words": "Reset button of \"Project icon\"\nTooltip: \"Reset to default\". Aria label: \"Reset project icon to default\".\nThe button of SP-FR-109, with the tooltip of the machine form also when a Project is selected. It shows when the person chose an icon (the value is not \"Automatic\"). A click gives \"Automatic\".\nSetting: as SP-PR-10",
     "reason": "same (projects) | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -214,7 +214,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Choose icon\"\n\"Choose icon\". Aria label: \"Choose a project icon\".\nA small outline button. It opens the dialog \"Choose project icon\" (SP-PR-28).",
+    "words": "Button \"Choose icon\"\n\"Choose icon\". Aria label: \"Choose a project icon\".\nA small outline button. It opens the dialog \"Choose project icon\" (SP-PR-28).\nSetting: as SP-PR-10",
     "reason": "same (projects) | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -229,7 +229,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Choose file\"\n\"Choose file\". Aria label: \"Choose a project icon file\".\nA small outline button. It opens the file dialog (SP-PR-48).",
+    "words": "Button \"Choose file\"\n\"Choose file\". Aria label: \"Choose a project icon file\".\nA small outline button. It opens the file dialog (SP-PR-48).\nSetting: as SP-PR-10",
     "reason": "same (projects) | W | Serves: PJ-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -244,7 +244,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Pin\"\nTitle: \"Pin\". Description: \"Pinned projects come first in project pickers.\"\nNo reset button.",
+    "words": "Row \"Pin\"\nTitle: \"Pin\". Description: \"Pinned projects come first in project pickers.\"\nNo reset button.\nSetting: not a setting: the pin in the Project record",
     "reason": "`S/ProjectSettingsPanel.tsx:652-668` (projects) | W | Serves: PJ-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md"
@@ -259,7 +259,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Switch of \"Pin\"\nAria label: \"Pin project\"\nOff for a new Project. No picker of the prototype changes its order.",
+    "words": "Switch of \"Pin\"\nAria label: \"Pin project\"\nOff for a new Project. No picker of the prototype changes its order.\nSetting: as SP-PR-17",
     "reason": "same | W; S for the order in the pickers. | Serves: PJ-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"
@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Archive\"\nTitle: \"Archive\". Description, not archived: \"Hides the project from project pickers. Threads and files are kept.\" Archived: \"Hidden from project pickers. Threads and files are kept.\"\nThe description and the button change at once.",
+    "words": "Row \"Archive\"\nTitle: \"Archive\". Description, not archived: \"Hides the project from project pickers. Threads and files are kept.\" Archived: \"Hidden from project pickers. Threads and files are kept.\"\nThe description and the button change at once.\nSetting: not a setting: the archive mark in the Project record",
     "reason": "`S/ProjectSettingsPanel.tsx:669-695` (projects) | W | Serves: PJ-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"
@@ -289,7 +289,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button of \"Archive\"\n\"Archive\" or \"Unarchive\"\nA small outline button. No confirmation. In the prototype the Project stays in the Project picker and stays selected.",
+    "words": "Button of \"Archive\"\n\"Archive\" or \"Unarchive\"\nA small outline button. No confirmation. In the prototype the Project stays in the Project picker and stays selected.\nSetting: as SP-PR-19",
     "reason": "same | W; S for the pickers. | Serves: PJ-06",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"
@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\n\"New threads\"\nTwo rows. \"Permissions\" and \"Fallback model\" are not here: they are on the Threads page.",
+    "words": "Section heading\n\"New threads\"\nTwo rows. \"Permissions\" and \"Fallback model\" are not here: they are on the Threads page.\nSetting: not a setting",
     "reason": "`S/ProjectSettingsPanel.tsx:699` (projects) | W | Serves: PJ-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"
@@ -319,7 +319,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Model\"\nTitle: \"Model\". Description: \"Model for new threads in this project.\"\nThe same key as \"Model\" on the Threads page with this Project selected (SP-TH-13): a change in one place shows in the other. The reset button (SP-FR-109, SP-FR-111) has the tooltip \"Reset to inherited value\" (SP-D15). The status line \"OpenCode is turned off.\" shows as in SP-TH-15. Read-only state: SP-PR-250.",
+    "words": "Row \"Model\"\nTitle: \"Model\". Description: \"Model for new threads in this project.\"\nThe same key as \"Model\" on the Threads page with this Project selected (SP-TH-13): a change in one place shows in the other. The reset button (SP-FR-109, SP-FR-111) has the tooltip \"Reset to inherited value\" (SP-D15). The status line \"OpenCode is turned off.\" shows as in SP-TH-15. Read-only state: SP-PR-250.\nSetting: `threads.defaultModel`, default `automatic`, `machine+Project`. The Project file cannot hold it (PF-04: it selects a model); the prototype accepts it there (SP-PR-268).",
     "reason": "`S/ProjectDefaultsSettings.tsx:139-221`, `:356-361` (projects) | W | Serves: MO-01, PJ-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"
@@ -334,7 +334,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Model picker and effort control of SP-PR-22\nAria labels: \"Model: {name}\", \"Model effort: {level}\"\nSP-MP-1 to SP-MP-30.",
+    "words": "Model picker and effort control of SP-PR-22\nAria labels: \"Model: {name}\", \"Model effort: {level}\"\nSP-MP-1 to SP-MP-30.\nSetting: as SP-PR-22, and `threads.defaultModelEffort`",
     "reason": "same (model-picker) | W | Serves: MO-01, MO-07, SP-D6",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"
@@ -349,7 +349,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Workspace\"\nTitle: \"Workspace\". Description: \"Where new threads in this project start.\"\nThe same key as SP-TH-23. The reset button (SP-FR-109, SP-FR-111) shows when the Settings file of the Project holds the key. With no value of the Project, the value of the Project file applies, then the machine value (SP-FR-199). Read-only state: SP-PR-250.",
+    "words": "Row \"Workspace\"\nTitle: \"Workspace\". Description: \"Where new threads in this project start.\"\nThe same key as SP-TH-23. The reset button (SP-FR-109, SP-FR-111) shows when the Settings file of the Project holds the key. With no value of the Project, the value of the Project file applies, then the machine value (SP-FR-199). Read-only state: SP-PR-250.\nSetting: `threads.workspace`, default `local`, `machine+Project+Project file`",
     "reason": "`S/ProjectDefaultsSettings.tsx:222-268` (projects) | W | Serves: GI-01, PJ-10, PF-05",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"
@@ -364,7 +364,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Select of \"Workspace\"\nAria label: \"Default workspace\". Options: \"Current checkout\", \"New worktree\".\nAs SP-TH-24 (the select of SP-FR-98 to SP-FR-100).",
+    "words": "Select of \"Workspace\"\nAria label: \"Default workspace\". Options: \"Current checkout\", \"New worktree\".\nAs SP-TH-24 (the select of SP-FR-98 to SP-FR-100).\nSetting: as SP-PR-24",
     "reason": "same (row) | W | Serves: GI-01",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"
@@ -379,7 +379,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The page of a Project that was removed\n\"This project is no longer available.\"\nSmall, muted, centred. It replaces all blocks of the page, also the import row. The heading and the Project picker stay. In the prototype the Project stays selected and stays in the picker.",
+    "words": "The page of a Project that was removed\n\"This project is no longer available.\"\nSmall, muted, centred. It replaces all blocks of the page, also the import row. The heading and the Project picker stay. In the prototype the Project stays selected and stays in the picker.\nSetting: not a setting",
     "reason": "`S/ProjectSettingsPanel.tsx:238-246` (projects) | W | Serves: PJ-13",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"
@@ -394,7 +394,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Prototype control on that page\n\"Prototype: put the project back\"\nA very small outline button below the text. It restores the Project. Not part of the product.",
+    "words": "Prototype control on that page\n\"Prototype: put the project back\"\nA very small outline button below the text. It restores the Project. Not part of the product.\nSetting: not a setting",
     "reason": "Cogwork (projects) | W",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"

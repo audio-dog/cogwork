@@ -1,0 +1,269 @@
+[
+  {
+    "id": "TL-8.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent on Claude Code read the lines 10 to 20 of `src/app.ts`, and a person clicks the row of the call. The row opens and shows \"L10-20\" and the panel \"File contents\" with the text of the lines.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-212", "HE-07"]
+  },
+  {
+    "id": "TL-8.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a file read of the lines 10 to 20 of `src/app.ts` is open. Each line of the panel \"File contents\" has its line number, from 10 to 20, and the code has syntax colours.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["MA-609", "LP-212"]
+  },
+  {
+    "id": "TL-8.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent searched the text \"port\" and got three matches in `src/a.ts` and one match in `src/b.ts`. A person clicks the row of the call. The row opens and shows the three matches below `src/a.ts` and the one match below `src/b.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-213"]
+  },
+  {
+    "id": "TL-8.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a search with three matches in `src/a.ts` is open. The line of `src/a.ts` shows \"3 matches\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-213"]
+  },
+  {
+    "id": "TL-8.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a search for the text \"port\" is open. Each \"port\" in the lines of the matches is highlighted.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-213"]
+  },
+  {
+    "id": "TL-8.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent on Claude Code searched the web and got two results. A person clicks the row of the call. The row opens and shows the title of each result as a link.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-215", "HE-07"]
+  },
+  {
+    "id": "TL-8.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of a web search is open. A person clicks a result. The system browser opens the address of the result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["FS-A2", "LP-215"]
+  },
+  {
+    "id": "TL-8.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent on Claude Code looked at the image files `before.png` and `after.png` in one work group. Below the group, a strip shows a thumbnail of each of the two images.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-216"]
+  },
+  {
+    "id": "TL-8.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tool of an MCP server gave a result with an image. A person clicks the row of the call. The row opens and shows the image.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["ET-7"]
+  },
+  {
+    "id": "TL-8.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent read three files and searched files, and then it wrote a text. The timeline shows the calls as one line: \"Read 3 files and searched files\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-210", "AS-5708"]
+  },
+  {
+    "id": "TL-8.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows the line \"Read 3 files and searched files\". A person clicks it. The list \"Tool calls\" opens and shows one row for each call.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "TL-8.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A work group has 40 calls, and a person opens it in a window that is 1,000 px high. The list \"Tool calls\" is at most 18rem high, and it scrolls.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "TL-8.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 400 px high, and a person opens a work group with 40 calls. The list \"Tool calls\" is at most half of the height of the window.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "TL-8.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent made one call between two texts: it read `src/app.ts`. The timeline shows the call as its own row, with no group and no list \"Tool calls\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "TL-8.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent read two files, and a third call that runs `pnpm test` is open. The line of the work group shows \"Running pnpm\", and it does not show \"Read 2 files\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "TL-8.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last call of a work group is a command that failed. The accessible name of the line of the group ends with \", tool call failed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "TL-8.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent called the tool `lookup` of the MCP server \"docs\" with the argument `query: \"port\"`, and the result is \"9334\". The timeline shows a row for the call with the name `lookup` and the name of the server \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["MA-429", "HT-105"]
+  },
+  {
+    "id": "TL-8.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of the completed call of the tool `lookup` with the argument `query: \"port\"` and the result \"9334\" is closed. A person clicks it. The row opens and shows the name, the argument, the state and the result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["MA-429"]
+  },
+  {
+    "id": "TL-8.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls a tool of its Harness with a name that Cogwork does not know, `frobnicate`. The timeline shows a row with the name `frobnicate`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["MA-429"]
+  },
+  {
+    "id": "TL-8.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tool of an MCP server gave the result `42`. A person opens the row of the call. The result shows \"42\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["MA-703", "MA-429"]
+  },
+  {
+    "id": "TL-8.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A tool of an MCP server gave a text of 300 KiB. A person opens the row of the call. The result shows the last line of the text, and it does not have the first line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["SS-A3", "SS-21"]
+  },
+  {
+    "id": "TL-8.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent on Cursor calls the Tool `thread-read`. The timeline shows the call as each other Tool call, with the name `thread-read`, and not with the name `mcp`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["PH-62", "HE-09"]
+  },
+  {
+    "id": "TL-8.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\", and the agent read `src/app.ts` at 16:30 of the same day. A person puts the pointer on the row of the call. The row shows \"16:30\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineRowParts.tsx#L14"
+    ],
+    "proof": "scenario",
+    "feature": "TL-8",
+    "cites": ["MA-621"]
+  }
+]

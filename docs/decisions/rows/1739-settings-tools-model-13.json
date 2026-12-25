@@ -1,0 +1,17 @@
+[
+  {
+    "id": "SP-MP-54",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The effort menu when the stored level is not a level of the Harness\nButton: \"Effort\"\nNo item of the menu is checked. In the prototype this state cannot occur: Claude and Codex each have the four values.\nSetting: the effort setting",
+    "reason": "Cogwork (model-picker)\nW (no fixture)\nMO-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

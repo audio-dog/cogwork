@@ -1,0 +1,354 @@
+[
+  {
+    "id": "ST-06.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance. Above the heading \"Color scheme\", the page has the heading \"Colors & themes\", which only a screen reader gets.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-1"]
+  },
+  {
+    "id": "ST-06.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Colors & themes\" in Settings and clicks the result \"Colors & themes\". The page Appearance shows with the focus on the section \"Colors & themes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-1"]
+  },
+  {
+    "id": "ST-06.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The system has dark colors, and the tile \"Light\" is selected. A person clicks the tile \"System\". The full app shows dark colors, and only the tile \"System\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-4", "SP-AP-7", "SP-AP-160"]
+  },
+  {
+    "id": "ST-06.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tile \"System\" is selected. A person moves the pointer to the tile \"Light\". The tile \"Light\" has a faint accent background, and the tile \"Dark\" does not.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-7"]
+  },
+  {
+    "id": "ST-06.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The light circle of \"Ocean\" is not selected. A person moves the pointer to it. The circle is 5% larger than before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-16"]
+  },
+  {
+    "id": "ST-06.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The light circle of \"Cogwork\" is selected. A person moves the pointer to it. The circle has the same size as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-16", "SP-AP-19"]
+  },
+  {
+    "id": "ST-06.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the keyboard focus to the light circle and then to the dark circle of \"Ocean\". The circle with the focus shows an outline of 2 px.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-16", "SP-AP-17"]
+  },
+  {
+    "id": "ST-06.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Grove\" is the theme of light mode only. The accessible name of the light circle of \"Grove\" is \"Use Grove for light mode, currently active\", that of its dark circle is \"Use Grove dark mode\", and that of its name button is \"Use Grove theme\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-167", "SP-AP-21", "SP-AP-17"]
+  },
+  {
+    "id": "ST-06.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has the color scheme `system`, which is the default. A person opens the page Appearance. The button \"Reset Color scheme to default\" shows after the heading \"Color scheme\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-236", "SP-FR-110", "SP-AP-195", "AS-3301"]
+  },
+  {
+    "id": "ST-06.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `default`, the id of \"Cogwork\", for the theme of light mode. A person opens the page Appearance. The button \"Reset Themes to default\" shows after the heading \"Themes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-236", "SP-FR-110", "SP-AP-195", "AS-3301"]
+  },
+  {
+    "id": "ST-06.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has the color scheme `\"purple\"`, and the page Appearance is open. A person clicks the button \"Reset Color scheme to default\". The file has no color scheme, and the warning text below the heading \"Color scheme\" goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-FR-110", "SP-FR-109", "SP-FR-146", "AS-3301"]
+  },
+  {
+    "id": "ST-06.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The color scheme is \"Dark\", \"Ocean\" is the theme, and the headings \"Color scheme\" and \"Themes\" each have a reset button. A person changes the file `settings.jsonc` by hand, and the file does not parse. The two headings have no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-FR-112", "SP-FR-116", "SP-AP-182", "AS-3301"]
+  },
+  {
+    "id": "ST-06.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person moves the pointer to the card \"Ocean\", and then to its light circle. Each time, the only tooltip that shows is \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["AS-3301", "SP-FR-116", "SP-FR-172", "SP-AP-182", "SP-AP-168"]
+  },
+  {
+    "id": "ST-06.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person moves the keyboard focus with Tab to the tile \"Dark\", and then to the light circle of \"Ocean\". Each time, a focus ring shows around the control, and a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-FR-117", "SP-FR-116", "SP-FR-172", "AS-3301"]
+  },
+  {
+    "id": "ST-06.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person moves the keyboard focus with Tab to the tile \"Dark\" and presses Enter and Space, and then does the same on the light circle of \"Ocean\". The tile \"Dark\" and the circle are not selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-FR-117", "SP-AP-182", "AS-3301"]
+  },
+  {
+    "id": "ST-06.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has the theme `\"neon\"` for light mode, and no theme has this id. A person opens the page Appearance. A banner has the title \"1 problem\", the light circle of \"Cogwork\" is selected, and the text \"settings.jsonc \"neon\" is not valid. Expected a theme of this machine. The value is ignored.\" shows below the heading \"Themes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["AS-3301", "SP-AP-236", "SP-AP-182", "SP-FR-132", "SP-FR-144", "SP-FR-146"]
+  },
+  {
+    "id": "ST-06.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance is open, and no file has a problem. A person writes the color scheme `\"purple\"` into the file `settings.jsonc` by hand. With no restart, a banner has the title \"1 problem\", and a warning text shows below the heading \"Color scheme\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-FR-207", "SP-FR-144", "SP-FR-146"]
+  },
+  {
+    "id": "ST-06.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The color scheme is \"Dark\", the system has light colors, and the file `settings.jsonc` then does not parse. A person presses `Mod+Alt+Shift+A` in a thread. The app stays dark, and a toast shows \"Couldn’t save theme selection\" and \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["AS-3316", "SP-AP-166", "SP-FR-172"]
+  },
+  {
+    "id": "ST-06.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme is \"Cogwork\", and the file `settings.jsonc` does not parse. A person presses `Mod+Alt+A` and selects \"Ocean\" in the command palette. The app keeps the colors of \"Cogwork\", and a toast shows \"Couldn’t save theme selection\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["AS-3316", "SP-AP-166", "KB-72"]
+  },
+  {
+    "id": "ST-07.133",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Cogwork\" is the theme. A person clicks the button \"Duplicate Ocean\". The field \"Background hex value\" has the background color of \"Ocean\", and the app shows the colors of \"Ocean\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L803"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-198", "SP-AP-200"]
+  },
+  {
+    "id": "ST-07.134",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Create theme\". The panel is at the lower right of the window.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1207"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-199"]
+  },
+  {
+    "id": "ST-07.135",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme editor is open. A person drags its header past the left edge, the right edge and the top edge of the window. Each time, the full width and the header of the panel stay in the window.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L307"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-199"]
+  },
+  {
+    "id": "ST-07.136",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme editor is open. A person drags its header past the bottom edge of the window. The header of the panel stays in view at the bottom.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L306"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-199"]
+  },
+  {
+    "id": "ST-07.137",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme editor is open. A person drags its lower right corner to its upper left corner. The panel is 280 px wide and 220 px high.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L302"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-199"]
+  },
+  {
+    "id": "ST-07.138",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Create theme\" is open with \"Dark\" selected in \"Theme appearance\". A person types \"Dusk\" as the name and clicks \"Create theme\" at the foot of the panel. The card \"Dusk\" has one circle, for dark mode.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L914"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-202", "SP-AP-210"]
+  },
+  {
+    "id": "ST-07.139",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Fjord\" came from a VS Code file. A person clicks \"Edit Fjord\". The switch \"Use advanced theme colors\" is on, and the panel shows the five groups of color fields.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L423"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-203", "SP-AP-204"]
+  },
+  {
+    "id": "ST-07.140",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person made the custom theme \"Rosewood\" with the two colors of the simple form. The person clicks \"Edit Rosewood\". The switch \"Use advanced theme colors\" is off, and the panel shows only \"Background\" and \"Accent color\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L423"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-203"]
+  },
+  {
+    "id": "ST-07.141",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the button \"Duplicate Ocean\". The switch \"Use advanced theme colors\" is on.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L423"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-203", "SP-AP-204"]
+  },
+  {
+    "id": "ST-07.142",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Create theme\" is open, the switch \"Use advanced theme colors\" is on, and a person changed \"Sidebar background\" to `#ff0000`. The person turns the switch off. The sidebar of the app is not red, and the panel shows \"Two colors, rest derived\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L770"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-203", "SP-AP-204"]
+  },
+  {
+    "id": "ST-07.143",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Create theme\" is open. A person types \"zzz\" into the field \"Background hex value\". The field shows as not valid, and the background of the app does not change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L400"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-206"]
+  }
+]

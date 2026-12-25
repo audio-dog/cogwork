@@ -109,7 +109,7 @@
     "ticket": 1730,
     "kind": "finding",
     "system": "shared",
-    "words": "Codex asks by the annotations, as this ticket says, and in Full access also. The adapter accepts that request (BG-18), or the entry has `default_tools_approval_mode: \"approve\"` [R].",
+    "words": "Codex asks by the MCP annotations of a Cogwork Tool. A Tool with `readOnlyHint: true` does not ask. A Tool with `destructiveHint: false` and `openWorldHint: false` does not ask. A destructive, open-world Tool asks the person in Supervised and in Auto-accept edits; in Auto the reviewer agent of Codex answers; in Full access Codex also sends the request. A missing `destructiveHint` or `openWorldHint` counts as true. In Full access the adapter accepts the request with no person (BG-18). The key `default_tools_approval_mode: \"approve\"` in the entry also stops the request. Plan mode of Codex stops no Cogwork Tool. Ran.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": {
       "none": "a finding of the prototype"

@@ -1,0 +1,370 @@
+[
+  {
+    "id": "TC-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Continue threads after restarts\" is off, and the agent works in a thread. The app starts again on the same Data folder. The agent does not work in the thread, and the primary button of the composer is \"Resume thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["HI-06", "SL-32", "SP-TH-87"]
+  },
+  {
+    "id": "TC-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects a Project on the page Threads and turns \"Continue threads after restarts\" off. The agent works in a thread of that Project and in a thread of a different Project, and the app starts again. Only the thread of the different Project continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-TH-35", "SP-TH-87"]
+  },
+  {
+    "id": "TC-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread that a person snoozed for 3 hours. The app starts again on the same Data folder. The agent does not work in the thread, and the thread stays in the shelf \"Snoozed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["PO-43", "PO-A4"]
+  },
+  {
+    "id": "TC-09.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits in a chat thread. The app starts again on the same Data folder. No turn starts in the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L57",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/updating.md#L24"
+    ],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["HI-47"]
+  },
+  {
+    "id": "TC-09.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question of the agent waits in a chat thread. The app starts again on the same Data folder, and no turn starts. A person answers the question, and the Harness gets the answer as a message that starts a turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L57",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/updating.md#L24"
+    ],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["HI-47"]
+  },
+  {
+    "id": "TC-09.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Continue threads after restarts\" is off, and the agent works in the thread of an active Run. The app starts again on the same Data folder. The agent works again in the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["CM-04", "SL-32", "HI-06"]
+  },
+  {
+    "id": "TC-09.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Continue threads after restarts\" is on. The app starts again 3 times while one turn of a chat thread runs, each time 1 minute after the time before. After the third start the agent works again in the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["PO-06"]
+  },
+  {
+    "id": "TC-09.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in the thread of an active Run. The app starts again 4 times while the turn runs, each time 1 minute after the time before. After the fourth start the row of the thread shows \"Failed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["CM-04", "SL-32"]
+  },
+  {
+    "id": "TC-09.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits in the thread of an active Run. The app starts again on the same Data folder. The request shows \"Provider process is gone. Interrupt or restart the run to respond.\", and the agent asks again with a new request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-12", "NW-41", "LP-258", "AS-6207"]
+  },
+  {
+    "id": "TC-09.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a chat thread ended, and a Subagent works in the background. The Harness process ends by itself. A turn starts with no act of a person, and the Harness gets a message with the text \"Note: the agent runtime process exited, and this background work was cancelled before it finished.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/RestartBackgroundNote.ts#L143"
+    ],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["HI-06", "SL-34", "PO-41"]
+  },
+  {
+    "id": "TC-09.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Continue threads after restarts\" is off. The turn of a chat thread ended, and a Subagent works in the background. The Harness process ends by itself, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SL-34", "HI-06"]
+  },
+  {
+    "id": "TC-09.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a chat thread ended, and a dev server that the agent did not mark runs in the background. The Harness process ends by itself. No turn starts, and the list of background work shows the dev server as lost.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["PO-A2", "HI-06", "PO-41"]
+  },
+  {
+    "id": "TC-09.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness process ended, and only a dev server that the agent did not mark was lost. A person sends a message. The Harness gets the message with the text \"Note: the agent runtime process exited, and this background work was cancelled before it finished.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/RestartBackgroundNote.ts#L143"
+    ],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["HI-06", "PO-41", "SL-34"]
+  },
+  {
+    "id": "TC-09.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a chat thread ended, and a Subagent works in the background. The app starts again on the same Data folder. A turn starts with no act of a person, and the Harness gets a message with the text \"Note: the Cogwork server restarted, and this background work was cancelled before it finished.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/RestartBackgroundNote.ts#L143"
+    ],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["HI-06", "SL-34"]
+  },
+  {
+    "id": "TC-09.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"GPT-5.6\", and its account has usage. The agent works in a thread on \"Opus 5\". The app starts again on the same Data folder, and the turn that continues stops at a usage limit. The thread shows \"Usage limit reached\", the model button of the composer shows \"Opus 5\", and no turn of \"GPT-5.6\" starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["HA-26", "LP-268"]
+  },
+  {
+    "id": "TC-09.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in two threads. The app quits, the working folder of the first thread is removed from the disk, and the app starts again. The agent works again in the second thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["PO-43", "PO-44"]
+  },
+  {
+    "id": "TC-09.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings. The section \"Restarts\" is between the sections \"Usage limits\" and \"Auto-settle\", and it has one row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-TH-34", "SP-TH-104", "SP-Q200"]
+  },
+  {
+    "id": "TC-09.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings. The row \"Continue threads after restarts\" has the description \"Automatically resume interrupted threads after an update, crash, or machine restart.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-TH-35", "SP-TH-105"]
+  },
+  {
+    "id": "TC-09.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings the first time. The switch \"Continue threads after restarts\" is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-TH-36", "HI-06"]
+  },
+  {
+    "id": "TC-09.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns the switch \"Continue threads after restarts\" off with \"All projects\" selected. The machine Settings file has the key `threads.continueAfterRestart` with the value `false`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-TH-36", "SP-TH-35", "SP-TH-78"]
+  },
+  {
+    "id": "TC-09.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Continue threads after restarts\" is off. A person clicks the button \"Reset Continue threads after restarts to default\" of the row, which has the tooltip \"Reset to default\". The switch is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-TH-2", "SP-TH-36"]
+  },
+  {
+    "id": "TC-09.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file does not parse. A person moves the pointer to the switch \"Continue threads after restarts\", which does not react, and the tooltip is \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-TH-4"]
+  },
+  {
+    "id": "TC-09.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has the text \"yes\" for `threads.continueAfterRestart`. A person opens the page Threads. The row \"Continue threads after restarts\" shows \"settings.jsonc \"yes\" is not valid. Expected true or false. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-TH-5"]
+  },
+  {
+    "id": "TC-09.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of a Project has the key `threads.continueAfterRestart`, and the Project is selected on the page Threads. The row \"Continue threads after restarts\" shows \"This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-TH-102", "SP-TH-118", "SP-TH-128"]
+  },
+  {
+    "id": "TC-09.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Continue threads after restarts\" in Settings. The result \"Continue threads after restarts\" has \"Threads › Restarts\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-09",
+    "cites": ["SP-TH-6", "SP-TH-34"]
+  },
+  {
+    "id": "TC-10.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person approved the custom worktree command `create` of the Project, and the command ends with exit code 1. The person sends the first message of a thread in New worktree mode. The thread shows the worktree setup card with \"Worktree setup failed\" and the controls \"Retry\", \"Work locally\" and \"Open terminal\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L58"
+    ],
+    "proof": "scenario",
+    "feature": "TC-10",
+    "cites": ["HI-56", "GC-06", "LP-242", "PF-11", "AS-4609"]
+  },
+  {
+    "id": "TC-10.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person approved the custom worktree command `create` of the Project, and the command ends with exit code 1. The person sends the first message of a thread in New worktree mode. The Harness gets no message, and the timeline shows no reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-10",
+    "cites": ["HI-56", "GC-06", "PF-11"]
+  },
+  {
+    "id": "TC-10.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approved command `create` calls a script of the Project that ends with exit code 1, and the worktree setup card of a new thread shows \"Worktree setup failed\". A person corrects the script, does not change the command, and clicks \"Retry\". The worktree folder is on the disk, and the agent starts in it with the first message of the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L58"
+    ],
+    "proof": "scenario",
+    "feature": "TC-10",
+    "cites": ["HI-56", "GC-06", "PF-11"]
+  },
+  {
+    "id": "TC-10.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree setup card of a new thread shows \"Worktree setup failed\", and the approved command `create` still ends with exit code 1. A person clicks \"Retry\". The card shows \"Worktree setup failed\" and \"Retry\" again, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-10",
+    "cites": ["HI-56", "GC-06", "PF-11", "AS-4609"]
+  },
+  {
+    "id": "TC-10.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree setup card of a new thread shows \"Worktree setup failed\". A person types a second message, and the send button is disabled with the status text \"Worktree setup failed\". The person presses Enter. No turn starts, the text stays in the composer, and the card stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-10",
+    "cites": ["GC-06", "AS-4609"]
+  },
+  {
+    "id": "TC-10.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree setup card of a new thread shows its failure. A person clicks \"Work locally\". The agent starts in the Project folder with the first message of the thread, and the details card shows \"Current checkout\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-10",
+    "cites": ["GC-06"]
+  },
+  {
+    "id": "TC-10.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree setup card of a new thread shows its failure. The thread has one button \"Retry\", and the button is in the card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-10",
+    "cites": ["GC-06", "LP-222", "AS-5703"]
+  }
+]

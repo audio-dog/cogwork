@@ -4,7 +4,7 @@
     "ticket": 1755,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "Each other case: the Run is active and does not wait for the person",
+    "words": "Rule 9 of 9 for the status of a Run; the first rule that matches gives the status (WR-Q2). When: each other case: the Run is active and does not wait for the person. Group in Runs: \"Working\". Each list row: \"Working\", with the time. Banner: \"Working\". Icon: `RiLoader2Line`, still. Colour: info.",
     "reason": "`runs-data.ts` | W | Working | Working, with the time | Working | `RiLoader2Line` | info Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
@@ -68,7 +68,7 @@
     "ticket": 1755,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "\"Open workflow\" opens the Workflows mode with that Workflow open (WR-72). \"Open workflow\" finds the Workflow by the id in the Run record, not by its name. For a Workflow that is deleted, the banner shows the name and \"deleted\", and no \"Open workflow\" button.",
+    "words": "\"Open workflow\" opens the Workflows mode with that Workflow open (WR-72). It closes an open review of an import, so the Workflow shows. It finds the Workflow by the id in the Run record, not by its name. For a Workflow that is deleted, the banner shows the name and \"deleted\", and no \"Open workflow\" button.",
     "reason": "Inherited: `notices.tsx` | W | Serves: WR-D6 Change (2026-12-18): WM-52. Cogwork keeps the revision that a Run used (WM-21); a view of it is a later feature. **The ask bounds the design.**",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md",
@@ -99,7 +99,7 @@
     "ticket": 1755,
     "kind": "prototype-item",
     "system": "afk",
-    "words": "A queued entry is not a Run: Cogwork writes the Run record at the start (WM-40). It is one Work item that waits in the queue for one Workflow (WM-55). Its row and its notice show the reason of the wait (NW-22), for example \"No free slot\", \"Retry at 14:05\" or \"Claude is signed out\", and no position in the queue. When the wait is for a retry time (WM-43), the thread of the earlier Run exists, and its row shows \"Queued\" with that reason. This Run has no thread yet. No banner and no composer.",
+    "words": "A queued entry is not a Run: Cogwork writes the Run record at the start (WM-40). It is one Work item that waits in the queue for one Workflow (WM-55). Its row shows the reason of the wait (NW-22), for example \"No free slot\", \"Retry at 14:05\" or \"Claude is signed out\", and no position in the queue. A click on the row opens a notice in place of the thread. The notice has the top bar with the breadcrumb and with no panel controls (WR-G4). In the centre it has the title \"Queued: {the reason of the wait}\", for example \"Queued: No free slot\", and below it the text \"This Work item has no thread yet. Its thread starts when its Run starts. {Trigger}.\" The notice has no Run banner and no composer. When the wait is for a retry time (WM-43), the thread of the earlier Run exists: its row shows \"Queued\" with that reason, and a click opens that thread and not the notice.",
     "reason": "`runs-strip.tsx` (`QueuedRunBody`) | W | Serves: NW-06, WR-A3",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md",

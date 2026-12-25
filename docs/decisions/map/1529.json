@@ -1,0 +1,30 @@
+[
+  {
+    "ticket": 1529,
+    "read": "30cbad31",
+    "statements": 80,
+    "items": [
+      {
+        "words": "The Usage page prototype: US-11. The turn rows have no limit, so a retention of the Usage page is a",
+        "rows": ["MA-401"]
+      },
+      {
+        "words": "For the build: a fork point must be the end of a turn",
+        "rows": ["MA-402"]
+      },
+      {
+        "words": "the cursor that a client continues from must be a cursor of the thread itself",
+        "rows": ["MA-403"]
+      },
+      {
+        "words": "A read up to a fork point before the rewind shows the turn, and a read up to a later fork point gets",
+        "rows": ["MA-404"]
+      },
+      {
+        "words": "A tool approval of the core, and a Subagent, did not run through it. The docs and the source do not",
+        "rows": [],
+        "none": "duplicate: The item of #1728 \"The events of a child thread are not on the feed of its root [S].\""
+      }
+    ]
+  }
+]

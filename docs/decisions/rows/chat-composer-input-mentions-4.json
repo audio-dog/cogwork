@@ -1,0 +1,61 @@
+[
+  {
+    "id": "CO-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Review\" and the chip \"#15\" of a pull request. A person clicks \"Remove #15\" on the chip. The composer has only the text \"Review\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Review\" and the chip of the pull request 15. A person sends the message. The fake Harness gets \"Review\" with the number 15 and the address of the pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": []
+  },
+  {
+    "id": "CO-09.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the chip \"#15\" of the pull request \"Repair the port\". The bubble in the timeline shows the chip with a pull request icon. The person puts the pointer on the chip. The tooltip \"Repair the port\" shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-messages-context-chips.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "CO-09.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the chip \"#15\" of a pull request. The app starts again. The bubble of the message shows the chip \"#15\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["MA-434", "LP-233"]
+  },
+  {
+    "id": "CO-09.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories \"api\" and \"web\". \"api\" has the pull request 7, and \"web\" has the pull request 9. A person clicks the row \"web\" in the part \"Repositories\" of the thread details card and types `#` in the composer. The menu has the row \"#9\", and it has no row \"#7\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-09",
+    "cites": ["MA-905", "AS-4105", "PM-24", "AS-4605"]
+  }
+]

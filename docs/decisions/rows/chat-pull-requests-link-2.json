@@ -1,0 +1,379 @@
+[
+  {
+    "id": "SC-01a.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"not a host\" in the field \"Host\" and a token in the field \"Token\", and clicks \"Save\". The details show \"Enter a valid host name, for example github.com.\", and the line below the fields is \"No token saved; Cogwork uses GH_TOKEN or the gh login.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-85", "AS-4903"]
+  },
+  {
+    "id": "SC-01a.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person saves a token for github.com. The file `credentials.json` in the Data folder has the token, and `settings.jsonc` does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-85", "SP-SC-29", "SP-SC-116"]
+  },
+  {
+    "id": "SC-01a.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person saves a token for github.com. The app starts again, and the details of the row \"GitHub\" show \"Saved for github.com.\" and the placeholder \"Stored secret, enter a new value to replace\" in the field \"Token\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-85"]
+  },
+  {
+    "id": "SC-01a.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No token is saved. A person types a token in the field \"Token\", goes to the page \"General\" with no click on \"Save\", and comes back to the details of the row \"GitHub\". The field \"Token\" has a text, the button \"Save\" is enabled, and the line below the fields is \"No token saved; Cogwork uses GH_TOKEN or the gh login.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-123", "AS-4904"]
+  },
+  {
+    "id": "SC-01a.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` has the logins \"octocat\", which is active, and \"octo-work\" for github.com. A person opens the details of the row \"GitHub\". Below \"github.com\", a line has the label \"Account\" and the select \"GitHub account for github.com\", which shows \"Active gh account (octocat)\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-37", "SP-SC-38"]
+  },
+  {
+    "id": "SC-01a.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` has the logins \"octocat\", which is active, and \"octo-work\" for github.com. A person opens the select \"GitHub account for github.com\". It has \"Active gh account (octocat)\" with a check, \"octocat\" and \"octo-work\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-38", "SP-SC-39", "SP-SC-40"]
+  },
+  {
+    "id": "SC-01a.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The select \"GitHub account for github.com\" shows \"Active gh account (octocat)\". A person picks \"octo-work\". The row \"GitHub\" shows \"Authenticated as octo-work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-39", "SP-SC-20"]
+  },
+  {
+    "id": "SC-01a.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person picks \"octo-work\" in the select \"GitHub account for github.com\". The app starts again, and the select shows \"octo-work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-87", "SP-SC-116"]
+  },
+  {
+    "id": "SC-01a.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No token is saved, `GH_TOKEN` is not set, and a person picked \"octo-work\" for github.com. The clock moves 5 minutes forward with a linked pull request in a thread. The fake GitHub gets the token that `gh` has for \"octo-work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-118", "SP-SC-87", "SP-SC-39"]
+  },
+  {
+    "id": "SC-01a.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` has one login, \"sam-rivera\", for github.acme.dev. A person opens the details of the row \"GitHub\". The host \"github.acme.dev\" has the line \"Signed in as sam-rivera\" and no select.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-35", "SP-SC-37"]
+  },
+  {
+    "id": "SC-01a.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` has a login for github.com and one for github.acme.dev. A person opens the details of the row \"GitHub\". The hosts \"github.com\" and \"github.acme.dev\" show, and the switch of each one is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-34", "SP-SC-36"]
+  },
+  {
+    "id": "SC-01a.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` has two logins for github.com. A person turns off \"Use GitHub on github.com\". The select \"GitHub account for github.com\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-37", "SP-SC-36"]
+  },
+  {
+    "id": "SC-01a.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns off \"Use GitHub on github.com\". The app starts again, and the switch is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-87", "SP-SC-116"]
+  },
+  {
+    "id": "SC-01a.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No token is saved, `GH_TOKEN` is not set, `gh` has the login \"octocat\" for github.com, and a thread has a linked pull request. A person turns off \"Use GitHub on github.com\", and the clock moves 5 minutes forward. After the click, the fake GitHub gets no request with the token that `gh` has for \"octocat\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-36", "SP-SC-87"]
+  },
+  {
+    "id": "SC-01a.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Active gh account (octocat)\" is picked for github.com. \"octo-work\" becomes the active login of `gh`, and a person clicks \"Rescan Git and hosting integrations\". The select shows \"Active gh account (octo-work)\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-38", "SP-SC-13", "SP-SC-78"]
+  },
+  {
+    "id": "SC-01a.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A token is saved for github.com, `GH_TOKEN` is set, and `gh` has a login. The clock moves 5 minutes forward with a linked pull request in a thread. The fake GitHub gets the saved token.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-118"]
+  },
+  {
+    "id": "SC-01a.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No token is saved, `GH_TOKEN` is set, and `gh` has a login. The clock moves 5 minutes forward with a linked pull request in a thread. The fake GitHub gets the value of `GH_TOKEN`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-118"]
+  },
+  {
+    "id": "SC-01a.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No token is saved, `GH_TOKEN` is not set, and \"octocat\" is the active login of `gh`. The clock moves 5 minutes forward with a linked pull request in a thread. The fake GitHub gets the token that `gh` has for \"octocat\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-118"]
+  },
+  {
+    "id": "SC-01a.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` is not on the machine, and `GH_TOKEN` is not set. A person saves a token for github.com and opens a thread whose branch has an open pull request. The details card shows the pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-118", "SP-SC-26"]
+  },
+  {
+    "id": "SC-01a.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The token that is saved is of the account \"octo-work\", and `gh` has the login \"octocat\". The agent runs `gh pr view` in a turn. The thread and the row \"GitHub\" show no warning about two accounts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-118"]
+  },
+  {
+    "id": "SC-01a.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page \"Source control & issues\". A person opens the details of the row \"GitHub\". The row has the same content as with \"All projects\", its controls react, and it has no control that selects a credential for the Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-118", "SP-SC-106"]
+  },
+  {
+    "id": "SC-01a.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` has two logins for github.com. A person opens the details of the row \"GitHub\". Each account name shows as its text, and no button shows or hides the names.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-41", "SP-SC-33", "SP-SC-105", "SP-D12"]
+  },
+  {
+    "id": "SC-01a.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"gh token\" in the search field of Settings. The results have \"GitHub\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-25"]
+  },
+  {
+    "id": "SC-01a.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search of Settings shows the result \"GitHub\". A person clicks it. The page \"Source control & issues\" shows with the focus on the row \"GitHub\", and the details of the row are open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-25"]
+  },
+  {
+    "id": "SC-01a.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the button at the right of the heading \"Version Control\". A tooltip above it shows \"Rescan Git and hosting integrations\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-13", "SP-SC-107"]
+  },
+  {
+    "id": "SC-01a.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page \"Source control & issues\" is open, and `gh` has no login. \"octocat\" signs in with `gh`, and a person clicks \"Rescan Git and hosting integrations\". The row \"GitHub\" shows \"Authenticated as octocat\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-13", "SP-SC-78"]
+  },
+  {
+    "id": "SC-01a.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` is not on the machine, and no token is saved. A person opens the details of the row \"GitHub\". The row has no version and shows \"Not available on this machine: Install the GitHub command-line tool (`gh`) via https://cli.github.com/ or your package manager (for example `brew install gh`).\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlSettings.tsx#L185"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-82", "AS-4901"]
+  },
+  {
+    "id": "SC-01a.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` is not on the machine. A person opens the details of the row \"GitHub\". The fields \"Host\" and \"Token\" show, and no text and no host of `gh` shows below them.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-82", "SP-SC-83"]
+  },
+  {
+    "id": "SC-01a.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` is on the machine with no login, and no token is saved. A person opens the page \"Source control & issues\". The row \"GitHub\" shows the badge \"Not authenticated\" and \"GitHub is not authenticated on this machine. Sign in or configure the gh tool on this machine to enable pull request features.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlSettings.tsx#L241"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-82", "SP-SC-21", "AS-4901"]
+  },
+  {
+    "id": "SC-01a.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` is on the machine with no login. A person opens the details of the row \"GitHub\". Below the token fields, the details show \"Sign in with `gh auth login` on this machine, then rescan to choose accounts here.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlAccountSettings.tsx#L112"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-83", "AS-4901"]
+  },
+  {
+    "id": "SC-01a.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh auth status` gives an output that Cogwork cannot read, with the first line \"keyring locked\". A person opens the page \"Source control & issues\". The row \"GitHub\" shows \"Could not verify GitHub. keyring locked\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlSettings.tsx#L255"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-82"]
+  },
+  {
+    "id": "SC-01a.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"octo-work\" is picked for github.com, and `gh` has the logins \"octocat\", which is active, and \"sam-rivera\". A person opens the details of the row \"GitHub\". The host shows \"The chosen login is no longer signed in, so the active gh login is used.\" and the button \"Use active login\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlAccountSettings.tsx#L249"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-84"]
+  },
+  {
+    "id": "SC-01a.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The host github.com shows the button \"Use active login\". A person clicks it. The note and the button go, and the select shows \"Active gh account (octocat)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SourceControlAccountSettings.tsx#L259"
+    ],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-84"]
+  }
+]

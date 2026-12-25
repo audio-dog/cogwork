@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "cli-commands",
+    "spec": "workflows",
+    "about": "the commands of the CLI for Workflows, threads, the daemon and Projects",
+    "features": ["AU-08", "AU-12", "AU-13", "AU-20", "AU-21"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7201,
+      "to": 7299
+    },
+    "reads": [],
+    "notHere": [
+      {
+        "row": "RD-116",
+        "reason": "Not AU-08: `limits-commands.ts` is about the limits of the daemon, and AU-13 has it with MA-Q17."
+      },
+      {
+        "row": "RD-138",
+        "reason": "Not AU-08: `cogwork scheduling` is a command of the daemon, and AU-13 has its lines."
+      },
+      {
+        "row": "RD-532",
+        "reason": "Not AU-08: the call `SetScheduling` serves `cogwork scheduling` of AU-13 and the switch of AU-06."
+      },
+      {
+        "row": "AS-7001",
+        "reason": "Not AU-08: the row is about the item \"From a template\" of the menu \"New\", which AU-05 has. AS-7201 gives the form of the CLI."
+      }
+    ],
+    "toOthers": [
+      { "row": "DL-06", "feature": "AU-06" },
+      { "row": "DL-06", "feature": "IS-07" },
+      { "row": "PM-19", "feature": "PJ-05" },
+      { "row": "MA-Q17", "feature": "AU-05" }
+    ]
+  }
+]

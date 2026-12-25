@@ -1,0 +1,58 @@
+[
+  {
+    "id": "AS-5801",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-02 and HI-20 say that a steer that a Stop cancels stays in the timeline as \"not delivered\". LP-229 gives the mark above a steer in two forms, \"Steer\" and \"Steer · waiting to be read\", and t3code has no third form. The spec assumes a third form of the same mark, \"Steer · not delivered\", which stays after a restart of the app. LP-229 gives no mark to a steer after a steer. The spec assumes that each cancelled steer has the mark, also a second one, because without it nothing says that the agent did not get the message. The other choice: a dashed card with the badge \"Not sent\", as in the first prototype (LP-142, which LP-283 replaced).",
+    "reason": "HI-02 gives the words \"not delivered\", and LP-229 gives the place and the form of the state of a steer.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5804",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-283 gives each queued message \"Send now\", and no row says what the button does while the turn cannot take a steer (HI-23). The spec applies HI-01. While Cursor compacts its context, or while the turn is not ready, \"Send now\" is disabled with the tooltip \"The agent cannot take this message now. It starts after the current turn.\" With a Claude Code CLI that has no `msg_lifecycle_v1`, \"Send now\" does not show while the turn works, because its adapter declares no steer (HI-12). In each case `Mod+Shift+Enter` does nothing: the message stays in the queue and the draft stays in the composer. When no turn runs, \"Send now\" starts a turn. The other choice: the button does not show in each of these cases, as in t3code.",
+    "reason": "HI-01 hides a control for a capability that is never there, and disables a control for a capability that is not there now, with the cause.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5805",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "No row says what occurs when the turn ends while a queued message is in the composer for an edit (LP-283). The spec assumes that Cogwork does not send the message during the edit. The next message of the queue starts, and with no other message no turn starts. After \"Update queued message\" or \"Cancel\", the message is in the queue again at its earlier place, and it starts when no turn runs and the queue is not held. The other choice: the message starts with its old text and the toast \"Queued message is no longer queued\" shows, as in t3code.",
+    "reason": "In the UI prototype, a message that a person edits is not in the queue, so its old text does not go to the agent. The place in the queue is from t3code, which does not move the message.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5806",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A person can edit a queued message while the composer has a draft (KB-18). In the UI prototype, the message replaces the draft, and the draft is lost. The spec assumes that the draft comes back into the composer after \"Update queued message\" and after \"Cancel\", as in t3code. The other choice: the draft is lost, as in the prototype.",
+    "reason": "The prototype has one text for the composer and does not show a decision to lose the draft. t3code keeps the two apart.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5807",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A Scenario runs with the platform macOS only (UP-14). The spec assumes a test of the module for Windows and Linux. \"Ctrl\" replaces \"⌘\" in the descriptions of \"Follow-up behavior\" (SP-CH-8, SP-CH-22) and in the tooltips of the primary button: \"Click to steer, Ctrl-click to queue\" and \"Click to queue, Ctrl-click to steer\". While the agent works, `Control+Enter` in a composer with a draft does the opposite of Queue or Steer for the draft, and the queued messages stay. In an empty composer, it sends the first queued message into the turn (KB-34).",
+    "reason": "SP-CH-22 takes the modifier from the platform of the app, and the condition of KB-34 has a part that is only for the systems other than macOS.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-CH-22"]
+  }
+]

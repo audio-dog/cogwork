@@ -1,0 +1,177 @@
+[
+  {
+    "id": "CR-01",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Where the fake stands (TS-22).** The Cursor program gets the SDK from one function. When `FAKE_HARNESS_RECORDING` names a Recording, that function gives the fake. So each line of the program that calls the SDK runs in a replay. One table lists the SDK members that the program uses: `Agent.create`, `agent.send`, `agent.close`, `run.wait`, `run.cancel`. The program cannot reach a member that is not in the table, also in a live run. So a Recording cannot miss a call.",
+    "reason": "R Change (2026-12-21): The build gets the module as a launch input (MV-05), and the table has more members: `run.steer`, `backgroundShells.watch`, `backgroundShells.stopAll` (FK-10, FK-16, FK-18).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883",
+      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-02",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The format.** The first line is the same as for the other Harnesses. An `out` entry is one call of the program: `id`, `call`, `on` (the SDK object), `args`. An `in` entry is what the SDK gives: the return of a call (`id`, `return`), an error of a call (`id`, `throw`), or one call of a callback such as `onDelta` (`of`, `event`, `args`). In `args`, a callback is `\"[callback]\"`, an SDK object from an earlier call is `{\"$object\":\"agent#1\"}`, and an instance that the program makes is `{\"$new\":\"JsonlLocalAgentStore\",\"args\":[…]}`.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-03",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Cursor needs no field list.** Between two live runs, what the program sends is the same in each field (two pairs of live runs). What the SDK gives changes: the agent id, the run id, the request id, the duration, the usage, and the number of events. One run had 36 entries and the next had 13: in the first, the model sent 19 `thinking-delta` and 19 `token-delta` events.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-04",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Fixed values and the secret.** The recorder replaces the work folder, the home folder, the host name and the user name, as for the other Harnesses. Cursor has one more: the state folder of the SDK becomes `/cogwork-fixed/state`. The API key becomes `cogwork-fixed-key`. The key goes to the program on stdin and to the SDK in `Agent.create`; it is not in the environment and not on the command line. The runner does not save a Recording that holds the key or the e-mail address of the sign-in. The saved Recording holds neither, and no path of the machine.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-05",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The replay is strict in practice.** Six changed Recordings each failed: a different prompt, a different state folder, no approval callback, one more expected call, a Recording that ends before the close, and a different SDK version. A seventh, written by hand, has an error for `Agent.create`: the program got that error.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-06",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The version gate needs no CI job of its own (TS-29).** The first line names `@cursor/sdk 1.6.1`. The fake reads the installed version and stops before the first call when the two differ. So each replay in CI is the gate.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-07",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A replay needs no sign-in and no network.** It passed with an empty home folder and with the network denied (`sandbox-exec`). The fake does not import the SDK.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-08",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Order.** The fake gives each return and each event in its own turn of the event loop. So the program writes its lines in the order of a live run: the answer of `open`, the answer of `send`, each delta, then the end of the run. A call that comes before its turn waits, as a line waits in the pipe of the Fake Harness CLI. So a replay checks the order of the calls. It does not check the moment of a call between two events of the SDK.",
+    "reason": "R, then I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-09",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Each call through the seam returns a promise, also where the SDK returns a value (`agent.close()`). The program must `await` each call. A program that does not ends before the Recording, and the replay fails.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-10",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Replaced by FK-14.",
+    "reason": "S, I Change (2026-12-21): The answer of a callback is in the Recording (FK-14) [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": {
+      "none": "replaced by FK-14"
+    }
+  },
+  {
+    "id": "CR-11",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The live run (TS-26, TS-27).** The sign-in of the probe (`~/.cogwork-probe/cursor-sdk/sign-in.json`), `settingSources: []`, no MCP server, and each tool call rejected. The work folder is new and empty, below `~/.cogwork-probe/live-runs/`, and the runner removes it after the case. The state of the SDK is in a folder beside it. The work folder was empty after each live run. The environment was scrubbed (`env -i`).",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-12",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Time and usage** of four live runs, `claude-haiku-5-5`. `Agent.create`: 0.7 to 1.3 s. `agent.send` returns after 0.6 to 0.8 s. The first event comes 1.6 to 4.4 s after the send. The run: 1.8 to 4.7 s. The case: 7 to 10 s. The result of a run reports about 11,760 input tokens (8,165 cache read, about 3,590 cache write) and 5 to 126 output tokens. `Agent.getUsage` reports more for the same two runs: 21,058 and 19,383 tokens, with 3,140 and 1,471 output tokens, a raw cost of 0.86 and 0.46 cents, and 0 cents charged (the plan includes it). The reason for the difference is not known. A replay: the case takes 3.5 s, and the turn ends 0.35 s after the daemon starts.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-13",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Cursor has no mapping for the Model level `light` (ADR 0028). The case names `claude-haiku-5-5`, as RC-11 does for Codex.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "CR-14",
+    "ticket": 1781,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Two changes for each Harness.** A case now fails when a fake did not replay its Recording to the end. Before, the two changed Recordings \"one more expected call\" and \"ends before the close\" passed each check of the case. A live run now saves a Recording only when its case passed; the code did not do this before [S]. HT-1 still replays on Claude Code and on Codex.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  }
+]

@@ -4,7 +4,7 @@
     "ticket": 1521,
     "kind": "decision",
     "system": "shared",
-    "words": "A Cogwork adapter must start the SDK through the sandbox. So the Cursor adapter must start a small program through the sandbox, and that program loads the SDK.",
+    "words": "The Cursor adapter does not load `@cursor/sdk` in the daemon process. It starts a small program of Cogwork through `ChildProcessSpawner`, with the working folder and the environment as explicit values, and that program loads the SDK. `@tanstack/ai-sandbox` is not in the path (PO-21).",
     "reason": "The local runtime runs the agent loop and its tools inside the Node process that loads the SDK. There is no `cursor-agent` process. t3code puts the SDK in a worker child. So the SDK does not run in the sandbox of `withSandbox` by itself, and its shell gets the environment of the host process.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7562503062",
@@ -36,12 +36,14 @@
     "ticket": 1521,
     "kind": "decision",
     "system": "shared",
-    "words": "The approval wait through a hook is not in the first build.",
-    "reason": "The SDK reads a project hook only from `.cursor/hooks.json` in the working folder of the agent [R], and t3code has no approvals on this Harness. SDK 1.6.0 has `local.onToolApproval`, not run; the SDK version that CU-05 pins decides.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"],
-    "proof": {
-      "none": "deferred: not in the first build"
-    }
+    "words": "The Cursor Harness gets the approval request in the first build. The adapter uses the approval callback of `@cursor/sdk` (`local.onToolApproval`), not a hook. The build ticket runs the cases that did not run: a request for a file write, for a file delete, and for a read outside the work folder.",
+    "reason": "The SDK reads a project hook only from `.cursor/hooks.json` in the working folder of the agent [R], and t3code has no approvals on this Harness. SDK 1.6.0 has `local.onToolApproval`, not run; the SDK version that CU-05 pins decides. Change (2026-12-21): The maintainer decided. `local.onToolApproval` of `@cursor/sdk` 1.6.1 ran in 3 live runs: Cursor asked before `touch ht4.txt`, the turn waited, and the command ran only after Approve (FK-13) [R]. The card and the wait exist for Claude Code and Codex. This is more than t3code has.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"
+    ],
+    "proof": "harness-case"
   },
   {
     "id": "CU-05",

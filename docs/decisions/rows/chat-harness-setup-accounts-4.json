@@ -1,0 +1,390 @@
+[
+  {
+    "id": "PS-02.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude · Work\" is signed out, and a person opens the Welcome page. A row \"Claude · Work\" below the three rows shows \"Signed out\" and the button \"Sign in\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L789",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L724"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-3503"]
+  },
+  {
+    "id": "PS-02.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Sign in\" in the row \"Claude · Work\" of the Welcome page. The page Harnesses opens, and its editor shows \"Claude · Work\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L679"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-3503"]
+  },
+  {
+    "id": "PS-02.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Harness is ready. The foot of the Welcome page shows \"Projects · after your first agent is ready\", the button \"Start without an agent\", and the button \"Start\", which is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L345",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L351",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L354"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Harness is ready, and a person clicks \"Start without an agent\". The home screen shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L351"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The first Harness becomes ready while the Welcome page is open. The button \"Start\" is enabled, \"Start without an agent\" goes, and the section \"Projects\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L162"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One Harness is ready, and a person clicks \"Start\". The home screen shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L289"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Start\" on the Welcome page, and starts the app again. The home screen shows, and not the Welcome page.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/firstRun.ts#L6"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page About of Settings. The last row of the section \"App\" shows \"Welcome page\", \"See your agents and import projects.\" and the button \"Open\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["SP-AB-13", "SP-AB-14", "SP-AB-28", "SP-Q312"]
+  },
+  {
+    "id": "PS-02.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person finished the Welcome page before, and clicks \"Open\" in the row \"Welcome page\" of the page About. Settings closes, and the Welcome page shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["SP-AB-26", "SP-AB-14", "SP-Q312"]
+  },
+  {
+    "id": "PS-02.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the command \"cogwork\" is not on the PATH, and Cogwork can add it to \"~/.zshrc\". The Welcome page shows \"Use cogwork from any terminal. Adds one line to ~/.zshrc.\" and the button \"Add to PATH\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L2160",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L2167"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add to PATH\" on the Welcome page. The row shows \"Added to ~/.zshrc. Open a new terminal to use cogwork.\", and the button goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L2155"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One Harness is ready, and a person opens the Welcome page. The page has no section \"Phone\", no text about usage data that the app collects, and no name of a different computer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1194",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L422"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-3501"]
+  },
+  {
+    "id": "PS-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is installed and signed out, and a person clicks \"Sign in\" in the row \"Account\" of its editor. The row shows \"Finish signing in in your browser.\" and the buttons \"Open browser\", \"Copy sign-in link\" and \"Cancel\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": [
+      "SP-HA-103",
+      "SP-HA-98",
+      "SP-HA-101",
+      "SP-HA-107",
+      "SP-HA-108",
+      "SP-HA-109",
+      "SP-HA-97",
+      "SP-HA-92"
+    ]
+  },
+  {
+    "id": "PS-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Codex\", and its CLI is installed. The section \"Setup\" of the editor shows the row \"Runtime\" with \"Install and manage Codex.\" and \"Installed.\", and no button \"Reinstall Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-93", "SP-HA-94", "SP-HA-317"]
+  },
+  {
+    "id": "PS-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The program of Codex is not on the PATH, and a person selects \"Codex\". The row \"Runtime\" shows \"Not installed.\" and the button \"Install Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-94", "SP-HA-95"]
+  },
+  {
+    "id": "PS-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The CLI of Claude Code is installed, and a person selects \"Claude\". The row \"Runtime\" has no button that installs the CLI, and no button \"Reinstall Claude\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-95", "SP-HA-317"]
+  },
+  {
+    "id": "PS-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Install Codex\". While the install script of the vendor works, the row \"Runtime\" shows \"Running the Codex installer.\" and the button \"Cancel installation\", and no progress bar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-95", "SP-HA-230", "SP-HA-231", "AS-3522"]
+  },
+  {
+    "id": "PS-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The install of Codex completes, and Codex has no sign-in. The row \"Runtime\" shows \"Installed.\", the button goes, and the row \"Codex\" in the list shows \"Signed out\" with no act of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-95", "SP-HA-94", "AS-2331"]
+  },
+  {
+    "id": "PS-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The install of Codex fails with the message \"curl: (7) Failed to connect\". The row \"Runtime\" shows that message and the button \"Retry installation\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-95", "SP-HA-231", "AS-2331"]
+  },
+  {
+    "id": "PS-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The install of Codex works, and a person clicks \"Cancel installation\". The install stops, and the row \"Runtime\" shows \"Not installed.\" and \"Retry installation\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-231"]
+  },
+  {
+    "id": "PS-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has the binary path \"/opt/codex/bin/codex\", where the program is. The row \"Runtime\" shows \"Uses the custom binary path below. Installation keeps that path.\" and no button \"Install Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-96", "SP-HA-95"]
+  },
+  {
+    "id": "PS-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is on and has a binary path with no program. The row \"Runtime\" shows \"The configured Codex binary is unavailable.\" and no button \"Install Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-232", "SP-HA-95"]
+  },
+  {
+    "id": "PS-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is off and has a binary path with no program. The row \"Runtime\" shows \"The configured Codex binary has not been checked.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-232"]
+  },
+  {
+    "id": "PS-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Cursor\". The section \"Setup\" of the editor has no row \"Runtime\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-286", "SP-HA-93"]
+  },
+  {
+    "id": "PS-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Codex\". The section \"Setup\" has no row \"Environment\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["LO-18"]
+  },
+  {
+    "id": "PS-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is signed out, and a person selects it. The row \"Account\" shows \"Sign in.\" and the button \"Sign in\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-98", "SP-HA-103", "SP-HA-283"]
+  },
+  {
+    "id": "PS-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is off and signed out, and a person selects it. The button \"Sign in\" of the row \"Account\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-103", "SP-HA-307"]
+  },
+  {
+    "id": "PS-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The program of Codex is not on the PATH, and a person selects \"Codex\". The button \"Sign in\" of the row \"Account\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-103", "SP-HA-307"]
+  },
+  {
+    "id": "PS-03.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A sign-in of \"Codex\" waits, and a person clicks \"Open browser\". The browser of the system gets the address that Codex gave, and the row \"Account\" still shows \"Finish signing in in your browser.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-107", "SP-HA-233"]
+  },
+  {
+    "id": "PS-03.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A sign-in of \"Codex\" waits, and no person clicked \"Open browser\". The browser of the system got no address.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-107", "SP-HA-233"]
+  },
+  {
+    "id": "PS-03.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A sign-in of \"Claude\" waits, and a person clicks \"Copy sign-in link\". The clipboard has the sign-in address that Claude Code gave, and no toast shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-108"]
+  },
+  {
+    "id": "PS-03.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The browser part of a sign-in of \"Codex\" completes with the email \"taylor@example.com\" and the plan \"ChatGPT Pro\". The row \"Account\" shows \"Signed in as taylor@example.com\", \"Change account\" and \"Sign out\", and the row in the list shows \"Authenticated · ChatGPT Pro\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-114", "SP-HA-99", "SP-HA-105", "SP-HA-106", "SP-HA-278", "SP-Q405"]
+  }
+]

@@ -1,0 +1,351 @@
+[
+  {
+    "id": "AQ-01.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits. The clock moves 24 hours forward, and the request continues to show \"Waiting for approval\" with its buttons, and the fake Harness got no answer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["HI-44", "SP-12", "SL-19", "PO-31"]
+  },
+  {
+    "id": "AQ-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn did work and then asks for an approval. The timeline shows the work of the turn, and not the line \"Worked for\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-219"]
+  },
+  {
+    "id": "AQ-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types in the composer, and the agent asks for an approval during the typing. The timeline shows the request only after the person typed nothing for 1.5 seconds.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-262"]
+  },
+  {
+    "id": "AQ-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Tool calls in chat\" is \"Hide all\", and the agent asks for an approval of a command. The timeline shows the request with its buttons.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["SP-CH-14"]
+  },
+  {
+    "id": "AQ-01.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Tool calls in chat\" is \"Zen\", and the agent asks for an approval of a command. The timeline shows the request with its buttons.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["SP-CH-14"]
+  },
+  {
+    "id": "AQ-01.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits. A person clicks \"Stop generation\", and the request becomes the line \"Command approval · Cancelled\", with no button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "AQ-01.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Run asks for an approval, and a person opens the thread of the Run. The timeline shows the request with \"Decline\", \"Approve\" and \"More approval options\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["WR-64", "SL-19", "SP-12"]
+  },
+  {
+    "id": "AQ-01.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Run asks for an approval. The clock moves 3 hours forward, and the Run did not end, its banner does not show \"Done\", and the request continues to wait.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["SL-19", "SP-12", "SP-13"]
+  },
+  {
+    "id": "AQ-01.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Run waits for 3 hours. A person clicks \"Approve\" in the thread of the Run, and the agent continues its turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["SP-12", "WR-64"]
+  },
+  {
+    "id": "AQ-01.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Claude Code thread is in \"Full access\", and Claude Code asks for an approval. The timeline shows the request with \"Decline\", \"Approve\" and \"More approval options\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-1007"]
+  },
+  {
+    "id": "AQ-01.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person approved the request of a command, and the app starts again on the same Data folder. The thread shows the line \"Command approval · Approved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-407", "LP-255"]
+  },
+  {
+    "id": "AQ-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a command waits in a Claude Code thread, and the composer is empty. The placeholder of the composer is \"Send feedback to decline this request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-02",
+    "cites": ["LP-259", "LP-287", "LP-D11"]
+  },
+  {
+    "id": "AQ-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits in a Claude Code thread. A person types \"Use a new branch\" in the composer and presses Enter, and the fake Harness gets the decline of the request with \"Use a new branch\" as its reason.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-02",
+    "cites": ["HI-41", "HI-45", "HI-A3", "LP-259", "AS-6101"]
+  },
+  {
+    "id": "AQ-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request of a command waits in a Claude Code thread. A person sends \"Use a new branch\", and the request becomes the line \"Command approval · Declined\", and the composer is empty.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-02",
+    "cites": ["HI-45", "LP-259"]
+  },
+  {
+    "id": "AQ-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits in a Claude Code thread, and a person sends \"Use a new branch\". The timeline shows \"Use a new branch\" one time, as a message of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-02",
+    "cites": ["AS-6101", "LP-259"]
+  },
+  {
+    "id": "AQ-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits in a Claude Code thread, and a person sends \"Use a new branch\". The fake Harness gets the text in the decline, and it gets no second message with the text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-02",
+    "cites": ["AS-6101"]
+  },
+  {
+    "id": "AQ-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person declined a request in a Claude Code thread with a text. The agent continues the same turn, and the timeline shows its next reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-02",
+    "cites": ["HI-41", "HI-45"]
+  },
+  {
+    "id": "AQ-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two approval requests show in a Claude Code thread. A person sends \"Use a new branch\", and the fake Harness gets a decline for each of the two requests.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-02",
+    "cites": ["HI-45"]
+  },
+  {
+    "id": "AQ-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits in a Claude Code thread, and the composer is empty. A person clicks \"Decline\", and the fake Harness gets the decline with no text of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-02",
+    "cites": ["HI-41"]
+  },
+  {
+    "id": "AQ-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits in a Codex thread. A person sends \"Use a new branch\", and the fake Harness gets a decline with no reason, and then \"Use a new branch\" as a steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-02",
+    "cites": ["HI-41", "HI-45"]
+  },
+  {
+    "id": "AQ-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent with the title \"Measure the cache size\" asks for an approval of the command `du -sh cache` during the turn of its parent. A card above the composer of the parent thread shows \"Approval needed from Measure the cache size\" and `du -sh cache` in a monospace box.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["LP-260", "HI-40"]
+  },
+  {
+    "id": "AQ-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Subagent waits. The card above the composer has the buttons \"Decline\", \"Approve\" and \"More approval options\", and the menu of \"More approval options\" has \"Cancel\" and \"Always allow this session\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["LP-260", "LP-255"]
+  },
+  {
+    "id": "AQ-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent asks for an approval with the reason \"Deletes files outside the worktree.\". The card above the composer shows \"Deletes files outside the worktree.\" below the box of the command.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["LP-260", "LP-255"]
+  },
+  {
+    "id": "AQ-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Subagent waits. A person clicks \"Approve\" on the card above the composer, and the card goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["LP-260"]
+  },
+  {
+    "id": "AQ-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Subagent waits. A person clicks \"Approve\" on the card above the composer, and the fake Harness gets the approval for the request of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["LP-260", "HI-40"]
+  },
+  {
+    "id": "AQ-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Subagent waits. A person clicks \"Decline\" on the card above the composer, and the fake Harness gets the decline for the request of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["LP-260", "HI-40"]
+  },
+  {
+    "id": "AQ-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread ended, and its Subagent \"Measure the cache size\" continues to work. The Subagent asks for an approval, and a card above the composer shows \"Approval needed from Measure the cache size\" with its buttons.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["PO-05", "LP-260"]
+  },
+  {
+    "id": "AQ-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No turn runs, and the approval request of a Subagent in the background waits. A person clicks \"Approve\" on the card above the composer, and the fake Harness gets the approval for the request of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["PO-05"]
+  },
+  {
+    "id": "AQ-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Subagents, \"Measure the cache size\" and \"Read the release notes\", each ask for an approval. Two cards show above the composer: \"Approval needed from Measure the cache size\" and \"Approval needed from Read the release notes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["LP-260", "HI-40", "PO-60"]
+  },
+  {
+    "id": "AQ-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagent \"Read the release notes\" started the Subagent \"Find the date\", and \"Find the date\" asks for an approval. In the parent thread, a card above the composer shows \"Approval needed from Find the date\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["HI-40", "LP-260"]
+  },
+  {
+    "id": "AQ-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Subagent waits. The clock moves 24 hours forward, and the card above the composer continues to show with its buttons.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["HI-44", "SL-19"]
+  }
+]

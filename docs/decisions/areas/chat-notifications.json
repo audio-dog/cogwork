@@ -1,0 +1,193 @@
+[
+  {
+    "slug": "notifications",
+    "spec": "chat",
+    "about": "system notifications, the count on the app icon, and toasts",
+    "features": ["NO-01", "NO-02", "NO-03", "NO-04"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5201,
+      "to": 5299
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "notHere": [
+      {
+        "row": "SP-GE-12",
+        "reason": "The fold \"Advanced\" of a section. The page General has no fold, and ST-11 has the row."
+      },
+      {
+        "row": "SP-GE-17",
+        "reason": "The heading \"Sidebar\" of the page General. PJ-16 has the row."
+      },
+      {
+        "row": "SP-GE-18",
+        "reason": "The setting \"Project order\". PJ-16 has the row."
+      },
+      {
+        "row": "SP-GE-19",
+        "reason": "The setting \"Working section\". TH-13 has the row."
+      },
+      {
+        "row": "SP-GE-21",
+        "reason": "The setting \"Unpin confirmation\". TH-44 has the row."
+      },
+      {
+        "row": "SP-GE-22",
+        "reason": "The setting \"Archive confirmation\". TH-44 has the row."
+      },
+      {
+        "row": "SP-GE-23",
+        "reason": "The setting \"Delete confirmation\". TH-44 has the row."
+      },
+      {
+        "row": "SP-GE-24",
+        "reason": "The setting \"Terminal close confirmation\". TE-09 has the row."
+      },
+      {
+        "row": "LP-D9",
+        "reason": "The UI of the open thread that the chat prototype adds. It names NO-01 and NO-02 only to say that they are not a part of that prototype."
+      },
+      {
+        "row": "AS-7902",
+        "reason": "Not NO-01: the row is about the Cogwork Bot in Slack, and it names NO-01 only as the reason why the build makes no bot."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "SP-GE-1",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-2",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-3",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-4",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-5",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-6",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-9",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-10",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-11",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-13",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-7",
+        "feature": "ST-32"
+      },
+      {
+        "row": "SP-GE-8",
+        "feature": "ST-32"
+      },
+      {
+        "row": "SP-GE-20",
+        "feature": "TE-09"
+      },
+      {
+        "row": "SP-GE-25",
+        "feature": "TL-12"
+      },
+      {
+        "row": "SP-GE-35",
+        "feature": "PJ-16"
+      },
+      {
+        "row": "SP-GE-35",
+        "feature": "TE-09"
+      },
+      {
+        "row": "SP-GE-35",
+        "feature": "US-09"
+      },
+      {
+        "row": "SP-GE-35",
+        "feature": "TL-12"
+      },
+      {
+        "row": "SP-GE-60",
+        "feature": "AU-16"
+      },
+      {
+        "row": "SP-12",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "SP-12",
+        "feature": "AU-06"
+      },
+      {
+        "row": "AM-10",
+        "feature": "AU-06"
+      },
+      {
+        "row": "HA-15",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-07",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-07",
+        "feature": "PS-04"
+      },
+      {
+        "row": "SP-HA-246",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WM-45",
+        "feature": "AU-06"
+      },
+      {
+        "row": "PF-15",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WM-06",
+        "feature": "AU-06"
+      },
+      {
+        "row": "HA-32",
+        "feature": "TC-14"
+      },
+      {
+        "row": "TO-A6",
+        "feature": "TL-10"
+      },
+      {
+        "row": "AS-5203",
+        "feature": "TL-10"
+      },
+      {
+        "row": "AS-5209",
+        "feature": "RM-10a"
+      }
+    ]
+  }
+]

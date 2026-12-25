@@ -1,0 +1,231 @@
+[
+  {
+    "area": "threads-lifecycle",
+    "round": 3,
+    "feature": "TH-16",
+    "read": "3c6f82a0",
+    "listed": 53,
+    "covered": 49,
+    "items": [
+      {
+        "words": "TH-16.23: the line has a person choose \"In 1 hour\" in the snooze menu of the card of a thread that waits for an approval. No row or assumption says that this menu exists then. t3code does not show the button \"Snooze thread\" while an approval is open (`SidebarThreadRow.tsx`, `showSnoozeButton` with `canSnooze` of `threadSettled.ts`), and it disables \"Snooze\" in the context menu (`threadActionMenu.logic.ts`, `disabled: !state.canSnoozeNow`). WR-47 says only that Cogwork refuses, so CD-07 gives the t3code form, and the start of the line does not exist. The line also passes with a click that does nothing and shows nothing.",
+        "source": "WR-47",
+        "verdict": "wrong",
+        "rows": ["TH-16.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.23"]
+        }
+      },
+      {
+        "words": "WR-47: no line says what a person sees when Snooze is refused. With an approval open, the card has no button \"Snooze thread\", and \"Snooze\" in the context menu is disabled (the t3code form, CD-07). TH-17.3 has the same kind of line for Archive.",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": ["TH-16.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.23", "TH-16.58"]
+        }
+      },
+      {
+        "words": "TH-16.24: the start and the result are a Park in the filter \"Needs you\". A step that needs a Park belongs to an automation feature of the Workflows spec (write.md, task 3). The filter \"Needs you\" is built by AU-06 (the notHere reason of WR-43 in this area), so the chat ticket cannot run this step. Move the part about \"Needs you\" to an AU feature through toOthers, or give a result that the chat spec builds.",
+        "source": "WR-47",
+        "verdict": "wrong",
+        "rows": ["TH-16.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.24"]
+        }
+      },
+      {
+        "words": "TH-16.25: the start and the result are a Park in the filter \"Needs you\". A step that needs a Park belongs to an automation feature of the Workflows spec (write.md, task 3). The filter \"Needs you\" is built by AU-06 (the notHere reason of WR-43 in this area), so the chat ticket cannot run this step. Move the part about \"Needs you\" to an AU feature through toOthers, or give a result that the chat spec builds.",
+        "source": "WR-47",
+        "verdict": "wrong",
+        "rows": ["TH-16.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.25"]
+        }
+      },
+      {
+        "words": "LP-71: the button of a snoozed row has the name \"Wake thread now\" (`aria-label` in the prototype `layout-prototype-thread-menu.tsx`). TH-16.10 and TH-16.11 give only the text \"Wake\". A picture does not show an accessible name.",
+        "source": "LP-71",
+        "verdict": "in-part",
+        "rows": ["TH-16.10", "TH-16.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.59"]
+        }
+      },
+      {
+        "words": "LP-103: \"A button with a text label has none\": the button \"Wake\" has no tooltip. TH-16.9 has only the icon button.",
+        "source": "LP-103",
+        "verdict": "in-part",
+        "rows": ["TH-16.9", "TH-16.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.60"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 3,
+    "feature": "TH-17",
+    "read": "00ef5acf",
+    "listed": 57,
+    "covered": 55,
+    "items": [
+      {
+        "words": "SP-AR-7: the button \"Unarchive\" of a row has the accessible name \"Unarchive {thread title}\". No line of any feature states it. TH-44.19 states the matching name \"Delete Old plan\" for the other button. A picture does not show an accessible name.",
+        "source": "SP-AR-7",
+        "verdict": "not-covered",
+        "rows": ["TH-17.16", "TH-17.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-17.40"]
+        }
+      },
+      {
+        "words": "SP-AR-50: the rows mount in chunks of 50. TH-17.31 passes with all 120 rows mounted at once, and no line or assumption gives the number 50. No Scenario step reaches it as a picture, so it needs an assumption with the proof `module-test`, or a line that checks the count of rows before the scroll.",
+        "source": "SP-AR-50",
+        "verdict": "in-part",
+        "rows": ["TH-17.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-224"]
+        }
+      },
+      {
+        "words": "TH-17.34: the start and the result are a Park in the filter \"Needs you\". A step that needs a Park belongs to an automation feature of the Workflows spec (write.md, task 3). The filter \"Needs you\" is built by AU-06 (the notHere reason of WR-43 in this area), so the chat ticket cannot run this step. Move the part about \"Needs you\" to an AU feature through toOthers, or give a result that the chat spec builds.",
+        "source": "WM-46",
+        "verdict": "wrong",
+        "rows": ["TH-17.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-17.34"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 3,
+    "feature": "TH-18",
+    "read": "17c66a70",
+    "listed": 49,
+    "covered": 48,
+    "items": [
+      {
+        "words": "SP-AR-9 and SP-AR-42: the icon button \"Delete\" of a row on the page Archive has the tooltip \"Delete\", on hover and on keyboard focus. No line states the tooltip. TH-17.27 states it for \"Unarchive\" only, and TH-44.19 states only the accessible name.",
+        "source": "SP-AR-9",
+        "verdict": "in-part",
+        "rows": ["TH-18.11", "TH-18.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-18.37", "TH-18.38"]
+        }
+      },
+      {
+        "words": "TH-18.31: the start and the result are a Park in the filter \"Needs you\". A step that needs a Park belongs to an automation feature of the Workflows spec (write.md, task 3). The filter \"Needs you\" is built by AU-06 (the notHere reason of WR-43 in this area), so the chat ticket cannot run this step. Move the part about \"Needs you\" to an AU feature through toOthers, or give a result that the chat spec builds.",
+        "source": "AS-221",
+        "verdict": "wrong",
+        "rows": ["TH-18.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-18.31"]
+        }
+      },
+      {
+        "words": "TH-18.33: the result is the list of the filter \"Needs you\". A step that needs a Park belongs to an automation feature of the Workflows spec (write.md, task 3). The filter \"Needs you\" is built by AU-06 (the notHere reason of WR-43 in this area), so the chat ticket cannot run this step. Move the part about \"Needs you\" to an AU feature through toOthers, or give a result that the chat spec builds.",
+        "source": "AS-221",
+        "verdict": "wrong",
+        "rows": ["TH-18.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 3,
+    "feature": "TH-19",
+    "read": "ed8a0954",
+    "listed": 53,
+    "covered": 49,
+    "items": [
+      {
+        "words": "WR-Q12 and WR-31: a Run that ended as done shows \"Done\" until the person reads its thread, and only then goes to \"Settled\". So the automatic settlement does not settle it while it is unread, also after 7 days with no activity and at a merge of its pull request. No line has this case: TH-19.39 reads the thread, and TH-08.36 moves no clock. It matters because the rule of t3code does not test the unread state (`ThreadSettlementService.ts`, `isAutoSettlementCandidate`), so a build by CD-07 settles the unread thread. Line: a Run ended as done, no person opened its thread, the clock moves 8 days, the card is in the open list with \"Done\".",
+        "source": "WR-Q12",
+        "verdict": "not-covered",
+        "rows": ["TH-19.39", "TH-19.42"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.56", "TH-19.57"]
+        }
+      },
+      {
+        "words": "SP-TH-64: \"It saves only when the number changed.\" No line has this case. A Scenario can do it: a machine Settings file with no days key, the focus goes into \"Days of inactivity before auto-settle\" and out again, or Enter, and the file has no key and \"Auto-settle inactive threads\" has no reset button (TH-46.98 does this for the snooze list).",
+        "source": "SP-TH-64",
+        "verdict": "not-covered",
+        "rows": ["TH-19.22", "TH-19.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.58"]
+        }
+      },
+      {
+        "words": "SP-TH-61: the reset button resets the switch and the number of days. TH-19.28 starts with the switch on, so it passes when the reset changes only the number. The case starts with the switch off (no value), and ends with the switch on and 7.",
+        "source": "SP-TH-61",
+        "verdict": "in-part",
+        "rows": ["TH-19.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.59"]
+        }
+      },
+      {
+        "words": "AS-2316 names TH-19 (lines with two Projects that each have a pull request: TH-19.44 and TH-19.53 need the second repository of the fake GitHub), and TH-19 does not list it in `bears`. The check of the area reports the same gap.",
+        "source": "AS-2316",
+        "verdict": "not-covered",
+        "rows": ["TH-19.44", "TH-19.53"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.44", "TH-19.53"]
+        }
+      },
+      {
+        "words": "TH-19.54: the result is a Park in the filter \"Needs you\". A step that needs a Park belongs to an automation feature of the Workflows spec (write.md, task 3). The filter \"Needs you\" is built by AU-06 (the notHere reason of WR-43 in this area), so the chat ticket cannot run this step. Move the part about \"Needs you\" to an AU feature through toOthers, or give a result that the chat spec builds.",
+        "source": "AS-222",
+        "verdict": "wrong",
+        "rows": ["TH-19.54"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      },
+      {
+        "words": "TH-19.55: the start, the button and the result are a Park in the filter \"Needs you\". A step that needs a Park belongs to an automation feature of the Workflows spec (write.md, task 3). The filter \"Needs you\" is built by AU-06 (the notHere reason of WR-43 in this area), so the chat ticket cannot run this step. Move the part about \"Needs you\" to an AU feature through toOthers, or give a result that the chat spec builds.",
+        "source": "AS-222",
+        "verdict": "wrong",
+        "rows": ["TH-19.55"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 3,
+    "feature": "TH-21",
+    "read": "271e40fe",
+    "listed": 15,
+    "covered": 15,
+    "items": []
+  }
+]

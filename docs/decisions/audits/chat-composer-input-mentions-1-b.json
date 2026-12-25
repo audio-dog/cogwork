@@ -1,0 +1,162 @@
+[
+  {
+    "area": "composer-input-mentions",
+    "round": 1,
+    "feature": "CO-06",
+    "read": "cdcbb57e",
+    "listed": 18,
+    "covered": 15,
+    "items": [
+      {
+        "words": "CO-06.14 says that the chip of a deleted thread \"says\" \"Thread no longer available\". The prototype (`layout-prototype-markdown-chips.tsx`, `UnresolvedChip`) and t3code (`MarkdownThreadLink.tsx`) keep the written title as the text of the chip and give \"Thread no longer available\" as its tooltip, and TL-5.22 states the tooltip. The line contradicts TL-5.22. Change the line: the chip keeps \"Repair the login test\" in the muted unresolved form, and a person who puts the pointer on it sees \"Thread no longer available\". Check SH-10.5, which has the same words as CO-06.14.",
+        "source": "LP-252",
+        "verdict": "wrong",
+        "rows": ["CO-06.14", "TL-5.22", "SH-10.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-06.14"]
+        }
+      },
+      {
+        "words": "LP-289: the arrow keys and Tab pick a row of the menu. No line of CO-06 has them; CO-06.4 has Enter only. CO-05.4 and CO-05.5 state them for a file row of the same menu, so the risk is low.",
+        "source": "LP-289",
+        "verdict": "in-part",
+        "rows": ["CO-06.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-06.17"]
+        }
+      },
+      {
+        "words": "WR-47 (the drag of a Run thread works as that of a chat thread) is not in the bears of CO-06, and CO-06.16 does not cite it. Add it to bears and to the cites of CO-06.16.",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": ["CO-06.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-06.16"]
+        }
+      },
+      {
+        "words": "CO-06.6 quotes the menu items \"Copy\" and \"Thread\", and it has no cites. LP-84 gives these labels, and it is not in the bears of CO-06. Add LP-84 to bears and to the cites of the line.",
+        "source": "LP-84",
+        "verdict": "wrong",
+        "rows": ["CO-06.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-06.6"]
+        }
+      },
+      {
+        "words": "files lacks two files that hold a large part of the feature: `packages/shared/src/composerTrigger.ts` (the `@` trigger) and `apps/web/src/components/composerContextPresentation.tsx` (the chip of a thread in the composer).",
+        "source": "CO-06",
+        "verdict": "wrong",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-06"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "composer-input-mentions",
+    "round": 1,
+    "feature": "CO-07",
+    "read": "fcdadb7d",
+    "listed": 14,
+    "covered": 10,
+    "items": [
+      {
+        "words": "LP-289: the arrow keys and Tab pick a row of the menu. No line of CO-07 has them; CO-07.3 has Enter only and CO-07.2 a click. CO-05.4 and CO-05.5 state them for a file row of the same menu, so the risk is low.",
+        "source": "LP-289",
+        "verdict": "in-part",
+        "rows": ["CO-07.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-07.10"]
+        }
+      },
+      {
+        "words": "AS-4202 is not in the bears of CO-07: a chip of the composer is one unit, and Backspace immediately after it removes the full chip. This applies to the Project chip. No line of CO-07 has it. The link list of the area names AS-4202 for CO-05, CO-06 and CO-09, and not for CO-07.",
+        "source": "AS-4202",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-07.11"]
+        }
+      },
+      {
+        "words": "LP-233 is not in the bears of CO-07: a chip in the bubble has an icon. The Project chip is a path chip. CO-07.9 says only that the chip \"docs-site\" shows.",
+        "source": "LP-233",
+        "verdict": "not-covered",
+        "rows": ["CO-07.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-07.12"]
+        }
+      },
+      {
+        "words": "LP-233 is not in the bears of CO-07: a chip in the bubble has a tooltip. No line says which tooltip the Project chip has (by CO-12.7 for a path chip, the path). Add the line and cite LP-233.",
+        "source": "LP-233",
+        "verdict": "not-covered",
+        "rows": ["CO-07.9", "CO-12.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-07.12"]
+        }
+      },
+      {
+        "words": "CO-07.8 puts a pinned Project above the other in the menu of `@`. SP-PR-200 and SP-PR-17 speak of \"Project pickers\", and no row says that the completion menu of `@` is one; SP-PR-17 is the text of the Settings row \"Pin\" of PJ-06. t3code does not order this menu by the pin (`matchComposerProjectItems` keeps the order of the Projects). Add an assumption that names the choice, or remove the line; remove SP-PR-17 from the bears of CO-07.",
+        "source": "SP-PR-200",
+        "verdict": "wrong",
+        "rows": ["CO-07.8", "SP-PR-17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      },
+      {
+        "words": "files lacks `apps/web/src/components/chat/ComposerCommandMenu.tsx`, which holds the row of the menu, its icon and the empty and loading texts.",
+        "source": "CO-07",
+        "verdict": "wrong",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-07"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "composer-input-mentions",
+    "round": 1,
+    "feature": "CO-09",
+    "read": "e159712e",
+    "listed": 16,
+    "covered": 15,
+    "items": [
+      {
+        "words": "CO-09.12 and AS-4105 start from \"the Repository picker of the Git actions has web selected\". By AS-4605 that picker is the part \"Repositories\" of the thread details card: a click on a row opens it and closes the open one. AS-4605 is not in the bears of CO-09. No line or assumption says which Repository `#` uses when no row is open (a new thread, or a closed row), so a builder guesses. Extend AS-4105 with this case (for example: the Repository that the person opened last in this thread, else the first row), name in CO-09.12 the act \"a person clicks the row web of the part Repositories of the details card\", and add AS-4605 to bears.",
+        "source": "MA-905",
+        "verdict": "in-part",
+        "rows": ["CO-09.12", "AS-4105", "AS-4605"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-09.12", "CO-09.13", "CO-09.14", "CO-09.15", "AS-4105"]
+        }
+      },
+      {
+        "words": "files lacks `apps/web/src/components/contextChipParts.tsx`, which holds `PullRequestChip`: the state icon, the hover content and the click of the chip.",
+        "source": "CO-09",
+        "verdict": "wrong",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CO-09"]
+        }
+      }
+    ]
+  }
+]

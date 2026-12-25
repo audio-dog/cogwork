@@ -1,0 +1,318 @@
+[
+  {
+    "id": "SA-08.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Side panel\", and the tab \"Subagents\" shows the row \"Read the logs\". A person holds `Mod` and clicks the row. The main view shows the thread of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-08",
+    "cites": ["SP-CH-14", "SP-CH-11"]
+  },
+  {
+    "id": "SA-08.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Main view\", and the tab \"Subagents\" shows the row \"Read the logs\". A person clicks the row with the middle button of the mouse. The right panel shows a tab \"Read the logs\" with the timeline of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-08",
+    "cites": ["SP-CH-14", "SP-CH-11"]
+  },
+  {
+    "id": "SA-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent starts `gh auth login` in the background, calls the Tool `mark` with that command and `mark: \"needs-person\"`, and ends its turn. The row of the thread in the sidebar shows \"Input\", and the shelf \"Working\" does not have the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["SL-21", "HI-62", "TO-11", "MA-1004", "AS-5305"]
+  },
+  {
+    "id": "SA-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent marked the command `gh auth login` with `needs-person` and ended its turn. The command ends. A new turn starts with no message of a person.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["HI-63", "HI-62"]
+  },
+  {
+    "id": "SA-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent marked a command with `needs-person`, the command ended, and the turn that followed ended. The row of the thread in the sidebar shows no \"Input\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["MA-1004"]
+  },
+  {
+    "id": "SA-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent marked a command with `needs-person` and ended its turn. A person clicks the filter \"Needs you\" in the sidebar. The list shows the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["AS-5310"]
+  },
+  {
+    "id": "SA-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagent \"Check the tests\", which the agent started with the Tool `thread-start`, asks a question. A line at the end of the timeline of the parent shows \"Subagent needs input\", \"Check the tests\" and \"Open question\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["LP-274"]
+  },
+  {
+    "id": "SA-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagent \"Check the tests\", which the agent started with the Tool `thread-start`, asks for an approval. A line at the end of the timeline of the parent shows \"Subagent needs approval\", \"Check the tests\" and \"Open approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["LP-274"]
+  },
+  {
+    "id": "SA-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Side panel\", and the line \"Subagent needs input\" shows for the Subagent \"Check the tests\". A person clicks \"Open question\". The right panel shows a tab \"Check the tests\" with the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["LP-274", "SP-CH-14"]
+  },
+  {
+    "id": "SA-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Open subagents and side chats in\" is \"Side panel\", and the line \"Subagent needs approval\" shows for the Subagent \"Check the tests\". A person clicks \"Open approval\". The right panel shows a tab \"Check the tests\" with the approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["LP-274", "SP-CH-14"]
+  },
+  {
+    "id": "SA-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagents \"Check the tests\" and \"Read the logs\", which the agent started with the Tool `thread-start`, each ask a question. A line at the end of the timeline of the parent shows \"2 subagents need input\" and the two titles.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-notices-status-lines.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["LP-274"]
+  },
+  {
+    "id": "SA-09.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Of two Subagents that the agent started with the Tool `thread-start`, one asks a question, and one asks for an approval. A line at the end of the timeline of the parent shows \"2 subagents need you\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-notices-status-lines.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["LP-274"]
+  },
+  {
+    "id": "SA-09.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread ended, and the Subagent \"Read the logs\" of the Harness works in the background. The Subagent asks for an approval. \"Approval needed from Read the logs\" shows above the composer of the parent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["PO-05", "BG-19", "LP-260", "HT-407", "HC-11"]
+  },
+  {
+    "id": "SA-09.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No turn runs, and \"Approval needed from Read the logs\" shows above the composer. A person clicks \"Approve\". The fake Harness gets the approval, and the row \"Read the logs\" in the timeline shows \"Running\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["PO-05", "BG-19", "LP-260", "HT-407"]
+  },
+  {
+    "id": "SA-06.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread uses Codex, a Subagent works in the background, and no turn runs. The Subagent ends. The timeline shows a message with \"Sent by Cogwork\" above it, and the reply of the agent below the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["AS-5706", "HI-63"]
+  },
+  {
+    "id": "SA-06.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The line at the end of the timeline shows \"Lost · npm run dev\". A person sends \"Continue\", and a turn starts. The line goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06",
+    "cites": ["AS-5309"]
+  },
+  {
+    "id": "SA-06b.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread uses Codex. The agent starts `npm test` in the background, calls the Tool `mark` with that command and `mark: \"wait\"`, and ends its turn. The line at the end of the timeline shows \"Waiting · npm test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06b",
+    "cites": ["HI-03", "HI-62"]
+  },
+  {
+    "id": "SA-06b.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code is in plan mode, and a command runs in the background. The agent calls the Tool `mark` with that command and `mark: \"wait\"`. The Tool call completes, and the thread shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06b",
+    "cites": ["MA-Q3", "AM-04"]
+  },
+  {
+    "id": "SA-06b.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent marked the thread \"Fix the login\" with `wait` and ended its turn. \"Fix the login\" ends its turn. The timeline of the thread of the agent shows a message with \"Sent by Cogwork\" above it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06b",
+    "cites": ["AS-5706", "TO-60"]
+  },
+  {
+    "id": "SA-06b.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command `npm test` runs in the background, and the thread \"Fix the login\" works. The agent marks the two with `wait` and ends its turn. The line at the end of the timeline shows \"Waiting on 1 command and 1 thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06b",
+    "cites": ["AS-5311"]
+  },
+  {
+    "id": "SA-06b.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The line at the end of the timeline shows \"Waiting · Fix the login\" for a marked thread. A person clicks \"Details\". The dialog \"Background work\" shows \"Fix the login\" with \"Waiting\", \"Open chat\" and \"Stop\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06b",
+    "cites": ["AS-5311"]
+  },
+  {
+    "id": "SA-06b.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Background work\" shows the marked thread \"Fix the login\". A person clicks \"Open chat\". The dialog closes, and the main view shows the thread \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06b",
+    "cites": ["AS-5311"]
+  },
+  {
+    "id": "SA-06b.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The line at the end of the timeline shows \"Waiting · Fix the login\" for a marked thread that works. A person clicks \"Stop\" in the line. The line goes, and the row of \"Fix the login\" in the sidebar continues to show \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06b",
+    "cites": ["AS-5311"]
+  },
+  {
+    "id": "SA-06b.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Stop\" in the line \"Waiting · Fix the login\". The thread \"Fix the login\" ends its turn. No turn starts in the thread that waited for it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-06b",
+    "cites": ["AS-5311", "HI-63"]
+  },
+  {
+    "id": "SA-08.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned on \"Open subagents, pull requests, and changes panels proactively\", the right panel is closed, and the thread has no linked pull request. A Subagent ends, and then the turn ends with no changed file. The right panel stays closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-08",
+    "cites": ["SP-DI-11", "SP-DI-10"]
+  },
+  {
+    "id": "SA-09.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Run marked the command `gh auth login` with `needs-person` and ended its turn. The clock moves 3 hours forward. The Run did not end, and the row of its thread in the sidebar shows \"Input\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["AM-10", "SL-21"]
+  },
+  {
+    "id": "SA-09.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No thread and no Run needs the person. The agent of a chat thread marks a command with `needs-person` and ends its turn. The filter \"Needs you\" in the sidebar shows the count \"1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["AS-5310"]
+  },
+  {
+    "id": "SA-09.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent marked the command `gh auth login` with `needs-person` and ended its turn. The line at the end of the timeline shows \"Waiting · gh auth login\" and \"Stop\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SA-09",
+    "cites": ["LP-273", "HI-62"]
+  }
+]

@@ -1,0 +1,85 @@
+[
+  {
+    "id": "MA-1305",
+    "ticket": 1538,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The Workflows spec, or a build ticket that it names, writes the instructions of the six templates: Triage, Implement, Follow-up, Stacked implement, Stacked follow-up and Granola to Issue. Each one has a GitHub form and a Linear form of its Triggers. The instructions are the body of the Workflow document. The start of each text: the first five start from the folder of the same name in `packages/engine/operating-instructions/` on `main` (`triage-agent`, `implement-agent`, `follow-up-agent`, `stacked-implement-agent`, `stacked-follow-up-agent`), without the sentences of MA-326. Granola to Issue has no such folder, and its text on `main` is two sentences in `issue-workflow-catalog.ts`, so it starts from MA-507 and from `docs/research/workflow-model-examples/valid/granola-to-issue-linear.md` on the branch `research/workflow-model-examples`. The instructions in the example documents are short, and they are not the text to ship. A template ships only after its instructions ran with a real agent and it has a Scenario (WM-08). MA-515 is a rule for each text.",
+    "reason": "#1538: \"The spec must write: the instructions of the six templates (WM-08)\". The texts do not exist in the new form, and a builder can take the short example text for the final text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1538#issuecomment-7746843311",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples.md"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-1306",
+    "ticket": 1538,
+    "kind": "finding",
+    "system": "shared",
+    "words": "These settings are decided, and the accepted table of the Setting definitions does not have them (read in the table on the branch `prototype/1739-settings-pages`). For the Runs (WM-28): the default account, model and model options of a Run; the time limit of a Run (default 2 hours, WM-44); the limit of Runs of one Workflow for one Work item in 24 hours (default 5, WM-45); the concurrency for the machine and for a Project (on `main`: 4 and 4); the daily budget of Runs (on `main`: 50). The range of the last three on `main` is 1 to 1,000 (read in source: `packages/contracts/src/scheduler-defaults.ts`, `maxSchedulerLimit` in `daemon.ts`). Other settings that the table does not have: the days that Cogwork keeps the conversation of the thread of a Run (default 30, or \"never\", the machine only, SET-22); \"Start Cogwork at login\" (off, NW-09); \"Save the messages of each Harness process\" (off, ST-33). The Workflows spec writes the definitions of the settings of WM-28 and SET-22, as SET-01 says: a key, a value schema, a default, the Scopes, a title and a description. The build ticket that adds \"Start Cogwork at login\" or \"Save the messages of each Harness process\" writes its definition. Each one has a place on a Settings page or the mark \"file only\", or the check of SET-09 fails.",
+    "reason": "#1538: \"The spec must write … the Setting definitions of WM-28\". WM-28 names the settings, and no row has their keys, ranges, titles or pages.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1538#issuecomment-7746843311",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1739-settings-pages/docs/research/settings-pages-catalog-definitions.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1739-settings-pages/docs/research/settings-pages-catalog-definitions-2.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/contracts/src/scheduler-defaults.ts"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-1307",
+    "ticket": 1538,
+    "kind": "inference",
+    "system": "afk",
+    "words": "The feature \"an agent drafts a bug report\" (AU-15) is a command that starts a thread. It is not a Workflow: it has no Trigger, no Workflow document, no template and no Run, and it is not on the list of the Workflows. The palette command and the CLI command (FS-A5) start a chat thread as each other new thread, with a first message that tells the agent to read the logs of Cogwork and to draft the report. The person reads the draft and files it. The agent does not file it.",
+    "reason": "The Workflow model has no part for it: a Workflow starts from a Trigger. FS-A5 (accepted) says that a command starts the agent and that the person files the report. The maintainer did not answer this inference itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1538#issuecomment-7746843311",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7746842195",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "MA-1308",
+    "ticket": 1538,
+    "kind": "finding",
+    "system": "afk",
+    "words": "Not verified: no rule of the Workflow model (WM-01 to WM-70) ran in the engine. A script proved only that each example document decodes and that the match of a chain Trigger works on a value (ran, 2026-12-15). No Trigger fired from a Workflow document. The Trigger \"a Run of a Workflow ended\" (WM-33) did not start a Run. The three default numbers have no measurement: 3 continuations in a row (WM-42), 2 hours for a Run (WM-44), and 5 Runs of one Workflow for one Work item in 24 hours (WM-45). The generated test of NW-60 proves the rules for the start and the end of a Run. A Scenario proves a chain: a Run ends with a result, and one Run of the next Workflow starts. The check after 14 days of use (NW-64) judges the three numbers.",
+    "reason": "The part \"Not verified\" of the resolution of #1528. A builder can read the check of the example documents as a proof of the engine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1538#issuecomment-7746843311",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-Q17",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "In the Settings files, as each other setting. The table `daemon_limits`, the call `SetDaemonLimit` and the command `cogwork limits` go. The Scheduler reads the values through the one function for settings (SET-03), so a change applies with no restart, and the `settings` Tool can change them.",
+    "reason": "The question for the maintainer: Three limits of the Runs (how many Runs at the same time on the machine, how many in one Project, and how many in one day) are settings by the Workflow model decision WM-28, so their values are in a Settings file. The deletion list keeps their table in the Control store (`daemon_limits`) and the command `cogwork limits`, and it leaves the choice to this ticket. Where do the three values live? What the answer changes: Settings files: RD-1501, RD-116 and RD-321 change to \"Deleted\" or \"Reworked\", and three Setting definitions come. The table: WM-28 loses the three limits, they are not in the search of Settings or in the `settings` Tool, and `cogwork limits` stays the one way to change them until a page has them.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1538"],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "MA-Q18",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "A new Settings page \"Workflows\", after \"Threads\", with the six settings in the row parts of the other pages. \"Start Cogwork at login\" goes to General, in the section \"Background activity\", next to \"Keep awake while agents work\".",
+    "reason": "The question for the maintainer: The accepted Settings pages have no place for the settings of the Runs: the default account and model of a Run, the time limit, the limit of Runs for one Work item, the Runs at the same time, the Runs in one day, and the days that Cogwork keeps the conversation of a Run. \"Start Cogwork at login\" has no place either. Where does a person find them? What the answer changes: New page: the list of pages in SP-FR-2 gets `workflows`, and one build ticket makes the page from the rows that exist. In \"Threads\": one more section there, and no new page. \"File only\": no screen, and a person changes them by hand or asks the agent.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1538"],
+    "proof": {
+      "none": "an open question of the map: the recommended answer is the default"
+    },
+    "state": "open"
+  }
+]

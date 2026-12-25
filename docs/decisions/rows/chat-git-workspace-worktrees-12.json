@@ -1,0 +1,268 @@
+[
+  {
+    "id": "GI-09.97",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete inactive scratch folders\" has 30 days. A turn of a thread with no Project does not end for 31 days, and a cleanup runs. The Scratch folder is on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["GC-33", "SP-WT-97"]
+  },
+  {
+    "id": "GI-09.98",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete inactive scratch folders\" has 30 days. A Run with no Project works for 31 days, and a cleanup runs. Its Scratch folder is on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["GC-33", "SP-WT-97"]
+  },
+  {
+    "id": "GI-09.99",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"billing-api\" has `true` for `worktrees.cleanup.onMerge`, and `settings.jsonc` has `false`. The pull request of a worktree folder of \"billing-api\" merges on the fake GitHub, and a cleanup runs. The folder is on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["PF-06", "GC-31", "SP-WT-27"]
+  },
+  {
+    "id": "GI-09.100",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete merged or closed worktrees\" is off for all Projects and on for the Project \"docs-site\". The pull requests of a worktree folder in \"docs-site\" and of one in \"cogwork\" merged, and a person clicks \"Delete now\". The folder of \"docs-site\" is not on the disk, and the folder of \"cogwork\" is.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-40", "SP-WT-60", "SP-WT-26"]
+  },
+  {
+    "id": "GI-09.101",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A cleanup removed one worktree folder in \"cogwork\" and one in \"docs-site\". A person selects \"cogwork\" on the page Worktrees and opens \"Last run\". It has the results of the two folders.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-Q308", "SP-WT-41"]
+  },
+  {
+    "id": "GI-09.102",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cogwork removed the conversation of a Run 30 days after its end, and then a cleanup runs. The Repository has no ref of its thread below `refs/cogwork/checkpoints`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["GC-34"]
+  },
+  {
+    "id": "GI-09.103",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete inactive worktrees\" is off, and the pull request of the worktree folder of a Run is open. Cogwork removed the conversation of the Run, and a cleanup runs. The folder is on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["GC-34", "GC-31"]
+  },
+  {
+    "id": "GI-09.104",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cogwork removed the conversation of a Run, and its worktree folder is on the disk. The pull request of the folder merges on the fake GitHub, and a cleanup runs. The folder is not on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["GC-34", "GC-31"]
+  },
+  {
+    "id": "GI-09.105",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete worktrees with deleted threads\" is on, and a thread of \"docs-site\" has a worktree folder with no changes. A person removes the Project \"docs-site\", and a cleanup runs. The folder is not on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["AS-3806", "GC-30"]
+  },
+  {
+    "id": "GI-09.106",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The remove command of a Project is on, and it writes a line to a file in the Project folder. A cleanup removes a worktree folder of the Project. The file has the line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["PF-11"]
+  },
+  {
+    "id": "GI-09.107",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete merged or closed worktrees\" is off, and the pull request of a worktree folder is merged. A person turns the switch on and does not click \"Delete now\". The folder is not on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["AS-4614", "SP-WT-66"]
+  },
+  {
+    "id": "GI-09.108",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with a worktree folder has no activity for 29 days and 23 hours, and a cleanup ran. A person closes the app and starts it again 2 hours later. The folder is not on the disk with no click of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["AS-4614", "SP-WT-66"]
+  },
+  {
+    "id": "GI-09.109",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete inactive worktrees\" has 30 days. A person puts the text \"abc\" into \"Delete inactive worktrees in days\" and presses Enter. The field shows 30, and `settings.jsonc` has no other value for `worktrees.cleanup.afterDays`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-31"]
+  },
+  {
+    "id": "GI-09.110",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types 10 into \"Delete inactive worktrees in days\", and the focus stays in the field. An editor writes 20 for `worktrees.cleanup.afterDays` in `settings.jsonc`. The field shows 20.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["AS-3224"]
+  },
+  {
+    "id": "GI-09.111",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`settings.jsonc` has `false` for `worktrees.cleanup.onThreadDelete`. A person opens the page Worktrees with \"All projects\". The row \"Delete worktrees with deleted threads\" shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-85"]
+  },
+  {
+    "id": "GI-09.112",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete settled worktrees\" is off. A person opens \"Advanced\" of the section \"Cleanup\". The row \"Delete settled worktrees\" shows \"Off\" and no number field.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-50"]
+  },
+  {
+    "id": "GI-09.113",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types 1 into \"Delete settled worktrees in days\" and presses Enter. The unit after the field is \"day\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-50"]
+  },
+  {
+    "id": "GI-09.114",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A cleanup removed one worktree folder, kept one with a change that is not committed, and could not remove one. A person opens \"Last run\". The first result is the folder that the cleanup could not remove, the second is the removed one, and the third is the kept one.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/storageCleanup.ts#L2490"
+    ],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-43"]
+  },
+  {
+    "id": "GI-09.115",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Last run\" is open and has a result with the title \"login-1\". A person drags the pointer over the title and then over the description of the result. Each of the two texts is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-43"]
+  },
+  {
+    "id": "GI-09.116",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A cleanup ran, and \"Last run\" is closed. A person moves the keyboard focus to the line \"Last run\" with the Tab key. The line shows a focus ring inside its edge.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-88"]
+  },
+  {
+    "id": "GI-09.117",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Last run\" is closed. A person clicks \"Delete now\". \"Last run\" stays closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-88"]
+  },
+  {
+    "id": "GI-09.118",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A cleanup ran. A person types \"storage\" in the search field of Settings. The results have \"Delete now\" and \"Last run\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-54"]
+  },
+  {
+    "id": "GI-09.119",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"retention\" in the search field of Settings. The results have \"Delete worktrees with deleted threads\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-28"]
+  },
+  {
+    "id": "GI-09.120",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"ignored\" in the search field of Settings. The results have \"Keep worktrees with local changes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-09",
+    "cites": ["SP-WT-52"]
+  }
+]

@@ -1,0 +1,341 @@
+[
+  {
+    "id": "MO-04.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses a model whose only option for the reasoning is \"Thinking\", which is off. A person opens the model picker of the composer. The header of the column shows \"Thinking\", and the column has the lines \"On\" and \"Off\" with a check mark on \"Off\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L330",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L565"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses a model whose only option for the reasoning is \"Thinking\", which is off. A person clicks \"On\" in the column of the model picker. The model button of the composer shows \"Thinking On\" after the name of the model, in place of \"Thinking Off\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L131"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"GPT-5.6\" with the effort \"High\" and the speed \"Fast\", and the account of Codex then reports a list with no \"GPT-5.6\". A person opens the model picker of the composer. The column shows \"Reasoning effort\" and \"high\" as a text, and it has no line that a person can select.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L279"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"GPT-5.6\" with the speed \"Fast\", and the account of Codex then reports a list with no \"GPT-5.6\". A person opens the model picker of the composer. The footer has no \"Standard\" and no \"Fast\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L630"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"GPT-5.6\" with the row \"Cyber Access\" below the effort levels, and the keyboard focus is on the last level, \"Extra High\". A person presses the down arrow and then the up arrow. The focus goes to the row \"Cyber Access\" and then back to \"Extra High\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L246"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the row \"Cyber Access\" in the column of the model picker. A person presses the right arrow. The menu of the row opens with the keyboard focus on the selected choice \"Standard\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L436"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-04.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of the row \"Cyber Access\" in the column of the model picker is open. A person presses the left arrow. The menu closes, and the model picker stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L473"
+    ],
+    "proof": "scenario",
+    "feature": "MO-04",
+    "cites": []
+  },
+  {
+    "id": "MO-05.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent works in the background of an open thread on Cursor, which has the default mode \"Full access\", and no turn works. A person opens the model picker of the composer and puts the pointer on the button \"Permissions: Full access\" in its footer. The button is disabled, and the tooltip is \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["PO-04", "HI-01"]
+  },
+  {
+    "id": "MO-05.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run works in its thread with the default mode \"Full access\", and the thread is open. A person opens the model picker of the composer and puts the pointer on the button \"Permissions: Full access\" in its footer. The button is disabled, and the tooltip is \"A Run keeps the Permission mode that it started with.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["AS-3907", "WM-54"]
+  },
+  {
+    "id": "MO-05.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Permissions popover of the composer is open. A person puts the pointer on \"Supervised\", \"Auto-accept edits\", \"Auto\" and \"Full access\". The tooltips are \"Ask before commands and file changes.\", \"Auto-approve edits, ask before other actions.\", \"Supported providers approve routine actions; others still ask.\" and \"Allow commands and edits without prompts.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["LP-285", "SP-MP-50"]
+  },
+  {
+    "id": "MO-05.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person has no Keybinding rule of their own. A person opens the page Keybindings of Settings. The group \"Composer\" has the row \"Composer: Mode\" with the key of `Mod+Shift+A`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["KB-41"]
+  },
+  {
+    "id": "MO-05.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses Cursor with the mode \"Supervised\". A person opens the Permissions popover of the composer. Below the choices it shows \"Supervised\", \"Ask before commands and file changes.\" and \"Cursor does not ask before an edit in the working folder.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["AS-3910", "MA-Q15"]
+  },
+  {
+    "id": "MO-05.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses Claude Code with the mode \"Supervised\". A person opens the Permissions popover of the composer. It has no text \"Cursor does not ask before an edit in the working folder.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["AS-3910"]
+  },
+  {
+    "id": "MO-06.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected on the page Threads of Settings, and the row \"Permissions\" has \"Supervised\". A person puts the pointer on the reset button of the row. The tooltip is \"Reset to default\", and the accessible name of the button is \"Reset Permissions to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-2"]
+  },
+  {
+    "id": "MO-06.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected on the page Threads of Settings, and the row \"Permissions\" has \"Supervised\". A person clicks the reset button of the row. The row shows \"Full access\", and the reset button is gone.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["SP-TH-2", "SP-03"]
+  },
+  {
+    "id": "MO-07.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the accounts \"Claude\" and \"Claude · Work\", each with the model \"Opus 5\", and the row \"Model\" on the page Threads of Settings shows \"Automatic\". A person selects \"Opus 5\" of \"Claude · Work\" in the composer of an open thread, opens the home screen and sends a message. The fake Harness gets the turn with the folder of the account \"Claude · Work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["AS-3904", "SP-HA-320"]
+  },
+  {
+    "id": "MO-07.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Model\" on the page Threads of Settings has \"Opus 5\". A person looks at the row. The accessible name of the model trigger is \"Model: Opus 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-14", "SP-PR-23"]
+  },
+  {
+    "id": "MO-07.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file does not parse, and its last good values have \"Opus 5\". A person moves the keyboard focus with Tab to the control of the row \"Model\" on the page Threads of Settings. The tooltip \"settings.jsonc does not parse. Repair the file to change this setting.\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-2", "SP-MP-51", "SP-TH-4"]
+  },
+  {
+    "id": "MO-07.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file does not parse, and its last good values have \"Opus 5\". A person clicks the model trigger and then the effort button of the row \"Model\" on the page Threads of Settings. No model picker and no menu opens, and the two show at 50% opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-MP-2", "SP-MP-51"]
+  },
+  {
+    "id": "MO-07.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected \"Sonnet 5.5\" last in the composer, and the machine Settings file has the model `codex:gpt-0` for the row \"Model\", which the machine does not have. The person opens the home screen. The model button of the composer shows \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-07",
+    "cites": ["SP-TH-129", "AS-3903", "AS-3904"]
+  },
+  {
+    "id": "MO-08.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add custom model\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The slug field has no spell check.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-170"]
+  },
+  {
+    "id": "MO-08.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of the custom model \"gpt-5.6-lab\" of the account \"Codex\" is open. A person types \"  Lab  \" in \"Display name\" and clicks \"Save\". The machine Settings file has the name `Lab` for the model, with no space before or after it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-180", "AS-3913"]
+  },
+  {
+    "id": "MO-08.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has eight models, and the editor of the custom model \"gpt-5.6-lab\" is open. A person types \"zzz\" in the field \"Filter models\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. The list shows \"No models match.\", and the editor does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-312"]
+  },
+  {
+    "id": "MO-08.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter text \"zzz\" hides the row of the custom model \"gpt-5.6-lab\", whose editor was open. A person removes the text of the field \"Filter models\". The row shows with its editor open below it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ProviderModelsSection.tsx#L441"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-312"]
+  },
+  {
+    "id": "MO-08.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex\" has the custom model \"gpt-5.6-lab\". A person opens the model picker of the row \"Model\" on the page Threads of Settings and clicks the rail button \"Codex\". The list has the row \"gpt-5.6-lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-MP-62"]
+  },
+  {
+    "id": "MO-08.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" is selected on the page Harnesses of Settings. A person adds the custom model \"gpt-5.6-lab\" to the account \"Codex\" and then selects \"All projects\". The section \"Models\" of \"Codex\" has \"gpt-5.6-lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-300"]
+  },
+  {
+    "id": "MO-08.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" is selected on the page Harnesses of Settings. A person adds the custom model \"gpt-5.6-lab\" to the account \"Codex\". The machine Settings file has it in the key `harnesses.accounts.codex.models.custom`, and the Settings file of the Project does not have the key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-300", "AS-3913"]
+  },
+  {
+    "id": "MO-08.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person added the custom model \"gpt-5.6-lab\" to the account \"Codex\" and starts the app again. The person opens the page Harnesses of Settings for \"Codex\". The section \"Models\" has \"gpt-5.6-lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-300"]
+  },
+  {
+    "id": "MO-08.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model of \"Codex\" with no options is open. A person looks at the end of the part \"Options shown in the composer\". It has the buttons \"Reasoning\", \"Speed\" and \"Custom option\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/customModelEditor.logic.ts#L50",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/CustomModelEditor.tsx#L368"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  }
+]

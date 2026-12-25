@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "git-branches-commit",
+    "spec": "chat",
+    "about": "worktree commands, Repositories of a thread, branch switches and the commit dialog",
+    "features": ["GI-10", "GI-11", "GI-12", "GI-13", "GI-14", "GI-15", "GI-16", "GI-17", "GI-18"],
+    "rows": ["SP-Q221"],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4701,
+      "to": 4799
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7784809100"
+    ],
+    "notHere": [
+      {
+        "row": "SP-PR-263",
+        "reason": "Not GI-10: PJ-09 has it, and its line PJ-09.29 states that the page has no section \"Worktree layout\". PF-01 and SP-PR-152 in GI-10 give the same rule."
+      },
+      {
+        "row": "SP-PR-268",
+        "reason": "Not GI-10: it is about the keys that the Project file cannot hold, which PJ-09 shows. PF-05 in GI-10 says that the file holds the two worktree commands."
+      },
+      {
+        "row": "SP-PR-270",
+        "reason": "Not GI-10: it needs a Work item that waits, so AU-06 has it with its lines (AU-06.118 to AU-06.120). PF-15 in GI-10 gives the rule for the command."
+      },
+      {
+        "row": "SP-PR-232",
+        "reason": "Not GI-11: it is about the switch in Settings, which PJ-05 has. PM-20 and PF-08 in GI-11 give the effect of the ignore."
+      },
+      {
+        "row": "SP-Q224",
+        "reason": "Not GI-11: it is about the label of the switch \"Ignore\" in Settings, which PJ-05 has."
+      },
+      {
+        "row": "SP-Q225",
+        "reason": "Not GI-11: it is about the place where Settings stores the switch \"Ignore\", which PJ-05 has. PF-08 in GI-11 says which value has priority."
+      },
+      {
+        "row": "SP-SC-94",
+        "reason": "Not GI-18: MO-11a has it, with the line for a commit with an empty message (MO-11a.13). SP-SC-120 in GI-18 says when the writing settings apply."
+      },
+      {
+        "row": "AS-5706",
+        "reason": "Not GI-12: AS-4703 decides the message after `thread-move`, and it has the lower number. AS-5706 is for the other messages of Cogwork, in TL-9."
+      },
+      {
+        "row": "AS-7103",
+        "reason": "Not GI-10: it is about the entry in \"Needs you\" and its words, which AU-06 has."
+      }
+    ],
+    "toOthers": [
+      { "row": "GC-18", "feature": "GI-02" },
+      { "row": "GC-18", "feature": "GI-20" },
+      { "row": "MA-905", "feature": "GI-05" },
+      { "row": "MA-905", "feature": "DI-01" },
+      { "row": "PF-11", "feature": "GI-09" },
+      { "row": "PF-11", "feature": "GI-23" },
+      { "row": "PF-11", "feature": "TH-18" },
+      { "row": "SP-PR-158", "feature": "GI-09" },
+      { "row": "SP-PR-157", "feature": "GI-23" },
+      { "row": "PF-14", "feature": "GI-01" },
+      { "row": "PF-15", "feature": "AU-06" },
+      { "row": "SP-PR-270", "feature": "AU-06" },
+      { "row": "PF-13", "feature": "GI-07" },
+      { "row": "SP-PR-224", "feature": "PJ-13" },
+      { "row": "SP-PR-266", "feature": "PJ-08" },
+      { "row": "SP-PR-269", "feature": "PJ-08" },
+      { "row": "MA-1136", "feature": "PJ-09" },
+      { "row": "MA-1136", "feature": "GI-08" },
+      { "row": "PM-36", "feature": "PJ-09" },
+      { "row": "PM-36", "feature": "MS-06" },
+      { "row": "SP-Q511", "feature": "ST-32" },
+      { "row": "SP-Q511", "feature": "TL-5" },
+      { "row": "SP-WT-57", "feature": "GI-08" },
+      { "row": "SP-WT-94", "feature": "AU-05" },
+      { "row": "GC-22", "feature": "AU-05" },
+      { "row": "PM-33", "feature": "GI-02" },
+      { "row": "PM-31", "feature": "AU-05" },
+      { "row": "PM-20", "feature": "DI-01" },
+      { "row": "SP-SC-120", "feature": "SC-02" },
+      { "row": "SP-SC-120", "feature": "MO-11a" }
+    ]
+  }
+]

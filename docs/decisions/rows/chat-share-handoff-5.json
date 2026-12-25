@@ -1,0 +1,182 @@
+[
+  {
+    "id": "SH-07.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent sent \"The port is 9334\" with the Tool `tell-person`, and then ended its turn with the reply \"Done\". A person puts the pointer on \"The port is 9334\". No button \"Copy message\" shows below that text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-07",
+    "cites": ["LP-238"]
+  },
+  {
+    "id": "SH-09.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in Full access calls the Tool `settings` to find \"handoff\". The result has the setting \"Portable handoff size\" with the description \"About how many tokens of the earlier conversation the agent gets when a thread continues on a different Harness.\" and the value 16,000.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["AS-6402", "PH-30"]
+  },
+  {
+    "id": "SH-09.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Portable handoff size\" in the search field of Settings. The search shows no result for that setting.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["AS-6402"]
+  },
+  {
+    "id": "SH-09.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a message, a command and a reply. The agent calls the Tool `thread-read` with that thread and `view: \"activity\"`. The result has the message, the command and the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-91", "AS-6403"]
+  },
+  {
+    "id": "SH-09.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the messages \"one\", \"two\" and \"three\" of the person. The agent calls the Tool `thread-read` with that thread and with the position of \"three\" as `before`. The result has \"one\" and \"two\", and it does not have \"three\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-91", "AS-6403"]
+  },
+  {
+    "id": "SH-09.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the messages \"one\", \"two\" and \"three\" of the person. The agent calls the Tool `thread-read` with that thread and with the position of \"one\" as `after`. The result has \"two\" and \"three\", and it does not have \"one\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-91", "AS-6403"]
+  },
+  {
+    "id": "SH-09.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the messages \"one\", \"two\" and \"three\" of the person, and a reply to each one. The agent calls the Tool `thread-read` with that thread and `limit: 2`. The result has only \"three\" and the reply to it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-91", "AS-6403"]
+  },
+  {
+    "id": "SH-09.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has 51 turns, each with one message and one reply. The agent calls the Tool `thread-read` with that thread and `limit: 200`. The result has 100 items.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/orchestratorMcp.ts#L376"
+    ],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-91", "AS-6403"]
+  },
+  {
+    "id": "SH-09.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a reply of 3,000 characters. The agent calls the Tool `thread-read` with that thread and `maxCharsPerItem: 500`. The result has 500 characters of the reply and the next `textOffset`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-91", "AS-6403"]
+  },
+  {
+    "id": "SH-09.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a reply of 30,000 characters. The agent calls the Tool `thread-read` with that thread and `maxCharsPerItem: 30000`. The result has 20,000 characters of the reply and the next `textOffset`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/orchestratorMcp.ts#L376"
+    ],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["PH-91", "AS-6403"]
+  },
+  {
+    "id": "SH-09.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on \"Opus 5\" has the message \"The port is 9334\" and stopped at a usage limit, and the fallback model is \"GPT-5.6\". A person clicks \"Continue on GPT-5.6 (Codex)\". With the continuation message, the fake Harness of Codex gets a handoff that has \"The port is 9334\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["HA-25", "PH-04", "PH-10"]
+  },
+  {
+    "id": "SH-09.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on \"Opus 5\" has the turn \"The port is 9334\". A person selects \"GPT-5.6\" and sends \"Which port?\", and the daemon stops before the Harness took the message and starts again. The fake Harness of Codex gets a handoff that has \"The port is 9334\" and then \"Which port?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-09",
+    "cites": ["HI-54", "PH-44"]
+  },
+  {
+    "id": "SH-10.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open in the main view. A different app opens the link of the thread \"Fix the login\". The main view shows the thread \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-10",
+    "cites": ["AS-6405", "MA-801"]
+  },
+  {
+    "id": "SH-13.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has no linked pull request and no linked Work item, and the right panel is open. The line of tabs has the tab \"Linked\", and that tab has no close button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-13",
+    "cites": ["AS-304", "LP-148"]
+  },
+  {
+    "id": "SH-13.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has a linked pull request. A person opens the tab \"Linked\" of the right panel. The tab shows the button \"Link issue\" beside the button \"Link pull request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-13",
+    "cites": ["AS-5108"]
+  },
+  {
+    "id": "SH-13.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has a link to the Work item ENG-42 of Linear. A person clicks its row in the tab \"Linked\". The page of ENG-42 on Linear opens in the system browser.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-13",
+    "cites": ["AS-5110"]
+  }
+]

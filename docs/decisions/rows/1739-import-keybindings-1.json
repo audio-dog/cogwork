@@ -1,0 +1,310 @@
+[
+  {
+    "id": "KB-1",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`commandPalette.toggle`: an App command. Label: \"Command Palette: Toggle\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+K`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. Feature: ST-04.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-2",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`editor.openFavorite`: an App command. Label: \"Editor: Open Favorite\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+O`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): none, the rule always applies. Feature: GI-15.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-3",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`filePicker.toggle`: an App command. Label: \"File Picker: Toggle\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+P`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. Feature: DI-06.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-4",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`navigation.back`: an App command. Label: \"Navigation: Back\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+[`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. Feature: TH-29.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-5",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`navigation.forward`: an App command. Label: \"Navigation: Forward\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+]`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. Feature: TH-29.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-6",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`projectSearch.toggle`: an App command. Label: \"Project Search: Toggle\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+Shift+F`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. Feature: SH-03.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-7",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`rightPanel.close`: an App command. Label: \"Right Panel: Close\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+W`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. Feature: TH-25.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-8",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`rightPanel.new`: an App command. Label: \"Right Panel: New\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+T`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `rightPanelOpen && !terminalFocus`. Feature: TH-25.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-9",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`rightPanel.toggle`: an App command. Label: \"Right Panel: Toggle\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+Alt+B`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): none, the rule always applies. Feature: TH-25.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-10",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`rightPanel.toggleMaximized`: an App command. Label: \"Right Panel: Toggle Maximized\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+Alt+E`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): none, the rule always applies. Feature: TH-25.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. The feature ID is an inference: the audit names no row for this command.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-11",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`sidebar.toggle`: an App command. Label: \"Sidebar: Toggle\". Group on the Keybindings page: \"Navigation\". Default key: `Mod+B`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): none, the rule always applies. Feature: TH-09.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. Rows that show the command: SP-KB-31, SP-KB-32. SP-FR-7: in Settings the sidebar is always open, and this key has no effect there.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-12",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`chat.find`: an App command. Label: \"Chat: Find\". Group on the Keybindings page: \"Threads\". Default key: `Mod+F`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus && !previewFocus`. Feature: SH-02.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. Rows that show the command: SP-KB-103. SP-KB-314: the context key `previewFocus` stays, because this default uses it, and the built-in browser is Later (BR-01).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-13",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`chat.new`: an App command. Label: \"Chat: New\". Group on the Keybindings page: \"Threads\". Default key: `Mod+N`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. The command has two default rules. The other one is `Mod+Shift+O` with the condition `!terminalFocus` (KB-14). Feature: TH-01.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. Rows that show the command: SP-KB-103.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-14",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`chat.new`: an App command. Label: \"Chat: New\". Group on the Keybindings page: \"Threads\". Default key: `Mod+Shift+O`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. The command has two default rules. The other one is `Mod+N` with the condition `!terminalFocus` (KB-13). Feature: TH-01.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. Rows that show the command: SP-KB-103.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-15",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`chat.newLocal`: an App command. Label: \"Chat: New Local\". Group on the Keybindings page: \"Threads\". Default key: `Mod+Shift+N`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. Feature: TH-01, GI-01.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. The feature ID is an inference: the audit names no row for this command.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-16",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`chat.newWithoutProject`: an App command. Label: \"Chat: New Without Project\". Group on the Keybindings page: \"Threads\". Default key: `Mod+Alt+N`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. Feature: TH-02.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-17",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread.copyReference`: an App command. Label: \"Pull Request: Copy Link or Thread\". Group on the Keybindings page: \"Threads\". Default key: `Mod+Shift+C`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!terminalFocus`. Feature: SH-10.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code. Rows that show the command: SP-Q508.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-18",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread.editQueuedMessage`: an App command. Label: \"Queue: Edit Last Queued Message\". Group on the Keybindings page: \"Threads\". Default key: `Alt+ArrowUp`, in the form of the library. Condition (`when`): `composerFocus`. Feature: TC-05.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-19",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread.jump.1`: an App command. Label: \"Thread: Jump: 1\". Group on the Keybindings page: \"Threads\". Default key: `Mod+1`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!modelPickerOpen && isDesktop`. Feature: TH-29.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-20",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread.jump.2`: an App command. Label: \"Thread: Jump: 2\". Group on the Keybindings page: \"Threads\". Default key: `Mod+2`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!modelPickerOpen && isDesktop`. Feature: TH-29.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-21",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread.jump.3`: an App command. Label: \"Thread: Jump: 3\". Group on the Keybindings page: \"Threads\". Default key: `Mod+3`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!modelPickerOpen && isDesktop`. Feature: TH-29.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "KB-22",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread.jump.4`: an App command. Label: \"Thread: Jump: 4\". Group on the Keybindings page: \"Threads\". Default key: `Mod+4`, in the form of the library (`Mod` is Command on macOS and Control on other systems). Condition (`when`): `!modelPickerOpen && isDesktop`. Feature: TH-29.",
+    "reason": "The table of the App commands is the content of the one list in `packages/contracts` (SP-KB-224, SET-11). The ids, the labels and the defaults come from t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

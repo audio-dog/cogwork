@@ -1,0 +1,102 @@
+[
+  {
+    "id": "AS-5702",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-32 says that each thread that changes model gets a line with the cause and the reset time. LP-222 shows \"Switched to Opus 5 · From Sonnet 5.5\" for a change of the model in one Harness. The cause and the reset time exist only at a usage limit. A change of the model because of a usage limit shows the sentence of HA-32. Each other change of the model in one Harness shows the words of LP-222, also when an agent makes the change. The other choice: each change shows the first sentence of HA-32, for example \"Changed to Opus 5 on Claude Code.\"",
+    "reason": "The example of HA-32 is a change at a usage limit, and the example of LP-222 has no cause. The two rows are then true together.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5703",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-222 gives the line \"Run interrupted\" with its cause and the button \"Retry\", and the prototype shows it when the agent process exits. SL-30 and PO-41 say that such a turn fails with an error row, and PO-06 gives an error row the button \"Resume\". When the Harness process ends during a turn, the timeline shows the line \"Run interrupted\", its cause and \"Retry\", and no error row. \"Retry\" continues the turn on the same conversation, as \"Resume\" does. An error row is for a failure that the Harness reports and for the stop of PO-06. After a Stop, the line has no \"Retry\". The other choice: the timeline shows an error row with \"Resume\", and no line \"Run interrupted\".",
+    "reason": "The maintainer accepted the prototype of LP-222 with this state. One event then has one row. In t3code, \"Retry\" shows only when the preparation of the working folder failed, and Cogwork has the setup card for that (GC-06).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5704",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TL-7 has the line \"Created thread\", and LP-223 shows a Subagent as a row with its status. `thread-start` starts a delegated Subagent or a fork (TO-11, CM-30), and no row says which of the two forms each one gets. A thread that the agent starts as a delegated Subagent shows as the row of LP-223. A thread that the agent starts as a fork shows as the row \"Created thread · {title}\" with \"Open chat\". The other choice: each thread that `thread-start` starts shows as the row of LP-223.",
+    "reason": "t3code uses the two forms in this way: a delegated task is a Subagent row, and a created thread is the row \"Created thread\". A fork holds nothing in its parent (HI-61), so it has no status to show there.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5705",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TL-7 names the line \"Thread moved\", and ET-6 names an event for it. In t3code the line shows after a move of the thread to a different machine, which is out of scope (RM-07), and a move to a different Project is Later (TH-06). Cogwork has no line \"Thread moved\". The Tool `thread-move`, which moves a thread into a new worktree, shows as each other Tool call. The other choice: the line \"Thread moved\" shows after `thread-move`, with the name of the worktree branch.",
+    "reason": "t3code shows no line for its Tool that moves a thread into a worktree (CD-07).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5706",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "CM-11 gives a message one of three senders: a person, a Trigger, or an agent with its thread. Cogwork also sends messages by itself: the continuation message (HI-54, HA-25), the reminder of a Run (TO-08), and the report of background work (HI-63). No row gives their sender. Cogwork is the fourth sender, and such a message shows \"Sent by Cogwork\" above its bubble. The message after `thread-move` is not one of them: it is a message of the agent (AS-4703). The other choice: these messages do not show in the timeline.",
+    "reason": "A message of Cogwork with no sender looks like a message of the person. t3code shows \"Sent by T3 Code\" above such a message.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5707",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-32 gives the line of a change at a usage limit a reset time, and Cursor gives no reset time (HE-11). With no reset time, the line ends after the cause: \"Changed to GPT-5.2 on Codex. Cursor · Work has no usage left.\" The other choice: the line shows the reset time that the Usage page has for the account, when it has one.",
+    "reason": "A line shows only a time that the limit signal gave (HA-19).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5708",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-210 gives the summary line of a work group as \"Read 3 files, searched files\". The prototype shows \"Read 3 files and searched files\" for the same calls. The line has the words of the prototype. The other choice: a comma joins the two parts.",
+    "reason": "The code of the prototype has the rule for each count of parts, and it is the rule of t3code. The row gives one example.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5709",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-GE-27 gives the row \"Time format\" the description \"System default follows your browser or OS clock preference.\" SP-GE-55 asks if the words \"browser or\" stay, because Cogwork is a desktop app. The words go: \"System default follows your OS clock preference.\" The other choice: the description keeps the words \"browser or\".",
+    "reason": "SP-GE-55 gives the reason. The setting reads the preference of the operating system, and no person uses Cogwork in a browser.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5710",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-GE-55 says that \"System default\" reads the 12-hour or 24-hour preference of the operating system. LP-231 says that \"Copy message\" and the time of a message always show on a touch screen. A Scenario has one fixed locale (AS-2322) and no touch. The spec assumes two tests of the module. With \"System default\" and a system that uses the 24-hour clock, a message of 17:02 shows \"17:02\". On a device with no hover, \"Copy message\" and the time show with no pointer on the message. The other choice: no proof for the two cases.",
+    "reason": "The two rows name these cases as things that the build makes. AS-417 and AS-414 have the same form of proof for a locale and for touch.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-GE-55", "LP-231"]
+  }
+]

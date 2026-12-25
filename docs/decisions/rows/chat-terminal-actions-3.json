@@ -1,0 +1,370 @@
+[
+  {
+    "id": "TE-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text \"hello\" is selected in a terminal. A person presses Cmd+C (Ctrl+Shift+C on Windows and Linux). The clipboard has the text \"hello\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminal/ghostty/surface.ts#L1201"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The output of a command shows in a terminal, and the focus is in the terminal. A person presses Cmd+K on macOS. The terminal shows an empty prompt and not the output, and the command palette does not open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/keybindings.ts#L573"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": ["KB-1"]
+  },
+  {
+    "id": "TE-12.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The output of a command shows in a terminal, and the focus is in the terminal. A person presses Ctrl+L. The terminal shows an empty prompt and not the output.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/keybindings.ts#L573"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The prompt of a terminal has the text \"echo one two\", and the cursor is at its end. A person presses Option+Left (Alt+Left on Windows and Linux) and types \"X\". The prompt has the text \"echo one Xtwo\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/keybindings.ts#L619"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The prompt of a terminal has the text \"echo\", and the cursor is at its start. A person presses Option+Right (Alt+Right on Windows and Linux) and types \"X\". The prompt has the text \"echoX\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/keybindings.ts#L619"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The prompt of a terminal has the text \"echo one\", and the cursor is at its end. A person presses Cmd+Left on macOS and types \"X\". The prompt has the text \"Xecho one\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/keybindings.ts#L619"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The prompt of a terminal has the text \"echo one\", and the cursor is at its start. A person presses Cmd+Right on macOS and types \"X\". The prompt has the text \"echo oneX\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/keybindings.ts#L619"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The prompt of a terminal has the text \"echo one\", and the cursor is at its end. A person presses Cmd+Backspace on macOS. The prompt is empty.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/keybindings.ts#L597"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\", and the focus is in \"Terminal 1\". A person presses `Meta+}` (`Control+Alt+]` on Windows and Linux). \"Terminal 2\" is active, and the focus is in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": ["KB-64", "KB-63", "SP-KB-Q4", "SP-KB-227", "SP-KB-311", "AS-3405"]
+  },
+  {
+    "id": "TE-12.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\", and the focus is in \"Terminal 2\". A person presses `Meta+{` (`Control+Alt+[` on Windows and Linux). \"Terminal 1\" is active, and the focus is in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": ["KB-66", "KB-65", "SP-KB-Q4", "SP-KB-227", "SP-KB-311", "AS-3405"]
+  },
+  {
+    "id": "TE-12.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has \"Terminal 1\" and \"Terminal 2\", and the focus is in \"Terminal 2\", the last one. A person presses `Meta+}` (`Control+Alt+]` on Windows and Linux). \"Terminal 1\" is active, and the focus is in it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/cycleThreadTerminal.ts#L7"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": ["KB-64", "KB-63"]
+  },
+  {
+    "id": "TE-12.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A split group of the terminal drawer has 3 terminals, and the focus is in one of them. A person presses `Mod+D`. The group has 4 terminals.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/types.ts#L36"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": ["KB-67"]
+  },
+  {
+    "id": "TE-12.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A split group of the terminal drawer has 4 terminals, and the focus is in one of them. A person presses `Mod+D`. The group has 4 terminals.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/types.ts#L36"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": ["KB-67"]
+  },
+  {
+    "id": "TE-12.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A split group of the terminal drawer has 4 terminals, and the focus is in one of them. A person presses `Mod+Shift+D`. The group has 4 terminals.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/types.ts#L36"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": ["KB-68"]
+  },
+  {
+    "id": "TE-12.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A split group of the terminal drawer has 4 terminals. A person puts the pointer on the first split button above the list of terminals. The tooltip is \"Split Terminal Horizontally (max 4 per group)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1790"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A split group of the terminal drawer has 4 terminals. A person puts the pointer on the second split button above the list of terminals. The tooltip is \"Split Terminal Vertically (max 4 per group)\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1795"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A split group of the terminal drawer has 4 terminals. A person clicks one of the two split buttons above the list of terminals. The group has 4 terminals, and the list has no new terminal.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1790",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1795"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": []
+  },
+  {
+    "id": "TE-12.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal tab of the right panel has 4 terminals, and the focus is in one of them. A person presses `Mod+D`. The tab has 4 terminals.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useChatTerminalActions.ts#L353"
+    ],
+    "proof": "scenario",
+    "feature": "TE-12",
+    "cites": ["KB-67"]
+  },
+  {
+    "id": "TE-13.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens a terminal of a thread and runs `echo \"$COGWORK_THREAD_ID\" > id.txt`. The file \"id.txt\" has the ID of the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["PF-18"]
+  },
+  {
+    "id": "TE-13.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads of one Project work in the Project folder. A person runs `echo \"$COGWORK_THREAD_ID\" >> ids.txt` in a terminal of each thread. The file \"ids.txt\" has two different IDs.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["PF-18"]
+  },
+  {
+    "id": "TE-13.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens a terminal of a thread and runs `echo \"$TERM_PROGRAM\" > program.txt`. The file \"program.txt\" has the text \"cogwork\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": []
+  },
+  {
+    "id": "TE-13.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder, and its Project has an action with the command `echo \"$COGWORK_PROJECT_ROOT\" > root.txt`. A person runs the action. The file \"root.txt\" in the worktree folder has the path of the Project folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["PF-18", "GC-01"]
+  },
+  {
+    "id": "TE-13.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder, and its Project has an action with the command `echo \"$COGWORK_WORKTREE_PATH\" > worktree.txt`. A person runs the action. The file \"worktree.txt\" in the worktree folder has the path of the worktree folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md"
+    ],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["PF-18", "GC-01"]
+  },
+  {
+    "id": "TE-13.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in the Project folder, and its Project has an action with the command `echo \"${COGWORK_WORKTREE_PATH-none}\" > worktree.txt`. A person runs the action. The file \"worktree.txt\" has the text \"none\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/projectScripts.ts#L46"
+    ],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["PF-18", "GC-01"]
+  },
+  {
+    "id": "TE-13.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs with `COGWORK_HOME` set to the path of its Data folder. A person opens a terminal of a thread and runs `echo \"$COGWORK_HOME\" > home.txt`. The file \"home.txt\" has the path of the Data folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["DA-02"]
+  },
+  {
+    "id": "TE-13.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has no Project. A person opens a terminal of the thread and runs `echo \"${COGWORK_PROJECT_ROOT-none}\" > root.txt`. The file \"root.txt\" in the Scratch folder has the text \"none\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["AS-5501", "CM-41", "GC-01"]
+  },
+  {
+    "id": "TE-13.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder. A person opens a terminal of the thread and runs `echo \"$COGWORK_PROJECT_ROOT\" > root.txt`. The file \"root.txt\" in the worktree folder has the path of the Project folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PersistentThreadTerminals.tsx#L155"
+    ],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["PF-18", "GC-01"]
+  },
+  {
+    "id": "TE-13.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder. A person opens a terminal of the thread and runs `echo \"$COGWORK_WORKTREE_PATH\" > worktree.txt`. The file \"worktree.txt\" in the worktree folder has the path of the worktree folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PersistentThreadTerminals.tsx#L155"
+    ],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["PF-18", "GC-01"]
+  },
+  {
+    "id": "TE-13.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has no Project. A person opens a terminal of the thread and runs `echo \"$COGWORK_THREAD_ID\" > id.txt`. The file \"id.txt\" in the Scratch folder has the ID of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["AS-5501", "PF-18", "CM-41", "GC-01"]
+  }
+]

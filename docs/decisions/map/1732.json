@@ -1,0 +1,19 @@
+[
+  {
+    "ticket": 1732,
+    "read": "caa5b839",
+    "statements": 12,
+    "items": [
+      {
+        "words": "The Claude Code adapter of TanStack AI starts each turn with `node`, so the `bin` folder of the inst",
+        "rows": [],
+        "none": "deleted: RD-1904 and RD-1928 delete the Claude Code adapter on `@tanstack/ai-claude-code`. The link is made in `packages/scenarios/src/instance.mjs`, with its reason in a comment."
+      },
+      {
+        "words": "Two tests of `@cogwork/claude-code` (`harness-host`, `harness-ramp-router`) fail on a machine where",
+        "rows": [],
+        "none": "deleted: RD-1904 deletes `packages/claude-code/src/harness.ts`, which the two tests test. RC-07 has the rule for live runs: the process environment is scrubbed."
+      }
+    ]
+  }
+]

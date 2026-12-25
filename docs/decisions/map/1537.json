@@ -1,0 +1,54 @@
+[
+  {
+    "ticket": 1537,
+    "read": "f15a95f9",
+    "statements": 83,
+    "items": [
+      {
+        "words": "Each **In** row belongs to this spec, but the **In** rows of the automation area (AU).",
+        "rows": [],
+        "none": "process: `packages/decisions/AGENTS.md`, the section \"A spec file\", has the rule, and `pnpm decisions report --spec` applies it."
+      },
+      {
+        "words": "each **Later** and **Never** row is in its Out of scope section, with its ID;",
+        "rows": [],
+        "none": "process: `packages/decisions/AGENTS.md` has the part `out-of-scope` for the features with the answer Later, Never or Out (map), and the report checks it."
+      },
+      {
+        "words": "**The chat spec takes the rows marked S and C.** The rows marked A go to the Workflows spec.",
+        "rows": [],
+        "none": "process: The key `system` of each row holds the mark, and `packages/decisions/AGENTS.md` (\"A spec file\") gives each feature to one spec. A row with no feature goes into the `rows` part of an area (`write-a-spec.md`, \"Where a row goes\")."
+      },
+      {
+        "words": "**The Assumptions section** takes HI-A1 to HI-A8 for the accept-or-reject pass.",
+        "rows": ["MA-Q16"]
+      },
+      {
+        "words": "**The inferences PH-A1 to PH-A7** go into the Assumptions section.",
+        "rows": [],
+        "none": "duplicate: The item \"**The Assumptions section** takes HI-A1 to HI-A8\" of this batch has the question, and it names each PH-A row that has no answer."
+      },
+      {
+        "words": "**Features that the decisions serve:** MO-02, TH-27, TH-28, TH-37, PJ-17, TC-14, DI-09, CO-23, TL-7,",
+        "rows": [],
+        "none": "process: The link stage of an area corrects it: add PH-04, PH-60 and PH-61 to the `bears` of TC-14. The other 10 features have a PH- row. SH-09 lists each PH- row."
+      },
+      {
+        "words": "**The shape of a usage limit on Claude Code,** for the limit banner (HA-24).",
+        "rows": ["MA-1301"]
+      },
+      {
+        "words": "The first build must read the spans of the store calls (ADR 0020) on the machine of the maintainer,",
+        "rows": ["MA-1302"]
+      },
+      {
+        "words": "A pull request that changes the version of `@cursor/sdk` holds new recordings for Cursor (TS-29). So",
+        "rows": ["MA-1303"]
+      },
+      {
+        "words": "**3 t3code scenarios are not a case:** `thread_merge_back_siblings` (TH-43 is Later), `queued_cancel",
+        "rows": ["MA-1304"]
+      }
+    ]
+  }
+]

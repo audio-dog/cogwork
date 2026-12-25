@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Model name\nThe name. Example: \"GPT-5.2 Codex\"\n0.75rem. One line, cut with \"…\". Muted for a hidden model.",
+    "words": "Model name\nThe name. Example: \"GPT-5.2 Codex\"\n0.75rem. One line, cut with \"…\". Muted for a hidden model.\nSetting: Live: the model list of the Harness",
     "reason": "`PMS` (models, data) | S: fixture models. | Serves: MO-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
@@ -64,7 +64,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Model slug\nThe slug in code style. Example: \"gpt-5.2-codex\"\nMonospace, 0.6875rem, muted, after the name, cut with \"…\". It does not show when the name is the same as the slug.",
+    "words": "Model slug\nThe slug in code style. Example: \"gpt-5.2-codex\"\nMonospace, 0.6875rem, muted, after the name, cut with \"…\". It does not show when the name is the same as the slug.\nSetting: Live",
     "reason": "`PMS` (models) | S | Serves: MO-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Capability labels\n\"Fast mode\"; \"No reasoning\"; both: \"Fast mode · No reasoning\"\n0.6875rem, muted. They hide below a window width of 40rem. A custom model has none.",
+    "words": "Capability labels\n\"Fast mode\"; \"No reasoning\"; both: \"Fast mode · No reasoning\"\n0.6875rem, muted. They hide below a window width of 40rem. A custom model has none.\nSetting: Live",
     "reason": "`PMS` (models, data) | S: fixture text. | Serves: MO-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
@@ -184,7 +184,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Empty text, no models\n\"No models reported for this account yet.\"\nShows when the account has no model and no filter.",
+    "words": "Empty text, no models\n\"No models reported for this account yet.\"\nShows when the account has no model and no filter.\nSetting: Live",
     "reason": "`PMS` (\"for this provider yet\") (models) | S: each fixture Harness has models. | Serves: MO-09",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"

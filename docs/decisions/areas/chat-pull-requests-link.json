@@ -1,0 +1,551 @@
+[
+  {
+    "slug": "pull-requests-link",
+    "spec": "chat",
+    "about": "GitHub as the host, a pull request from a thread, links and watches",
+    "features": [
+      "SC-01a",
+      "SC-01b",
+      "SC-02",
+      "SC-03",
+      "SC-04",
+      "SC-05",
+      "SC-06",
+      "SC-07",
+      "SC-08",
+      "SC-09",
+      "SC-10",
+      "SC-11a"
+    ],
+    "rows": ["NW-64", "NW-A6", "MD-03", "MA-1105", "MD-10"],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4901,
+      "to": 4999
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md",
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"
+    ],
+    "notHere": [
+      {
+        "row": "SP-SC-73",
+        "reason": "MO-11a lists it: the switch of the row \"Source control writer model\". SC-02 has the effect of the model on the text (SP-SC-94)."
+      },
+      {
+        "row": "SP-SC-74",
+        "reason": "MO-11a lists it: the model picker of the row \"Source control writer model\". SC-02 has the effect of the model on the text (SP-SC-94)."
+      },
+      {
+        "row": "AS-307",
+        "reason": "Not SC-04: SC-04 is out of scope, and the row is about the setting that opens the right panel, which TH-25 lists."
+      },
+      {
+        "row": "SP-DI-13",
+        "reason": "Not SC-04: SC-04 is out of scope, and the row is about the words of a setting of the diffs (DI-03)."
+      },
+      {
+        "row": "MA-523",
+        "reason": "AU-07a lists it: the generated test of the code between a fact of the provider and a Run."
+      },
+      {
+        "row": "NW-23",
+        "reason": "AU-07a lists it: the Assignee allowlist is a Trigger filter."
+      },
+      {
+        "row": "NW-30",
+        "reason": "AU-07a lists it: a Trigger is a condition or an occurrence."
+      },
+      {
+        "row": "NW-31",
+        "reason": "AU-07a lists it: what a condition is."
+      },
+      {
+        "row": "NW-32",
+        "reason": "AU-07a lists it: a condition is a state that a Run can make false."
+      },
+      {
+        "row": "NW-33",
+        "reason": "AU-07a and AU-01 list it: what an occurrence is."
+      },
+      {
+        "row": "NW-42",
+        "reason": "AU-07a lists it: the Scheduler makes a pass when a poll ends."
+      },
+      {
+        "row": "NW-60",
+        "reason": "AU-07a lists it: the generated test and its two rules."
+      },
+      {
+        "row": "NW-61",
+        "reason": "AU-07a lists it: the two bugs on which the generated test fails."
+      },
+      {
+        "row": "NW-A2",
+        "reason": "AU-07a lists it: a fact that is not known keeps the item in the queue."
+      },
+      {
+        "row": "NW-A3",
+        "reason": "AU-07a lists it: an occurrence that a Run got is done when the Run ends."
+      },
+      {
+        "row": "SP-SC-91",
+        "reason": "IS-04 lists it: the Linear teams of a Project."
+      },
+      {
+        "row": "RD-621",
+        "reason": "Not SC-01a: the row is about the page Connections of Slack, Granola, Notion and Magic Patterns, which has no GitHub (AS-7402). The row is for MS-07."
+      },
+      {
+        "row": "RD-622",
+        "reason": "Not SC-01a: the row is about the page Connections of Slack, Granola, Notion and Magic Patterns, which has no GitHub (AS-7402). The row is for MS-07."
+      },
+      {
+        "row": "RD-903",
+        "reason": "Not SC-01a: the row is about the page Connections of Slack, Granola, Notion and Magic Patterns, which has no GitHub (AS-7402). The row is for MS-07."
+      },
+      {
+        "row": "SP-SC-90",
+        "reason": "IS-04 and SE-05 list it: the disconnect of Linear removes its key and decides about the teams of the Projects."
+      },
+      {
+        "row": "SP-SC-124",
+        "reason": "IS-04 lists it: the team of a Project for a new Linear issue."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "SP-SC-78",
+        "feature": "GI-05"
+      },
+      {
+        "row": "SP-SC-79",
+        "feature": "GI-05"
+      },
+      {
+        "row": "SP-SC-80",
+        "feature": "GI-05"
+      },
+      {
+        "row": "SP-SC-81",
+        "feature": "GI-05"
+      },
+      {
+        "row": "SP-SC-106",
+        "feature": "GI-05"
+      },
+      {
+        "row": "SP-SC-127",
+        "feature": "GI-05"
+      },
+      {
+        "row": "MA-905",
+        "feature": "GI-05"
+      },
+      {
+        "row": "AS-4901",
+        "feature": "GI-05"
+      },
+      {
+        "row": "AS-4906",
+        "feature": "GI-05"
+      },
+      {
+        "row": "MA-905",
+        "feature": "GI-18"
+      },
+      {
+        "row": "MA-905",
+        "feature": "GI-19"
+      },
+      {
+        "row": "MA-905",
+        "feature": "DI-01"
+      },
+      {
+        "row": "SP-SC-121",
+        "feature": "GI-04"
+      },
+      {
+        "row": "NW-A5",
+        "feature": "GI-07"
+      },
+      {
+        "row": "SP-SC-76",
+        "feature": "GI-13"
+      },
+      {
+        "row": "SP-SC-103",
+        "feature": "GI-13"
+      },
+      {
+        "row": "SP-SC-104",
+        "feature": "GI-13"
+      },
+      {
+        "row": "SP-SC-115",
+        "feature": "GI-13"
+      },
+      {
+        "row": "SP-SC-128",
+        "feature": "GI-13"
+      },
+      {
+        "row": "LO-38",
+        "feature": "GI-25"
+      },
+      {
+        "row": "SP-SC-77",
+        "feature": "GI-25"
+      },
+      {
+        "row": "SP-SC-98",
+        "feature": "GI-25"
+      },
+      {
+        "row": "SP-SC-101",
+        "feature": "GI-25"
+      },
+      {
+        "row": "SP-SC-102",
+        "feature": "GI-25"
+      },
+      {
+        "row": "SP-SC-119",
+        "feature": "GI-25"
+      },
+      {
+        "row": "SP-SC-88",
+        "feature": "IS-04"
+      },
+      {
+        "row": "SP-SC-89",
+        "feature": "IS-04"
+      },
+      {
+        "row": "SP-SC-92",
+        "feature": "IS-04"
+      },
+      {
+        "row": "SP-SC-93",
+        "feature": "IS-04"
+      },
+      {
+        "row": "SP-SC-99",
+        "feature": "IS-04"
+      },
+      {
+        "row": "SP-SC-100",
+        "feature": "IS-04"
+      },
+      {
+        "row": "SP-SC-105",
+        "feature": "IS-04"
+      },
+      {
+        "row": "SP-SC-106",
+        "feature": "IS-04"
+      },
+      {
+        "row": "SP-SC-123",
+        "feature": "IS-04"
+      },
+      {
+        "row": "SP-SC-126",
+        "feature": "IS-04"
+      },
+      {
+        "row": "AS-4904",
+        "feature": "IS-04"
+      },
+      {
+        "row": "AS-4907",
+        "feature": "IS-06"
+      },
+      {
+        "row": "NW-01",
+        "feature": "IS-07"
+      },
+      {
+        "row": "NW-08",
+        "feature": "IS-07"
+      },
+      {
+        "row": "NW-22",
+        "feature": "IS-07"
+      },
+      {
+        "row": "NW-50",
+        "feature": "IS-07"
+      },
+      {
+        "row": "SP-SC-69",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-94",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-95",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-96",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-97",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-100",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-115",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-120",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-121",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-122",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-125",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "MA-718",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "MA-733",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "MA-1145",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "AS-4905",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-22",
+        "feature": "PJ-02"
+      },
+      {
+        "row": "SP-SC-86",
+        "feature": "PJ-02"
+      },
+      {
+        "row": "SP-SC-22",
+        "feature": "PJ-03"
+      },
+      {
+        "row": "SP-SC-86",
+        "feature": "PJ-03"
+      },
+      {
+        "row": "SP-SC-22",
+        "feature": "PJ-04"
+      },
+      {
+        "row": "SP-SC-86",
+        "feature": "PJ-04"
+      },
+      {
+        "row": "SP-SC-85",
+        "feature": "SE-05"
+      },
+      {
+        "row": "SP-DI-13",
+        "feature": "DI-03"
+      },
+      {
+        "row": "AS-4909",
+        "feature": "TH-13"
+      },
+      {
+        "row": "SP-12",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "NW-41",
+        "feature": "AQ-12"
+      },
+      {
+        "row": "MA-515",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-02",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-03",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-04",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-06",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-40",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-41",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-A4",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-A5",
+        "feature": "AU-05"
+      },
+      {
+        "row": "NW-A7",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SP-12",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-516",
+        "feature": "AU-06"
+      },
+      {
+        "row": "MA-524",
+        "feature": "AU-06"
+      },
+      {
+        "row": "MA-527",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-01",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-04",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-05",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-06",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-07",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-08",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-10",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-20",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-21",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-22",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-25",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-50",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-63",
+        "feature": "AU-06"
+      },
+      {
+        "row": "NW-A1",
+        "feature": "AU-06"
+      },
+      {
+        "row": "MA-526",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "NW-11",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "NW-22",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "NW-24",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "NW-43",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "NW-62",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "NW-08",
+        "feature": "AU-14"
+      },
+      {
+        "row": "NW-09",
+        "feature": "AU-16"
+      },
+      {
+        "row": "NW-51",
+        "feature": "AU-16"
+      },
+      {
+        "row": "MA-525",
+        "feature": "AU-17"
+      },
+      {
+        "row": "NW-07",
+        "feature": "NO-01"
+      },
+      {
+        "row": "NW-07",
+        "feature": "PS-01"
+      }
+    ]
+  }
+]

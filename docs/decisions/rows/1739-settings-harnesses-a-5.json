@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Reset button of each row, after the title (SP-FR-109, SP-FR-110, SP-FR-112)\naria-label \"Reset Compact idle threads to default\" or \"Reset Harness update checks to default\"; tooltip \"Reset to default\"\nShows only with \"All projects\" selected and a value in the settings file of the machine. A click removes the value.",
+    "words": "Reset button of each row, after the title (SP-FR-109, SP-FR-110, SP-FR-112)\naria-label \"Reset Compact idle threads to default\" or \"Reset Harness update checks to default\"; tooltip \"Reset to default\"\nShows only with \"All projects\" selected and a value in the settings file of the machine. A click removes the value.\nSetting: same keys",
     "reason": "`SP` (frame)\nW\nServes: SET-10",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"
@@ -19,7 +19,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Read-only state with a Project selected (SP-FR-115, SP-FR-117)\nTooltip \"Saved on this machine. Select All projects to change it.\"\nThe control has 50 % opacity and takes no input. A wrapper takes keyboard focus and shows the tooltip. The row shows the value of the machine.",
+    "words": "Read-only state with a Project selected (SP-FR-115, SP-FR-117)\nTooltip \"Saved on this machine. Select All projects to change it.\"\nThe control has 50 % opacity and takes no input. A wrapper takes keyboard focus and shows the tooltip. The row shows the value of the machine.\nSetting: same keys",
     "reason": "Cogwork (frame)\nW\nServes: SET-19, SP-D15",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"
@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Read-only state when the settings file does not parse (SP-FR-116)\nTooltip \"{path} does not parse. Repair the file to change this setting.\"\nThe same look as the row above.",
+    "words": "Read-only state when the settings file does not parse (SP-FR-116)\nTooltip \"{path} does not parse. Repair the file to change this setting.\"\nThe same look as the row above.\nSetting: same keys",
     "reason": "Cogwork (frame)\nW\nServes: SET-24",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"

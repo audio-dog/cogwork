@@ -1,0 +1,276 @@
+[
+  {
+    "id": "MA-908",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Claude Code: a message of the person at the moment when Claude Code starts a turn by itself (a wake turn). The probe adapter took the first `system/init` frame after a message as the turn of that message. If Claude Code starts its own turn at that moment, the frames of the two turns can go into one turn of the session (inference). The Harness interaction module is the one writer, so it can start the wake turn before it sends the later message.",
+    "reason": "HI-63 and HI-64 meet here: Claude Code starts the wake turn itself, and a message of the person starts a turn immediately.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/claude/FINDINGS.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-909",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: background work that runs for a long time. The longest command of a run was 93 seconds. No Harness ended a command because of time in a run.",
+    "reason": "PO-02 sets no time limit from Cogwork, so a dev server or a long test run keeps its Harness process for hours.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-910",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: a Tool call on Codex that waits longer than 330 seconds. The probe set `tool_timeout_sec` to `600`, and the call waited 330 seconds. TO-21 asks for a very large value, because a question of a person has no timer. t3code sets 3900 seconds for its own server (read in source). The build ticket proves that Codex accepts the value that the entry has.",
+    "reason": "With the default, Codex ends the call after 300 seconds (BG-17).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/codex/FINDINGS-tools.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-911",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Codex, the approval request for a Cogwork Tool is `mcpServer/elicitation/request` with `mode: \"form\"`, `serverName`, `message`, an empty `requestedSchema`, `threadId` and `turnId`. `serverName` is the name of the MCP server entry (`cogwork`). The message is ``Allow the cogwork MCP server to run tool \"post_review\"?``. The `_meta` of the request has `codex_approval_kind: \"mcp_tool_call\"`, `tool_name`, `tool_description`, `tool_annotations`, `tool_params` and `tool_params_display`. Ran on Codex 0.178.0. The adapter reads the name and the input of the Tool from `_meta` and shows them to the person. It does not read them from the message text.",
+    "reason": "Item 5 of the input of #1524 asked for these fields, so that the adapter can show the name of the Tool.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7602677100",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-tools.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/codex/FINDINGS-tools.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-912",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The stop of one item of background work. Claude Code: `stopTask(taskId)`. Codex, a command: `thread/backgroundTerminals/terminate` with `threadId` and `processId`. Codex, a Subagent: `turn/interrupt` on the thread of the Subagent. Cursor: `shell.abort()` on the shell object that the hook of the patch gives (BG-01). Ran for one command on each Harness. Not verified: the stop of one Subagent of Codex with no Stop of the thread. The three `thread/backgroundTerminals` calls of Codex are experimental: they give an error if `initialize` does not have `capabilities.experimentalApi: true`.",
+    "reason": "HI-02: each item of background work has its own Stop. With no such call, the Stop of a Codex thread also leaves its commands (BG-16).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-process.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/codex/FINDINGS.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-913",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Codex, `item/completed` of a command does not say that a stop was the cause. The exit code is -1 after `thread/backgroundTerminals/terminate` and 143 after `thread/backgroundTerminals/clean`. The adapter keeps the ids of the items that it stopped, so that the item shows as stopped and starts no wake turn. Ran.",
+    "reason": "HI-63: no wake turn starts after a Stop.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/codex/FINDINGS-events.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-914",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Codex below Full access, `item/started` of a command that asked for an approval has `processId: null`, and no later notification gives the `processId` before the command ends. The mark Tool gets the `processId` from the agent (the `session_id` of `exec_command`). So the adapter calls `thread/backgroundTerminals/list` and finds the `processId` through `itemId`. In Full access, `item/started` has the `processId`. Ran in Supervised and in Full access.",
+    "reason": "Without this read, the mark of the agent matches no item below Full access, and the command does not hold the thread (HI-61, HI-62).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-tools.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/codex/FINDINGS-events.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-915",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor, `@cursor/sdk` can send `tool-call-started` a second time with the same `callId` while a custom tool waits. Ran: it came after 211 seconds with no event, in a call of the question Tool that waited 330 seconds. The callback of the Tool ran one time only. The adapter ignores a `tool-call-started` with a `callId` that it knows.",
+    "reason": "The SDK can deliver an unfinished custom tool call again when it resumes the connection (read in the types of the SDK). Without this rule, the timeline shows the Tool call two times.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-tools.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/cursor/FINDINGS-process.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-916",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor, at the end of stdin and at `SIGTERM` the Cursor program stops each kept shell, reports each one as stopped, and then ends. So the list has no lost item, although the items ended because the process ended. Ran. The Harness interaction module must record which one it was for each item: a Stop of the person, or the end of the process (inference, this record did not run).",
+    "reason": "HI-65 and PO-41 calculate the lost background work from the end of the process. A stopped item with no reason looks like a Stop of the person, and the agent then gets no report of the loss.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-process.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/cursor/FINDINGS-process.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-917",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The first step of a Stop with a steer in delivery (HI-32), on Codex: the adapter sends `turn/interrupt` and waits for `turn/completed`. Then it rejects the `deliver` promise of each steer that waits. It keeps the event stream of the turn open until the session cancels the turn. Ran. The order \"reject first, then interrupt\" leaves a window of 1 to 3 ms. In a run that made the window 14 seconds long, Codex took the steer and the agent answered it, but the session had the steer as `aborted`. The build gives this wait a time limit (inference).",
+    "reason": "HI-32 says that the adapter gives up the steer first. On Codex the steer is already in the Harness, so only the end of the turn makes the record true.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-session.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/codex/FINDINGS-stop-and-wake.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-918",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The first step of a Stop with a steer in delivery (HI-32), on Claude Code: the adapter calls `cancelAsyncMessage(uuid)` for each steer that waits. The answer `true` means that the CLI removed the steer, and the adapter rejects its `deliver` promise. The answer `false` means that the CLI took the steer first, and the steer is delivered. Ran.",
+    "reason": "The CLI answers for each steer, so there is no window in which the record of the session can be wrong.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-919",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The first step of a Stop with a steer in delivery (HI-32), on Cursor: the adapter rejects the `deliver` promise. Then `run.cancel()` makes the SDK answer `revert_to_followup` for the steer: the SDK did not add it to its conversation. Ran. Not verified: a steer that the SDK took, when its answer is not at the adapter at the first step.",
+    "reason": "In that case the session can have a steer as not delivered that the agent has.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-session.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-920",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Claude Code: two Monitors at the same time. A report of a Monitor has no frame of its own: the adapter concludes it from a turn that starts while a Monitor runs (ran for one Monitor). With two Monitors, the adapter cannot tell which one reported (inference).",
+    "reason": "HI-60 has the Monitor as a kind of background work, and each report starts a wake turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/claude/FINDINGS-events.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-921",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Claude Code: a Monitor that the agent marks with the mark Tool. The mark ran for a command only.",
+    "reason": "HI-61: a Monitor holds the thread only when the agent marks it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/claude/FINDINGS.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-922",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Claude Code: a cron job (`CronCreate`, `ScheduleWakeup`). It lives only in the Harness process (read in docs and in source), so it ends with the process. No probe ran it. The build ticket finds if a cron job is in the list of background work, if it keeps the process, and if its turn comes to the session as a wake turn.",
+    "reason": "SP-A7 gives these tools back to the agent. PO-31 names what keeps a process, and a cron job is not in it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-process.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-923",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Codex: a Subagent of the feature `multi_agent_v2`. The feature is off by default (read in source). Only the Subagents of the feature `multi_agent` ran, which Codex marks as `Deprecated` and has on by default.",
+    "reason": "The events of a Subagent can be different when Codex changes the default.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/codex/FINDINGS.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-924",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: a command that the agent starts with `nohup` or `&` inside a foreground call. On Codex the list then has no item for it (inference). So the thread shows no background work for it, and a Stop does not stop it.",
+    "reason": "HI-02 says that a Stop stops all work of the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/codex/FINDINGS.md",
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7784907215"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-925",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Codex and Cursor: the mark `needs-person` of the mark Tool. On Claude Code it ran, and the activity was *waiting for a person*.",
+    "reason": "SA-09 and HI-62 give this mark to each Harness.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn-tools.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-926",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified on Linux and Windows: background work, the Stop, and the end of the Harness process. Each run was on macOS.",
+    "reason": "The process signals, the process groups and the search for the child processes are different on each system.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176",
+      "https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-and-wake-turn.md"
+    ],
+    "proof": {
+      "none": "a fact about the runs: no row asks for a live run on Linux or Windows"
+    }
+  }
+]

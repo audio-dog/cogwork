@@ -149,7 +149,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The grouping of the page\nOne section for each Project that has one archived thread or more, in the order of the Project list. A Project with no archived thread has no section.",
+    "words": "The grouping of the page\nOne section for each Project that has one archived thread or more, in the order of the Project list. A Project with no archived thread has no section.\nSetting: not a setting: thread records",
     "reason": "`S/ArchivedThreadsPanel.tsx:349-373` (archive) | W | Serves: TH-17",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -164,7 +164,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The effect of the Project picker\n\"All projects\" (SP-FR-72): the sections of all Projects. One Project: only the section of that Project. If it has no archived thread, the empty state shows (SP-AR-22).",
+    "words": "The effect of the Project picker\n\"All projects\" (SP-FR-72): the sections of all Projects. One Project: only the section of that Project. If it has no archived thread, the empty state shows (SP-AR-22).\nSetting: not a setting",
     "reason": "same (archive) | W | Serves: TH-17",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -179,7 +179,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Section heading\nA folder icon (size 4, muted) and the name of the Project\nA heading of level 2, base size, semibold, at least 28 px high: the style of SP-FR-76. No description and no header action. The icon is hidden from a screen reader.",
+    "words": "Section heading\nA folder icon (size 4, muted) and the name of the Project\nA heading of level 2, base size, semibold, at least 28 px high: the style of SP-FR-76. No description and no header action. The icon is hidden from a screen reader.\nSetting: not a setting",
     "reason": "same (archive) | W; S for the icon: t3code shows the icon of the Project. | Serves: TH-17",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -194,7 +194,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "One row for each archived thread\nTitle: the title of the thread\nThe rows of a section are in one bordered group, with a line between them. The row is not a link: a click on it does nothing.",
+    "words": "One row for each archived thread\nTitle: the title of the thread\nThe rows of a section are in one bordered group, with a line between them. The row is not a link: a click on it does nothing.\nSetting: not a setting: a thread record",
     "reason": "`S/ArchivedThreadsPanel.tsx:240-317` (archive) | W; S for the list: five fixture threads. | Serves: TH-17",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -209,7 +209,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description of a thread row\n\"Archived {time} · Created {time}\", for example \"Archived 2 hours ago · Created 3 days ago\"\nThe two times are relative to now. In the prototype they are fixed words.",
+    "words": "Description of a thread row\n\"Archived {time} · Created {time}\", for example \"Archived 2 hours ago · Created 3 days ago\"\nThe two times are relative to now. In the prototype they are fixed words.\nSetting: not a setting",
     "reason": "same (archive-data) | S: the build computes the times. | Serves: TH-17",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -224,7 +224,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The two buttons of a row\nAt the right of the row, with a gap of 2: \"Unarchive\" first, then \"Delete\". Always visible.",
+    "words": "The two buttons of a row\nAt the right of the row, with a gap of 2: \"Unarchive\" first, then \"Delete\". Always visible.\nSetting: not a setting",
     "reason": "`S/ArchivedThreadsPanel.tsx:32-47` (archive) | W | Serves: TH-17, TH-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -239,7 +239,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Unarchive\"\nTooltip: \"Unarchive\". Aria label: \"Unarchive {thread title}\".\nA small outline icon button with an \"out of the archive box\" icon (size 3.5). The tooltip shows above it. A click unarchives the thread at once, with no confirmation and no undo.",
+    "words": "Button \"Unarchive\"\nTooltip: \"Unarchive\". Aria label: \"Unarchive {thread title}\".\nA small outline icon button with an \"out of the archive box\" icon (size 3.5). The tooltip shows above it. A click unarchives the thread at once, with no confirmation and no undo.\nSetting: the thread record",
     "reason": "same | W | Serves: TH-17",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -254,7 +254,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "What \"Unarchive\" does on the page\nThe row goes from the list. When it was the last row of a section, the section goes. When no section is left, the empty state shows.",
+    "words": "What \"Unarchive\" does on the page\nThe row goes from the list. When it was the last row of a section, the section goes. When no section is left, the empty state shows.\nSetting: the thread record",
     "reason": "same | W; S for the effect: the build puts the thread back in the sidebar. | Serves: TH-17",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -269,7 +269,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Delete\"\nTooltip: \"Delete\". Aria label: \"Delete {thread title}\".\nA small outline icon button with a trash icon. The border and the icon have the destructive colour, with a light destructive background on hover. A click opens the delete dialog (SP-AR-13). It deletes nothing by itself.",
+    "words": "Button \"Delete\"\nTooltip: \"Delete\". Aria label: \"Delete {thread title}\".\nA small outline icon button with a trash icon. The border and the icon have the destructive colour, with a light destructive background on hover. A click opens the delete dialog (SP-AR-13). It deletes nothing by itself.\nSetting: not a setting",
     "reason": "same | W | Serves: TH-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -284,7 +284,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Context menu of a thread row\nA right-click on the row opens a menu with two items in one group.",
+    "words": "Context menu of a thread row\nA right-click on the row opens a menu with two items in one group.\nSetting: not a setting",
     "reason": "`S/ArchivedThreadsPanel.tsx:214-238` (archive) | W | Serves: TH-17, TH-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -299,7 +299,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Context menu item \"Unarchive\"\n\"Unarchive\"\nThe same action as SP-AR-7.",
+    "words": "Context menu item \"Unarchive\"\n\"Unarchive\"\nThe same action as SP-AR-7.\nSetting: the thread record",
     "reason": "same | W | Serves: TH-17",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -314,7 +314,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Context menu item \"Delete\"\n\"Delete\"\nIn the destructive style. The same action as SP-AR-9: it opens the delete dialog.",
+    "words": "Context menu item \"Delete\"\n\"Delete\"\nIn the destructive style. The same action as SP-AR-9: it opens the delete dialog.\nSetting: not a setting",
     "reason": "same | W | Serves: TH-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -329,7 +329,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The dialog\nAn alert dialog of the app. It always shows before a delete from this page.",
+    "words": "The dialog\nAn alert dialog of the app. It always shows before a delete from this page.\nSetting: not a setting",
     "reason": "`.repos/t3code/apps/web/src/hooks/useThreadActions.ts:1095-1112` (archive) | W | Serves: TH-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -344,7 +344,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Title\n\"Delete thread \"{thread title}\"?\"",
+    "words": "Title\n\"Delete thread \"{thread title}\"?\"\nSetting: not a setting",
     "reason": "same | W | Serves: TH-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -359,7 +359,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Description\n\"This permanently clears conversation history for this thread.\"",
+    "words": "Description\n\"This permanently clears conversation history for this thread.\"\nSetting: not a setting",
     "reason": "same | W | Serves: TH-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -374,7 +374,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Checkbox \"Delete the worktree too?\"\n\"Delete the worktree too?\"\nIt shows only when the thread is the last thread of a worktree folder. Not checked when the dialog opens. A click on the text changes it. It is below the description, aligned to the start.",
+    "words": "Checkbox \"Delete the worktree too?\"\n\"Delete the worktree too?\"\nIt shows only when the thread is the last thread of a worktree folder. Not checked when the dialog opens. A click on the text changes it. It is below the description, aligned to the start.\nSetting: not a setting: a choice for this delete",
     "reason": "Cogwork (archive) | S: in the prototype the choice has no effect. The build deletes the worktree folder when it is checked. | Serves: GC-30",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -389,7 +389,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Path below the checkbox text\nThe path of the worktree folder, for example \"worktrees/cogwork/control-store-drizzle\"\nA code font, very small, muted, one line, truncated.",
+    "words": "Path below the checkbox text\nThe path of the worktree folder, for example \"worktrees/cogwork/control-store-drizzle\"\nA code font, very small, muted, one line, truncated.\nSetting: not a setting",
     "reason": "Cogwork (archive) | W | Serves: GC-30",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -404,7 +404,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Cancel\"\n\"Cancel\"\nIt closes the dialog and deletes nothing. Escape does the same.",
+    "words": "Button \"Cancel\"\n\"Cancel\"\nIt closes the dialog and deletes nothing. Escape does the same.\nSetting: not a setting",
     "reason": "t3code (archive) | W | Serves: TH-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -419,7 +419,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Button \"Delete\"\n\"Delete\"\nDestructive. It deletes the thread and closes the dialog. The row goes from the list, as in SP-AR-8.",
+    "words": "Button \"Delete\"\n\"Delete\"\nDestructive. It deletes the thread and closes the dialog. The row goes from the list, as in SP-AR-8.\nSetting: the thread record",
     "reason": "t3code (archive) | W; S for the effect: the build deletes the history of the thread. | Serves: TH-18",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
@@ -434,7 +434,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "The dialog for a thread that is not the last of a worktree folder\nThe dialog has no checkbox: only the title, the description and the two buttons.",
+    "words": "The dialog for a thread that is not the last of a worktree folder\nThe dialog has no checkbox: only the title, the description and the two buttons.\nSetting: not a setting",
     "reason": "Cogwork (archive) | W | Serves: GC-30",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"

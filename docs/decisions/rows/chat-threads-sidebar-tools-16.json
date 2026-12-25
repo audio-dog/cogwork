@@ -1,0 +1,145 @@
+[
+  {
+    "id": "TH-46.121",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text area \"Thread title instructions\" shows \"Use title case.\" The person changes the file `settings.jsonc` by hand, and the file does not parse. The text area still shows \"Use title case.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-FR-251", "SP-TH-75"]
+  },
+  {
+    "id": "TH-46.122",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a list of 9 snooze options. The person opens the Threads page. The file has the same 9 snooze options.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-FR-132", "AS-407"]
+  },
+  {
+    "id": "TH-47.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the Projects \"cogwork\" and \"docs\" have open threads. The person clicks \"docs\" in the Projects menu of the sidebar. The list has the heading \"docs\" with its folders, and no heading \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-29", "LP-39"]
+  },
+  {
+    "id": "TH-47.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the open list has a thread with no Project. The person clicks \"docs\" in the Projects menu of the sidebar. The list has no heading \"No project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-29"]
+  },
+  {
+    "id": "TH-47.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the shelf \"Settled\" has two threads of \"docs\" and three threads of \"cogwork\". The person clicks \"docs\" in the Projects menu of the sidebar. The shelf \"Settled\" has the count 2.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-29"]
+  },
+  {
+    "id": "TH-47.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, \"Two-line rows\" is off, and an open folder has the thread of a Run. The row of the thread shows a flash icon before the title.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["WR-48"]
+  },
+  {
+    "id": "TH-47.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, \"Two-line rows\" is on, and an open folder has the thread of the Run of the Workflow \"Nightly triage\" for the Work item #398. The second line of its row shows a flash icon and \"Nightly triage · #398\", and no branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["WR-44"]
+  },
+  {
+    "id": "TH-47.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the layout of \"Sidebar thread rows\" has the chip \"Harness\" in the lane \"Hidden\". The person turns on \"Two-line rows\". The second line of a row in a folder shows the branch and no Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["AS-404", "LP-51"]
+  },
+  {
+    "id": "TH-47.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, \"Two-line rows\" is off, and the layout of \"Sidebar thread rows\" has the chip \"Pull request\" in the lane \"Middle\". The row of a thread with a pull request in a folder shows only its title and its time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["AS-404", "LP-50"]
+  },
+  {
+    "id": "TH-47.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and two folders are open. The person closes the first folder. The rows of the second folder and the shelves stay in the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-109", "LP-40"]
+  },
+  {
+    "id": "TH-47.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The view is \"Project\". The person selects \"Worktree\" in the View menu. The list shows each open thread one time, and the main view does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-109"]
+  },
+  {
+    "id": "TH-42.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor and has a Subagent that runs with the title \"Read the logs\", and the thread details card is open. The person puts the pointer on its row in the section \"Lineage\". The row shows no button \"Stop subagent Read the logs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["AS-5307"]
+  },
+  {
+    "id": "TH-34a.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a second thread ended, and its question that does not block the turn waits. The agent of the first thread calls the Tool `thread-update` with the second thread and `settled: true`. The row of the second thread leaves the open list, and the shelf \"Settled\" has the count 1.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-6104", "WR-47", "AS-401"]
+  }
+]

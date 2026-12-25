@@ -1,0 +1,402 @@
+[
+  {
+    "id": "ST-09.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Interface font size\" in Settings and clicks the result. The page Appearance shows with the focus on the row \"Interface font\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-128"]
+  },
+  {
+    "id": "ST-09.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"Prompt font size\" in Settings and clicks the result. The page Appearance shows with the focus on the row \"Prompt font\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-131"]
+  },
+  {
+    "id": "ST-09.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Separate fonts\" is off. A person searches \"Code font\" in Settings. The result is \"Monospace font\", and a click on it puts the focus on the row \"Monospace font\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-183", "SP-AP-197", "SP-AP-136", "SP-AP-138"]
+  },
+  {
+    "id": "ST-09.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Separate fonts\" is off. A person searches \"Terminal font\" in Settings and clicks the result \"Monospace font\". The focus is on the row \"Monospace font\", and \"Separate fonts\" is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-183", "SP-AP-197"]
+  },
+  {
+    "id": "ST-09.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Separate fonts\" is on. A person searches \"Code font size\" in Settings and clicks the result, and then does the same with \"Terminal font size\". The focus is on the row \"Code font\", and then on the row \"Terminal font\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-138", "SP-AP-144"]
+  },
+  {
+    "id": "ST-09.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance and clicks \"Advanced\" of the section \"Typography\". The rows \"Separate fonts\" and \"Font smoothing\" show below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-153"]
+  },
+  {
+    "id": "ST-09.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has \"Berkeley Mono\" for the code font, and the machine does not have it. A person opens the page Appearance. The button \"Monospace font family\" shows \"Berkeley Mono\", and the row shows \"“Berkeley Mono” is not installed on this machine. Cogwork uses SF Mono.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-179", "AS-3308"]
+  },
+  {
+    "id": "ST-09.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `99` for the interface font size. A person opens the page Appearance. The select \"Interface font size\" shows \"16 px\", and the row shows \"settings.jsonc 99 is not valid. Expected a number from 12 to 20. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-230", "SP-AP-182", "SP-FR-132", "SP-FR-146", "AS-3306"]
+  },
+  {
+    "id": "ST-09.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has the text `\"18\"` for the interface font size. A person opens the page Appearance. The select shows \"16 px\", and the row shows \"settings.jsonc \"18\" is not valid. Expected a number from 12 to 20. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-230", "AS-3306"]
+  },
+  {
+    "id": "ST-09.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person clicks the button \"Interface font family\". The list does not open, and a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-182", "SP-FR-116", "SP-FR-117", "SP-FR-172"]
+  },
+  {
+    "id": "ST-09.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The \"Interface font\" is 18 px. A person changes the file `settings.jsonc` by hand, and the file does not parse. The text of the app stays at 18 px.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-FR-251"]
+  },
+  {
+    "id": "ST-09.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Menlo\" in \"Monospace font family\" and starts the app again. The button shows \"Menlo\", and a code block of a message shows in \"Menlo\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-09",
+    "cites": ["SP-AP-180"]
+  },
+  {
+    "id": "ST-11.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. The row \"Thread details\" has the description \"Choose what the thread details card shows. On the card, right-click for this list or drag an item to move it.\" and the button \"11 of 14 on\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-34", "SP-AP-35", "SP-AP-190"]
+  },
+  {
+    "id": "ST-11.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the button \"11 of 14 on\". A menu opens with \"Show in thread details\" and 14 items: \"Worktree\", \"Open in editor\", \"Project scripts\", \"Branch and pull request\", \"Git actions\", \"Repositories\", \"Changes\", \"Servers\", \"Automations\", \"Lineage\", \"Side chats\", \"Agent tasks\", \"Usage limits\", \"Context window\". The first 11 have a check.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": [
+      "SP-AP-36",
+      "SP-AP-37",
+      "SP-AP-38",
+      "SP-AP-39",
+      "SP-AP-40",
+      "SP-AP-41",
+      "SP-AP-42",
+      "SP-AP-43",
+      "SP-AP-44",
+      "SP-AP-45",
+      "SP-AP-46",
+      "SP-AP-47",
+      "SP-AP-48",
+      "SP-AP-49",
+      "SP-AP-50",
+      "SP-AP-190",
+      "SP-Q104"
+    ]
+  },
+  {
+    "id": "ST-11.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of the row \"Thread details\" is open. A person clicks \"Changes\", which has a check. The button shows \"10 of 14 on\", and its accessible name is \"Thread details: 10 of 14 on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-35", "SP-AP-171"]
+  },
+  {
+    "id": "ST-11.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned \"Changes\" off in the row \"Thread details\", and opens a thread. The details card does not show \"Changes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-171"]
+  },
+  {
+    "id": "ST-11.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned \"Changes\" off in the row \"Thread details\", and starts the app again. The button shows \"10 of 14 on\", and the file `settings.jsonc` has the thread details items.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-171", "SP-AP-236", "SP-Q106"]
+  },
+  {
+    "id": "ST-11.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the menu of the row \"Thread details\" on a new Data folder. The item \"Reset to default\", below a line, is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-51"]
+  },
+  {
+    "id": "ST-11.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned \"Changes\" off and \"Usage limits\" on in the menu of the row \"Thread details\". The person clicks \"Reset to default\" in the menu. \"Changes\" has a check, \"Usage limits\" has none, and the button shows \"11 of 14 on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-51"]
+  },
+  {
+    "id": "ST-11.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned \"Changes\" off in the row \"Thread details\". The person clicks the button \"Reset thread details to default\" after the title of the row, which has the tooltip \"Reset to default\". The button \"11 of 14 on\" shows, and the reset button goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-52", "SP-AP-195"]
+  },
+  {
+    "id": "ST-11.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moved the branch row of the details card above the editor row. The person clicks \"Reset thread details to default\" on the page Appearance and opens the thread. The branch row is below the editor row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThreadDetailsItemsRow.tsx#L32"
+    ],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-52", "SP-AP-171"]
+  },
+  {
+    "id": "ST-11.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. The switch \"Render math\" is off, and its description is \"Typeset LaTeX math, such as $x^2$ or \\[x^2\\], in messages and Markdown previews. The composer keeps TeX source editable.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-57", "SP-AP-169"]
+  },
+  {
+    "id": "ST-11.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Render math\" is off. The agent replies with `$x^2$`. The message shows the text `$x^2$`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-57", "SP-AP-169"]
+  },
+  {
+    "id": "ST-11.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Render math\" on. The agent replies with `$x^2$`. The message shows the formula, with the 2 as an exponent.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-57", "SP-AP-169"]
+  },
+  {
+    "id": "ST-11.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Render math\" is on. A person opens a Markdown file with `\\[x^2\\]` as a preview. The preview shows the formula.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-57", "SP-AP-169"]
+  },
+  {
+    "id": "ST-11.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Render math\" is on. A person types `$x^2$` into the composer. The composer shows the text `$x^2$`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L46"
+    ],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-57"]
+  },
+  {
+    "id": "ST-11.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance and clicks \"Advanced\" in the section \"Interface\". It has two rows, \"Panel animations\" and \"Composer context\", and no row \"Environment identification\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-58", "SP-AP-193", "SP-GE-12"]
+  },
+  {
+    "id": "ST-11.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page General of Settings. No section of the page has \"Advanced\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-GE-12"]
+  },
+  {
+    "id": "ST-11.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Interface\" is closed. A person searches \"Panel animations\" in Settings and clicks the result. \"Advanced\" is open, and the row \"Panel animations\" has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-58", "SP-FR-62"]
+  },
+  {
+    "id": "ST-11.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Interface\" is closed. A person searches \"Composer context\" in Settings and clicks the result. \"Advanced\" is open, and the row \"Composer context\" has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-58", "SP-FR-62"]
+  },
+  {
+    "id": "ST-11.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens \"Advanced\" of the section \"Interface\" on a new Data folder. The row \"Panel animations\" has the description \"Set how fast panels open and close.\", and its value box shows \"0 ms\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-59", "SP-AP-62", "SP-AP-61"]
+  },
+  {
+    "id": "ST-11.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The slider \"Panel animation duration\" is at 0 and has the focus. A person presses Arrow Right. The value box shows \"25 ms\", and the file `settings.jsonc` has `25` for `interface.panelAnimationDurationMs`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-61", "SP-AP-62", "SP-D13", "SP-AP-188", "AS-3306"]
+  },
+  {
+    "id": "ST-11.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The slider \"Panel animation duration\" has the focus. A person presses End and then Home. The value box shows \"400 ms\", and then \"0 ms\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-61", "SP-AP-62"]
+  },
+  {
+    "id": "ST-11.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the button \"Replay panel animation preview\". The drawing shows no sidebar, no right panel and no composer strip.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-60"]
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "AS-5001",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "In t3code, a click on a linked pull request opens its page in the app, and the review of a pull request in the app is out of scope. FS-A2 gives the system browser for a link in a reply only, and no row gives the click on the row of a pull request in the details card (LP-293) or on its number in a thread row (SP-AP-82). A click on one pull request opens it on GitHub in the system browser. A click on the count in a thread row, which shows for two or more linked pull requests, opens the thread with the tab \"Linked\" (LP-152). The other choice: each click opens the tab \"Linked\".",
+    "reason": "FS-A2 opens the same link in the system browser when it is in a reply. t3code opens the pull request in the browser when its setting for the page in the app is off, and it opens its panel of linked items for the count.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5002",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-13 says that Cogwork makes a worktree folder at the first message of a chat thread. GC-A1 says that the start of a thread on a pull request (SC-12) copies t3code, and t3code makes the folder when the person clicks \"Worktree\" in the dialog. Cogwork makes the folder at the click on \"Worktree\", before the first message. A failure shows in the dialog, which stays open, and no setup card (GC-06) shows. The other choice: the click only selects the branch, and Cogwork makes the folder at the first message, with the setup card for a failure.",
+    "reason": "GC-A1 is the row about this feature. The dialog can show a failure before the person writes a message, and GC-06 stays true: Cogwork selects no different folder by itself.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5003",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-15 says that Cogwork does not change a worktree folder that exists. GC-A1 says that SC-12 copies t3code, and t3code moves a worktree folder that it uses again to the newest commit of the pull request. Cogwork uses the folder again and does not move it. When its commit is not the newest commit of the pull request, the toast \"Checked out, but not confirmed on the latest commit\" shows. The other choice: Cogwork moves the folder when it has no local commit and no change, as t3code does.",
+    "reason": "GC-15 gives the reason: more than one thread can work in the folder (GC-03, GC-05), so a move by Cogwork can break the work of a different thread. The toast is the text of t3code for this state.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5004",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-905 says that each pull request works on one Repository at a time, and that the person selects it with a Repository picker. That picker is in the details card of a thread (AS-4605), and the home screen has none. No row says which Repository the dialog \"Checkout pull request\" uses in a Project with two or more Repositories. The dialog uses the Repository of the Project folder. When the Project folder is not a Repository, the home screen has no branch picker, so the dialog does not open there. \"Worktree\" makes a worktree only of the Repository of the Project folder, and the Repositories that the person selected for \"New worktree\" (GC-02, PM-28) do not change this. The person adds a different Repository in the details card later (GI-11). The other choice: the dialog has a Repository picker of its own, and each Project with a Repository offers the dialog.",
+    "reason": "GC-A1 says that SC-12 copies t3code. The dialog of t3code works on the Project folder, and t3code shows no branch picker for a Project folder that is not a Repository. The branch of the pull request is in one Repository only.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5005",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AM-06 says that `gh pr merge --match-head-commit` does the check that the head of a pull request did not move, and it removes the merge Tool, which did this check in t3code. No row says how an agent in a chat thread knows this option. The short text of Cogwork for a chat thread (CD-03) has one sentence about it: read the head commit of the pull request, and merge with `gh pr merge --match-head-commit`. The other choice: Cogwork gives no instruction, and the agent selects the options of `gh`.",
+    "reason": "TO-05: the instructions hold what `gh` cannot. An agent that does not know the option merges with no check of the head.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  }
+]

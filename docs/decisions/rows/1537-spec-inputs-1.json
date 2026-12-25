@@ -1,0 +1,144 @@
+[
+  {
+    "id": "IN-01",
+    "ticket": 1744,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Cursor reports no context window.** The Harness catalog is the only source for it (PH-34).",
+    "reason": "Ran. The origin, a fact for PH-34 in the dated comment: \"Cursor reports no context window: its usage has only token counts [R]. Codex reports `modelContextWindow` [R]. So the Harness catalog is the only source for Cursor.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477624",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821170339"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "IN-02",
+    "ticket": 1744,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Claude Code deletes a transcript that is older than 30 days** by default (read in docs and in source). So a thread that is idle for 30 days loses its native conversation, and the recovery of PH-03 is a usual event there.",
+    "reason": "Read in docs and in source. The origin: \"**Claude Code deletes a transcript** that is older than `cleanupPeriodDays`, 30 days by default (case 11) [D, S].\" The second sentence is from the note of the prototype for other tickets, item 3, which has no label.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821170339",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "IN-03",
+    "ticket": 1744,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**On Codex, a Cogwork Tool that only reads needs `readOnlyHint: true`.** With no hint, Codex refused each call of `thread-read`.",
+    "reason": "Ran for `thread-read` (case 16). The origin: \"**`thread-read` on Codex and Cursor** (cases 16, 17) [R], with an image. On Codex, the tool needs `readOnlyHint: true`, or Codex refuses each call.\" The words \"a Cogwork Tool that only reads\" are from the note of the prototype for other tickets, item 2, which has no label. TO-23 and AM-04 hold the rule. EN-17 holds a second way: `default_tools_approval_mode = \"approve\"` of the server.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821170339",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "IN-04",
+    "ticket": 1744,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The usage of a Cursor turn is a sum** of each model call of the turn. The context window meter (MO-10) needs the last call.",
+    "reason": "Ran. The origin, the result note: \"The `turn-ended` update holds the tokens of each model call of the turn; the `model-call-completed` update holds one call [R].\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-for-other-tickets.md",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821170339"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "IN-05",
+    "ticket": 1729,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A thread of short visits gets no snapshot** (ran, and read in source): the limits of the snapshot start again each time a host opens the thread. Its open then reads each record: 2.4 ms for each MB, 123 ms at 50 MB, with no long block. If that is too slow, the host can keep an idle session for longer (`lifecycle.closeIdleSessionsAfterMs`). The measurement does not decide it.",
+    "reason": "Read in source and ran: the limits start again at each open (\"**The limits of the snapshot start again at each open [S, R].**\"). Inference: the result for a Cogwork thread (\"In Cogwork the live Session of ADR 0061 holds the package session only while its Harness process lives [I]. So a thread gets no snapshot when each visit writes less than 1 MB and ends less than 5 minutes after its first record.\"). Ran: the cost of the open (\"**The cost of no snapshot is time, not a block [R].**\"). The report has `lifecycle.closeIdleSessionsAfterMs` [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457",
+      "https://github.com/audio-dog/cogwork/blob/research/1729-thread-store-measurements/docs/research/thread-store-measurements.md",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821772972"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "IN-06",
+    "ticket": 1729,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**`deleteLog` is one transaction:** 0.6 ms for each MB (ran), so a thread of more than about 80 MB blocks the daemon for more than 50 ms (inference). The store can mark the log as deleted and then remove the records in ranges (did not run).",
+    "reason": "Ran: 0.6 ms for each MB. Inference: 80 MB. Did not run: the removal in ranges. The origin is the report, parts 1 and 7.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457",
+      "https://github.com/audio-dog/cogwork/blob/research/1729-thread-store-measurements/docs/research/thread-store-measurements.md",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821772972"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "IN-07",
+    "ticket": 1729,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The rebuild of the derived tables** takes 3.5 to 3.9 seconds for a 1 GB store with the search index (ran), so it can run at the start of the daemon. A page of 100 records keeps the longest block at 26 ms.",
+    "reason": "Ran. The origin: \"**The rebuild of the derived tables** for a 1 GB store takes 3.5 to 3.9 seconds with a trigram search index, and 1.4 seconds without it [R].\" The report has the page of 100 records.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457",
+      "https://github.com/audio-dog/cogwork/blob/research/1729-thread-store-measurements/docs/research/thread-store-measurements.md",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821772972"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "IN-08",
+    "ticket": 1729,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The size.** A long agent session is 0.45 to 0.53 MB of log, and the database file is 1.48 times the log.",
+    "reason": "Inference: the log of a session. Ran: the factor 1.48. The origin is the report, part 5: \"That gives 0.45 to 0.53 MB of log [I]. The database file is 1.48 times the log [R]\". The bullet of the comment has no label.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457",
+      "https://github.com/audio-dog/cogwork/blob/research/1729-thread-store-measurements/docs/research/thread-store-measurements.md",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821772972"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "IN-09",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Each Harness takes a Skill from a folder of the Cogwork package (SK-01).** Claude Code: the `plugins` option. Codex: the request `skills/extraRoots/set`. Cursor: `local.dirs` with the `\"project\"` source. A Workflow needs no list of Skills (WM-25 stays).",
+    "reason": "Ran; Cursor to the request only on 2026-12-17, and with a turn on 2026-12-18 (SK-01). The origin is the table of the native options in the resolution, which SK-01 names as \"the table above\". The bullet of the comment has no label. SK-02 and SK-10 hold the folders; the new part is the name of each option. On Cursor the native option applies in Full access only (CD-02).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
+      "https://github.com/audio-dog/cogwork/issues/1538#issuecomment-7822349336",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7848361199"
+    ],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  }
+]

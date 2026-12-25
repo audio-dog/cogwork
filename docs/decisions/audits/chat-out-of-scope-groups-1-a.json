@@ -1,0 +1,111 @@
+[
+  {
+    "area": "out-of-scope-groups",
+    "round": 1,
+    "feature": "XX-3",
+    "read": "1ca55e45",
+    "listed": 23,
+    "covered": 20,
+    "items": [
+      {
+        "words": "No line has the state of an error with no message. t3code then shows the text \"An unexpected router error occurred.\" below \"Something went wrong.\" (`errorMessage` in `routes/__root.tsx`). XX-3 has no prototype, so each state needs a line. A Scenario reaches it with `cogwork.failPage({ message: \"\" })`.",
+        "source": "XX-3",
+        "verdict": "not-covered",
+        "rows": ["XX-3.1", "AS-6903"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["XX-3.11"]
+        }
+      },
+      {
+        "words": "XX-3.8 ends at \"Copied\". No line says that the button shows \"Copy error\" again after 2 seconds (`useCopyToClipboard.ts`, default `timeout` 2000).",
+        "source": "XX-3",
+        "verdict": "not-covered",
+        "rows": ["XX-3.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["XX-3.12"]
+        }
+      },
+      {
+        "words": "No line and no assumption has the other texts of the report: a part with the label \"Caused by:\" for each cause of the error, at most 5, and \"No additional error details are available.\" for a value with no details. `failPage` takes only a message, so an assumption with the proof `module-test` is the place.",
+        "source": "XX-3",
+        "verdict": "not-covered",
+        "rows": ["XX-3.7", "AS-6903"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-6905"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "out-of-scope-groups",
+    "round": 1,
+    "feature": "RM-10a",
+    "read": "1af7ff49",
+    "listed": 21,
+    "covered": 20,
+    "items": [
+      {
+        "words": "RM-10a.3 says that a desktop notification shows when the agent asks for an approval with the window closed. It gives no value of \"Thread notifications\", and the default is \"Off\" (SP-GE-15, NO-01.1), so no notification shows (compare NO-01.17). The line needs the start \"\\\"Thread notifications\\\" is \\\"Notifications only\\\"\" (as NO-01.12), and SP-GE-15 is not in the `bears` of RM-10a.",
+        "source": "SP-GE-15",
+        "verdict": "wrong",
+        "rows": ["RM-10a.3", "NO-01.12", "NO-01.17", "SP-GE-15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["RM-10a.3"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "out-of-scope-groups",
+    "round": 1,
+    "feature": "BR-10",
+    "read": "ddd07d9b",
+    "listed": 25,
+    "covered": 24,
+    "items": [
+      {
+        "words": "TO-11 says that the spec gives each Tool its exact input. No row and no assumption gives the input of `show-html`. BR-10.1 to BR-10.5 use a title and a page, and nothing says the field names, if a local file path is permitted (and the Permission mode that it needs), if a height is an input, or the limits. t3code `html_render` takes `html` or `path` (path only with Full access), `title` (1 to 200 characters) and `height`; the height has no use when the window measures it.",
+        "source": "TO-11",
+        "verdict": "not-covered",
+        "rows": ["BR-10.1", "AS-6902"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-6904", "BR-10.16"]
+        }
+      },
+      {
+        "words": "BR-10.4 is a step that a Scenario cannot do: it needs an image at an `https:` URL, the Scenario proxy refuses each host that has no fake (FG-02), and no ability serves an image. It also cites only MA-628, which is about an image in the text of a reply (LP-249), not in an HTML page. The behaviour needs a fake image host in the area verification-proof, or an assumption with the proof `module-test`.",
+        "source": "MA-628",
+        "verdict": "wrong",
+        "rows": ["BR-10.4", "MA-628", "FG-02"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["BR-10.4", "AS-6904"]
+        }
+      },
+      {
+        "words": "BR-10.5 says that a page with no content shows \"Unable to load Layout sketch\" and cites only TO-40. TO-40 says that wrong input is a Tool failure to the agent and says nothing about the timeline. The text comes from the prototype (`layout-prototype-tool-cards.tsx`, `HtmlRenderRow`: a failed call or an empty page), which no cited row holds, and t3code refuses an empty page (minimum length 1) and shows no frame. The input of `show-html` has to say if an empty page is a failure; the line also has no case of a failed call, which the prototype shows with the same text.",
+        "source": "TO-40",
+        "verdict": "wrong",
+        "rows": ["BR-10.5", "TO-40"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["BR-10.5", "BR-10.17", "AS-6904"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "out-of-scope-groups",
+    "round": 1,
+    "feature": "BR-12",
+    "read": "dba58b7a",
+    "listed": 18,
+    "covered": 18,
+    "items": []
+  }
+]

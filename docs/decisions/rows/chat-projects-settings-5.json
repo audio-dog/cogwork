@@ -1,0 +1,380 @@
+[
+  {
+    "id": "PJ-12.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The group \"acme/example\" of the list on the Welcome page has two folders, and one of them is checked. The checkbox of the group shows the state between checked and not checked.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1987"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history of Claude Code has 4 conversations in a Repository, and the last one is 2 days old. A person opens the list of the found folders. The row of the folder shows the icon with the name \"Claude Code\", \"4\" and \"2d\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L2102"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the found folders is open on the Welcome page. A person moves the pointer to the row of a folder. A tooltip shows the full path of the folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L2063"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the Welcome page has 2 checked folders that are not Projects. The button at the end of the page is \"Import 2 projects and start\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L364"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the Welcome page has 1 checked folder, and it is a Project already. The button at the end of the page is \"Import threads and start\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L368"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Welcome page shows \"Import 1 project and start\" for the folder `~/sites/app`. A person clicks the button. The Projects menu of the sidebar has the Project \"app\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L1764"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history of Claude Code has 4 conversations of the last 30 days in the folder `~/sites/app`. A person imports the folder on the Welcome page. A toast shows \"Imported 4 threads\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L248"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["FS-A4", "CD-04"]
+  },
+  {
+    "id": "PJ-12.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The history of Codex has 1 conversation in the folder `~/sites/app`. A person imports the folder on the Welcome page. A toast shows \"Imported 1 thread\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L247"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["FS-A4", "CD-04"]
+  },
+  {
+    "id": "PJ-12.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person imports the folder `~/sites/app` on the Welcome page. The Welcome page closes, and the home screen shows the Project \"app\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/welcome.tsx#L69"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A conversation of the history has 3 prompts with 3 replies and a tool call. A person imports its folder and opens the thread. The timeline has the 3 prompts and the 3 replies, and no tool call.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/welcome-page.md?plain=1#L52"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A conversation of the history has 300 messages. A person imports its folder and opens the thread. The timeline has the first prompt and the newest messages, 200 messages in total.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionScanner.ts#L89"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person imported a conversation of Claude Code. The person opens the thread and sends a message. Claude Code resumes the conversation of the history, and the thread shows its reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["PH-A4"]
+  },
+  {
+    "id": "PJ-12.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person imported a conversation of Claude Code. The person selects a model of Codex in the thread and sends a message. Codex gets the portable handoff of the imported conversation.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["PH-A4"]
+  },
+  {
+    "id": "PJ-12.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person imported the folder `~/sites/app` with 4 conversations. The person opens the Welcome page again, checks the folder and clicks \"Import threads and start\". The Project \"app\" still has 4 threads.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/welcome-page.md?plain=1#L54"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-12.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the Welcome page has one checked folder. A person clears its checkbox and clicks \"Start\". The Projects menu of the sidebar does not have the folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L291"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-12",
+    "cites": ["CD-04"]
+  },
+  {
+    "id": "PJ-13.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"docs-site\" on the page Projects of Settings. The last section is \"Danger\" with the row \"Remove project\", which has the description \"Deletes the project entry and its threads. Files on disk are not touched.\" and the button \"Remove project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-190", "SP-PR-191", "SP-PR-192", "LO-35", "SP-PR-2"]
+  },
+  {
+    "id": "PJ-13.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Remove project\" in the section \"Danger\" of the page Projects. A dialog of the app opens, and the Project picker still shows \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-192", "SP-PR-193", "SP-PR-241"]
+  },
+  {
+    "id": "PJ-13.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has 2 threads in the thread list. A person clicks \"Remove project\" in the section \"Danger\". The dialog has the title \"Remove project \"docs-site\" and delete its 2 threads?\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-194"]
+  },
+  {
+    "id": "PJ-13.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has 1 thread. A person clicks \"Remove project\" in the section \"Danger\". The dialog has the title \"Remove project \"docs-site\" and delete its 1 thread?\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-194"]
+  },
+  {
+    "id": "PJ-13.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has 1 thread in the thread list and 2 archived threads. A person clicks \"Remove project\" in the section \"Danger\". The dialog has the title \"Remove project \"docs-site\" and delete its 3 threads?\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-194"]
+  },
+  {
+    "id": "PJ-13.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has the folder `~/sites/docs-site`. A person clicks \"Remove project\" in the section \"Danger\". The dialog shows \"Path: ~/sites/docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-195"]
+  },
+  {
+    "id": "PJ-13.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of \"Remove project\" is open. A person clicks \"Cancel\". The dialog closes, and the page still shows the settings of \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-196"]
+  },
+  {
+    "id": "PJ-13.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of \"Remove project\" is open. A person presses Escape. The dialog closes, and the page Projects of Settings still shows the settings of \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-196", "SP-PR-258"]
+  },
+  {
+    "id": "PJ-13.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of \"Remove project\" is open. A person clicks outside the dialog. The dialog stays open, and it has no close button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-258", "SP-PR-193"]
+  },
+  {
+    "id": "PJ-13.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of \"Remove project\" is open. A person clicks \"Cancel\". The keyboard focus is on the button \"Remove project\" of the section \"Danger\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-260"]
+  },
+  {
+    "id": "PJ-13.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Delete confirmation\" on the page General is off. A person clicks \"Remove project\" in the section \"Danger\". The dialog opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-193", "PM-12"]
+  },
+  {
+    "id": "PJ-13.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of \"Remove project\" for \"docs-site\" is open. A person clicks \"Remove project\" in the dialog and then \"Back to app\". The dialog is closed, and the Projects menu of the sidebar has no \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-197", "PM-12", "SP-PR-224"]
+  },
+  {
+    "id": "PJ-13.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has 2 threads in the thread list. A person removes the Project and clicks \"Back to app\". The thread list has none of the 2 threads.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["PM-12", "SP-PR-224"]
+  },
+  {
+    "id": "PJ-13.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs-site\" has an archived thread. A person removes the Project. The page Archive of Settings has no section \"docs-site\" and not the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-AR-35", "PM-12"]
+  },
+  {
+    "id": "PJ-13.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder of \"docs-site\" has a file with a change that is not committed. A person removes the Project. The folder and the file with its change are on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["PM-12", "SP-PR-224"]
+  },
+  {
+    "id": "PJ-13.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the selected Project \"docs-site\" on the page Projects. The page shows \"This project is no longer available.\" below its title and the Project picker, and no import row and no section.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-26", "SP-PR-198", "AS-3801"]
+  },
+  {
+    "id": "PJ-13.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removed the selected Project \"docs-site\" on the page Projects. The Project picker shows \"All projects\", and its menu has no \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-13",
+    "cites": ["SP-PR-198", "SP-PR-224", "SP-FR-75", "SP-FR-232", "AS-3801"]
+  }
+]

@@ -1,0 +1,340 @@
+[
+  {
+    "id": "TH-08.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped the Run of a thread. The app starts. The card of the thread is in the open list, and it shows \"Stopped\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-65", "WR-31"]
+  },
+  {
+    "id": "TH-08.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run has two threads: its first thread, and a thread that its agent started. The app starts, and a person opens each shelf. The thread list has a row for the first thread, and no row for the thread that the agent started.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["WR-Q3"]
+  },
+  {
+    "id": "TH-08.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread is open. Its agent calls the Tool `thread-start`, and the call does not ask for a fork. The thread list has no row for the thread that the agent started.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["WR-Q3"]
+  },
+  {
+    "id": "TH-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The window shows two regions: the thread sidebar at the left and the chat column at the right. The right panel is not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["LP-1"]
+  },
+  {
+    "id": "TH-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The top row of the sidebar shows \"cogwork\", then the icon buttons \"Back\" and \"Forward\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/history-nav.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["LP-8"]
+  },
+  {
+    "id": "TH-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has the Project \"cogwork\", and no person changed the width of the sidebar. The app starts. The sidebar is 256 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-9", "WR-4"]
+  },
+  {
+    "id": "TH-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is open. A person clicks the sidebar toggle at the left of the top row, beside the window controls. The sidebar is not in the window, and the toggle is at the same place as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["LP-4", "WR-4"]
+  },
+  {
+    "id": "TH-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person closed the sidebar when it was 320 px wide. The person clicks the sidebar toggle. The sidebar shows again and is 320 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["LP-4"]
+  },
+  {
+    "id": "TH-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is open. A person presses Cmd+B (Ctrl+B on Windows and Linux). The sidebar is not in the window.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-KB-224", "KB-11"]
+  },
+  {
+    "id": "TH-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is closed. A person presses Cmd+B (Ctrl+B on Windows and Linux). The sidebar shows again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-KB-224", "KB-11"]
+  },
+  {
+    "id": "TH-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person closes the sidebar with the toggle. The breadcrumb of the thread starts at the right of the toggle, and the toggle covers no part of it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["LP-7"]
+  },
+  {
+    "id": "TH-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person drags its right edge 64 px to the right and releases it. The sidebar is 320 px wide.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["LP-5", "SP-FR-10", "WR-4"]
+  },
+  {
+    "id": "TH-09.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person drags its right edge to 190 px from the left of the window and releases it. The sidebar is 208 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-9", "WR-4"]
+  },
+  {
+    "id": "TH-09.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 1200 px wide, and the right panel is not open. A person drags the right edge of the sidebar to 900 px from the left of the window. The sidebar is 720 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-9"]
+  },
+  {
+    "id": "TH-09.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 1200 px wide, and the sidebar is 720 px wide. A person makes the window 1000 px wide. The sidebar is 520 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-9"]
+  },
+  {
+    "id": "TH-09.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags the right edge of the sidebar to a width of 320 px. The person closes the app and starts it again on the same Data folder. The sidebar is 320 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["WR-4", "SET-07"]
+  },
+  {
+    "id": "TH-09.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags the right edge of the sidebar to a width of 320 px. The person reads `settings.jsonc` in the Data folder. The file has no key for the width of the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SET-07", "SP-FR-9"]
+  },
+  {
+    "id": "TH-09.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is open. A person puts the pointer on its right edge. A line in the border colour shows on the edge, the pointer has the form `col-resize`, and the edge has the title \"Drag to resize · double-click to reset\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10", "SP-FR-11"]
+  },
+  {
+    "id": "TH-09.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 320 px wide. A person double-clicks its right edge. The sidebar is 256 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-11", "SP-FR-10", "SP-FR-9"]
+  },
+  {
+    "id": "TH-09.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The chat sidebar is 320 px wide. A person opens Settings. The settings sidebar is 320 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-9", "SP-FR-239", "SP-D9"]
+  },
+  {
+    "id": "TH-09.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The settings sidebar is 256 px wide. A person drags its right edge to a width of 320 px and clicks \"Back to app\". The chat sidebar is 320 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-9", "SP-FR-239", "SP-D9"]
+  },
+  {
+    "id": "TH-09.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The chat sidebar is open, and Settings is open. A person presses Cmd+B (Ctrl+B on Windows and Linux), and then clicks \"Back to app\". The settings sidebar stays in the window after the key, and the chat sidebar is open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-7"]
+  },
+  {
+    "id": "TH-09.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The chat sidebar is closed. A person opens Settings, and then clicks \"Back to app\". The settings sidebar is open in Settings, and the chat sidebar is closed after the click.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-7"]
+  },
+  {
+    "id": "TH-09.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Workflows are open in the sidebar. A person clicks the sidebar toggle. The sidebar is not in the window.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["WR-80"]
+  },
+  {
+    "id": "TH-09.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Workflows are open, and the sidebar is 256 px wide. A person drags its right edge 64 px to the right. The sidebar is 320 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["WR-80"]
+  },
+  {
+    "id": "TH-09.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person drags its right edge to the left edge of the window and releases it. The sidebar stays in the window and is 208 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-9", "SP-FR-10"]
+  },
+  {
+    "id": "TH-09.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person presses the primary button 3 px to the right of the right edge of the sidebar and 10 px above the bottom of the window, moves the pointer 64 px to the right, and releases the button. The sidebar is 320 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
+  },
+  {
+    "id": "TH-09.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person presses the primary button 3 px to the left of the right edge of the sidebar and 10 px below the top of the window, moves the pointer 64 px to the right, and releases the button. The sidebar is 320 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
+  },
+  {
+    "id": "TH-09.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person presses the primary button 6 px to the right of the right edge of the sidebar, moves the pointer 64 px to the right, and releases the button. The sidebar is 256 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
+  },
+  {
+    "id": "TH-09.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person presses the secondary button on the right edge of the sidebar, moves the pointer 64 px to the right, and releases the button. The sidebar is 256 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
+  }
+]

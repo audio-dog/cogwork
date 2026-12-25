@@ -1,0 +1,91 @@
+[
+  {
+    "id": "AS-5401",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-148 gives the right panel a tab \"Terminal\" that always shows (AS-304), and LP-153 says that its content in the prototype is a placeholder. In t3code each terminal of the panel is in a tab that a person adds, so t3code has no such tab. The spec assumes these rules. The first click on the tab starts a terminal, as the terminal drawer does. The tab keeps the name \"Terminal\", and its terminal is not in the drawer. When its last terminal closes, the tab stays with \"No terminal sessions for this thread yet.\" and the button \"New Terminal\". An added tab has the name of its terminal, and it goes when its last terminal closes. The other choice: the tab \"Terminal\" shows the terminals of the drawer.",
+    "reason": "TH-25 keeps the five tabs, and the drawer of t3code has the text and the button for a place with no terminal. t3code never puts one terminal into the drawer and the panel.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5402",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-129 describes the three buttons for an open thread, the prototype shows them also on the home screen, and on the home screen no thread is open (LP-2). The spec assumes that \"Toggle terminal drawer\" and `Mod+J` open a drawer on the home screen, with a terminal in the folder of the selected Project, and that the thread of the first message keeps these terminals. With no Project there is no folder before the first message (GC-13), so the button is disabled with the tooltip \"Terminal drawer is unavailable\". The other choice: the home screen has no terminal drawer.",
+    "reason": "t3code opens the drawer for a draft in the same way, and it disables the button with no Project.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5403",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The sentence of TE-05 in the feature inventory says that a file path in the terminal opens in the file viewer, and the code of t3code opens it in the preferred editor of the person. A path in a reply opens the tab \"Files\" (LP-251), and no row speaks of a path in the terminal. The spec assumes the preferred editor, with the rule of SP-Q511. The other choice: a click opens the file in the right panel, as a path in a reply does.",
+    "reason": "CD-07: Cogwork does it as t3code does, and the code is the source of the inventory.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5404",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TE-06 lists the servers that the agent started. t3code finds the thread of such a server through a variable with the thread ID in the environment of the agent. Its adapters of Claude Code and Codex set the variable, and its Cursor SDK adapter does not (read in source). The spec assumes that each of the three Harness adapters of Cogwork sets the variable of TE-13 for the commands of the agent, so the section \"Servers\" shows the servers of each Harness. The other choice: on Cursor, the section shows only the servers of the terminals.",
+    "reason": "MA-1022 gives the Cursor program its environment from Cogwork, so the adapter can add the variable. A feature that is In works on each Harness when the Harness permits it. The build confirms on Cursor that the shell of the agent gets the variable (MA-1110).",
+    "sources": [],
+    "proof": "harness-case",
+    "state": "open"
+  },
+  {
+    "id": "AS-5405",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "No row says where the text of a terminal is, or when it goes. DF-04 asks for the kind of each new location, and SS-03 does not name terminals. The spec assumes that the text is in `cache/` of the Data folder, because a loss of it stops no work, and that Cogwork deletes it when the terminal closes and when a person archives or deletes the thread. The other choice: the text is a record at the root of the Data folder, and a person who deletes `cache/` keeps it.",
+    "reason": "t3code keeps the text beside its logs, and the logs of Cogwork are in `cache/` (DF-03). t3code deletes it at the same three acts.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5407",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The tooltip of a server row in t3code is \"Open in the browser panel. ⌘-click for your browser.\" Cogwork has no browser panel, and a click opens the system browser (FS-A2). No row gives the text of the tooltip. The spec assumes \"Open in your browser.\" The other choice: the row has no tooltip.",
+    "reason": "It is the text of t3code without the part that Cogwork does not have. SP-PR-235 uses \"in your browser\" for the same act.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5408",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TE-07 is In, and t3code reads the shell from `T3CODE_TERMINAL_SHELL`. PF-18 gives the variables of a command the prefix `COGWORK_`, and no row names the variable of the shell. The spec assumes `COGWORK_TERMINAL_SHELL`, in the environment of the daemon, with the name or the path of a program. It has no setting. The other choice: a setting \"Terminal shell\" in Settings, with no variable.",
+    "reason": "The form of `COGWORK_HOME` (DA-01) and of PF-18. t3code has no setting for it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5409",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "`Control+Alt+]` and `Control+Alt+[` are the keys of \"Terminal: Next\" and \"Terminal: Previous\" on Windows and Linux only (KB-63, KB-65), and a Scenario runs with the platform macOS only (UP-14). The spec assumes a test of the module for the other platforms: with the focus in a terminal on Windows and on Linux, `Control+Alt+]` gives the command `terminal.next`, and `Control+Alt+[` gives the command `terminal.previous`. With the focus in a terminal on macOS, the two keys give no command. The other choice: no proof for these keys.",
+    "reason": "The conditions of the two rows, and AS-314, which has the same rule for the commands of a thread.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["KB-63", "KB-65"]
+  }
+]

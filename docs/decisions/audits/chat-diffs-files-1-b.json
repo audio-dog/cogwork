@@ -1,0 +1,312 @@
+[
+  {
+    "area": "diffs-files",
+    "round": 1,
+    "feature": "DI-04",
+    "read": "090c46af",
+    "listed": 28,
+    "covered": 24,
+    "items": [
+      {
+        "words": "t3code names the comment field \"Comment on lines {range}\" (accessible name, `DiffCommentAnnotation.tsx`; a range reads \"+12 to +15\"). No line has the name.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-04.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-04.29"]
+        }
+      },
+      {
+        "words": "LP-233: a context chip in the bubble has a tooltip. DI-04.17 gives the icon and DI-04.18 a card on click; no line says what the comment chip shows on hover (t3code uses a popover for review comments, so the builder needs the decision).",
+        "source": "LP-233",
+        "verdict": "not-covered",
+        "rows": ["DI-04.17", "DI-04.18"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "LP-233 names four kinds of chip with a tooltip: file, thread, Skill and pull request. A comment chip is not one of them. In t3code a click opens its card, and no tooltip shows (CD-07); DI-04.18 has that click."
+        }
+      },
+      {
+        "words": "The card of a sent comment chip also shows the line \"{section} · {range}\", for example \"Changes · +12\" or \"File comment · L3 to L5\" (`UserMessageReviewCommentCard.tsx`). DI-04.18 names only the path, the comment and the quoted lines, though DI-04.14 has the line for the composer card.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["DI-04.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-04.18"]
+        }
+      },
+      {
+        "words": "DI-04.27 does not quote the new labels. After a new line above line 1, the comment of lines 3 to 5 is below line 6 and the chip is \"a.ts L4 to L6\". The line says only \"the new line numbers\".",
+        "source": "CD-04",
+        "verdict": "wrong",
+        "rows": ["DI-04.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-04.27"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "diffs-files",
+    "round": 1,
+    "feature": "DI-05",
+    "read": "c5be9aeb",
+    "listed": 37,
+    "covered": 26,
+    "items": [
+      {
+        "words": "LP-251 (in `bears`): a click on a file path chip in a reply opens the file. No line of DI-05 has the act; TL-5.13 has it in TL-5.",
+        "source": "LP-251",
+        "verdict": "not-covered",
+        "rows": ["TL-5.13"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The click on a chip in a reply is an act of TL-5, and TL-5.13 has it with LP-251. A behaviour between two features has one line, in the feature of the act. DI-05 keeps LP-251 in `bears`."
+        }
+      },
+      {
+        "words": "Contradiction: DI-05.2 (and TH-25.21) opens a file as a tab with the file name, \"a.ts\". TL-5.13 and CO-05.15 say that the right panel shows the tab \"Files\" with the file. AS-304 makes a file its own tab beside the fixed tab \"Files\". One form is needed.",
+        "source": "LP-251",
+        "verdict": "wrong",
+        "rows": ["DI-05.2", "TL-5.13", "CO-05.15", "AS-304"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The two forms are for two acts, and each one has its source. LP-251 says that a click on a chip in a reply opens the tab \"Files\" (TL-5.13, CO-05.15). No row speaks of a click on the path in a diff, so DI-05.2 is as t3code (CD-07), and AS-304 permits the tab of one file."
+        }
+      },
+      {
+        "words": "DI-05.17 has a wrong condition and no act. \"This folder is empty.\" shows when the folder that the menu lists has no entry at all (no file and no folder), not \"a folder with no file\". A folder of the header path always holds the open file, so the person first opens an empty subfolder in the menu.",
+        "source": "CD-04",
+        "verdict": "wrong",
+        "rows": ["DI-05.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05.17"]
+        }
+      },
+      {
+        "words": "Other states of the menu of a folder in the path: \"This folder is no longer available.\" (folder deleted), \"Some workspace entries are not shown.\" and \"No entries from this folder are available in the partial workspace index.\" (large folder index), and muted names for entries that Git ignores (`FileBreadcrumbs.tsx`). No line has them.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-05.14", "DI-05.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05.29", "DI-05.30"]
+        }
+      },
+      {
+        "words": "The parts of the path have a tooltip with the full path (the Project name for the first part), and the key Left arrow in the menu of a folder goes back one folder (`FileBreadcrumbs.tsx`). No line has them.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-05.12", "DI-05.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05.31", "DI-05.32", "DI-05.33"]
+        }
+      },
+      {
+        "words": "The tree beside an open file shows by default (`initialExplorerOpen` is true). DI-05.18 and DI-05.20 start with the tree open and no line says that this is the state on a new Data folder.",
+        "source": "CD-04",
+        "verdict": "in-part",
+        "rows": ["DI-05.18", "DI-05.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05.28"]
+        }
+      },
+      {
+        "words": "The header of the file viewer has the control to open the file in an editor or the file manager (`OpenInPicker` in `FilePreviewPanel.tsx`). No line of DI-05 or of DI-15 has it in the header; DI-15.9 names only \"Copy contents\", \"Save file\" and the word wrap button.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-15.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-15.17", "DI-15.18", "DI-15.19", "DI-15.20"]
+        }
+      },
+      {
+        "words": "DI-05.21 gives the text in part. The last paragraph is \"Workspace folder: {folder}. Check the link's path or locate the file in Files.\"; the second sentence is missing.",
+        "source": "CD-04",
+        "verdict": "wrong",
+        "rows": ["DI-05.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05.21"]
+        }
+      },
+      {
+        "words": "The other read faults that a person can cause have no line: \"The path resolves to a location outside the workspace.\" (a symbolic link), \"The requested path is outside the workspace.\", \"The path is a directory or special file, not a regular file.\", \"The workspace folder could not be accessed.\" (`filePreviewMode.ts`).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-05.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05.37", "DI-05.38"]
+        }
+      },
+      {
+        "words": "SP-AP-180: the code font (family, `typography.codeFamily`) applies to file previews, not only the size. No line of DI-05 has the family.",
+        "source": "SP-AP-180",
+        "verdict": "not-covered",
+        "rows": ["DI-05.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05.39"]
+        }
+      },
+      {
+        "words": "DI-05.26 does not name the page or quote the row. The size is \"16 px\" in the row \"Monospace font\" on the page Appearance, or in the row \"Code font\" when \"Separate fonts\" is on.",
+        "source": "SP-AP-136",
+        "verdict": "wrong",
+        "rows": ["DI-05.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05.26"]
+        }
+      },
+      {
+        "words": "DI-05.21 uses `Mod+Shift+T`. KB-85 (\"Reopen Closed Tab\") and AS-304 (a file tab closes and opens again) are not in `bears` of DI-05.",
+        "source": "KB-85",
+        "verdict": "not-covered",
+        "rows": ["DI-05.21", "KB-85", "AS-304"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05", "DI-05.21", "DI-05.38"]
+        }
+      },
+      {
+        "words": "AS-4503 (`Mod+F` is a fixed key of the file viewer and opens \"Find in file\") is not in `bears` of DI-05, and no line says what `Mod+F` does in an open source file; the DI-16 lines are about rendered Markdown and PDF.",
+        "source": "AS-4503",
+        "verdict": "not-covered",
+        "rows": ["AS-4503"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05", "DI-05.40", "DI-05.41"]
+        }
+      },
+      {
+        "words": "`files` of DI-05 does not list `apps/web/src/components/files/LargeTextViewer.tsx`, the viewer of a file past the 1 MB read (DI-05.22).",
+        "source": "CD-07",
+        "verdict": "not-covered",
+        "rows": ["DI-05.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-05"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "diffs-files",
+    "round": 1,
+    "feature": "DI-06",
+    "read": "07ba1d03",
+    "listed": 41,
+    "covered": 31,
+    "items": [
+      {
+        "words": "DI-06.21: the drag result cannot occur. The tree is at most (width of the row minus 256 px) wide (`FileExplorerPane.tsx`). With the 540 px panel of LP-147 the limit is 284 px and the start is 256 px, so a drag of 60 px gives 28 px. The line needs a wider panel in its start, or a smaller drag.",
+        "source": "CD-04",
+        "verdict": "wrong",
+        "rows": ["DI-06.21", "LP-147"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-06.21"]
+        }
+      },
+      {
+        "words": "DI-06.22 has the same start: \"made the tree 60 px wider\" is not possible in the default panel of 540 px (limit 284 px).",
+        "source": "SET-07",
+        "verdict": "wrong",
+        "rows": ["DI-06.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-06.22"]
+        }
+      },
+      {
+        "words": "DI-06.29 selects \"Go to file\" in the command palette. AS-3201 and ST-04.20 say that the row is \"File Picker: Toggle\" and that no row has the title \"Go to file\". AS-3201 is not in `bears` of DI-06.",
+        "source": "AS-3201",
+        "verdict": "wrong",
+        "rows": ["DI-06.29", "ST-04.20", "ST-04.56", "AS-3201"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-06", "DI-06.29"]
+        }
+      },
+      {
+        "words": "LP-149 (the menu \"Add panel surface\" has \"File\") is not in `bears` of DI-06; DI-06.27 and DI-06.28 act on that item and cite only AS-306.",
+        "source": "LP-149",
+        "verdict": "not-covered",
+        "rows": ["DI-06.27", "DI-06.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-06", "DI-06.27", "DI-06.28"]
+        }
+      },
+      {
+        "words": "The file picker in a thread with no Project (Scratch folder) has no line. t3code shows \"Open a project to search its files.\" with no Project target, so a builder can disable the picker there, against DI-06.3 (the tree shows the Scratch files). No row or assumption says what the picker lists or which name is above the list.",
+        "source": "CM-41",
+        "verdict": "not-covered",
+        "rows": ["DI-06.23", "DI-06.38", "DI-06.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4406", "DI-06.39", "DI-05.42"]
+        }
+      },
+      {
+        "words": "The width control \"Resize file explorer\" also works by keys: Left and Right arrow change the width by 16 px, Home sets the minimum (160 px), End the maximum (560 px, and at least 256 px stay for the file). No line has the keys or the limits.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-06.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-06.40", "DI-06.41", "DI-06.42", "DI-06.43", "DI-06.44"]
+        }
+      },
+      {
+        "words": "The footer of the file picker has \"Open file\" for Enter and \"Back\" for Escape (`ProjectFilePicker.tsx`). No line quotes them.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-06.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-06.45"]
+        }
+      },
+      {
+        "words": "The accessible names of the tab: the search field is \"Search {project} files\" and the tree is \"{project} files\" (`FileBrowserPanel.tsx`). No line has them.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-06.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-06.46", "DI-06.47"]
+        }
+      },
+      {
+        "words": "A drag of a folder, or of more than one selected row, from the tree to the composer adds a chip for each (`fileTreeDragMention.ts`). DI-06.20 has one file only.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-06.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-06.48", "DI-06.49"]
+        }
+      },
+      {
+        "words": "Escape in the empty field \"Search files\" takes the focus out of the field (`FileBrowserPanel.tsx`). DI-06.13 has only the first Escape.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["DI-06.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-06.50"]
+        }
+      }
+    ]
+  }
+]

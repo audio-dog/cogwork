@@ -1,0 +1,201 @@
+[
+  {
+    "area": "threads-start",
+    "round": 2,
+    "feature": "TH-01",
+    "read": "0fa0351d",
+    "listed": 36,
+    "covered": 34,
+    "items": [
+      {
+        "words": "TH-01.30 is for an app that has no Project at all. The line gives the headline \"What should we work on?\", the Project picker \"No project\" and the composer. It cites LP-114 and LP-119. LP-119 is about a new thread for which the person chose no Project, and the prototype always has Projects. No row gives the home screen of an app with no Project, so t3code decides it (CD-07). There it is a different screen, `NoProjectsHero.tsx`, which is in `files` of TH-01: the title \"What should we work on?\", the text \"Add a project, or start without one.\", the buttons \"Add project\" and \"Start without a project\", and no composer. The ticket thus has a line and a file that contradict. Write the line from that file, with a line for each button. If the area keeps the composer because LP-114 has no condition, write that choice as an assumption and take the file out of `files`. TH-01.31 has its start in the same state: then its first step is a click on \"Start without a project\".",
+        "source": "LP-119",
+        "verdict": "wrong",
+        "rows": ["TH-01.30", "TH-01.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-105", "TH-01.30", "TH-01.31", "TH-01.34", "TH-02.21", "TH-02.22"]
+        }
+      },
+      {
+        "words": "SP-PR-226: \"A value of \\\"Workspace\\\" from the Project file applies when the person set no value for the Project (PF-05).\" The lines have the machine value (TH-01.21) and the value of the Project in Settings (TH-01.33). No line has the value of the Project file `.cogwork/settings.jsonc`. SP-PR-226 is in the `bears` of no feature and in no `toOthers`. Add it to TH-01, and write a line: the Project file of \"docs-site\" has the workspace \"New worktree\", Settings has \"Current checkout\" for all Projects and no value for \"docs-site\", a person chooses \"docs-site\", and the row below the composer card shows \"New worktree\".",
+        "source": "SP-PR-226",
+        "verdict": "not-covered",
+        "rows": ["TH-01.21", "TH-01.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.36", "TH-01.37"]
+        }
+      },
+      {
+        "words": "The list of App commands (the content that SP-KB-224 names) gives `chat.new` (Mod+N, Mod+Shift+O) and `chat.newLocal` (Mod+Shift+N) the condition `!terminalFocus`. The three lines start with the focus in the composer or give no focus, and no line has the condition. A build that always takes the key passes, and Ctrl+N does not get to the shell on Windows and Linux. Write a line: the focus is in a terminal of the open thread, a person presses Cmd+N (Ctrl+N), and the thread stays open.",
+        "source": "SP-KB-224",
+        "verdict": "in-part",
+        "rows": ["TH-01.5", "TH-01.6", "TH-01.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.35"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-start",
+    "round": 2,
+    "feature": "TH-02",
+    "read": "e5b6ed7c",
+    "listed": 20,
+    "covered": 19,
+    "items": [
+      {
+        "words": "The list of App commands (the content that SP-KB-224 names) gives `chat.newWithoutProject` (Mod+Alt+N) the condition `!terminalFocus`. TH-02.4 has the focus in the composer, and no line has the condition. Write a line: the focus is in a terminal of the open thread, a person presses Cmd+Alt+N (Ctrl+Alt+N), and the thread stays open.",
+        "source": "SP-KB-224",
+        "verdict": "in-part",
+        "rows": ["TH-02.4", "TH-02.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-02.20"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-start",
+    "round": 2,
+    "feature": "TH-04",
+    "read": "c99c7d69",
+    "listed": 11,
+    "covered": 9,
+    "items": [
+      {
+        "words": "The words of TH-04 are \"Send, then open a new draft with the same settings\". TH-04.3 has only the Project, the workspace and the base branch. No line has the model, its effort or the Permission mode, which the composer of the draft also shows. t3code keeps the model, and gives the new draft the default Permission mode again (`useHandleNewThread.ts` L204, L326), so an agent that follows the file loses \"Supervised\". The row wins (CD-06). Write a line for a draft with a model, an effort and \"Supervised\" that are not the defaults. If the area takes the row as the workspace only, as the user guide of t3code says it, write an assumption.",
+        "source": "TH-04",
+        "verdict": "in-part",
+        "rows": ["TH-04.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-04.3", "TH-04.11", "TH-04.12"]
+        }
+      },
+      {
+        "words": "\"Send shortcut\" is \"{mod} + Enter for multiline prompts\", and the message has one line. SP-CH-8 says that Mod+Enter is then the key for single-line prompts, and Mod+Shift+Enter only for multiline prompts. t3code does the same (`composer-logic.ts` L58-L66). TH-04.9 and TH-04.10 have only a message of two lines. SP-KB-217, which they cite, reads as if the key always changes with this setting. Write a line: a message of one line, Cmd+Enter, and the main view shows the home screen with an empty composer and the sidebar has a row for a new thread. Add SP-CH-8 to the `bears` of TH-04.",
+        "source": "SP-CH-8",
+        "verdict": "in-part",
+        "rows": ["TH-04.9", "TH-04.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-04.13"]
+        }
+      },
+      {
+        "words": "The two lines are the main act of a different In feature. CO-27: \"`mod+alt+Enter` in an existing thread sends, then opens a new draft.\" TH-04 is the send of a new thread. The command is `composer.sendAndNewThread`, and the list of App commands gives it to CO-27. With the lines here, the ticket of TH-04 builds a second feature, and the area of CO-27 writes the same lines again. Take them out of TH-04, and give SP-KB-224 to CO-27 in `toOthers`.",
+        "source": "CO-27",
+        "verdict": "wrong",
+        "rows": ["TH-04.7", "TH-04.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-start",
+    "round": 2,
+    "feature": "TH-07",
+    "read": "e1fd5fae",
+    "listed": 22,
+    "covered": 22,
+    "items": []
+  },
+  {
+    "area": "threads-start",
+    "round": 2,
+    "feature": "TH-08",
+    "read": "15d53d38",
+    "listed": 62,
+    "covered": 61,
+    "items": [
+      {
+        "words": "LP-46: \"A view is one data entry (its name, its sections, its row type, its shelves), and one renderer draws all views.\" The entry in `notHere` says that the row is about the choice between the views. It is not: it says how each view is built, and TH-08 builds the Status view with its sections and shelves. The agent that builds TH-08 does not get the row, and can build a list for the Status view only, which TH-14 and TH-47 then replace. Take LP-46 out of `notHere`, add it to the `bears` of TH-08, and cite it in the line of the sections (TH-08.6) or in the line of the View menu (TH-08.28).",
+        "source": "LP-46",
+        "verdict": "not-covered",
+        "rows": ["TH-08.2", "TH-08.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-218"]
+        }
+      },
+      {
+        "words": "The start of the line is \"The app starts for the first time on a new Data folder\". On a first start with no Project and no thread, the Welcome page shows (PS-02, which is In), and in t3code that page has no sidebar (`FirstRunGate.tsx` L168, `__root.tsx` L225-L226). Then there is no View menu. LP-Q1 gives only the default view. Start the line from \"The app has a Project, and no person changed the view of the thread list\".",
+        "source": "PS-02",
+        "verdict": "wrong",
+        "rows": ["TH-08.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-08.28"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-start",
+    "round": 2,
+    "feature": "TH-09",
+    "read": "f8efbb5f",
+    "listed": 35,
+    "covered": 31,
+    "items": [
+      {
+        "words": "SP-FR-11: \"A double-click on the handle removes the saved width. The width goes back to 256 px.\" The row is in the `bears` of no feature and in no `toOthers`, and the area gives each other row on the resize handle to ST-01. TH-09.16 has the 256 px, but cites SP-FR-10 and SP-FR-9, and SP-FR-10 has only the title text. No line has the removal of the saved width. Add SP-FR-11 to TH-09, cite it in TH-09.16, and write a line: after the double-click a person starts the app again on the same Data folder, and the sidebar is 256 px wide. Give SP-FR-11 to ST-01 in `toOthers`.",
+        "source": "SP-FR-11",
+        "verdict": "in-part",
+        "rows": ["TH-09.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.16", "TH-09.30"]
+        }
+      },
+      {
+        "words": "SP-FR-10: \"The handle does not show in the narrow form of the sidebar (SP-FR-259).\" No line has a window that is less than 768 px wide. TH-09 has the same handle for the chat sidebar, and a Scenario can change the size of the window. Write a line: the window is 700 px wide, a person opens the sidebar, and it has no resize handle. SP-FR-259 leaves open that the window gets a minimum width: if the build of ST-01 takes that, no window shows the narrow form, and an assumption says so.",
+        "source": "SP-FR-10",
+        "verdict": "not-covered",
+        "rows": ["TH-09.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.28", "AS-106"]
+        }
+      },
+      {
+        "words": "SP-FR-10: \"During the drag … the pointer stays `col-resize` in the full window, and no text can be selected.\" TH-09.15 has the pointer only on the edge, and TH-09.9 has only the width after the release. Write a line: a person holds the edge and moves the pointer over the text of the timeline, the pointer has the form `col-resize`, and no text is selected.",
+        "source": "SP-FR-10",
+        "verdict": "not-covered",
+        "rows": ["TH-09.9", "TH-09.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.29"]
+        }
+      },
+      {
+        "words": "LP-8 is about the top row of the sidebar, and its last sentence is \"The row moves the window.\" A picture does not show this, and TH-09.2 has only the wordmark and the two buttons. AS-102 gives the module test for the top row of the chat column only, and cites only LP-6. Add the top row of the sidebar to the words of AS-102, with Back, Forward and the toggle outside the drag region, and add LP-8 to its `cites`.",
+        "source": "LP-8",
+        "verdict": "in-part",
+        "rows": ["AS-102", "TH-09.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-102"]
+        }
+      },
+      {
+        "words": "The start of the line is \"The app starts for the first time on a new Data folder\". On a first start with no Project and no thread, the Welcome page shows (PS-02, which is In), and in t3code that page has no sidebar (`FirstRunGate.tsx` L168, `__root.tsx` L225-L226). A Scenario cannot measure it there. Start the line from \"The app has a Project, and no person changed the width of the sidebar\".",
+        "source": "PS-02",
+        "verdict": "wrong",
+        "rows": ["TH-09.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.3"]
+        }
+      }
+    ]
+  }
+]

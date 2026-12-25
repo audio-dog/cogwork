@@ -1,0 +1,470 @@
+[
+  {
+    "slug": "projects-add",
+    "spec": "chat",
+    "about": "add, clone, publish, pin, archive a Project, its icon and its actions",
+    "features": ["PJ-01", "PJ-02", "PJ-03", "PJ-04", "PJ-05", "PJ-06", "PJ-07", "PJ-08", "PJ-09"],
+    "rows": ["FS-A1", "FS-A7"],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3701,
+      "to": 3799
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-definitions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"
+    ],
+    "notHere": [
+      {
+        "row": "LO-5",
+        "reason": "The page Archive has no part for an environment (TH-17). No feature of the area changes the page Archive."
+      },
+      {
+        "row": "LO-6",
+        "reason": "The page Archive has no part for an environment (TH-17). No feature of the area changes the page Archive."
+      },
+      {
+        "row": "SP-AR-38",
+        "reason": "The page Archive has no part for an environment (TH-17). No feature of the area changes the page Archive."
+      },
+      {
+        "row": "SP-AR-39",
+        "reason": "The page Archive has no part for an environment (TH-17). No feature of the area changes the page Archive."
+      },
+      {
+        "row": "SP-AR-25",
+        "reason": "The list of the page Archive and its states (TH-17). No feature of the area changes the list."
+      },
+      {
+        "row": "SP-AR-26",
+        "reason": "The list of the page Archive and its states (TH-17). No feature of the area changes the list."
+      },
+      {
+        "row": "SP-AR-27",
+        "reason": "The list of the page Archive and its states (TH-17). No feature of the area changes the list."
+      },
+      {
+        "row": "SP-AR-29",
+        "reason": "The list of the page Archive and its states (TH-17). No feature of the area changes the list."
+      },
+      {
+        "row": "SP-AR-30",
+        "reason": "The list of the page Archive and its states (TH-17). No feature of the area changes the list."
+      },
+      {
+        "row": "SP-AR-34",
+        "reason": "The list of the page Archive and its states (TH-17). No feature of the area changes the list."
+      },
+      {
+        "row": "SP-AR-40",
+        "reason": "The list of the page Archive and its states (TH-17). No feature of the area changes the list."
+      },
+      {
+        "row": "SP-AR-50",
+        "reason": "The list of the page Archive and its states (TH-17). No feature of the area changes the list."
+      },
+      {
+        "row": "SP-AR-53",
+        "reason": "The list of the page Archive and its states (TH-17). No feature of the area changes the list."
+      },
+      {
+        "row": "SP-AR-54",
+        "reason": "The Project picker on the page Archive when a Project is removed (TH-17). No feature of the area removes a Project."
+      },
+      {
+        "row": "SP-AR-28",
+        "reason": "The buttons and the toasts of an archived thread (TH-17, TH-18). No feature of the area archives or deletes a thread."
+      },
+      {
+        "row": "SP-AR-32",
+        "reason": "The buttons and the toasts of an archived thread (TH-17, TH-18). No feature of the area archives or deletes a thread."
+      },
+      {
+        "row": "SP-AR-48",
+        "reason": "The buttons and the toasts of an archived thread (TH-17, TH-18). No feature of the area archives or deletes a thread."
+      },
+      {
+        "row": "SP-AR-49",
+        "reason": "The buttons and the toasts of an archived thread (TH-17, TH-18). No feature of the area archives or deletes a thread."
+      },
+      {
+        "row": "SP-AR-51",
+        "reason": "The buttons and the toasts of an archived thread (TH-17, TH-18). No feature of the area archives or deletes a thread."
+      },
+      {
+        "row": "SP-AR-52",
+        "reason": "The buttons and the toasts of an archived thread (TH-17, TH-18). No feature of the area archives or deletes a thread."
+      },
+      {
+        "row": "SP-AR-33",
+        "reason": "The confirmation of the delete of a thread (TH-18, TH-44). No feature of the area deletes a thread."
+      },
+      {
+        "row": "SP-AR-36",
+        "reason": "The confirmation of the delete of a thread (TH-18, TH-44). No feature of the area deletes a thread."
+      },
+      {
+        "row": "SP-AR-37",
+        "reason": "The confirmation of the delete of a thread (TH-18, TH-44). No feature of the area deletes a thread."
+      },
+      {
+        "row": "SP-AR-55",
+        "reason": "The confirmation of the delete of a thread (TH-18, TH-44). No feature of the area deletes a thread."
+      },
+      {
+        "row": "SP-Q235",
+        "reason": "The confirmation of the delete of a thread (TH-18, TH-44). No feature of the area deletes a thread."
+      },
+      {
+        "row": "SP-PR-4",
+        "reason": "The import of Projects and their threads (PJ-12). The lines of the area name the row only as a part of the page."
+      },
+      {
+        "row": "SP-PR-8",
+        "reason": "The name of a Project (PJ-14). No feature of the area changes the name."
+      },
+      {
+        "row": "SP-PR-9",
+        "reason": "The name of a Project (PJ-14). No feature of the area changes the name."
+      },
+      {
+        "row": "SP-PR-257",
+        "reason": "The name of a Project (PJ-14). No feature of the area changes the name."
+      },
+      {
+        "row": "FS-D3",
+        "reason": "The portable handoff between two Harnesses (SH-09). No feature of the area starts a session."
+      },
+      {
+        "row": "FS-D4",
+        "reason": "The fallback model (PJ-17). No feature of the area selects a model."
+      },
+      {
+        "row": "FS-D6",
+        "reason": "Plan mode (PL-01). No feature of the area has plan mode."
+      },
+      {
+        "row": "FS-A4",
+        "reason": "The import of the history of a Harness (PJ-12). No feature of the area imports a thread."
+      },
+      {
+        "row": "FS-A5",
+        "reason": "The command that drafts a bug report (AU-15). No feature of the area has it."
+      },
+      {
+        "row": "CM-41",
+        "reason": "A thread with no Project and its Scratch folder (TH-02). No feature of the area makes a Scratch folder."
+      },
+      {
+        "row": "PM-13",
+        "reason": "A thread with no Project and its Scratch folder (TH-02). No feature of the area makes a Scratch folder."
+      },
+      {
+        "row": "PM-16",
+        "reason": "A thread with no Project and its Scratch folder (TH-02). No feature of the area makes a Scratch folder."
+      },
+      {
+        "row": "PM-11",
+        "reason": "The rename of a Project (PJ-14). No feature of the area changes the name."
+      },
+      {
+        "row": "PM-14",
+        "reason": "\"Turn into Project\" (TH-03). It is a different way to a Project, in the menu of a thread."
+      },
+      {
+        "row": "PM-15",
+        "reason": "A Run with no Project (AU-01). No feature of the area starts a Run."
+      },
+      {
+        "row": "PM-23",
+        "reason": "What an Issue tracker of a Project reads (IS-03a, IS-04). No feature of the area reads an issue."
+      },
+      {
+        "row": "PM-25",
+        "reason": "Which Project owns a Work item, and how many Runs it has (AU-07a). No feature of the area starts a Run."
+      },
+      {
+        "row": "PM-26",
+        "reason": "Which Project owns a Work item, and how many Runs it has (AU-07a). No feature of the area starts a Run."
+      },
+      {
+        "row": "PM-27",
+        "reason": "Which Project owns a Work item, and how many Runs it has (AU-07a). No feature of the area starts a Run."
+      },
+      {
+        "row": "PM-34",
+        "reason": "Which Project owns a Work item, and how many Runs it has (AU-07a). No feature of the area starts a Run."
+      },
+      {
+        "row": "PM-28",
+        "reason": "The Repositories that get a worktree, and a Repository that joins a thread later (GI-01, GI-11). No feature of the area makes a worktree."
+      },
+      {
+        "row": "PM-32",
+        "reason": "The Repositories that get a worktree, and a Repository that joins a thread later (GI-01, GI-11). No feature of the area makes a worktree."
+      },
+      {
+        "row": "PM-A1",
+        "reason": "The same decision as FS-A6, which PJ-05 lists. SC-01a and IS-03a list this row."
+      },
+      {
+        "row": "GC-31",
+        "reason": "The rules of the worktree cleanup (GI-08, GI-09). PF-06 has the part for the Project file."
+      },
+      {
+        "row": "PF-12",
+        "reason": "The state \"on\" of a custom worktree command, and a Run that waits for it (GI-10). No feature of the area turns a command on."
+      },
+      {
+        "row": "PF-15",
+        "reason": "The state \"on\" of a custom worktree command, and a Run that waits for it (GI-10). No feature of the area turns a command on."
+      },
+      {
+        "row": "AS-2316",
+        "reason": "The fake GitHub with many repositories for the lines of PJ-05: a part of the test tool. No builder of the feature needs it."
+      },
+      {
+        "row": "PM-38",
+        "reason": "Not PJ-01: how the stored Workspaces move, one time, with no migration code. IS-03a lists it. No builder of a feature of the area does it."
+      },
+      {
+        "row": "PM-22",
+        "reason": "Not PJ-05: the count of Issue trackers of a Project (IS-03a, IS-03b, IS-04). No feature of the area selects a tracker."
+      },
+      {
+        "row": "SP-PR-212",
+        "reason": "Not PJ-08: the import menu and the rows about the Project file. PJ-09 lists it."
+      },
+      {
+        "row": "SP-PR-228",
+        "reason": "Not PJ-08: the words of the import menu and of the row for a file that does not parse. PJ-09 lists it."
+      },
+      {
+        "row": "SP-PR-243",
+        "reason": "Not PJ-08: no text of the list or of the editor names the Project file. PJ-09 has the import menu, and PJ-07 has the icon."
+      },
+      {
+        "row": "SP-PR-267",
+        "reason": "Not PJ-08: an own action does not change after a pull. PJ-09.46, PJ-09.47 and PJ-09.55 show it for the Project file."
+      },
+      {
+        "row": "SP-PR-278",
+        "reason": "Not PJ-08: the last good values of the Project file, also its offered actions. PJ-09 lists it. AS-3713 has the Settings file of the Project."
+      },
+      {
+        "row": "SP-TH-7",
+        "reason": "Not PJ-02 and not PJ-03: the heading \"New projects\" on the page Threads of Settings (PJ-18). SP-TH-79 gives the effect of the setting."
+      },
+      {
+        "row": "SP-KB-71",
+        "reason": "Not PJ-08: replaced by SP-KB-Q1, which PJ-08 lists."
+      },
+      {
+        "row": "SP-KB-72",
+        "reason": "Not PJ-08: replaced by SP-KB-Q1, which PJ-08 lists."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "MA-1136",
+        "feature": "GI-08"
+      },
+      {
+        "row": "MA-1136",
+        "feature": "GI-10"
+      },
+      {
+        "row": "MA-601",
+        "feature": "GI-12"
+      },
+      {
+        "row": "FS-D5",
+        "feature": "PS-05"
+      },
+      {
+        "row": "FS-A8",
+        "feature": "AU-06"
+      },
+      {
+        "row": "PM-02",
+        "feature": "GI-11"
+      },
+      {
+        "row": "PM-17",
+        "feature": "GI-11"
+      },
+      {
+        "row": "PM-18",
+        "feature": "GI-11"
+      },
+      {
+        "row": "PM-19",
+        "feature": "GI-11"
+      },
+      {
+        "row": "PM-20",
+        "feature": "GI-05"
+      },
+      {
+        "row": "PM-20",
+        "feature": "IS-03a"
+      },
+      {
+        "row": "PM-20",
+        "feature": "AU-07a"
+      },
+      {
+        "row": "PM-20",
+        "feature": "DI-01"
+      },
+      {
+        "row": "PM-05",
+        "feature": "AU-13"
+      },
+      {
+        "row": "PM-06",
+        "feature": "AU-13"
+      },
+      {
+        "row": "PM-06",
+        "feature": "MS-02"
+      },
+      {
+        "row": "PM-10",
+        "feature": "GI-01"
+      },
+      {
+        "row": "PM-21",
+        "feature": "GI-01"
+      },
+      {
+        "row": "PM-30",
+        "feature": "AU-05"
+      },
+      {
+        "row": "PM-29",
+        "feature": "AU-05"
+      },
+      {
+        "row": "PM-33",
+        "feature": "GI-05"
+      },
+      {
+        "row": "PM-33",
+        "feature": "GI-11"
+      },
+      {
+        "row": "PM-33",
+        "feature": "SC-09"
+      },
+      {
+        "row": "PM-35",
+        "feature": "AU-14"
+      },
+      {
+        "row": "PM-35",
+        "feature": "PJ-13"
+      },
+      {
+        "row": "PM-35",
+        "feature": "PJ-14"
+      },
+      {
+        "row": "PM-36",
+        "feature": "MS-05"
+      },
+      {
+        "row": "PM-36",
+        "feature": "MS-06"
+      },
+      {
+        "row": "PM-36",
+        "feature": "CO-11"
+      },
+      {
+        "row": "PM-37",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "PM-A2",
+        "feature": "PJ-13"
+      },
+      {
+        "row": "PM-A3",
+        "feature": "GI-11"
+      },
+      {
+        "row": "PM-31",
+        "feature": "AU-05"
+      },
+      {
+        "row": "PF-02",
+        "feature": "GI-01"
+      },
+      {
+        "row": "PF-02",
+        "feature": "GI-08"
+      },
+      {
+        "row": "PF-02",
+        "feature": "GI-10"
+      },
+      {
+        "row": "PF-03",
+        "feature": "ST-32"
+      },
+      {
+        "row": "PF-17",
+        "feature": "ST-32"
+      },
+      {
+        "row": "PF-04",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "PF-10",
+        "feature": "GI-07"
+      },
+      {
+        "row": "PF-13",
+        "feature": "GI-07"
+      },
+      {
+        "row": "PF-16",
+        "feature": "GI-10"
+      },
+      {
+        "row": "PF-16",
+        "feature": "ST-32"
+      },
+      {
+        "row": "SP-PR-1",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-PR-2",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-PR-2",
+        "feature": "PJ-13"
+      },
+      {
+        "row": "SP-PR-5",
+        "feature": "PJ-10"
+      }
+    ]
+  }
+]

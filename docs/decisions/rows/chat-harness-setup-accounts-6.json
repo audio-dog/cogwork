@@ -1,0 +1,396 @@
+[
+  {
+    "id": "PS-03.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Cursor\" has no saved key, and a person selects it. The last row of the section \"Setup\" shows \"Cursor API key\" and \"Optional. Overrides browser sign-in for this account.\", with the placeholder \"Paste API key\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-115", "SP-HA-116"]
+  },
+  {
+    "id": "PS-03.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a valid key into \"Cursor API key\", and the field loses the focus. The field is empty with the placeholder \"Saved\", and the list shows \"Authenticated · API key\" for \"Cursor\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-116", "SP-HA-240", "SP-HA-285"]
+  },
+  {
+    "id": "PS-03.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a key into \"Cursor API key\" and presses Enter. The placeholder does not change to \"Saved\" while the field has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-116"]
+  },
+  {
+    "id": "PS-03.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a key that Cursor refuses into \"Cursor API key\", and the field loses the focus. The row \"Cursor\" in the list shows \"Signed out\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-240"]
+  },
+  {
+    "id": "PS-03.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person saved a key for \"Cursor\" and starts the app again. The next turn on \"Cursor\" works with that key.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-116", "SP-HA-240"]
+  },
+  {
+    "id": "PS-03.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Cursor\" has a saved key. The section \"Setup\" shows the row \"Cursor account\" with \"Using the Cursor API key. Remove it from this account to use browser sign-in.\" and no row \"Account\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-118", "SP-HA-117", "SP-HA-285"]
+  },
+  {
+    "id": "PS-03.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Cursor\" is signed in through the browser, and a person saves a key. The list and the row \"Status\" show \"Authenticated · API key\", and no email.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-240", "SP-HA-321"]
+  },
+  {
+    "id": "PS-03.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Cursor\" has a saved key and also a browser sign-in, and a person clicks \"Clear Cursor API key\". The row \"Account\" shows the browser sign-in, and no dialog showed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-117", "SP-HA-321"]
+  },
+  {
+    "id": "PS-03.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Cursor\" has no saved key. The field \"Cursor API key\" has no button \"Clear Cursor API key\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-117"]
+  },
+  {
+    "id": "PS-03.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Sign in to Codex\" in the dialog \"Add account\". The dialog shows the row \"Account\" with \"Sign in.\" and \"Sign in\", and the button \"Skip for now\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-192", "SP-HA-206", "SP-HA-207", "SP-HA-298"]
+  },
+  {
+    "id": "PS-03.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in step of the dialog \"Add account\" shows for \"Codex\", and no person clicked \"Sign in\". No sign-in of Codex started.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-206"]
+  },
+  {
+    "id": "PS-03.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Skip for now\" in the sign-in step. The dialog closes, and the new account is in the list with \"Signed out\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-207"]
+  },
+  {
+    "id": "PS-03.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in in the dialog \"Add account\" waits. The button \"Skip for now\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-207"]
+  },
+  {
+    "id": "PS-03.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in in the dialog \"Add account\" completes. The button is \"Done\", and a click on it closes the dialog.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-208"]
+  },
+  {
+    "id": "PS-03.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The program of Codex is not on the PATH, and a person clicks \"Sign in to Codex\" in the dialog \"Add account\". The sign-in step shows the row \"Runtime\" with \"Install Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-242"]
+  },
+  {
+    "id": "PS-03.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes a Cursor account with no key in the dialog \"Add account\". The dialog shows the sign-in step with \"Sign in\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-203", "SP-HA-287", "SP-Q411"]
+  },
+  {
+    "id": "PS-03.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes a Claude account in the dialog \"Add account\". The dialog closes with no sign-in step.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-Q411"]
+  },
+  {
+    "id": "PS-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The program of Codex is not on the PATH, and a person opens a thread that uses \"Codex\". A banner at the top of the timeline shows \"Codex is not set up on this Mac\", \"Install it and sign in. It takes about a minute.\" and the button \"Set up Codex\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["LP-265"]
+  },
+  {
+    "id": "PS-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is installed and signed out, and a person opens a thread that uses \"Claude\". A banner at the top of the timeline shows \"Claude is not signed in on this Mac\", \"Sign in to use it here.\" and the button \"Set up Claude\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["LP-265"]
+  },
+  {
+    "id": "PS-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is installed and signed in, and a person opens a thread that uses \"Claude\". The timeline shows no banner about the Harness.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["LP-265"]
+  },
+  {
+    "id": "PS-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Codex is not set up on this Mac\" shows, and a person clicks \"Set up Codex\". The Welcome page opens, and the row \"Codex\" shows \"Step 1 of 2\", \"Install Codex\" and \"Installing…\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["LP-265"]
+  },
+  {
+    "id": "PS-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude · Work\" is signed out, and the thread uses it. A person clicks \"Set up Claude · Work\" in the banner \"Claude · Work is not signed in on this Mac\". The page Harnesses opens with \"Claude · Work\" in the editor.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ProviderStatusBanner.tsx#L197",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ProviderStatusBanner.tsx#L195"
+    ],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["LP-265", "SP-HA-246"]
+  },
+  {
+    "id": "PS-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Claude is not signed in on this Mac\" shows in a thread, and a person signs \"Claude\" in on the page Harnesses. The banner goes from the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["LP-265"]
+  },
+  {
+    "id": "PS-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Dismiss Claude setup\" in the banner \"Claude is not signed in on this Mac\". The banner goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["LP-265"]
+  },
+  {
+    "id": "PS-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread uses \"Claude · Work\", and a person removes that account. The thread shows a banner with \"The account claude-work was removed\", \"Pick a model to continue.\" and the button \"Pick a model\", and no button that closes the banner.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["HA-11", "SP-HA-254", "AS-3517"]
+  },
+  {
+    "id": "PS-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"The account claude-work was removed\" shows, and a person clicks \"Pick a model\" and selects a model of \"Claude\". The banner goes, and the next message starts a turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["HA-11", "AS-3517"]
+  },
+  {
+    "id": "PS-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"The account claude-work was removed\" shows, and a person types a message. The send button is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["AS-3517"]
+  },
+  {
+    "id": "PS-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. Three Workflows that are on select \"Claude · Work\", and its sign-in goes. The system gets one notification with the text \"Claude · Work is signed out. 3 Workflows wait for it.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["HA-15", "NW-07", "SP-HA-328", "AS-5204"]
+  },
+  {
+    "id": "PS-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Three Workflows that are on select \"Claude · Work\", and its sign-in goes while 5 Work items wait for them. The \"Needs you\" queue has one entry for the account, \"Claude · Work is signed out. 3 Workflows wait for it.\", with the button \"Sign in\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["HA-15", "NW-07"]
+  },
+  {
+    "id": "PS-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One Workflow that is on selects \"Codex\", and the program of Codex is not on the PATH. The \"Needs you\" queue has one entry, \"Codex is not installed. 1 Workflow waits for it.\", with the button \"Set up\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["HA-15", "NW-07", "AS-3518", "AS-7103"]
+  },
+  {
+    "id": "PS-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The \"Needs you\" queue has the entry of \"Claude · Work\", which is signed out, and a person clicks its button \"Sign in\". The page Harnesses opens with \"Claude · Work\" in the editor.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["HA-15", "SP-HA-246", "SP-HA-328"]
+  },
+  {
+    "id": "PS-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The \"Needs you\" queue has the entry of \"Claude · Work\", and a person signs the account in. The entry goes, and the Runs that waited start.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["HA-15", "NW-07"]
+  },
+  {
+    "id": "PS-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. No Workflow that is on selects \"Claude · Work\", and its sign-in goes. The system gets no notification, and the \"Needs you\" queue has no entry for the account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["HA-15", "NW-07", "AS-5204"]
+  },
+  {
+    "id": "PS-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A Workflow that is on selects \"Claude · Work\", and the account has no usage left. The system gets no notification for the account, and the \"Needs you\" queue has no entry for it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["HA-15", "NW-07", "AS-5204"]
+  },
+  {
+    "id": "PS-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add account\", selects \"Claude\", types the label \"Work\", and clicks \"Add account\" in the step \"Config\". The dialog closes with no sign-in step, and the list shows \"Claude · Work\" after \"Claude\" with \"Signed out\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-201", "SP-HA-205", "SP-HA-17", "SP-HA-279", "SP-Q401", "SP-Q411"]
+  }
+]

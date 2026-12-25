@@ -1,0 +1,191 @@
+[
+  {
+    "area": "models-list-meter",
+    "round": 1,
+    "feature": "MO-09",
+    "read": "cf72e5ee",
+    "listed": 61,
+    "covered": 60,
+    "items": [
+      {
+        "words": "SP-HA-52: the filter \"Filter models\" of the section \"Models\" clears when a person selects a different account. MO-09 builds that field and does not list the row. Only PS-05 has the line (PS-05.8). Add SP-HA-52 to the bears of MO-09.",
+        "source": "SP-HA-52",
+        "verdict": "not-covered",
+        "rows": ["PS-05.8", "SP-HA-146"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-09.45"]
+        }
+      },
+      {
+        "words": "MO-09.36 adds a condition that SP-HA-264 does not have: the tooltip with the full slug shows when the slug is cut. SP-HA-264 says: a tooltip on a model name with the full slug. A builder can show the tooltip only for a cut slug. Remove the condition: a person puts the pointer on the name of a model, and the tooltip shows the full slug.",
+        "source": "SP-HA-264",
+        "verdict": "wrong",
+        "rows": ["MO-09.36"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-09.36"]
+        }
+      },
+      {
+        "words": "MO-09.27 says that the row has no button \"Move up\" and no button \"Move down\". The accessible names are \"Move {model name} up\" and \"Move {model name} down\" (SP-HA-163, SP-HA-164). A test for the name \"Move up\" passes also when the two buttons show. Name the model in the line, as MO-09.8 does.",
+        "source": "SP-HA-163",
+        "verdict": "wrong",
+        "rows": ["MO-09.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-09.27"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "models-list-meter",
+    "round": 1,
+    "feature": "MO-10",
+    "read": "dc493f2a",
+    "listed": 14,
+    "covered": 14,
+    "items": []
+  },
+  {
+    "area": "models-list-meter",
+    "round": 1,
+    "feature": "MO-11a",
+    "read": "3c806f4f",
+    "listed": 72,
+    "covered": 69,
+    "items": [
+      {
+        "words": "MO-11a.3, MO-11a.8 and MO-11a.14 start with \"A person opens a pull request with an empty text\" (or \"leaves its text empty\"). There is no field for this text: AS-4906 and SC-02.5 say that a Git action asks for no title and no text, and that the Harness always writes them. A Scenario cannot do the three steps, and a builder of MO-11a can add a dialog with a text field. Start each line from \"Push & create PR\" (as SC-02.60 does) and add AS-4906 to the bears and the cites.",
+        "source": "AS-4906",
+        "verdict": "wrong",
+        "rows": ["MO-11a.3", "MO-11a.8", "MO-11a.14", "SC-02.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-11a.3", "MO-11a.8", "MO-11a.14"]
+        }
+      },
+      {
+        "words": "SP-SC-97: a toast shows when the writer model does not save. t3code has the titles \"Source control writer model not saved\" (a model pick) and \"Writer model not saved\" (the switch). The prototype has no save step that can fail, so no picture shows the toast. No line and no assumption of MO-11a states the titles or that the row shows the value of the file again. AS-3908 covers only the rows \"Model\" and \"Fallback model\", and AS-210 only the page Threads. Add an assumption with the proof module-test.",
+        "source": "SP-SC-97",
+        "verdict": "not-covered",
+        "rows": ["SP-SC-97", "AS-3908", "AS-210"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4009"]
+        }
+      },
+      {
+        "words": "SP-SC-74: the model button of the writer row shows the mark of the Harness, the short model name and a down arrow. The lines give the accessible name (MO-11a.28) and the name (MO-11a.32), and not the mark or the arrow. The row has the aspect behaviour, so no picture compare proves it.",
+        "source": "SP-SC-74",
+        "verdict": "in-part",
+        "rows": ["MO-11a.28", "MO-11a.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-11a.48"]
+        }
+      },
+      {
+        "words": "SP-SC-62: the settings search finds the row \"Commit and pull request writing\" by hidden search words (\"repository conventions conventional commits custom instructions commit messages change pr pull request merge request titles descriptions body style prompt write my own\"). No line of MO-11a or of SC-02 searches one of them, and a picture does not show them. MO-11a.25 does this for the writer row only.",
+        "source": "SP-SC-62",
+        "verdict": "in-part",
+        "rows": ["MO-11a.25", "SC-02.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-11a.49"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "models-list-meter",
+    "round": 1,
+    "feature": "MO-12",
+    "read": "3ca8942f",
+    "listed": 35,
+    "covered": 29,
+    "items": [
+      {
+        "words": "SP-MP-12: the rail button \"Favorites\" is the first button of the rail. No line of MO-12 or of MO-01 states its place.",
+        "source": "SP-MP-12",
+        "verdict": "not-covered",
+        "rows": ["MO-12.10", "MO-12.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-12.25"]
+        }
+      },
+      {
+        "words": "SP-MP-12: the accessible name and the tooltip of the rail button are \"Favorites\". MO-12.10 names the button and no line states the tooltip.",
+        "source": "SP-MP-12",
+        "verdict": "in-part",
+        "rows": ["MO-12.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-12.25"]
+        }
+      },
+      {
+        "words": "SP-MP-12: the rail button \"Favorites\" has aria-pressed true when its tab is open. No line has it.",
+        "source": "SP-MP-12",
+        "verdict": "not-covered",
+        "rows": ["MO-12.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-12.26"]
+        }
+      },
+      {
+        "words": "SP-MP-19: in the tab \"Favorites\" the models of one Harness show in the order of the Harness list, and not in the order in which the person added them. MO-12.10 uses one favourite of Claude and one of Codex, so a list in the order of addition inside a Harness passes. Add a line that makes two models of one Harness favourites in the reverse order of the list.",
+        "source": "SP-MP-19",
+        "verdict": "in-part",
+        "rows": ["MO-12.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-12.27"]
+        }
+      },
+      {
+        "words": "SP-HA-263 says that the order in the model picker is the order of the page Harnesses, and SP-MP-19 says that the tab \"Favorites\" has the order \"Claude, Codex, Cursor and then the order of the Harness list\". The two differ after a person moves a favourite with \"Move up\" on the page Harnesses. No line and no assumption decides the tab \"Favorites\" for this case (MO-09.18 has the tab of the Harness only).",
+        "source": "SP-MP-19",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-263", "MO-09.18", "MO-12.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-12.28"]
+        }
+      },
+      {
+        "words": "SP-MP-20: in the model picker the star of a favourite is filled and has the warning colour. MO-12.14 has \"filled\" only. The colour is stated only for the page Harnesses (MO-12.3).",
+        "source": "SP-MP-20",
+        "verdict": "in-part",
+        "rows": ["MO-12.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-12.14"]
+        }
+      },
+      {
+        "words": "SP-MP-56: a press on a star in the model picker does not highlight the row. No line has it. MO-12.14 and MO-12.15 have \"does not pick\" and \"does not close\".",
+        "source": "SP-MP-56",
+        "verdict": "not-covered",
+        "rows": ["MO-12.14", "MO-12.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4010"]
+        }
+      },
+      {
+        "words": "The files of MO-12 do not list apps/web/src/components/settings/ProviderSettingsPanel.tsx. It reads the setting \"favorites\", passes the favourite models to the section \"Models\" and writes each change (lines 995 to 1516). MO-09 lists the file.",
+        "source": "MO-12",
+        "verdict": "wrong",
+        "rows": ["MO-12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-12"]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,379 @@
+[
+  {
+    "id": "TH-23.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread ended while a Subagent continues to work, a different thread is open, and the Working shelf is open. The title in the row of the thread in the shelf has normal weight and 75% of the text colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-53"]
+  },
+  {
+    "id": "TH-23.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval in a thread that is not open, and the person did not open the thread after the request. The title in the row of the thread in the list has medium weight and the full text colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-53"]
+  },
+  {
+    "id": "TH-23.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question in a thread that is not open, and it waits for the answer. The title in the row of the thread in the list has medium weight and the full text colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-53"]
+  },
+  {
+    "id": "TH-23.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn ends with an error of the Harness in a thread that is not open. The title in the row of the thread in the list has medium weight and the full text colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-53"]
+  },
+  {
+    "id": "TH-23.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change the layout of the thread rows, and a thread has the linked pull request #12, which is open. The last line of its card shows a pull request icon and \"#12\", and their accessible name starts with \"PR #12 - Open\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L38",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadStatusIndicators.tsx#L943"
+    ],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["SP-AP-82"]
+  },
+  {
+    "id": "TH-23.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change the layout of the thread rows, and a thread has the linked pull request #12, which is a draft. The accessible name of the pull request on the last line of its card starts with \"PR #12 - Draft\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L38",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadStatusIndicators.tsx#L943"
+    ],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["SP-AP-82"]
+  },
+  {
+    "id": "TH-25.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of a Project with no Repository is open, and a person clicks \"Toggle right panel\" in the top bar. The right panel shows the tabs \"Files\", \"Terminal\", \"Subagents\" and \"Linked\", and it has no tab \"Diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["GC-41", "AS-304"]
+  },
+  {
+    "id": "TH-25.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that edits no file ends in the open thread while a Subagent works. The right panel opens on the tab \"Subagents\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SP-DI-10", "SP-DI-11", "SP-DI-15"]
+  },
+  {
+    "id": "TH-25.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. The open thread has a linked pull request, and no Subagent works. A turn that edits no file ends in the open thread. The right panel opens on the tab \"Linked\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SP-DI-10", "SP-DI-11", "AS-307"]
+  },
+  {
+    "id": "TH-27.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A side chat of the thread \"Fix the login\" has the message \"What does this test do?\". A person deletes \"Fix the login\" from the sidebar, and then the agent of a different thread calls the Tool `thread-read` with the side chat. The Tool result does not have \"What does this test do?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["CD-01", "TO-11"]
+  },
+  {
+    "id": "TH-28.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Fix the login\" is open, and a person clicks \"Fork from this response\" below a reply. The first line of the timeline of the new thread shows \"Context from\" and the link \"Fix the login\", between two rules.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["LP-207", "CM-30"]
+  },
+  {
+    "id": "TH-37.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected \"the port is 9334\" in a reply and clicks \"Ask in side chat\". The quote chip in the composer of the side chat has the button \"Add comment to citation\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "TH-23.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change the layout of the thread rows, and a thread with no Project is in the list. The last line of its card shows the icon of the Harness at the right, and it shows no branch icon and no branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["AS-104", "LP-49"]
+  },
+  {
+    "id": "TH-23.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Run of a thread ended as not done with a retry time of 14:05, and its Work item waits in the queue. The row of the thread in the list shows \"Queued\" and \"Retry at 14:05\" with a clock icon in the muted colour, and it does not show \"Not done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["WR-65", "WR-54", "WR-A3", "MA-323", "AS-311"]
+  },
+  {
+    "id": "TH-23.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread in plan mode exists whose last turn ended with a plan. The person did not act on the plan, and no request waits. The row of the thread in the list shows \"Plan\" in the warning colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["HI-52", "WR-46", "WR-Q2", "AS-308"]
+  },
+  {
+    "id": "TH-23.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has two Runs: a person stopped the first one, and the second one is active for 5 minutes. The Working shelf is open. The row of the thread in the shelf shows \"Working 5m\", and it does not show \"Stopped\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["WR-G1", "WR-46", "WR-56", "MA-323"]
+  },
+  {
+    "id": "TH-23.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of an active Run ended while a Subagent continues to work, and the Working shelf is open. The row of the thread of the Run in the shelf shows \"Waiting\" and the duration in the muted colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["WR-46", "WR-Q2", "LP-60", "MA-532"]
+  },
+  {
+    "id": "TH-23.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of a Run exists in which the agent waits for a secret that it requested. The row of the thread in the list shows \"Input\" with a question icon in the info colour.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ProjectionStore.ts#L2033"
+    ],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["SL-21", "AM-10", "WR-46"]
+  },
+  {
+    "id": "TH-23.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of a Run exists in which the agent waits for the answer to \"Run this repository's push hooks?\". The row of the thread in the list shows \"Approval\" with a shield icon in the warning colour.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/models.ts#L406"
+    ],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["SL-21", "AM-10", "WR-46"]
+  },
+  {
+    "id": "TH-23.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Run called the Tool `mark` with a command that runs and \"this needs the person\", then it ended its turn. The row of the thread of the Run in the list shows \"Input\" with a question icon in the info colour, and it does not show \"Working\" or \"Waiting\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/models.ts#L412"
+    ],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["SL-21", "AM-10", "HI-62", "WR-46", "MA-1004"]
+  },
+  {
+    "id": "TH-23.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works on the branch `fix/login` in a worktree folder with the name `login-1`. A person puts the pointer on the row of the thread. The card at the right of the row shows \"login-1\" with a folder icon, below the line of the branch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L394"
+    ],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-99"]
+  },
+  {
+    "id": "TH-23.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12 with the title \"Fix the login\". A person puts the pointer on the row of the thread. The last part of the card at the right of the row shows a pull request icon, \"#12\" and \"Fix the login\", below a line.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L355"
+    ],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-99"]
+  },
+  {
+    "id": "TH-23.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last turn of a thread stopped at a usage limit, and a person puts the pointer on its row. The card at the right of the row shows \"Usage limit reached\" in the warning colour, and it does not show \"Error occurred\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L459"
+    ],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-99"]
+  },
+  {
+    "id": "TH-23.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the row of a thread. The card at the right of the row shows no machine.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-99", "LP-163"]
+  },
+  {
+    "id": "TH-24.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the details card and clicks \"Changes\", which has a check. The file `settings.jsonc` of the Data folder has the thread details items with \"Changes\" off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-Q106", "SP-AP-171", "SET-02"]
+  },
+  {
+    "id": "TH-24.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of the Project \"docs\" has the thread details items with \"Changes\" off, and no person changed the items of the machine. A person opens a thread of \"docs\" that works in a Repository. The details card shows \"Changes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-Q106", "SET-02"]
+  },
+  {
+    "id": "TH-24.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" has the thread details items with \"Changes\" off, and no person changed the items of the machine. A person opens a thread of \"docs\" that works in a Repository. The details card shows \"Changes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-Q106", "SET-02"]
+  },
+  {
+    "id": "TH-25.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the terminal drawer and the right panel are closed. A person clicks \"Toggle terminal drawer\" in the top bar. The terminal drawer opens, and the right panel stays closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["WR-60", "LP-129"]
+  },
+  {
+    "id": "TH-27.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A side chat has one completed turn. The main thread completes a turn after that, and the person sends a second message in the side chat. With the second message, the fake Harness gets the activity of the new turn of the main thread and a pointer to the Tool `thread-read` for the main thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["PH-81", "MA-247"]
+  },
+  {
+    "id": "TH-27.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question in the side chat \"Test question\", which a tab of the right panel shows. The tab has a dot, and its accessible name is \"Test question, needs input\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L816"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in the side chat \"Test question\", which a tab of the right panel shows. The tab has a dot, and its accessible name is \"Test question, running\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L817"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval in a side chat of the open thread. A line at the end of the timeline in the chat column shows \"Side chat needs approval\", the title of the side chat, and \"Open approval\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadShell.ts#L270",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadActivityBanners.tsx#L118"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  }
+]

@@ -227,15 +227,14 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "Does the dialog \"Add a theme\" have the search of community themes (\"Search community themes\", \"Find open-source themes from Open VSX.\")? It calls an outside service.\nNot decided here. The look and the features of the theme editor and of \"Add a theme\" belong to the prototype of custom themes (the map, \"Not yet specified\", \"Custom themes\"). The catalog rows SP-AP-198 to SP-AP-229 list the t3code features for that prototype.",
-    "reason": "Change (2026-12-18): The question is about a surface that this prototype did not make.",
+    "words": "Does the dialog \"Add a theme\" have the search of community themes (\"Search community themes\", \"Find open-source themes from Open VSX.\")? It calls an outside service.\nYes, as in t3code. The call to the outside service goes out only when the person searches.",
+    "reason": "Change (2026-12-18): The question is about a surface that this prototype did not make. Change (2026-12-21): The maintainer decided. FS-R5: the UI of t3code is the model. It spends no money (FS-R6).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
-      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"
     ],
-    "proof": {
-      "none": "deferred to the prototype of custom themes"
-    }
+    "proof": "scenario"
   },
   {
     "id": "SP-AP-237",
@@ -243,7 +242,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "Does the composer show effort as bars when \"Effort display\" is \"Bars\"? The Settings prototype has the option. The model picker catalog defers the bars form.\nYes. The model button of the composer shows the effort as bars. The effort control of a Settings row always shows the word. The description of the setting says \"in the composer\".",
-    "reason": "Change (2026-12-18): MO-15 is In. t3code `chat/ComposerModelEffort.tsx:87-166` (`EffortGlyph`); `chat/TraitsPicker.tsx` has no bars.",
+    "reason": "Change (2026-12-18): MO-15 is In. t3code `chat/ComposerModelEffort.tsx:87-166` (`EffortGlyph`); `chat/TraitsPicker.tsx` has no bars. Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
@@ -258,7 +257,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "With \"Separate fonts\" off, does the terminal use the code font and the code size? And what does a search jump to \"Terminal font\" do then?\nThe terminal uses the monospace font and its size. The keys of the terminal font stay in the file with no effect. A search for \"Terminal font\" or \"Code font\" gives the row \"Monospace font\" while \"Separate fonts\" is off.",
-    "reason": "Change (2026-12-18): t3code `settings/TypographySettings.tsx`. A result must go to a row that shows (SP-AP-183).",
+    "reason": "Change (2026-12-18): t3code `settings/TypographySettings.tsx`. A result must go to a row that shows (SP-AP-183). Who decided: the agent. The maintainer reviewed the table of answers (#1764).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
       "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "MA-1028",
+    "ticket": 1759,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor, when the daemon stops, the Cursor program loses its stdin, cancels its run, and ends with no error. A new program with `Agent.resume` has the conversation, and the agent knows that its Tool call was interrupted. `@cursor/sdk` does not send the open call again. So a Cogwork Tool call that was open is lost, and no second call comes from the SDK. Ran.",
+    "reason": "PO-42 and PO-44: the continuation message continues the turn. Without this fact, a builder can wait for a call that never comes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1759#issuecomment-7824030507",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-owner-and-next.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1029",
+    "ticket": 1759,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: the Cursor adapter that calls the Tool host in its own process, with no HTTP and no token (EN-02). In each probe, the callback of the custom tool sent the call to the adapter, and the adapter sent it to the Tool endpoint over HTTP with a token. The build ticket of the Cursor adapter proves the direct call: the thread comes from the connection of the program, and the call id is `toolCallId`. `sessionId` of the SDK is not a key of the thread, because it is different for a Subagent. `toolCallId` contains a newline character.",
+    "reason": "The probes had no Tool host in the process of the adapter.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1759#issuecomment-7824030507",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1030",
+    "ticket": 1759,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: a Cogwork Tool call that waits longer than 330 seconds on Claude Code and on Cursor. A question of a person has no timer (SP-12, HI-44), so a call can wait for hours. On Claude Code, `timeout: 600000` ran with a wait of 330 seconds; the value `3900000` did not run. On Cursor, a custom tool has no key for a time limit, and 330 seconds ran. The build ticket of each adapter proves that the Harness accepts the value of its entry, and it says what the agent gets when the person answers after that limit.",
+    "reason": "`ask-person`, `request-secret` and the question about push hooks wait for a person (PO-60). MA-910 has the same check for Codex.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1759#issuecomment-7824030507",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-1031",
+    "ticket": 1759,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: how a model calls the Cogwork Tools, for a model other than `haiku` on Claude Code, `gpt-6-luna` on Codex and `default` on Cursor. A model can change how a Tool is called: Claude Code sent each number as a string with a schema of `Schema.Number` (EN-03). When a call fails on a different model, look first at the input schema of the Tool and not at the instructions.",
+    "reason": "The live runs of the test set use the Model level `light` (TS-27), so they do not show it. The last sentence is the lesson of TE-03: 'Enforce at the mechanism, not by instructing the agent.'",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1759#issuecomment-7824030507",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-decisions.md"
+    ],
+    "proof": {
+      "none": "a limit of the runs: the live runs of the journeys use other models"
+    }
+  }
+]

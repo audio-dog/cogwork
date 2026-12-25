@@ -1,0 +1,373 @@
+[
+  {
+    "id": "PS-10a.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Enter a valid value. It was not saved.\" shows below the field \"Auto-compact after\". A person types 400000 and moves the focus out of the field. The error text does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-127"]
+  },
+  {
+    "id": "PS-10a.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Auto-compact after\" of the account \"Claude\" is 300000. A person clears the field, presses Enter, and sends a message in a new Claude thread. The fake Harness gets no auto-compact window.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-126", "SP-HA-121", "MA-418"]
+  },
+  {
+    "id": "PS-10a.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is selected in the Project picker of the page \"Harnesses\". A person types 300000 into \"Auto-compact after\" of the account \"Claude\" and selects \"All projects\". The field shows 300000.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-3"]
+  },
+  {
+    "id": "PS-10a.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected \"Claude\" in the dialog \"Add account\" and opens the step \"Config\". The step shows the rows \"Binary path\", \"Auto-compact after\", \"Compact idle threads\" and \"Launch arguments\", and it has no row \"CLAUDE_CONFIG_DIR path\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-199"]
+  },
+  {
+    "id": "PS-10a.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add account\" for a Claude account shows the step \"Config\". A person types 300000 into \"Auto-compact after\" and clicks \"Add account\" with the focus still in the field. The editor of the new account shows 300000 in \"Auto-compact after\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-311"]
+  },
+  {
+    "id": "PS-10a.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add account\" for a Claude account shows the step \"Config\". A person types 300000 into \"Auto-compact after\" and presses Enter. The dialog still shows the step \"Config\", the field has no focus, and the list has no new account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-311"]
+  },
+  {
+    "id": "PS-10a.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add account\" for a Claude account shows the step \"Config\". A person types 5 into \"Auto-compact after\" and moves the focus out of the field. \"Enter a valid value. It was not saved.\" shows below the field.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-199", "SP-HA-311"]
+  },
+  {
+    "id": "PS-10a.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Enter a valid value. It was not saved.\" shows in the step \"Config\" of the dialog \"Add account\" for a Claude account. A person clicks \"Add account\". The dialog closes, and the editor of the new account shows an empty field \"Auto-compact after\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-311"]
+  },
+  {
+    "id": "PS-10a.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add account\" for a Claude account shows the step \"Config\". A person selects \"Never\" in \"Compact idle threads\" and clicks \"Add account\". The editor of the new account shows \"Never\" in \"Compact idle threads\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-199", "SP-HA-129"]
+  },
+  {
+    "id": "PS-10a.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Compact idle threads\" of the machine is \"Never\", and \"All projects\" is selected. A person moves the pointer to the button \"Reset Compact idle threads to default\" after the title of the row in \"Advanced\". A tooltip shows \"Reset to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-214"]
+  },
+  {
+    "id": "PS-10a.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Compact idle threads\" of the machine is \"Never\", and \"All projects\" is selected. A person clicks \"Reset Compact idle threads to default\". The select shows \"When you return\", the reset button does not show, and the file `settings.jsonc` has no key `harnesses.idleCompaction`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-214"]
+  },
+  {
+    "id": "PS-10a.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Compact idle threads\" of the machine is \"Never\". A person selects the Project \"docs\" in the Project picker of the page \"Harnesses\". The select in \"Advanced\" still shows \"Never\", a click does not open its menu, and the row has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-3", "SP-HA-215", "SP-HA-214"]
+  },
+  {
+    "id": "PS-10a.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is selected on the page \"Harnesses\". A person moves the keyboard focus to the select \"Compact idle threads\" in \"Advanced\". A tooltip shows \"Saved on this machine. Select All projects to change it.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-215"]
+  },
+  {
+    "id": "PS-10a.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` of the Data folder does not parse, and \"All projects\" is selected. A person moves the pointer to the select \"Compact idle threads\" in \"Advanced\", which does not react. A tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-216"]
+  },
+  {
+    "id": "PS-10a.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"cache\" in the search of Settings. The result \"Compact idle threads\" shows with the path \"Harnesses › Advanced\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-5"]
+  },
+  {
+    "id": "PS-10a.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search of Settings shows the result \"Compact idle threads\". A person clicks the result. The page \"Harnesses\" shows, and the row \"Compact idle threads\" of the section \"Advanced\" has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-5"]
+  },
+  {
+    "id": "PS-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `~/.cursor/mcp.json` of the instance has the MCP server \"docs\". The agent of a Cursor thread in Full access calls the tool \"search\" of this server. The setting sources that the fake Harness gets have `user` and `plugins`, and the timeline shows the call with the name \"docs\" and its result.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["SP-05", "SP-TO-127"]
+  },
+  {
+    "id": "PS-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `~/.cursor/mcp.json` of the instance has the MCP server \"docs\". A person sends a message in a Cursor thread in Supervised. The setting sources that the fake Harness gets have `user` and `plugins`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["SP-05", "SP-TO-127"]
+  },
+  {
+    "id": "PS-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file `.cursor/mcp.json`. A person sends a message in a Cursor thread of this Project in Full access. The setting sources that the fake Harness gets have `project`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["CD-02"]
+  },
+  {
+    "id": "PS-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file `.cursor/mcp.json`. A person sends a message in a Cursor thread of this Project in Supervised. The setting sources that the fake Harness gets do not have `project`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["CD-02"]
+  },
+  {
+    "id": "PS-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file `.cursor/mcp.json`. A person sends a message in a Cursor thread of this Project in Auto-accept edits. The setting sources that the fake Harness gets do not have `project`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["CD-02"]
+  },
+  {
+    "id": "PS-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder has the file `.cursor/mcp.json`. A person sends a message in a Cursor thread of this Project in Auto. The setting sources that the fake Harness gets do not have `project`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["CD-02"]
+  },
+  {
+    "id": "PS-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Cursor thread in Full access completed a turn. A person changes the Permission mode of the thread to Supervised and sends a second message. With the second turn, the setting sources that the fake Harness gets do not have `project`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["CD-02"]
+  },
+  {
+    "id": "PS-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run starts with a Cursor account. The setting sources that the fake Harness gets for the turn of the Run have `user` and `plugins`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["SP-05"]
+  },
+  {
+    "id": "PS-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `~/.cursor/mcp.json` of the instance has the MCP server \"docs\". A person sends a message in a Cursor thread, and the turn completes. The file `~/.cursor/mcp.json` has the same text as before the turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["AM-14"]
+  },
+  {
+    "id": "PS-13.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the accounts \"Claude\", \"Claude · Work\", \"Codex\" and \"Cursor\", and the home screen is open. A person opens the model picker of the composer. The button \"Add account\" with a plus icon shows at the end of the rail, below the button \"Cursor\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerSidebar.tsx#L250-L281"
+    ],
+    "proof": "scenario",
+    "feature": "PS-13",
+    "cites": ["HA-01", "LP-284", "AS-3901"]
+  },
+  {
+    "id": "PS-13.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the composer is open. A person moves the pointer to the plus button at the end of the rail. A tooltip shows \"Add account\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerSidebar.tsx#L250-L281"
+    ],
+    "proof": "scenario",
+    "feature": "PS-13",
+    "cites": ["HA-01", "SP-HA-12"]
+  },
+  {
+    "id": "PS-13.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the composer on the home screen is open. A person clicks \"Add account\" at the end of the rail. The model picker closes, and the dialog \"Add account\" opens over the home screen.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ProviderModelPicker.tsx#L328-L334"
+    ],
+    "proof": "scenario",
+    "feature": "PS-13",
+    "cites": ["HA-01", "SP-HA-12"]
+  },
+  {
+    "id": "PS-13.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread is open, and the model picker of its composer is open. A person clicks \"Add account\" at the end of the rail. The model picker closes, and the dialog \"Add account\" opens over the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ProviderModelPicker.tsx#L328-L334"
+    ],
+    "proof": "scenario",
+    "feature": "PS-13",
+    "cites": ["HA-01", "SP-HA-12"]
+  },
+  {
+    "id": "PS-13.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Fix the layout\", and a person opened the dialog \"Add account\" from the model picker. The person presses Escape. The dialog closes, the same screen shows, and the composer still has \"Fix the layout\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatComposer.tsx#L4910-L4919"
+    ],
+    "proof": "scenario",
+    "feature": "PS-13",
+    "cites": []
+  },
+  {
+    "id": "PS-13.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the dialog \"Add account\" from the model picker, selected \"Claude\", and typed \"Work\" into \"Label\". The person clicks \"Add account\" in the step \"Config\". The dialog closes, the chat shows, and the page \"Harnesses\" of Settings has the account \"Claude · Work\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-13",
+    "cites": ["HA-01"]
+  },
+  {
+    "id": "PS-14.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex has the version 0.178.0. A person opens the page \"Harnesses\". The row \"Codex\" of the list shows \"v0.178.0\" after the name.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-14",
+    "cites": ["SP-HA-23"]
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "AS-6201",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-42 says that the Harness is the authority for \"Always allow this session\", and that Cogwork keeps no second list. When an MCP server sends a request of its own (an MCP elicitation) through Claude Code, the CLI keeps no such answer: it drops it. The spec assumes that the Claude Code adapter keeps this answer in the memory of the Harness process, for the same server and the same question. It then answers the same request with no person, and the answer ends with the process. The other choice: the approval of such a request has no \"Always allow this session\".",
+    "reason": "HI-41 gives the four answers to each approval request. The reason of HI-42 is that one authority exists, and for this request there is none. t3code keeps the answer in the adapter (`mcpElicitationSessionGrants` in `ClaudeAdapterV2.ts`). The end with the process follows PO-01.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6202",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TO-128 says that the sign-in notice in the chat has \"Don't ask again\" and a setting for it. LP-264 gives the parts of the card, and that button is not one of them. The spec assumes that the card of LP-264 has the button \"Don't ask again\" beside \"Sign in\", with the accessible name \"Don't ask to sign in to {server} again\". A click puts the server into a setting of the machine with the mark \"file only\" (SET-01). A new thread then shows no card for that server, until the person signs in to it. The other choice: the card has only \"Sign in\".",
+    "reason": "SP-TO-128 says that the build of the chat makes the setting, and Settings has no control for it. t3code has the button on its notice row, and Cogwork has one card in place of the row. t3code has a card with no such button only for its gateway (MS-09, Later).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6203",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SL-21 has \"A sign-in for an MCP server\" in its title and \"The Run waits\" in its AFK part, and its list of the things that a Run waits for does not have the sign-in. HI-40 says that the sign-in notice is no request. The spec assumes that a Run does not wait for a sign-in: the thread of the Run shows the card, and the agent continues without the server. The other choice: the Run waits until a person signs in.",
+    "reason": "AM-09: a required server that is not ready stops the start of the Run, and a server that is not required does not stop it. AM-11: the agent sees the failure of a server during a Run and reports it. AM-10 has the same list as SL-21, and it has no sign-in.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6205",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-45 says that a message declines the approval requests that show. The card of LP-260 shows the approval request of a Subagent above the composer. The prototype does not decline that request when the person sends a message, and the placeholder of the composer does not change for it. The spec assumes the behaviour of the prototype: a message goes to the agent of the thread, and the card of the Subagent stays with its buttons. The other choice: the message also declines the request of the Subagent.",
+    "reason": "LP-259 changes the placeholder before a send declines a request, and with a card of a Subagent alone the placeholder of the prototype stays \"Ask anything. @ files, $ skills, / commands\". A person who reads that text does not expect a decline.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6206",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-256 gives \"Why am I being asked this?\" and no rule for when it shows and no text. The mock data of the prototype has it on a request in Supervised. MA-1007 names it only for Full access on Claude Code. The spec assumes that it shows only on an approval request of a Claude Code thread in Full access, and that the popover has one of the two texts of t3code: one for an ask rule, and one for a safety check. The other choice: it shows on each approval request, with a text for each Permission mode.",
+    "reason": "In the other modes the Permission mode is the cause, and the person selected it. The feature inventory says \"In Full access\" for AQ-11. MA-1007 has the same two causes. The text of the prototype is mock data.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6207",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PO-41 says that each open request ends when the Harness process ends, and LP-255 shows a request that ended as one quiet line. LP-258 shows an approval request whose process is gone as a row with a text and no buttons. The spec assumes that the row keeps the form of LP-258 for good, also after a restart of the app and after the next message. The request does not wait for the person: the row of the thread in the sidebar does not show \"Approval\", and a message declines nothing. An agent question of that process stays in the drawer and takes its answer as a message (HI-47), and it also does not count as a wait: the row of the thread does not show \"Input\". The other choice: the row of the approval request becomes the quiet line at the next turn, and the row of the thread shows \"Input\" until the person answers the question.",
+    "reason": "PO-40 derives this state from the event \"the Harness process ended\", and PO-42 writes the same event after a restart, so there is one form for the two. The person sees that nobody answered the request. MA-1004 counts only an open request that blocks the agent as a wait, and PO-41 ends each open request with the process. AS-6104 gives the same rule for a question that does not block.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6208",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-answer`. The input has `thread` (the ID of the second thread), `request` (the ID of the agent question), and `answers` (for each question of the request: its ID, and the labels of the selected options or a text). With no `answers`, the Tool changes nothing and gives each open agent question of the thread, with its ID, its text and its options. With no `request`, it takes the open question when there is only one. A request that has its answer or that a person dismissed gives a Tool failure. An approval request and a secret request (AS-6701) also give a Tool failure. The other choice: one more Tool that lists and reads the questions.",
+    "reason": "`t3_pending_request` of t3code lists, reads and answers in one Tool, and it does not list approval requests. TO-11 has one Tool for the feature. AM-05 refuses an approval request. TO-40 gives the form of a failure.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6209",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-45 says that a message that a person sends while an approval request waits goes to the agent as a steer. LP-282 says that ⌘ and Enter does the opposite of Enter for one message. The two disagree for ⌘ and Enter while an approval request waits. The spec assumes that ⌘ and Enter declines the approval requests that show and puts the message into the queue. Enter and a click on the primary button steer, also when \"Follow-up behavior\" is \"Queue\". On Claude Code each key gives the text as the reason of the decline (AS-6101), and nothing goes into the queue. The other choice: ⌘ and Enter also steers.",
+    "reason": "The person pressed the key that means \"queue\" on purpose. The prototype does this (`layout-prototype-composer-parts-submit.ts`), and t3code also does it: with an approval request that shows, its default is a steer, and the other key queues (`ChatComposer.tsx`, `composer-dispatch.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

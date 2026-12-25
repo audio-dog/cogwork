@@ -1,0 +1,213 @@
+[
+  {
+    "id": "AU-14.51",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00, and no Run works. The agent of a chat thread calls the Tool `runs` to start \"Check the links\" now. The result that the agent gets has the id of the new Run and the id of its thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7301"]
+  },
+  {
+    "id": "AU-14.52",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\". The agent of a different thread calls the Tool `runs` to start \"Morning summary\" now. The result that the agent gets has the id of the thread \"Fix the layout\", and it has no id of a Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7301"]
+  },
+  {
+    "id": "AU-14.53",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "One Run of \"Implement\" and one Run of \"Check the links\" ended. The agent of a chat thread calls the Tool `runs` with `action: \"list\"` and `workflow: \"Implement\"`. The agent gets the Run of \"Implement\", and not the Run of \"Check the links\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7301"]
+  },
+  {
+    "id": "AU-14.54",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "One Run of \"Implement\" for the issue 12 and one for the issue 13 ended. The agent of a chat thread calls the Tool `runs` with `action: \"list\"` and the issue 12 as `item`. The agent gets the Run for the issue 12, and not the Run for the issue 13.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7301"]
+  },
+  {
+    "id": "AU-14.55",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a chat thread in Full access is in plan mode, and one Run ended as done with a value. The agent calls the Tool `runs` to list the Runs and then to read that Run. The agent gets the list, and then the Run with its value.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7302"]
+  },
+  {
+    "id": "AU-14.56",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a chat thread is in plan mode, and a Run works. The agent calls the Tool `runs` to stop the Run. The row of the thread of the Run shows \"Stopped\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7302", "WM-47"]
+  },
+  {
+    "id": "AU-14.57",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" is in plan mode, and its Permission mode is Supervised. The agent of a chat thread that is in Full access and in plan mode calls the Tool `runs` to start it now. The thread list shows a new thread of a Run of \"Check the links\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7302"]
+  },
+  {
+    "id": "AU-14.58",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00. The agent of a chat thread calls the Tool `runs` to start it now, and a person opens the thread of the new Run. The folded first message shows a calendar icon, \"Check the links\" and the first line of the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-2920", "CM-11"]
+  },
+  {
+    "id": "AU-14.59",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a chat thread calls the Tool `runs` to start \"Implement\" now for the issue 12. A person opens the thread of the new Run. The Run banner shows \"Implement · #12\", and it shows no sentence of a Trigger.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-2920"]
+  },
+  {
+    "id": "AU-14.60",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" has a Trigger for an issue and a Trigger for each day at 09:00. The agent of a chat thread calls the Tool `runs` to start \"Implement\" now, with no Work item. The thread list shows a new thread of a Run of \"Implement\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7009"]
+  },
+  {
+    "id": "AU-14.61",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app has the Projects \"cogwork\" and \"docs-site\". The agent of a thread on Claude Code in Supervised calls the Tool `projects` with `action: \"read\"` and `project: \"docs-site\"`. The agent gets the name, the folder and the External folders of \"docs-site\", and nothing of \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35", "AS-7304"]
+  },
+  {
+    "id": "AU-14.62",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"docs-site\" has the Linear teams \"Design\" and \"Engineering\", in this order. The agent of a thread calls the Tool `projects` to read \"docs-site\". The agent gets the Issue tracker Linear, the two teams in this order, and \"Design\" as the team for new issues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-5105", "AS-7304"]
+  },
+  {
+    "id": "AU-14.63",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"docs-site\" has one thread. The agent of a thread in Full access calls the Tool `projects` to change `archived` of \"docs-site\" to `true`. The Projects menu of the sidebar has no row \"docs-site\", and the thread list still has the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7304", "PM-35"]
+  },
+  {
+    "id": "AU-14.64",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the thread \"Fix the layout\" waits for an answer to an approval request. The agent of a different thread calls the Tool `thread-stop` for \"Fix the layout\". The approval request of \"Fix the layout\" does not wait, and the fake Harness does not run its command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["HI-02", "AS-5304"]
+  },
+  {
+    "id": "AU-14.65",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The turn of the thread \"Fix the layout\" ended, and a Subagent works in its background. The agent of a different thread calls the Tool `thread-stop` for \"Fix the layout\". The tab \"Subagents\" of \"Fix the layout\" shows \"Stopped\" for the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["HI-02", "AS-5304"]
+  },
+  {
+    "id": "AU-15.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "On the page Threads of Settings, the row \"Model\" has a model of Codex, and the row \"Permissions\" has \"Supervised\". A person runs `cogwork triage` in a terminal and opens the new thread. The composer shows the model of Codex and \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["AS-7306", "MA-1307"]
+  },
+  {
+    "id": "AU-15.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicked \"Triage an issue\" in the command palette, and the heading is \"What went wrong?\". The person removes the link to the playbook file from the composer. The heading is \"What should we work on?\", and the Project picker below it shows \"No project\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/DraftHeroHeadline.tsx#L238"
+    ],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["LP-119"]
+  },
+  {
+    "id": "AU-15.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicked \"Triage an issue\" and sent the message. The playbook file has the sentence \"Give the person the full text of the report.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["AS-7307"]
+  },
+  {
+    "id": "AU-15.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicked \"Triage an issue\" and sent the message. The playbook file has the sentence \"Give the person a link to the form of a new issue, with the text of the report in its fields.\" and the address `https://github.com/audio-dog/cogwork/issues/new`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["AS-7307"]
+  }
+]

@@ -1,0 +1,382 @@
+[
+  {
+    "id": "TH-34a.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread waits for an approval. The agent calls the Tool `thread-update` with that thread and `settled: true`. The Tool call gives a failure, and the row of the second thread stays in the open list with \"Approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["WR-47", "WR-Q6", "TO-40", "LP-61"]
+  },
+  {
+    "id": "TH-34a.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread waits for the answer to a question that blocks the turn. The agent calls the Tool `thread-update` with that thread and `settled: true`. The Tool call gives a failure, and the row of the second thread stays in the open list with \"Input\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["WR-47", "WR-Q6", "TO-40", "LP-62", "AS-6104"]
+  },
+  {
+    "id": "TH-34a.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread has a plan that waits for the person. The agent calls the Tool `thread-update` with that thread and `settled: true`. The Tool call gives a failure, and the row of the second thread stays in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["WR-47", "WR-Q6", "TO-40"]
+  },
+  {
+    "id": "TH-34a.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar has a second thread that the person started. The agent calls the Tool `thread-update` with that thread and `regenerateTitle: true`. The row of that thread in the sidebar shows the title that the text generation model wrote.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L91"
+    ],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["FS-R2", "LP-80", "AS-401"]
+  },
+  {
+    "id": "TH-34a.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-update` for its own thread with `settled: true`, and its turn is still open. The shelf \"Working\" has the count 1, and the sidebar has no shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-402"]
+  },
+  {
+    "id": "TH-39.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Project order\" of the General page is \"Manual\", and the Projects menu of the sidebar shows \"cogwork\" before \"docs\". The person drags the row \"docs\" above the row \"cogwork\". The menu shows \"docs\" before \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["SP-GE-38", "SP-GE-18", "AS-416"]
+  },
+  {
+    "id": "TH-39.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved the row \"docs\" above the row \"cogwork\" in the Projects menu of the sidebar, and \"Project order\" is \"Manual\". The person starts the app again on the same Data folder, and opens the Projects menu. The menu shows \"docs\" before \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["SP-GE-38", "AS-416"]
+  },
+  {
+    "id": "TH-39.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Project order\" is \"Last user message\", and the Projects menu of the sidebar shows \"cogwork\" before \"docs\". The person drags the row \"docs\" above the row \"cogwork\". The menu shows \"cogwork\" before \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["AS-416"]
+  },
+  {
+    "id": "TH-40.97",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved the chip \"Harness\" to the lane \"Hidden\" and closed the dialog. The person clicks the reset button of the row \"Sidebar thread rows\", and then \"Customize\". The lanes of the dialog have the chips of the default layout.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-55"]
+  },
+  {
+    "id": "TH-40.98",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of the Project \"docs\" has a layout of the thread rows with \"Harness\" in the lane \"Hidden\", and the layout of the machine is the default layout. The person looks at the card of a thread of \"docs\" in the sidebar. The card shows the Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-Q106", "SET-02"]
+  },
+  {
+    "id": "TH-40.99",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" has a layout of the thread rows with \"Harness\" in the lane \"Hidden\", and the layout of the machine is the default layout. The person looks at the card of a thread of \"docs\" in the sidebar. The card shows the Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-Q106", "SET-02"]
+  },
+  {
+    "id": "TH-40.100",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved the chip \"Pull request\" to the lane \"Middle\", and a settled thread has a pull request. In the open shelf \"Settled\", the row of the thread shows only its title and its time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["AS-404", "LP-52"]
+  },
+  {
+    "id": "TH-40.101",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved the chip \"Pull request\" to the lane \"Middle\", and a snoozed thread has a pull request. In the open shelf \"Snoozed\", the row of the thread shows only its title, an alarm icon and the time to its wake.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["AS-404", "LP-52"]
+  },
+  {
+    "id": "TH-40.102",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The chip \"Pull request\" of the dialog \"Sidebar thread rows\" gets the keyboard focus. A tooltip above the chip shows \"Pull request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-102"]
+  },
+  {
+    "id": "TH-40.103",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opens the dialog \"Sidebar thread rows\". The dialog has no button \"Cancel\" and no button \"Save\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-70"]
+  },
+  {
+    "id": "TH-42.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Subagents \"Read the logs\" and \"Run the tests\" of the open thread ended. The person opens the thread details card. The section \"Lineage\" shows the closed line \"Previous agents\" with the count 2, and no row \"Read the logs\" and no row \"Run the tests\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-lineage.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Open subagents and side chats in\" is \"Side panel\", and \"Previous agents\" of the section \"Lineage\" is open with the row \"Read the logs\". The person clicks the row. The Subagent \"Read the logs\" opens in the right panel.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294", "SP-CH-10", "SP-CH-14"]
+  },
+  {
+    "id": "TH-42.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Open subagents and side chats in\" is \"Main view\", and the thread details card shows a side chat. The person clicks its row with the middle button of the mouse. The side chat opens in the right panel.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-46.94",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the options \"In\" 30 minutes and \"Tomorrow\" at 09:00, and the idle thread \"Old plan\" is open. The person clicks \"Thread actions for Old plan\" in the breadcrumb, and then \"Snooze\". The submenu shows \"In 30 minutes\" and \"Tomorrow\", and not \"In 1 hour\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-99", "LP-78", "LP-292"]
+  },
+  {
+    "id": "TH-46.95",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "It is Wednesday, 10:00, and the list \"Snooze options\" has the default options. The person changes the first line to \"In\" 20 days, and moves the focus out of the list. The live text of the page for a screen reader is \"Sorted soonest first: In 3 hours, This evening, Tomorrow, Next week, In 20 days\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-134", "AS-411"]
+  },
+  {
+    "id": "TH-46.96",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has two lines, and the keyboard focus is on \"Remove snooze option 2\". The person presses Enter. The keyboard focus is on \"Remove snooze option 1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-134", "AS-411"]
+  },
+  {
+    "id": "TH-46.97",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the line \"In\" 3 hours. The person types 0 in the field \"Amount\" and presses Enter. The field shows 1.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-42"]
+  },
+  {
+    "id": "TH-46.98",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The settings file of the machine has no snooze options. The person puts the focus in the field \"Amount\" of the line \"In\" 3 hours, and presses Enter with no change. The row \"Snooze options\" shows no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-42", "AS-406"]
+  },
+  {
+    "id": "TH-46.99",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The settings file of the machine has no thread title instructions. The person puts the focus in the text area \"Thread title instructions\", and moves the focus out with no change. The row shows no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-74", "SP-FR-110"]
+  },
+  {
+    "id": "TH-34a.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread has a Subagent that runs in the background, and no turn of the thread runs. The shelf \"Working\" is open. The agent calls the Tool `thread-update` with that thread and `settled: true`. The Tool call gives a failure, and the row of the second thread stays in the shelf \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["MA-1004", "WR-47"]
+  },
+  {
+    "id": "TH-34a.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread has a Subagent that runs in the background, and no turn of the thread runs. The shelf \"Working\" is open. The agent calls the Tool `thread-update` with that thread and `archived: true`. The Tool call gives a failure, and the row of the second thread stays in the shelf \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["MA-1004", "WR-47"]
+  },
+  {
+    "id": "TH-36.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opens the Keybindings page. The group \"Composer\" has the row \"Composer: Send and Go to Next Thread\" with the key caps of Mod+Enter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["KB-45"]
+  },
+  {
+    "id": "TH-36.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has the threads A and B, in this order, A is open and idle, and its composer has a text. The keyboard focus is in the search field of the sidebar, and the person presses Mod+Enter. The chat column shows A, and the composer has the same text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["KB-45"]
+  },
+  {
+    "id": "TH-40.106",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open. The person moves the keyboard focus to the handle \"Preview width\". The control with the focus is a button with the accessible name \"Preview width\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-81"]
+  },
+  {
+    "id": "TH-42.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread \"Try a second parser\" is a fork of the thread \"Plan the parser\" in the Project \"cogwork\". The breadcrumb shows \"cogwork\", \"Plan the parser\" as a link, and \"Try a second parser\", in this order, with \"/\" between them.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-128"]
+  },
+  {
+    "id": "TH-42.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread is a fork of the thread \"Plan the parser\". The person clicks the link \"Plan the parser\" in the breadcrumb. The chat column shows the thread \"Plan the parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-128"]
+  },
+  {
+    "id": "TH-47.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the only thread on the branch \"fix/reconnect\" is in the open shelf \"Settled\". The person clicks \"Un-settle\" of its row. The list shows the folder \"fix/reconnect\" with the row of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-107", "LP-D5"]
+  },
+  {
+    "id": "TH-47.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the only thread of the Project \"docs\" is in the open shelf \"Settled\". The person clicks \"Un-settle\" of its row. The list shows the heading \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-107", "LP-D5"]
+  },
+  {
+    "id": "TH-36.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Send shortcut\" is \"{mod} + Enter for multiline prompts\", and the open thread is idle and has a next thread. The person types a message of one line and presses Mod+Enter. The chat column shows the next thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["SP-KB-217", "SP-CH-3", "KB-45"]
+  }
+]

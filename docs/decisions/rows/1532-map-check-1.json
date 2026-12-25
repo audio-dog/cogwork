@@ -1,0 +1,246 @@
+[
+  {
+    "id": "MA-301",
+    "ticket": 1532,
+    "kind": "rule",
+    "system": "shared",
+    "words": "New code goes into the target structure from its first commit: a module folder of the engine (`packages/engine/src/<module>/`), a feature folder of the renderer (`renderer/src/features/<feature>/`), or one of the new packages. No new file goes into the flat root of `packages/engine/src`. A build ticket does not move code that the deletion list removes: that code stays where it is until the build ticket that replaces it deletes it.",
+    "reason": "The order in the ticket body. ADR 0070: the code that stays must not move two times. CS-31 gives the third part, for code that stays.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md"
+    ],
+    "proof": {
+      "none": "a rule for the order of build pull requests"
+    }
+  },
+  {
+    "id": "MA-302",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Accepted cost: a Harness process holds the token of the person for an MCP server, and Cogwork does not renew that token in a process that lives. A token that expires while the process lives fails until the next process, which gets a current token at its start. The build adds no gateway and no refresh for this case.",
+    "reason": "The maintainer accepted it (2026-12-16). ADR 0071: a process stops 2 minutes after its last work, so this needs one long turn or long background work. The MCP gateway (MS-09, Later) is the repair, when a recorded failure shows the need.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md"
+    ],
+    "proof": {
+      "none": "an accepted cost of DL-04"
+    }
+  },
+  {
+    "id": "MA-303",
+    "ticket": 1532,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: no adapter ran with an MCP server of a vendor (for example Linear or GitHub) and no Tool gate. The build ticket proves it on each Harness: Claude Code, Codex and Cursor get the address and a current token of the server at the process start, the agent calls one tool that only reads, and the call reaches the server with the token. The adapter of Cursor can give a token only as a header (read in source of t3code).",
+    "reason": "DL-04 removes the Tool gate and depends on this. **Declared is not reachable.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-304",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The patches of `@tanstack/ai` and `@tanstack/ai-harness` stay, and they need a new proof in `packages/harness-claude`. The build ticket of the Claude adapter writes it. The one proof of today is `packages/claude-code/src/live-turn-patch.test.ts`. It runs through the patched `@tanstack/ai-claude-code`, which goes in the same ticket. The new proof is a test that opens a `@tanstack/ai-harness` session with the new adapter and fails when one of the two patches loses a part of the live turn that Cogwork uses: a steer reaches the process during a tool call and after the reply, and the receipt of the steer is `accepted` with the id of that turn. The same ticket changes the proof command in step 4 of `docs/agents/dependency-updates.md` to the new test.",
+    "reason": "No other test guards the patches (read in source). A patch that applies and does nothing is then found only in the app. The two cases are those of the old test for a steer. The request part of the patch has its own decision (PO-62).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/agents/dependency-updates.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-305",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The build writes the Board atom in the folder `daemon/` of the renderer (`apps/desktop/src/renderer/src/daemon/`) before it deletes `features/activity-session.tsx`. 12 files that stay import the Activity session and must read the Board atom first: `components/configuration-provider.tsx`, `components/connections-provider.tsx`, `components/engine-gate.tsx`, `components/providers-settings-provider.tsx`, `components/register-workspace-dialog.tsx`, `components/scheduler-gauges.tsx`, `components/workspace-settings.tsx`, `components/workspaces-provider.tsx`, `features/engine-gate.ts`, `features/workflow-session.tsx`, `routes/__root.tsx` and `routes/settings/scheduling.tsx`.",
+    "reason": "SS-59 removes the Activity session. Read in source on `main` (2026-12-22): these 12 files have the verdict Reworked in the deletion list and import it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-2.md"
+    ],
+    "proof": {
+      "none": "an order of steps in one build ticket"
+    }
+  },
+  {
+    "id": "MA-308",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Seven more glossary entries go with the mechanism that they name: **Tool gate** (`packages/contracts/GLOSSARY-contributions.md`), **Authoring tree** (`packages/contracts/GLOSSARY-configuration.md`), **Context assembler** (`packages/engine/GLOSSARY-harness.md`), **Customize** (`apps/desktop/GLOSSARY-settings.md`), and **Owned tool set**, **Worktree sandbox** and **Path confinement** (`packages/engine/GLOSSARY-sandbox.md`). Each one has a dated note that names ADR 0071. The build ticket that deletes the mechanism removes the entry and the note in the same change.",
+    "reason": "ADR 0071, 'Changes': the mechanism stays on `main` until the build ticket that deletes it closes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "MA-311",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Read the limits of an account\" is one call of the adapter contract in `harness`. Each adapter (`harness-claude`, `harness-codex`, `harness-cursor`) does the read and the translation of its windows, because only the adapter knows the names of its windows and how its process starts. The call always gives an answer: the limits with their windows and the time of the read, or \"not known\". A read that fails or that reaches its deadline is \"not known\", and it is not an error of the caller.",
+    "reason": "HA-16: when a read fails, nothing else stops.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7817513127",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-decisions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-312",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A limit stop is one event of a turn: a turn that stopped with the limit signal of its Harness (HA-19). The type of the event is in `harness`. Each adapter reads the native signal of its Harness and sends the event. The event has the time of the stop, the reset time or null, and the model family or null. `harness` then gives the turn its cause, \"usage limit\". No code outside an adapter reads the native signal.",
+    "reason": "Only the adapter knows the native signal. One event keeps the difference between the Harnesses out of the callers.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7817513127",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-decisions.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-313",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Harness catalog has one more field for each model, next to its context window (PH-34): the model family, which can be absent. The adapter package of the Harness gives it. The usage state function gets the family of the model from it, because a window can apply to one model family only. The prototype used these families. Claude Code: `opus`, `sonnet`, or the name of a `model_scoped` window, when the model id holds it. Codex: the limit id whose `normalModelSlug` is the model; the limit `codex` has no `normalModelSlug`, and it is for each model. Cursor: `cursor` for a model id that starts with `auto`, `default`, `grok` or `composer`, and `other` for each other model.",
+    "reason": "HA-18: only the windows that apply to the model count. The three rules are from the usage state function of the prototype; the rule of Cursor is that of t3code (read in source).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7817513127",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-usage-state.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-cursor.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-314",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The limit read of Cursor is in `harness-cursor`, as two HTTP calls with no process. The engine gives the adapter the key of the account explicitly (HA-09). First `POST https://api2.cursor.sh/auth/exchange_user_api_key`, with the key as the bearer value and the body `{}`: it gives an `accessToken`. Then `POST https://api2.cursor.sh/aiserver.v1.DashboardService/GetCurrentPeriodUsage`, with the access token as the bearer value, the headers `connect-protocol-version: 1` and `x-cursor-client-type: cli`, and the body `{}`. The adapter makes the exchange for each read. It stores no access token and no refresh token.",
+    "reason": "The access token has a short life (read in source). Ran on 2026-12-17 with the key of a browser sign-in: 200 for each call.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7817513127",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-cursor.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-315",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "For the selection of a portable handoff, an adapter gives the path of a changed file relative to the working folder. The Cursor SDK gives an absolute path (ran), so `harness-cursor` changes it. An adapter also gives the output of a command together with its exit code.",
+    "reason": "The selection is one pure function for the three Harnesses (CS-08), so its input has one form.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7820973252",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-for-other-tickets.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-316",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The map from an error of the Harness to \"the native conversation is lost\" is one function in each adapter package, in the same file as its resume call or next to it. The callers in `harness` get only the answer: lost, or the result is unknown. No code outside the adapter reads the error text of a Harness.",
+    "reason": "PH-03 gives a new Session only for a lost native conversation. The error differs for each Harness, and Claude Code and Codex give only a text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7820973252",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-for-other-tickets.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-317",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The engine module `git` does not know a thread. The caller, the module `threads`, gives the ref name and the Repositories of the working folder to each checkpoint call (`captureFolder`, `restoreFolder`). `threads` calls the capture before the first turn and at the end of each turn (GC-41), and it stores the list of the files with the turn (GC-43).",
+    "reason": "`git` and `threads` are two modules of the base layer. The prototype has this form (ran).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7821314710",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/git/checkpoint-folder.ts"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MA-318",
+    "ticket": 1532,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Not verified: a checkpoint in a sparse checkout and in a Repository with Git LFS. Cogwork makes sparse worktree folders (PF-05, the sparse pattern file), so the capture and the restore must handle them. A file that the sparse patterns leave out is not a deleted file: the capture must not record it as deleted, and the restore must not write it. For Git LFS, t3code gives the clean filter a private storage folder and publishes its objects after the capture. The build copies both from t3code (read in source at `61ee644f`, `apps/server/src/vcs/GitVcsDriver.ts`, lines 1420 to 1475, 1518 to 1536, 1680 to 1712 and 2500 to 2566), with a test for each. The Windows code of t3code (`core.longpaths`) is not a part of this proof.",
+    "reason": "The comment says: t3code also handles a sparse checkout, Git LFS, a submodule and Windows, and 'the build adds what Cogwork supports'. The list of the prototype 'what is not verified' names a sparse checkout and Git LFS.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7821314710",
+      "https://github.com/audio-dog/cogwork/issues/1741#issuecomment-7821316224",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-and-rewind-not-verified.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-319",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The function that makes the folder of a second Harness account (HA-07, HA-07b) is one generic function in the engine module `harness-accounts`. It gets the layout of the Harness as data: the entries of the sign-in, the entries that each folder keeps for itself, and the directories that the two accounts share. It has no code for one Harness. It needs only the Effect services `FileSystem` and `Path`.",
+    "reason": "Ran for Claude Code and Codex in the prototype of #1747.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7846274062",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/packages/harness-account-prototype/src/account-folder.ts"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-320",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The layout of an account folder is data of the adapter package. The adapter contract in `harness` has one optional member for it. `harness-claude` and `harness-codex` each export one layout. `harness-cursor` gives none, because a Cursor account is one key. With no layout, Cogwork makes no account folder for that Harness.",
+    "reason": "A layout changes with the version of the CLI, so it is in the package that follows that version.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7846274062"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MA-321",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The sign-in of a Harness account is one call of the adapter contract. It takes the folder of the account. It gives a link, and also a code for a device code. It ends as signed in, cancelled, or timed out. The engine module `harness-accounts` calls it and owns the time limit: when the time ends, the sign-in ends as timed out.",
+    "reason": "HA-08, HA-08a. Codex ends a sign-in itself after 10 minutes, or after 15 minutes for a device code (ran). `claude auth login` and `Cursor.auth.login` had no limit of their own in 20 minutes (ran). So the limit cannot come from the Harness.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7846274062",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7846264710"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "MA-326",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "afk",
+    "words": "When the Operating Instructions of a folder in `packages/engine/operating-instructions/` become the body of a template, some text goes. This is the meaning of the letters A to D in RD-1823 to RD-1826. A: the rule \"Install with the `worktree-setup` tool, never by hand\", and each other sentence that tells the agent to call the `worktree-setup` tool (SP-07). B: the `GH_TOKEN` sentence (SP-17), and each sentence that names a deny rule or a blocked push (SP-06). C: the `remaining-work` question and its `create-issue` action (TO-02); the agent files the Remaining-work ticket itself (WI-04). D: the sentence that names \"a sandbox limit, not a pass and not a fail\" (SP-06). `implement-agent/` and `stacked-implement-agent/` lose A, B and C. `follow-up-agent/` and `stacked-follow-up-agent/` lose A, B and D. `triage-agent/` and `shared/test-value` lose nothing.",
+    "reason": "The things that the sentences name go with the rework. An agent that reads them looks for a tool and a sandbox that do not exist.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md",
+      "https://github.com/audio-dog/cogwork/issues/1769#issuecomment-7926943080"
+    ],
+    "proof": "structure-check"
+  }
+]

@@ -1,0 +1,384 @@
+[
+  {
+    "id": "US-01.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads on Claude Code each have one turn. The text below the large number in the view \"Cost\" shows \"2 sessions · API estimate\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L726"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": ["AS-6802"]
+  },
+  {
+    "id": "US-01.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code cost $2.00 and used 1,000,000 tokens, and a turn on Codex cost $6.00. The view \"Cost\" shows the row \"Claude Code\" with \"1 session\", \"$2.00\" and \"25.0% of cost · 1M tokens\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L813"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code used 1,000,000 tokens and cost $2.00, and a turn on Codex used 3,000,000 tokens. The view \"Tokens\" shows the row \"Claude Code\" with \"1 session\", \"1M\" and \"25.0% of tokens · $2.00\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L820"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code cost $2.00, and a turn on Codex cost $6.00. At the left of the chart in the view \"Cost\", the row \"Codex\" is above the row \"Claude Code\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usageProviders.ts#L73"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Cost\" with the period \"30 days\". The heading of the chart is \"Daily cost\". A person clicks \"Tokens\", and the heading is \"Daily processed tokens\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L834"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage shows the view \"Cost\" with the period \"30 days\". A person clicks \"Past 24h\". The heading of the chart is \"Hourly cost\". The person clicks \"Tokens\", and the heading is \"Hourly processed tokens\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L831"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code cost $2.00 on 16 December, and a turn on Codex cost $6.00 on the same day. A person moves the pointer to the last day of the chart in the view \"Cost\". A tooltip shows \"Codex\" with \"$6.00\", \"Claude Code\" with \"$2.00\" and \"Total\" with \"$8.00\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageProviderChart.tsx#L234"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One turn used 600,000 input tokens, 200,000 cached input tokens and 200,000 output tokens. The section \"Totals\" shows \"Processed tokens\" with \"1M\", \"Cached input\" with \"200K\", \"Uncached input\" with \"600K\" and \"Output\" with \"200K\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L860"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom price of a model is $1 for input, $5 for output and $0.10 for cache read. One turn with the model used 200,000 cached input tokens. The section \"Totals\" shows \"Cache savings\" with \"$0.18\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L880",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/usage/usagePricing.ts#L407"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One turn used 600,000 input tokens, 200,000 cached input tokens, 200,000 output tokens and no token for a cache write. The view \"Tokens\" has the section \"Tokens by type\" with \"Input\" and \"600K\", \"Cache read\" and \"200K\", and \"Output\" and \"200K\". It has no \"Cache write\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L892",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageShareBar.tsx#L25"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom price of a model is $1 for input and $5 for output. One turn used 600,000 input tokens and 200,000 output tokens. The view \"Cost\" has the section \"Cost by type\" with \"Input\" and \"$0.60\", and \"Output\" and \"$1.00\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L899"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the part \"Output\" of the bar \"Tokens by type\", which is 200,000 of 1,000,000 tokens. The tooltip shows \"Output · 200K · 20.0%\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageShareBar.tsx#L52"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Codex ran at the speed \"Fast\", and the price list has a higher price of the model for this speed. The view \"Cost\" has the section \"Cost by speed\" with \"Fast\", and with \"Premium\" and the amount that the speed added.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L905",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L166"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No turn ran at the speed \"Fast\". The view \"Cost\" has no section \"Cost by speed\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L903"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One turn ran, with the model `claude-haiku-5-5`, 1,000,000 tokens and a cost of $2.00. The section \"Breakdown\" has a table with the columns \"#\", \"Model\", \"Cost\", \"Share\" and \"Tokens\". Its row shows \"1\", \"claude-haiku-5-5\", \"$2.00\", \"100.0%\" and \"1M\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L943",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Turns on Claude Code ran on two days, and no turn ran on Codex or Cursor. The section \"Breakdown\" shows the choice \"Model\". A person clicks \"Day\". The table has one row for each of the two days, the newest first, with the columns \"Day\", \"Claude Code\", \"Total\" and \"Tokens\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1031"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Usage has the period \"Past 24h\". The group \"Usage breakdown\" has the choices \"Model\" and \"Hour\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L922"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Codex ran with the model `test-model`, which has no price in the price list and no custom price, and the Harness gave no cost. The page Usage shows the view \"Cost\". The row \"test-model\" in the section \"Breakdown\" shows \"Unpriced\" in the column \"Cost\" and nothing in the column \"Share\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1009"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two turns ran on Codex. The model of one turn has a custom price, and the model of the other turn has no price in the price list and no custom price, and the Harness gave no cost. A person moves the pointer to the button \"Unpriced usage details\" in the view \"Cost\". The text \"API estimate excludes 50.0% unpriced records.\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L733"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two turns ran, each with a different model, and the model `claude-haiku-5-5` has 100.0% of the cost. A person clicks its row in the section \"Breakdown\". A dialog opens with the title \"claude-haiku-5-5\" and the description \"Claude Code · 100.0% of cost\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L87"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A model has a cost of $2.00 for 1,000,000 tokens, with 600,000 input tokens and 200,000 cached input tokens. The dialog of the model shows \"Cost\" with \"$2.00\", \"Tokens\" with \"1M\", \"Per 1M tokens\" with \"$2.00\" and \"Cache hit\" with \"25.0%\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L69"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of a model with a price is open on the page Usage. It shows the chart of the model for the period, \"Cost by type\" and \"Tokens by type\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L124"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog of the model `test-model` is open on the page Usage. The model has no price in the price list and no custom price, and the Harness gave no cost. \"Cost\" shows \"Unpriced\", and the dialog has no \"Per 1M tokens\" and no \"Cost by type\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L64"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"All providers\" in the header of the page Usage. A menu opens with \"All providers\", \"Codex\", \"Claude Code\" and \"Cursor\", and each one has a check.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1388"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code used 1,000,000 tokens, and a turn on Codex used 3,000,000 tokens. A person removes the check of \"Codex\" in the menu \"All providers\". The large number in the view \"Tokens\" shows \"1M\", and the row \"Codex\" goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L419"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the check of \"Codex\" in the menu \"All providers\" of the page Usage. The text of the menu button is \"2 providers\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1407"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the checks of \"Codex\" and \"Cursor\" in the menu \"All providers\" of the page Usage. The text of the menu button is \"Claude Code\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1402"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the check of \"All providers\" in the menu of the page Usage. No item has a check, and the text of the menu button is \"No providers\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1401"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the check of \"Codex\" in the menu \"All providers\", closes the page Usage and opens it again. \"Codex\" has no check.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePagePreferences.ts#L10"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  }
+]

@@ -1,0 +1,489 @@
+[
+  {
+    "id": "GI-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Select the Repositories that get a worktree",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "In a project with many repositories, the person selects which ones get a worktree.",
+    "files": [
+      "docs/user/multi-repo-projects.md",
+      "apps/web/src/components/WorktreeRepositoriesControl.tsx",
+      "apps/web/src/hooks/useWorktreeRepositoryChoices.ts",
+      "apps/web/src/worktreeRepositoryChoiceStore.ts",
+      "apps/web/src/components/BranchToolbar.tsx",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/chat/ThreadRepositorySections.tsx",
+      "packages/client-runtime/src/state/threadRepositories.ts",
+      "apps/server/src/workspace/TaskFolders.ts",
+      "apps/server/src/workspace/WorkspaceFolders.ts"
+    ],
+    "bears": [
+      "FS-D1",
+      "GC-02",
+      "GC-11",
+      "GC-22",
+      "PM-28",
+      "PM-32",
+      "PF-08",
+      "PM-31",
+      "PM-20",
+      "GC-12",
+      "GC-13",
+      "GC-19",
+      "PM-02",
+      "PM-10",
+      "PM-17",
+      "PM-18",
+      "PM-19",
+      "PM-21",
+      "PM-33",
+      "PM-A3",
+      "SP-07",
+      "SP-PR-217",
+      "GC-A4",
+      "SP-PR-272",
+      "AS-5004"
+    ]
+  },
+  {
+    "id": "GI-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent moves its thread into a new worktree (T)",
+    "reason": "Changed to In. `t3_worktree_handoff` Change (2026-12-15): `thread-move` moves a Local thread into a new worktree folder. It refuses a thread that is in a worktree folder or a Scratch folder, and a branch name that exists. Changes that are not committed are not copied. The call ends the Harness process, and the next process starts in the new folder and resumes the Session (PO-23).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "An agent moves its thread into a worktree and merges back (`t3_worktree_handoff`, `merge_back`).",
+    "files": [
+      "apps/server/src/mcp/WorktreeMcpService.ts",
+      "packages/contracts/src/worktreeMcp.ts",
+      "apps/server/src/mcp/toolkits/worktree/tools.ts",
+      "apps/server/src/mcp/toolkits/worktree/handlers.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts",
+      "apps/server/src/workspace/TaskFolders.ts",
+      "apps/server/src/project/ProjectSetupScriptRunner.ts"
+    ],
+    "bears": [
+      "FS-R2",
+      "TO-11",
+      "GC-21",
+      "GC-A5",
+      "PO-23",
+      "MA-601",
+      "HT-902",
+      "GC-01",
+      "GC-10",
+      "GC-13",
+      "GC-17",
+      "GC-19",
+      "PM-21",
+      "PM-31",
+      "PF-11",
+      "PF-13",
+      "AM-07",
+      "SP-07",
+      "SP-PR-269",
+      "SP-WT-94",
+      "AS-4703",
+      "GC-02",
+      "GC-11",
+      "HC-14"
+    ]
+  },
+  {
+    "id": "GI-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Keep the default branch current (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A setting fast-forwards a clean default-branch checkout from its upstream.",
+    "files": [
+      "docs/user/project-settings.md",
+      "apps/web/src/components/settings/ProjectDefaultsSettings.tsx",
+      "apps/server/src/serverRuntimeStartup.ts",
+      "apps/server/src/vcs/VcsStatusBroadcaster.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
+    ],
+    "bears": [
+      "FS-R1",
+      "GC-15",
+      "GC-A1",
+      "SP-SC-3",
+      "SP-SC-4",
+      "SP-SC-76",
+      "SP-SC-5",
+      "SP-SC-11",
+      "SP-SC-103",
+      "SP-SC-115",
+      "SP-SC-128",
+      "SP-SC-104"
+    ]
+  },
+  {
+    "id": "GI-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Branch switch guard",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Threads that share a checkout share its branch. t3code blocks a branch switch while one runs.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/server/src/git/sharedCheckoutGuard.ts",
+      "apps/server/src/ws.ts",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/BranchToolbarBranchSelector.tsx"
+    ],
+    "bears": ["GC-18", "GC-01", "GC-03", "GC-05"]
+  },
+  {
+    "id": "GI-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Open in an editor",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A picker opens the folder or a file in an installed editor or the file manager. A shortcut opens the favourite editor.",
+    "files": [
+      "apps/web/src/components/chat/OpenInPicker.tsx",
+      "apps/web/src/components/chat/OpenInPicker.logic.ts",
+      "apps/web/src/components/chat/OpenInPickerShortcut.ts",
+      "apps/web/src/components/editorIcons.ts",
+      "apps/web/src/editorPreferences.ts",
+      "apps/web/src/editorLabels.ts",
+      "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
+      "packages/contracts/src/editor.ts",
+      "apps/server/src/process/externalLauncher.ts",
+      "apps/web/src/components/files/FilePreviewPanel.tsx"
+    ],
+    "bears": ["GC-A1", "SP-Q511", "KB-2", "LP-293", "GC-01", "SP-AP-38"]
+  },
+  {
+    "id": "GI-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Start a worktree from the remote branch (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A \"Start from remote\" switch on a base branch, and a setting \"Start new worktrees from remote by default\".",
+    "files": [
+      "apps/web/src/components/BranchPicker.tsx",
+      "apps/web/src/components/BranchToolbarBranchSelector.tsx",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/settings/WorktreesSettings.tsx",
+      "apps/web/src/components/chat/useComposerSelection.ts",
+      "apps/server/src/orchestration-v2/ThreadLaunchService.ts",
+      "apps/server/src/workspace/TaskFolders.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
+    ],
+    "bears": ["GC-13", "SP-WT-3", "SP-WT-7", "SP-WT-57", "SP-WT-94", "SP-WT-101", "SP-WT-85"]
+  },
+  {
+    "id": "GI-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Create a branch or check out a pull request in the picker (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A new name creates a branch and switches to it. A pull request reference shows \"Checkout PR\". The menu copies the branch name.",
+    "files": [
+      "apps/web/src/components/BranchToolbarBranchSelector.tsx",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/BranchPicker.tsx",
+      "apps/web/src/components/PullRequestThreadDialog.tsx",
+      "apps/web/src/components/chat/usePullRequestDraftThread.ts",
+      "packages/client-runtime/src/pullRequestLinkInput.ts",
+      "packages/shared/src/git.ts",
+      "apps/server/src/git/GitManager.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
+    ],
+    "bears": ["GC-60", "GC-A1", "GC-18", "AS-4801", "GC-02", "AS-4603", "MA-905", "AS-4605", "AS-5004"]
+  },
+  {
+    "id": "GI-18",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Commit dialog (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "The person selects the files, writes a message or leaves it empty for a generated one, then selects Commit or \"Commit on new branch\".",
+    "files": [
+      "apps/web/src/components/GitActionsControl.tsx",
+      "apps/web/src/components/GitActionsControl.logic.ts",
+      "packages/client-runtime/src/state/gitActions.ts",
+      "packages/contracts/src/git.ts",
+      "apps/server/src/git/GitManager.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
+    ],
+    "bears": [
+      "GC-60",
+      "GC-61",
+      "GC-18",
+      "GC-62",
+      "MA-905",
+      "SP-SC-120",
+      "AS-4801",
+      "GC-02",
+      "AS-4603",
+      "SP-Q511"
+    ]
+  },
+  {
+    "id": "GI-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Pull when the branch is behind (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "When the branch is behind its upstream, the Git action is Pull. A diverged branch shows a hint only.",
+    "files": [
+      "apps/web/src/components/GitActionsControl.logic.ts",
+      "apps/web/src/components/GitActionsControl.tsx",
+      "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
+      "apps/web/src/components/chat/ThreadRepositorySections.tsx",
+      "apps/web/src/state/sourceControlActions.ts",
+      "packages/client-runtime/src/state/gitActions.ts",
+      "apps/server/src/ws.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts",
+      "apps/server/src/vcs/VcsStatusBroadcaster.ts"
+    ],
+    "bears": ["GC-60", "GC-A1", "GC-44", "AS-4803", "GC-15", "SP-AP-41", "LP-293", "MA-905", "AS-4605"]
+  },
+  {
+    "id": "GI-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Default branch guard (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A commit, push, or pull request on the default branch asks first. The person continues, or selects \"Check out feature branch & continue\".",
+    "files": [
+      "apps/web/src/components/GitActionsControl.logic.ts",
+      "apps/web/src/components/GitActionsControl.tsx",
+      "packages/client-runtime/src/state/gitActions.ts",
+      "packages/shared/src/git.ts",
+      "apps/server/src/ws.ts",
+      "apps/server/src/git/GitManager.ts",
+      "apps/server/src/git/sharedCheckoutGuard.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
+    ],
+    "bears": ["GC-62", "SP-20", "AS-4803", "GC-18", "AS-4801", "AS-4804", "GC-60", "GC-61", "SP-AP-41"]
+  },
+  {
+    "id": "GI-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Branch changed\" banner (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A Local thread shows \"Branch changed from X\" when the checkout is on a different branch. \"Restore branch\" switches back after a warning about uncommitted changes.",
+    "files": [
+      "apps/web/src/components/chat/ThreadActivityBanners.tsx",
+      "apps/web/src/components/chat/ChatOverlayHosts.tsx",
+      "apps/web/src/components/ChatView.tsx",
+      "apps/web/src/components/ChatView.logic.ts",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/chat/useThreadLifecycle.tsx",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "apps/server/src/ws.ts",
+      "apps/server/src/git/sharedCheckoutGuard.ts"
+    ],
+    "bears": ["GC-18", "LP-269", "GC-44", "LP-266", "AS-4801", "LP-267"]
+  },
+  {
+    "id": "GI-22",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Resolve\" conflicts of a linked pull request with the agent (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A linked pull request with conflicts shows Resolve. The tooltip says the conflicts are resolved in this thread, or the branch is checked out in a new thread.",
+    "files": [
+      "apps/web/src/components/chat/ThreadDetailsPrRow.tsx",
+      "apps/web/src/components/chat/ThreadDetailsPrRows.tsx",
+      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts",
+      "apps/web/src/components/pullRequest/usePullRequestActions.ts"
+    ],
+    "bears": ["GC-A1", "GC-15", "LP-293", "GC-71", "GC-72", "SP-AP-40"]
+  },
+  {
+    "id": "GI-23",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A worktree that cleanup removed comes back (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "After cleanup removed a worktree, the next turn or terminal makes it again from its branch.",
+    "files": [
+      "apps/server/src/workspace/restoreMissingWorktree.ts",
+      "apps/server/src/workspace/TaskFolders.ts",
+      "apps/server/src/orchestration-v2/ProviderTurnStartService.ts",
+      "apps/server/src/orchestration-v2/ThreadManagementService.ts",
+      "apps/server/src/ws.ts",
+      "apps/server/src/terminal/Manager.ts",
+      "apps/web/src/components/chat/WorktreeSetupCard.tsx"
+    ],
+    "bears": [
+      "GC-16",
+      "GC-12",
+      "SP-WT-92",
+      "GC-03",
+      "CM-02",
+      "GC-17",
+      "GC-06",
+      "HI-56",
+      "AS-4802",
+      "MA-517",
+      "SP-07",
+      "PF-11",
+      "SP-PR-157",
+      "AS-4609"
+    ]
+  },
+  {
+    "id": "GI-24",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent reads its worktree and lists branches (N)",
+    "reason": "Change (2026-12-14): The agent does them with `gh` and `git`. They get no Cogwork Tool. Reason: the reason of R2 is that the chat agent must control the app, and `gh` is not the app.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7717884709"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "The agent reads the worktree of its thread (`t3_worktree_status`) and lists branches and checkouts (`t3_worktree_list`).",
+    "files": ["apps/server/src/mcp/toolkits/worktree/tools.ts", "apps/server/src/mcp/WorktreeMcpService.ts"],
+    "bears": ["FS-R2", "TO-01", "TO-03", "GC-23", "SP-17", "GC-01", "AS-2312"]
+  },
+  {
+    "id": "GI-25",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Interval for the background Git fetch (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "A setting gives the interval, in seconds, at which t3code refreshes remote branch status. ST-15 has the profile only.",
+    "files": [
+      "apps/web/src/components/settings/BackgroundActivitySettings.tsx",
+      "apps/web/src/components/settings/IntervalSecondsField.tsx",
+      "apps/web/src/components/settings/settingsSearch.ts",
+      "packages/shared/src/backgroundActivitySettings.ts",
+      "packages/contracts/src/settings.ts",
+      "apps/server/src/vcs/VcsAutomaticFetchInterval.ts",
+      "apps/server/src/vcs/VcsStatusBroadcaster.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
+    ],
+    "bears": [
+      "FS-R1",
+      "GC-44",
+      "GC-A1",
+      "SP-SC-3",
+      "SP-SC-5",
+      "SP-SC-6",
+      "SP-SC-7",
+      "SP-SC-8",
+      "SP-SC-9",
+      "SP-Q301",
+      "SP-SC-1",
+      "SP-SC-101",
+      "SP-Q300",
+      "SP-FR-102",
+      "SP-FR-103",
+      "SP-SC-104",
+      "LO-38",
+      "SP-FR-108",
+      "SP-FR-226",
+      "SP-FR-104",
+      "SP-FR-105",
+      "SP-SC-102",
+      "SP-SC-11",
+      "SP-FR-112",
+      "SP-FR-109",
+      "SP-FR-110",
+      "SP-FR-113",
+      "SP-SC-10",
+      "SP-SC-2",
+      "SP-FR-115",
+      "SET-19",
+      "SP-FR-117",
+      "SP-FR-132",
+      "SP-SC-125",
+      "SP-FR-144",
+      "SP-FR-146",
+      "SP-FR-134",
+      "SP-FR-116",
+      "SP-SC-100",
+      "SP-SC-77",
+      "SP-SC-119",
+      "LO-16",
+      "SP-FR-168",
+      "SP-SC-98",
+      "AS-3211",
+      "AS-3210",
+      "SP-FR-136",
+      "LO-47"
+    ]
+  }
+]

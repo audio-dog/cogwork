@@ -1,0 +1,272 @@
+[
+  {
+    "area": "models-picker-permissions",
+    "round": 1,
+    "feature": "MO-04",
+    "read": "d0f051f9",
+    "listed": 23,
+    "covered": 14,
+    "items": [
+      {
+        "words": "HA-03: a thread holds the account, the model and the options. No line says that the speed or an option of a thread stays when the person opens a different thread and comes back, or after a restart. MO-07.3 covers only the memory for a new thread.",
+        "source": "HA-03",
+        "verdict": "in-part",
+        "rows": ["MO-04.1", "MO-04.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-04.18"]
+        }
+      },
+      {
+        "words": "Only the Codex speed (MO-04.1) and Cyber Access (MO-04.13) end in a thing that the fake Harness gets. No line proves that \"Fast\" of a Claude or Cursor model, \"Ultracode\", \"Thinking\" on or off, or the context window reaches the Harness. A build with controls that change only the window passes.",
+        "source": "MO-04",
+        "verdict": "not-covered",
+        "rows": ["MO-04.3", "MO-04.8", "MO-04.9", "MO-04.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-04.19", "MO-04.20", "MO-04.21", "MO-04.22", "MO-04.23"]
+        }
+      },
+      {
+        "words": "t3code UltracodeControl (ComposerModelEffort.tsx:666) is a toggle. No line says that a second click on \"Ultracode\" releases it and removes the workflow icon.",
+        "source": "MO-04",
+        "verdict": "not-covered",
+        "rows": ["MO-04.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-04.24"]
+        }
+      },
+      {
+        "words": "t3code OptionMenuRow (ComposerModelEffort.tsx:546) shows the description of a choice below its label in the side menu. No line has it.",
+        "source": "MO-04",
+        "verdict": "not-covered",
+        "rows": ["MO-04.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-04.25"]
+        }
+      },
+      {
+        "words": "MO-04.16 is false against its source. \"thinking\" is a reasoning control in t3code (modelTraits.ts REASONING_DESCRIPTOR_IDS). For a model with \"Thinking\" and no effort levels, the column header is \"Thinking\" (not \"Options\"), and the column has two level rows \"On\" and \"Off\" (EffortRows), not a switch row. \"Options\" shows only when the model has options and none is a reasoning control.",
+        "source": "MO-04",
+        "verdict": "wrong",
+        "rows": ["MO-04.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-04.16"]
+        }
+      },
+      {
+        "words": "A model whose only reasoning control is \"Thinking\": the column has the rows \"On\" and \"Off\", and the model button shows \"Thinking On\" or \"Thinking Off\" after the model name (ComposerModelEffort.tsx describeComposerEffort). No line has either.",
+        "source": "MO-04",
+        "verdict": "not-covered",
+        "rows": ["MO-04.14", "MO-04.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-04.26", "MO-04.27"]
+        }
+      },
+      {
+        "words": "MO-04.7 states that with no speed option the footer has only \"Permissions: Full access\". A Claude model with no speed option can have \"Ultracode\", which also shows in the footer (ComposerPickerFooter, MO-04.8). The line needs \"no speed option and no Ultracode option\".",
+        "source": "MO-04",
+        "verdict": "wrong",
+        "rows": ["MO-04.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-04.7"]
+        }
+      },
+      {
+        "words": "t3code state: for a selected model that the Harness no longer lists, the column shows each saved option as a label and a value with no control, and the footer has no speed and no Ultracode control (TraitsPicker.tsx buildUnavailableModelOptionDescriptors; EffortLevels, SpeedControl). No line has the state.",
+        "source": "MO-04",
+        "verdict": "not-covered",
+        "rows": ["MO-04.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-04.28", "MO-04.29"]
+        }
+      },
+      {
+        "words": "t3code: in the column, the up and down arrows move between level and option rows, the right arrow opens the menu of an option row, and the left arrow closes it (moveBetweenRows, OptionMenuRow). No line has it.",
+        "source": "MO-04",
+        "verdict": "not-covered",
+        "rows": ["MO-04.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-04.30", "MO-04.31", "MO-04.32"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "models-picker-permissions",
+    "round": 1,
+    "feature": "MO-05",
+    "read": "f97e8647",
+    "listed": 35,
+    "covered": 29,
+    "items": [
+      {
+        "words": "KB-41: the App command has the label \"Composer: Mode\" and the group \"Composer\" on the page Keybindings. No line of MO-05 or CO-21 has the label or the group.",
+        "source": "KB-41",
+        "verdict": "in-part",
+        "rows": ["MO-05.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-05.36"]
+        }
+      },
+      {
+        "words": "MO-05.23 and MO-14.7 contradict for the same event (bypass off, Claude thread in \"Full access\", a message is sent). MO-05.23 shows \"Cogwork could not confirm Claude bypass permissions here, so Full access is running with approval checks.\" (the t3code text). MO-14.7 and AS-4003 show \"Running with approval checks: this project's Claude settings turn Full access off. Switch this thread to Supervised or Auto-accept edits, or change the setting.\" Remove or rewrite MO-05.23 to the AS-4003 text.",
+        "source": "SP-15",
+        "verdict": "wrong",
+        "rows": ["MO-05.23", "MO-14.7", "AS-4003"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-05.23"]
+        }
+      },
+      {
+        "words": "MO-05.26 says that the Permission chip itself is disabled and its tooltip has the cause. MO-14.13 says that a person opens the Permissions of the composer in the same state and points at a disabled mode. A disabled chip cannot open. One of the two forms has to go; PO-04 says that the control is disabled.",
+        "source": "PO-04",
+        "verdict": "wrong",
+        "rows": ["MO-05.26", "MO-14.13", "PO-04"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "PO-04 says \"The control is disabled and shows the cause\", so MO-05.26 is correct: the Permission chip is disabled. The fault is only in MO-14.13 of the area models-list-meter, which opens the Permissions in this state. An entry for that area says it."
+        }
+      },
+      {
+        "words": "PO-04: with the mode equal to the default, the composer has no chip, so the control is the button \"Permissions: Full access\" in the footer of the model picker. No line says that this button is disabled with the cause on Cursor while background work runs.",
+        "source": "PO-04",
+        "verdict": "not-covered",
+        "rows": ["MO-05.26", "PO-04", "HI-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-05.33"]
+        }
+      },
+      {
+        "words": "AS-3907 disables \"the control\" while the Run is active. A Run in the default mode has no chip, so the button in the footer of the model picker is the control. No line says that it is disabled with \"A Run keeps the Permission mode that it started with.\"",
+        "source": "AS-3907",
+        "verdict": "not-covered",
+        "rows": ["MO-05.30", "AS-3907", "WM-54"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-05.34"]
+        }
+      },
+      {
+        "words": "MA-Q15 (open, the recommended answer is the default): the picker or the documentation says that Cursor does not ask for an edit in the working folder, unless the build finds a way. No line has a text in the picker, and no row gives the words.",
+        "source": "MA-Q15",
+        "verdict": "not-covered",
+        "rows": ["MA-Q15", "MA-1006"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3910", "MO-05.37", "MO-05.38"]
+        }
+      },
+      {
+        "words": "MO-05.9: the person \"puts the pointer on each of the four choices\", and the result states only names and order, so the act proves nothing. The prototype (layout-prototype-composer-model.tsx PermissionSegment) shows a tooltip with the description of each choice on hover. State the tooltip text of each choice, or drop the pointer act.",
+        "source": "MO-05",
+        "verdict": "wrong",
+        "rows": ["MO-05.9", "SP-MP-50"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-05.9", "MO-05.35"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "models-picker-permissions",
+    "round": 1,
+    "feature": "MO-06",
+    "read": "03cfd88d",
+    "listed": 23,
+    "covered": 20,
+    "items": [
+      {
+        "words": "SP-TH-2: with \"All projects\" and a value in the machine file, the row has a reset button with the tooltip \"Reset to default\" and the accessible name \"Reset Permissions to default\"; a click shows \"Full access\". No line has the machine-level reset.",
+        "source": "SP-TH-2",
+        "verdict": "in-part",
+        "rows": ["MO-06.13", "MO-06.14", "SP-TH-2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-06.24", "MO-06.25"]
+        }
+      },
+      {
+        "words": "MO-06.17 is wrong two ways. It gives the t3code text \"Cogwork could not confirm Claude bypass permissions here, so Full access is running with approval checks.\", while AS-4003 and MO-14.7 give \"Running with approval checks: this project's Claude settings turn Full access off. Switch this thread to Supervised or Auto-accept edits, or change the setting.\" And it expects a timeline notice when the person only starts a new thread; no turn has run, and MO-14.5 shows that before the send the composer shows \"Auto\".",
+        "source": "SP-TH-83",
+        "verdict": "wrong",
+        "rows": ["MO-06.17", "MO-14.5", "MO-14.7", "AS-4003"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-06.17"]
+        }
+      },
+      {
+        "words": "AS-210: when the save of a value on the page Threads fails, the row shows the value of the file again and a toast \"Setting not saved\" shows with the cause. AS-210 is not in the bears of MO-06 (module-test).",
+        "source": "AS-210",
+        "verdict": "not-covered",
+        "rows": ["AS-210", "SP-TH-93"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-210"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "models-picker-permissions",
+    "round": 1,
+    "feature": "MO-07",
+    "read": "f8108032",
+    "listed": 30,
+    "covered": 27,
+    "items": [
+      {
+        "words": "AS-3904 and SP-HA-320: with \"Automatic\", a new thread gets the account that the person selected last; \"Claude\" and \"Claude · Work\" with the same model are two selections. No line selects a model of a second account in a composer and then checks the new thread. MO-07.5 tests only the row of Settings.",
+        "source": "AS-3904",
+        "verdict": "in-part",
+        "rows": ["MO-07.1", "MO-07.5", "AS-3904"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-07.33"]
+        }
+      },
+      {
+        "words": "SP-TH-14 and SP-PR-23: the model trigger of the row has the accessible name \"Model: {name}\". No line of MO-07 has it with a model (MO-01.44 has only \"Model: Automatic\"), and a picture does not show it.",
+        "source": "SP-TH-14",
+        "verdict": "in-part",
+        "rows": ["MO-07.15", "SP-TH-14", "SP-PR-23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-07.34"]
+        }
+      },
+      {
+        "words": "SP-MP-2 and SP-MP-51: when the file does not parse, the whole control group does not react, has 50% opacity, is in the tab order and shows the tooltip on hover and on focus; the model picker and the effort menu cannot open. MO-07.30 has only the pointer on the effort button: not the model trigger, not the focus.",
+        "source": "SP-MP-2",
+        "verdict": "in-part",
+        "rows": ["MO-07.30", "SP-MP-2", "SP-MP-51"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-07.35", "MO-07.36"]
+        }
+      },
+      {
+        "words": "MO-07.25: \"A person starts a new thread. The fake Harness gets the turn with the effort medium.\" No message is sent, so no turn exists and a Scenario cannot check it. Add \"and sends a message\".",
+        "source": "SP-TH-130",
+        "verdict": "wrong",
+        "rows": ["MO-07.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MO-07.25"]
+        }
+      }
+    ]
+  }
+]

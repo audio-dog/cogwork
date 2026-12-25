@@ -1,0 +1,222 @@
+[
+  {
+    "area": "timeline-lines",
+    "round": 1,
+    "feature": "TL-12",
+    "read": "0ae365eb",
+    "listed": 47,
+    "covered": 30,
+    "items": [
+      {
+        "words": "TL-12.2 and TL-12.3 end in \"can be wider than\". A Scenario cannot check a possibility: the line passes or fails on nothing. State that at a 2,000 px window the messages and the composer are wider with \"Wide\" than 736 px, and wider with \"Full\" than with \"Wide\". No row gives a number for \"Wide\", so give no number for it.",
+        "source": "SP-AP-32",
+        "verdict": "wrong",
+        "rows": ["TL-12.2", "TL-12.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.2", "TL-12.3"]
+        }
+      },
+      {
+        "words": "TL-12.11: a row of the tab \"Diff\" is closed until a person opens it (DI-01.9, DI-01.11), so the line of 300 characters is not in the window after \"A person opens the Diff tab\". The person also opens the row of the file, as in DI-01.51. The label is the tab \"Diff\", in quotation marks (TL-12.12 has the same fault with the tab \"Files\").",
+        "source": "SP-AP-152",
+        "verdict": "wrong",
+        "rows": ["TL-12.11", "TL-12.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.11", "TL-12.12"]
+        }
+      },
+      {
+        "words": "TL-12.5 expects \"5:02 PM, 14th December 2026\", but its start gives no date and no time for the message. The line needs: a message sent on 14 December 2026 at 17:02, seen on that day, with a stated \"Time format\" or the fixed locale of AS-2322.",
+        "source": "LP-231",
+        "verdict": "wrong",
+        "rows": ["TL-12.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.5"]
+        }
+      },
+      {
+        "words": "TL-12.5 and the first sentence of TL-12.6 say that a message shows its time with no pointer on it. LP-231 gives the time on hover only (TL-12.4 has this right). The start is: the pointer is on the message.",
+        "source": "LP-231",
+        "verdict": "wrong",
+        "rows": ["TL-12.5", "TL-12.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.5", "TL-12.6"]
+        }
+      },
+      {
+        "words": "SP-GE-55: \"System default\" reads the 24-hour preference of the operating system also. TL-12.7 has only the 12-hour case, which an implementation that reads nothing also passes. A Scenario cannot set the locale (AS-2322), so this needs an assumption with a module test, as AS-417 has for the snooze editor.",
+        "source": "SP-GE-55",
+        "verdict": "not-covered",
+        "rows": ["TL-12.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-5710"]
+        }
+      },
+      {
+        "words": "SP-GE-35: \"Time format\" sets each time that the app shows, so also the tooltip of the message time. With \"24-hour\" the tooltip shows \"17:02, 14th December 2026\" (form of LP-231). TL-12.5 has only the 12-hour form, and no line shows that the tooltip follows the setting.",
+        "source": "SP-GE-35",
+        "verdict": "not-covered",
+        "rows": ["TL-12.5", "TL-12.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.13"]
+        }
+      },
+      {
+        "words": "LP-231: \"Copy message\" and the time show always on a touch screen, with no hover. No line and no assumption has it.",
+        "source": "LP-231",
+        "verdict": "not-covered",
+        "rows": ["TL-12.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-5710"]
+        }
+      },
+      {
+        "words": "SP-GE-55: the row asks for a decision: the description \"System default follows your browser or OS clock preference.\" keeps or loses the words \"browser or\" in a desktop app. SP-GE-27 gives the text with the words. No assumption decides it.",
+        "source": "SP-GE-55",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-5709", "TL-12.16"]
+        }
+      },
+      {
+        "words": "SP-AP-152: the switch \"Word wrap\" does not change the previews of the section \"Typography\". No line has it, and a picture of the default state does not show it.",
+        "source": "SP-AP-152",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.22"]
+        }
+      },
+      {
+        "words": "SP-AP-32: the select of the row \"Chat width\" has the accessible name \"Chat width\". A picture does not show it, and no line states it.",
+        "source": "SP-AP-32",
+        "verdict": "not-covered",
+        "rows": ["TL-12.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.1"]
+        }
+      },
+      {
+        "words": "SP-GE-27: the select of the row \"Time format\" has the accessible name \"Timestamp format\", which is not the title. A picture does not show it, and no line states it.",
+        "source": "SP-GE-27",
+        "verdict": "not-covered",
+        "rows": ["TL-12.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.15"]
+        }
+      },
+      {
+        "words": "SP-AP-152: the switch of the row \"Word wrap\" has the accessible name \"Wrap code, diffs, and file previews by default\". A picture does not show it, and no line states it.",
+        "source": "SP-AP-152",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.20"]
+        }
+      },
+      {
+        "words": "SP-AP-32: the search of Settings finds \"Chat width\" by the hidden words \"wide full width column layout messages composer monitor\". No line searches with one of them.",
+        "source": "SP-AP-32",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.25"]
+        }
+      },
+      {
+        "words": "SP-GE-27: the search of Settings finds \"Time format\" by the hidden words \"timestamp clock locale system browser os 12 hour 24 hour\". No line searches with a word that only this list has.",
+        "source": "SP-GE-27",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.26"]
+        }
+      },
+      {
+        "words": "SP-AP-152: the search of Settings finds \"Word wrap\" by the hidden words \"long lines code blocks diffs file previews\". ST-04.59 searches only by the title.",
+        "source": "SP-AP-152",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.27"]
+        }
+      },
+      {
+        "words": "SP-AP-32: the choice is in the key interface.chatWidth (\"comfortable\", \"wide\", \"full\") of the machine Settings file. No line reads the file or starts the app again, so a choice that is lost at a restart passes TL-12.1 to TL-12.3.",
+        "source": "SP-AP-32",
+        "verdict": "not-covered",
+        "rows": ["TL-12.2", "TL-12.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.18"]
+        }
+      },
+      {
+        "words": "SP-AP-152: the choice is in the key typography.wordWrap of the machine Settings file. No line reads the file or starts the app again with the switch off.",
+        "source": "SP-AP-152",
+        "verdict": "not-covered",
+        "rows": ["TL-12.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.21"]
+        }
+      },
+      {
+        "words": "SP-GE-27: the default of \"Time format\" is \"System default\". No line of TL-12 starts on a new Data folder and reads the select; TL-12.7 sets the value and TL-12.8 reaches it from a bad value.",
+        "source": "SP-GE-27",
+        "verdict": "in-part",
+        "rows": ["TL-12.7", "TL-12.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.15"]
+        }
+      },
+      {
+        "words": "SP-AP-152: \"Word wrap\" is on by default. TL-12.9 says \"is on\" and not that a new Data folder has it on; only TL-4.5 of a different feature says it.",
+        "source": "SP-AP-152",
+        "verdict": "in-part",
+        "rows": ["TL-12.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.20"]
+        }
+      },
+      {
+        "words": "SP-AP-152: with \"Word wrap\" on, a long line wraps in a diff. TL-12 has only the off case (TL-12.11); DI-01.50 has the on case in a different feature.",
+        "source": "SP-AP-152",
+        "verdict": "in-part",
+        "rows": ["TL-12.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.23"]
+        }
+      },
+      {
+        "words": "SP-AP-152: with \"Word wrap\" on, a long line wraps in a file preview. TL-12 has only the off case (TL-12.12); DI-05.24 has the on case in a different feature.",
+        "source": "SP-AP-152",
+        "verdict": "in-part",
+        "rows": ["TL-12.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TL-12.24"]
+        }
+      }
+    ]
+  }
+]

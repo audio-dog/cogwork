@@ -1,0 +1,39 @@
+[
+  {
+    "ticket": 1735,
+    "read": "eaddf7a0",
+    "statements": 30,
+    "items": [
+      {
+        "words": "Interface as it ran: send, stop, answer, markItem, stopItem, request, release, archive, view, feed,",
+        "rows": ["MA-115"]
+      },
+      {
+        "words": "Fixes the cases needed: boot lists archived threads (withArchived: true).",
+        "rows": ["MA-116"]
+      },
+      {
+        "words": "The translator emits RUN_STARTED one time for each process, so a second turn in the same process nee",
+        "rows": ["MA-117"]
+      },
+      {
+        "words": "#1531 needs cases for F1 and F4.",
+        "rows": [],
+        "none": "An entry of a list that is now rows, one row for one entry: research/harness-test-set:docs/research/harness-test-set.md"
+      },
+      {
+        "words": "Open: the Claude runs need a logged-in shell; the sandboxed agent shell got `Not logged in`.",
+        "rows": [],
+        "none": "duplicate: Item of #1531, comment 7821004276 (\"A runner note: Claude Code must start where its login is reachable\"). Its row is MA-114."
+      },
+      {
+        "words": "15. Always allow this session, a new process, the same command: Report if Claude Code asks again",
+        "rows": ["MA-126"]
+      },
+      {
+        "words": "the runner starts the daemon with no tsx wrapper, so a SIGKILL reaches it",
+        "rows": ["MA-127"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,246 @@
+[
+  {
+    "id": "AU-05.309",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run works. A person clicks \"Scheduling live\" in the row \"Pause Runs\" on the page \"Workflows\" of Settings, and the Run continues. A person with write access adds the label to an issue, and its row in the group \"Queued\" shows \"Runs are paused\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7008", "AS-7010", "MA-611"]
+  },
+  {
+    "id": "AU-05.310",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The row \"Pause Runs\" in Settings has \"Paused\". A person opens the Workflows. The top of the main view shows the banner \"Scheduling is paused. No new Runs start. Runs in flight finish.\" A person clicks \"Paused\" in Settings, and the banner goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7008", "MA-613"]
+  },
+  {
+    "id": "AU-05.311",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run works. A person clicks its row in the thread list. The main view shows the top bar with the Project, the title of the thread and the three panel controls (details, terminal, right panel), the Run banner, the timeline and the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WR-60", "WR-D7"]
+  },
+  {
+    "id": "AU-05.312",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00 and has the Projects chip \"Each Project\". The time becomes 09:00. One new thread shows with no Project, it works in a Scratch folder, and its first message lists the Projects.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-2904", "PM-15", "WM-26", "WM-24"]
+  },
+  {
+    "id": "AU-05.313",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project has no Repository, and a Workflow lists only this Project and has no `works-in`. At its schedule time, a Run starts and works in the Project folder, and no worktree folder is new.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["PM-21", "GC-19", "AS-2904"]
+  },
+  {
+    "id": "AU-05.314",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project ignores the Repository \"acme/docs\". A person with write access adds the label \"ready-for-agent\" to an issue of \"acme/docs\". No Run starts for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["PM-20"]
+  },
+  {
+    "id": "AU-05.315",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Project has the Repositories \"acme/example\" and \"acme/docs\", and a Workflow lists only this Project. At its schedule time, a Run starts. Its worktree folder has a worktree of each of the two Repositories.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["PM-31", "PM-30", "AS-2904"]
+  },
+  {
+    "id": "AU-05.316",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run works in a worktree of \"acme/example\", and the Project also has \"acme/docs\". The agent calls the Tool `thread-add-repository` for \"acme/docs\". The folder of the thread has a worktree of \"acme/docs\" on the same branch name.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["PM-32", "GC-22", "WM-26"]
+  },
+  {
+    "id": "AU-05.317",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Start from remote\" is on, and the base branch of the remote has a commit that the Project folder does not have. The Workflow \"Implement\" starts a Run with a new worktree folder. The folder has that commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["GC-13", "WM-26", "SP-WT-94"]
+  },
+  {
+    "id": "AU-05.318",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run for an issue ended, and its branch is one commit behind the remote branch. A new Run starts for the issue. Its first message says \"behind\" for the branch, and Cogwork did not change the folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["GC-15", "WM-24"]
+  },
+  {
+    "id": "AU-05.319",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run for an issue works, and two persons write a comment on the issue. The Run ends, and the next Run starts. Its first message has the two comments. That Run ends with a value, and no third Run starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["NW-A3", "WM-37", "WM-24"]
+  },
+  {
+    "id": "AU-05.320",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The issue has a pull request in each of two Repositories, and one of the two is open. The agent of the Run of \"Implement\" gives a value. The Run banner shows \"Done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-Q2", "WM-31"]
+  },
+  {
+    "id": "AU-05.321",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The CLI of Codex is not installed, and the Workflow has \"account: codex\". A person with write access adds the label to an issue. The row of the issue in the group \"Queued\" shows \"Codex is not installed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["NW-06", "AS-7010", "SL-39"]
+  },
+  {
+    "id": "AU-05.322",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run calls the Tool `tell-person` with the text \"The tests need a decision\". The Run continues, and the Run banner still shows \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["TO-A6"]
+  },
+  {
+    "id": "AU-05.323",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens \"More\" of a Workflow that starts a Run. The popover has \"Wait for approval of a plan\", \"Time limit\", \"Runs for one item\", \"Fallback model\" and \"Result\", and no setting for a Run that does not wait for the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WM-09", "AM-10", "AS-7021", "WE-70"]
+  },
+  {
+    "id": "AU-05.324",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person sends \"Use the other branch\" in the thread of a Run in plan mode while the agent writes the plan. The Run continues in the same thread, and no new Run starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["CM-A1", "CM-03"]
+  },
+  {
+    "id": "AU-05.325",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow of the template \"Stacked implement\" starts a Run for an issue whose blocker has an open pull request. The agent calls the Tool `publish-pull-request` with a title and a body, and with no `base`. GitHub gets a new pull request whose base is the branch of the pull request of the blocker.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-504", "MA-1009"]
+  },
+  {
+    "id": "AU-05.326",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The remote branch of a Run has a commit that Cogwork did not see. The agent calls the Tool `publish-pull-request` with `force: true`. The call fails, and the remote branch keeps the commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-1009"]
+  },
+  {
+    "id": "AU-05.327",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person merges the lower of two pull requests of a stack. The Workflow of the template \"Stacked follow-up\" starts a Run for the other one, and the agent calls the Tool `restack-pull-request`. The base of the pull request on GitHub is the base branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-505", "AS-7024"]
+  },
+  {
+    "id": "AU-05.328",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A different person opened a pull request of the stack. The agent of a Run calls the Tool `restack-pull-request` for it. The call fails, and the base of the pull request on GitHub is as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["SP-19", "MA-1032"]
+  },
+  {
+    "id": "AU-05.329",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run works on the branch of a pull request. The agent of a chat thread calls the Tool `restack-pull-request` for this pull request. The call fails and names the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["GC-25"]
+  },
+  {
+    "id": "AU-05.330",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Projects chip shows \"docs-site\". A person opens its menu and clicks \"docs-site\" with Shift. The chip shows \"Each Project\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-chips-place.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-66", "AS-7015"]
+  }
+]

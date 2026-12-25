@@ -1,0 +1,92 @@
+[
+  {
+    "id": "MA-803",
+    "ticket": 1770,
+    "kind": "finding",
+    "system": "afk",
+    "words": "`packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md` (line 111) and `packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md` (line 117) say: \"A headless run has no app to screenshot, so the Evidence is the key test's red proof and its green run\". Read in source. This is not true for the Cogwork repository, where a Scenario saves pictures of the app. The text of the two files becomes the body of the Implement template and of the Stacked implement template (RD-1823, RD-1825). That body must not state this sentence as a fact for each repository.",
+    "reason": "The resolution of #1770 left the sentence and says that it is not true for this repository. The last sentence of the row is an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1770#issuecomment-7921060552",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": {
+      "none": "a finding on the text of two templates"
+    }
+  },
+  {
+    "id": "MA-804",
+    "ticket": 1770,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The CI job `decisions` uploads the proof and the pictures of each new Scenario as the artifact `scenario-proofs` of its run. Nothing puts a picture into the pull request. Not verified: that a reviewer can read the pictures in that artifact. The fourth reviewer of DC-13 thus gets the pictures from the disk of the agent that builds: `packages/scenarios/.prove` after `pnpm scenarios:prove`.",
+    "reason": "The map point \"how the pictures of a proof reach a pull request\" stayed open in #1768 and #1770. The last sentence is an inference from `packages/decisions/build-a-ticket.md`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1770#issuecomment-7921060552",
+      "https://github.com/audio-dog/cogwork/issues/1768#issuecomment-7852699505",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/build-a-ticket.md"
+    ],
+    "proof": {
+      "none": "a finding; no decision puts the pictures into a pull request"
+    }
+  },
+  {
+    "id": "MA-817",
+    "ticket": 1770,
+    "system": "shared",
+    "words": "The fourth reviewer (DC-13) writes its answer for each acceptance line into the body of the pull request, in a part named \"Line review\". There is no result file for this answer, and the script does not read it.",
+    "reason": "The Scenario step of each line is the proof that CI checks (DC-12).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1770#issuecomment-7921060552",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/build-a-ticket.md"
+    ],
+    "proof": {
+      "none": "a text in the body of each pull request"
+    },
+    "kind": "rule",
+    "when": "scenario"
+  },
+  {
+    "id": "MA-818",
+    "ticket": 1770,
+    "system": "shared",
+    "words": "The result of a picture compare (DC-15) is an entry `{ \"kind\": \"picture-compare\", \"row\": \"<ID>\", \"agrees\": true }` in a file of `docs/decisions/results/*.json`, in the pull request that builds the screen. `agrees` is `false` when the pictures do not agree, and the row then stays open. The picture of the prototype comes from the base commit of the pull request: from `pnpm scenarios:states` on that commit, or from the artifacts of the CI workflow \"Prototype States\" (kept 7 days).",
+    "reason": "The same pull request deletes the prototype.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1770#issuecomment-7921060552",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/build-a-ticket.md"
+    ],
+    "proof": "module-test",
+    "kind": "rule",
+    "when": "prototype-item"
+  },
+  {
+    "id": "MA-819",
+    "ticket": 1770,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The live runs of a journey (DC-10) run on `main`, after the pull request of the last feature of the journey merged: one run for each Harness. The changed files of `docs/decisions/results` go to `main` in a pull request of their own. Until 2027-01-01 the run for Claude Code uses `--harness claude-ramp-router`, and its entry has `\"harness\": \"claude-code\"` and `\"authentication\": \"ramp-router\"` (LJ-13).",
+    "reason": "A pass counts only on a commit that holds each merged pull request of the features (LJ-16), so the result cannot be in the pull request of the last feature. The key `authentication` came with the change of 2026-12-21 to LJ-13.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1770#issuecomment-7921060552",
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7922061227"
+    ],
+    "proof": {
+      "none": "an act of an agent after a merge; the report flags a journey with no result"
+    }
+  },
+  {
+    "id": "MA-820",
+    "ticket": 1770,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The proof of a deletion row is a structure check in `configs/lint/tests/*.test.mjs` with the ID of the row in its title. The check passes only when the paths of the row are gone. So the CI job `decisions` refuses a pull request that builds a screen and leaves the files of its prototype.",
+    "reason": "The maintainer, 2026-12-21.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1770",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/split-into-tickets.md"
+    ],
+    "proof": "structure-check"
+  }
+]

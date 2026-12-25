@@ -1,0 +1,391 @@
+[
+  {
+    "id": "AU-16.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens the page General in Settings. The section \"Background activity\", before the section \"Files\", has the row \"Keep awake while agents work\" with the description \"Stop the computer from going to sleep while agents are working, and let it sleep once they finish. Closing a laptop lid still puts it to sleep.\" and a switch that is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-29", "SP-GE-28", "SP-GE-46", "SP-Q102"]
+  },
+  {
+    "id": "AU-16.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person turns the switch \"Keep awake while agents work\" off. The machine Settings file has `background.keepAwakeWhileAgentsWork` with the value `false`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-29", "SP-Q107"]
+  },
+  {
+    "id": "AU-16.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The machine Settings file has `background.keepAwakeWhileAgentsWork` with the value `true`, which is the default. The row \"Keep awake while agents work\" shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-51", "SP-GE-45"]
+  },
+  {
+    "id": "AU-16.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"caffeinate\" into the search of Settings. The results have \"Keep awake while agents work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-29"]
+  },
+  {
+    "id": "AU-16.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Keep awake while agents work\" is on, and a person sends a message in a chat thread. While the agent works, the program of the system that keeps the computer awake runs.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L34"
+    ],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-29", "AS-7308", "AS-2321"]
+  },
+  {
+    "id": "AU-16.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Keep awake while agents work\" is on, and a Run of a Workflow starts. While the Run works, the program of the system that keeps the computer awake runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-39", "AS-7308", "AS-2321"]
+  },
+  {
+    "id": "AU-16.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of one thread works, and the program that keeps the computer awake runs. The turn ends, and the clock moves 2 minutes forward. The program does not run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-29", "SP-GE-39", "AS-2321"]
+  },
+  {
+    "id": "AU-16.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agents of two threads work. The turn of one thread ends, and the clock moves 2 minutes forward. The program that keeps the computer awake still runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-29", "AS-7308"]
+  },
+  {
+    "id": "AU-16.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Run works, and a person closes the window. The program that keeps the computer awake still runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-60", "SP-Q107", "AS-2327"]
+  },
+  {
+    "id": "AU-16.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Keep awake while agents work\" is on, and a person closes the window. A Run of a Workflow starts at its schedule time with no window. The program that keeps the computer awake runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-60", "SP-Q107"]
+  },
+  {
+    "id": "AU-16.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Keep awake while agents work\" is off. A person sends a message in a chat thread. While the agent works, no program keeps the computer awake.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-29"]
+  },
+  {
+    "id": "AU-16.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread works, and a person turns \"Keep awake while agents work\" off. The clock moves 2 minutes forward. The program that keeps the computer awake does not run, and the turn continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["SP-GE-29"]
+  },
+  {
+    "id": "AU-16.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The only thread that works asks for an approval. The clock moves 2 minutes forward with no answer. The program that keeps the computer awake does not run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["AS-7308"]
+  },
+  {
+    "id": "AU-16.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The turn of a thread ends while a Subagent works in its background. The clock moves 2 minutes forward. The program that keeps the computer awake still runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["AS-7308"]
+  },
+  {
+    "id": "AU-16.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens the page General in Settings on a new Data folder. The section \"Background activity\" has the row \"Start Cogwork at login\" with a switch that is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["NW-09", "MA-Q18"]
+  },
+  {
+    "id": "AU-16.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person turns the switch \"Start Cogwork at login\" on. The system gets the request to start Cogwork at login.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["NW-09"]
+  },
+  {
+    "id": "AU-16.18",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Start Cogwork at login\" is on, and a person turns its switch off. The system gets the request not to start Cogwork at login.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["NW-09"]
+  },
+  {
+    "id": "AU-16.19",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Time format\" is \"24-hour\", and the Workflow \"Implement\" is on. A person quits Cogwork on 16 December at 10:00, two issues get the label that \"Implement\" starts on, and the clock moves 3 days forward. The person starts Cogwork. A toast shows \"Cogwork did not run from Dec 16, 10:00 to Dec 19, 10:00, and 2 items waited\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["NW-09", "AS-7112"]
+  },
+  {
+    "id": "AU-16.20",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00, and no other Workflow is on. A person quits Cogwork at 08:50 and starts it at 10:00. No toast with \"Cogwork did not run\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["AS-7112"]
+  },
+  {
+    "id": "AU-16.21",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No Workflow is on, and an issue has the label that the Workflow \"Implement\" starts on. A person quits Cogwork, the clock moves 3 days forward, and the person starts Cogwork. No toast with \"Cogwork did not run\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["AS-7112"]
+  },
+  {
+    "id": "AU-16.22",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The toast \"Cogwork did not run from …\" shows. The clock moves 10 minutes forward. The toast still shows, and it goes when the person closes it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["AS-7112"]
+  },
+  {
+    "id": "AU-17.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run at a schedule time. The agent of the Run calls the Tool `result` with a value, and its turn ends. The Run banner shows \"Done\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-50", "TO-11", "SL-27", "WM-41", "TO-51"]
+  },
+  {
+    "id": "AU-17.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run calls the Tool `result` with a failure and the reason \"The host does not answer\". The Run banner shows \"Not done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-50", "WM-41"]
+  },
+  {
+    "id": "AU-17.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow declares a result with the required field `passed`. The agent of a Run calls the Tool `result` with a failure and with no value. The call does not fail, and the Run banner shows \"Not done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-51", "TO-50", "AS-7312"]
+  },
+  {
+    "id": "AU-17.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow declares a result with the field `passed`, which is true or false. The agent of a Run calls the Tool `result` with the text \"yes\" in `passed`. The call fails with the path of `passed`, and the Run does not end.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-50", "WM-34", "TO-40"]
+  },
+  {
+    "id": "AU-17.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A call of the Tool `result` failed because a field did not fit. The agent calls `result` again in the same turn with a value that fits. The Run banner shows \"Done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-50", "WM-34"]
+  },
+  {
+    "id": "AU-17.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow declares a result with the required field `pull-request`. The agent of a Run calls the Tool `result` with a value that does not have it. The call fails with the path of `pull-request`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["WM-34", "TO-50"]
+  },
+  {
+    "id": "AU-17.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run calls the Tool `result` with a value while a child thread that it started works. The Run does not end while the child works. The child ends, and the Run banner shows \"Done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["WM-41", "CM-12"]
+  },
+  {
+    "id": "AU-17.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The turn of a Run ends, no background work runs, and the agent gave no result. A second turn starts in the same thread, and the fake Harness gets \"Your turn ended without a result. Do not redo the work: call `result` now with the value, or with a failure and the reason.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-08", "AS-7014"]
+  },
+  {
+    "id": "AU-17.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run gave no result after its first turn and after the two turns that the 2 reminders started. The Run banner shows \"Failed\", the Tool `runs` gives the cause \"the agent gave no result\" for the Run, and the fake Harness gets no third reminder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-08", "WM-41"]
+  },
+  {
+    "id": "AU-17.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run gave no result after its first turn, and Cogwork sent one reminder. The agent calls the Tool `result` with a value in the second turn. The Run banner shows \"Done\", and the fake Harness gets no more reminder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-08"]
+  },
+  {
+    "id": "AU-17.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run in plan mode gives its plan, and its turn ends. The Run banner shows \"Plan ready\", and the fake Harness gets no reminder for a result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["MA-509", "TO-08", "MA-325"]
+  },
+  {
+    "id": "AU-17.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run asks a question, and no person answers. The clock moves 10 minutes forward. The fake Harness gets no reminder for a result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-08"]
+  },
+  {
+    "id": "AU-17.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person started a chat thread. The agent of the thread calls the Tool `result`. The call fails, and the thread stays as it is.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-A1", "HI-05", "MA-1023"]
+  },
+  {
+    "id": "AU-17.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The turn of a chat thread that a person started ends with a reply and with no result. The thread is idle, and the fake Harness gets no reminder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-17",
+    "cites": ["TO-A1", "HI-05"]
+  }
+]

@@ -1,0 +1,268 @@
+[
+  {
+    "id": "TH-23.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent called the Tool `mark` with a command that runs and \"this needs the person\", and its turn continues. The row of the thread in the list shows \"Input\", and it does not show \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["MA-1004", "HI-62", "LP-62"]
+  },
+  {
+    "id": "TH-23.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar shows threads with each status. The colour of \"Working\" and \"Input\" is the token `--info-foreground`, the colour of \"Approval\" and \"Stopped\" is `--warning-foreground`, the colour of \"Done\" is `--success-foreground`, and the colour of \"Failed\" is `--destructive`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["MA-629", "MA-605", "MA-608", "MA-610"]
+  },
+  {
+    "id": "TH-23.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person groups the sidebar by Project, and a closed folder has one thread that waits for an approval. The dot in the header of the folder has the colour of the token `--warning`, and not of `--warning-foreground`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["MA-629", "MA-605", "MA-610", "LP-41"]
+  },
+  {
+    "id": "TH-23.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of a Run exists whose Run ended as failed with the cause \"usage limit\". The row of the thread in the list shows \"Failed\", and it does not show \"Limited\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["CM-15", "MA-323", "WR-51", "HA-28", "AS-312"]
+  },
+  {
+    "id": "TH-23.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme is dark, the agent works in one thread, and a second thread waits for an approval. The Working shelf is open. The sidebar shows \"Working\" in `oklch(0.789 0.154 211.53)` and \"Approval\" in `oklch(0.879 0.169 91.605)`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["MA-622", "MA-607", "MA-629"]
+  },
+  {
+    "id": "TH-23.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme is light, the agent works in one thread, and a second thread waits for an approval. The Working shelf is open. The sidebar shows \"Working\" in `oklch(0.52 0.105 223.128)` and \"Approval\" in `oklch(0.545 0.111 85)`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["MA-606", "MA-612", "MA-629"]
+  },
+  {
+    "id": "TH-24.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of the open thread shows, and the focus is in a terminal. A person presses `Mod+Shift+B`. The card continues to show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["KB-76"]
+  },
+  {
+    "id": "TH-25.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card shows, and the terminal drawer and the right panel are closed. In the top bar, \"Toggle thread details\" has the pressed state, and \"Toggle terminal drawer\" and \"Toggle right panel\" do not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-129"]
+  },
+  {
+    "id": "TH-25.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the third icon button at the right of the top bar. The tooltip \"Toggle right panel\" shows below the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-129"]
+  },
+  {
+    "id": "TH-25.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is open, and the focus is in a terminal. A person presses `Mod+Alt+B`. The right panel closes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["KB-9"]
+  },
+  {
+    "id": "TH-25.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is closed, and a person presses `Mod+T`. The menu with \"Thread\", \"Side chat\", \"Terminal\" and \"File\" does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["KB-8"]
+  },
+  {
+    "id": "TH-25.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"README.md\", which a person added, is active in the right panel, and the focus is in the terminal drawer. The person presses `Mod+W`. The tab \"README.md\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["KB-7"]
+  },
+  {
+    "id": "TH-25.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 900 px wide, and a person clicks \"Toggle right panel\" in the top bar. The right panel opens as a sheet at the right, above the chat column.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/rightPanelLayout.ts#L1"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["MA-620", "MA-622"]
+  },
+  {
+    "id": "TH-27.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor and has one completed turn, and the agent works in a second turn that the message \"Refactor the tests\" started. A person starts a side chat and sends the first message in it. The portable handoff that the fake Harness gets has the first turn, and it does not have \"Refactor the tests\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["MA-402", "PH-80", "PH-81"]
+  },
+  {
+    "id": "TH-28.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent wrote a text in a turn that still runs, and a person puts the pointer on that text. \"Fork from this response\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["MA-402", "LP-236"]
+  },
+  {
+    "id": "TH-28.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in the third turn of the open thread, and a person clicks \"Fork from this response\" below the reply of the second turn. The timeline of the new thread shows the messages of the first and the second turn, and no message of the third turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["MA-402", "PH-A3"]
+  },
+  {
+    "id": "TH-28.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread at the reply of its third turn, and then rewinds the first thread to its second message with \"Edit from here\". The timeline of the fork continues to show the messages of the three turns.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["MA-404"]
+  },
+  {
+    "id": "TH-28.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person rewound a thread of three turns to its second message, sent a new message, and forks the thread at the new reply. The timeline of the fork shows the first turn and the new turn, and no message of the two turns that the rewind removed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["MA-404"]
+  },
+  {
+    "id": "TH-28.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has six turns, and a person clicks \"Fork from this response\" below its last reply. The timeline of the new thread shows the last 4 turns and \"Load earlier turns\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["LP-205", "MA-431", "MA-442"]
+  },
+  {
+    "id": "TH-28.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A fork of a thread with six turns shows its last 4 turns, and a person clicks \"Load earlier turns\". The timeline shows the first turn of the first thread, and \"Load earlier turns\" goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["LP-205", "MA-431", "MA-442"]
+  },
+  {
+    "id": "TH-29.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the sidebar shows nine threads, and a person presses `Mod+2`, `Mod+3`, `Mod+4`, `Mod+5`, `Mod+6`, `Mod+7` and `Mod+8`, one after the other. After each key, the main view shows the thread at that place in the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["KB-20", "KB-21", "KB-22", "KB-23", "KB-24", "KB-25", "KB-26"]
+  },
+  {
+    "id": "TH-29.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the thread \"A\", then the thread \"B\", and the focus is in a terminal. The person presses `Mod+[`. The main view continues to show \"B\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["KB-4"]
+  },
+  {
+    "id": "TH-29.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the thread \"A\", then the thread \"B\", went back to \"A\", and put the focus in a terminal. The person presses `Mod+]`. The main view continues to show \"A\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["KB-5"]
+  },
+  {
+    "id": "TH-37.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"Why?\" with the quote \"the port is 9334\" in a side chat that \"Ask in side chat\" opened, and starts the app again. The message in the timeline of the side chat shows the quote \"the port is 9334\" and \"Why?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": ["MA-434", "LP-290"]
+  }
+]

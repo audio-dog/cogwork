@@ -1,0 +1,246 @@
+[
+  {
+    "id": "SH-15.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" has the thread \"Fix the login\". The agent calls the Tool `thread-list` with `search: \"login\"`. The result has that thread with `settled: true`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run of the Workflow \"Review\" has a thread, and the title of the thread does not have \"Review\". The agent calls the Tool `thread-list` with `search: \"Review\"`. The result has the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["WR-Q4", "AS-6404"]
+  },
+  {
+    "id": "SH-15.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The result of the Tool `thread-list` gives the link of the thread \"Fix the login\", and the agent writes the link in its reply. The reply shows a chip with \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404", "AS-6405"]
+  },
+  {
+    "id": "SH-15.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No thread has the text \"zzzz\". The agent calls the Tool `thread-list` with `search: \"zzzz\"`. The result is an empty list, and it is not a failure.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Codex has the Permission mode \"Supervised\". The agent calls the Tool `thread-list`. No approval request shows, and the fake Harness gets the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["IN-03", "TO-23", "AS-6504"]
+  },
+  {
+    "id": "SH-15.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-list` with `search: \"l\"`, a text of 1 character. The agent gets a Tool failure with the path `search`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404", "TO-40"]
+  },
+  {
+    "id": "SH-15.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-list` with a `search` of 201 characters. The agent gets a Tool failure with the path `search`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404", "TO-40"]
+  },
+  {
+    "id": "SH-15.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Projects have one thread each with \"login\" in the title, and the agent works in a thread with no Project. The agent calls the Tool `thread-list` with `search: \"login\"` and no `project`. The result has the two threads.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Fix the login\" works, and the thread \"Repair the docs\" of the same Project is idle. The agent calls the Tool `thread-list` with a `status` that has only the activity *working*. The result has \"Fix the login\", and it does not have \"Repair the docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404", "HI-04"]
+  },
+  {
+    "id": "SH-15.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" has the thread \"Fix the login\", and the open list has the thread \"Repair the docs\". The agent calls the Tool `thread-list` with `settled: true`. The result has \"Fix the login\", and it does not have \"Repair the docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" has the thread \"Fix the login\", and the open list has the thread \"Repair the docs\". The agent calls the Tool `thread-list` with `settled: false`. The result has \"Repair the docs\", and it does not have \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Snoozed\" has the thread \"Fix the login\", and the open list has the thread \"Repair the docs\". The agent calls the Tool `thread-list` with `snoozed: true`. The result has \"Fix the login\", and it does not have \"Repair the docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Snoozed\" has the thread \"Fix the login\", and the open list has the thread \"Repair the docs\". The agent calls the Tool `thread-list` with `snoozed: false`. The result has \"Repair the docs\", and it does not have \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project of the agent has three threads. The agent calls the Tool `thread-list` with `limit: 2`, and then again with `limit: 2` and the `cursor` that the first result gives. The first result has the two newest threads, and the second result has only the third thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project of the agent has 101 threads. The agent calls the Tool `thread-list` with `limit: 200`. The result has 100 threads.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/orchestratorMcp.ts#L376"
+    ],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Projects, \"docs\" and \"api\", have one thread each. The agent calls the Tool `thread-list` with `project: \"all\"`. The result names \"docs\" for the one thread and \"api\" for the other thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Fix the login\" uses \"GPT-5.6\" on Codex, and no turn runs in it. The agent of a second thread calls the Tool `thread-list` with `search: \"login\"`. The result has for \"Fix the login\" the state *idle*, the Harness Codex and the model GPT-5.6.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404", "HI-04"]
+  },
+  {
+    "id": "SH-15.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Fix the login\" works on the branch `fix/parser` and has the linked pull requests #12 and #14. The agent calls the Tool `thread-list` with `search: \"login\"`. The result has for that thread the branch `fix/parser` and the pull requests #12 and #14.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Snoozed\" has the thread \"Fix the login\". The agent calls the Tool `thread-list` with `search: \"login\"`. The result has that thread with `snoozed: true`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run for the Work item #398 \"Repair the parser\" has a thread, and the title of the thread does not have \"#398\". The agent calls the Tool `thread-list` with `search: \"#398\"`. The result has the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["WR-Q4", "AS-6404"]
+  },
+  {
+    "id": "SH-15.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Fix the login\" has a side chat with the message \"Where is the tokenizer?\", and no other thread has the word \"tokenizer\". The agent of a second thread calls the Tool `thread-list` with `search: \"tokenizer\"`. The result is an empty list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  },
+  {
+    "id": "SH-15.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent started the Subagent \"Check the tests\" with the Tool `thread-start`. The agent of a different thread of the same Project calls the Tool `thread-list` with no input. The result does not have \"Check the tests\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-15",
+    "cites": ["AS-6404"]
+  }
+]

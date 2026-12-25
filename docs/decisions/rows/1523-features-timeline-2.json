@@ -1,0 +1,339 @@
+[
+  {
+    "id": "BR-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Visual replies (HTML renders) (T)",
+    "reason": "`html_preview`, `html_render`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "The agent makes a chart, a diagram, or a mockup as an HTML page. The page shows above the reply in a sandbox, and opens full size.",
+    "files": [
+      "docs/user/html-renders.md",
+      "apps/server/src/mcp/toolkits/html/tools.ts",
+      "apps/server/src/mcp/toolkits/html/handlers.ts",
+      "apps/server/src/htmlRender/HtmlRender.ts",
+      "packages/shared/src/htmlRender.ts",
+      "apps/web/src/session-logic.ts",
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "apps/web/src/components/chat/HtmlRenderFrame.tsx",
+      "apps/web/src/components/chat/HtmlRenderDialog.tsx",
+      "apps/web/src/components/files/BrowserDocumentFrame.tsx",
+      "apps/web/src/hooks/useHtmlRenderTheme.ts",
+      "apps/web/src/components/chat/chatCanvasLayout.ts"
+    ],
+    "bears": [
+      "TO-11",
+      "FS-R2",
+      "LP-241",
+      "LP-217",
+      "SP-AP-33",
+      "SP-AP-169",
+      "MA-628",
+      "AM-04",
+      "TO-22",
+      "TO-23",
+      "TO-40",
+      "AS-6902",
+      "AS-6904",
+      "RD-2102",
+      "MA-328",
+      "MD-06"
+    ]
+  },
+  {
+    "id": "BR-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "MCP Apps",
+    "reason": "Claude, Codex only",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "An MCP server shows an interactive UI under its tool call. t3code asks before the app runs a tool that writes, posts a message, or saves a file.",
+    "files": ["docs/user/html-renders.md", "apps/web/src/components/chat/McpAppFrame.tsx"],
+    "bears": []
+  },
+  {
+    "id": "BR-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Mermaid diagrams and LaTeX math",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "does": "Mermaid code blocks show as diagrams . A setting renders LaTeX math.",
+    "files": [
+      "docs/user/appearance.md",
+      "apps/web/src/components/ChatMarkdown.tsx",
+      "apps/web/src/components/chat/MarkdownMermaidCodeBlock.tsx",
+      "apps/web/src/components/chat/MermaidDiagram.tsx",
+      "apps/web/src/components/chat/ExpandedImageDialog.tsx",
+      "apps/web/src/markdown/wordsHast.ts",
+      "packages/shared/src/markdownMath.ts",
+      "apps/web/src/markdown-clipboard.ts"
+    ],
+    "bears": ["LP-248", "SP-AP-57", "SP-AP-169", "RD-1108", "MA-624", "RD-2102", "MA-328"]
+  },
+  {
+    "id": "BR-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Built-in browser tab: address bar, find, zoom",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A browser tab opens beside the thread. It has an address bar, find on page, zoom, a search engine setting, and an \"open links in\" setting.",
+    "files": ["docs/user/browser.md", "apps/web/src/components/preview/PreviewPanel.tsx"],
+    "bears": ["FS-A2"]
+  },
+  {
+    "id": "BR-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Browser profiles and cookie import",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "Profiles keep cookies apart. On desktop the person copies signed-in cookies from Chrome, Safari, Firefox, Zen, or Helium.",
+    "files": ["docs/user/browser-import.md", "apps/web/src/components/settings/BrowserImportWizard.tsx"],
+    "bears": []
+  },
+  {
+    "id": "BR-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Viewport sizes and appearance",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "Fill, freeform, or phone and tablet sizes with rotation. Light, dark, or system.",
+    "files": ["docs/user/browser.md", "apps/web/src/browser/BrowserDeviceToolbar.tsx"],
+    "bears": []
+  },
+  {
+    "id": "BR-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Element picker and annotations",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "The person picks an element or marks an area of the page. It goes to the composer as a chip.",
+    "files": ["docs/user/browser.md", "apps/desktop/src/preview/PickPreload.ts"],
+    "bears": []
+  },
+  {
+    "id": "BR-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Screen recording",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A toolbar button records the browser tab. Settings set the frame rate and show key and mouse presses.",
+    "files": ["docs/user/browser.md", "apps/web/src/browser/browserRecording.ts"],
+    "bears": []
+  },
+  {
+    "id": "BR-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent controls the browser (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "The agent opens tabs, navigates, clicks, types, reads a snapshot, and takes screenshots with `preview_*` tools. The person clicks Take control before they use the tab of the agent.",
+    "files": ["docs/user/browser.md", "apps/server/src/mcp/PreviewAutomationBroker.ts"],
+    "bears": ["TO-11"]
+  },
+  {
+    "id": "BR-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Floating preview",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A tab that the agent opens floats over the chat as a small player.",
+    "files": ["docs/user/browser.md", "apps/web/src/components/preview/ThreadPreviewMiniPlayer.tsx"],
+    "bears": []
+  },
+  {
+    "id": "BR-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Browser on a remote machine",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "does": "Web and mobile get a video stream of a headless Chromium on the host. Desktop loads the page locally through a preview tunnel. The person forwards ports.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/browser/ServerBrowserSurface.tsx"],
+    "bears": []
+  },
+  {
+    "id": "BR-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Default browser on macOS",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "The desktop app can be the default web browser. A link opens in the browser panel of the active thread or in a new thread.",
+    "files": ["docs/user/default-browser.md", "apps/desktop/src/ipc/methods/preview.ts"],
+    "bears": ["FS-A2"]
+  },
+  {
+    "id": "BR-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Screenshot of a browser tab (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A camera button captures the tab. A toast gives **Attach to chat** and **Copy path**. `Shift`-click records.",
+    "files": [
+      "apps/web/src/components/preview/PreviewChromeRow.tsx",
+      "apps/web/src/components/preview/PreviewView.tsx"
+    ],
+    "bears": []
+  },
+  {
+    "id": "BR-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Style editor on a picked element (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "The annotation editor (desktop) changes font, colours, opacity, radius, border, size, padding, margin and gap of the element live. The changes go with the annotation (`styleChanges`).",
+    "files": ["apps/desktop/src/preview/PickPreload.ts", "apps/desktop/src/preview/PickedElementPayload.ts"],
+    "bears": []
+  },
+  {
+    "id": "BR-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Annotation tools: select, region, draw, erase (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "Tools Select, Region, Draw (freehand), Erase. The comment can be dictated. `Enter` attaches the annotation and a screenshot. `Cmd/Ctrl+Enter` sends.",
+    "files": [
+      "apps/desktop/src/preview/PickPreload.ts",
+      "apps/web/src/components/preview/PreviewAnnotationSpeech.tsx"
+    ],
+    "bears": []
+  },
+  {
+    "id": "BR-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Browser tools menu: reload, DevTools, clear cookies and cache (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "The **⋮** menu has Hard reload, Open DevTools, Clear cookies, Clear cache, zoom, and the profile name. Commands `preview.toggle`, `.refresh`, `.focusUrl`, `.zoomIn/Out`, `.resetZoom` have keybindings.",
+    "files": ["apps/web/src/components/preview/PreviewMoreMenu.tsx", "packages/contracts/src/keybindings.ts"],
+    "bears": []
+  },
+  {
+    "id": "BR-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Separate preview window (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "A tab or the floating preview moves into its own window (**Open separate preview window**, **Pop into separate window**).",
+    "files": [
+      "apps/web/src/components/preview/PreviewMoreMenu.tsx",
+      "apps/web/src/components/preview/ThreadPreviewMiniPlayer.tsx",
+      "apps/web/src/browser/serverPictureInPicture.ts"
+    ],
+    "bears": []
+  }
+]

@@ -1,0 +1,388 @@
+[
+  {
+    "id": "AU-05.139",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the conversation beside the editor added one line to \"Implement\", changed one line and removed one line. A person opens the view \"Text\". The gutter has a mark at the added line, at the changed line, and at the place of the removed line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-84", "WE-95"]
+  },
+  {
+    "id": "AU-05.140",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The gutter of the view \"Text\" marks the lines that the agent changed. A person clicks \"Keep\" in the notice. The gutter has no mark of a change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-84"]
+  },
+  {
+    "id": "AU-05.141",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"@linear\" in the instructions part of the view \"Text\" and presses Enter. The text has \"`linear`\" at that place, and the list `requires` in the front matter has \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-85", "WM-25"]
+  },
+  {
+    "id": "AU-05.142",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"@\" in the front matter of the view \"Text\". No menu opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-85"]
+  },
+  {
+    "id": "AU-05.143",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The caret is in a line of the view \"Text\" with no indent. A person presses Tab, and the line moves to the right by two spaces. Shift+Tab moves it back.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-edits.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-86"]
+  },
+  {
+    "id": "AU-05.144",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The caret is at the end of a line of the view \"Text\" with an indent of four spaces. A person presses Enter. The new line has an indent of four spaces.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-86"]
+  },
+  {
+    "id": "AU-05.145",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens \"Implement\". At the right of the editor, the conversation shows the header \"Chat agent\" with \"Open as a thread\", and a composer with the placeholder \"Ask for a change\" and a send button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-90", "WE-91", "WE-D3"]
+  },
+  {
+    "id": "AU-05.146",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person looks at the composer of the conversation beside the editor. It has no model button and no Permission chip.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-91"]
+  },
+  {
+    "id": "AU-05.147",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"Use Codex for this\" in the composer of the conversation and presses Enter. The conversation shows the message, and a turn of the agent starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-91", "WM-70"]
+  },
+  {
+    "id": "AU-05.148",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The conversation is empty, and a Diagnostic stops the open Workflow. A person looks at the text above the composer of the conversation. The first of three or four requests is \"Correct what stops this Workflow\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-92"]
+  },
+  {
+    "id": "AU-05.149",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The conversation of \"Implement\" is empty, and its model is a model of Claude. A person looks at the text above the composer of the conversation. It shows \"Use Codex for this\" and \"Also start when a check fails\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-92"]
+  },
+  {
+    "id": "AU-05.150",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The conversation shows the request \"Use Codex for this\". A person clicks it. The conversation shows it as a message of the person, and the requests go.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-92"]
+  },
+  {
+    "id": "AU-05.151",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Start a Run\". Above the composer of the conversation, the requests are \"Triage each new issue\", \"Review each pull request that an agent opens\" and \"Send me a summary each morning\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-97"]
+  },
+  {
+    "id": "AU-05.152",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Start a Run\", and clicks the request \"Triage each new issue\". The agent creates a Workflow with the Tool `workflows`. The editor shows its name, its Triggers and its instructions, and the switch shows \"Off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-97", "AS-2924"]
+  },
+  {
+    "id": "AU-05.153",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent created \"Triage\" in the conversation beside a new Workflow with empty instructions. A person clicks \"Undo\" in the notice \"The chat agent created this Workflow\". The list of Workflows has no row \"Triage\" and no row \"New Workflow\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-Q4", "WE-18", "AS-2924"]
+  },
+  {
+    "id": "AU-05.154",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the conversation read the Workflow and calls the Tool `workflows` to replace its text, and the turn did not end. The conversation shows the line \"Read the Workflow\", and below it one row for the call.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-93"]
+  },
+  {
+    "id": "AU-05.155",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the conversation replaced the text of \"Implement\", and its turn ended. Below the row of the call, the conversation shows the reply of the agent: \"It runs with Codex now.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent-settings.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-93", "WE-G4"]
+  },
+  {
+    "id": "AU-05.156",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the conversation replaced the text of \"Implement\", which had the revision 1. The conversation shows the row \"workflows · replace\", \"Implement\" and \"revision 1 → 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-94", "WE-95"]
+  },
+  {
+    "id": "AU-05.157",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The conversation shows the row \"workflows · replace\". A person clicks it. The row opens and shows the whole document that the agent sent, with its front matter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-94"]
+  },
+  {
+    "id": "AU-05.158",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the conversation replaced the text of \"Implement\". The header shows \"Revision 2\" and \"Saved\", and the editor shows the new text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-95", "WM-21"]
+  },
+  {
+    "id": "AU-05.159",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A chain Trigger of \"Correct the findings\" has the match \"verdict is rejected\", which stops the Workflow. A person clicks \"Correct what stops this Workflow\". The agent replaces the text with the match \"verdict is changes-requested\". The red banner goes, and the reply shows \"I changed the match to changes-requested, which is the nearest to rejected.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-96", "WE-92"]
+  },
+  {
+    "id": "AU-05.160",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person sends \"Make it better\" in the conversation beside \"Implement\". The agent replies \"What must change: what starts it, the agent, or the instructions?\" and calls no Tool. The header still shows \"Revision 1\", and no notice shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-98"]
+  },
+  {
+    "id": "AU-05.161",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows \"Implement\" with a word that a person changed and did not save. The person asks for a change in the conversation, and the agent calls the Tool `workflows` to replace the text. The call fails with \"This Workflow has a change that is not saved. Save it or discard it, then ask again.\" The editor still shows the word of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-Q1", "AS-2925"]
+  },
+  {
+    "id": "AU-05.162",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person sent a message in the conversation beside \"Implement\". A person opens the Workflow \"Triage\". Its conversation does not show that message. A person opens \"Implement\" again, and the conversation shows it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7005"]
+  },
+  {
+    "id": "AU-05.163",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person sent a message in the conversation beside \"Implement\". A person clicks \"Threads\" at the top of the sidebar. The thread list does not show the conversation.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7005"]
+  },
+  {
+    "id": "AU-05.164",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person sent a message in the conversation beside \"Implement\" and clicks \"Open as a thread\". The main view shows the thread with that message, and the thread list has its row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7005", "WE-90"]
+  },
+  {
+    "id": "AU-05.165",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The default Permission mode is \"Supervised\". The agent of the conversation beside \"Implement\" calls the Tool `workflows` to replace the text. The call has a result, and the header shows \"Revision 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7005", "TO-09"]
+  },
+  {
+    "id": "AU-05.166",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The conversation beside the editor has a reply with a link to the thread \"Fix the layout\". A person clicks the link. The sidebar shows the thread list, and the main view shows that thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WR-82"]
+  },
+  {
+    "id": "AU-05.167",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"Import\" in the heading of the list of Workflows. The breadcrumb of the main view shows \"Import\", and the main view shows an area with \"Drop a Workflow file, or choose one\", and a field with the placeholder \"Or paste the text of a Workflow\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-choose.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-110", "WR-78", "WR-76"]
+  },
+  {
+    "id": "AU-05.168",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The first step of the import is open. A person looks at it. It has no \"Samples\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-110"]
+  },
+  {
+    "id": "AU-05.169",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The first step of the import is open. A person drops the file `implement-github.md` on the area. The step \"Review\" shows the name \"Implement\", \"Starts a Run\" and the file name \"implement-github.md\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-110", "WE-111", "MA-539"]
+  },
+  {
+    "id": "AU-05.170",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The first step of the import is open. A person clicks the area and chooses a Workflow file. The step \"Review\" shows the name of its Workflow.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-110"]
+  },
+  {
+    "id": "AU-05.171",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person pastes the text of a Workflow into the field of the import and clicks \"Review\". The step \"Review\" shows the name of the Workflow and \"Pasted text\" in the place of a file name.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-review.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-110", "WE-111", "MA-539"]
+  },
+  {
+    "id": "AU-05.172",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The field of the import is empty. A person looks at the footer. \"Review\" is disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-import.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-110"]
+  }
+]

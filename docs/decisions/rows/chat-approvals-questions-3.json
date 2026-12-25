@@ -1,0 +1,343 @@
+[
+  {
+    "id": "AQ-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Subagent waits during the turn of its parent. A person clicks \"Stop generation\", and the card above the composer goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "AQ-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a Subagent shows above the composer, and the thread has no approval request of its own. A person sends \"Use a different folder\", and the card stays with \"Decline\" and \"Approve\", and the fake Harness got no decline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["AS-6205", "LP-260"]
+  },
+  {
+    "id": "AQ-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent asks for an approval of a command of 150,000 characters. The card above the composer shows the beginning of the command, then \"… 50,000 characters in the middle are not shown. The text ends with:\", then the end of the command.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["MA-706"]
+  },
+  {
+    "id": "AQ-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent asks for an approval of a command that has the hidden character U+202E in it. The box in the card above the composer shows \"U+202E\" at the place of the character.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-03",
+    "cites": ["MA-707"]
+  },
+  {
+    "id": "AQ-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question with the header \"Old name\", the text \"Keep the old name as an alias for one release?\" and the options \"No alias\" and \"Keep an alias\". A drawer attached above the composer shows the header, the text and the two options.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261", "HI-48"]
+  },
+  {
+    "id": "AQ-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question whose option \"No alias\" has the description \"Rename it everywhere now.\". In the drawer above the composer, the option shows the description below its label.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261", "MA-714"]
+  },
+  {
+    "id": "AQ-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question whose option \"At the next boot\" has the preview \"Boot converges the store.\". In the drawer above the composer, \"Boot converges the store.\" shows below the option.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question with ten options. In the drawer above the composer, the first nine options show the keys \"1\" to \"9\", and the tenth option shows no key.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One question with the options \"No alias\" and \"Keep an alias\" shows, and no text field has the focus. A person presses \"2\", and the drawer goes and the fake Harness gets the answer \"Keep an alias\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One question with the options \"No alias\" and \"Keep an alias\" that takes an own answer shows, and the focus is in the composer. A person presses \"2\", and the composer shows \"2\", and the drawer stays with no selected option.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One question with the options \"No alias\" and \"Keep an alias\" shows, and the focus is in the composer. A person presses Option and \"2\", and the drawer goes and the fake Harness gets the answer \"Keep an alias\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": []
+  },
+  {
+    "id": "AQ-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks one question that takes one option. A person clicks \"No alias\" in the drawer, and the drawer goes and the fake Harness gets the answer \"No alias\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261", "HI-48"]
+  },
+  {
+    "id": "AQ-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks three questions in one request. The drawer above the composer shows the first question and \"1/3\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks one question. The drawer above the composer shows no count of questions.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows the first of three questions, and the question takes one option. A person clicks an option, and the drawer shows the second question and \"2/3\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows the second of three questions. A person clicks \"Previous\", and the drawer shows the first question with the option that the person selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows the first of three questions. It has no button \"Previous\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerPrimaryActions.tsx#L321"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question that takes more than one answer. The options in the drawer have checkboxes, and a click on \"Engine types\" and on \"Docs and ADRs\" selects the two, and the drawer continues to show the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows the first of three questions, which takes more than one answer, and no checkbox is selected. The button \"Next question\" is disabled, and it is enabled after the person selects a checkbox.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows the second of three questions, and the person selected two checkboxes. The person clicks \"Next question\", and the drawer shows the third question and \"3/3\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows the last of three questions, and each question has an answer. A person clicks \"Submit answers\", and the drawer goes and the fake Harness gets the answer of each of the three questions in one answer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261", "MA-713"]
+  },
+  {
+    "id": "AQ-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks one question that takes more than one answer. The button of the drawer is \"Submit answer\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question that takes an own answer. The drawer shows below the options a text field with the placeholder \"Type your own answer\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks one question that takes an own answer. A person types \"Keep it for two releases\" in the text field of the drawer and clicks \"Submit answer\", and the fake Harness gets \"Keep it for two releases\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows a question. A person clicks \"Hide the question and its options\", and the options go, and the drawer shows the header and the text of the question on one line.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer is folded. A person clicks \"Show the question and its options\", and the drawer shows the options again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer is folded, and no text field has the focus. A person presses \"1\", and the drawer stays and the fake Harness got no answer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-04.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows a question that blocks the turn. A person clicks \"Dismiss question without answering\", and the drawer goes, and the timeline shows the line \"Question dismissed\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-04",
+    "cites": ["LP-261", "AS-6103"]
+  }
+]

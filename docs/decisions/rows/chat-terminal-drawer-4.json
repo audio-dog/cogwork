@@ -1,0 +1,413 @@
+[
+  {
+    "id": "TE-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects text on line 3 of \"Terminal 1\", right-clicks it, and clicks \"Add to chat\". The composer shows a chip with \"Terminal 1 line 3\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/terminalContext.ts#L81"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "TE-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No text is selected in the terminal, and a person right-clicks in it. The item \"Add to chat\" of the menu is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L455"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": []
+  },
+  {
+    "id": "TE-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds text of a terminal of the right panel with \"Add to chat\". The composer of the open thread shows the chip.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3854"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": []
+  },
+  {
+    "id": "TE-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add to chat\" for selected text of the terminal. The terminal has no selected text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L894"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": []
+  },
+  {
+    "id": "TE-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the chip \"Terminal 1 lines 2-4\", and a person clicks it. A popover opens with \"Terminal 1\", \"Lines 2–4\" and the text of the three lines.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TerminalContextInlineChip.tsx#L40"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": []
+  },
+  {
+    "id": "TE-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the chip \"Terminal 1 line 3\", and a person clicks it. A popover opens with \"Terminal 1\", \"Line 3\" and the text of the line.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TerminalContextInlineChip.tsx#L39"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": []
+  },
+  {
+    "id": "TE-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Why does this fail?\" and the chip \"Terminal 1 lines 2-4\", and a person sends the message. The Harness gets the text, the name \"Terminal 1\" and the text of the three lines.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L55",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/composerContextReferences.ts#L380"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "TE-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has only the chip \"Terminal 1 line 3\" and no text. A person sends the message. The thread shows a message with the chip.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useComposerSend.ts#L673"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "TE-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the chip \"Terminal 1 lines 2-4\". The bubble of the message shows the chip with a terminal icon, and a click on the chip shows the text of the three lines.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/UserMessageContextChips.tsx#L439"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": ["LP-233", "MA-434"]
+  },
+  {
+    "id": "TE-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the chip \"Terminal 1 lines 2-4\", closed \"Terminal 1\", and started the app again. The bubble of the message shows the chip, and a click on it shows the text of the three lines.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "TE-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the chip \"Terminal 1 lines 2-4\" and the text \"Look at this\". A person clicks \"Remove Terminal 1 lines 2-4\" on the chip and sends the message. The Harness gets \"Look at this\" and no text of the terminal.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": ["LP-290", "AS-4202"]
+  },
+  {
+    "id": "TE-04.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the chip \"Terminal 1 lines 2-4\", and the terminal then writes 20 more lines. A person clicks the chip. The popover shows the text that the person selected.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L55"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": []
+  },
+  {
+    "id": "TE-04.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent question that blocks the turn shows above the composer. A person selects text in the terminal and clicks \"Add to chat\". A toast shows \"Terminal output can't be added to a question answer.\" and \"Answer or dismiss the question first, then add it to chat.\", and the composer has no chip.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatComposer.tsx#L4120"
+    ],
+    "proof": "scenario",
+    "feature": "TE-04",
+    "cites": ["HI-46"]
+  },
+  {
+    "id": "TE-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal shows \"https://example.com/docs\". A person clicks the link. The system browser opens `https://example.com/docs`, and the right panel does not open.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L56"
+    ],
+    "proof": "scenario",
+    "feature": "TE-05",
+    "cites": ["FS-A2"]
+  },
+  {
+    "id": "TE-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal shows \"http://localhost:5173/\". A person clicks the link. The system browser opens `http://localhost:5173/`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L56"
+    ],
+    "proof": "scenario",
+    "feature": "TE-05",
+    "cites": ["FS-A2"]
+  },
+  {
+    "id": "TE-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal shows \"https://example.com/docs\". A person holds `Meta` and clicks the link. The system browser opens `https://example.com/docs`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1211"
+    ],
+    "proof": "scenario",
+    "feature": "TE-05",
+    "cites": ["FS-A2"]
+  },
+  {
+    "id": "TE-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A terminal shows a URL that is longer than one line of the terminal, so that it continues on the next line. A person clicks its second line. The system browser opens the full URL.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminal-links.ts#L400"
+    ],
+    "proof": "scenario",
+    "feature": "TE-05",
+    "cites": ["FS-A2"]
+  },
+  {
+    "id": "TE-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder has the file `src/app.ts`, and a terminal shows \"src/app.ts:12:5\". A person clicks the path. The preferred editor of the person opens `src/app.ts` at line 12.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1226"
+    ],
+    "proof": "scenario",
+    "feature": "TE-05",
+    "cites": ["AS-5403", "SP-Q511"]
+  },
+  {
+    "id": "TE-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opened a file in the second of two editors of the machine before, and a terminal shows \"src/app.ts\". The person clicks the path. The second editor opens `src/app.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-05",
+    "cites": ["SP-Q511", "AS-5403"]
+  },
+  {
+    "id": "TE-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person opened a file in an editor before, and the machine has two editors. A terminal shows \"src/app.ts\", and a person clicks the path. The first editor in the list of the menu \"Choose editor\" opens the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-05",
+    "cites": ["SP-Q511", "AS-5403"]
+  },
+  {
+    "id": "TE-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal shows \"src/missing.ts\", and the working folder has no such file. A person clicks the text. No editor opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L587"
+    ],
+    "proof": "scenario",
+    "feature": "TE-05",
+    "cites": ["AS-5403"]
+  },
+  {
+    "id": "TE-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has no editor other than the file manager of the system, and a terminal shows \"src/app.ts\", the path of a file that exists. A person clicks the path. The file manager gets the path of `src/app.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/editorPreferences.ts#L70",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/editor.ts#L148"
+    ],
+    "proof": "scenario",
+    "feature": "TE-05",
+    "cites": ["SP-Q511", "AS-5403"]
+  },
+  {
+    "id": "TE-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command `python3 -m http.server 4173` runs in a terminal of the open thread, and the details card shows. The card has a section \"Servers\" with a row \"localhost:4173\" and \"Terminal\" with the name of the process below it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L57",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L220"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": ["SP-AP-44", "LP-293"]
+  },
+  {
+    "id": "TE-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command of the agent serves a page on the port 4174 while its turn works. The section \"Servers\" of the details card shows a row \"localhost:4174\" and \"Agent\" with the name of the process below it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L57",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L231"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": ["SP-AP-44", "AS-5404"]
+  },
+  {
+    "id": "TE-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No local server of the open thread runs. The details card has no section \"Servers\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L93"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": ["SP-AP-44"]
+  },
+  {
+    "id": "TE-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A server on the port 4173 runs in a terminal of the thread \"A\", and a person opens the thread \"B\". The details card of \"B\" has no row \"localhost:4173\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/portDiscoveryState.ts#L69"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  },
+  {
+    "id": "TE-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Servers\" shows \"localhost:4173\", and a person clicks the row. The system browser opens `http://localhost:4173`, and the right panel does not open.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L57"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": ["FS-A2"]
+  },
+  {
+    "id": "TE-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Servers\" shows \"localhost:4173\", and a person puts the pointer on the row. A tooltip at the left of the row shows \"Open in your browser.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": ["AS-5407"]
+  },
+  {
+    "id": "TE-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Servers\" shows \"localhost:4173\", and a person puts the pointer on the row. The row shows the button \"Stop localhost:4173\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L302"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  },
+  {
+    "id": "TE-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A server on the port 4173 runs in a terminal, and a person clicks the button \"Stop localhost:4173\" in the details card. The row \"localhost:4173\" goes, and the port 4173 does not answer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L57",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L302"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  },
+  {
+    "id": "TE-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A server on the port 4173 runs in \"Terminal 1\", and a person clicks the button \"Stop localhost:4173\". \"Terminal 1\" stays in the terminal drawer and takes a new command.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/preview/PortScanner.ts#L71"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  },
+  {
+    "id": "TE-06.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A server on the port 4173 runs in a terminal. A person stops it with `Control+C` in the terminal. The row \"localhost:4173\" goes from the details card.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadServersPanel.tsx#L59"
+    ],
+    "proof": "scenario",
+    "feature": "TE-06",
+    "cites": []
+  }
+]

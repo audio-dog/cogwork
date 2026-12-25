@@ -1,0 +1,351 @@
+[
+  {
+    "id": "DI-03.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Diff layout\" on the page \"Diffs & pull requests\" has its reset button. A person puts the pointer on the button. The tooltip is \"Reset to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-110"]
+  },
+  {
+    "id": "DI-03.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `diffs.layout` with the value `wide`. A person opens the page \"Diffs & pull requests\". The row \"Diff layout\" has the reset button \"Reset Diff layout to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-110", "SP-FR-138"]
+  },
+  {
+    "id": "DI-03.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `diffs.layout` with the value `wide`, and the page \"Diffs & pull requests\" is open. A person clicks the reset button of the row \"Diff layout\". The file has no key `diffs.layout`, and the row shows no warning.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-138"]
+  },
+  {
+    "id": "DI-03.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Diff layout\" on the page \"Diffs & pull requests\" shows \"Split\" and its reset button. The file `settings.jsonc` changes by hand, and it does not parse. The row shows no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-112", "SP-FR-116"]
+  },
+  {
+    "id": "DI-03.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is selected in Settings, and its file `projects/<ProjectId>/settings.jsonc` does not parse. A person opens the page \"Diffs & pull requests\" and clicks the select \"Diff colors\". The list of the select opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-116"]
+  },
+  {
+    "id": "DI-03.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and the keyboard focus is on the row \"Diff layout\" of the page \"Diffs & pull requests\". A person presses Space. The list of the select does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-117"]
+  },
+  {
+    "id": "DI-03.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `diffs.layout` with the value `wide`. A person opens the page \"Diffs & pull requests\", and the row \"Diff layout\" shows the warning. The file still has `diffs.layout` with the value `wide`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-132"]
+  },
+  {
+    "id": "DI-03.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is selected in Settings, its file `projects/<ProjectId>/settings.jsonc` does not parse, and `settings.jsonc` has no problem. A person opens the page \"Diffs & pull requests\". The page shows no banner.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-144"]
+  },
+  {
+    "id": "DI-03.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Diffs & pull requests\" and moves the keyboard focus to the switch of the row \"Hide whitespace changes\". The switch has the accessible name \"Hide whitespace changes by default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-3"]
+  },
+  {
+    "id": "DI-03.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is selected on the page Threads of Settings. A person opens the page \"Diffs & pull requests\", and then the page Threads again. The Project picker after \"Applying settings for\" shows \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-69"]
+  },
+  {
+    "id": "DI-04.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the added lines 12 to 15 of `src/a.ts` in the tab \"Diff\" and clicks the plus button beside the last line. The comment field has the accessible name \"Comment on lines +12 to +15\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffCommentAnnotation.tsx#L160"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Look at this\", and the cursor is between \"at\" and \"this\". A person adds a comment to line 12 of `src/a.ts` in the tab \"Diff\". The chip \"a.ts L12\" is on the line of the text, between \"at\" and \"this\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": ["AS-4202"]
+  },
+  {
+    "id": "DI-05.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens `src/a.ts` in the right panel on a new Data folder. The tree of the files shows beside the text, and the header has the button \"Hide file explorer\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1310"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Browse src\" of the path is open and shows the folder `lib`. The folder `lib` goes from the disk, and a person clicks `lib` in the menu. The menu shows \"Retry loading folder\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L143"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Git ignores the folder `src/dist`. A person clicks the arrow \"Browse src\" in the path of the header. The name `dist` in the menu has a muted colour.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L174"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/lib/a.ts` is open in the right panel. A person puts the pointer on \"lib\" in the path of the header. A tooltip shows `src/lib`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L298"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A file of the Project \"cogwork\" is open in the right panel. A person puts the pointer on the first part of the path in the header. A tooltip shows \"cogwork\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L298"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Browse src\" of the path shows the files of `src/lib` and \"Back to src\". A person presses the left arrow key. The menu shows the folders and the files of `src`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L114"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `link.txt` of the working folder is a symbolic link to a file outside it. A person clicks `link.txt` in the tab \"Files\" and types `x`. The right panel shows the text of the file, and the text does not change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/workspace/WorkspaceFileSystem.ts#L399"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder, and its file `src/a.ts` is open in the right panel. The worktree folder goes from the disk. A person closes the tab of the file and presses `Mod+Shift+T`. The panel shows \"The workspace folder could not be accessed.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/filePreviewMode.ts#L31"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": ["KB-85", "AS-304"]
+  },
+  {
+    "id": "DI-05.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects a different font in the row \"Monospace font\" on the page Appearance of Settings, and opens `src/a.ts` in the right panel. The text of the file has that font.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": ["SP-AP-180", "SP-AP-136"]
+  },
+  {
+    "id": "DI-05.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The source of `src/a.ts` is open in the right panel, and the focus is in its text. A person presses `Mod+F`. A search field with the placeholder \"Search\" opens above the text, and the field \"Find in thread\" does not open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1007"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": ["AS-4503"]
+  },
+  {
+    "id": "DI-05.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the open file `src/a.ts` shows \"1 of 3\" for \"token\". A person clicks \"Toggle Replace\", types \"key\" in the field \"Replace\", and clicks \"Replace All\". The file on the disk has \"key\" in place of each \"token\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1007"
+    ],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": []
+  },
+  {
+    "id": "DI-05.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project works in a Scratch folder with the file `notes.md`. A person opens `notes.md` in the right panel. The header shows the path as the parts \"No project\" and \"notes.md\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-05",
+    "cites": ["AS-4406"]
+  },
+  {
+    "id": "DI-06.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project works in a Scratch folder with the file `notes.md`. A person presses `Mod+P`. The file picker shows `notes.md`, with \"No project\" above the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": ["AS-4406"]
+  },
+  {
+    "id": "DI-06.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A file is open beside its tree, and the focus is on the left edge of the tree (\"Resize file explorer\"). A person presses the left arrow key. The tree is 16 px wider.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L92"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A file is open beside its tree, and the focus is on the left edge of the tree (\"Resize file explorer\"). A person presses the right arrow key. The tree is 16 px narrower.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L95"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A file is open beside its tree, and the focus is on the left edge of the tree (\"Resize file explorer\"). A person presses Home. The tree is 160 px wide.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L98"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  },
+  {
+    "id": "DI-06.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is 540 px wide, and a file is open beside its tree. The focus is on the left edge of the tree (\"Resize file explorer\"). A person presses End. The tree grows until the text beside it is 256 px wide, and it does not grow more.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L11"
+    ],
+    "proof": "scenario",
+    "feature": "DI-06",
+    "cites": []
+  }
+]

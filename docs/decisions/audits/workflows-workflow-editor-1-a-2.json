@@ -1,0 +1,322 @@
+[
+  {
+    "area": "workflow-editor",
+    "round": 1,
+    "feature": "AU-05",
+    "read": "0a4d20c2",
+    "listed": 683,
+    "covered": 628,
+    "items": [
+      {
+        "words": "WR-60: the top bar of a Run thread has the three panel controls (details, terminal, right panel). AU-05.311 leaves them out.",
+        "source": "WR-60",
+        "verdict": "in-part",
+        "rows": ["AU-05.311"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.311"]
+        }
+      },
+      {
+        "words": "HA-32: the line is 'Changed to {model} on {Harness}. {account} has no usage left until 14:05.' AU-05.280 quotes only the start and the end.",
+        "source": "HA-32",
+        "verdict": "in-part",
+        "rows": ["AU-05.280"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.280"]
+        }
+      },
+      {
+        "words": "AS-7007: 'Default model' description 'Model for a Run when its Workflow names none. Projects can override it.' and value 'Automatic'. No line (305 lists the five numbers only).",
+        "source": "AS-7007",
+        "verdict": "not-covered",
+        "rows": ["AU-05.304", "AU-05.305"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.377"]
+        }
+      },
+      {
+        "words": "AS-7007: 'Time limit' description 'Stop a Run after this time of work. The time in which it waits for you does not count.' is in no line.",
+        "source": "AS-7007",
+        "verdict": "in-part",
+        "rows": ["AU-05.304", "AU-05.305"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.378"]
+        }
+      },
+      {
+        "words": "AS-7007: 'Runs for one item' description 'At most this many Runs of one Workflow for one Work item in 24 hours.' is in no line.",
+        "source": "AS-7007",
+        "verdict": "in-part",
+        "rows": ["AU-05.304", "AU-05.305"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.379"]
+        }
+      },
+      {
+        "words": "AS-7007: 'Runs at the same time' description 'On this machine, for all Workflows.' is in no line.",
+        "source": "AS-7007",
+        "verdict": "in-part",
+        "rows": ["AU-05.304", "AU-05.305"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.380"]
+        }
+      },
+      {
+        "words": "AS-7007: 'Runs at the same time in one Project' description 'In each Project. Projects can override it.' is in no line.",
+        "source": "AS-7007",
+        "verdict": "in-part",
+        "rows": ["AU-05.304", "AU-05.305"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.381"]
+        }
+      },
+      {
+        "words": "AS-7007: 'Runs in one day' description 'On this machine, for all Workflows. More work waits for the next day.' is in no line.",
+        "source": "AS-7007",
+        "verdict": "in-part",
+        "rows": ["AU-05.304", "AU-05.305"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.382"]
+        }
+      },
+      {
+        "words": "AS-7007: each number is from 1 to 1,000. No line enters 0 or 1001.",
+        "source": "AS-7007",
+        "verdict": "not-covered",
+        "rows": ["AU-05.305"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.383", "AU-05.384"]
+        }
+      },
+      {
+        "words": "AS-7007: a Project file can hold none of these settings. No line.",
+        "source": "AS-7007",
+        "verdict": "not-covered",
+        "rows": ["AU-05.308"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.385"]
+        }
+      },
+      {
+        "words": "AS-7008: 'Pause Runs' is off at the start. No line (see also the conflict with AS-7113).",
+        "source": "AS-7008",
+        "verdict": "not-covered",
+        "rows": ["AU-05.304"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.386"]
+        }
+      },
+      {
+        "words": "AS-7008: description 'Start no new Run. A Run that works continues to its end.' No line.",
+        "source": "AS-7008",
+        "verdict": "not-covered",
+        "rows": ["AU-05.304"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.387"]
+        }
+      },
+      {
+        "words": "AS-7008: a Workflow that sends a message is not affected by the pause. No line.",
+        "source": "AS-7008",
+        "verdict": "not-covered",
+        "rows": ["AU-05.309"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.388"]
+        }
+      },
+      {
+        "words": "AS-7009: a Workflow with a chain Trigger takes the item kinds of the Workflow that the chain names. No line.",
+        "source": "AS-7009",
+        "verdict": "not-covered",
+        "rows": ["AU-05.249"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.389", "AU-05.390"]
+        }
+      },
+      {
+        "words": "AS-7009: a Workflow that also has a schedule can start with no item from the dialog. No line.",
+        "source": "AS-7009",
+        "verdict": "not-covered",
+        "rows": ["AU-05.247"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.391"]
+        }
+      },
+      {
+        "words": "Pause contradiction. AU-05.304/309/310 (AS-7008): Settings row 'Pause Runs', banner at the top of the Workflows main view. AU-06.178-181 (AS-7113): sidebar button 'Scheduling live'/'Paused', banner also above a thread. A builder makes two controls. Keep one assumption and its lines.",
+        "source": "AS-7008",
+        "verdict": "wrong",
+        "rows": ["AU-05.304", "AU-05.309", "AU-05.310"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7008", "AU-05.309", "AU-05.310"]
+        }
+      },
+      {
+        "words": "AU-05.309 row reason 'Runs are paused'; AU-06.179/180 and AS-7111 say 'Scheduling is paused' for the same wait.",
+        "source": "AS-7010",
+        "verdict": "wrong",
+        "rows": ["AU-05.309"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-7010 has the lower number, so it stays, and the area `workflows-page` takes AS-7111 out. NW-22 asks for one closed set, and the reason in AS-7010 is \"Runs are paused\"."
+        }
+      },
+      {
+        "words": "AU-05.233/303 row reason 'The MCP server {name} is not ready'; AS-7111 (AU-06.217) says '{server} is not ready' and that the row, the notice and the Work item page show the same words.",
+        "source": "AS-7010",
+        "verdict": "wrong",
+        "rows": ["AU-05.233", "AU-05.303"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-7010 has the lower number, so it stays, and the area `workflows-page` takes AS-7111 out. NW-22 asks for one closed set, and the reason in AS-7010 is \"The MCP server {name} is not ready\"."
+        }
+      },
+      {
+        "words": "AU-05.244 reason '1 of 1 Runs today'; AS-7111 gives 'The limit of Runs for today is used' for the same wait. AS-7010 and AS-7111 are two closed sets (NW-22): merge them.",
+        "source": "AS-7010",
+        "verdict": "wrong",
+        "rows": ["AU-05.244"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-7010 has the lower number, so it stays, and the area `workflows-page` takes AS-7111 out. NW-22 asks for one closed set, and the reason in AS-7010 is \"{n} of {n} Runs today\"."
+        }
+      },
+      {
+        "words": "AU-05.301 banner '... It lists no Project' and chip 'No Project'; PJ-13.24 (AS-3804) shows '... It has no project. Choose a project.' for the same act. AS-3804 and AS-7015 give two Diagnostics.",
+        "source": "AS-7015",
+        "verdict": "wrong",
+        "rows": ["AU-05.301"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7015", "AU-05.301"]
+        }
+      },
+      {
+        "words": "AS-7023 ends the Run as 'not done' with cause 'the agent reported done, and the condition is still true'; AS-7120 (AU-06.102) keeps the end 'done' in the Run record with cause e.g. 'The check is still red'. The Tool runs and a chain Trigger differ.",
+        "source": "AS-7023",
+        "verdict": "wrong",
+        "rows": ["AU-05.284"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-7023 has the lower number, so it stays, and the area `workflows-page` takes AS-7120 out. NW-03 sends such an item to the person, and WM-46 makes a Park only of a Run that ended as not done, failed or cancelled."
+        }
+      },
+      {
+        "words": "AS-7011 causes ('the time limit of {time}', '3 continuations in a row', 'usage limit', not done = reason of the agent; 'the group in Needs you has the cause as its name') contradict AS-7104 used by AU-06.100-105 ('The time limit of {n} hours', 'The Harness stopped', 'A usage limit', 'The agent did not do it').",
+        "source": "AS-7011",
+        "verdict": "wrong",
+        "rows": ["AU-05.287", "AU-05.288"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7011"]
+        }
+      },
+      {
+        "words": "AU-05.243 quotes 'No free slot'; no cited row has it. The words are in WR-65 (and AS-7111): cite one.",
+        "source": "WM-50",
+        "verdict": "wrong",
+        "rows": ["AU-05.243"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.243"]
+        }
+      },
+      {
+        "words": "AU-05.245 quotes 'a Run is active' and cites only WM-50, which does not have it. The words are in WM-37: cite it.",
+        "source": "WM-50",
+        "verdict": "wrong",
+        "rows": ["AU-05.245"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.245"]
+        }
+      },
+      {
+        "words": "AU-05.238/239 say 'The row of the issue shows ...' and name no list or filter. Say: with the filter 'Runs' on, in the group 'Queued'.",
+        "source": "HA-27",
+        "verdict": "wrong",
+        "rows": ["AU-05.238", "AU-05.239"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.238", "AU-05.239"]
+        }
+      },
+      {
+        "words": "AU-05.76 has two results ('@tdd' or the text before it), so a Scenario cannot check one; Cmd+Shift+Z redo is in no row.",
+        "source": "MA-539",
+        "verdict": "wrong",
+        "rows": ["AU-05.76"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.76"]
+        }
+      },
+      {
+        "words": "AU-05.77 needs an input method, which is not in 'What a Scenario can do' (add the ability to verification-proof or use a module-test assumption). 'No menu opens' is in no row, and the input has no '@'.",
+        "source": "MA-539",
+        "verdict": "wrong",
+        "rows": ["AU-05.77"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.77"]
+        }
+      },
+      {
+        "words": "AU-05.224 'The timeline shows that the setup action ran' describes a text and does not name the part or quote its words.",
+        "source": "SP-A2",
+        "verdict": "wrong",
+        "rows": ["AU-05.224"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AU-05.224"]
+        }
+      },
+      {
+        "words": "WR-65 (words of the queued row and its reasons, the notice of a queued entry) bears on these lines and is not in the bears of AU-05.",
+        "source": "WR-65",
+        "verdict": "not-covered",
+        "rows": ["AU-05.236", "AU-05.243"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-65", "AU-05.236", "AU-05.243"]
+        }
+      },
+      {
+        "words": "files: apps/server/src/mcp/toolkits/workflow/tools.ts and handlers.ts (the Tool t3_workflow) are not listed.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": [],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "CD-07 needs the files in the feature that builds the thing. The Tool `runs` (WM-70) is AU-14, whose `files` have `tools.ts` and `handlers.ts` of the workflow toolkit. The agent of a thread in t3code does not get `t3_workflow` (`hiddenFromThreads`)."
+        }
+      },
+      {
+        "words": "files: apps/server/src/workflows/Workflows.ts (the service that starts and holds Runs) is not listed.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": [],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "CD-07 needs the files that hold the behaviour. `Workflows.ts` has only the interface of the service, its errors and its disabled form. `WorkflowEngine.ts`, which is in `files`, makes the service and starts the Runs. AU-08 lists `Workflows.ts`."
+        }
+      }
+    ]
+  }
+]

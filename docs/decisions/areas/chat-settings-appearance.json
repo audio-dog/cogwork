@@ -1,0 +1,721 @@
+[
+  {
+    "slug": "settings-appearance",
+    "spec": "chat",
+    "about": "themes, fonts, and the display, chat and interface options",
+    "features": ["ST-06", "ST-07", "ST-08", "ST-09", "ST-10", "ST-11", "ST-12", "ST-26", "ST-28", "ST-20"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3301,
+      "to": 3399
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-notes-sp-ge-35-to-sp-ge-50.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7848045640",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "notHere": [
+      {
+        "row": "LO-3",
+        "reason": "The row cuts the chip \"Environment\" of the editor for a thread row. TH-40 has it."
+      },
+      {
+        "row": "LO-4",
+        "reason": "The row cuts two buttons of the editor for a thread row. TH-40 has it."
+      },
+      {
+        "row": "SP-Q100",
+        "reason": "The row is about the chip \"Harness\" of the editor for a thread row. TH-40 has it."
+      },
+      {
+        "row": "SP-AP-191",
+        "reason": "The row is about the dialog \"Sidebar thread rows\". TH-40 has it."
+      },
+      {
+        "row": "SP-AP-172",
+        "reason": "The row is about the layout of a thread row in the sidebar. TH-40 has it."
+      },
+      {
+        "row": "SP-AP-173",
+        "reason": "The row is about the drag of a chip in the dialog \"Sidebar thread rows\". TH-40 has it."
+      },
+      {
+        "row": "SP-AP-174",
+        "reason": "The row is about the keyboard move of a chip in the dialog \"Sidebar thread rows\". TH-40 has it."
+      },
+      {
+        "row": "SP-AP-175",
+        "reason": "The row is about the status text on a thread row. TH-40 has it."
+      },
+      {
+        "row": "SP-AP-176",
+        "reason": "The row is about the check of the layout of a thread row. TH-40 has it."
+      },
+      {
+        "row": "SP-AP-235",
+        "reason": "The row is about what the dialog \"Sidebar thread rows\" keeps. TH-40 has it."
+      },
+      {
+        "row": "SP-AP-237",
+        "reason": "The row is about the bars form of effort in the composer. MO-15 and CO-21 have it."
+      },
+      {
+        "row": "SP-GE-48",
+        "reason": "The row is about the description of \"Working section\" on the page General. TH-13 has it."
+      },
+      {
+        "row": "GC-33",
+        "reason": "The row is about the cleanup of Scratch folders. GI-09 has it."
+      },
+      {
+        "row": "SP-FR-258",
+        "reason": "The row is about the page that Settings opens on, and the Project that is selected. The area settings-frame has the frame of Settings."
+      },
+      {
+        "row": "SP-Q409",
+        "reason": "The row is about the checks for a new version of a Harness CLI. PS-07 has it."
+      },
+      {
+        "row": "SP-Q412",
+        "reason": "The row is about the sign-in methods of a Harness. PS-03 has it."
+      },
+      {
+        "row": "SP-HA-102",
+        "reason": "The row is about the select \"Sign-in method\" of a Harness. PS-03 has it."
+      },
+      {
+        "row": "SP-HA-300",
+        "reason": "The row is about the model choices of a Harness account. MO-08, MO-09 and MO-12 have it."
+      },
+      {
+        "row": "SP-HA-301",
+        "reason": "The row is about the update of a Harness CLI. PS-07 has it."
+      },
+      {
+        "row": "SP-HA-302",
+        "reason": "The row is about the usage access of an account. US-02 has it."
+      },
+      {
+        "row": "SP-KB-12",
+        "reason": "The row is about the button that opens `keybindings.jsonc`. ST-32 has it."
+      },
+      {
+        "row": "SP-KB-70",
+        "reason": "The row is about a warning on a default keybinding. ST-03 has it."
+      },
+      {
+        "row": "SP-Q511",
+        "reason": "The row is about the editor that opens `keybindings.jsonc`. GI-15 has it, and the area settings-frame reads its source."
+      },
+      {
+        "row": "SP-KB-Q4",
+        "reason": "The row is about the condition of a keybinding in a text field. TE-12 has it."
+      },
+      {
+        "row": "SP-KB-Q5",
+        "reason": "The row is about the key that a desktop menu item shows. ST-24 has it."
+      },
+      {
+        "row": "SP-KB-Q7",
+        "reason": "The row is about the approval of the Skills of a dependency. It is about the build process, and no feature of this area has a dependency on it."
+      },
+      {
+        "row": "SP-PR-279",
+        "reason": "The row is about the confirmation of \"Remove project\". PJ-13 has it."
+      },
+      {
+        "row": "SP-PR-86",
+        "reason": "The row is about a Project file that does not parse. PJ-09 has it."
+      },
+      {
+        "row": "SP-AR-40",
+        "reason": "The row is about the order of the page Archive. TH-17 has it."
+      },
+      {
+        "row": "SP-AR-35",
+        "reason": "The row is about the threads of an archived Project. TH-17 has it."
+      },
+      {
+        "row": "SP-D20",
+        "reason": "The row is about the sign-in to an MCP server. MS-07 has it."
+      },
+      {
+        "row": "SP-WT-100",
+        "reason": "The row is replaced by SP-WT-101."
+      },
+      {
+        "row": "SP-WT-101",
+        "reason": "The row is about the settings of worktrees in the Project file. GI-04 has it."
+      },
+      {
+        "row": "SP-WT-7",
+        "reason": "The row is about \"Start from remote\". GI-16 has it."
+      },
+      {
+        "row": "SP-Q107",
+        "reason": "The row is about \"Keep awake while agents work\". AU-16 has it."
+      },
+      {
+        "row": "SP-TH-118",
+        "reason": "The row says which keys a Project file can hold on the page Threads. ST-28 has the same rule in SP-TH-102 and SP-TH-128."
+      },
+      {
+        "row": "SP-TO-25",
+        "reason": "The row is replaced by SP-D20."
+      },
+      {
+        "row": "SP-Q320",
+        "reason": "The row is replaced by SP-D20."
+      },
+      {
+        "row": "SP-MP-70",
+        "reason": "The row is replaced by SP-MP-71."
+      },
+      {
+        "row": "SP-TO-153",
+        "reason": "The row is about an MCP server for one Project. MS-02 has it."
+      },
+      {
+        "row": "SP-TO-154",
+        "reason": "The row is about the plugins of a Harness. MS-05 has it."
+      },
+      {
+        "row": "AS-301",
+        "reason": "Not ST-20: the row is about the status word of a thread row, and it names ST-20 only to say that the window title shows no status. ST-20 is Later."
+      },
+      {
+        "row": "SP-AP-10",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-23",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-161",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-198",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-199",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-200",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-201",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-202",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-203",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-204",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-205",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-206",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-207",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-208",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-209",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-210",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-211",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-212",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-AP-213",
+        "reason": "Not ST-08: the row is about the theme editor or a theme card, and ST-07 builds the two."
+      },
+      {
+        "row": "SP-CH-4",
+        "reason": "Not ST-11: the row is about the page Chat, and ST-12 has it."
+      }
+    ],
+    "toOthers": [
+      {
+        "row": "SP-GE-35",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-GE-35",
+        "feature": "NO-04"
+      },
+      {
+        "row": "SP-GE-35",
+        "feature": "PJ-16"
+      },
+      {
+        "row": "SP-GE-35",
+        "feature": "US-09"
+      },
+      {
+        "row": "SP-GE-35",
+        "feature": "TL-12"
+      },
+      {
+        "row": "SP-GE-35",
+        "feature": "TE-09"
+      },
+      {
+        "row": "SP-GE-36",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-GE-37",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-GE-38",
+        "feature": "PJ-16"
+      },
+      {
+        "row": "SP-GE-39",
+        "feature": "AU-16"
+      },
+      {
+        "row": "SP-GE-40",
+        "feature": "ST-32"
+      },
+      {
+        "row": "SP-GE-41",
+        "feature": "ST-32"
+      },
+      {
+        "row": "SP-GE-42",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-43",
+        "feature": "ST-32"
+      },
+      {
+        "row": "SP-GE-44",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-46",
+        "feature": "AU-16"
+      },
+      {
+        "row": "SP-GE-47",
+        "feature": "ST-32"
+      },
+      {
+        "row": "SP-GE-49",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-GE-50",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-GE-50",
+        "feature": "NO-04"
+      },
+      {
+        "row": "SP-GE-55",
+        "feature": "TL-12"
+      },
+      {
+        "row": "SP-GE-56",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-GE-57",
+        "feature": "NO-04"
+      },
+      {
+        "row": "SP-GE-58",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-GE-59",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-GE-60",
+        "feature": "NO-01"
+      },
+      {
+        "row": "SP-GE-60",
+        "feature": "AU-16"
+      },
+      {
+        "row": "SP-AP-133",
+        "feature": "CO-12"
+      },
+      {
+        "row": "SP-AP-134",
+        "feature": "CO-12"
+      },
+      {
+        "row": "SP-AP-135",
+        "feature": "CO-12"
+      },
+      {
+        "row": "SP-AP-181",
+        "feature": "CO-12"
+      },
+      {
+        "row": "SP-AP-169",
+        "feature": "TL-12"
+      },
+      {
+        "row": "SP-AP-169",
+        "feature": "MO-15"
+      },
+      {
+        "row": "SP-AP-169",
+        "feature": "BR-12"
+      },
+      {
+        "row": "SP-AP-180",
+        "feature": "TL-12"
+      },
+      {
+        "row": "SP-AP-192",
+        "feature": "TH-40"
+      },
+      {
+        "row": "SP-AP-195",
+        "feature": "TL-12"
+      },
+      {
+        "row": "SP-AP-195",
+        "feature": "MO-15"
+      },
+      {
+        "row": "SP-AP-233",
+        "feature": "MO-15"
+      },
+      {
+        "row": "SP-CH-4",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "CO-01"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "CO-22"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "TC-04"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "SH-05"
+      },
+      {
+        "row": "SP-CH-20",
+        "feature": "CO-01"
+      },
+      {
+        "row": "SP-CH-20",
+        "feature": "CO-22"
+      },
+      {
+        "row": "SP-CH-20",
+        "feature": "TC-04"
+      },
+      {
+        "row": "SP-CH-20",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SP-CH-20",
+        "feature": "SH-05"
+      },
+      {
+        "row": "KB-71",
+        "feature": "ST-04"
+      },
+      {
+        "row": "KB-72",
+        "feature": "ST-04"
+      },
+      {
+        "row": "MA-609",
+        "feature": "TL-4"
+      },
+      {
+        "row": "MA-Q11",
+        "feature": "ST-31"
+      },
+      {
+        "row": "SP-TH-76",
+        "feature": "TC-01"
+      },
+      {
+        "row": "SP-TH-90",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-1145",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-FR-190",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-FR-241",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-FR-256",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-HA-303",
+        "feature": "PS-05"
+      },
+      {
+        "row": "SP-HA-329",
+        "feature": "PS-03"
+      },
+      {
+        "row": "SP-HA-226",
+        "feature": "PS-07"
+      },
+      {
+        "row": "SP-KB-203",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-210",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-212",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-213",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-Q510",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-Q1",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-Q1",
+        "feature": "PJ-08"
+      },
+      {
+        "row": "SP-KB-Q2",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-Q3",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-Q6",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-Q8",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-Q9",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-Q234",
+        "feature": "PJ-12"
+      },
+      {
+        "row": "SP-PR-262",
+        "feature": "PJ-09"
+      },
+      {
+        "row": "SP-PR-276",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-PR-277",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-PR-280",
+        "feature": "GI-01"
+      },
+      {
+        "row": "SP-PR-87",
+        "feature": "PJ-09"
+      },
+      {
+        "row": "SP-PR-88",
+        "feature": "PJ-09"
+      },
+      {
+        "row": "SP-PR-128",
+        "feature": "PJ-05"
+      },
+      {
+        "row": "SP-PR-237",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-Q224",
+        "feature": "PJ-05"
+      },
+      {
+        "row": "SP-D1",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-D19",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-D21",
+        "feature": "GI-08"
+      },
+      {
+        "row": "SP-D21",
+        "feature": "GI-09"
+      },
+      {
+        "row": "SP-WT-97",
+        "feature": "GI-09"
+      },
+      {
+        "row": "SP-WT-98",
+        "feature": "GI-08"
+      },
+      {
+        "row": "SP-WT-99",
+        "feature": "GI-08"
+      },
+      {
+        "row": "SP-WT-99",
+        "feature": "GI-09"
+      },
+      {
+        "row": "SP-SC-115",
+        "feature": "GI-13"
+      },
+      {
+        "row": "SP-SC-115",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-SC-116",
+        "feature": "SC-01a"
+      },
+      {
+        "row": "SP-TH-109",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-TO-24",
+        "feature": "MS-07"
+      },
+      {
+        "row": "SP-TO-33",
+        "feature": "MS-07"
+      },
+      {
+        "row": "SP-TO-34",
+        "feature": "MS-07"
+      },
+      {
+        "row": "SP-TO-132",
+        "feature": "MS-07"
+      },
+      {
+        "row": "SP-TO-135",
+        "feature": "MS-07"
+      },
+      {
+        "row": "SP-TO-155",
+        "feature": "MS-07"
+      },
+      {
+        "row": "SP-Q324",
+        "feature": "MS-07"
+      },
+      {
+        "row": "SP-MP-48",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-MP-71",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "QG-1",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "QG-2",
+        "feature": "MS-07"
+      },
+      {
+        "row": "QG-3",
+        "feature": "GI-08"
+      },
+      {
+        "row": "QG-3",
+        "feature": "GI-09"
+      },
+      {
+        "row": "SP-Q13",
+        "feature": "ST-01"
+      }
+    ]
+  }
+]

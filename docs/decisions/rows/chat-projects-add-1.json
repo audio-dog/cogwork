@@ -1,0 +1,370 @@
+[
+  {
+    "id": "PJ-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu of the sidebar is open. A person clicks \"Add project\". The Add Project browser opens with the heading \"Sources\" and the rows \"New project\", \"Local folder\", \"Git URL\" and \"GitHub repository\", in this order.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L56",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1286"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["LP-20"]
+  },
+  {
+    "id": "PJ-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the command palette and clicks \"Add project\". The palette shows the heading \"Sources\" with the row \"Local folder\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1863"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser is open from the command palette. A person clicks the button \"Back\" at the left of its text field, and the palette shows its commands again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3518"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser is open and shows its sources. The row \"Local folder\" has the description \"Browse a folder on disk\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1278"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has no value, and the Add Project browser shows its sources. A person clicks \"Local folder\". The text field has the text \"~/\", and the list below the heading \"Directories\" shows the folders of the home folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L822"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["SP-TH-79", "SP-TH-8"]
+  },
+  {
+    "id": "PJ-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has the value \"~/sites\", and the Add Project browser shows its sources. A person clicks \"Local folder\". The text field has the text \"~/sites/\", and the list shows the folders of `~/sites`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["SP-TH-79"]
+  },
+  {
+    "id": "PJ-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows the folders \"design-tokens\" and \"docs\" of `~/sites`. A person types \"~/sites/des\" in the text field. The list has the row \"design-tokens\" and no row \"docs\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L956"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows the folders of `~/sites`. A person clicks the row \"..\" at the top of the list. The text field has the text \"~/\", and the list shows the folders of the home folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L794"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows the folders of `~/sites`. A person clicks the row \"docs\". The text field has the text \"~/sites/docs/\", and the list shows the folders of `~/sites/docs`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2721"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text field of the Add Project browser has the path of the folder `~/sites/docs`, and no row of the list has the highlight. The button at the end of the field shows \"Add\" and the key \"Enter\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2961"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text field of the Add Project browser has the text \"~/sites/docs/\". A person clicks \"Add\". The browser closes, and the Projects menu of the sidebar has the row \"docs\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L56"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["LP-20"]
+  },
+  {
+    "id": "PJ-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds the folder `~/sites/docs` with the Add Project browser. The main view shows the home screen with the headline \"What should we build in docs?\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2365"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows the folders of `~/sites`, and a row of the list has the highlight. The button at the end of the text field shows \"Add\" and the key \"⌘ Enter\" on macOS, and the footer shows the hint \"Select\" for the key \"Enter\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2973"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types the path \"~/sites/new-idea\", which is not on the disk, in the Add Project browser. The button shows \"Create & Add\", and the list shows \"Press Enter to create this folder and add it as a project.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3610"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text field of the Add Project browser has the path \"~/sites/new-idea\", which is not on the disk. A person presses Enter. The folder `~/sites/new-idea` is on the disk, and the Projects menu of the sidebar has the row \"new-idea\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2338"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows the folders of `~/sites`. The footer has the hints \"Navigate\", \"Back\" and \"Close\", and the button \"Open in Finder\" on macOS.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteContent.tsx#L85",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3473"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Add Project browser shows the folders of `~/sites`. A person clicks \"Open in Finder\" in the footer and chooses the folder `~/work/billing` in the folder dialog of the system. The Projects menu of the sidebar has the row \"billing\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3473"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Project is open, and a person types \"./docs\" in the text field of the Add Project browser. The list shows \"Relative paths require an active project.\", and the button \"Add\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3607"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text field of the Add Project browser has the path of a folder that is not a Project. A person presses Escape. The browser closes, and the Projects menu of the sidebar has no row for the folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteContent.tsx#L108"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/sites/notes` has no `.git` folder, and the machine has no GitHub credential. A person adds the folder with the Add Project browser. The Projects menu has the row \"notes\", and no dialog asks for GitHub or for an issue tracker.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["PM-05"]
+  },
+  {
+    "id": "PJ-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds a folder with the Add Project browser and sends a first message in the new Project. The agent starts in the folder, and no dialog asks the person to trust the folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["PM-06", "PM-05"]
+  },
+  {
+    "id": "PJ-01.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/sites/shop` has a Project file that offers an action \"Install\". A person adds the folder with the Add Project browser and selects the Project on the page Projects of Settings. The section \"Actions\" shows \"No actions configured.\" and the button \"Import scripts\", and the command of \"Install\" did not run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["PM-06"]
+  },
+  {
+    "id": "PJ-01.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A folder is a Project already, and its last thread is open in the thread list. A person adds the same folder with the Add Project browser. The main view shows that thread, and the Projects menu has one row for the folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2284"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["AS-3702", "PM-05"]
+  },
+  {
+    "id": "PJ-01.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder that Cogwork made. A person adds that worktree folder with the Add Project browser. A toast shows \"Failed to add project\" with \"This folder is a worktree folder that Cogwork made. Add the Project folder instead.\", and the Projects menu has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["PM-05", "AS-3703"]
+  },
+  {
+    "id": "PJ-01.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project `~/sites` holds the Repository `~/sites/cogwork`. A person adds the folder `~/sites/cogwork` with the Add Project browser. The Projects menu has the rows \"sites\" and \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["PM-07"]
+  },
+  {
+    "id": "PJ-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags a folder from the file manager over the sidebar and does not drop it. The sidebar shows \"Drop folders to add projects\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarFolderDrop.tsx#L138"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drops the folder `~/sites/docs` on the sidebar. The Projects menu has the row \"docs\", and the main view shows the home screen with the headline \"What should we build in docs?\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L56",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarFolderDrop.tsx#L67"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drops the folders \"api\" and \"web\" together on the sidebar. The Projects menu has a row for each of the two, and the headline of the home screen names \"web\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarFolderDrop.tsx#L67"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": []
+  },
+  {
+    "id": "PJ-01.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drops a file on the header of the sidebar. A toast shows \"Only folders can be added as projects\" with \"Drop files on the composer to attach them.\", and the Projects menu has no new row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarFolderDrop.tsx#L125"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-01",
+    "cites": ["AS-3704"]
+  }
+]

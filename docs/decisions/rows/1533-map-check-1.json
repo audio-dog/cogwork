@@ -1,0 +1,62 @@
+[
+  {
+    "id": "MA-1101",
+    "ticket": 1533,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Local Storage of the window is in `cache/desktop/`, so a person who deletes `cache/` loses each value that is only there. Today these are the theme, the layout of the right panel, and the dismissed alerts: they go back to their defaults. Electron cannot put Local Storage and the HTTP cache in different folders. So a value that a person must not lose is not only in Local Storage: a setting is in a Settings file. Read in source.",
+    "reason": "`sessionData` is `cache/desktop/` (DF-06). The theme goes to the daemon (SET-23).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-10-the-data-folder-is-sorted-by-kind.md"
+    ],
+    "proof": {
+      "none": "a fact for the build"
+    }
+  },
+  {
+    "id": "MA-1102",
+    "ticket": 1533,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The backup of a database file is a rename from the root of the Data folder to `cache/backups/`. A rename works only on one volume, so `cache/` must be on the volume of `control.db` and `threads.db`. So the build gives `cache/` no location of its own outside the Data folder. The backup of `threads.db` (SS-12) uses the same rename. Read in source.",
+    "reason": "ADR 0015, amendment of 2026-12-10. DF-05.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-10-the-data-folder-is-sorted-by-kind.md"
+    ],
+    "proof": {
+      "none": "a fact for the build"
+    }
+  },
+  {
+    "id": "MA-1103",
+    "ticket": 1533,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Two entries of `cache/` have no limit on size or age: `cache/perf/` (performance evidence) and `cache/diagnostics/`. The third entry with no limit, the resources of a Run that stopped without its cleanup, goes with `cache/run-plans/` (DF-03). This is not solved. The daemon writes a diagnostics file only after a fatal error, or when the person turns on profiling, and one file can be large. On 2026-12-10 the entries had 660 KB and 0. Ran.",
+    "reason": "The ticket names them under \"Not solved here\". Each other entry of `cache/` has a limit.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-10-the-data-folder-is-sorted-by-kind.md"
+    ],
+    "proof": {
+      "none": "a known gap, no decision asks for a limit"
+    }
+  },
+  {
+    "id": "MA-1104",
+    "ticket": 1533,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`disk-cache-size` limits only the HTTP cache of the window. The code cache of Chromium has no Electron switch, and it can grow to 320 MiB in a development session. Cogwork does not limit it. Read in source (Chromium 150, `net/disk_cache/cache_util.cc`).",
+    "reason": "The ticket names it under \"Not solved here\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-10-the-data-folder-is-sorted-by-kind.md"
+    ],
+    "proof": {
+      "none": "a known gap, nothing to build"
+    }
+  }
+]

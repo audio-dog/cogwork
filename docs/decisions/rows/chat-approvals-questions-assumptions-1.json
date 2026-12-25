@@ -1,0 +1,69 @@
+[
+  {
+    "id": "AS-6101",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-45 and LP-259 say that a message that a person sends while an approval request waits declines the request and goes to the agent as a steer, and that on Claude Code the text is the reason of the decline. No row says if the agent then gets the text two times. On Claude Code the agent gets the text one time, as the reason of the decline of each request that shows, and it gets no steer. The timeline shows the text one time, as a message of the person. The question about the push hooks (AQ-07) is different: a Cogwork Tool holds it, and its decline is a fixed failure (MA-1001). So on each Harness the text goes to the agent as a steer after that decline, and the placeholder of the composer is \"Send a message to decline and redirect the agent\". The other choice: the agent gets the text as the reason and also as a steer.",
+    "reason": "The reason of the decline is in the turn, so the agent reads the text immediately. t3code sends the text only as the reason on Claude Code (read in source, `useComposerSend.ts`). The prototype shows the text as a message of the person. t3code sends the text as a message for a request that takes no reason, and shows the placeholder without \"feedback\" for it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6102",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-46 says that the text of the composer is the answer when a question blocks the turn, and LP-261 permits many questions in one request. In the prototype, a send of the composer ends the full request with an answer to the first question only. The text of the composer is the own answer to the question that the drawer shows. It replaces the selected option and the text in the text field of the drawer. A send then shows the next question, and on the last question it sends all answers. This is true also for a question that does not block the turn (AQ-06): the answer then goes to the agent as a message (HI-46). The other choice: a send of the composer ends the request, as in the prototype.",
+    "reason": "The agent waits for an answer to each question of the request (MA-713). t3code does the same: the composer holds the own answer of the question that shows.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6103",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-261 gives each question the control \"Dismiss question without answering\", and the prototype shows it on a question that blocks the turn. No row says what the agent gets. The control shows on each question. When the question blocks the turn, a dismiss ends the request, the agent gets an answer that no choice was made because the person dismissed the question, and the turn continues. The other choice: the control shows only on a question that does not block the turn, as in t3code, where the person answers a question that blocks or stops the turn.",
+    "reason": "The prototype and the inventory give the dismiss for each question. A person who wants to stop the turn has \"Stop generation\".",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6104",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-62 gives a thread row the word \"Input\" when a question waits, and MA-1004 counts only a request that blocks the agent. A question of AQ-06 does not block. It does not change the status of the thread: the row shows \"Working\" while the turn runs, and \"Done\" after the turn ends. The drawer shows the question when the person opens the thread. WR-47 refuses Settle with an open question, and this means a question that blocks the agent. A person can settle a thread whose turn ended with a question of AQ-06 open, and the settle ends the question with no answer. The other choice: the row shows \"Input\" while such a question waits, as in t3code, and Cogwork refuses Settle until the person answers or dismisses it.",
+    "reason": "MA-1004 is the more exact row: it names a request that blocks the agent. The agent continues with no answer, so the thread does not wait for the person. WR-47 says that its refusals are those of t3code, and t3code permits this settle and cancels the question (read in source, `Orchestrator.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6105",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PO-A6 says that Cogwork declines a request that a Harness cannot keep open when no turn runs, and shows a row that says so. It gives no words. The module `harness` answers such a request with a decline, and the timeline shows the line \"Command approval · Declined\", with the kind of the request, and the reason \"Cogwork declined this request because no turn was running.\" No Harness of the first build sends such a request: Claude Code and Codex keep it open, and a Subagent of Cursor runs in the turn of its parent (HC-11). So a test of the module proves it, and no Scenario. The other choice: no code for this case in the first build.",
+    "reason": "PO-A6 asks for the row. A decline with no sign is a failure that the person cannot see (PO-05).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["PO-A6"]
+  },
+  {
+    "id": "AS-6106",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `ask-person`. The input is `questions`, a list of 1 to 4 questions. Each question has `header`, `question`, `options` (0 to 9 entries, each with `label`, and with `description` and `preview` when the agent gives them), `multiple` (false when absent) and `ownAnswer` (true when absent). A question with no options takes an own answer. The result gives the answers of each question in the order of the input, each one a list of texts, and the paths of the attached files. After a dismiss, the result says that the person dismissed the question. The other choice: one question in each call.",
+    "reason": "The drawer of LP-261 shows a header, a count, descriptions, previews, checkboxes, an own answer, and the keys 1 to 9. The question tool of Claude Code takes up to 4 questions, so an agent asks in the same way on each Harness.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  }
+]

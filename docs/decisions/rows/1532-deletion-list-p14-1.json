@@ -268,7 +268,7 @@
     "ticket": 1532,
     "kind": "decision",
     "system": "shared",
-    "words": "`worktree-settings.ts` | 21 | Reworked | `git` | GC-10, GC-32, GC-17 | `root`, `reapAfterMillis` and `worktreeSetupDeclared` go. The remote, the base branch and the link paths stay.",
+    "words": "`worktree-settings.ts` | 21 | Reworked | `git` | GC-10, GC-32, GC-17, PF-07, PF-10 | `root`, `reapAfterMillis` and `worktreeSetupDeclared` go. `linkPaths`, `linkPathsFor` and `setup` go also: a Project action replaces them (PF-07, PF-10). The remote and the base branch stay.",
     "reason": "`git`",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"

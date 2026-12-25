@@ -1,0 +1,61 @@
+[
+  {
+    "area": "deletion-packages",
+    "round": 1,
+    "read": "0e3d0ad0",
+    "listed": 55,
+    "covered": 51,
+    "items": [
+      {
+        "words": "RD-2018 says that perf-campaign.mjs (285 lines) stays the same. The script reads window-preferences.json in the folder desktop of the Data folder, and writes the value profiling into it. RD-1020 and SET-23 delete that file, and AS-7401 keeps \"Profiling\" as a setting in the Settings file of the machine. After the delete, the preflight of a performance campaign sets a value that the app does not read, so a diagnostic run has no profile and shows no error. The script changes: it writes the setting in the Settings file. perf-campaign-context.mjs (RD-2016) exports the folder for the old file. The record hands neither row to the feature that builds the delete (RM-10a and ST-33 have RD-1020), and no row or assumption holds the change.",
+        "source": "RD-2018",
+        "verdict": "wrong",
+        "rows": ["RD-2018", "RD-2016", "RD-1020", "AS-7401"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7602"]
+        }
+      },
+      {
+        "words": "RD-2018 says that perf-campaign.mjs stays because it calls `cogwork limits` and `cogwork scheduling`, \"which stay (WM-50)\". MA-Q17 (open assumption, in AU-05 and AU-13) removes the command `cogwork limits`, the call SetDaemonLimit and the table daemon_limits. The script reads the two limits with `limits show` and sets and restores them with `limits set global-concurrency` and `limits set per-workspace-concurrency`. With MA-Q17, the script fails at its first step unless it reads and writes the settings. AU-13 lists RD-2018 and MA-Q17 together, and they contradict. AU-05 has MA-Q17 and does not get RD-2018. No assumption says what the script does.",
+        "source": "RD-2018",
+        "verdict": "wrong",
+        "rows": ["RD-2018", "MA-Q17", "WM-50"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7603"]
+        }
+      },
+      {
+        "words": "AS-7601 keeps a Run on each Harness in operation after each adapter ticket. It does not cover the second runner of packages/claude-code, claude-ramp-router. DL-17 deletes it and replaces it with a Harness account with environment variables, which is the work of PS-06 (RD-229 goes to TC-01 and PS-06). When the ticket of the new Claude adapter deletes the old package before PS-06 is built, a Run that uses the Ramp Router has no way to start. No row and no assumption says if the adapter ticket waits for the account, or if the Ramp Router route stops until PS-06.",
+        "source": "AS-7601",
+        "verdict": "in-part",
+        "rows": ["AS-7601", "DL-17", "RD-229"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7601"]
+        }
+      },
+      {
+        "words": "RD-2007 says that packages/scenarios/src/cogwork.mjs stays the same. The work of the verification area changes this fixture: the Scenario names a Recording and puts the result into it (TS-23, FG-06), AS-2306 adds cogwork.nextTurn and removes cogwork.scriptTurn, and more assumptions of that area add abilities to the same fixture. No row or assumption says that RD-2007 is only about the rework deletion list, so a structure check of \"same\" contradicts those tickets.",
+        "source": "RD-2007",
+        "verdict": "wrong",
+        "rows": ["RD-2007", "TS-23", "AS-2306"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7604"]
+        }
+      },
+      {
+        "words": "The start of deletion-packages.md says that each row in the two files is about a file, a call or a dependency that no feature changes. This is not true for perf-campaign.mjs (RD-2018): the features that delete window-preferences.json and the command `cogwork limits` change it. No row holds the sentence.",
+        "source": "RD-2018",
+        "verdict": "wrong",
+        "rows": ["RD-2018"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-7602", "AS-7603"]
+        }
+      }
+    ]
+  }
+]

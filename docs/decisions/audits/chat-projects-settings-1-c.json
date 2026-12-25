@@ -1,0 +1,352 @@
+[
+  {
+    "area": "projects-settings",
+    "round": 1,
+    "feature": "PJ-17",
+    "read": "fa228ac9",
+    "listed": 65,
+    "covered": 50,
+    "items": [
+      {
+        "words": "HA-23: the composer shows the banner of t3code. That banner has a dismiss control with the accessible name \"Dismiss fallback model notice\"; a click removes the banner until the limit window changes (ComposerUsageLimits.tsx modelFallbackBannerItem, ChatView.tsx). The thread keeps the fallback model. No line of PJ-17 or of TH-01 has the control.",
+        "source": "HA-23",
+        "verdict": "not-covered",
+        "rows": ["HA-23", "PJ-17.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.38", "PJ-17.39"]
+        }
+      },
+      {
+        "words": "HA-25: the button is disabled while background work runs only when the change needs a new process. PJ-17.32 has the disabled case (different Harness). No line has a fallback of the same account of Claude Code or Codex, where the button stays enabled with background work.",
+        "source": "HA-25",
+        "verdict": "in-part",
+        "rows": ["HA-25", "PJ-17.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.40"]
+        }
+      },
+      {
+        "words": "PH-61: the line \"Context handoff\" has the two models and no counts. PJ-17.30 states the title only.",
+        "source": "PH-61",
+        "verdict": "in-part",
+        "rows": ["PH-61", "PJ-17.30"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.30"]
+        }
+      },
+      {
+        "words": "SP-TH-93 (with SP-FR-214) asks for an error for each other row whose write fails. For the row \"Runs use the fallback model\" that is the toast \"Setting not saved\" with the cause, and the switch shows the value of the file (AS-210). AS-3814 covers the model row only, and AS-210 is not in the bears.",
+        "source": "SP-TH-93",
+        "verdict": "not-covered",
+        "rows": ["SP-TH-93", "AS-210", "AS-3814"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-210 is in the `bears` of PJ-17. It gives the toast \"Setting not saved\" for each other row of the page Threads and the value of the file again, with the proof `module-test`."
+        }
+      },
+      {
+        "words": "SP-TH-124: at the model row the status of the value (\"Codex is turned off.\") shows first, and each problem text of the key shows below it in the warning colour. No line of PJ-17 has a row with the two texts (PJ-17.9 has only the status, PJ-17.12 and 17.13 only the problem).",
+        "source": "SP-TH-124",
+        "verdict": "not-covered",
+        "rows": ["SP-TH-124", "PJ-17.9", "PJ-17.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.41"]
+        }
+      },
+      {
+        "words": "AS-3809: a fallback model that is not valid counts as \"None\". PJ-17.12 has only the trigger and the problem text. No line shows that with such a value in the file a new thread keeps the default model, or that the usage-limit banner has no button \"Continue on\".",
+        "source": "AS-3809",
+        "verdict": "not-covered",
+        "rows": ["AS-3809", "PJ-17.12", "PJ-17.23", "PJ-17.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.42", "PJ-17.43"]
+        }
+      },
+      {
+        "words": "AS-212 through AS-3809 (SP-TH-130, SP-MP-37): the button shows the default level of the Harness and the file keeps its value. PJ-17.14 has the button only, so a build that rewrites the file passes.",
+        "source": "SP-TH-130",
+        "verdict": "in-part",
+        "rows": ["SP-TH-130", "PJ-17.14", "AS-212"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.14"]
+        }
+      },
+      {
+        "words": "SP-TH-4 applies to each definition row: with a settings.jsonc that does not parse, the switch \"Runs use the fallback model\" also does not react and has the same tooltip. PJ-17.15 has the model button only.",
+        "source": "SP-TH-4",
+        "verdict": "in-part",
+        "rows": ["SP-TH-4", "PJ-17.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.44"]
+        }
+      },
+      {
+        "words": "SP-MP-8: when the fallback model is set, the popover opens on the tab of the Harness account of that model. PJ-17.3 has the \"Favorites\" case only.",
+        "source": "SP-MP-8",
+        "verdict": "in-part",
+        "rows": ["SP-MP-8", "PJ-17.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.45"]
+        }
+      },
+      {
+        "words": "SP-MP-23: the stored value `max` shows \"Extra High\" for a model of Codex and \"Max\" for Claude. No line of PJ-17 has the value `max` on a model that has it, so a build that shows \"Max\" for Codex passes.",
+        "source": "SP-MP-23",
+        "verdict": "in-part",
+        "rows": ["SP-MP-23", "PJ-17.6", "PJ-17.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.46"]
+        }
+      },
+      {
+        "words": "SP-MP-29 (not in the bears): when a person selects a different fallback model, the stored effort stays. A change from Claude to Codex with `max` shows \"Extra High\"; a change to Cursor hides the button and keeps the key. No line.",
+        "source": "SP-MP-29",
+        "verdict": "not-covered",
+        "rows": ["SP-MP-29", "PJ-17.4", "PJ-17.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.46", "PJ-17.47"]
+        }
+      },
+      {
+        "words": "SP-MP-24: the effort button hides when the Harness of the model has no effort levels. A fallback model of Cursor has no effort button. PJ-17.2 has the value \"None\" only.",
+        "source": "SP-MP-24",
+        "verdict": "not-covered",
+        "rows": ["SP-MP-24", "PJ-17.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.47"]
+        }
+      },
+      {
+        "words": "SP-MP-51 and SP-MP-2: the model and the effort are read-only together. PJ-17.16 and PJ-10.43 state the model button and its picker only; with a fallback model set, a build with a live effort menu under a selected Project passes. PJ-17.16 also does not state that a fallback model is set before the step.",
+        "source": "SP-MP-51",
+        "verdict": "not-covered",
+        "rows": ["SP-MP-51", "SP-MP-2", "PJ-17.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.16", "PJ-17.48"]
+        }
+      },
+      {
+        "words": "SP-HA-324: the models of an account that is off are not selectable for that level, and the fallback model that selects it shows the state of SP-MP-32 (AS-3902: no rail button, and the search does not find its models). PJ-17.9 has the status line only. No line states that the picker of \"Fallback model\" does not offer the models, or what the trigger and the effort button show.",
+        "source": "SP-HA-324",
+        "verdict": "not-covered",
+        "rows": ["SP-HA-324", "PJ-17.9", "AS-3902"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.49", "PJ-17.50"]
+        }
+      },
+      {
+        "words": "AS-3811 has four causes. PJ-17.17 and PJ-17.18 have \"is signed out.\" and \"has no usage left until {time}.\". \"{account} is turned off.\" and \"{account} is not installed.\" have no line and no module-test assumption (and see the item on AS-3902: a picker cannot reach them).",
+        "source": "AS-3811",
+        "verdict": "not-covered",
+        "rows": ["AS-3811", "PJ-17.17", "PJ-17.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3811", "AS-3814"]
+        }
+      },
+      {
+        "words": "PJ-17.32 and TC-14.34 give the same disabled button two different causes. PJ-17.32: the tooltip \"Background work still runs. Stop it to change the model.\" (from AS-3810). TC-14.34: a cause that ends with \"Wait for them to finish, or press Stop, then try again.\" (the t3code text that MO-02.16 also has). AS-3810 says that no row gives the words, but CD-07 and CD-08 decide them: the words of t3code.",
+        "source": "AS-3810",
+        "verdict": "wrong",
+        "rows": ["PJ-17.32", "TC-14.34", "AS-3810", "MO-02.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.32", "AS-3810"]
+        }
+      },
+      {
+        "words": "TL-7.10, TL-7.12 and TL-7.13 click the button \"Continue on GPT-5.2\" with no account, and TL-7.11 too. HA-25 says that the button names the model and the account, and PJ-17.24, TC-14.21, AS-3810 and AS-6003 give \"Continue on {model} ({account})\". The TL-7 lines name a button that does not exist.",
+        "source": "HA-25",
+        "verdict": "wrong",
+        "rows": ["PJ-17.24", "TL-7.10", "TL-7.11", "TL-7.12", "TL-7.13"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "HA-25 and AS-3810 give \"Continue on {model} ({account})\", and the lines of PJ-17 have this form. The fault is only in TL-7.10, TL-7.11, TL-7.12 and TL-7.13, which are lines of a different area."
+        }
+      },
+      {
+        "words": "PJ-17.17 cannot be done. AS-3902: an account that is signed out has a rail button, and its tab lists no model. So a person cannot select \"GPT-5.6\" of a signed-out account, and the toast never shows. The same stops the causes \"is turned off.\" and \"is not installed.\" of AS-3811. AS-3811 and AS-3902 contradict, and AS-3902 and SP-MP-32 are not in the bears of PJ-17.",
+        "source": "SP-TH-84",
+        "verdict": "wrong",
+        "rows": ["PJ-17.17", "AS-3811", "AS-3902", "SP-MP-32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.17", "AS-3811", "AS-3814"]
+        }
+      },
+      {
+        "words": "PJ-17.18, PJ-17.21 and PJ-17.29 check the text \"14:05\" but do not set \"Time format\". The default is \"locale\" (t3code formatTime), which can show \"2:05 PM\". TL-7.10 and TC-14.25 start with \"24-hour\".",
+        "source": "HA-32",
+        "verdict": "wrong",
+        "rows": ["PJ-17.18", "PJ-17.21", "PJ-17.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.18", "PJ-17.21", "PJ-17.29"]
+        }
+      },
+      {
+        "words": "PJ-17.5 and PJ-17.8 say \"its reset button\" and do not quote the name. It is \"Reset Fallback model to default\" (SP-FR-109), which PJ-17.7 quotes.",
+        "source": "SP-MP-52",
+        "verdict": "wrong",
+        "rows": ["PJ-17.5", "PJ-17.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-17.5", "PJ-17.8"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "projects-settings",
+    "round": 1,
+    "feature": "PJ-18",
+    "read": "ff9ee40c",
+    "listed": 33,
+    "covered": 26,
+    "items": [
+      {
+        "words": "SP-TH-9: the field \"Add project base directory\" puts no capital letter in by itself. No line and no module-test assumption.",
+        "source": "SP-TH-9",
+        "verdict": "not-covered",
+        "rows": ["SP-TH-9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3817"]
+        }
+      },
+      {
+        "words": "SP-TH-9 (SP-FR-106): the field has no spelling check. A Scenario can check it on the field. No line and no module-test assumption.",
+        "source": "SP-TH-9",
+        "verdict": "not-covered",
+        "rows": ["SP-TH-9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3817"]
+        }
+      },
+      {
+        "words": "does of PJ-18: \"Clone into host folders\" is `host/owner/repo`, as ghq. PJ-18.12, 18.14 and PJ-03.6 clone from GitHub with `owner/repo` only. No line clones a Git URL of a different host, so a build with a fixed `github.com` folder passes. The description row SP-TH-10 says \"github.com\"; t3code takes the host from the URL (cloneUrlRepositoryPath).",
+        "source": "SP-TH-80",
+        "verdict": "not-covered",
+        "rows": ["SP-TH-80", "PJ-18.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-18.20"]
+        }
+      },
+      {
+        "words": "SP-TH-4 applies to each definition row: with a settings.jsonc that does not parse, the switch \"Clone into host folders\" also does not react and has the tooltip. PJ-18.18 has the field only.",
+        "source": "SP-TH-4",
+        "verdict": "in-part",
+        "rows": ["SP-TH-4", "PJ-18.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-18.21"]
+        }
+      },
+      {
+        "words": "SP-TH-6: the title of each Setting definition of the page is a search target. No line finds \"Add project starts in\" in the search of Settings.",
+        "source": "SP-TH-6",
+        "verdict": "not-covered",
+        "rows": ["SP-TH-6", "PJ-18.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-18.22"]
+        }
+      },
+      {
+        "words": "SP-TH-6: a result shows \"Threads › {section}\", here \"Threads › New projects\". PJ-18.17 does not state the text below the result.",
+        "source": "SP-TH-6",
+        "verdict": "not-covered",
+        "rows": ["SP-TH-6", "PJ-18.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-18.23", "PJ-18.24"]
+        }
+      },
+      {
+        "words": "MA-Q6 (reason): the one setting gives the place of a new Project and of a clone, and the description of the row \"Add project starts in\" names new Projects also. PJ-18.2 keeps \"Leave empty to use \"~/\" when the Add Project browser opens.\" (SP-TH-8). No row gives a new text and no assumption says which text the build uses.",
+        "source": "MA-Q6",
+        "verdict": "not-covered",
+        "rows": ["MA-Q6", "SP-TH-8", "PJ-18.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3816", "PJ-18.2"]
+        }
+      },
+      {
+        "words": "PJ-18.7 says that the Add Project browser opens with a path \"~/sites/\" at once. PJ-01.1 (LP-20): \"Add project\" opens the browser on the heading \"Sources\" with four rows and no path. The path shows only after \"Local folder\" (PJ-01.5, PJ-01.6) or in the clone step. The line needs the click on \"Local folder\".",
+        "source": "SP-TH-79",
+        "verdict": "wrong",
+        "rows": ["PJ-18.7", "PJ-01.1", "PJ-01.5", "PJ-01.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-18.7"]
+        }
+      },
+      {
+        "words": "PJ-18.8 says that the Add Project browser opens with a path \"~/\" at once. PJ-01.1 (LP-20): \"Add project\" opens the browser on the heading \"Sources\" with four rows and no path. The path shows only after \"Local folder\" (PJ-01.5, PJ-01.6) or in the clone step. The line needs the click on \"Local folder\".",
+        "source": "SP-TH-79",
+        "verdict": "wrong",
+        "rows": ["PJ-18.8", "PJ-01.1", "PJ-01.5", "PJ-01.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-18.8"]
+        }
+      },
+      {
+        "words": "PJ-18.9 says that the Add Project browser opens with a path \"~/sites/\" at once. PJ-01.1 (LP-20): \"Add project\" opens the browser on the heading \"Sources\" with four rows and no path. The path shows only after \"Local folder\" (PJ-01.5, PJ-01.6) or in the clone step. The line needs the click on \"Local folder\".",
+        "source": "SP-TH-79",
+        "verdict": "wrong",
+        "rows": ["PJ-18.9", "PJ-01.1", "PJ-01.5", "PJ-01.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-18.9"]
+        }
+      },
+      {
+        "words": "PJ-18.10 says that the Add Project browser opens with a path \"~/\" at once. PJ-01.1 (LP-20): \"Add project\" opens the browser on the heading \"Sources\" with four rows and no path. The path shows only after \"Local folder\" (PJ-01.5, PJ-01.6) or in the clone step. The line needs the click on \"Local folder\".",
+        "source": "SP-TH-79",
+        "verdict": "wrong",
+        "rows": ["PJ-18.10", "PJ-01.1", "PJ-01.5", "PJ-01.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-18.10", "PJ-18.19"]
+        }
+      },
+      {
+        "words": "PJ-18.9 states that the relative value \"sites\" means \"~/sites/\". The one cited row, SP-TH-136, only asks for a rule for a relative path and gives none. The behaviour is that of t3code (getAddProjectInitialQuery, CD-07), so the line needs that source in `sources` and no cite that does not state it.",
+        "source": "SP-TH-136",
+        "verdict": "wrong",
+        "rows": ["PJ-18.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-18.9"]
+        }
+      },
+      {
+        "words": "PJ-18.10 and PJ-18.15 say \"the reset button\" and do not quote its name (\"Reset Add project starts in to default\" by SP-FR-109, and the same form for the switch).",
+        "source": "SP-TH-8",
+        "verdict": "wrong",
+        "rows": ["PJ-18.10", "PJ-18.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-18.10", "PJ-18.15"]
+        }
+      }
+    ]
+  }
+]

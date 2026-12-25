@@ -1,0 +1,423 @@
+[
+  {
+    "id": "TC-02.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and the agent works in the thread of an active Run. A person sends a message, and it shows as a dashed card and the banner of the Run still has the button \"Stop run\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["CM-03", "WR-61"]
+  },
+  {
+    "id": "TC-02.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness of a thread is Claude Code, the agent works, and the message \"Use tabs\" waits in the queue. A person selects a model of Codex in the model picker, the turn ends, and the fake Codex gets \"Use tabs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["PH-05"]
+  },
+  {
+    "id": "TC-02.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness of a thread is Claude Code, the agent works, and a message waits in the queue. A person selects a model of Codex in the model picker, and the turn on Claude Code continues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-02",
+    "cites": ["PH-05"]
+  },
+  {
+    "id": "TC-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and a command of the agent runs. A person types \"Use tabs\" and clicks \"Steer message\", and the timeline shows \"Use tabs\" with the mark \"Steer · waiting to be read\" above it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L51"
+    ],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["LP-229", "HI-20", "SL-08"]
+  },
+  {
+    "id": "TC-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent the steer \"Use tabs\" while a command of the agent runs, and its mark is \"Steer · waiting to be read\". The command ends and the agent reads the steer, and the mark is \"Steer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["LP-229", "HI-20"]
+  },
+  {
+    "id": "TC-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a steer while a command of the agent runs. The agent reads the steer, and the same turn continues: the timeline has no dashed card and the thread still works.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L51"
+    ],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["HT-201"]
+  },
+  {
+    "id": "TC-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent the steers \"Use tabs\" and \"Add a test\" one after the other in one turn. The mark shows above \"Use tabs\", and \"Add a test\" has no mark.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["LP-229"]
+  },
+  {
+    "id": "TC-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a steer that the agent did not read. The timeline still shows the working row at its end, and the work of the turn is not folded.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["MA-435"]
+  },
+  {
+    "id": "TC-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a steer that the agent did not read. The message in the timeline has no control that removes it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["MA-1002"]
+  },
+  {
+    "id": "TC-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent wrote \"I read the file.\", a command runs, and a person sent the steer \"Use tabs\". The agent reads the steer and writes \"I use tabs now.\", and the timeline shows \"Use tabs\" between the two texts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["MA-427"]
+  },
+  {
+    "id": "TC-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness of the thread is Cursor, and the agent wrote \"I start with the parser\". A person sends a steer with the file `notes.txt`, and the timeline shows that text in a closed bordered box with \"Attempt 1\" and \"Cut off by a steer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["LP-220", "AS-5602", "HI-A5"]
+  },
+  {
+    "id": "TC-03.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline has the closed box \"Attempt 1\" with \"Cut off by a steer\". A person clicks the box, and it shows the part of the reply from before the steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["LP-220"]
+  },
+  {
+    "id": "TC-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a steer while a command of the agent runs, and the agent reads it after the command. The timeline has no box with \"Cut off by a steer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["AS-5602"]
+  },
+  {
+    "id": "TC-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and the agent works in the open thread. A person types a draft, and the primary button of the composer is \"Steer message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, and the primary button of the composer is \"Steer message\". A person puts the pointer on it, and the tooltip is \"Click to steer, ⌘-click to queue\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" and \"Send shortcut\" have their default values, and the agent works in the open thread. A person types \"Use tabs\" and presses Enter, and the timeline shows \"Use tabs\" with the mark of a steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["LP-282", "HI-A1"]
+  },
+  {
+    "id": "TC-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message waits as a steer that the agent did not read, and a person clicks \"Stop generation\". The person then sends \"Go on\", and the fake Harness gets \"Go on\" and starts no turn with the steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["HI-02", "HI-21", "HT-302"]
+  },
+  {
+    "id": "TC-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Stop cancelled the steer \"Use tabs\", and its mark is \"Steer · not delivered\". A person starts the app again on the same Data folder and opens the thread, and the steer has the same mark.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["HI-02", "AS-5801"]
+  },
+  {
+    "id": "TC-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent the steer \"Use tabs\", and the Harness process ends before the agent reads it. The turn fails, and the agent starts a new turn with \"Use tabs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["HI-21", "PO-41", "HT-204"]
+  },
+  {
+    "id": "TC-03.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Claude Code gives no `msg_lifecycle_v1`, \"Follow-up behavior\" is \"Steer\", and the agent works. A person types a draft, and the primary button of the composer is \"Queue message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["HI-01", "HI-23", "SL-39", "TS-05"]
+  },
+  {
+    "id": "TC-03.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Claude Code gives no `msg_lifecycle_v1`, and the agent works. A person presses Enter with the draft \"Use tabs\", and \"Use tabs\" shows as a dashed card and no error shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["HI-01", "HI-23", "SL-39", "HT-205"]
+  },
+  {
+    "id": "TC-03.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness of the open thread is Cursor and compacts its context, and \"Follow-up behavior\" is \"Steer\". A person types a draft, and the primary button of the composer is \"Queue message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["HI-01", "HI-23"]
+  },
+  {
+    "id": "TC-03.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and the agent works in the open thread. A person types \"/compact\" in the composer, and the primary button is \"Queue message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["HI-01", "HI-A1"]
+  },
+  {
+    "id": "TC-03.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in the thread of an active Run. A person sends a steer, and the timeline shows it with the mark of a steer and the banner of the Run still has the button \"Stop run\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["CM-03", "WR-61"]
+  },
+  {
+    "id": "TC-03.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness of the open thread is Cursor, and the agent works. A person attaches `notes.txt` and sends \"Use this file\" as a steer, and the turn stops and starts again with \"Use this file\" and the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-03",
+    "cites": ["HI-A5", "HT-208"]
+  },
+  {
+    "id": "TC-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new, and a person opens the page Chat of Settings. The section \"Follow-ups\" has the row \"Follow-up behavior\", and its select shows \"Steer\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L52"
+    ],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-6", "SP-CH-7", "HI-A1"]
+  },
+  {
+    "id": "TC-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the select \"Follow-up behavior\" on the page Chat. The list has \"Queue\" and \"Steer\", in this order.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L52"
+    ],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-7"]
+  },
+  {
+    "id": "TC-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Queue\" in the row \"Follow-up behavior\". The file `settings.jsonc` in the Data folder has `followUps.behavior` with the value `queue`, and the page has no button \"Save\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-7", "SP-FR-108"]
+  },
+  {
+    "id": "TC-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", the agent works, and the composer has a draft. The primary button of the composer is \"Queue message\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["LP-281", "SP-CH-14"]
+  },
+  {
+    "id": "TC-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, \"Follow-up behavior\" is \"Queue\", the agent works, and the composer has a draft. A person puts the pointer on the primary button, and the tooltip is \"Click to queue, ⌘-click to steer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and the agent works. A person types \"Use tabs\" and presses Enter, and \"Use tabs\" shows as a dashed card at the end of the timeline.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L52"
+    ],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["LP-282", "SP-CH-14"]
+  },
+  {
+    "id": "TC-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", and the agent works. A person types \"Use tabs\" and presses Mod+Enter, and the timeline shows \"Use tabs\" with the mark of a steer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L52"
+    ],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["LP-282", "SP-CH-14", "KB-43"]
+  },
+  {
+    "id": "TC-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and the agent works. A person types \"Use tabs\" and presses Mod+Enter, and \"Use tabs\" shows as a dashed card at the end of the timeline.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L52"
+    ],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["LP-282", "HI-A1", "KB-43"]
+  },
+  {
+    "id": "TC-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", the agent works, and the composer has a draft. A person clicks \"Steer message\" with the key Mod down, and the message shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Queue\", the agent works, and the composer has a draft. A person clicks \"Queue message\" with the key Mod down, and the timeline shows the message with the mark of a steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["LP-281"]
+  },
+  {
+    "id": "TC-04.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and a person queued one message with Mod+Enter while the agent works. The person types a second message and presses Enter, and the timeline shows the second message with the mark of a steer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["SP-CH-14"]
+  },
+  {
+    "id": "TC-04.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Follow-up behavior\" is \"Steer\", and the Harness of the open thread is Cursor and compacts its context. A person types a draft and presses Mod+Enter, and the message shows as a dashed card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-04",
+    "cites": ["HI-01", "HI-23"]
+  }
+]

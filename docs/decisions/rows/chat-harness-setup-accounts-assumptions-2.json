@@ -1,0 +1,146 @@
+[
+  {
+    "id": "AS-3513",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-136 says that no error text shows for a name of a variable that is not valid, and SP-HA-259 says that such a name stops the save and shows why. The spec assumes the text \"Start with a letter or \"_\", then use only letters, digits and \"_\". The variable was not saved.\" below the name. For a name that a box above has, the text is \"This name is already used above.\". An empty value field of a plain variable keeps the saved value (SP-HA-138), and a person removes the variable to clear it. The other choice: only the mark of the field shows, and an empty text clears a plain value.",
+    "reason": "SP-HA-259 is in the list of what the build must also make. The second text is that of the MCP server dialog (SP-TO-85).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3514",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-327 lets the build show an error or not save a variable whose name has a field of its own. The spec assumes that the box shows an error, and that Cogwork does not save the variable. The names and the texts: \"CODEX_HOME\" with \"Use the field \"CODEX_HOME path\" for this value.\", \"CLAUDE_CONFIG_DIR\" with \"Use the field \"CLAUDE_CONFIG_DIR path\" for this value.\", and \"CURSOR_API_KEY\" with \"Use the field \"Cursor API key\" for this value.\". The other choice: the variable disappears with no text.",
+    "reason": "A person who types a value and sees no effect cannot find the cause. The text names the place that works.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3516",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-07b and MA-110 stop the start of an account and show a problem of the account, with no words. The spec assumes that the row of the account shows \"Unavailable\" with a red dot and one of two details. An entry that is a file in the two folders: \"{entry} is in the folder of this account and in the folder of the first account. Remove one of the two.\". An entry of the sign-in that is a link: \"{entry} of this account is a link. Remove it, and sign in again.\". The thread that started the turn shows the same text as its error. The other choice: the text shows only in the thread.",
+    "reason": "SP-HA-220 has the state \"Unavailable\" for an account that fails its start, and a message has priority over the fixed detail (SP-HA-316).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3517",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-11 shows a banner in a thread that selects a deleted account, with no words, and t3code has no such banner. The spec assumes the title \"The account {id} was removed\", the text \"Pick a model to continue.\" and the button \"Pick a model\", which opens the model picker of the composer. The banner has no dismiss button, and the send button is disabled until the person picks a model. No row says what a delete does to a turn that works: the turn stops, as with \"Sign out\" (SP-HA-63). The other choice: the turn continues to its end, and the banner shows after it.",
+    "reason": "The record is gone, so only the id of the thread's Model selection is left. A delete removes the folder and the sign-in that the turn uses.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3518",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-15 gives the words for an account that is signed out, and HA-14 gives a notification with no words. The spec assumes these texts. An account that is not installed: \"{name} is not installed. 3 Workflows wait for it.\", with the action \"Set up\", which opens the page Harnesses with the account selected. One Workflow: \"1 Workflow waits for it.\". A sign-in that ends in 7 days: \"The sign-in of {name} expires on {day} {month}.\". A click on each notification opens the page Harnesses with the account selected. The other choice: the action for an account that is not installed is \"Install\", and it starts the install.",
+    "reason": "The form is that of HA-15, and the words \"not installed\" and \"expires on\" are those of SP-HA-27 and SP-HA-31. SP-HA-246 names a notification as a way to the page.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3519",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HA-12 gives an agent the Tool `harness-accounts`, the table of TO-11 does not have it, and TO-11 says that the spec gives each Tool its exact input. The input has `action`: `list`, `add` or `remove`. `list` gives the id, the name, the Harness, the switch and the state of each account. `add` takes `harness` (`claude`, `codex` or `cursor`) and an optional `label`, and it gives the id. `remove` takes `account`, an id, and it refuses the first account of a Harness. `add` and `remove` work only for a thread in Full access outside plan mode (AM-02). The Tool takes no credential. The other choice: the Tool also changes the label, the colour and the other fields of the record.",
+    "reason": "HA-12 names only add and remove. The sign-in is an act of the person, so no field takes a key.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3520",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-5 says that a search result for an account does not select it, and SP-HA-246 says that it does. The spec assumes that the result selects the account and gives its row the focus. The other choice: only the row gets the focus.",
+    "reason": "SP-HA-246 is in the list of what the build must also make, and SP-HA-5 describes the prototype.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3521",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-71 and SP-HA-114 say that a Claude account gets no end date after a sign-in. HA-14 applies to Claude Code also, and Claude Code gives the date with each check (MA-243). The spec assumes that a Claude account has the end date of the check after each sign-in, 28 to 29 days later. A Codex account has no end date, because no date of a Codex sign-in is known. The other choice: a Claude account gets its date only from a turn.",
+    "reason": "HA-14 is a decision with a real run behind it, and the prototype has fixed data.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3522",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-230 shows the count of the megabytes of an install with a progress bar. The install scripts of Claude Code and Codex give no count, and Cogwork installs no other program. The spec assumes that the row \"Runtime\" shows \"Running the {Harness} installer.\" while the script works, \"Checking {Harness}.\" after it, and no progress bar. The other choice: the row shows \"Downloading 0 MB.\".",
+    "reason": "t3code sends this text with the install of these two programs, but its row shows the count (read in source, `VendorCliInstallation.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3523",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-267 asks for a check before a later step of the dialog \"Add account\" opens, for each field that has a rule. SP-HA-185 opens each step with no check. \"Auto-compact after\" is the only field with a rule. It is in the last step, and SP-HA-311 makes the account without a value that is not valid. The dialog has no field for the id (SP-HA-204), and an empty label gives the default label (SP-HA-194). The spec assumes that no step of the dialog stops the person. The other choice: an empty label stops the person at the step \"Identity\".",
+    "reason": "SP-HA-311 is the exact row for the one field that has a rule. In t3code the check is about the id that a person types (`resolveWizardNavigation`), and Cogwork has no such field.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3524",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The Welcome page has no UI prototype (CD-04), and its t3code UI has states that no Scenario can reach: each one lasts for an instant, or needs a fault inside Cogwork. The spec assumes a test of the module for each. A closed row before the first check: \"Checking…\" and no button. The install step: \"Starting the official installer…\"; \"Installs with the official installer.\" with the button \"Install\"; \"Could not install.\" when the failure has no text. The step \"Sign in to {agent}\": \"Getting the sign-in page ready…\", \"Checking your sign-in…\", \"Sign-in stopped.\" with \"Start again\", and \"Could not sign in.\" when the failure has no text. \"Could not open the sign-in page. Copy the link and open it in your browser.\" with the button \"Copy link\". The toast \"Could not turn on {agent}\" with the error. Before the page: \"Could not read settings\" with \"Your saved settings could not be loaded.\" and \"Retry\", and \"Still connecting\" with \"Cogwork could not get its Projects and threads.\" and \"Reload\". The other choice: no proof for these states.",
+    "reason": "The words are those of t3code (`WelcomeAgentSetup.tsx`, `WelcomePage.tsx`, `FirstRunGate.tsx`, CD-08). The text of \"Still connecting\" in t3code says \"this workspace\", which is not a term of Cogwork.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3525",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-324 says that a thread whose account is off shows the state of SP-MP-32, and AS-3902 gives that state only for the model picker. t3code selects a different account for the next message and shows nothing. The spec assumes a banner in the thread, in the form of AS-3517: the title \"{account} is turned off\", the text \"Pick a model to continue.\" and the button \"Pick a model\", which opens the model picker of the composer. The banner has no dismiss button, and the send button is disabled. The banner goes when the person picks a model of a different account, or turns the account on. A turn that works continues to its end. For an account that is off for one Project, only the threads of that Project show the banner. The other choice: Cogwork selects a different account by itself, as t3code does.",
+    "reason": "SP-HA-324 asks for a state that a person sees, and a change of the account with no text can use the wrong sign-in. The words \"is turned off\" are those of SP-TH-91.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3526",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TS-05 hides the control of a capability until its case passed on the real Harness. HC-34 (second account) and HC-35 (sign-in) are capabilities of each of the three Harnesses, so no Scenario can reach a Harness that does not declare one of them. The spec assumes a test of the module with an adapter that declares neither one. With no sign-in, the row \"Account\" and the dialog \"Add account\" have no button that starts a sign-in. With no second account, the step \"Harness\" of the dialog \"Add account\" does not list the Harness, and the Tool `harness-accounts` refuses `add` for it. The other choice: the controls always show, because each Harness has the two capabilities.",
+    "reason": "TS-05: a wrong capability gives a control that fails. Not each case of HC-34 has a clear result: HT-10-11 is doubtful on Codex, and HT-10-13 did not run on Cursor. The form is that of AS-7012.",
+    "sources": [],
+    "proof": "module-test",
+    "cites": ["TS-05"],
+    "state": "open"
+  }
+]

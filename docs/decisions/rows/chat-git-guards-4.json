@@ -1,0 +1,346 @@
+[
+  {
+    "id": "GI-25.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person changed a setting. A person opens the page \"Source control & issues\" of Settings. The second row of the section \"Repositories\" is \"Git fetch interval\" with the description \"Refresh remote branch status in the background.\", a field with 30, the unit \"seconds\", and a switch that is on.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": [
+      "SP-SC-1",
+      "SP-SC-3",
+      "SP-SC-5",
+      "SP-SC-7",
+      "SP-SC-9",
+      "SP-SC-101",
+      "SP-Q300",
+      "SP-FR-102",
+      "SP-FR-103"
+    ]
+  },
+  {
+    "id": "GI-25.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Source control & issues\" of Settings. The section \"Repositories\" has the rows \"Automatically pull\" and \"Git fetch interval\", and no other row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-104", "LO-38"]
+  },
+  {
+    "id": "GI-25.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types 60 into \"Git fetch interval in seconds\" and presses Enter. The machine Settings file has 60, and the focus is not in the field.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-6", "SP-FR-102", "SP-FR-108"]
+  },
+  {
+    "id": "GI-25.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types 60 into \"Git fetch interval in seconds\" and moves the focus out of the field. The machine Settings file has 60.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-6", "SP-FR-102", "SP-FR-108"]
+  },
+  {
+    "id": "GI-25.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types 3 into \"Git fetch interval in seconds\" and presses Enter. The field shows 5, and the machine Settings file has 5.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-6", "SP-Q301", "SP-FR-226"]
+  },
+  {
+    "id": "GI-25.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types 4000 into \"Git fetch interval in seconds\" and presses Enter. The field shows 3600, and the machine Settings file has 3600.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-6", "SP-Q301", "SP-FR-226"]
+  },
+  {
+    "id": "GI-25.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types 10.6 into \"Git fetch interval in seconds\" and presses Enter. The field shows 11, and the machine Settings file has 11.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-6", "SP-FR-102"]
+  },
+  {
+    "id": "GI-25.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The interval is 60. A person makes \"Git fetch interval in seconds\" empty and moves the focus out of the field. The field shows 60, and the machine Settings file has 60.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-226", "AS-3211", "AS-3210"]
+  },
+  {
+    "id": "GI-25.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The interval is 60. A person types \"e\" into \"Git fetch interval in seconds\" and moves the focus out of the field. The field shows 60, and the machine Settings file has 60.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-6", "SP-FR-102"]
+  },
+  {
+    "id": "GI-25.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The interval is 60. A person turns the switch \"Git fetch interval\" off. The field and \"seconds\" go, \"Off\" shows in their place, and the machine Settings file has `null` for the interval.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-5", "SP-SC-8", "SP-SC-9", "SP-FR-104", "SP-FR-105", "SP-SC-102"]
+  },
+  {
+    "id": "GI-25.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The interval was 60, and a person turned the switch \"Git fetch interval\" off. The person turns the switch on. The field shows 30, and the machine Settings file has 30.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-9", "SP-Q301", "SP-FR-104"]
+  },
+  {
+    "id": "GI-25.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has no value for the interval. The row \"Git fetch interval\" has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-11", "SP-FR-112"]
+  },
+  {
+    "id": "GI-25.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has 60 for the interval. A person moves the pointer to the button \"Reset Git fetch interval to default\" of the row. The tooltip is \"Reset to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-11", "SP-FR-109", "SP-FR-110"]
+  },
+  {
+    "id": "GI-25.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has 60 for the interval. A person clicks \"Reset Git fetch interval to default\". The field shows 30, the machine Settings file has no value for the interval, and the button goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-11", "SP-FR-109"]
+  },
+  {
+    "id": "GI-25.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has 60 for the interval, and a person scrolled the page \"Source control & issues\" down to the row \"Git fetch interval\". The person clicks \"Reset Git fetch interval to default\". The focus is on the row, and the page did not scroll.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-113"]
+  },
+  {
+    "id": "GI-25.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The interval of the machine is 60. A person selects a Project on the page \"Source control & issues\". The row \"Git fetch interval\" shows 60, its field and its switch do not react, and the row has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-10", "SP-SC-2", "SP-FR-115", "SP-FR-112", "SET-19"]
+  },
+  {
+    "id": "GI-25.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page \"Source control & issues\". A person moves the pointer to the switch \"Git fetch interval\". The tooltip is \"Saved on this machine. Select All projects to change it.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-10", "SP-FR-115"]
+  },
+  {
+    "id": "GI-25.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page \"Source control & issues\". A person moves the focus with Tab to the control of the row \"Git fetch interval\". The tooltip \"Saved on this machine. Select All projects to change it.\" shows, and a press of Space does not change the switch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-117", "SP-SC-10"]
+  },
+  {
+    "id": "GI-25.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has 2 for the interval, and a person opens the page \"Source control & issues\". A banner \"1 problem\" shows at the top, the field of the row \"Git fetch interval\" shows 30, and the machine Settings file still has 2.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-132", "SP-SC-125", "SP-FR-144"]
+  },
+  {
+    "id": "GI-25.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has 2 for the interval, and a person opens the page \"Source control & issues\". The row \"Git fetch interval\" shows \"settings.jsonc 2 is not valid. Expected null or a number from 5 to 3600. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-132", "SP-FR-146", "SP-SC-125"]
+  },
+  {
+    "id": "GI-25.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of a Project has the key `sourceControl.gitFetchIntervalSeconds`, and the Project is selected on the page \"Source control & issues\". The row \"Git fetch interval\" shows \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-134", "SP-FR-146"]
+  },
+  {
+    "id": "GI-25.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file does not parse, and a person opens the page \"Source control & issues\". The field and the switch of \"Git fetch interval\" do not react, and their tooltip is \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-FR-116"]
+  },
+  {
+    "id": "GI-25.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page \"Source control & issues\" is open. A person changes the interval in the machine Settings file to 45 with an editor. The field of the row \"Git fetch interval\" shows 45.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-100"]
+  },
+  {
+    "id": "GI-25.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"security keys\" into the search of Settings. The results have \"Git fetch interval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-5"]
+  },
+  {
+    "id": "GI-25.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The interval is 30, a person opens a thread on `main`, and `origin/main` on GitHub gets a new commit. The clock moves 30 seconds forward. The Git action of the details card is \"Pull\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-77", "GC-44", "GC-A1"]
+  },
+  {
+    "id": "GI-25.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on `main` is open, and a person changes the interval from 3600 to 10 in Settings. `origin/main` on GitHub gets a new commit, and the clock moves 10 seconds forward with no restart of the app. The Git action of the details card is \"Pull\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-77", "GC-A1"]
+  },
+  {
+    "id": "GI-25.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Git fetch interval\" is off, and a thread on `main` is open. `origin/main` on GitHub gets a new commit, and the clock moves 1 hour forward. The details card shows no \"Pull\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-77", "SP-SC-119"]
+  },
+  {
+    "id": "GI-25.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The interval is 30, and the tab \"Diff\" shows the changes that are not committed. A person changes a file of the working folder with an editor, and the clock moves 30 seconds forward. The tab shows the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-119", "GC-44"]
+  },
+  {
+    "id": "GI-25.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Git fetch interval\" is off, and the tab \"Diff\" shows the changes that are not committed. A person changes a file of the working folder with an editor, and the clock moves 1 hour forward. The tab does not show the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["SP-SC-119"]
+  },
+  {
+    "id": "GI-25.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Git fetch interval\" is off, and the tab \"Diff\" shows the changes that are not committed. The agent changes a file, and its turn ends. The tab shows the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-25",
+    "cites": ["GC-44"]
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "slug": "diffs-rewind-toolbar",
+    "spec": "chat",
+    "about": "rewind, the ref to compare, the diff toolbar and file actions",
+    "features": ["DI-09", "DI-10", "DI-11", "DI-12", "DI-13", "DI-14", "DI-15", "DI-16", "DI-17"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4501,
+      "to": 4599
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7822631340",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821314143"
+    ],
+    "notHere": [
+      {
+        "row": "AS-4204",
+        "reason": "Not DI-17: the row is about the preview of an attached file (CO-18), and it says what shows while DI-17 is Later."
+      },
+      {
+        "row": "AS-4404",
+        "reason": "Not DI-17: the row says what the file viewer shows while DI-17 is Later, and DI-07a builds that view."
+      },
+      {
+        "row": "AS-4402",
+        "reason": "Not DI-13: the row selects the Repository that the pane shows first (DI-01), and the base ref is that of the Repository in the picker."
+      },
+      {
+        "row": "SP-SC-119",
+        "reason": "Not DI-13: the row is about the interval at which the diff pane reads the Git status again, and DI-01 has it."
+      }
+    ],
+    "toOthers": [
+      { "row": "GC-51", "feature": "CO-23" },
+      { "row": "HM-26", "feature": "CO-23" },
+      { "row": "AS-4502", "feature": "CO-23" },
+      { "row": "PO-04", "feature": "CO-23" },
+      { "row": "AS-4507", "feature": "CO-23" },
+      { "row": "MA-929", "feature": "SH-09" },
+      { "row": "MA-246", "feature": "SH-09" },
+      { "row": "HM-15", "feature": "SH-09" },
+      { "row": "HM-16", "feature": "SH-09" },
+      { "row": "HM-17", "feature": "SH-09" },
+      { "row": "HM-10", "feature": "DI-08" },
+      { "row": "HM-11", "feature": "DI-08" },
+      { "row": "HM-12", "feature": "DI-08" },
+      { "row": "HM-13", "feature": "DI-08" },
+      { "row": "GC-43", "feature": "DI-08" },
+      { "row": "MA-Q10", "feature": "DI-08" },
+      { "row": "MA-317", "feature": "DI-08" },
+      { "row": "MA-318", "feature": "DI-08" },
+      { "row": "LP-150", "feature": "DI-01" },
+      { "row": "SP-SC-119", "feature": "DI-01" },
+      { "row": "KB-12", "feature": "DI-02" },
+      { "row": "AS-4503", "feature": "DI-02" }
+    ]
+  }
+]

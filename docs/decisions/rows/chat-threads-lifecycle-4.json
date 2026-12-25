@@ -1,0 +1,443 @@
+[
+  {
+    "id": "TH-15.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A settled thread is open. A person sends a message in it, and the thread is not in the shelf \"Settled\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["SP-TH-88"]
+  },
+  {
+    "id": "TH-15.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads are in the open list, and the first is open. A person clicks \"Settle\" on the first card, and the second thread is open.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["AS-214"]
+  },
+  {
+    "id": "TH-15.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The only card of the open list is the open thread. A person clicks \"Settle\" on it, and the home screen shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["AS-214"]
+  },
+  {
+    "id": "TH-15.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person presses Cmd+Shift+S (Ctrl+Shift+S on Windows and Linux), and the thread is in the shelf \"Settled\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["SP-KB-224", "KB-32"]
+  },
+  {
+    "id": "TH-15.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread, and the shelf \"Working\" is open. A person clicks \"Settle\" on the card, and the thread stays in the shelf \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["WR-47", "WR-Q6"]
+  },
+  {
+    "id": "TH-15.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread waits for an approval. A person clicks \"Settle\" on its card, and the card stays in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["WR-47", "WR-Q6"]
+  },
+  {
+    "id": "TH-15.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread waits for the answer to a question that blocks the turn. A person clicks \"Settle\" on its card, and the card stays in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["WR-47", "WR-Q6", "AS-6104"]
+  },
+  {
+    "id": "TH-15.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a plan that waits for the person. A person clicks \"Settle\" on its card, and the card stays in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["WR-47", "WR-Q6"]
+  },
+  {
+    "id": "TH-15.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" is open, and the thread of a Run that ended as failed has a card in the open list. A person clicks \"Settle\" on the card, and the thread has a row in the shelf and no card in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["WR-47", "WR-Q6"]
+  },
+  {
+    "id": "TH-15.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person settled the thread of a Run that ended as failed. A person clicks \"Un-settle\" on its row in the open shelf \"Settled\", and the card of the thread is in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["WR-47"]
+  },
+  {
+    "id": "TH-15.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run is in the open shelf \"Settled\". Its row has a flash icon before the title.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["WR-48", "WR-Q17"]
+  },
+  {
+    "id": "TH-15.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An action of the Project has \"Run in the thread's worktree when the thread settles\" on and writes a file. A person settles a thread that has a worktree folder, and the file is in that folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["SP-PR-208", "SP-PR-107"]
+  },
+  {
+    "id": "TH-15.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An action with \"Stop this action when the thread settles\" on runs in a terminal of the thread. A person settles the thread, and the command of the action does not run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["SP-PR-208", "SP-PR-108"]
+  },
+  {
+    "id": "TH-15.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Three cards are in the open list. A person settles the first, and the two other cards are each one place higher.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-104", "LP-108"]
+  },
+  {
+    "id": "TH-15.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" is closed. A person clicks \"Undo\" after a settle, and the card is in the open list between the same two cards as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-105", "LP-108"]
+  },
+  {
+    "id": "TH-15.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" is open. A person settles a card, and the thread has a row in the shelf and no card in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-106"]
+  },
+  {
+    "id": "TH-15.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has more cards than fit, and it is scrolled to the middle. A person settles a card, and no card shows over the header or the footer of the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-110"]
+  },
+  {
+    "id": "TH-15.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person settles a different thread, and the main view shows the same thread at the same place.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-113"]
+  },
+  {
+    "id": "TH-15.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of a card is open. The agent of a different thread calls the Tool `thread-update` to settle a third thread, and the menu shows above the cards.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-111"]
+  },
+  {
+    "id": "TH-15.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The system asks for reduced motion. A person settles the first of three cards, and the two other cards are each one place higher.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-112"]
+  },
+  {
+    "id": "TH-16.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clock is at 9:51 on a Monday. A person clicks \"Snooze thread\" on a card, and the menu has \"In 1 hour\" with \"10:51 AM\", \"In 3 hours\" with \"12:51 PM\", \"This evening\" with \"6:00 PM\", \"Tomorrow\" with \"9:00 AM\" and \"Next week\" with \"Mon 9:00 AM\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-72", "LP-70", "SP-TH-38", "SP-TH-47", "SP-TH-94"]
+  },
+  {
+    "id": "TH-16.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Snooze thread\" on a card. The last option of the menu is \"Indefinitely\", and \"Custom…\" is below a line after it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["AS-409", "LP-72", "SP-TH-52", "SP-TH-99"]
+  },
+  {
+    "id": "TH-16.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No thread is snoozed. A person chooses \"In 1 hour\" in the snooze menu of a card, and the card goes from the open list and the shelf \"Snoozed\" shows with the count 1.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-72", "LP-34", "LP-35", "LP-D5"]
+  },
+  {
+    "id": "TH-16.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person snoozed a thread for 1 hour and opens the shelf \"Snoozed\". The row of the thread has one line with its title, an alarm icon and \"1h\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-52", "LP-35"]
+  },
+  {
+    "id": "TH-16.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person snoozed a thread for 1 hour. The clock moves 61 minutes forward, and the card of the thread is in the open list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  },
+  {
+    "id": "TH-16.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses \"Indefinitely\" in the snooze menu of a card. The clock moves 60 days forward, and the thread is in the shelf \"Snoozed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["AS-409"]
+  },
+  {
+    "id": "TH-16.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to a card in the open list. The time of the card does not show, and a clock button \"Snooze thread\" and a button with a check icon and \"Settle\" are in its place.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-68", "LP-69", "LP-70", "LP-74"]
+  },
+  {
+    "id": "TH-16.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The snooze menu of a card is open. A person moves the pointer into the menu, and the card still shows \"Snooze thread\" and \"Settle\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-69"]
+  },
+  {
+    "id": "TH-16.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The hover card of a row shows. A person moves the pointer to the clock button of the row, and the hover card does not show and the tooltip \"Snooze thread\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-100", "LP-102", "LP-103"]
+  },
+  {
+    "id": "TH-16.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Snoozed\" is open. A person moves the pointer to one of its rows, and the button \"Wake\" shows in place of the time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-71", "LP-68", "LP-168"]
+  },
+  {
+    "id": "TH-16.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open shelf \"Snoozed\" has one thread. A person clicks \"Wake\" on its row, and its card is in the open list and the list has no shelf \"Snoozed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-71", "LP-36"]
+  },
+  {
+    "id": "TH-16.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks a card and opens \"Snooze\". The submenu has the options of the clock button, each with its wake time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-78", "LP-72", "LP-88"]
+  },
+  {
+    "id": "TH-16.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Snoozed\" is open. A person right-clicks one of its rows and chooses \"Wake thread\", and the card of the thread is in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-78"]
+  },
+  {
+    "id": "TH-16.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person snoozed a thread for 1 hour and opens it. A line above the composer shows \"Snoozed, 1h left\" and the button \"Wake now\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-276"]
+  },
+  {
+    "id": "TH-16.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A snoozed thread is open. A person clicks \"Wake now\" above the composer, and the line goes and the card of the thread is in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-276"]
+  },
+  {
+    "id": "TH-16.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The wake time of a snoozed thread passed. A person opens the thread, and a line above the composer shows \"Woke from snooze\" and the button \"Dismiss\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-276"]
+  },
+  {
+    "id": "TH-16.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The line \"Woke from snooze\" shows in a thread. A person clicks \"Dismiss\", and the line does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-276"]
+  },
+  {
+    "id": "TH-16.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads are in the open list, and the first is open. A person snoozes the first thread for 1 hour, and the main view still shows the first thread with \"Snoozed, 1h left\" above the composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-thread-actions.ts"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["LP-276"]
+  },
+  {
+    "id": "TH-16.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread that a person snoozed for 1 hour. The agent asks for an approval, and the card of the thread is in the open list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": []
+  }
+]

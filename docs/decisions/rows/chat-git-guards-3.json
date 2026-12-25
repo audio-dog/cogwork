@@ -1,0 +1,319 @@
+[
+  {
+    "id": "GI-22.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Use a rebase.\", and the row of a linked pull request shows \"Resolve\". A person clicks \"Resolve\". The composer has \"Use a rebase.\", and the task is below it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L1035-L1061"
+    ],
+    "proof": "scenario",
+    "feature": "GI-22",
+    "cites": []
+  },
+  {
+    "id": "GI-22.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A linked pull request is a draft and conflicts with its base. Its row in the details card shows \"Resolve\", and not \"Ready\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L378-L385"
+    ],
+    "proof": "scenario",
+    "feature": "GI-22",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "GI-22.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A linked pull request conflicts with its base, and one of its checks failed. Its row in the details card shows \"Resolve\", and not \"Fix\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L378-L387"
+    ],
+    "proof": "scenario",
+    "feature": "GI-22",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "GI-22.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A linked pull request conflicts with its base. The pull request closes on GitHub with no merge, and its row in the details card shows no \"Resolve\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L381"
+    ],
+    "proof": "scenario",
+    "feature": "GI-22",
+    "cites": ["GC-A1", "GC-72"]
+  },
+  {
+    "id": "GI-22.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A linked pull request conflicts with its base, and its row in the details card shows \"Resolve\". A push of the branch on GitHub removes the conflict. The row shows no \"Resolve\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L313-L317"
+    ],
+    "proof": "scenario",
+    "feature": "GI-22",
+    "cites": ["GC-A1", "GC-72"]
+  },
+  {
+    "id": "GI-22.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A linked pull request conflicts with its base, and its branch has a worktree folder. No person clicks \"Resolve\", and the turn of a different message ends. The branch in the folder is at the same commit as before, and it has no rebase or merge in progress.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-22",
+    "cites": ["GC-15"]
+  },
+  {
+    "id": "GI-22.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Resolve\" in the row of a linked pull request, and the task is in the composer. The person clicks \"Resolve\" again. The composer has the task one time.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L1035-L1061"
+    ],
+    "proof": "scenario",
+    "feature": "GI-22",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "GI-23.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder on `fix/login`, cleanup removed that folder, and the local branch exists. A person sends a message in the thread. The folder is on the disk again at the same path on `fix/login`, and the agent starts in it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-16", "GC-12", "SP-WT-92"]
+  },
+  {
+    "id": "GI-23.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cleanup removed the worktree folder of a thread, and its local branch has a commit that no remote has. A person sends a message in the thread. The folder is on the disk again and has the files of that commit.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-16", "SP-WT-92"]
+  },
+  {
+    "id": "GI-23.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cleanup removed the worktree folder of a thread, and the local branch exists. A person opens a terminal in the thread. The folder is on the disk again on the same branch, and the terminal is in it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": []
+  },
+  {
+    "id": "GI-23.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project has the Repositories `web`, `api` and `docs`, a thread works in a worktree folder with `web` and `api`, and cleanup removed that folder. A person sends a message in the thread. The folder has the worktrees of `web` and `api`, each on the branch name of the folder, and no worktree of `docs`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-12", "GC-16"]
+  },
+  {
+    "id": "GI-23.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in one worktree folder, and cleanup removed it. A person sends a message in the first thread and then in the second thread. The agents of the two threads start in the same folder, and the disk has no second folder for the branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-03", "GC-16"]
+  },
+  {
+    "id": "GI-23.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended, cleanup removed its worktree folder, and its branch exists. A person sends a message in the thread of the Run. The folder is on the disk again on the same branch, and the agent answers in the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["CM-02", "GC-16"]
+  },
+  {
+    "id": "GI-23.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project has a Worktree setup action that writes the file `setup.txt`, and cleanup removed the worktree folder of a thread. A person sends a message in the thread. The new folder has `setup.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-17"]
+  },
+  {
+    "id": "GI-23.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cleanup removed the worktree folder of a thread, and its branch is gone from the Repository and from the remote. A person sends a message in the thread. The thread shows the worktree setup card with the failure and the controls \"Retry\", \"Work locally\" and \"Open terminal\", and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-16", "GC-06", "HI-56", "SP-WT-92"]
+  },
+  {
+    "id": "GI-23.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Cleanup removed the worktree folder of a thread, its local branch is gone, and `origin` has the branch. A person sends a message in the thread. The thread shows the worktree setup card with the failure, and the disk has no new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["AS-4802", "GC-16"]
+  },
+  {
+    "id": "GI-23.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree folder of a thread is gone, and the branch `fix/login` of that folder is checked out in the Project folder. A person sends a message in the thread. The thread shows the worktree setup card with the failure and \"Retry\", and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-06", "HI-56"]
+  },
+  {
+    "id": "GI-23.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree setup card shows its failure, because the worktree folder of the thread and its branch are gone, and the composer has a text. A person presses Enter. The text stays in the composer, no turn starts, and the agent did not start in the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-06", "AS-4609"]
+  },
+  {
+    "id": "GI-23.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree setup card shows its failure, because the worktree folder of the thread and its branch are gone. A person makes the branch again with Git and clicks \"Retry\". The folder is on the disk again on that branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-06", "HI-56"]
+  },
+  {
+    "id": "GI-23.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree setup card shows its failure, because the worktree folder of the thread and its branch are gone. A person clicks \"Work locally\". The details card shows \"Current checkout\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-06"]
+  },
+  {
+    "id": "GI-23.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread works in the worktree folder of a Work item, and Start over deleted that folder and its branch. A person sends a message in the chat thread. The thread shows the worktree setup card with the failure, and the Repository has no new branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["MA-517", "GC-16"]
+  },
+  {
+    "id": "GI-23.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project has a Worktree setup action that writes the file `setup.txt`, and cleanup removed the worktree folder of a thread. A person opens a terminal in the thread and sends no message. The new folder has `setup.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-17"]
+  },
+  {
+    "id": "GI-23.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The create command of the Project is on, and cleanup removed the worktree folder of a thread. A person opens a terminal in the thread. The create command runs again, and the new folder has the file that the command makes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["PF-11", "SP-PR-157"]
+  },
+  {
+    "id": "GI-23.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The create command of the Project is off, and cleanup removed the worktree folder of a thread. A person opens a terminal in the thread. The disk has no new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["PF-11"]
+  },
+  {
+    "id": "GI-24.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder on `fix/login`. A person sends a message. The list of Tools that the Harness gets from Cogwork has no Tool that gives the state of a worktree.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L19"
+    ],
+    "proof": "scenario",
+    "feature": "GI-24",
+    "cites": ["TO-03", "GC-23", "TO-01"]
+  },
+  {
+    "id": "GI-24.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message in the open thread. The list of Tools that the Harness gets from Cogwork has no Tool that lists the branches or the worktrees of a Repository.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L19"
+    ],
+    "proof": "scenario",
+    "feature": "GI-24",
+    "cites": ["TO-03", "GC-23"]
+  },
+  {
+    "id": "GI-24.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder. A person sends a message. The working folder of the Harness process is that worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-24",
+    "cites": ["GC-01"]
+  }
+]

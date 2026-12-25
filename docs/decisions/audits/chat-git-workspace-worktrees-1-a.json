@@ -1,0 +1,292 @@
+[
+  {
+    "area": "git-workspace-worktrees",
+    "round": 1,
+    "feature": "GI-01",
+    "read": "1875655c",
+    "listed": 37,
+    "covered": 30,
+    "items": [
+      {
+        "words": "Two texts for one disabled option \"New worktree\" of the row \"Workspace\". GI-01.15 and GI-01.16 (AS-4604) give \"This project has no Git repository.\" and \"This folder is inside the repository at {root}. Add that folder as a project to use worktrees.\" PJ-10.70 and PJ-10.71 (AS-3808) give \"This project has no repository.\" and \"This folder is inside the repository {root}. Add that folder as a project to use worktrees.\" Keep one of AS-3808 and AS-4604 and make the four lines equal.",
+        "source": "SP-PR-280",
+        "verdict": "wrong",
+        "rows": ["GI-01.15", "GI-01.16", "PJ-10.70", "PJ-10.71", "AS-4604", "AS-3808"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-01.13", "GI-01.15", "GI-01.16", "AS-4604", "AS-3808"]
+        }
+      },
+      {
+        "words": "A thread with no Project works in a Scratch folder (GC-01). No line of GI-01 says that the home screen with no Project has no workspace control (t3code: offersWorkspaceModes is false for scratch).",
+        "source": "GC-01",
+        "verdict": "not-covered",
+        "rows": ["GC-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-01.30"]
+        }
+      },
+      {
+        "words": "PM-31: a Repository with no commit gets no worktree. A Project folder that is a Repository with no commit (the state after \"Initialize Git\", GI-06.3) has no line and no assumption for \"New worktree\"; GI-11.12 covers only a folder with many Repositories. PM-31 is not in the bears of GI-01.",
+        "source": "PM-31",
+        "verdict": "not-covered",
+        "rows": ["PM-31", "GI-06.3", "GI-11.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PM-31", "AS-4620", "GI-01.31", "GI-01.32", "GI-01.41"]
+        }
+      },
+      {
+        "words": "KB-48 has the condition \"!terminalFocus\". GI-01.9 has only the focus in the composer. No line says that Cmd+Shift+X (Ctrl+Shift+X) with the focus in a terminal opens no menu.",
+        "source": "KB-48",
+        "verdict": "in-part",
+        "rows": ["GI-01.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-01.33"]
+        }
+      },
+      {
+        "words": "The menu has no UI prototype (CD-04). No line has the accessible name \"Workspace\" of the control, or its tooltip: the selected label and the shortcut, \"Current checkout · <shortcut>\" (BranchToolbarEnvModeSelector.tsx).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["GI-01.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-01.34"]
+        }
+      },
+      {
+        "words": "t3code locked row below the composer card (Composer context on): a Local thread shows \"Local checkout\", and the tooltip of a worktree thread is the full path of the worktree folder (BranchToolbarEnvModeSelector.tsx, resolveLockedWorkspaceLabel). GI-01.29 has only the folder name and no menu. No line has the two.",
+        "source": "CD-07",
+        "verdict": "not-covered",
+        "rows": ["GI-01.29", "SP-AP-63"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-01.35", "GI-01.36"]
+        }
+      },
+      {
+        "words": "t3code: a right-click on the workspace row of the details card opens a menu with \"Copy full path\"; a failure shows the toast \"Failed to copy path\" (BranchToolbar.tsx, showWorkspaceContextMenu). No line of an area has it for this row.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["GI-01.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-01.37"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "git-workspace-worktrees",
+    "round": 1,
+    "feature": "GI-02",
+    "read": "11d3a530",
+    "listed": 27,
+    "covered": 23,
+    "items": [
+      {
+        "words": "AS-4603 says that a selection of a branch that no worktree has switches the worktree folder, \"as in t3code\". t3code does not do that for the default branch: from a worktree folder, the selection of the default branch moves the thread to the Project folder and switches that folder (BranchToolbar.logic.ts, resolveBranchSelectionTarget: activeWorktreePath and refName.isDefault gives null). State the case in AS-4603 and in a line, or drop \"as in t3code\".",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["AS-4603", "GI-02.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-4603", "GI-02.29"]
+        }
+      },
+      {
+        "words": "t3code: on the home screen with a worktree folder selected (\"Current worktree\"), a selection of the branch that is checked out in the Project folder returns the thread to \"Current checkout\". This is the only way back, and no line has it.",
+        "source": "CD-07",
+        "verdict": "not-covered",
+        "rows": ["GI-02.12", "GI-03.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-02.30"]
+        }
+      },
+      {
+        "words": "t3code: with \"New worktree\" selected, a selection of a branch that is in a worktree folder keeps \"New worktree\" and shows \"From {branch}\"; it does not move the thread into that folder. GI-02.12 has only \"Current checkout\", and GI-02.16 uses a branch with no folder.",
+        "source": "CD-07",
+        "verdict": "not-covered",
+        "rows": ["GI-02.12", "GI-02.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-02.31"]
+        }
+      },
+      {
+        "words": "The branch control has the accessible name \"Branch: {label}\" (BranchToolbarBranchSelector.tsx). The surface has no prototype, and no line has the name.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["GI-02.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-02.32"]
+        }
+      },
+      {
+        "words": "KB-37 has the condition \"!terminalFocus\". No line says that Cmd+Shift+G with the focus in a terminal opens no branch list.",
+        "source": "KB-37",
+        "verdict": "in-part",
+        "rows": ["GI-02.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-02.33"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "git-workspace-worktrees",
+    "round": 1,
+    "feature": "GI-03",
+    "read": "ee2f4057",
+    "listed": 23,
+    "covered": 18,
+    "items": [
+      {
+        "words": "GC-05: a Run and a chat turn can work in one worktree folder, and Cogwork blocks neither. GI-03.16 has only the chat turn that starts while a Run works. No line says that a Run starts at once while a chat turn works in the folder of its branch.",
+        "source": "GC-05",
+        "verdict": "not-covered",
+        "rows": ["GI-03.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-03.22"]
+        }
+      },
+      {
+        "words": "GC-05: each thread on the folder shows the other thread, and Cogwork tells each agent. All lines use two chat threads. No line says that the thread of a Run shows the notice for a chat turn, or that the agent of a Run gets the title of the chat thread in its Work context (GC-A3).",
+        "source": "GC-05",
+        "verdict": "in-part",
+        "rows": ["GI-03.17", "GI-03.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-03.23", "GI-03.24"]
+        }
+      },
+      {
+        "words": "t3code: the menu \"Workspace\" of a draft that has a worktree folder (after \"New thread on\" or \"Previous worktree\") has \"Current worktree\" and \"New worktree\". A selection of \"New worktree\" leaves the folder, and the first message makes a new one. No line has this state.",
+        "source": "CD-07",
+        "verdict": "not-covered",
+        "rows": ["GI-03.4", "GI-03.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-03.25", "GI-03.26"]
+        }
+      },
+      {
+        "words": "t3code leaves out the folder that is selected already: after \"Previous worktree\" selected the newest folder, the item names the next newest, or it goes (resolvePreviousWorktreeSeed, currentWorktreePath). No line has it.",
+        "source": "CD-07",
+        "verdict": "not-covered",
+        "rows": ["GI-03.8", "GI-03.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-03.27", "GI-03.28"]
+        }
+      },
+      {
+        "words": "KB-42 has the condition \"!terminalFocus\". No line says that Cmd+Shift+L with the focus in a terminal changes nothing.",
+        "source": "KB-42",
+        "verdict": "in-part",
+        "rows": ["GI-03.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-03.29"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "git-workspace-worktrees",
+    "round": 1,
+    "feature": "GI-04",
+    "read": "c15f2f6c",
+    "listed": 30,
+    "covered": 25,
+    "items": [
+      {
+        "words": "GI-04.30 expects \"cogwork/add-search-2\" for a name in use. No row gives the number, and t3code starts at 1: \"cogwork/add-search-1\" (GitVcsDriverCore.ts, resolveAvailableBranchName, suffix = 1). CD-07 gives \"-1\".",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["GI-04.30"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-04.30"]
+        }
+      },
+      {
+        "words": "GC-14: the branch gets a temporary name first, and it keeps that name when the Harness gives none (t3code docs/user/project-settings.md: \"Falls back to the temporary branch name if generation fails or collides\"). No line has the temporary name or the failed request. t3code form: the prefix and 8 hex characters with \"Static prefix\".",
+        "source": "GC-14",
+        "verdict": "not-covered",
+        "rows": ["GI-04.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-04.37"]
+        }
+      },
+      {
+        "words": "GC-14: Cogwork renames the branch for each thread on the folder. No line has a second thread on the folder before the name arrives that then shows the new name (GI-02.25 is a switch by a person).",
+        "source": "GC-14",
+        "verdict": "not-covered",
+        "rows": ["GI-04.25", "GI-02.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-04.38"]
+        }
+      },
+      {
+        "words": "GC-14: a name in use gets a number. GI-04.30 has only \"Static prefix\". With \"Custom instructions\", t3code uses the exact name, gives no number, and keeps the temporary name on a collision. The row wins, and no line has the custom case.",
+        "source": "GC-14",
+        "verdict": "in-part",
+        "rows": ["GI-04.30"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-04.39"]
+        }
+      },
+      {
+        "words": "GC-14: a Run takes the name from the link key of the Work item and uses a branch that exists. GI-04.35 checks only that the branch does not start with \"ts/\", which any other wrong name passes; no line has the branch that exists.",
+        "source": "GC-14",
+        "verdict": "in-part",
+        "rows": ["GI-04.35"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-04.35", "GI-04.40"]
+        }
+      },
+      {
+        "words": "GI-04.21 quotes the warning \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\" The text is from SP-FR-134, which the line does not cite and GI-04 does not list. SP-WT-101 and SP-WT-15 do not give it.",
+        "source": "SP-FR-134",
+        "verdict": "wrong",
+        "rows": ["GI-04.21", "SP-FR-134"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-04.21", "SP-FR-134"]
+        }
+      },
+      {
+        "words": "SP-WT-21: the reset button of the naming row has the tooltip \"Reset to default\" or \"Reset to inherited value\". GI-04.15 has no tooltip, and no line resets a \"Branches\" row with a Project selected.",
+        "source": "SP-WT-21",
+        "verdict": "in-part",
+        "rows": ["GI-04.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-04.15", "GI-04.41", "GI-04.42"]
+        }
+      },
+      {
+        "words": "files of GI-04 does not list apps/server/src/workspace/TaskFolders.ts, which holds renameBranch for a folder with many Repositories (one name everywhere or the old one everywhere).",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["GI-04"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-04"]
+        }
+      }
+    ]
+  }
+]

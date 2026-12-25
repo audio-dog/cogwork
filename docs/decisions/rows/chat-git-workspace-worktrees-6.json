@@ -1,0 +1,431 @@
+[
+  {
+    "id": "GI-07.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup action has \"Wait for it to finish before the agent starts\" off, and it does not end. A person sends a message with \"New worktree\". The agent gets the message, and the last row of the timeline shows \"Background setup\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L21",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineWorkGroupRows.tsx#L401"
+    ],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["SP-PR-106", "SP-PR-208", "PF-10"]
+  },
+  {
+    "id": "GI-07.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project has no action that runs on worktree creation. A person sends a message with \"New worktree\". The setup card has no stage of a setup action, and the agent starts in the worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-17", "AS-4608"]
+  },
+  {
+    "id": "GI-07.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file offers the action \"Install\" for worktree creation, and the person did not import it. A person sends a message with \"New worktree\". The action does not run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-17", "PF-10"]
+  },
+  {
+    "id": "GI-07.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command of the setup action writes a file into the home folder. A person sends a message with \"New worktree\". The file is in the home folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["SP-07"]
+  },
+  {
+    "id": "GI-07.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command of the setup action writes the value of `COGWORK_WORKTREE_PATH` into a file. A person sends a message with \"New worktree\". The file has the path of the new worktree folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/projectScripts.ts#L47"
+    ],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["PF-18"]
+  },
+  {
+    "id": "GI-07.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in \"Auto-accept edits\", and the Project has a setup action. The agent calls the Tool `thread-start` with a new worktree. The new worktree folder is on the disk, and the setup action does not run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["SP-07", "PF-13", "SP-PR-269"]
+  },
+  {
+    "id": "GI-07.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in \"Full access\", and the Project has a setup action. The agent calls the Tool `thread-start` with a new worktree. The setup action runs in the new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["SP-07", "PF-13"]
+  },
+  {
+    "id": "GI-07.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of \"Worktree location\" permits no new folder. A person sends a message with \"New worktree\". The setup card shows \"Worktree setup failed\", the cause, and the buttons \"Retry\", \"Work locally\" and \"Open terminal\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/WorktreeSetupCard.tsx#L122"
+    ],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-06", "NW-06"]
+  },
+  {
+    "id": "GI-07.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of \"Worktree location\" permits no new folder. A person sends a message with \"New worktree\". The agent gets no message, and no process of the agent starts in the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-06"]
+  },
+  {
+    "id": "GI-07.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup card shows \"Worktree setup failed\", and the composer has a text. A person presses Enter. The text stays in the composer, the agent gets no message, and the send button is disabled with the status text \"Worktree setup failed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-06", "AS-4609"]
+  },
+  {
+    "id": "GI-07.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup card shows \"Worktree setup failed\", and then the folder of \"Worktree location\" permits a new folder. A person clicks \"Retry\". The agent starts in a new worktree folder with the first message of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-06"]
+  },
+  {
+    "id": "GI-07.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup card shows \"Worktree setup failed\", and the folder of \"Worktree location\" still permits no new folder. A person clicks \"Retry\". The card shows \"Worktree setup failed\" again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-06"]
+  },
+  {
+    "id": "GI-07.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup card shows \"Worktree setup failed\". A person clicks \"Work locally\". The agent starts in the Project folder with the first message of the thread, and the disk has no new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-06"]
+  },
+  {
+    "id": "GI-07.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup card shows \"Worktree setup failed\", and the worktree folder is not on the disk. A person clicks \"Open terminal\". A terminal of the thread opens in the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-06", "AS-4610"]
+  },
+  {
+    "id": "GI-07.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setup card shows \"Worktree setup failed\". A person starts the app again and opens the thread. The card shows \"Worktree setup failed\" with \"Retry\", \"Work locally\" and \"Open terminal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-06"]
+  },
+  {
+    "id": "GI-07.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run could not make its worktree folder. A person opens the thread of the Run. The thread shows the setup card with \"Worktree setup failed\", \"Retry\", \"Work locally\" and \"Open terminal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-06", "NW-06"]
+  },
+  {
+    "id": "GI-07.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder, cleanup removed the folder, and its local branch is gone. A person sends a message. The setup card shows \"Worktree setup failed\", and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["GC-16", "GC-06"]
+  },
+  {
+    "id": "GI-07.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread works in the worktree folder of a Work item, and \"Start over\" removed the folder and the branch. A person sends a message in the thread. The setup card shows \"Worktree setup failed\", no turn starts, and the Repository has no new branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-07",
+    "cites": ["MA-517"]
+  },
+  {
+    "id": "GI-08.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Worktrees\" in the sidebar of Settings. The page has the heading \"Worktrees\" and the sections \"Creation\", \"Branches\" and \"Cleanup\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-1", "SP-WT-3"]
+  },
+  {
+    "id": "GI-08.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Worktrees of Settings. Below the heading, the page shows \"Applying settings for\" and a button \"All projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-2"]
+  },
+  {
+    "id": "GI-08.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Worktrees of Settings. The first row of \"Creation\" is \"Worktree location\", with an empty field that has the placeholder \"Default\", and the description \"Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the Cogwork Data folder.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-4", "SP-WT-5", "SP-WT-3", "SP-WT-79", "SP-WT-99", "SP-D21", "QG-3"]
+  },
+  {
+    "id": "GI-08.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types the path of a folder into \"Worktree location\" and moves the focus out of the field. `settings.jsonc` has the path for `worktrees.location`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-5"]
+  },
+  {
+    "id": "GI-08.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types the path of a folder into \"Worktree location\" and presses Enter. `settings.jsonc` has the path for `worktrees.location`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-72"]
+  },
+  {
+    "id": "GI-08.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Worktree location\" is empty. A person starts a thread with \"New worktree\" in the Project whose folder has the name `docs-site`. The new worktree folder is at `worktrees/docs-site/<name from the branch>` in the Data folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["GC-10", "SP-WT-55"]
+  },
+  {
+    "id": "GI-08.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Worktree location\" has `~/trees`, and that folder is not on the disk. A person starts a thread with \"New worktree\" in the Project whose folder has the name `docs-site`. The new worktree folder is at `trees/docs-site/<name from the branch>` in the home folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-55", "SP-WT-56", "AS-4613", "SP-WT-5"]
+  },
+  {
+    "id": "GI-08.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder in the Data folder. A person puts a different folder into \"Worktree location\" and sends a message in the thread. The agent starts in the same worktree folder as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-55", "SP-WT-4"]
+  },
+  {
+    "id": "GI-08.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `trees` into \"Worktree location\" and moves the focus out of the field. The row shows \"The worktree location must be an absolute folder on this machine, not a drive root.\" in the error colour, and `settings.jsonc` has no `worktrees.location`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/workspace/TaskFolders.ts#L915"
+    ],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["AS-4613", "SP-WT-56"]
+  },
+  {
+    "id": "GI-08.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `/` into \"Worktree location\" on macOS and moves the focus out of the field. The row shows \"The worktree location must be an absolute folder on this machine, not a drive root.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/worktreesDirectory.ts#L22"
+    ],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["AS-4613", "SP-WT-56"]
+  },
+  {
+    "id": "GI-08.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Worktree location\" shows its error for `trees`. A person types `~/trees` and moves the focus out of the field. The error goes, and `settings.jsonc` has `~/trees`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["AS-4613", "SP-WT-56"]
+  },
+  {
+    "id": "GI-08.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Worktree location\" has `~/trees` for all Projects. A person selects the Project \"cogwork\" on the page. The row shows `~/trees`, the field does not react, and the row has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-6", "SP-WT-80"]
+  },
+  {
+    "id": "GI-08.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects a Project on the page Worktrees and moves the pointer to the field \"Worktree location\". The tooltip is \"Saved on this machine. Select All projects to change it.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-6"]
+  },
+  {
+    "id": "GI-08.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`settings.jsonc` has `~/trees` for `worktrees.location`. A person clicks the reset button of \"Worktree location\". The field is empty, and the button goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-85"]
+  },
+  {
+    "id": "GI-08.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Worktrees of Settings. The last line of the card \"Creation\" is \"Advanced\", and the row \"Submodules\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-8"]
+  },
+  {
+    "id": "GI-08.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Creation\" is closed. A person clicks it. The row \"Submodules\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-8"]
+  },
+  {
+    "id": "GI-08.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Creation\" is closed and has the keyboard focus. A person presses Enter and then Space. The row \"Submodules\" shows after Enter, and does not show after Space.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-8"]
+  },
+  {
+    "id": "GI-08.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Creation\" is closed. A person searches \"Submodules\" in Settings and clicks the result. \"Advanced\" is open, and the row \"Submodules\" has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-8"]
+  },
+  {
+    "id": "GI-08.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new. A person opens \"Advanced\" of the section \"Creation\". The row \"Submodules\" has the description \"How new worktrees populate git submodules.\" and shows \"Recursive\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-9", "SP-WT-81"]
+  },
+  {
+    "id": "GI-08.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the select \"Worktree submodules\". It has the options \"Recursive\", \"Top level only\" and \"Skip\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-08",
+    "cites": ["SP-WT-10"]
+  }
+]

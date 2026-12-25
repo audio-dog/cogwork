@@ -1,0 +1,412 @@
+[
+  {
+    "id": "US-05.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Show agent usage?\" is open from the details card. A person clicks \"Don't allow\". The dialog closes, the card still shows \"Set up\", and \"Usage access\" is off for the account on the page Harnesses of Settings.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L211"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": ["SP-HA-302", "AS-6803"]
+  },
+  {
+    "id": "US-05.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Show agent usage?\" is open from the details card. A person turns the switch of the account off. The button \"Allow\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L214"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": []
+  },
+  {
+    "id": "US-05.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Show agent usage?\" is open from the details card for the account \"Claude\", which has no answer. A person presses Escape and opens the page Usage. The page asks \"Show agent usage?\" with the row \"Claude\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageAccessDialog.tsx#L257"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": ["SP-HA-302"]
+  },
+  {
+    "id": "US-05.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on, and the account \"Claude\" has the plan \"Claude Max\". A person sends \"/usage-limits\" in a thread that uses \"Claude\". The banner shows \"Claude · Claude Max\" beside \"Usage limits\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerUsageLimits.tsx#L45"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-05.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on. Half of the session window of the account \"Claude\" is over, and the account used 80% of it. A person sends \"/usage-limits\". The row \"Session\" of the banner has an icon with the tooltip \"Ahead of pace: spending faster than the window elapses\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimits.tsx#L264"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-05.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, and the banner \"Usage limits\" shows in the thread. The agent asks for an approval. The banner \"Usage limits\" goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1691"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-05.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, and the banner \"Usage limits\" shows in the thread. The agent asks a question. The banner \"Usage limits\" goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1691"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-05.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Background work of the thread runs, and the banner \"Usage limits\" shows. The background work ends, and a turn starts with no action of the person. The banner \"Usage limits\" goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1691"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-05.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Usage limits\" shows in a thread. A person opens a different thread and then opens the first thread again. The first thread shows no banner \"Usage limits\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1691"
+    ],
+    "proof": "scenario",
+    "feature": "US-05",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-08.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code stops at a usage limit with a reset time at 3:00 PM of the same day. A banner in the warning colour above the composer shows \"Usage limit reached\" and \"Resets 3:00 PM\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md"
+    ],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["LP-268", "HA-24", "HA-21", "HA-19", "HA-16"]
+  },
+  {
+    "id": "US-08.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code stops at a spend limit, which has no window, with a reset time at 3:00 PM. The banner above the composer shows \"Usage limit reached\" and \"Resets 3:00 PM\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-19", "MA-1301"]
+  },
+  {
+    "id": "US-08.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn stops at a usage limit with a reset time at 9:00 AM of the next day. The banner above the composer shows \"Resets tomorrow at 9:00 AM\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/timestampFormat.ts#L311"
+    ],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["LP-268"]
+  },
+  {
+    "id": "US-08.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The date is 16 December, and a turn stops at a usage limit with a reset time at 9:00 AM on 21 December. The banner above the composer shows \"Resets 12/21 9:00 AM\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/timestampFormat.ts#L288"
+    ],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["LP-268"]
+  },
+  {
+    "id": "US-08.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Codex stops at a usage limit. Its session window is full and resets at 3:00 PM, and its weekly window is not full. The banner above the composer shows \"Resets 3:00 PM\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-19", "HA-20", "MA-239"]
+  },
+  {
+    "id": "US-08.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The date is 16 December. A turn on Codex stops at a usage limit. Its session window is full and resets at 3:00 PM, and its weekly window is full and resets at 9:00 AM on 21 December. The banner above the composer shows \"Resets 12/21 9:00 AM\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-20"]
+  },
+  {
+    "id": "US-08.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on. A turn on Codex stops at a usage limit, and the Harness gives no limits with the stop. The check after the stop reads a full session window that resets at 3:00 PM. The banner above the composer shows \"Resets 3:00 PM\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-20", "HT-1313"]
+  },
+  {
+    "id": "US-08.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The date is 16 December, and \"Usage access\" is on for the account \"Cursor\". A turn on Cursor stops at a usage limit. The check after the stop reads a full allowance that resets at 9:00 AM on 21 December. The banner above the composer shows \"Resets 12/21 9:00 AM\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-19", "HA-20"]
+  },
+  {
+    "id": "US-08.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Cursor stops at a usage limit, and the check after the stop reads no reset time. The banner above the composer shows \"Usage limit reached\" and \"Reset time unavailable; retry manually\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/UsageLimitRecoveryBanner.tsx#L113"
+    ],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-20", "HA-21"]
+  },
+  {
+    "id": "US-08.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner above the composer shows \"Resets 3:00 PM\". The clock moves to 3:01 PM, and the thread has no new turn. The banner shows \"Reset 3:00 PM\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/UsageLimitRecoveryBanner.tsx#L111"
+    ],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-08.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Usage limit reached\" shows in a thread. A person sends a message after the reset, and the turn completes. The banner goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-20"]
+  },
+  {
+    "id": "US-08.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Usage limit reached\" shows in a thread. The app starts again before the reset. The banner shows in the thread with the same reset time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-08.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude Code gets a short rate limit, tries again by itself, and the turn completes. No banner \"Usage limit reached\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-19", "HT-1009"]
+  },
+  {
+    "id": "US-08.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Claude Code reports a rejected limit during a turn, extra usage pays, and the turn completes. No banner \"Usage limit reached\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-19", "HT-1307"]
+  },
+  {
+    "id": "US-08.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code ends with the status 429, with no event of a limit and no text about a usage limit. No banner \"Usage limit reached\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-19", "HT-1308"]
+  },
+  {
+    "id": "US-08.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Codex stops at a usage limit. The top of the timeline shows no error alert for this stop, and the thread has no button \"Copy request for admin\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1276"
+    ],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["HA-21", "MA-623"]
+  },
+  {
+    "id": "US-08.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question of the agent waits in the drawer above the composer, and the turn stops at a usage limit. The banner \"Usage limit reached\" shows together with the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["LP-267"]
+  },
+  {
+    "id": "US-08.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code stops at a usage limit, and the Harness gives the text \"You've hit your session limit · resets 3pm\". The timeline shows this text, and the banner above the composer shows \"Usage limit reached\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["AS-6807"]
+  },
+  {
+    "id": "US-08.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is off for the account \"Claude\". A turn on the account stops at a usage limit with a reset time at 3:00 PM. The banner above the composer shows \"Usage limit reached\" and \"Resets 3:00 PM\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-08",
+    "cites": ["AS-6803"]
+  },
+  {
+    "id": "US-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page General of Settings. The section \"Display\" has the row \"Show usage consumed\" with the description \"Fill usage limit bars from 0% to 100% used instead of draining the remaining allowance.\", and its switch is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["SP-GE-25", "SP-GE-26"]
+  },
+  {
+    "id": "US-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on. The account \"Claude\" used 40% of its session window. A person turns \"Show usage consumed\" on and opens the view \"Limits\" of the page Usage. \"Session\" shows \"40%\" and \"used\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md"
+    ],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["SP-GE-26", "SP-GE-35", "HA-21"]
+  },
+  {
+    "id": "US-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on. The view \"Limits\" shows \"Session\" with \"40%\" and \"used\". A person turns \"Show usage consumed\" off. \"Session\" shows \"60%\" and \"left\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["SP-GE-35", "HA-21"]
+  },
+  {
+    "id": "US-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on. \"Show usage consumed\" is on, and the account \"Claude\" used 40% of its session window. The coloured part of the bar \"Session\" in the view \"Limits\" starts at the left and has 40% of the length of the bar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["SP-GE-26", "SP-GE-35"]
+  },
+  {
+    "id": "US-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on. \"Show usage consumed\" is on, half of the session window of the account \"Claude\" is over, and the account used 40% of it. A person moves the pointer to its bar in the view \"Limits\". The popover shows \"Used\" with \"40%\" and \"Even pace\" with \"50% used by now\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimitsPooled.tsx#L223"
+    ],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "US-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" is on. \"Show usage consumed\" is on, and the account \"Claude\" used 40% of its session window. A person sends \"/usage-limits\" in a thread that uses \"Claude\". The banner \"Usage limits\" shows \"40% used\" for \"Session\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageLimits.tsx#L258"
+    ],
+    "proof": "scenario",
+    "feature": "US-09",
+    "cites": ["HA-21", "SP-GE-35"]
+  }
+]

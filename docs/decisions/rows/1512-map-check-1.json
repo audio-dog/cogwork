@@ -1,0 +1,46 @@
+[
+  {
+    "id": "MA-701",
+    "ticket": 1512,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The place of an event in the stream of `chat()` (`@tanstack/ai` 1.12.0) is not fixed. `chat()` gives its reader one `RUN_STARTED` for each call and drops each later one, also the one of the adapter (read in source). A middleware can put its own events into the stream before the first event of the adapter (ran). So the fold, the projector and each test find an event by its `type`, and not by its position.",
+    "reason": "Seven Harness tests on `main` assumed a position and failed after the update to 1.12.0. They now find events by type.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1512#issuecomment-7559503672"],
+    "proof": {
+      "none": "a fact for the tests of the adapters and of the fold"
+    }
+  },
+  {
+    "id": "MA-702",
+    "ticket": 1512,
+    "kind": "finding",
+    "system": "afk",
+    "words": "A Trigger source can give the same event two times: the same Work item and the same source revision. This starts one Run, not two. On `main`, Trigger observation admits and decides the second delivery again and publishes the admission again, as long as the Workflow did not process that revision; the store then still holds one eligible admission (ran, on Effect 4.1.5 and 4.1.6). A test must assert that guard: one eligible admission after the second delivery. It must not assert that nothing is published.",
+    "reason": "`Stream.merge` of Effect 4.1.6 starts both input sides immediately. A listener that subscribed late had hidden the second publish. The test `trigger-observation-sources > admits once and stops the source after switch-off` holds the guard on `main`.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1512#issuecomment-7559503672"],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-703",
+    "ticket": 1512,
+    "kind": "finding",
+    "system": "shared",
+    "words": "In `@tanstack/ai` 1.6.0 and later, a tool result that is a string stays a string, also when the string is JSON text (read in the change log). So when a Harness adapter gives a tool result as JSON text, the part of the message holds a text and not an object. The view of a tool result by type must parse that text itself, and a result such as `42` is the text \"42\".",
+    "reason": "Before 1.6.0 the package parsed the text. The feature is TL-8.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1512#issuecomment-7559503672"],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-704",
+    "ticket": 1512,
+    "kind": "finding",
+    "system": "shared",
+    "words": "In `@tanstack/ai` 1.12.0, the field `text` of the collected result of `chat()` leaves out the text of a Subagent that a tool call started (read in source, `stream-to-response.ts`). The list of chunks of the same result keeps it. Code that needs the text of a Subagent reads the chunks that have a `subagentRunId`, and not `text`.",
+    "reason": "The change came with 1.12.0.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1512#issuecomment-7559503672"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  }
+]

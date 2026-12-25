@@ -1,0 +1,237 @@
+[
+  {
+    "id": "AS-401",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-update`. The input has `thread` (optional: with no value, the thread of the agent), and one or more of these fields: `title` (a text), `regenerateTitle` (only true, and not with `title`: Cogwork writes a new title from the conversation), `pinned` (true or false), `snoozedUntil` (an ISO time, or `null` to wake the thread), `settled` (true or false), `archived` (true or false), `unread` (only true), and `model` (the account, the model and the effort, in the form that `thread-start` takes). The other choice: one `action` for each call, as `t3_thread_organize` and `t3_thread_update` of t3code have it.",
+    "reason": "TO-30: a Cogwork Tool that writes sets a state, and \"already so\" is a success. FS-R2: the agent can also undo each change, mark a thread unread, and get a new title (LP-80), because the person can.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-402",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WR-47 says that Cogwork refuses Settle and Archive while the thread works, and an agent that calls `thread-update` for its own thread always works. A Settle of its own thread applies when the turn ends, and the Tool result says so. An Archive of its own thread is refused. The other choice: Cogwork refuses the two.",
+    "reason": "WR-47 protects a turn that runs. A Settle at the end of the turn stops no work, and the agent can then say \"done for now\", as in t3code (`settleThread` of `ThreadManagementService.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-403",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-82 puts \"Branch and worktree\" into the lane \"Hidden\" of the default layout, and LP-49, LP-58, LP-163 and WR-44 show the branch at the start of the third line of a card. The lane \"Bottom\" of the default layout is \"Branch and worktree\" (form \"Icon and name\"), a spacer, \"Running terminals\", \"Running subagents\", \"Pull request\", \"Linked issues\", \"Harness\", and the lane \"Hidden\" is empty. The other choice: the branch is hidden by default, as SP-AP-82 says.",
+    "reason": "WR-44 is the newest of these rows, and it says that a chat thread keeps the branch. SP-AP-82 copies the default of t3code, which shows the machine in that place. Cogwork has one machine (LP-163).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-404",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-172 says that the layout draws each thread row of the sidebar, and LP-50 and LP-52 give the one-line row and the slim row a fixed content. The layout applies to the cards, and its lane \"Bottom\" applies to the second line of a two-line row. The one-line row and the slim row do not follow the layout. The other choice: each row type follows the layout.",
+    "reason": "SP-AP-53 names the \"sidebar thread cards\". LP-51 says that the second line of a two-line row is line 3 of the card.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-405",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The catalogs of the Settings prototype have a table \"The build must also make\", and some of its rows say a different thing than a row of the prototype: SP-AP-172 and SP-AP-75 (random sample threads), SP-TH-96 and SP-TH-47 (the clock of the previews), SP-TH-131 and SP-TH-127 (the snooze editor is read-only when the file does not parse, with a tooltip and with no reset button: SP-FR-116, SP-FR-112), SP-TH-131 and SP-FR-118 (the snooze editor is the content below its row, and it has the tooltip), SP-AP-182 and the prototype (the button \"Customize\" is then read-only). The row of the table \"The build must also make\" wins. The other choice: the row of the prototype wins.",
+    "reason": "Each of these rows corrects a limit of the prototype on purpose.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-406",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-39 and SP-TH-94 show the reset button of the row \"Snooze options\" when the list is not the default, and SP-FR-110, SP-Q15 and SP-GE-45 show a reset button when the settings file has the key. SP-TH-131 leaves the choice for this row to the build. The row \"Snooze options\" shows the reset button when the settings file of the machine has the key, also when the list is the default. The other choice: the row compares the list with the default.",
+    "reason": "SP-GE-45: the build keeps the rule of the frame and does not copy t3code here. Each Settings row then has one rule.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-407",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-268 says that the build makes the rule and the text for a list that is not valid, or states a different rule. For the layout of the thread rows and for the snooze options, one item that is not valid makes the full value a bad value: Cogwork uses the default, the value stays in the file, and the row shows the message of SP-FR-132. The expected value in that message is \"a layout of the thread rows\", or \"a list of up to 8 snooze options\". The other choice: Cogwork removes the items that are not valid, keeps the others, and shows no problem, as t3code does for the layout.",
+    "reason": "SP-AP-176 and SP-TH-95 ask for a problem at the row, and SP-FR-268 gives this rule first.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-408",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-GE-22 and SP-GE-35 describe a second click on the inline archive action, and no thread row has such an action: LP-70 gives a row only \"Snooze thread\" and \"Settle\", and LP-86 has \"Archive thread\" in the context menu. With \"Archive confirmation\" on, \"Archive thread\" opens a confirmation dialog, as \"Delete\" does. The other choice: the menu stays open, and the item asks for a second click.",
+    "reason": "The build keeps the words of the setting. t3code opens a dialog from the menu item (`useThreadActionMenu.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-409",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-72 gives the Snooze menu five options and \"Custom…\", and SP-TH-52 and SP-Q209 say that the menu always ends its options with \"Indefinitely\". Each snooze menu has \"Indefinitely\", with no wake time, after the options of the list, and then a line and \"Custom…\". The other choice: no menu has \"Indefinitely\", and the line \"Menu now\" does not show it.",
+    "reason": "SP-TH-52 and SP-Q209 are newer than LP-72, and t3code has the item.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-410",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-99 says that the text for an empty list, \"Menus offer only Custom…\" (SP-TH-53, SP-Q209), agrees with the items that the menus have. With an empty list of snooze options, each snooze menu has only \"Custom…\", and not \"Indefinitely\". The other choice: the menu also has \"Indefinitely\", and the text below the empty list changes.",
+    "reason": "The maintainer accepted the text (SP-Q209), so the menu follows it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-411",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-134 asks for the place of the focus in the snooze editor, and the prototype sets none. After a remove, the focus goes to the remove button of the line that takes the place, or to that of the last line, or to \"Add option\" when the list is empty. After \"Add option\", the focus goes to the select \"When\" of the new line. The lines sort only after the focus left the list, so the sort moves no focus. When the sort changes the order, a live text gives a screen reader the new order: \"Sorted soonest first: {label}, {label}, …\", with the label of the preview of each line. The other choice: the focus stays on \"Add option\" after an add, as in t3code, and no text tells a screen reader the new order.",
+    "reason": "SP-TH-134 names the new line as the place after \"Add option\".",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-412",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-135 and SP-FR-223 let the build choose what a search jump to \"Snooze options\" does while a Project is selected. The jump selects \"All projects\", and then shows the row. The other choice: the jump shows a text with the reason, and selects nothing.",
+    "reason": "The person asked for the row, and the section shows only with \"All projects\" (SP-TH-37).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-413",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-42 gives each folder of the Worktree view a button \"New thread on {branch}\", LP-39 puts each thread with no worktree into \"main\", and no row says where the new thread works. The button opens the home screen. On a folder of a worktree branch, the new thread has the Project and the worktree folder of that branch. On \"main\" of a Project, it has the Project and Local mode. On \"main\" below \"No project\", it has no Project. The other choice: the button opens the home screen with no selection, as in the prototype.",
+    "reason": "GI-03: \"New thread on (branch)\" uses the worktree of the branch. A thread in \"main\" has no worktree folder (LP-39).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-414",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AP-173 asks for a drag of a chip with touch in the dialog \"Sidebar thread rows\", and a Scenario has no touch. The spec assumes a test of the module that gives the editor the events of a touch: a person touches a chip, moves it over a different chip and lets it go, and the chip is immediately before that chip (SP-AP-105). The other choice: no proof for the drag with touch.",
+    "reason": "SP-AP-173 names the touch as a thing that the build makes. TH-40.36 to TH-40.46 prove the drag with a mouse.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-AP-173"]
+  },
+  {
+    "id": "AS-415",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-33 puts a thread that works, or that waits for background work, into the shelf \"Working\" and not into the open list. LP-38 excepts only the Project view, and the Worktree view of the prototype (`layout-prototype-sidebar-views.ts`) has no shelf \"Working\". In the Worktree view, such a thread stays in the folder of its branch, and the list has no shelf \"Working\". The other choice: the Worktree view has the shelf \"Working\", and a folder has no thread that works.",
+    "reason": "LP-38 gives the Project view the same rule, and LP-41 gives a closed folder a dot for a thread that works.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-416",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-GE-38 says that \"Manual\" in \"Project order\" needs a way to move a Project by hand in the sidebar. No row gives the control, and t3code has none. While \"Project order\" is \"Manual\", a person drags the row of a Project in the Projects menu of the sidebar to its new place, and Cogwork keeps this order for the Projects menu and the command palette (SP-GE-18). A pinned Project stays before each Project that is not pinned (SP-PR-200). With a different \"Project order\", a row does not move. The other choice: a person drags the folder of a Project in the Project view.",
+    "reason": "The Projects menu is the \"sidebar project picker\" of SP-GE-18. It shows in each view of the sidebar, and the folders of the Projects show only in the Project view.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-417",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-97 says that the weekday names and the form of the time in the snooze editor come from the locale, and a Scenario cannot set the locale. The spec assumes a test of the module that gives the snooze editor a locale that is not English, with \"Time format\" on \"System default\". The select \"When\" and the previews show the weekday names of that locale, and the previews show the time in the form of that locale. The other choice: no proof for a different locale.",
+    "reason": "SP-TH-97 names the locale as a thing that the build makes. TH-46.36 proves the form of the time for the setting \"Time format\".",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-TH-97"]
+  },
+  {
+    "id": "AS-418",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-39 gives the Worktree view a heading for each Project, and no row gives the order of the headings. The headings have the order of the Projects in the Projects menu of the sidebar: the pinned Projects are first (SP-PR-200), and the others follow \"Project order\" (SP-GE-18). The heading \"No project\" is last. The other choice: the headings follow the newest message of each Project, with each value of \"Project order\".",
+    "reason": "The Project view of t3code gives its Project folders the order of the Projects menu (`useSidebarProjectGroups.ts`), so the two views and the menu then have one order. LP-38 puts \"No project\" last in the Project view.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-419",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AM-03 says that no Cogwork Tool gives an agent more than the Permission mode of its thread, and it names three acts: the start of a thread, a message, and the answer to an agent question. TO-10 says that an agent can use the thread Tools on each thread of the person. No row says if `thread-update` can change a thread whose Permission mode is broader. It can: an agent in \"Supervised\" or in plan mode renames, pins, snoozes, settles, archives and marks as unread a thread in \"Full access\", and changes its model. The other choice: `thread-update` refuses each change of a thread whose mode is broader, as t3code does.",
+    "reason": "These changes start no work in the broader mode, and AM-03 does not name them. TO-10 names each thread of the person.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/McpToolAccess.ts#L233"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-420",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that `thread-update` changes the model, and AS-401 takes the account, the model and the effort, so a call can name a model of a different Harness. PH-04 says that in the chat the person starts a handoff. `thread-update` takes only a model of the Harness that the thread has. For a model of a different Harness, the call gives a Tool failure, and the thread keeps its model. The other choice: the thread changes its Harness, and its next turn gets a portable handoff, as when the person selects the model.",
+    "reason": "PH-04 is the more specific row: a change of the Harness starts a handoff, and the choice is that of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-421",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AS-401 lets one call of `thread-update` have more than one field, and no row says in which order Cogwork applies them, or what occurs when it refuses one. Cogwork first undoes a state (`archived: false`, `settled: false`, `snoozedUntil: null`), then applies the title, the model, `pinned` and `unread`, then a new `snoozedUntil`, then `settled: true`, and `archived: true` last. It stops at the first field that it refuses. The fields before it stay applied, and the Tool failure gives the state that the thread has then. The other choice: when Cogwork refuses one field, it applies none.",
+    "reason": "TO-40: a Tool failure has \"the state that the Tool reached\". With this order, a call with `archived: false` and `pinned: true` gives a pinned card. t3code has one act for each call, so it gives no order.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

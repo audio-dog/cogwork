@@ -1,0 +1,300 @@
+[
+  {
+    "area": "threads-panel",
+    "round": 1,
+    "feature": "TH-23",
+    "read": "c4c2dbd0",
+    "listed": 85,
+    "covered": 78,
+    "items": [
+      {
+        "words": "LP-41: the dot of a closed folder is warning for \"approval or input\". Lines TH-23.29 to 23.33 test warning with an approval only. No line shows that a closed folder with a thread that asks a question (row word \"Input\", info colour) has a dot in the warning colour.",
+        "source": "LP-41",
+        "verdict": "in-part",
+        "rows": ["TH-23.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.50"]
+        }
+      },
+      {
+        "words": "LP-53: \"A thread that works or waits\" recedes. No line shows that the title of a thread that waits for background work (row \"Waiting\", in the open Working shelf) has normal weight and 75% of the text colour.",
+        "source": "LP-53",
+        "verdict": "not-covered",
+        "rows": ["TH-23.36"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.51"]
+        }
+      },
+      {
+        "words": "LP-53: \"All other rows have a medium title in the full text colour\". Only a \"Done\" row is tested (TH-23.34). No line shows the medium title for a row that needs the person: an approval that the person did not read, \"Input\", or \"Failed\" that is not read.",
+        "source": "LP-53",
+        "verdict": "in-part",
+        "rows": ["TH-23.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.34", "TH-23.52", "TH-23.53", "TH-23.54"]
+        }
+      },
+      {
+        "words": "LP-101: the first card or tooltip opens after 600 ms. No line of TH-23 gives it. AS-217 (module-test, threads-lifecycle) holds the three times, but TH-23 does not list AS-217, so its ticket does not get it. Put AS-217 into the bears of TH-23.",
+        "source": "LP-101",
+        "verdict": "not-covered",
+        "rows": ["TH-23.49", "AS-217"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-217"]
+        }
+      },
+      {
+        "words": "LP-101: the next one opens with no delay when the pointer gets to it in 400 ms. TH-23.49 has \"no new wait\" and no 400 ms. AS-217 is not in the bears of TH-23.",
+        "source": "LP-101",
+        "verdict": "in-part",
+        "rows": ["TH-23.49", "AS-217"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-217"]
+        }
+      },
+      {
+        "words": "LP-101: a tooltip closes 100 ms after the pointer leaves. No line of TH-23 has it, and AS-217 is not in the bears of TH-23.",
+        "source": "LP-101",
+        "verdict": "not-covered",
+        "rows": ["TH-23.49", "AS-217"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-217"]
+        }
+      },
+      {
+        "words": "The feature says that each row shows the pull request state. No line of TH-23 shows a pull request on a row (SP-AP-82 has \"Pull request\" in the lane \"Bottom\"; SC-13 is the feature of another area). No toOthers entry and no line carries it from TH-23.",
+        "source": "SP-AP-82",
+        "verdict": "not-covered",
+        "rows": ["TH-23.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.55", "TH-23.56"]
+        }
+      },
+      {
+        "words": "TH-23.23 ends in \"its icon does not turn\". A Scenario cannot end in a motion (common.md). Keep the row text \"Working 5m\"; move the still icon (WR-Q18) to a picture compare or a module-test assumption.",
+        "source": "WR-Q18",
+        "verdict": "wrong",
+        "rows": ["TH-23.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.23"]
+        }
+      },
+      {
+        "words": "TH-23.49 ends in \"The card of the next row shows with no new wait\". This is a time that no picture shows; a Scenario cannot do it. Keep \"the card of the next row shows and the first card goes\"; the times belong to AS-217.",
+        "source": "LP-101",
+        "verdict": "wrong",
+        "rows": ["TH-23.49"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.49", "AS-217"]
+        }
+      },
+      {
+        "words": "AS-302 asks the same question as AS-403 (threads-sidebar-tools: default layout of the thread rows, the branch at the start of the lane \"Bottom\"). Two open assumptions for one choice; the maintainer can accept one and reject the other. TH-23 does not list AS-403 (the area check also reports this). Use AS-403 and remove AS-302.",
+        "source": "AS-403",
+        "verdict": "wrong",
+        "rows": ["AS-302", "AS-403", "TH-23.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-23.26", "AS-403"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 1,
+    "feature": "TH-24",
+    "read": "eaa7c4f0",
+    "listed": 57,
+    "covered": 56,
+    "items": [
+      {
+        "words": "WE-106: \"A click opens the Workflow in the editor.\" TH-24.21 and 24.22 show and hide the section \"Workflows\"; no line clicks a row of it. A build can ship a section with no action.",
+        "source": "WE-106",
+        "verdict": "not-covered",
+        "rows": ["TH-24.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-24.23"]
+        }
+      },
+      {
+        "words": "TH-24.4 describes a control and does not quote it: \"the row that opens the working folder in an editor\". LP-293 and the prototype give the words \"Open in Cursor\" (with \"Choose editor\").",
+        "source": "LP-293",
+        "verdict": "wrong",
+        "rows": ["TH-24.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-24.4"]
+        }
+      },
+      {
+        "words": "files of TH-24 miss the files that hold large parts of the card: apps/web/src/components/chat/ThreadDetailsPrRows.tsx (210 lines), ThreadDetailsIssueRows.tsx (238), ThreadDetailsUsage.tsx (471), ThreadDetailsTasks.tsx (135), ThreadDetailsControl.tsx (141). The agent that builds reads files where no row decides, and no line states the pull request row, the tasks or the usage rows of the card.",
+        "source": "LP-293",
+        "verdict": "wrong",
+        "rows": ["TH-24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-24"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 1,
+    "feature": "TH-25",
+    "read": "1bf286e3",
+    "listed": 24,
+    "covered": 22,
+    "items": [
+      {
+        "words": "GC-41: a folder that is not a Repository gets no checkpoint, \"so a Scratch thread has no diff pane\". GC-41 is not in the bears of TH-25, and no line or assumption of TH-25 has the exception. TH-02.13 (threads-lifecycle) says that the panel of a thread with no Project has no tab \"Diff\".",
+        "source": "GC-41",
+        "verdict": "not-covered",
+        "rows": ["TH-25.2", "AS-304"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-25.30"]
+        }
+      },
+      {
+        "words": "TH-25.2 (\"A person opens a thread\" state, five tabs), TH-25.17 and AS-304 (\"the five tabs always show\") contradict TH-02.13 and GC-41: with no Project or no Repository there is no tab \"Diff\". Give the lines the condition \"a thread in a Git Repository\", and limit AS-304.",
+        "source": "GC-41",
+        "verdict": "wrong",
+        "rows": ["TH-25.2", "TH-25.17", "AS-304", "TH-02.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-25.2", "TH-25.17", "TH-25.23", "TH-25.30", "AS-304"]
+        }
+      },
+      {
+        "words": "SP-DI-11: at the end of a turn the panel opens active subagents or the linked pull request first, and the edit limits (3 files, 50 lines) apply only when there is neither. TH-25.28 and 25.29 use a turn that also edits 3 files, so a build that opens \"Subagents\" or \"Linked\" only after a large edit passes. No line has a turn with no edit and an active Subagent.",
+        "source": "SP-DI-11",
+        "verdict": "in-part",
+        "rows": ["TH-25.28", "TH-25.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-25.31", "TH-25.32"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 1,
+    "feature": "TH-26",
+    "read": "ed331d37",
+    "listed": 13,
+    "covered": 13,
+    "items": []
+  },
+  {
+    "area": "threads-panel",
+    "round": 1,
+    "feature": "TH-27",
+    "read": "2cbc014c",
+    "listed": 30,
+    "covered": 28,
+    "items": [
+      {
+        "words": "CD-01: \"When a person deletes the parent thread, Cogwork deletes its side chats.\" TH-27.38 ends in \"the main view shows the home screen, and the side chat does not show\", which a build that keeps the side chat also passes. TH-18.28 (another feature) has the real result: the side chat is in no search result and on no page.",
+        "source": "CD-01",
+        "verdict": "in-part",
+        "rows": ["TH-27.38", "TH-18.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-27.40"]
+        }
+      },
+      {
+        "words": "CD-01: \"When a person archives the parent thread, Cogwork archives its side chats.\" TH-27.39 does not show that the side chat is archived (TH-17.5 of another feature does: the page Archive has the two).",
+        "source": "CD-01",
+        "verdict": "in-part",
+        "rows": ["TH-27.39", "TH-17.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-27.41"]
+        }
+      },
+      {
+        "words": "TH-27.10 quotes \"...may still be running in the same working folder...\" as the exact text. No row gives an exact text (PH-81 paraphrases it), and the text of t3code, which CD-08 takes, says \"in the same worktree\" (ContextHandoffService.ts makeSideChatContext). A Scenario with this quote fails a build that copies t3code, and the reverse. Either quote t3code or do not put it in quotation marks, or write an assumption for the change of the word.",
+        "source": "PH-81",
+        "verdict": "wrong",
+        "rows": ["TH-27.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-27.10"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 1,
+    "feature": "TH-28",
+    "read": "c70c17f2",
+    "listed": 23,
+    "covered": 22,
+    "items": [
+      {
+        "words": "LP-207: the first line of a child thread is \"Context from\", then the parent title as a link (\"Open parent thread\"), between two rules. A fork is a child thread (CM-30). TH-28 does not list LP-207 and no line of TH-28 shows it; only TH-42.23 (another feature) does, so the ticket of the fork does not get the row.",
+        "source": "LP-207",
+        "verdict": "not-covered",
+        "rows": ["TH-28.4", "TH-42.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-28.16", "TH-28.17"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 1,
+    "feature": "TH-29",
+    "read": "d37906c0",
+    "listed": 9,
+    "covered": 9,
+    "items": []
+  },
+  {
+    "area": "threads-panel",
+    "round": 1,
+    "feature": "TH-37",
+    "read": "3978b802",
+    "listed": 10,
+    "covered": 8,
+    "items": [
+      {
+        "words": "LP-290 (aspect state): quotes of a reply show as chips, \"each with \"Add comment to citation\"\". TH-37.2 has the chip and not the control \"Add comment to citation\".",
+        "source": "LP-290",
+        "verdict": "in-part",
+        "rows": ["TH-37.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-37.9"]
+        }
+      },
+      {
+        "words": "CD-01 for a side chat from selected text: TH-37.8 tests delete only, and ends in \"the side chat does not show\", which does not show that it was deleted.",
+        "source": "CD-01",
+        "verdict": "in-part",
+        "rows": ["TH-37.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-37.8", "TH-37.10"]
+        }
+      }
+    ]
+  }
+]

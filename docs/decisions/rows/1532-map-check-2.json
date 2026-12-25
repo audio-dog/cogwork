@@ -1,0 +1,94 @@
+[
+  {
+    "id": "MA-327",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The build ticket that removes `@tanstack/ai-sandbox` and `@tanstack/ai-skills` (DL-02) also removes their two entries (`skills: true`) from the block `permissions` of `pnpm-workspace.yaml`. The block `patchedDependencies` loses the lines of `@tanstack/ai-sandbox` and `@tanstack/ai-claude-code`.",
+    "reason": "CS-32: all that goes with a system goes in the same change. The install stops when a patch names a package that no package uses.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md",
+      "https://github.com/audio-dog/cogwork/issues/1769#issuecomment-7926943080"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MA-330",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Accepted cost: a rule in `.agents/rules/` reaches an agent only through a file that its Harness reads, for example `AGENTS.md`. Cogwork does not read `.agents/rules/`, does not add its text to the instructions, and shows no warning for it.",
+    "reason": "The maintainer accepted it (2026-12-16) and rejected 'Keep the scan only for `.agents/rules/`' (ADR 0071). DL-08 removes the scan.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md"
+    ],
+    "proof": {
+      "none": "an accepted cost of DL-08"
+    }
+  },
+  {
+    "id": "MA-331",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Accepted cost: a module of the engine has no private file. Each file of a module is open to each module that the table of modules lets import it. The build adds no `index.ts`, no folder for private files and no lint rule for this. A module that needs private files is a reason to make it a package.",
+    "reason": "The maintainer accepted it (2026-12-16). CS-10 rejects an `index.ts` as the interface of a module.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md"
+    ],
+    "proof": {
+      "none": "an accepted cost of CS-10"
+    }
+  },
+  {
+    "id": "MA-332",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The hold of a Run at a usage limit (HA-27) and the continuation of a Run at the reset time (HA-28) are in the AFK modules of the engine. They are not in `harness`, and not in an adapter. `harness` gives only the usage state and the cause of the turn that stopped.",
+    "reason": "They are AFK decisions, and `harness` knows no Run (CS-01, CS-13). No Harness holds a turn at a limit (ran on Claude Code).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7817513127",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-decisions.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MA-333",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The engine module `harness-accounts` decides when a check of an account runs (HA-13). It also holds the last read of the limits and the last limit stop of each account, and gives them to the usage state function of `harness`.",
+    "reason": "CS-11 gives it the record and the checks of an account. The function is pure, so its caller holds the facts.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7817513127",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-decisions.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MA-334",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The rule of \"Revert files too\" (GC-50) is one pure function in the engine module `threads`. It reads the facts of the threads at the moment of the rewind, and it gives allowed, or not allowed with a reason: the folder is not a worktree folder, or a different thread uses the folder. It is not in `git`, which does not know a thread. Two folders count as one when one is inside the other.",
+    "reason": "The prototype has it as `revert-rule.ts` (read in source). t3code: `apps/server/src/orchestration-v2/CheckpointRestoreSafety.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7821314710",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/git/revert-rule.ts"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "MA-335",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The adapter makes the process options of a Harness account from the account record. No other code makes them, and no other module names a variable or an option of a Harness. Claude Code: `CLAUDE_CONFIG_DIR` with the folder of the account, `--mcp-config` (HA-07a), the empty `env` keys in `--settings` (HA-08), and `--allow-account-switch` on each resume (HA-10). Codex: `CODEX_HOME` with the folder of the account. Cursor: the key of the account.",
+    "reason": "Only the adapter knows the options of its CLI (CS-02).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7846274062"],
+    "proof": "harness-case"
+  }
+]

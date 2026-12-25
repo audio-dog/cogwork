@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SP-TO-26",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Check again\"\n\"Check again\". Aria label: \"Check ${server} again\".\nA small outline button. Shows on a row with the note \"Unreachable\" (not when the server is off). A click reads the state of the server again. In the prototype the click always gives \"needs a sign-in\": the row moves to the group \"Needs sign-in\" and gets the button \"Sign in\". The button works with a Project selected.\nSetting: not a setting: an action",
+    "reason": "`settings/ToolsSettingsPanel.tsx:498-508` (`tools-servers.tsx` `CheckAgain`, `tools.tsx` `recheck`)\nS: the build must read the real state.\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-27",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "No state button\nA row with the note \"Turned off\", \"Local\", \"Uses headers\" or \"No sign-in\" has no state button. The switch and the \"More\" button keep their place at the right.\nSetting: not a setting",
+    "reason": "`settings/ToolsSettingsPanel.tsx:509` (`tools-servers.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]
