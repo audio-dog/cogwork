@@ -420,6 +420,7 @@ describe("the report of one pull request", () => {
     expect(groupsOf("")).toEqual(["reference"]);
     expect(groupsOf("The snapshot apps/web/src/Sidebar.tsx.snap changed.")).toEqual(["reference"]);
     expect(groupsOf("- `apps/web/src/Sidebar.tsx`: the edit, as it is.")).toEqual([]);
+    expect(groupsOf("- `.repos/t3code/apps/web/src/Sidebar.tsx`: the edit, as it is.")).toEqual([]);
   });
 
   it.each([
