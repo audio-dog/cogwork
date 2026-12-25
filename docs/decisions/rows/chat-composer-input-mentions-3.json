@@ -282,7 +282,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#` in the composer. The menu has a row \"#12\" with \"Add the login page\" and a row \"#15\" with \"Repair the port\".",
+    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#` in the composer. The menu has a row \"`#12`\" with \"Add the login page\" and a row \"`#15`\" with \"Repair the port\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
     ],
@@ -295,7 +295,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#12` in the composer. The menu has the row \"#12\", and it has no row \"#15\".",
+    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#12` in the composer. The menu has the row \"`#12`\", and it has no row \"`#15`\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
     ],
@@ -308,7 +308,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#port` in the composer. The menu has the row \"#15\", and it has no row \"#12\".",
+    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#port` in the composer. The menu has the row \"`#15`\", and it has no row \"`#12`\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
     ],
@@ -321,7 +321,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#port` in the composer and clicks the row \"#15\". The composer has a chip \"#15\" in place of `#port`.",
+    "words": "The Repository of the open thread has the pull requests 12 \"Add the login page\" and 15 \"Repair the port\" on the fake GitHub. A person types `#port` in the composer and clicks the row \"`#15`\". The composer has a chip \"`#15`\" in place of `#port`.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
     ],
@@ -334,7 +334,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The menu of `#` has the rows \"#15\" and \"#12\" with the first row highlighted. A person presses Arrow Down and then Enter. The composer has the chip of the second row, and the fake Harness gets no message.",
+    "words": "The menu of `#` has the rows \"`#15`\" and \"`#12`\" with the first row highlighted. A person presses Arrow Down and then Enter. The composer has the chip of the second row, and the fake Harness gets no message.",
     "sources": [],
     "proof": "scenario",
     "feature": "CO-09",
@@ -345,7 +345,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The menu of `#` has the rows \"#15\" and \"#12\" with the first row highlighted. A person presses Tab. The composer has the chip of the first row.",
+    "words": "The menu of `#` has the rows \"`#15`\" and \"`#12`\" with the first row highlighted. A person presses Tab. The composer has the chip of the first row.",
     "sources": [],
     "proof": "scenario",
     "feature": "CO-09",
@@ -356,7 +356,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Repository of the open thread has the pull request 15. The composer has the text \"Review and merge\", and the cursor is after \"Review \". A person types `#15` and presses Enter. The chip \"#15\" is between \"Review\" and \"and merge\".",
+    "words": "The Repository of the open thread has the pull request 15. The composer has the text \"Review and merge\", and the cursor is after \"Review \". A person types `#15` and presses Enter. The chip \"`#15`\" is between \"Review\" and \"and merge\".",
     "sources": [],
     "proof": "scenario",
     "feature": "CO-09",

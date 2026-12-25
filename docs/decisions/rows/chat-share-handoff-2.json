@@ -347,7 +347,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has the linked pull request #12, and the focus is not in a terminal. A person presses `Mod+Shift+C`. The clipboard has the URL of the pull request #12.",
+    "words": "The open thread has the linked pull request `#12`, and the focus is not in a terminal. A person presses `Mod+Shift+C`. The clipboard has the URL of the pull request `#12`.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L21"
     ],

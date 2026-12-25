@@ -62,7 +62,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicked \"Commit, push & PR\", and the fake GitHub gave the pull request the number 12. The details card of the thread shows a row with \"#12\" and \"Open\".",
+    "words": "A person clicked \"Commit, push & PR\", and the fake GitHub gave the pull request the number 12. The details card of the thread shows a row with \"`#12`\" and \"Open\".",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-05",

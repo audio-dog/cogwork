@@ -253,7 +253,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The thread of a Run of the Workflow \"Fix bugs\" for the item \"#12\" is in the list. The last line of its card shows a flash icon and \"Fix bugs · #12\", and it does not show the branch.",
+    "words": "The thread of a Run of the Workflow \"Fix bugs\" for the item \"`#12`\" is in the list. The last line of its card shows a flash icon and \"Fix bugs · `#12`\", and it does not show the branch.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",

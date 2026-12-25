@@ -254,7 +254,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Codex\" has the colour \"#3b82f6\", and a person types \"#12\" into \"Custom hex accent color\". The dot in the list keeps \"#3b82f6\".",
+    "words": "\"Codex\" has the colour \"#3b82f6\", and a person types \"`#12`\" into \"Custom hex accent color\". The dot in the list keeps \"#3b82f6\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-06",

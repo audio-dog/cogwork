@@ -255,7 +255,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has the linked pull request #12, which is open and gets a conflict with its base on GitHub. The row of #12 in the details card shows the button \"Resolve\".",
+    "words": "The open thread has the linked pull request `#12`, which is open and gets a conflict with its base on GitHub. The row of `#12` in the details card shows the button \"Resolve\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L17",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L378-L382"
@@ -269,7 +269,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The row of the linked pull request #12 in the details card shows \"Resolve\". A person moves the pointer to it. The tooltip is \"Resolve the conflicts in this thread\".",
+    "words": "The row of the linked pull request `#12` in the details card shows \"Resolve\". A person moves the pointer to it. The tooltip is \"Resolve the conflicts in this thread\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L17",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L427-L441"
@@ -283,7 +283,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The composer is empty, and the linked pull request #12 of the branch `fix/login` conflicts with `main`. A person clicks \"Resolve\". The first line of the composer is \"PR #12 (https://github.com/acme/example/pull/12) conflicts with its base branch `main`. Its branch is `fix/login`; switch to it or check it out first if this workspace is not on it.\"",
+    "words": "The composer is empty, and the linked pull request `#12` of the branch `fix/login` conflicts with `main`. A person clicks \"Resolve\". The first line of the composer is \"PR `#12` (https://github.com/acme/example/pull/12) conflicts with its base branch `main`. Its branch is `fix/login`; switch to it or check it out first if this workspace is not on it.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L1235-L1249"
     ],

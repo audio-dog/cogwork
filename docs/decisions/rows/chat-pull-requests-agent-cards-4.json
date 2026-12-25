@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Pull request #12 has 3 checks: two run and one passed. A person clicks \"2 running\" in its row of the details card. A popover shows \"Some checks haven't completed yet\" and \"2 of 3 running\".",
+    "words": "Pull request `#12` has 3 checks: two run and one passed. A person clicks \"2 running\" in its row of the details card. A popover shows \"Some checks haven't completed yet\" and \"2 of 3 running\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L298",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L718"
@@ -18,7 +18,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Pull request #12 has 3 checks, and each one passed. A person clicks the check icon in its row of the details card. A popover shows \"All checks have passed\", \"All checks passed\", and one line for each of the 3 checks.",
+    "words": "Pull request `#12` has 3 checks, and each one passed. A person clicks the check icon in its row of the details card. A popover shows \"All checks have passed\", \"All checks passed\", and one line for each of the 3 checks.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L288"
     ],
@@ -31,7 +31,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Pull request #12 has 3 checks: \"test\" failed, \"lint\" runs and \"build\" passed. A person clicks \"1 failed\" in its row of the details card. The popover lists \"test\" with \"Failed\" and then \"lint\" with \"Running\", and it does not list \"build\".",
+    "words": "Pull request `#12` has 3 checks: \"test\" failed, \"lint\" runs and \"build\" passed. A person clicks \"1 failed\" in its row of the details card. The popover lists \"test\" with \"Failed\" and then \"lint\" with \"Running\", and it does not list \"build\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L366",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L220",
@@ -73,7 +73,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Each check of pull request #12 ended: one was cancelled, one was skipped and one is neutral. A person clicks \"1 failed\" in its row of the details card and then \"Show all\". The popover lists the three checks with \"Cancelled\", \"Skipped\" and \"Neutral\".",
+    "words": "Each check of pull request `#12` ended: one was cancelled, one was skipped and one is neutral. A person clicks \"1 failed\" in its row of the details card and then \"Show all\". The popover lists the three checks with \"Cancelled\", \"Skipped\" and \"Neutral\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L240",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L245",
@@ -88,7 +88,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Pull request #12 has a check that waits for an action of a person. A person clicks \"1 awaiting action\" in its row of the details card. The popover shows \"1 check awaiting action\" and lists the check with \"Awaiting action\".",
+    "words": "Pull request `#12` has a check that waits for an action of a person. A person clicks \"1 awaiting action\" in its row of the details card. The popover shows \"1 check awaiting action\" and lists the check with \"Awaiting action\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L712",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L225"
@@ -102,7 +102,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Pull request #12 has a GitHub Actions run that waits for an approval. A person clicks \"1 awaiting action\" in its row of the details card. The popover shows \"1 workflow awaiting approval\" and lists the check with \"Awaiting approval\".",
+    "words": "Pull request `#12` has a GitHub Actions run that waits for an approval. A person clicks \"1 awaiting action\" in its row of the details card. The popover shows \"1 workflow awaiting approval\" and lists the check with \"Awaiting approval\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L701",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L272"
@@ -142,7 +142,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has the linked pull request #12, which is open. The agent calls the Tool `thread-link` with a watch of the pull request. The row of the pull request in the details card shows an eye icon button with the name \"Stop watching #12\".",
+    "words": "The open thread has the linked pull request `#12`, which is open. The agent calls the Tool `thread-link` with a watch of the pull request. The row of the pull request in the details card shows an eye icon button with the name \"Stop watching `#12`\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L518"
@@ -156,7 +156,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The row of pull request #12 in the details card shows the button \"Stop watching #12\". A person puts the pointer on the button. A tooltip shows \"Watching: the agent wakes when checks finish, someone comments, or the branch conflicts. Click to stop.\"",
+    "words": "The row of pull request `#12` in the details card shows the button \"Stop watching `#12`\". A person puts the pointer on the button. A tooltip shows \"Watching: the agent wakes when checks finish, someone comments, or the branch conflicts. Click to stop.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L525"
     ],
@@ -169,7 +169,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent watches pull request #12, and a person clicks \"Stop watching #12\" in the details card. A person writes a comment on the pull request, and the clock moves 2 minutes forward. No turn starts in the thread, and the row shows no button \"Stop watching #12\".",
+    "words": "The agent watches pull request `#12`, and a person clicks \"Stop watching `#12`\" in the details card. A person writes a comment on the pull request, and the clock moves 2 minutes forward. No turn starts in the thread, and the row shows no button \"Stop watching `#12`\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22"
     ],
@@ -182,7 +182,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The row of pull request #12 in the details card shows the button \"Stop watching #12\". The pull request merges on GitHub. The row shows \"Merged\" and no button \"Stop watching #12\".",
+    "words": "The row of pull request `#12` in the details card shows the button \"Stop watching `#12`\". The pull request merges on GitHub. The row shows \"Merged\" and no button \"Stop watching `#12`\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-18a",
@@ -193,7 +193,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A reply has a link to the open pull request #12 of `acme/example` with the title \"Fix the login\", which \"octocat\" opened 2 hours before. A person puts the pointer on the link. A card shows \"acme/example\", \"#12\", \"Open\", \"Fix the login\", \"octocat\" and \"opened 2h ago\".",
+    "words": "A reply has a link to the open pull request `#12` of `acme/example` with the title \"Fix the login\", which \"octocat\" opened 2 hours before. A person puts the pointer on the link. A card shows \"acme/example\", \"`#12`\", \"Open\", \"Fix the login\", \"octocat\" and \"opened 2h ago\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L24",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L156",
@@ -273,7 +273,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A reply has the open issue #7 of `acme/example` as a link. The issue has the title \"The login fails\", and \"octocat\" opened it 2 hours before. A person puts the pointer on the link. A card shows \"acme/example\", \"#7\", \"Open\", \"The login fails\", \"octocat\" and \"opened 2h ago\".",
+    "words": "A reply has the open issue `#7` of `acme/example` as a link. The issue has the title \"The login fails\", and \"octocat\" opened it 2 hours before. A person puts the pointer on the link. A card shows \"acme/example\", \"`#7`\", \"Open\", \"The login fails\", \"octocat\" and \"opened 2h ago\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L24",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/issue/IssueLinkPreview.tsx#L90",

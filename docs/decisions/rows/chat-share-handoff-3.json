@@ -98,7 +98,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has the linked pull request #12. A person chooses \"Copy\" and then \"Thread\" in the menu of its row. The clipboard has the link of the thread, and not the URL of the pull request.",
+    "words": "A thread has the linked pull request `#12`. A person chooses \"Copy\" and then \"Thread\" in the menu of its row. The clipboard has the link of the thread, and not the URL of the pull request.",
     "sources": [],
     "proof": "scenario",
     "feature": "SH-10",
@@ -284,7 +284,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has the linked pull request #12. The agent calls the Tool `thread-list` with `search: \"#12\"`. The result has that thread.",
+    "words": "A thread has the linked pull request `#12`. The agent calls the Tool `thread-list` with `search: \"#12\"`. The result has that thread.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/search-remote.md#L10"
     ],

@@ -294,7 +294,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Workflow \"Implement\" started a Run for the item \"#12\", and the Run has a thread. A person looks at the card of that thread. The third line of the card shows a flash icon and \"Implement · #12\", and no branch.",
+    "words": "The Workflow \"Implement\" started a Run for the item \"`#12`\", and the Run has a thread. A person looks at the card of that thread. The third line of the card shows a flash icon and \"Implement · `#12`\", and no branch.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",

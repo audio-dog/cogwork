@@ -82,7 +82,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "GC-73 says that a watch and a Workflow both act on the same pull request, and that Cogwork tells the person when the watch is turned on. No row gives the place, the words or the meaning of \"matches\". The spec assumes one line in the timeline of the thread, in the form of a lifecycle line: \"Watching #12. The Workflow \"Follow-up\" also acts on this pull request.\" With more than one Workflow: \"Watching #12. The Workflows \"Follow-up\" and \"Review\" also act on this pull request.\" The line shows when a Workflow is on, observes the Repository of the pull request, and has a Trigger of the group \"Pull request\". It shows one time for each watch, for a watch of the person and of the agent. The other choice: a toast.",
+    "words": "GC-73 says that a watch and a Workflow both act on the same pull request, and that Cogwork tells the person when the watch is turned on. No row gives the place, the words or the meaning of \"matches\". The spec assumes one line in the timeline of the thread, in the form of a lifecycle line: \"Watching `#12`. The Workflow \"Follow-up\" also acts on this pull request.\" With more than one Workflow: \"Watching `#12`. The Workflows \"Follow-up\" and \"Review\" also act on this pull request.\" The line shows when a Workflow is on, observes the Repository of the pull request, and has a Trigger of the group \"Pull request\". It shows one time for each watch, for a watch of the person and of the agent. The other choice: a toast.",
     "reason": "The agent turns the watch on in most cases, and the person is then often not at the window: a toast is gone, and a line in the timeline stays.",
     "sources": [],
     "proof": "scenario",

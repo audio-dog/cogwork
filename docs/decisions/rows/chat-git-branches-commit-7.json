@@ -257,7 +257,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has a message. A person opens the branch picker in the details card and types \"#42\". The list has no item \"Checkout pull request\".",
+    "words": "A thread has a message. A person opens the branch picker in the details card and types \"`#42`\". The list has no item \"Checkout pull request\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1222-L1223",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L4610-L4612"
@@ -297,7 +297,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person types \"#42\" in the field \"Search refs...\" on the home screen and presses Enter. The dialog \"Checkout pull request\" opens with \"42\" in its text field.",
+    "words": "A person types \"`#42`\" in the field \"Search refs...\" on the home screen and presses Enter. The dialog \"Checkout pull request\" opens with \"42\" in its text field.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchPicker.tsx#L118-L130"
     ],

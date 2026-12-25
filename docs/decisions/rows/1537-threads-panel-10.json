@@ -15,7 +15,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has two linked pull requests: #12 with the title \"Fix the login\", which is open, and #14 with the title \"Add the tests\", which is a draft. The details card shows one row with \"#12\", \"Fix the login\" and \"Open\", and one row with \"#14\", \"Add the tests\" and \"Draft\".",
+    "words": "The open thread has two linked pull requests: `#12` with the title \"Fix the login\", which is open, and `#14` with the title \"Add the tests\", which is a draft. The details card shows one row with \"`#12`\", \"Fix the login\" and \"Open\", and one row with \"`#14`\", \"Add the tests\" and \"Draft\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L39"
     ],
@@ -28,7 +28,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has the linked Work item #7 with the title \"The login fails\". The details card shows a row with \"#7\" and \"The login fails\".",
+    "words": "The open thread has the linked Work item `#7` with the title \"The login fails\". The details card shows a row with \"`#7`\" and \"The login fails\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L39"
     ],

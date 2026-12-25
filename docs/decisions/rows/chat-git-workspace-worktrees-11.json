@@ -157,7 +157,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Repository `web` of a worktree folder has one changed file with 5 added lines and 2 removed lines, and its branch has the open pull request 12. A person opens the details card. The row \"web\" shows \"#12\", \"+5\" and \"-2\".",
+    "words": "The Repository `web` of a worktree folder has one changed file with 5 added lines and 2 removed lines, and its branch has the open pull request 12. A person opens the details card. The row \"web\" shows \"`#12`\", \"+5\" and \"-2\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadRepositorySections.tsx#L131"
     ],

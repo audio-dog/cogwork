@@ -194,7 +194,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has the linked pull request #12. The person types \"#12\" in the search field of the sidebar. The sidebar shows the thread.",
+    "words": "A thread has the linked pull request `#12`. The person types \"`#12`\" in the search field of the sidebar. The sidebar shows the thread.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
     ],
@@ -255,7 +255,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Run for the Work item #398 has a thread, and its title does not have that number. The person types \"#398\" in the search field of the sidebar. The sidebar shows the thread of the Run.",
+    "words": "A Run for the Work item `#398` has a thread, and its title does not have that number. The person types \"`#398`\" in the search field of the sidebar. The sidebar shows the thread of the Run.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-38",

@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread in \"Full access\" has the linked pull request #12, which is open, and its agent ran the command `gh pr merge 12 --squash --match-head-commit` with the head commit of the pull request. The pull request merges on GitHub. The details card shows \"#12\" with \"Merged\".",
+    "words": "A thread in \"Full access\" has the linked pull request `#12`, which is open, and its agent ran the command `gh pr merge 12 --squash --match-head-commit` with the head commit of the pull request. The pull request merges on GitHub. The details card shows \"`#12`\" with \"Merged\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L42"
     ],
@@ -17,7 +17,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread is in \"Supervised\". The agent starts the command `gh pr merge 12 --squash --match-head-commit` with the head commit of pull request #12. The thread shows an approval request with the full command.",
+    "words": "A thread is in \"Supervised\". The agent starts the command `gh pr merge 12 --squash --match-head-commit` with the head commit of pull request `#12`. The thread shows an approval request with the full command.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-11b",
@@ -63,7 +63,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread is in \"Full access\". The agent runs the command `gh pr merge 12 --squash --match-head-commit` with the head commit of pull request #12. The work log shows the command, and the thread shows no approval request.",
+    "words": "A thread is in \"Full access\". The agent runs the command `gh pr merge 12 --squash --match-head-commit` with the head commit of pull request `#12`. The work log shows the command, and the thread shows no approval request.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-11b",
@@ -74,7 +74,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The home screen shows a Project that has a Repository, and the branch picker has the text \"#12\" in its search field. A person clicks \"Checkout pull request\". The dialog \"Checkout pull request\" opens with \"12\" in its text field, and the keyboard focus is in the field.",
+    "words": "The home screen shows a Project that has a Repository, and the branch picker has the text \"`#12`\" in its search field. A person clicks \"Checkout pull request\". The dialog \"Checkout pull request\" opens with \"12\" in its text field, and the keyboard focus is in the field.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L243",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L85"
@@ -88,7 +88,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Checkout pull request\" is open on the home screen with pull request #12 of the branch `fix/login`. A person clicks \"Worktree\". The dialog closes, and the row below the composer card shows the branch \"fix/login\".",
+    "words": "The dialog \"Checkout pull request\" is open on the home screen with pull request `#12` of the branch `fix/login`. A person clicks \"Worktree\". The dialog closes, and the row below the composer card shows the branch \"fix/login\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L43"
     ],
@@ -101,7 +101,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Checkout pull request\" is open on the home screen with pull request #12 of the branch `fix/login`. A person clicks \"Worktree\". The Data folder has a worktree folder on the branch `fix/login`, and the Project folder stays on its branch.",
+    "words": "The dialog \"Checkout pull request\" is open on the home screen with pull request `#12` of the branch `fix/login`. A person clicks \"Worktree\". The Data folder has a worktree folder on the branch `fix/login`, and the Project folder stays on its branch.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L43"
     ],
@@ -127,7 +127,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicked \"Worktree\" in the dialog \"Checkout pull request\" for pull request #12. The person sends a message from the home screen. The details card of the new thread shows \"#12\".",
+    "words": "A person clicked \"Worktree\" in the dialog \"Checkout pull request\" for pull request `#12`. The person sends a message from the home screen. The details card of the new thread shows \"`#12`\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/usePullRequestDraftThread.ts#L138"
     ],
@@ -151,7 +151,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The branch picker of the home screen has the text \"#12\". A person clicks \"Checkout pull request\". The dialog shows the text \"Resolve a GitHub pull request, then create the draft thread in the main repo or in a dedicated worktree.\"",
+    "words": "The branch picker of the home screen has the text \"`#12`\". A person clicks \"Checkout pull request\". The dialog shows the text \"Resolve a GitHub pull request, then create the draft thread in the main repo or in a dedicated worktree.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L267"
     ],
@@ -179,7 +179,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Checkout pull request\" is open on the home screen with \"12\" in its text field. A person deletes the text. The field shows the placeholder \"PR URL, checkout command, or #42\", and the dialog shows \"Paste a pull request URL, checkout command, or enter 123 / #123.\"",
+    "words": "The dialog \"Checkout pull request\" is open on the home screen with \"12\" in its text field. A person deletes the text. The field shows the placeholder \"PR URL, checkout command, or `#42`\", and the dialog shows \"Paste a pull request URL, checkout command, or enter 123 / `#123`.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L284",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L214"
@@ -193,7 +193,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Checkout pull request\" is open on the home screen. A person types \"login\" in the text field. The dialog shows \"Use a pull request URL, checkout command, 123, or #123.\", and \"Local\" and \"Worktree\" are disabled.",
+    "words": "The dialog \"Checkout pull request\" is open on the home screen. A person types \"login\" in the text field. The dialog shows \"Use a pull request URL, checkout command, 123, or `#123`.\", and \"Local\" and \"Worktree\" are disabled.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L223"
     ],
@@ -206,7 +206,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "GitHub has the open pull request #12 with the title \"Fix the login\" from the branch `fix/login` to `main`. A person types \"#12\" in the text field of the dialog \"Checkout pull request\". The dialog shows \"Fix the login\", \"#12 · fix/login to main\" and \"Open\".",
+    "words": "GitHub has the open pull request `#12` with the title \"Fix the login\" from the branch `fix/login` to `main`. A person types \"`#12`\" in the text field of the dialog \"Checkout pull request\". The dialog shows \"Fix the login\", \"`#12` · fix/login to main\" and \"Open\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L309",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L319"
@@ -220,7 +220,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Pull request #12 merged on GitHub. A person types \"#12\" in the text field of the dialog \"Checkout pull request\". The dialog shows \"Merged\".",
+    "words": "Pull request `#12` merged on GitHub. A person types \"`#12`\" in the text field of the dialog \"Checkout pull request\". The dialog shows \"Merged\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L324"
     ],
@@ -233,7 +233,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Pull request #12 closed on GitHub with no merge. A person types \"#12\" in the text field of the dialog \"Checkout pull request\". The dialog shows \"Closed\".",
+    "words": "Pull request `#12` closed on GitHub with no merge. A person types \"`#12`\" in the text field of the dialog \"Checkout pull request\". The dialog shows \"Closed\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L323"
     ],
@@ -246,7 +246,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "GitHub has the pull request #12 with the title \"Fix the login\". A person types \"https://github.com/acme/example/pull/12\" in the text field of the dialog \"Checkout pull request\". The dialog shows \"Fix the login\".",
+    "words": "GitHub has the pull request `#12` with the title \"Fix the login\". A person types \"https://github.com/acme/example/pull/12\" in the text field of the dialog \"Checkout pull request\". The dialog shows \"Fix the login\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L107"
     ],
@@ -259,7 +259,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "GitHub has the pull request #12 with the title \"Fix the login\". A person types \"gh pr checkout 12\" in the text field of the dialog \"Checkout pull request\". The dialog shows \"Fix the login\".",
+    "words": "GitHub has the pull request `#12` with the title \"Fix the login\". A person types \"gh pr checkout 12\" in the text field of the dialog \"Checkout pull request\". The dialog shows \"Fix the login\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/pullRequestLinkInput.ts#L18"
     ],
@@ -272,7 +272,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "GitHub has no pull request #99. A person types \"#99\" in the text field of the dialog \"Checkout pull request\". The dialog shows an error with \"Pull request not found. Check the PR number or URL and try again.\" below the field, and \"Local\" and \"Worktree\" are disabled.",
+    "words": "GitHub has no pull request `#99`. A person types \"`#99`\" in the text field of the dialog \"Checkout pull request\". The dialog shows an error with \"Pull request not found. Check the PR number or URL and try again.\" below the field, and \"Local\" and \"Worktree\" are disabled.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L228",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L367",
@@ -287,7 +287,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Checkout pull request\" is open on the home screen with pull request #12. A person clicks \"Cancel\". The dialog closes, and the Data folder has no new worktree folder.",
+    "words": "The dialog \"Checkout pull request\" is open on the home screen with pull request `#12`. A person clicks \"Cancel\". The dialog closes, and the Data folder has no new worktree folder.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L357"
     ],
@@ -300,7 +300,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Checkout pull request\" is open on the home screen with pull request #12 of the branch `fix/login`, and the keyboard focus is in its text field. A person presses Enter. The dialog closes, and the Data folder has a worktree folder on the branch `fix/login`.",
+    "words": "The dialog \"Checkout pull request\" is open on the home screen with pull request `#12` of the branch `fix/login`, and the keyboard focus is in its text field. A person presses Enter. The dialog closes, and the Data folder has a worktree folder on the branch `fix/login`.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L299"
     ],
@@ -313,7 +313,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Checkout pull request\" is open on the home screen with pull request #12 of the branch `fix/login`. A person clicks \"Local\". The Project folder is on the branch `fix/login`, and the row below the composer card shows \"Current checkout\" and the branch \"fix/login\".",
+    "words": "The dialog \"Checkout pull request\" is open on the home screen with pull request `#12` of the branch `fix/login`. A person clicks \"Local\". The Project folder is on the branch `fix/login`, and the row below the composer card shows \"Current checkout\" and the branch \"fix/login\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PullRequestThreadDialog.tsx#L363"
     ],
@@ -326,7 +326,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project folder has a change of a file that is not committed. A person clicks \"Local\" in the dialog \"Checkout pull request\" for pull request #12. The dialog stays open with \"This repository has uncommitted changes. Commit or stash them before checking out pull request #12 here, or check it out in its own folder.\"",
+    "words": "The Project folder has a change of a file that is not committed. A person clicks \"Local\" in the dialog \"Checkout pull request\" for pull request `#12`. The dialog stays open with \"This repository has uncommitted changes. Commit or stash them before checking out pull request `#12` here, or check it out in its own folder.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/git/GitManager.ts#L4139"
     ],

@@ -5,7 +5,7 @@
     "kind": "assumption",
     "system": "afk",
     "words": "RD-140 and RD-151 keep commands that have the flag `--workspace`, RD-107 keeps `--performance-workspace` of `cogwork daemon`, and the rows say that each one names a Project. PM-39 replaces the term Workspace. The spec assumes the names `--project` and `--performance-project`, and the names with \"workspace\" go. In `cogwork start-over` and `cogwork watch`, the Work item is the flag `--item <reference>`, together with `--project`, as in `cogwork runs start`. The other choice: the flags keep the word \"workspace\", and the Work item stays an argument with no flag.",
-    "reason": "PM-39 changes the CLI group `workspace` to `project`, and two words for one thing in one CLI are not clear. A number such as #13 names a Work item only together with its Project.",
+    "reason": "PM-39 changes the CLI group `workspace` to `project`, and two words for one thing in one CLI are not clear. A number such as `#13` names a Work item only together with its Project.",
     "sources": [],
     "proof": "scenario",
     "state": "open"

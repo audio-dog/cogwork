@@ -261,7 +261,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"In-app notifications\" is on, and the window has the focus. The Workflow \"Triage\" has the Work item \"cogwork #12\" with no thread, and the item goes to \"Needs you\". A toast shows with the title \"Cogwork needs you\", the text \"Triage · cogwork #12: {reason}\" with the reason that \"Needs you\" shows for the item, and the button \"Open\".",
+    "words": "\"In-app notifications\" is on, and the window has the focus. The Workflow \"Triage\" has the Work item \"cogwork `#12`\" with no thread, and the item goes to \"Needs you\". A toast shows with the title \"Cogwork needs you\", the text \"Triage · cogwork `#12`: {reason}\" with the reason that \"Needs you\" shows for the item, and the button \"Open\".",
     "sources": [],
     "proof": "scenario",
     "feature": "NO-04",

@@ -160,7 +160,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A message has the chip of the pull request #12 with the title \"Fix the login\". A person points at the chip \"#12\" in the bubble. A tooltip shows \"Fix the login\".",
+    "words": "A message has the chip of the pull request `#12` with the title \"Fix the login\". A person points at the chip \"`#12`\" in the bubble. A tooltip shows \"Fix the login\".",
     "sources": [],
     "proof": "scenario",
     "feature": "CO-12",

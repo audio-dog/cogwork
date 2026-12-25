@@ -31,7 +31,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has the linked pull request #12 with the title \"Keep the socket open\". A person types \"#12\" in the command palette. The group \"Threads\" shows the thread with the second line \"PR: #12 Keep the socket open\".",
+    "words": "A thread has the linked pull request `#12` with the title \"Keep the socket open\". A person types \"`#12`\" in the command palette. The group \"Threads\" shows the thread with the second line \"PR: `#12` Keep the socket open\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/paletteSearch.ts#L1449"
     ],
@@ -161,7 +161,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Run for the Work item #398 \"Repair the parser\" has a thread, and its title does not have that number. A person types \"#398\" in the command palette. The group \"Threads\" shows the thread of the Run with the second line \"Work item: #398 Repair the parser\".",
+    "words": "A Run for the Work item `#398` \"Repair the parser\" has a thread, and its title does not have that number. A person types \"`#398`\" in the command palette. The group \"Threads\" shows the thread of the Run with the second line \"Work item: `#398` Repair the parser\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SH-01",

@@ -171,7 +171,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The list has a URL server \"linear\" and a command server \"playwright\" with the command \"npx\" and the argument \"@playwright/mcp@latest\". The row of \"linear\" shows a globe icon, its name and its URL. The row of \"playwright\" shows a terminal icon, its name and \"npx @playwright/mcp@latest\".",
+    "words": "The list has a URL server \"linear\" and a command server \"playwright\" with the command \"npx\" and the argument \"`@playwright/mcp@latest`\". The row of \"linear\" shows a globe icon, its name and its URL. The row of \"playwright\" shows a terminal icon, its name and \"npx `@playwright/mcp@latest`\".",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-07",
