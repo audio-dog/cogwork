@@ -1,0 +1,30 @@
+packages/decisions/src/area.ts
+  s_c8d82926218d7d::t_a28630a5ee71f5 86-97
+  s_c8d82926218d7d::t_916b3d9504f8bb 84-85
+packages/decisions/areas.md
+  s_c8d82926218d7d::t_02b9685e751592 35-36
+  s_c8d82926218d7d::t_9c2bffb8f09530 18-19,57-58
+packages/decisions/src/area-line-form.test.ts
+  s_c8d82926218d7d::t_7ae79dca3c1d6e 1-27,31-32,39-40
+  s_c8d82926218d7d::t_ea99b7d54c3096 28-30,33-38
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_a28630a5ee71f5 144-151
+packages/decisions/src/area-records.test.ts
+  s_c8d82926218d7d::t_7ae79dca3c1d6e 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c2a756f56963226857cf44c52a55bdb899e21b7",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
