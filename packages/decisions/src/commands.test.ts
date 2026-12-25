@@ -1,17 +1,22 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as PlatformError from "effect/PlatformError";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
+import * as Sink from "effect/Sink";
+import * as Stdio from "effect/Stdio";
 
-import { AreaFile } from "./area.ts";
-import { area, print, report } from "./commands.ts";
+import { AreaFile, type Audit, AuditFile, digestOf } from "./area.ts";
+import { area, areas, map, print, report } from "./commands.ts";
 import { GitHub } from "./github.ts";
+import { MapCheckFile, type MapTicket } from "./map.ts";
 import { chatSpecPath, chatSpecTemplate, rows, workflowsSpecTemplate } from "./report-fixtures.ts";
 import type { Ticket } from "./report.ts";
 import { RowFile, RowId } from "./row.ts";
@@ -19,6 +24,7 @@ import { RowFile, RowId } from "./row.ts";
 interface FakeGitHub {
   readonly tickets: ReadonlyArray<Ticket>;
   readonly written: ReadonlyArray<number>;
+  readonly mapTickets: ReadonlyArray<MapTicket>;
 }
 
 const openTicket: Ticket = { number: 10, open: true, body: "Serves: TH-27, CM-12\n", mergedPullRequests: [] };
@@ -34,7 +40,7 @@ class FakeGitHubState extends Context.Service<FakeGitHubState, Ref.Ref<FakeGitHu
 ) {
   static readonly layer = Layer.effect(
     FakeGitHubState,
-    Ref.make<FakeGitHub>({ tickets: [openTicket, closedTicket], written: [] }),
+    Ref.make<FakeGitHub>({ tickets: [openTicket, closedTicket], written: [], mapTickets: [] }),
   );
 }
 
@@ -46,11 +52,12 @@ const testLayer = Layer.provideMerge(
         GitHub.of({
           tickets: Effect.map(Ref.get(state), ({ tickets }) => tickets),
           pullRequest: (number) => Effect.succeed({ number, body: "", closes: [] }),
-          mapTickets: () => Effect.succeed([]),
+          mapTickets: () => Effect.map(Ref.get(state), ({ mapTickets }) => mapTickets),
           writeBody: (number, body) =>
-            Ref.update(state, ({ tickets, written }) => ({
+            Ref.update(state, ({ tickets, written, mapTickets }) => ({
               tickets: tickets.map((ticket) => (ticket.number === number ? { ...ticket, body } : ticket)),
               written: [...written, number],
+              mapTickets,
             })),
         }),
       ),
@@ -95,6 +102,40 @@ const encodeRowFile = Schema.encodeEffect(RowFile);
 
 const encodeAreaFile = Schema.encodeEffect(AreaFile);
 
+const encodeAuditFile = Schema.encodeEffect(AuditFile);
+
+const encodeMapCheckFile = Schema.encodeEffect(MapCheckFile);
+
+type SystemErrorReason = Data.TaggedEnum<{
+  Unknown: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
+}>;
+const SystemErrorReason = Data.taggedEnum<SystemErrorReason>();
+
+const stdoutThatFailsWith = (code: string) =>
+  Stdio.layerTest({
+    stdout: () =>
+      Sink.fail(
+        PlatformError.systemError(
+          SystemErrorReason.Unknown({ module: "Stdio", method: "stdout", cause: { code } }),
+        ),
+      ),
+  });
+
+class Output extends Context.Service<Output, Ref.Ref<string>>()("@cogwork/decisions/commands.test/Output") {
+  static readonly layer = Layer.effect(Output, Ref.make(""));
+}
+
+const recordedStdout = Layer.provideMerge(
+  Layer.unwrap(
+    Effect.map(Output, (output) =>
+      Stdio.layerTest({
+        stdout: () => Sink.forEach((text) => Ref.update(output, (written) => `${written}${String(text)}`)),
+      }),
+    ),
+  ),
+  Output.layer,
+);
+
 const threads = {
   slug: "threads",
   spec: "chat" as const,
@@ -106,6 +147,27 @@ const threads = {
   notHere: [],
   toOthers: [],
 };
+
+const automation = {
+  ...threads,
+  slug: "automation",
+  spec: "workflows" as const,
+  about: "The Triggers.",
+  features: [RowId.make("AU-03")],
+  assumptionIds: { prefix: "AS", from: 200, to: 299 },
+};
+
+const auditOf = (slug: string, feature: string, covered = 12, items: Audit["items"] = []) => ({
+  area: slug,
+  round: 1,
+  feature: RowId.make(feature),
+  read: "3fa9c21b",
+  listed: 12,
+  covered,
+  items,
+});
+
+const mapTicket = { number: 1525, open: false, text: "A thread keeps its name." };
 
 const chatScope = {
   spec: Option.some("chat" as const),
@@ -196,5 +258,158 @@ describe("the commands", () => {
       assert.strictEqual(error._tag, "DecisionsError");
       assert.include(error.message, rowFilePath);
     }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("report refuses a pull request with a second scope", () =>
+    Effect.gen(function* () {
+      const { root } = yield* makeCheckout(yield* encodeRowFile(rows));
+      const pullRequest = Option.some(30);
+
+      const withASpec = yield* Effect.flip(report(root, { ...chatScope, pullRequest }));
+      const withDrafts = yield* Effect.flip(
+        report(root, { spec: Option.none(), pullRequest, drafts: Option.some("drafts") }),
+      );
+
+      assert.strictEqual(withASpec._tag, "DecisionsError");
+      assert.include(withASpec.message, "--pull-request");
+      assert.strictEqual(withDrafts._tag, "DecisionsError");
+      assert.include(withDrafts.message, "--pull-request");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("report of a folder of drafts shows only the rows of the spec that it names", () =>
+    Effect.gen(function* () {
+      const draft = { file: "drafts/01-trigger.md", text: "**Blocked by:** None\n\nServes: AU-03\n" };
+      const { root } = yield* makeCheckout(yield* encodeRowFile(rows), "[]", [draft]);
+      const drafts = Option.some("drafts");
+
+      yield* print(root, drafts);
+      yield* report(root, { ...chatScope, spec: Option.some("workflows" as const), drafts });
+      const ofTheChatSpec = yield* Effect.flip(report(root, { ...chatScope, drafts }));
+
+      assert.strictEqual(ofTheChatSpec._tag, "GapsFound");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("print and report name the folder of drafts that does not exist", () =>
+    Effect.gen(function* () {
+      const { root } = yield* makeCheckout(yield* encodeRowFile(rows));
+      const drafts = Option.some("no-drafts");
+
+      const printed = yield* Effect.flip(print(root, drafts));
+      const reported = yield* Effect.flip(report(root, { ...chatScope, drafts }));
+
+      assert.strictEqual(printed._tag, "DecisionsError");
+      assert.include(printed.message, "no-drafts");
+      assert.strictEqual(reported._tag, "DecisionsError");
+      assert.include(reported.message, "no-drafts");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("area reads an area record and an audit record that continue in a second file as one", () =>
+    Effect.gen(function* () {
+      const audit = (words: string) =>
+        auditOf("threads", "TH-27", 10, [
+          {
+            words,
+            source: "LP-45",
+            verdict: "not-covered",
+            rows: [],
+            resolution: { kind: "rejected", reason: "CM-12 cuts it." },
+          },
+        ]);
+      const { root } = yield* makeCheckout(
+        yield* encodeRowFile(rows),
+        yield* encodeAreaFile([{ ...threads, features: [RowId.make("TH-27")] }]),
+        [
+          {
+            file: "docs/decisions/areas/threads-2.json",
+            text: yield* encodeAreaFile([{ ...threads, features: [RowId.make("TH-30")] }]),
+          },
+          {
+            file: "docs/decisions/audits/chat-threads-1.json",
+            text: yield* encodeAuditFile([audit("The field takes 64 characters.")]),
+          },
+          {
+            file: "docs/decisions/audits/chat-threads-1-2.json",
+            text: yield* encodeAuditFile([audit("Escape keeps the old name.")]),
+          },
+        ],
+      );
+
+      yield* area(root, "threads", "audit");
+
+      const output = yield* Ref.get(yield* Output);
+      assert.include(output, "The area threads, to the stage audit: no gap.");
+      assert.include(output, "\n  TH-27  ");
+    }).pipe(Effect.provide(Layer.merge(testLayer, recordedStdout))),
+  );
+
+  it.effect("areas fails while an area stops at a stage, and passes when each area is closed", () =>
+    Effect.gen(function* () {
+      const draft = {
+        file: "drafts/01-all.md",
+        text: "**Blocked by:** None\n\nServes: TH-27, AU-03, JO-01\n",
+      };
+      const audits = {
+        file: "docs/decisions/audits/round-1.json",
+        text: yield* encodeAuditFile([auditOf("threads", "TH-27"), auditOf("automation", "AU-03")]),
+      };
+      const { root } = yield* makeCheckout(
+        yield* encodeRowFile(rows),
+        yield* encodeAreaFile([threads, automation]),
+        [draft, audits],
+      );
+      const drafts = Option.some("drafts");
+
+      yield* print(root, drafts);
+      const withNoTicket = yield* Effect.flip(areas(root));
+      yield* areas(root, drafts);
+
+      assert.strictEqual(withNoTicket._tag, "GapsFound");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("map fails for a map with no sub-issue and for a closed ticket with no record", () =>
+    Effect.gen(function* () {
+      const record = { ticket: 1525, read: digestOf(mapTicket.text), statements: 1, items: [] };
+      const { root } = yield* makeCheckout(yield* encodeRowFile(rows), "[]", [
+        { file: "docs/decisions/map/1525.json", text: yield* encodeMapCheckFile([record]) },
+      ]);
+      const state = yield* FakeGitHubState;
+      const withMapTickets = (mapTickets: ReadonlyArray<MapTicket>) =>
+        Ref.update(state, (github) => ({ ...github, mapTickets }));
+
+      const empty = yield* Effect.flip(map(root, 1510));
+      yield* withMapTickets([mapTicket]);
+      yield* map(root, 1510);
+      yield* withMapTickets([mapTicket, { ...mapTicket, number: 1526 }]);
+      const notCompared = yield* Effect.flip(map(root, 1510));
+
+      assert.strictEqual(empty._tag, "DecisionsError");
+      assert.include(empty.message, "no sub-issue");
+      assert.strictEqual(notCompared._tag, "GapsFound");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("print ends with no error when the reader of the output closed the pipe", () =>
+    Effect.gen(function* () {
+      const { root } = yield* makeCheckout(yield* encodeRowFile(rows));
+
+      yield* print(root);
+
+      assert.deepStrictEqual((yield* Ref.get(yield* FakeGitHubState)).written, [10]);
+    }).pipe(Effect.provide(Layer.merge(testLayer, stdoutThatFailsWith("EPIPE")))),
+  );
+
+  it.effect("print fails when the output fails for a different reason", () =>
+    Effect.gen(function* () {
+      const { root } = yield* makeCheckout(yield* encodeRowFile(rows));
+
+      const error = yield* Effect.flip(print(root));
+
+      assert.strictEqual(error._tag, "DecisionsError");
+      assert.include(error.message, "Stdio.stdout");
+    }).pipe(Effect.provide(Layer.merge(testLayer, stdoutThatFailsWith("ENOSPC")))),
   );
 });

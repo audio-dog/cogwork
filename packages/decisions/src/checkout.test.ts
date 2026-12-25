@@ -1,11 +1,15 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { assert, describe, it } from "@effect/vitest";
+import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import { readCommitsHeldBy } from "./checkout.ts";
 import { runCommandWith } from "./subprocess.ts";
+
+// The Git config of a person can name a `trace2` target. Its daemon then writes into `.git`
+// while the scope removes the folder.
+vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
 
 const isolatedGit = [
   "-c",

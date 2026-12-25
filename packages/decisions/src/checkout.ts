@@ -88,16 +88,23 @@ export const readMapChecks = (root: string) => readJsonFiles(root, mapFolder, de
 export const readAudits = (root: string) =>
   Effect.map(readJsonFiles(root, auditsFolder, decodeAuditFile), joinAuditRecords);
 
-export const readDrafts = (root: string, folder: string) =>
-  Effect.map(readFiles(root, folder, ".md"), (files) =>
-    files.map(({ path, text }, position) => ({
-      number: position + 1,
-      draft: path,
-      open: true,
-      body: text,
-      mergedPullRequests: [],
-    })),
-  );
+export const readDrafts = Effect.fn("Decisions.readDrafts")(function* (root: string, folder: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const absolute = path.resolve(root, folder);
+  const exists = yield* fs.exists(absolute).pipe(Effect.mapError(cannotRead(folder)));
+  if (!exists) {
+    return yield* new DecisionsError({ message: `The folder of drafts ${absolute} does not exist.` });
+  }
+  const files = yield* readFiles(root, folder, ".md");
+  return files.map(({ path: draft, text }, position) => ({
+    number: position + 1,
+    draft,
+    open: true,
+    body: text,
+    mergedPullRequests: [],
+  }));
+});
 
 export const readSpecFiles = Effect.fn("Decisions.readSpecFiles")(function* (root: string) {
   const files = yield* Effect.forEach(

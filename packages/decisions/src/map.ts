@@ -62,15 +62,15 @@ export const mapFindings = (
   const compared = new Set(records.map(({ ticket }) => ticket));
   const needsARecord = ({ number, open }: MapTicket) => !open && !compared.has(number);
   const notCompared = tickets.flatMap((ticket) =>
-    !needsARecord(ticket)
-      ? []
-      : [
+    needsARecord(ticket)
+      ? [
           finding(
             "map",
             `#${ticket.number}`,
             `no record compares it with the rows: its text is ${digestOf(ticket.text)}`,
           ),
-        ],
+        ]
+      : [],
   );
   return [
     ...notCompared,
