@@ -1,0 +1,11 @@
+# CLI commands: the rows of its features (part 12)
+
+This file holds the words of acceptance lines and rows that the features of `cli-commands.md` list.
+
+<!-- decisions:rows AS-7217, AS-7603 -->
+<!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->
+<!-- prettier-ignore-start -->
+- **AS-7217** (assumption, open, AFK, proof: scenario) RD-113 keeps `cogwork harness list`, and RD-507 says that the enablement comes from a setting and that the state is that of each Harness account. No row gives the output. The spec assumes one line for each account, with a tab between its three parts: the ID of the account, "enabled" or "disabled", and the first words of its state on the page Harnesses: "Authenticated", "Signed out", "Not installed" or "Needs attention". The other choice: the names of the states in the code of `main`, for example "NotSignedIn". · Reason: The form of the line is that of `main`, and a person sees the same words in the window and in the CLI. An account that is off keeps its state, because the second part says that it is off.
+- **AS-7603** (assumption, open, shared, proof: structure-check) RD-2018 keeps `perf-campaign.mjs` because it calls `cogwork limits` and `cogwork scheduling`, "which stay". MA-Q17 removes `cogwork limits`, and `cogwork scheduling` stays (RD-138). The build ticket that removes `cogwork limits` also changes the script. The script reads and writes the limits in the Settings file of the machine, with the keys `workflows.concurrentRuns` and `workflows.concurrentRunsPerProject` (AS-7007). At the end of a campaign, also after Ctrl+C, it puts the earlier values back, and it removes a key that the file did not have. When the maintainer rejects MA-Q17, RD-2018 applies as it is. The other choice: `cogwork limits` stays, only for the script. · Reason: RD-116 and RD-535 leave the limits to the Workflows spec, and MA-Q17 is its answer, so the reason of RD-2018 is not true for `cogwork limits`. Without the change, the script stops at its first step: it reads the limits before the first window. SET-15: the daemon applies a change of the file with no restart, so the script needs no command. CS-32: the ticket that replaces a system changes its users in the same change.
+<!-- prettier-ignore-end -->
+<!-- decisions:end -->
