@@ -26,7 +26,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person types \"@linear\" in the instructions part of the view \"Text\" and presses Enter. The text has \"`linear`\" at that place, and the list `requires` in the front matter has \"linear\".",
+    "words": "A person types \"`@linear`\" in the instructions part of the view \"Text\" and presses Enter. The text has \"`linear`\" at that place, and the list `requires` in the front matter has \"linear\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",

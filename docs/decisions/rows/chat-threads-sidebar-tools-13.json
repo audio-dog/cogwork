@@ -268,7 +268,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has the linked pull request #12. The person types \"#12\" in the search field of the sidebar. The result shows \"#12\" after the title of the thread.",
+    "words": "A thread has the linked pull request `#12`. The person types \"`#12`\" in the search field of the sidebar. The result shows \"`#12`\" after the title of the thread.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L2445"
     ],
@@ -281,7 +281,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The thread \"Repair the login test\" has the linked pull request #12. The person types \"login\" in the search field of the sidebar. The result does not show \"#12\".",
+    "words": "The thread \"Repair the login test\" has the linked pull request `#12`. The person types \"login\" in the search field of the sidebar. The result does not show \"`#12`\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L2445"
     ],

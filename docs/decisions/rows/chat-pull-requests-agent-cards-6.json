@@ -15,7 +15,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person approved the create command in the prompt that \"Worktree\" of the dialog \"Checkout pull request\" opened for pull request #12. The person clicks \"Worktree\" in the dialog for pull request #14. No prompt opens, and the Data folder has a worktree folder on the branch of pull request #14.",
+    "words": "A person approved the create command in the prompt that \"Worktree\" of the dialog \"Checkout pull request\" opened for pull request `#12`. The person clicks \"Worktree\" in the dialog for pull request `#14`. No prompt opens, and the Data folder has a worktree folder on the branch of pull request `#14`.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-12",
@@ -26,7 +26,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Project action that adds one line to the file `setup.log` has \"Run automatically on worktree creation\" on, and it ran in the worktree folder of the branch `fix/login`. A person clicks \"Worktree\" in the dialog \"Checkout pull request\" for pull request #12 of that branch. The file `setup.log` in the worktree folder has one line.",
+    "words": "A Project action that adds one line to the file `setup.log` has \"Run automatically on worktree creation\" on, and it ran in the worktree folder of the branch `fix/login`. A person clicks \"Worktree\" in the dialog \"Checkout pull request\" for pull request `#12` of that branch. The file `setup.log` in the worktree folder has one line.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-12",
@@ -37,7 +37,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread works in the Project folder. A person opens the branch picker in the details card and types \"#12\". The list has no item \"Checkout pull request\".",
+    "words": "A thread works in the Project folder. A person opens the branch picker in the details card and types \"`#12`\". The list has no item \"Checkout pull request\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1223"
     ],
@@ -50,7 +50,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has the linked pull request #12, which is a draft with a failed check and no conflict. A person looks at the details card. The row of the pull request shows \"Ready\" and does not show \"Fix\".",
+    "words": "The open thread has the linked pull request `#12`, which is a draft with a failed check and no conflict. A person looks at the details card. The row of the pull request shows \"Ready\" and does not show \"Fix\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L383"
     ],
@@ -63,7 +63,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The row of pull request #12 in the details card shows \"Draft\" and \"Ready\". A person clicks \"Ready\". A toast shows \"Marked ready for review\".",
+    "words": "The row of pull request `#12` in the details card shows \"Draft\" and \"Ready\". A person clicks \"Ready\". A toast shows \"Marked ready for review\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/usePullRequestActions.ts#L89"
     ],
@@ -76,7 +76,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The row of pull request #12 in the details card shows \"Draft\" and \"Ready\", and GitHub refuses the change with the error \"Resource not accessible by personal access token\". A person clicks \"Ready\". A toast shows \"Could not mark this ready for review\" with the text of that error, and the row shows \"Draft\" and \"Ready\".",
+    "words": "The row of pull request `#12` in the details card shows \"Draft\" and \"Ready\", and GitHub refuses the change with the error \"Resource not accessible by personal access token\". A person clicks \"Ready\". A toast shows \"Could not mark this ready for review\" with the text of that error, and the row shows \"Draft\" and \"Ready\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/usePullRequestActions.ts#L139",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L1591"
@@ -90,7 +90,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Pull request #12 has 3 checks: two passed and one was skipped. A person clicks the check icon in its row of the details card. A popover shows \"All checks have passed\" and \"2 of 3 passing\".",
+    "words": "Pull request `#12` has 3 checks: two passed and one was skipped. A person clicks the check icon in its row of the details card. A popover shows \"All checks have passed\" and \"2 of 3 passing\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L721"
     ],
@@ -103,7 +103,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Pull request #12 has a GitHub Actions run that waits for an approval and a different check that waits for an action of a person. A person clicks \"2 awaiting action\" in its row of the details card. The popover shows \"1 workflow and 1 check awaiting action\".",
+    "words": "Pull request `#12` has a GitHub Actions run that waits for an approval and a different check that waits for an action of a person. A person clicks \"2 awaiting action\" in its row of the details card. The popover shows \"1 workflow and 1 check awaiting action\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L679"
     ],
@@ -116,7 +116,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"mona\" approved the open pull request #12 of `acme/example` with the text \"The fix is correct.\" 2 hours before, and a reply has a link to that review. A person puts the pointer on the link. The card shows \"mona\", \"Approved\", \"2h ago\" and \"The fix is correct.\", and it does not show \"commented\".",
+    "words": "\"mona\" approved the open pull request `#12` of `acme/example` with the text \"The fix is correct.\" 2 hours before, and a reply has a link to that review. A person puts the pointer on the link. The card shows \"mona\", \"Approved\", \"2h ago\" and \"The fix is correct.\", and it does not show \"commented\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L219",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L327"
@@ -130,7 +130,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"mona\" requested changes on the open pull request #12 of `acme/example` with the text \"The test is missing.\" 2 hours before, and a reply has a link to that review. A person puts the pointer on the link. The card shows \"mona\", \"Changes requested\", \"2h ago\" and \"The test is missing.\", and it does not show \"commented\".",
+    "words": "\"mona\" requested changes on the open pull request `#12` of `acme/example` with the text \"The test is missing.\" 2 hours before, and a reply has a link to that review. A person puts the pointer on the link. The card shows \"mona\", \"Changes requested\", \"2h ago\" and \"The test is missing.\", and it does not show \"commented\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L219",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L340"
@@ -144,7 +144,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"mona\" requested changes on the open pull request #12 with the text \"The test is missing.\", a person dismissed that review, and a reply has a link to it. A person puts the pointer on the link. The card shows \"mona\", \"Review dismissed\" and \"The test is missing.\", and it does not show \"commented\".",
+    "words": "\"mona\" requested changes on the open pull request `#12` with the text \"The test is missing.\", a person dismissed that review, and a reply has a link to it. A person puts the pointer on the link. The card shows \"mona\", \"Review dismissed\" and \"The test is missing.\", and it does not show \"commented\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L219",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L353"
@@ -158,7 +158,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A reply has a link to pull request #12 and a link to a page of `example.com`. A person looks at the reply. The text of the two links has the same cyan colour.",
+    "words": "A reply has a link to pull request `#12` and a link to a page of `example.com`. A person looks at the reply. The text of the two links has the same cyan colour.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-20",

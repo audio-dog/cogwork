@@ -92,7 +92,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person puts the pointer on the row of the thread of a Run of the Workflow \"Fix bugs\" for the item \"#12\". The card at the right of the row shows \"Fix bugs · #12\" with a flash icon, after the line of the Project.",
+    "words": "A person puts the pointer on the row of the thread of a Run of the Workflow \"Fix bugs\" for the item \"`#12`\". The card at the right of the row shows \"Fix bugs · `#12`\" with a flash icon, after the line of the Project.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",

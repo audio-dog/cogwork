@@ -213,7 +213,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The worktree folder of a thread has the Repositories `web` and `api`, and the row \"api\" is open in the part \"Repositories\" of the details card. A person types \"#12\" in the dialog \"Link pull request\". Below the field, the dialog shows \"github.com/acme/api #12\".",
+    "words": "The worktree folder of a thread has the Repositories `web` and `api`, and the row \"api\" is open in the part \"Repositories\" of the details card. A person types \"`#12`\" in the dialog \"Link pull request\". Below the field, the dialog shows \"github.com/acme/api `#12`\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-09",
@@ -235,7 +235,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "On the fake GitHub, the branch `fix/login` has the merged pull request #12 and the closed pull request #13, and no open one. A person starts a thread on that branch, and the clock moves 5 minutes forward. The tab \"Linked\" has no row for #12 and no row for #13.",
+    "words": "On the fake GitHub, the branch `fix/login` has the merged pull request `#12` and the closed pull request `#13`, and no open one. A person starts a thread on that branch, and the clock moves 5 minutes forward. The tab \"Linked\" has no row for `#12` and no row for `#13`.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-09",
@@ -246,7 +246,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Repository of the thread is `acme/example`. The agent calls the Tool `thread-link` with the pull request `12`. The tab \"Linked\" has a row with the pull request #12 of `acme/example`.",
+    "words": "The Repository of the thread is `acme/example`. The agent calls the Tool `thread-link` with the pull request `12`. The tab \"Linked\" has a row with the pull request `#12` of `acme/example`.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-09",
@@ -257,7 +257,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has the linked pull request #12, which is open. A person settles the thread, opens it from the shelf \"Settled\" of the sidebar, and opens the menu \"Actions for #12\" in the tab \"Linked\". The menu has no \"Watch for changes\".",
+    "words": "A thread has the linked pull request `#12`, which is open. A person settles the thread, opens it from the shelf \"Settled\" of the sidebar, and opens the menu \"Actions for `#12`\" in the tab \"Linked\". The menu has no \"Watch for changes\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/threadPullRequestCompatibility.ts#L17"
     ],
@@ -270,7 +270,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A settled thread has the linked pull request #12, which is open. The agent of a different thread calls the Tool `thread-link` with the settled thread, #12 and `watch: true`. The Tool call gives a failure, and the row of #12 in the tab \"Linked\" of the settled thread has no icon \"Watching\".",
+    "words": "A settled thread has the linked pull request `#12`, which is open. The agent of a different thread calls the Tool `thread-link` with the settled thread, `#12` and `watch: true`. The Tool call gives a failure, and the row of `#12` in the tab \"Linked\" of the settled thread has no icon \"Watching\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L4820"
     ],
@@ -283,7 +283,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The check \"test\" of the pull request #12 failed on the fake GitHub, and its log has the line \"1 test failed\". The agent runs `gh run view` with `--log-failed` for the run of that check. The output of the command has \"1 test failed\".",
+    "words": "The check \"test\" of the pull request `#12` failed on the fake GitHub, and its log has the line \"1 test failed\". The agent runs `gh run view` with `--log-failed` for the run of that check. The output of the command has \"1 test failed\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md"
     ],
@@ -296,7 +296,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The check \"test\" of the pull request #12 failed on the fake GitHub. The agent runs `gh run rerun` for the run of that check. The fake GitHub shows that the check \"test\" runs again.",
+    "words": "The check \"test\" of the pull request `#12` failed on the fake GitHub. The agent runs `gh run rerun` for the run of that check. The fake GitHub shows that the check \"test\" runs again.",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-11a",

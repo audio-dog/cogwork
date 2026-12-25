@@ -79,7 +79,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Command box\nCodex: \"npm install -g @openai/codex@latest\". Claude: \"claude update\"\nMonospace, one line, cut with \"…\". Cursor has no command and no advisory.\nSetting: Live: the update command of the Harness",
+    "words": "Command box\nCodex: \"npm install -g `@openai/codex@latest`\". Claude: \"claude update\"\nMonospace, one line, cut with \"…\". Cursor has no command and no advisory.\nSetting: Live: the update command of the Harness",
     "reason": "`PIC` (list, data)\nW; the build must confirm each command.\nServes: PS-07",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"

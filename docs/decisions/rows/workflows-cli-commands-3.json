@@ -4,7 +4,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "Three Runs for the issue #13 ended as not done, and the issue still matches the Trigger. A person runs `cogwork start-over` for #13 and answers yes, and the clock moves to the next poll. The thread list shows a new thread for a Run of #13, and its first message lists no earlier Run.",
+    "words": "Three Runs for the issue `#13` ended as not done, and the issue still matches the Trigger. A person runs `cogwork start-over` for `#13` and answers yes, and the clock moves to the next poll. The thread list shows a new thread for a Run of `#13`, and its first message lists no earlier Run.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",

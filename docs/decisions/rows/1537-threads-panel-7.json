@@ -48,7 +48,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person did not change the layout of the thread rows, and a thread has the linked pull request #12, which is open. The last line of its card shows a pull request icon and \"#12\", and their accessible name starts with \"PR #12 - Open\".",
+    "words": "A person did not change the layout of the thread rows, and a thread has the linked pull request `#12`, which is open. The last line of its card shows a pull request icon and \"`#12`\", and their accessible name starts with \"PR `#12` - Open\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L38",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadStatusIndicators.tsx#L943"
@@ -62,7 +62,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person did not change the layout of the thread rows, and a thread has the linked pull request #12, which is a draft. The accessible name of the pull request on the last line of its card starts with \"PR #12 - Draft\".",
+    "words": "A person did not change the layout of the thread rows, and a thread has the linked pull request `#12`, which is a draft. The accessible name of the pull request on the last line of its card starts with \"PR `#12` - Draft\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L38",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadStatusIndicators.tsx#L943"
@@ -249,7 +249,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has the linked pull request #12 with the title \"Fix the login\". A person puts the pointer on the row of the thread. The last part of the card at the right of the row shows a pull request icon, \"#12\" and \"Fix the login\", below a line.",
+    "words": "A thread has the linked pull request `#12` with the title \"Fix the login\". A person puts the pointer on the row of the thread. The last part of the card at the right of the row shows a pull request icon, \"`#12`\" and \"Fix the login\", below a line.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L355"
     ],

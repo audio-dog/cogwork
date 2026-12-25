@@ -219,7 +219,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread with no Project is in \"Full access\". The agent calls the Tool `mcp-servers` to add \"playwright\" with `command: \"npx\"` and `args: [\"@playwright/mcp@latest\"]`. The page \"Tools\" shows the row \"playwright\" with \"npx @playwright/mcp@latest\".",
+    "words": "A thread with no Project is in \"Full access\". The agent calls the Tool `mcp-servers` to add \"playwright\" with `command: \"npx\"` and `args: [\"@playwright/mcp@latest\"]`. The page \"Tools\" shows the row \"playwright\" with \"npx `@playwright/mcp@latest`\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L124"
     ],

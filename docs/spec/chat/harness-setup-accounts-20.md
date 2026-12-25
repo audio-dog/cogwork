@@ -47,7 +47,7 @@ This file holds the words of acceptance lines and rows that the features of
 - **PS-06.13** (acceptance line, chat only, proof: scenario) The colour popover of "Codex" shows "#3b82f6", and a person clicks "Add color". The icon of "Codex" in the list has a dot in that colour, and the popover stays open with the button "Clear color".
 - **PS-06.14** (acceptance line, chat only, proof: scenario) "Codex" has no colour, and a person types "blue" into "Custom hex accent color". The button "Add color" is disabled, and no error text shows.
 - **PS-06.15** (acceptance line, chat only, proof: scenario) "Codex" has the colour "#3b82f6", and a person types "#D97706" into "Custom hex accent color". The dot in the list and the colour button have the new colour, with no other click.
-- **PS-06.16** (acceptance line, chat only, proof: scenario) "Codex" has the colour "#3b82f6", and a person types "#12" into "Custom hex accent color". The dot in the list keeps "#3b82f6".
+- **PS-06.16** (acceptance line, chat only, proof: scenario) "Codex" has the colour "#3b82f6", and a person types "`#12`" into "Custom hex accent color". The dot in the list keeps "#3b82f6".
 - **PS-06.17** (acceptance line, chat only, proof: scenario) "Codex" has a colour, and a person moves "Accent color hue" to 0. The hex field shows "#d92626", and the dot in the list has that colour.
 - **PS-06.18** (acceptance line, chat only, proof: scenario) A person types "#00ff00" into "Custom hex accent color". The slider "Accent color hue" keeps its place.
 - **PS-06.19** (acceptance line, chat only, proof: scenario) "Codex" has a colour, and a person clicks "Clear color". The dot goes from the icon in the list, the popover stays open, and the colour button is "Add accent color for Codex".

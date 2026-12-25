@@ -320,7 +320,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person types \"@publish\" in the instructions. The menu shows \"publish-pull-request\" below \"Cogwork Tools\", and it does not show \"result\".",
+    "words": "A person types \"`@publish`\" in the instructions. The menu shows \"publish-pull-request\" below \"Cogwork Tools\", and it does not show \"result\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
@@ -331,7 +331,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person types \"@zzz\" in the instructions. The menu shows \"No Cogwork Tool, Skill or MCP server has this name.\"",
+    "words": "A person types \"`@zzz`\" in the instructions. The menu shows \"No Cogwork Tool, Skill or MCP server has this name.\"",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-mention-menu.tsx"
     ],
@@ -355,7 +355,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person types \"@tdd\" in the instructions and presses Tab. The text has the chip \"tdd\" and a space after it, and it has no \"@\".",
+    "words": "A person types \"`@tdd`\" in the instructions and presses Tab. The text has the chip \"tdd\" and a space after it, and it has no \"@\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",

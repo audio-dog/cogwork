@@ -290,7 +290,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent called the Tool `mcp-servers` to add \"playwright\" with `command: \"npx\"` and `args: [\"@playwright/mcp@latest\"]`. A person clicks the row of the call in the timeline. It opens and shows the name of the Tool, the arguments with \"npx\" and \"@playwright/mcp@latest\", the state and the result.",
+    "words": "The agent called the Tool `mcp-servers` to add \"playwright\" with `command: \"npx\"` and `args: [\"@playwright/mcp@latest\"]`. A person clicks the row of the call in the timeline. It opens and shows the name of the Tool, the arguments with \"npx\" and \"`@playwright/mcp@latest`\", the state and the result.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-10b",

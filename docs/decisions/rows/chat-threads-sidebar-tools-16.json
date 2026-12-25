@@ -70,7 +70,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Worktree view is on, \"Two-line rows\" is on, and an open folder has the thread of the Run of the Workflow \"Nightly triage\" for the Work item #398. The second line of its row shows a flash icon and \"Nightly triage · #398\", and no branch.",
+    "words": "The Worktree view is on, \"Two-line rows\" is on, and an open folder has the thread of the Run of the Workflow \"Nightly triage\" for the Work item `#398`. The second line of its row shows a flash icon and \"Nightly triage · `#398`\", and no branch.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-47",
