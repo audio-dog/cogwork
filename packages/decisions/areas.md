@@ -15,7 +15,8 @@ with this package.
   `assumptionIds`: the script reads the two as one record.
 - `docs/decisions/audits/*.json`: each file is a JSON array of audit records. A record that grows above
   the limit continues in a second file with the same `area`, `round`, `feature`, `read`, `listed` and
-  `covered`, and the next items: the script reads the two as one record.
+  `covered`, and the next items: the script reads the two as one record, and takes an item that the two
+  files have (the same `words` and `source`) one time.
 - `docs/decisions/map/<ticket>.json`: a JSON array with one record of the map check.
 
 | Key of an area          | Value                                                                                                 |
@@ -31,7 +32,8 @@ with this package.
 An audit record is one read of one feature by an agent that did not write it:
 `{ "area", "round", "feature", "read", "listed", "covered", "items" }`. `read` is a digest of the text
 of the feature at the time of the read: its lines, and each row that it lists.
-`pnpm decisions area <slug>` prints it. An area with no In feature has one record for each round, with
+`pnpm decisions area <slug>` prints it. The check of the stage `audit` does not compare it with the
+text as it is now. An area with no In feature has one record for each round, with
 no key `feature`: the read of its rows. Its `read` is a digest of the rows of `rows`, of the
 assumptions in the range of the area, and of `toOthers` and `notHere`. An item is
 `{ "words", "source", "verdict": "in-part" | "not-covered" | "wrong", "rows", "resolution" }`, and the
@@ -52,7 +54,8 @@ stage that `--stage` names:
   and not a view that `print` did not write yet;
 - **audit:** an In feature with no audit round, and an area with no In feature with no round that
   read its rows; an item with no resolution; a record whose counts cannot be true, two records of one
-  round, and a record of a feature that is not an In feature of the area;
+  round that differ in `read`, `listed` or `covered`, and a record of a feature that is not an In
+  feature of the area;
 - **tickets:** a row of the area that no ticket serves; a ticket that names an ID that no row has, or
   whose body is too large for an issue; an open ticket of the area with no list "Blocked by", or with
   a blocker that has no `Gives:` text. `--drafts <folder>` reads the draft tickets (`*.md`) of a folder.

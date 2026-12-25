@@ -81,7 +81,20 @@ const headOfAudit = ({ area, round, feature, read, listed, covered }: Audit) =>
 
 export const joinAuditRecords = (records: ReadonlyArray<Audit>) =>
   [...Map.groupBy(records, headOfAudit).values()].flatMap(([first, ...more]) =>
-    first === undefined ? [] : [{ ...first, items: [first, ...more].flatMap(({ items }) => items) }],
+    first === undefined
+      ? []
+      : [
+          {
+            ...first,
+            items: [first, ...more]
+              .flatMap(({ items }) => items)
+              .filter(
+                (item, position, items) =>
+                  items.findIndex((other) => other.source === item.source && other.words === item.words) ===
+                  position,
+              ),
+          },
+        ],
   );
 
 export const AuditFile = Schema.fromJsonString(Schema.Array(Audit));
