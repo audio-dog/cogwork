@@ -16,13 +16,14 @@ import {
   type ConditionState as ReportedConditionState,
   filterResultsOf,
   type TriggerEvent,
+  type TriggerEventWithoutProse,
   type TriggerSubscription,
 } from "./trigger-source";
 import { operationKeyOf } from "./workflow-run-admission";
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
-const conditionIdentity = (event: TriggerEvent) =>
+const conditionIdentity = (event: TriggerEventWithoutProse) =>
   Option.getOrThrow(
     encodeJson([
       keyOf(event.key),
@@ -43,7 +44,7 @@ interface LastRead {
   readonly subscriptions: ReadonlyArray<TriggerSubscription>;
 }
 
-const endedIn = (read: LastRead | undefined, event: TriggerEvent) =>
+const endedIn = (read: LastRead | undefined, event: TriggerEventWithoutProse) =>
   read !== undefined &&
   !read.held.has(conditionIdentity(event)) &&
   addressedSubscriptions(read.subscriptions, event).length > 0;
@@ -206,7 +207,7 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
         Ref.update(reads, (current) =>
           new Map(current).set(item, { held: new Set(events.map(conditionIdentity)), subscriptions }),
         ),
-      ended: (event: TriggerEvent) =>
+      ended: (event: TriggerEventWithoutProse) =>
         Effect.map(Ref.get(reads), (current) => endedIn(current.get(keyOf(event.key)), event)),
       clearSettled: Ref.update(held, (current) => ({ ...current, settled: new Map() })),
       // An admission observes a revision and holds or stores it under this gate, and Start over

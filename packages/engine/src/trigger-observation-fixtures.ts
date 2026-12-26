@@ -38,7 +38,7 @@ import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projec
 import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } from "./registry-service";
 import { scriptedSource } from "./scripted-source";
 import { make } from "./trigger-observation";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmissionWithoutProse } from "./trigger-observation-admission";
 import {
   memoryTriggerObservationStoreLayer,
   TriggerObservationStore,
@@ -338,11 +338,11 @@ export const workflowService = (current: Ref.Ref<WorkflowRecord>): WorkflowsServ
   listOptions: () => Effect.succeed([]),
 });
 
-export const processedRevisions = (processed: ReadonlyArray<TriggerAdmission>) =>
+export const processedRevisions = (processed: ReadonlyArray<TriggerAdmissionWithoutProse>) =>
   Object.fromEntries(processed.map(({ subscription, event }) => [subscription.workflow, event.revision]));
 
 export const coordinationService = (
-  processed: Effect.Effect<ReadonlyArray<TriggerAdmission>>,
+  processed: Effect.Effect<ReadonlyArray<TriggerAdmissionWithoutProse>>,
   observed: Ref.Ref<number>,
   sourceRevision: Ref.Ref<string | null>,
 ): CoordinationService => ({

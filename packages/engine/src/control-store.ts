@@ -323,23 +323,27 @@ export const retainRunEvents = Effect.fn("ControlStore.retainRunEvents")(functio
   const sql = yield* SqlClient.SqlClient;
   const now = yield* Clock.currentTimeMillis;
   const cutoff = now - Duration.toMillis(maximumRunEventAge);
+  const eligible = sql`
+    status IN ('succeeded', 'declined', 'failed', 'exhausted', 'interrupted', 'crashed')
+    AND ended_at IS NOT NULL
+    AND session IN (SELECT id FROM sessions WHERE kind = 'opaque-handle')
+  `;
   yield* sql.withTransaction(
     Effect.gen(function* () {
       yield* sql`
+        UPDATE runs
+        SET event_bytes = (
+          SELECT coalesce(sum(length(cast(data AS blob))), 0)
+          FROM run_events
+          WHERE run_id = runs.id
+        )
+        WHERE event_bytes IS NULL AND ${eligible}
+      `;
+      const pruned = yield* sql`
         WITH eligible_runs AS (
-          SELECT
-            runs.id,
-            runs.started_at,
-            runs.ended_at,
-            sum(length(cast(run_events.data AS blob))) AS event_bytes
+          SELECT id, started_at, ended_at, event_bytes
           FROM runs
-          INNER JOIN sessions
-            ON sessions.id = runs.session
-            AND sessions.kind = 'opaque-handle'
-          INNER JOIN run_events ON run_events.run_id = runs.id
-          WHERE runs.status IN ('succeeded', 'declined', 'failed', 'exhausted', 'interrupted', 'crashed')
-            AND runs.ended_at IS NOT NULL
-          GROUP BY runs.id, runs.started_at, runs.ended_at
+          WHERE event_bytes > 0 AND ${eligible}
         ),
         size_candidates AS (
           SELECT
@@ -357,9 +361,11 @@ export const retainRunEvents = Effect.fn("ControlStore.retainRunEvents")(functio
           SELECT id FROM size_candidates WHERE newest_bytes > ${byteBudget}
         )
         UPDATE runs
-        SET event_count = 0, events_pruned_at = ${now}
+        SET event_count = 0, event_bytes = 0, events_pruned_at = ${now}
         WHERE id IN (SELECT id FROM prunable_runs)
+        RETURNING id
       `;
+      if (pruned.length === 0) return;
       yield* sql`
         DELETE FROM run_events
         WHERE run_id IN (

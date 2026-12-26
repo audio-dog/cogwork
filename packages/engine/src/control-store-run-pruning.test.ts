@@ -158,6 +158,72 @@ layer(NodeServices.layer)((it) => {
     }),
   );
 
+  it.effect("measures the byte budget from the stored count and not from the events", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* storeAt(storePath);
+      yield* poke(
+        storePath,
+        `${retentionSessions}
+         INSERT INTO runs (
+           id, workspace, work_item, operation, harness, session, status,
+           started_at, ended_at, event_count, event_bytes
+         ) VALUES ('counted', 'gh', '#1', 'triage', 'cursor', 'opaque', 'succeeded', 1, 1, 1, 5);
+         INSERT INTO run_events (run_id, seq, type, name, data, at)
+         VALUES ('counted', 0, 'TEXT_MESSAGE_CONTENT', NULL, printf('%100s', ''), 1);`,
+      );
+
+      yield* TestClock.setTime(10);
+      yield* retainAt(storePath, 10);
+
+      assert.deepStrictEqual(yield* query(storePath, "SELECT run_id FROM run_events"), [
+        { run_id: "counted" },
+      ]);
+      assert.deepStrictEqual(
+        yield* query(storePath, "SELECT event_count, event_bytes, events_pruned_at FROM runs"),
+        [{ event_count: 1, event_bytes: 5, events_pruned_at: null }],
+      );
+    }),
+  );
+
+  it.effect("counts a Run with no byte count once, and prunes a Run once", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* storeAt(storePath);
+      yield* poke(
+        storePath,
+        `${retentionSessions}
+         INSERT INTO runs (
+           id, workspace, work_item, operation, harness, session, status,
+           started_at, ended_at, event_count
+         ) VALUES
+           ('empty', 'gh', '#1', 'triage', 'cursor', 'opaque', 'succeeded', 1, 1, 0),
+           ('older', 'gh', '#2', 'triage', 'cursor', 'opaque', 'succeeded', 2, 2, 1),
+           ('newer', 'gh', '#3', 'triage', 'cursor', 'opaque', 'succeeded', 3, 3, 1);
+         INSERT INTO run_events (run_id, seq, type, name, data, at) VALUES
+           ('older', 0, 'TEXT_MESSAGE_CONTENT', NULL, 'éé', 2),
+           ('newer', 0, 'TEXT_MESSAGE_CONTENT', NULL, 'éé', 3);`,
+      );
+
+      yield* TestClock.setTime(10);
+      yield* retainAt(storePath, 7);
+      yield* TestClock.setTime(20);
+      yield* retainAt(storePath, 7);
+
+      assert.deepStrictEqual(
+        yield* query(
+          storePath,
+          "SELECT id, event_count, event_bytes, events_pruned_at FROM runs ORDER BY id",
+        ),
+        [
+          { id: "empty", event_count: 0, event_bytes: 0, events_pruned_at: null },
+          { id: "newer", event_count: 1, event_bytes: 4, events_pruned_at: null },
+          { id: "older", event_count: 0, event_bytes: 0, events_pruned_at: 10 },
+        ],
+      );
+    }),
+  );
+
   it.effect("prunes a large Run set without binding Run ids", () =>
     Effect.gen(function* () {
       const { storePath } = yield* temporaryStore();
