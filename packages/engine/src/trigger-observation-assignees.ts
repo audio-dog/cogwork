@@ -1,139 +1,93 @@
-import { WorkItemId, WorkItemRef, type WorkspaceId } from "@cogwork/contracts";
-import * as Clock from "effect/Clock";
+import { WorkItemId, WorkItemRef } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as Ref from "effect/Ref";
-import * as Semaphore from "effect/Semaphore";
 
-import { IssueTracker, type IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, type IssueTrackerError, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import type { RequestCaller } from "./request-budget";
+import * as SharedRead from "./shared-read";
 import type { TriggerEvent } from "./trigger-source";
 import { pullMatchesLinkKey } from "./worktree-link-key";
 
-interface AssigneeSnapshot {
-  readonly atMillis: number;
-  readonly assignees: ReadonlyMap<WorkItemId, ReadonlyArray<string>>;
-}
-
 type AssigneeGateItem = Pick<TriggerEvent, "key" | "workspace" | "assignees" | "pullRequest">;
 
-type LinkedItemOwnership = (
-  workspace: RegisteredWorkspace,
+interface LinkedItem {
+  readonly workspace: RegisteredWorkspace;
+  readonly itemId: WorkItemId;
+}
+
+type UnlistedItemOwnership = (
   allowlist: ReadonlyArray<string>,
-  itemId: WorkItemId,
+  item: LinkedItem,
 ) => Effect.Effect<boolean, IssueTrackerError, RequestCaller>;
 
-const assigneeSnapshotTtl = 60_000;
 const ungated = () => Effect.succeed(true);
 const namesAllowlisted = (allowlist: ReadonlyArray<string>, assignees: ReadonlyArray<string>) =>
   assignees.some((assignee) => allowlist.includes(assignee));
-const freshAssignees = (snapshot: AssigneeSnapshot | undefined, now: number) =>
-  snapshot && now - snapshot.atMillis < assigneeSnapshotTtl ? snapshot.assignees : null;
+const linkedItemKeyOf = ({ workspace: { config, repository }, itemId }: LinkedItem) =>
+  [config.id, repository, config.issueTracker.type, config.issueTracker.connectionId, itemId].join("\n");
+
+const linkedItemIds = (
+  workspace: RegisteredWorkspace,
+  pullRequest: NonNullable<TriggerEvent["pullRequest"]>,
+  listed: ReadonlyArray<TrackerItem>,
+) => {
+  const numbered =
+    workspace.config.issueTracker.type === "github"
+      ? [...pullRequest.closingIssueNumbers, ...(/^\d+/.exec(pullRequest.headRef) ?? [])].map((number) =>
+          WorkItemId.make(`#${number}`),
+        )
+      : [];
+  return [...new Set([...listed.map(({ id }) => id), ...numbered])].filter((id) =>
+    pullMatchesLinkKey(id, pullRequest),
+  );
+};
 
 export const make = Effect.gen(function* () {
   const tracker = yield* IssueTracker;
   const registry = yield* WorkspaceRegistry;
-  const refreshPermit = Semaphore.makeUnsafe(1);
-  const assigneeSnapshots = yield* Ref.make<ReadonlyMap<WorkspaceId, AssigneeSnapshot>>(new Map());
-
-  const cachedAssignees = (workspace: RegisteredWorkspace, now: number) =>
-    Effect.map(Ref.get(assigneeSnapshots), (snapshots) =>
-      freshAssignees(snapshots.get(workspace.config.id), now),
-    );
-
-  const refreshWorkspaceAssignees = Effect.fn("TriggerObservation.refreshWorkspaceAssignees")(function* (
-    workspace: RegisteredWorkspace,
-    now: number,
-  ) {
-    const current = yield* cachedAssignees(workspace, now);
-    if (current) return current;
-    const items = yield* tracker.observe(workspace);
-    const assignees = new Map(items.map(({ id, assignees }) => [id, assignees] as const));
-    yield* Ref.update(assigneeSnapshots, (snapshots) =>
-      new Map(snapshots).set(workspace.config.id, { atMillis: now, assignees }),
-    );
-    return assignees;
-  });
-
-  const refreshItemAssignees = Effect.fn("TriggerObservation.refreshItemAssignees")(function* (
-    workspace: RegisteredWorkspace,
-    itemId: WorkItemId,
-    now: number,
-  ) {
-    const refreshed = yield* refreshWorkspaceAssignees(workspace, now);
-    if (refreshed.has(itemId)) return refreshed.get(itemId) ?? [];
-    const assignees = yield* tracker.assignees(workspace, itemId);
-    yield* Ref.update(assigneeSnapshots, (snapshots) =>
-      new Map(snapshots).set(workspace.config.id, {
-        atMillis: now,
-        assignees: new Map(refreshed).set(itemId, assignees),
-      }),
-    );
-    return assignees;
-  });
-
-  const itemAssignees = Effect.fn("TriggerObservation.itemAssignees")(function* (
-    workspace: RegisteredWorkspace,
-    itemId: WorkItemId,
-  ) {
-    const now = yield* Clock.currentTimeMillis;
-    const cached = yield* cachedAssignees(workspace, now);
-    if (cached?.has(itemId)) return cached.get(itemId) ?? [];
-    return yield* refreshPermit.withPermit(refreshItemAssignees(workspace, itemId, now));
-  });
-
-  const linkedItemHasAllowlistedAssignee = Effect.fn("TriggerObservation.linkedItemHasAllowlistedAssignee")(
-    function* (workspace: RegisteredWorkspace, allowlist: ReadonlyArray<string>, itemId: WorkItemId) {
-      return namesAllowlisted(allowlist, yield* itemAssignees(workspace, itemId));
-    },
+  const unlistedAssignees = yield* SharedRead.make(linkedItemKeyOf, ({ workspace, itemId }: LinkedItem) =>
+    tracker.assignees(workspace, itemId),
   );
 
-  const linkedItemCanHaveAllowlistedAssignee = Effect.fn(
-    "TriggerObservation.linkedItemCanHaveAllowlistedAssignee",
-  )(function* (workspace: RegisteredWorkspace, allowlist: ReadonlyArray<string>, itemId: WorkItemId) {
-    const now = yield* Clock.currentTimeMillis;
-    const cached = yield* cachedAssignees(workspace, now);
-    const assignees = cached?.get(itemId);
-    return assignees === undefined || namesAllowlisted(allowlist, assignees);
-  });
+  const unlistedItemHasAllowlistedAssignee: UnlistedItemOwnership = (allowlist, item) =>
+    Effect.map(unlistedAssignees.shared(item), (assignees) => namesAllowlisted(allowlist, assignees));
 
-  const pullRequestLinkedItems = Effect.fn("TriggerObservation.pullRequestLinkedItems")(function* (
-    workspace: RegisteredWorkspace,
-    pullRequest: NonNullable<TriggerEvent["pullRequest"]>,
-  ) {
-    const now = yield* Clock.currentTimeMillis;
-    const observed = yield* refreshPermit.withPermit(refreshWorkspaceAssignees(workspace, now));
-    const numbered =
-      workspace.config.issueTracker.type === "github"
-        ? [...pullRequest.closingIssueNumbers, ...(/^\d+/.exec(pullRequest.headRef) ?? [])].map((number) =>
-            WorkItemId.make(`#${number}`),
-          )
-        : [];
-    return [...new Set([...observed.keys(), ...numbered])].filter((id) =>
-      pullMatchesLinkKey(id, pullRequest),
+  const unlistedItemCanHaveAllowlistedAssignee: UnlistedItemOwnership = (allowlist, item) =>
+    Effect.map(
+      unlistedAssignees.kept(item),
+      Option.match({
+        onNone: () => true,
+        onSome: (assignees) => namesAllowlisted(allowlist, assignees),
+      }),
     );
-  });
 
   const ownsPullRequest = Effect.fn("TriggerObservation.ownsPullRequest")(function* (
     workspace: RegisteredWorkspace,
     allowlist: ReadonlyArray<string>,
     pullRequest: TriggerEvent["pullRequest"],
-    linkedItemOwned: LinkedItemOwnership,
+    unlistedItemOwned: UnlistedItemOwnership,
   ) {
     if (pullRequest === undefined) return false;
-    const linked = yield* pullRequestLinkedItems(workspace, pullRequest);
+    const listed = yield* tracker.observe(workspace, "shared");
+    const linked = linkedItemIds(workspace, pullRequest, listed);
     if (linked.length === 0) return allowlist.includes(pullRequest.author);
-    const owned = yield* Effect.findFirst(linked, (itemId) => linkedItemOwned(workspace, allowlist, itemId));
+    const assigneesOf = new Map(listed.map(({ id, assignees }) => [id, assignees]));
+    const isOwned = (itemId: WorkItemId) => {
+      const assignees = assigneesOf.get(itemId);
+      if (assignees === undefined) return unlistedItemOwned(allowlist, { workspace, itemId });
+      return Effect.succeed(namesAllowlisted(allowlist, assignees));
+    };
+    const owned = yield* Effect.findFirst(linked, isOwned);
     return Option.isSome(owned);
   });
 
   const assigneeGate = Effect.fn("TriggerObservation.assigneeGate")(function* (
     event: AssigneeGateItem,
-    linkedItemOwned: LinkedItemOwnership,
+    unlistedItemOwned: UnlistedItemOwnership,
   ) {
     if (event.workspace === null) return true;
     const state = yield* registry.state;
@@ -143,7 +97,7 @@ export const make = Effect.gen(function* () {
     if (allowlist === undefined) return true;
     return yield* WorkItemRef.match(event.key, {
       Issue: () => Effect.succeed(namesAllowlisted(allowlist, event.assignees ?? [])),
-      PullRequest: () => ownsPullRequest(workspace, allowlist, event.pullRequest, linkedItemOwned),
+      PullRequest: () => ownsPullRequest(workspace, allowlist, event.pullRequest, unlistedItemOwned),
       GranolaNote: ungated,
       SlackMessage: ungated,
       SlackConversation: ungated,
@@ -153,9 +107,9 @@ export const make = Effect.gen(function* () {
   });
 
   return {
-    passesAssigneeGate: (event: AssigneeGateItem) => assigneeGate(event, linkedItemHasAllowlistedAssignee),
+    passesAssigneeGate: (event: AssigneeGateItem) => assigneeGate(event, unlistedItemHasAllowlistedAssignee),
     canPassAssigneeGate: (event: AssigneeGateItem) =>
-      assigneeGate(event, linkedItemCanHaveAllowlistedAssignee),
+      assigneeGate(event, unlistedItemCanHaveAllowlistedAssignee),
   };
 });
 

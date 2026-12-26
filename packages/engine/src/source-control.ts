@@ -14,6 +14,7 @@ import * as Effect from "effect/Effect";
 import { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import type { RequestCaller } from "./request-budget";
+import type { ReadFreshness } from "./shared-read";
 import type { TriggerSource } from "./trigger-source";
 import type { WorkflowCatalogContribution } from "./workflow-catalog";
 
@@ -131,6 +132,7 @@ export interface SourceControlProviderService {
   ) => Effect.Effect<ReadonlyArray<ReadyToMergeItem>, IssueTrackerError, RequestCaller>;
   readonly openPullRequestBranches: (
     workspace: RegisteredWorkspace,
+    freshness: ReadFreshness,
   ) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError, RequestCaller>;
   readonly openPullRequests: (
     workspace: RegisteredWorkspace,

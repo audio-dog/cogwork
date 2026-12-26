@@ -17,6 +17,7 @@ export interface FakeGitHubItem {
   readonly blockers: ReadonlyArray<number>;
   readonly closes: ReadonlyArray<number>;
   readonly comments: number;
+  readonly draft?: boolean;
 }
 
 export interface FakeGitHub {
@@ -65,7 +66,7 @@ const pullJson = (pull: FakeGitHubItem) => ({
   title: `Pull request ${pull.number}`,
   html_url: `https://github.com/${repository}/pull/${pull.number}`,
   user: { login: authorOf(pull.number) },
-  draft: false,
+  draft: pull.draft ?? false,
   head: { sha: pull.headSha, ref: `${pull.number}-work`, repo: { full_name: repository } },
   base: { sha: "base-sha", ref: "main" },
   author_association: "MEMBER",
@@ -243,8 +244,8 @@ const encodeJson = Schema.encodeUnknownOption(Schema.fromJsonString(Schema.Json)
 const fnvOffset = 2_166_136_261;
 const fnvPrime = 16_777_619;
 
-const etagOf = (sent: Reply) => {
-  const text = Option.getOrThrow(encodeJson(sent));
+const etagOf = ({ body }: Reply) => {
+  const text = Option.getOrThrow(encodeJson(body));
   const hash = Array.from(text).reduce(
     (current, character) => Math.imul(current ^ (character.codePointAt(0) ?? 0), fnvPrime) >>> 0,
     fnvOffset,

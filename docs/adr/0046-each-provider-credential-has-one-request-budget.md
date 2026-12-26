@@ -116,3 +116,36 @@ use until GitHub refuses it.
 - The shape of the budget is a borrow from GitHub's documented guidance, not a standard: the
   guidance is not a spec that clients conform to. The order of the classes is this project's own
   choice.
+
+## Amendment (2026-12-23) — the background readers of a Workspace share one read of each open list
+
+From [#1724](https://github.com/audio-dog/cogwork/issues/1724). A `304` does not use the budget, but
+it is a round trip. In one session of three hours, the Ready-to-merge view, worktree maintenance, the
+Assignee ownership gate, and the pull request Trigger source each read the same full lists. The
+maintenance heartbeat was in progress for 28% of the session.
+
+**The provider owns one shared read of each full open list.** The GitHub source control provider owns
+the list of open pull requests, and the routed Issue tracker owns the list of open items. A shared read
+returns the last successful read when that read started less than 60 seconds ago. If not, it reads the
+provider and keeps the result. The age counts from the start of the read, because a change after the
+start can be absent from the result.
+
+- One shared read of the open pull requests, and one of the open items, is in progress at a time. This
+  keeps the requests serial. A second reader of the same list waits and uses the result.
+- A failed read is not kept, and it is never an empty list. A reader that waited for it reads again
+  with its own caller class, because the budget can stop one class and permit another.
+- A fresh read always asks the provider, and its result becomes the shared list. The pull request
+  Trigger source reads fresh.
+- A change of the repository, the teams, or the Connection of a Workspace starts a new list.
+
+**An old list can keep a worktree. Only a fresh read can remove one.** Worktree maintenance looks for
+orphaned worktrees with the shared lists. When it finds one, it reads both lists fresh, then the
+running Runs, and removes only the worktrees that are still orphaned. When a fresh read fails, it
+removes nothing for that Workspace in that heartbeat.
+
+**A request-count test holds the maintenance heartbeat.** It counts each round trip, a `304` also:
+`maintenance-request-counts.test.ts`.
+
+Rejected: a snapshot in the Maintenance class only. The Assignee ownership gate would keep a second
+copy of the item list. Also rejected: the lists of the Trigger sources as the owner. The Tracker
+Trigger source reads by label or by change time, so it never holds the full item list.

@@ -81,6 +81,19 @@ export const PullRequestReadiness = Data.taggedEnum<PullRequestReadiness>();
 
 const declinedPullRequestReadiness = (reason: string) => PullRequestReadiness.Declined({ reason });
 
+const worktreeRules = (retention: ReconcileRetention) => {
+  const ownedWorktreePaths = new Set(retention.ownedWorktreePaths);
+  const belongsToActiveTicket = (branch: string) =>
+    retention.activeTicketKeys.some((key) => branchBelongsToTicketSlug(branch, key));
+  const isOwnedWorktree = (entry: WorktreeEntry) => ownedWorktreePaths.has(entry.path);
+  const isActiveWorktree = (entry: WorktreeEntry) =>
+    entry.branch === null || belongsToActiveTicket(entry.branch);
+  return {
+    isOrphaned: (entry: WorktreeEntry) => !isOwnedWorktree(entry) && !isActiveWorktree(entry),
+    isReapCandidate: (entry: WorktreeEntry) => !isOwnedWorktree(entry) && isActiveWorktree(entry),
+  };
+};
+
 const labelOf = (entry: WorktreeEntry) => entry.branch ?? entry.path;
 
 export const make = Effect.gen(function* () {
@@ -458,25 +471,20 @@ export const make = Effect.gen(function* () {
     );
   });
 
-  const reconcile = Effect.fn("Worktree.reconcile")(function* (
+  const reconcile = Effect.fn("Worktree.reconcile")(function* <E, R>(
     workspace: RegisteredWorkspace,
     retention: ReconcileRetention,
     now: number,
+    confirmRetention: Effect.Effect<ReconcileRetention, E, R>,
   ) {
     const config = workspace.config.worktrees;
     const repoPath = workspace.config.checkoutPath;
     const entries = yield* managed(repoPath, config);
-    const ownedWorktreePaths = new Set(retention.ownedWorktreePaths);
-    const belongsToActiveTicket = (branch: string) =>
-      retention.activeTicketKeys.some((key) => branchBelongsToTicketSlug(branch, key));
-    const isOwnedWorktree = (entry: WorktreeEntry) => ownedWorktreePaths.has(entry.path);
-    const isActiveWorktree = (entry: WorktreeEntry) =>
-      entry.branch === null || belongsToActiveTicket(entry.branch);
-    const isOrphaned = (entry: WorktreeEntry) => !isOwnedWorktree(entry) && !isActiveWorktree(entry);
-    const isReapCandidate = (entry: WorktreeEntry) => !isOwnedWorktree(entry) && isActiveWorktree(entry);
-
-    const orphaned = entries.filter(isOrphaned);
-    const reapCandidates = entries.filter(isReapCandidate);
+    const suspected = worktreeRules(retention);
+    const suspects = entries.filter(suspected.isOrphaned);
+    const confirmed = suspects.length > 0 ? worktreeRules(yield* confirmRetention) : suspected;
+    const orphaned = suspects.filter(confirmed.isOrphaned);
+    const reapCandidates = entries.filter(confirmed.isReapCandidate);
     const reapAfterMillis = config?.reapAfterMillis;
     const idle =
       reapAfterMillis === undefined

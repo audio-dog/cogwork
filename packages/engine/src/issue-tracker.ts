@@ -15,6 +15,7 @@ import * as Layer from "effect/Layer";
 
 import type { WorkspaceIssueTrackerBinding } from "./projector";
 import type { RequestCaller } from "./request-budget";
+import type { ReadFreshness } from "./shared-read";
 
 export { IssueTrackerError };
 
@@ -201,7 +202,8 @@ const emptyProse = RunPlanWorkContextProse.make({ body: "", comments: [] });
 const emptyTriggerProse: TrackerProse = { body: "", comments: [] };
 
 export const makeEmpty = Effect.succeed({
-  observe: emptyRead<ReadonlyArray<TrackerItem>>([]),
+  observe: (workspace: WorkspaceIssueTrackerBinding, _freshness?: ReadFreshness) =>
+    emptyRead<ReadonlyArray<TrackerItem>>([])(workspace),
   openItemsChangedSince: (
     workspace: WorkspaceIssueTrackerBinding,
     _sinceMillisFor: (target: string) => number,

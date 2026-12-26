@@ -1,4 +1,5 @@
 import {
+  ConnectionId,
   IssueTrackerType,
   LineageId,
   RunId,
@@ -209,7 +210,7 @@ it.effect(
         (yield* Effect.flip(provider.openPullRequests(noTarget))).message,
         "GitHub source control target is not configured",
       );
-      assert.deepStrictEqual(yield* provider.openPullRequestBranches(noTarget), []);
+      assert.deepStrictEqual(yield* provider.openPullRequestBranches(noTarget, "fresh"), []);
     }).pipe(Effect.provide(providerLayer)),
 );
 
@@ -346,4 +347,50 @@ it.effect.each([
       outcome,
     );
   }).pipe(Effect.provide(providerLayer)),
+);
+
+const targetNamingClient = Layer.mock(GitHubClient, {
+  listPulls: ({ name, connectionId }) =>
+    Effect.succeed([openPull(1, { headRef: `${name} ${connectionId}` })]),
+});
+
+const targetNamingProvider = layer.pipe(
+  Layer.provideMerge(
+    Layer.mergeAll(
+      targetNamingClient,
+      Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ workspaces: [workspace], failures: [] })),
+      runCriticalCaller,
+    ),
+  ),
+);
+
+const connectedTo = (repository: string, connectionId: string): RegisteredWorkspace => ({
+  ...workspace,
+  repository,
+  config: WorkspaceConfig.make({
+    ...workspace.config,
+    issueTracker: {
+      type: IssueTrackerType.make("github"),
+      connectionId: ConnectionId.make(connectionId),
+    },
+  }),
+});
+
+it.effect(
+  "the shared pull request list of a Workspace is not used after its repository or Connection changes",
+  () =>
+    Effect.gen(function* () {
+      const provider = yield* SourceControlProvider;
+      const branches = yield* Effect.forEach(
+        [
+          connectedTo("acme/first", "github/one"),
+          connectedTo("acme/second", "github/one"),
+          connectedTo("acme/second", "github/two"),
+        ],
+        (rebound) => provider.openPullRequestBranches(rebound, "shared"),
+        { concurrency: 1 },
+      );
+
+      assert.deepStrictEqual(branches.flat(), ["first github/one", "second github/one", "second github/two"]);
+    }).pipe(Effect.provide(targetNamingProvider)),
 );
