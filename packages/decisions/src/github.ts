@@ -24,9 +24,20 @@ const issueFields = `number state body closedByPullRequestsReferences(first: ${l
   totalCount nodes { number merged baseRefName mergeCommit { oid } }
 }`;
 
-const issuesQuery = `query($owner: String!, $name: String!, $endCursor: String) {
+const issuePageSize = 100;
+
+// One serial read of each issue body does not end in the time limit of a `gh` call.
+const issuePagesAtOnce = 8;
+
+const issueCursorsQuery = `query($owner: String!, $name: String!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
-    issues(first: 100, after: $endCursor) { pageInfo { hasNextPage endCursor } nodes { ${issueFields} } }
+    issues(first: ${issuePageSize}, after: $endCursor) { pageInfo { hasNextPage endCursor } nodes { number } }
+  }
+}`;
+
+const issuePageQuery = `query($owner: String!, $name: String!, $after: String) {
+  repository(owner: $owner, name: $name) {
+    issues(first: ${issuePageSize}, after: $after) { nodes { ${issueFields} } }
   }
 }`;
 
@@ -69,14 +80,27 @@ const Issue = Schema.Struct({
   ),
 });
 
-const IssuePages = Schema.fromJsonString(
+const IssueCursors = Schema.fromJsonString(
   Schema.Array(
     Schema.Struct({
       data: Schema.Struct({
-        repository: Schema.Struct({ issues: Schema.Struct({ nodes: Schema.Array(Issue) }) }),
+        repository: Schema.Struct({
+          issues: Schema.Struct({
+            pageInfo: Schema.Struct({ endCursor: Schema.NullOr(Schema.String) }),
+            nodes: Schema.Array(Schema.Struct({ number: Schema.Int })),
+          }),
+        }),
       }),
     }),
   ),
+);
+
+const IssuePage = Schema.fromJsonString(
+  Schema.Struct({
+    data: Schema.Struct({
+      repository: Schema.Struct({ issues: Schema.Struct({ nodes: Schema.Array(Issue) }) }),
+    }),
+  }),
 );
 
 const ClosedIssues = Schema.fromJsonString(
@@ -109,7 +133,8 @@ const MapPages = Schema.fromJsonString(
 );
 
 const decodeMapPages = Schema.decodeUnknownEffect(MapPages);
-const decodeIssuePages = Schema.decodeUnknownEffect(IssuePages);
+const decodeIssueCursors = Schema.decodeUnknownEffect(IssueCursors);
+const decodeIssuePage = Schema.decodeUnknownEffect(IssuePage);
 const decodeClosedIssues = Schema.decodeUnknownEffect(ClosedIssues);
 
 const cannotReadAnswer = (cause: { readonly message: string }) =>
@@ -141,8 +166,23 @@ const ticketsOf = Effect.fn("GitHub.ticketsOf")(function* (issues: ReadonlyArray
   });
 });
 
-export const ticketsOfIssuePages = (answer: string) =>
-  decodeIssuePages(answer).pipe(
+const issuePagesOf = (answer: string) =>
+  decodeIssueCursors(answer).pipe(
+    Effect.mapError(cannotReadAnswer),
+    Effect.map((pages) => pages.map(({ data }) => data.repository.issues)),
+    Effect.map((pages) => ({
+      starts: [undefined, ...pages.flatMap(({ pageInfo }) => pageInfo.endCursor ?? [])],
+      numbers: pages.flatMap(({ nodes }) => nodes.map(({ number }) => number)),
+    })),
+  );
+
+const hasEachIssue = (numbers: ReadonlyArray<number>) => (tickets: ReadonlyArray<Ticket>) => {
+  const read = new Set(tickets.map(({ number }) => number));
+  return numbers.every((number) => read.has(number));
+};
+
+export const ticketsOfIssuePages = (answers: ReadonlyArray<string>) =>
+  Effect.forEach(answers, (answer) => decodeIssuePage(answer), { concurrency: "unbounded" }).pipe(
     Effect.mapError(cannotReadAnswer),
     Effect.flatMap((pages) => ticketsOf(pages.flatMap(({ data }) => data.repository.issues.nodes))),
   );
@@ -187,16 +227,33 @@ const repositoryFields = ["-F", "owner={owner}", "-F", "name={repo}"];
 
 export const make = (run: RunCommand): GitHubService => {
   const gh = (label: string, args: ReadonlyArray<string>) => run(label, "gh", args, import.meta.dirname);
+  const issuePage = (after: string | undefined) =>
+    gh("gh api graphql (a page of the issues)", [
+      "api",
+      "graphql",
+      ...repositoryFields,
+      ...(after === undefined ? [] : ["-f", `after=${after}`]),
+      "-f",
+      `query=${issuePageQuery}`,
+    ]);
+  const readIssuePages = ({ starts, numbers }: Effect.Success<ReturnType<typeof issuePagesOf>>) =>
+    Effect.forEach(starts, issuePage, { concurrency: issuePagesAtOnce }).pipe(
+      Effect.flatMap(ticketsOfIssuePages),
+      Effect.filterOrFail(
+        hasEachIssue(numbers),
+        () => new DecisionsError({ message: "The issues changed during the read. Run the command again." }),
+      ),
+    );
   return {
-    tickets: gh("gh api graphql (the issues)", [
+    tickets: gh("gh api graphql (the pages of the issues)", [
       "api",
       "graphql",
       "--paginate",
       "--slurp",
       ...repositoryFields,
       "-f",
-      `query=${issuesQuery}`,
-    ]).pipe(Effect.flatMap(ticketsOfIssuePages)),
+      `query=${issueCursorsQuery}`,
+    ]).pipe(Effect.flatMap(issuePagesOf), Effect.flatMap(readIssuePages)),
     pullRequest: (number) =>
       gh(`gh api graphql (pull request ${number})`, [
         "api",
