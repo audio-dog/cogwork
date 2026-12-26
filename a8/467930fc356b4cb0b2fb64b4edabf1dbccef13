@@ -1,0 +1,28 @@
+packages/decisions/src/github.test.ts
+  s_c8d82926218d7d::t_99fb30699ca17f 10,15,21,47,56,71-73,75,81-82,86
+  s_c8d82926218d7d::t_6c29e6e27c016e 22-24,26
+  s_c8d82926218d7d::t_85b4e59e7f0c86 4-5,17-20,25,27-37,61-70,74,76-80
+  s_c8d82926218d7d::t_c98c9705253c6f 16,83
+packages/decisions/src/github.ts
+  s_c8d82926218d7d::t_85b4e59e7f0c86 34,88-91,169,172-176,179-183
+  s_c8d82926218d7d::t_6c29e6e27c016e 239-246,256
+  s_c8d82926218d7d::t_99fb30699ca17f 27-28,30-33,35-38,40,83,87,92,98-105,136-137,170-171,177,184,230-238,248,255
+  s_c8d82926218d7d::t_0de6f1ff603c5f 185
+  s_c8d82926218d7d::t_e9650a8bb7130f 29,178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a8467930fc356b4cb0b2fb64b4edabf1dbccef13",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
