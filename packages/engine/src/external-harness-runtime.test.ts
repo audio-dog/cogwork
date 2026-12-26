@@ -2,6 +2,7 @@ import {
   AgUiEvent,
   agUiIsSubagentEvent,
   agUiUsage,
+  HarnessCatalogChoice,
   type ModelLevel,
   RunPlan,
   RunPlanContributionMember,
@@ -151,7 +152,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
     );
 
     it.effect(
-      "starts each admitted Subagent as a child on the level's model, adds its usage, and writes no file",
+      "starts each admitted Subagent on its level's model or the Run's own selection, adds its usage, and writes no file",
       () =>
         Effect.gen(function* () {
           const fs = yield* FileSystem.FileSystem;
@@ -184,6 +185,15 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
           const { estimateUsage: _estimate, ...base } = descriptor([], probe);
           const harness = makeHarness({
             ...base,
+            catalog: {
+              models: [
+                HarnessCatalogChoice.make({
+                  value: "catalog-model",
+                  label: "Catalog model",
+                  options: [{ type: "boolean", id: "context", label: "1M Context", defaultValue: false }],
+                }),
+              ],
+            },
             declaredMembers: ["Subagents"],
             modelLevels: { light: "controlled-light" },
             makeAdapter: (resolved) => {
@@ -198,6 +208,10 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
             .run({
               plan: RunPlan.make(
                 Struct.assign(request, {
+                  harness: Struct.assign(request.harness, {
+                    model: "catalog-model",
+                    options: { context: true },
+                  }),
                   subagents: [subagent("reviewer", "light"), subagent("scout", "standard"), unavailable],
                   sandbox: Struct.assign(request.sandbox, { workspace: checkout }),
                 }),
@@ -209,9 +223,12 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
             .pipe(Stream.runCollect);
 
           const children = probe.resolved.slice(1).map(({ request: child }) => child);
-          assert.sameMembers(
-            children.map(({ selection }) => selection.model),
-            ["controlled-light", "controlled"],
+          assert.sameDeepMembers(
+            children.map(({ selection: { model, options } }) => ({ model, options })),
+            [
+              { model: "controlled-light", options: {} },
+              { model: "catalog-model", options: { context: true } },
+            ],
           );
           assert.isTrue(
             children.every(({ identity, tools }) => identity.resumeHandle === null && tools.length === 0),
