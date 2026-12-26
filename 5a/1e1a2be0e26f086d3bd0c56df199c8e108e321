@@ -1,0 +1,30 @@
+packages/claude-code/GLOSSARY.md
+  s_4ad577e966ca24::t_70765139dc3907 21
+packages/claude-code/scripts/sync-models.ts
+  s_4ad577e966ca24::t_70765139dc3907 99
+  s_4ad577e966ca24::t_63b619807edbcb 100-101,111-124
+packages/claude-code/src/harness-host.test.ts
+  s_4ad577e966ca24::t_63b619807edbcb 130-140
+packages/claude-code/src/harness-ramp-router.test.ts
+  s_4ad577e966ca24::t_63b619807edbcb 36-48
+packages/claude-code/src/harness.ts
+  s_4ad577e966ca24::t_63b619807edbcb 1,27,95,107,118,130,326-330,402-406,434,443-448,450
+packages/claude-code/src/models.generated.ts
+  s_4ad577e966ca24::t_471422ee97e977 57-59,69-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5a1e1a2be0e26f086d3bd0c56df199c8e108e321",
+  "prompts": {},
+  "sessions": {
+    "s_4ad577e966ca24": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9287573a-67ae-478d-b10a-28dc1d174451",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
