@@ -1,4 +1,4 @@
-import { HarnessCatalogChoice, type HarnessName } from "@cogwork/contracts";
+import { HarnessCatalogChoice, type HarnessManagedCatalog, type HarnessName } from "@cogwork/contracts";
 import {
   CredentialStore,
   ExternalHarnessRuntime,
@@ -24,7 +24,7 @@ import * as Schema from "effect/Schema";
 
 import { claudeExecutableFor } from "./harness-native-arguments";
 import { ClaudeNativeSelectionResult, claudeModelLevels, claudeNativeSelection } from "./model";
-import { claudeModelCatalog } from "./models.generated";
+import { claudeModelCatalog, rampRouterModelCatalog } from "./models.generated";
 
 export interface ClaudeCodeRunnerOptions {
   readonly name: HarnessName;
@@ -92,6 +92,7 @@ interface ProviderKeyBinding {
 interface ClaudeAuthenticationProfile {
   readonly binding: { readonly mode: Harness.HarnessAuthenticationMode; readonly reference: string };
   readonly providerKey: ProviderKeyBinding | null;
+  readonly modelCatalog: HarnessManagedCatalog;
   readonly environment: Readonly<Record<string, string>>;
   readonly signIn: string;
   readonly availableDiagnostic: string;
@@ -103,6 +104,7 @@ const authenticationProfiles = {
   host: {
     binding: { mode: "host", reference: "Claude Code host login on this Runtime Host" },
     providerKey: null,
+    modelCatalog: claudeModelCatalog,
     environment: {},
     signIn: "claude auth login",
     availableDiagnostic: "Claude Code host login is available",
@@ -113,6 +115,7 @@ const authenticationProfiles = {
   byok: {
     binding: { mode: "byok", reference: "Anthropic provider key in the Credential store" },
     providerKey: { account: anthropicProviderAccount, environmentName: anthropicApiKeyEnvironment },
+    modelCatalog: claudeModelCatalog,
     environment: {},
     signIn: "cogwork login key --provider anthropic",
     availableDiagnostic: "Anthropic provider key is available",
@@ -124,6 +127,7 @@ const authenticationProfiles = {
   "ramp-router": {
     binding: { mode: "byok", reference: "Ramp Router key in the Credential store" },
     providerKey: { account: rampRouterProviderAccount, environmentName: "ANTHROPIC_AUTH_TOKEN" },
+    modelCatalog: rampRouterModelCatalog,
     environment: rampRouterEnvironment,
     signIn: "cogwork login key --provider ramp-router",
     availableDiagnostic: "Ramp Router key is available",
@@ -319,11 +323,11 @@ const claudeReadiness = Effect.fn("ClaudeCode.readinessResult")(
     ),
 );
 
-const managedCatalogOptions = {
-  models: claudeModelCatalog.models.map((model) => HarnessCatalogChoice.make(model)),
-  generatedAgainst: claudeModelCatalog.generatedAgainst,
-  rawModelIds: claudeModelCatalog.rawModelIds,
-};
+const managedCatalogOptions = ({ models, generatedAgainst, rawModelIds }: HarnessManagedCatalog) => ({
+  models: models.map((model) => HarnessCatalogChoice.make(model)),
+  generatedAgainst,
+  rawModelIds,
+});
 
 const turnDiagnostics = (mode: ClaudeAuthenticationMode, cause: unknown) => {
   if (isHarnessError(cause)) return cause;
@@ -395,12 +399,11 @@ const providerOptions = (request: ExternalHarnessRuntime.ExternalHarnessResolved
     sessionId: request.identity.resumeHandle || undefined,
   }) satisfies ClaudeCodeTextProviderOptions;
 
-const nativeSelection = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {
-  const result = claudeNativeSelection(
-    claudeModelCatalog,
-    request.selection.model,
-    request.selection.options,
-  );
+const nativeSelection = (
+  catalog: HarnessManagedCatalog,
+  request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest,
+) => {
+  const result = claudeNativeSelection(catalog, request.selection.model, request.selection.options);
   if (ClaudeNativeSelectionResult.$is("Success")(result)) return result;
   throw harnessError("stale-selection", false, result.error);
 };
@@ -428,7 +431,7 @@ const descriptor = (
     },
     authentication: profile.binding,
     signIn: profile.signIn,
-    catalog: managedCatalogOptions,
+    catalog: managedCatalogOptions(profile.modelCatalog),
     readiness: () => claudeReadiness(executable, options.authentication.mode),
     sharedGit: "required",
     declaredMembers: ["Subagents"],
@@ -437,9 +440,14 @@ const descriptor = (
     makeAdapter: ({ model, request }) =>
       claudeCodeText(
         model,
-        adapterConfig(executable, profile.environment, request, nativeSelection(request).effort),
+        adapterConfig(
+          executable,
+          profile.environment,
+          request,
+          nativeSelection(profile.modelCatalog, request).effort,
+        ),
       ),
-    projectModel: (request) => nativeSelection(request).model,
+    projectModel: (request) => nativeSelection(profile.modelCatalog, request).model,
     projectOptions: providerOptions,
     transport: { instructionProjection: "system-prompt", mcpProjection: "native" },
     diagnostics: (cause) => turnDiagnostics(options.authentication.mode, cause),

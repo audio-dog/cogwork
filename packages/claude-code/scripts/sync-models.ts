@@ -96,25 +96,32 @@ const optionsByKind = {
 const modelSpecs = [
 ${renderedSpecs}
 ] as const;
-const catalogModel = ([value, label, defaultModel, kind]: (typeof modelSpecs)[number]) => {
+const rampRouterModelSpecs = [["org/coding-anthropic", "org/coding-anthropic", false, "full"]] as const;
+type ModelSpec = (typeof modelSpecs)[number] | (typeof rampRouterModelSpecs)[number];
+const catalogModel = ([value, label, defaultModel, kind]: ModelSpec) => {
   const fields = { value, label, default: defaultModel };
   const options = optionsByKind[kind];
   return options === undefined
     ? HarnessManagedCatalogModel.make(fields)
     : HarnessManagedCatalogModel.make({ ...fields, options });
 };
-const models = modelSpecs.map(catalogModel);
 const defaultOptions = (entry: HarnessManagedCatalogModel) =>
   Object.fromEntries((entry.options ?? []).map(({ id, defaultValue }) => [id, defaultValue]));
 
-export const claudeModelCatalog = HarnessManagedCatalog.make({
-  models,
-  generatedAgainst: ${json(generatedAgainst)},
-  rawModelIds: models.map(({ value }) => value),
-  rawModelSelections: Object.fromEntries(
-    models.map((entry) => [entry.value, { model: entry.value, options: defaultOptions(entry) }]),
-  ),
-});
+const managedCatalog = (specs: ReadonlyArray<ModelSpec>) => {
+  const models = specs.map(catalogModel);
+  return HarnessManagedCatalog.make({
+    models,
+    generatedAgainst: ${json(generatedAgainst)},
+    rawModelIds: models.map(({ value }) => value),
+    rawModelSelections: Object.fromEntries(
+      models.map((entry) => [entry.value, { model: entry.value, options: defaultOptions(entry) }]),
+    ),
+  });
+};
+
+export const claudeModelCatalog = managedCatalog(modelSpecs);
+export const rampRouterModelCatalog = managedCatalog([...modelSpecs, ...rampRouterModelSpecs]);
 
 export type ClaudeCatalogModel = (typeof modelSpecs)[number][0];
 `;

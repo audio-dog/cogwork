@@ -33,6 +33,19 @@ describe("Claude Code through Ramp Router", { timeout: 30_000 }, () => {
       }),
     );
 
+    it.effect("runs a Ramp Router org model with its selected effort", () =>
+      Effect.gen(function* () {
+        const { handle, harness } = yield* makeLiveHarness("", rampRouterAuthentication);
+        const events = yield* harness
+          .run(makeRequest(handle.id, { model: "org/coding-anthropic", effort: "xhigh" }))
+          .pipe(Stream.runCollect);
+        const { args } = yield* captureFrom(events);
+
+        assert.strictEqual(args.at(args.indexOf("--model") + 1), "org/coding-anthropic");
+        assert.strictEqual(args.at(args.indexOf("--effort") + 1), "xhigh");
+      }),
+    );
+
     it.effect(
       "reports Router's rejection of the key as a credential failure with the command that stores one",
       () =>
