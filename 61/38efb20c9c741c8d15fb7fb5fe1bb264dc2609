@@ -1,0 +1,37 @@
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions-amendment-2026-12-28-a-blocked-issue-can-wait.md
+  s_0ecdcd64687a75::t_5d06fedbab2cbb 1-25
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md
+  s_0ecdcd64687a75::t_bd5f8b8aa79579 15-16
+packages/engine/src/triggers/provider-polling-stream.ts
+  s_0ecdcd64687a75::t_9c28ab48d86bc1 53,58-60,68,91,94-99,103,190-194,199-202,214-218,295
+packages/engine/src/triggers/tracker-trigger-source-blocked-reads.test.ts
+  s_5be1de46bd7cb1::t_3cba5146043961 1-145
+packages/engine/src/triggers/tracker-trigger-source-poll-state.ts
+  s_0ecdcd64687a75::t_02c15f8f5a213c 21,24,35-72
+packages/engine/src/triggers/tracker-trigger-source.ts
+  s_0ecdcd64687a75::t_29d67c4e8fdf64 55,118-125,227-233,242,245,315,337-338,342,365,369-370
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6138efb20c9c741c8d15fb7fb5fe1bb264dc2609",
+  "prompts": {},
+  "sessions": {
+    "s_0ecdcd64687a75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c537935-4dd8-452c-8346-99a4dea80218",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5be1de46bd7cb1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ef4d08d-2fe1-4c25-8ef9-00638074e0cc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
