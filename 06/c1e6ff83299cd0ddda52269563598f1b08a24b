@@ -1,0 +1,22 @@
+packages/scenarios/src/abilities/window-settings.mjs
+  h_46518a29d4dd91 1-93
+packages/scenarios/src/instance.mjs
+  h_46518a29d4dd91 163,172-173,175-176
+packages/scenarios/src/start-cogwork.mjs
+  h_46518a29d4dd91 14-15,47-53,64-67
+packages/scenarios/src/window-probe.mjs
+  h_46518a29d4dd91 1-58
+packages/scenarios/src/window.instance.test.ts
+  h_46518a29d4dd91 1-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "06c1e6ff83299cd0ddda52269563598f1b08a24b",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
