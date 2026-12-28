@@ -1,0 +1,14 @@
+.github/workflows/pull-request.yml
+  h_46518a29d4dd91 146-148,197-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51e8d19fa909892af684d395fe3c181659242a5c",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
