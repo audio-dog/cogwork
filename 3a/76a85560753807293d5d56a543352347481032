@@ -1,0 +1,23 @@
+packages/scenarios/src/acquire-instance.ts
+  s_2e42fe357eaca9::t_37f83d3379e034 1-7
+packages/scenarios/src/fake-github.instance.test.ts
+  s_2e42fe357eaca9::t_8f5976f9be7daf 4
+packages/scenarios/src/prototype-states-harness-settings.scenario.mjs
+  s_2e42fe357eaca9::t_73bb7dcd7d560c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3a76a85560753807293d5d56a543352347481032",
+  "prompts": {},
+  "sessions": {
+    "s_2e42fe357eaca9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7771ebc1-a6c3-4934-8604-ccdcbc1e8cb5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
