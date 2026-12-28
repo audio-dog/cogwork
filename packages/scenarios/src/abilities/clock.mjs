@@ -6,9 +6,9 @@ import { pathToFileURL } from "node:url";
 import { Effect, Schedule } from "effect";
 
 import { ability } from "../ability.mjs";
-import { appliedFileOf, clockFileOf, now, readOffset, writeOffset } from "../clock.mjs";
+import { appliedFileOf, clockFileOf, daemonIdFileOf, now, readOffset, writeOffset } from "../clock.mjs";
 
-const preload = pathToFileURL(path.join(import.meta.dirname, "../clock-preload.mjs")).href;
+export const preload = pathToFileURL(path.join(import.meta.dirname, "../clock-preload.mjs")).href;
 
 const unitMilliseconds = { days: 86_400_000, hours: 3_600_000, minutes: 60_000, seconds: 1000 };
 
@@ -58,7 +58,10 @@ export const writeClock = async (folder, node, offsetMillis) => {
   const wrapper = path.join(folder, "clock-node");
   // `tsx` gives its own flags of Node to the engine process, and not the flags that it got. So the
   // script goes in `NODE_OPTIONS`.
-  await writeFile(wrapper, `#!/bin/sh\nNODE_OPTIONS='--import=${preload}' exec '${node}' "$@"\n`);
+  await writeFile(
+    wrapper,
+    `#!/bin/sh\nCOGWORK_SCENARIO_DAEMON_ID_FILE='${daemonIdFileOf(folder)}' NODE_OPTIONS='--import=${preload}' exec '${node}' "$@"\n`,
+  );
   await chmod(wrapper, 0o755);
   return { COGWORK_NODE: wrapper, COGWORK_SCENARIO_CLOCK: file };
 };

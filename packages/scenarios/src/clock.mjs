@@ -12,6 +12,24 @@ export const clockFileOf = (instanceFolder) => path.join(instanceFolder, "clock.
 export const appliedFileOf = (file) => path.join(path.dirname(file), "clock-applied.json");
 
 /**
+ * The file that holds the process ID of the daemon of the app.
+ *
+ * @param {string} instanceFolder
+ */
+export const daemonIdFileOf = (instanceFolder) => path.join(instanceFolder, "daemon.pid");
+
+/**
+ * @param {string} file
+ * @param {string} text
+ */
+export const replaceFile = (file, text) => {
+  // A different process reads the file at any moment, and a rename gives it no part of a file.
+  const next = `${file}.next`;
+  writeFileSync(next, text);
+  renameSync(next, file);
+};
+
+/**
  * @param {string} file
  * @returns {number}
  */
@@ -21,12 +39,7 @@ export const readOffset = (file) => JSON.parse(readFileSync(file, "utf8")).offse
  * @param {string} file
  * @param {number} offsetMillis
  */
-export const writeOffset = (file, offsetMillis) => {
-  // The daemon reads the file at any moment, and a rename gives it no part of a file.
-  const next = `${file}.next`;
-  writeFileSync(next, JSON.stringify({ offsetMillis }));
-  renameSync(next, file);
-};
+export const writeOffset = (file, offsetMillis) => replaceFile(file, JSON.stringify({ offsetMillis }));
 
 /**
  * The time of the instance in milliseconds, for a fake.
