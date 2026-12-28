@@ -1,0 +1,21 @@
+packages/contracts/GLOSSARY-workflows.md
+  s_f376c9d29ac6fb::t_c7639cdc4e291e 6,12,36-38
+packages/contracts/GLOSSARY.md
+  s_f376c9d29ac6fb::t_969b7a1ba8a60a 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "53514dea3c44b552ca80e7d0627987008e29ca5e",
+  "prompts": {},
+  "sessions": {
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
