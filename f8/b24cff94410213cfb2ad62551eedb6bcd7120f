@@ -1,0 +1,73 @@
+packages/engine/src/workflow-run-settlement.test.ts
+  s_a62c1e61445231::t_4086ae85012698 1
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  s_a62c1e61445231::t_4086ae85012698 108
+packages/engine/src/trigger-observation-open-reason.test.ts
+  s_a62c1e61445231::t_44f09cfc638bd2 1,82
+  s_a62c1e61445231::t_4086ae85012698 2-81,83-87
+packages/engine/src/workflow-run-plan-completion.ts
+  s_a62c1e61445231::t_4086ae85012698 3,23,25
+  s_a62c1e61445231::t_fe0bd765c0bc6b 1-2,4-22,24,26-27
+packages/engine/src/workflow-run-fixtures.ts
+  s_a62c1e61445231::t_4086ae85012698 18,317
+  s_a62c1e61445231::t_fe0bd765c0bc6b 130,225
+packages/engine/operating-instructions/stacked-follow-up-agent/INSTRUCTIONS.md
+  s_a62c1e61445231::t_4086ae85012698 121
+packages/engine/operating-instructions/follow-up-agent/LOCAL-GATE.md
+  s_a62c1e61445231::t_4086ae85012698 39,47,49
+packages/engine/src/workflow-run-still-open.test.ts
+  s_a62c1e61445231::t_4086ae85012698 1-101
+packages/engine/src/coordination.ts
+  s_a62c1e61445231::t_fe0bd765c0bc6b 361,433,436
+packages/engine/src/ci.ts
+  s_a62c1e61445231::t_f04e0408927710 24,33-37,46
+packages/engine/src/trigger-observation.ts
+  s_a62c1e61445231::t_fe0bd765c0bc6b 75,114
+  s_a62c1e61445231::t_4086ae85012698 13,42
+  s_a62c1e61445231::t_44f09cfc638bd2 135
+packages/engine/src/workflow-run-attempts.ts
+  s_a62c1e61445231::t_fe0bd765c0bc6b 50,151,377-382
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_a62c1e61445231::t_f04e0408927710 419-432,446-450,470-474,488,491-493
+  s_a62c1e61445231::t_fe0bd765c0bc6b 47
+packages/engine/src/github/pull-request-prose.ts
+  s_a62c1e61445231::t_f04e0408927710 4,204
+packages/engine/src/workflow-run-pending-plan.ts
+  s_a62c1e61445231::t_fe0bd765c0bc6b 16,27,58,171,173,175,186
+packages/engine/src/run-completion.ts
+  s_a62c1e61445231::t_fe0bd765c0bc6b 36,94-97,99,102
+  s_a62c1e61445231::t_4086ae85012698 83,85,91-93,98,100-101
+docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md
+  s_a62c1e61445231::t_4086ae85012698 32-35
+packages/contracts/GLOSSARY-triggers.md
+  s_a62c1e61445231::t_4086ae85012698 17
+packages/engine/operating-instructions/stacked-follow-up-agent/LOCAL-GATE.md
+  s_a62c1e61445231::t_4086ae85012698 39,47,49
+packages/engine/src/github/trigger-source-pull-request-read.test.ts
+  s_a62c1e61445231::t_4086ae85012698 184-185,189,191,198,205,209-212,215-221,224,226,229,235,246
+packages/engine/src/trigger-observation-admit.ts
+  s_a62c1e61445231::t_4086ae85012698 3,239,242
+  s_a62c1e61445231::t_fe0bd765c0bc6b 237-238,240-241,243-244,249
+  s_a62c1e61445231::t_44f09cfc638bd2 245
+packages/engine/src/ci.test.ts
+  s_a62c1e61445231::t_fe0bd765c0bc6b 3,12-24
+  s_a62c1e61445231::t_e2812011baba4b 25-26
+packages/engine/src/github/pull-request-read-plan.ts
+  s_a62c1e61445231::t_f04e0408927710 4,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f8b24cff94410213cfb2ad62551eedb6bcd7120f",
+  "prompts": {},
+  "sessions": {
+    "s_a62c1e61445231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c8aad86-8277-482f-8bfb-c55a728c8b79",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
