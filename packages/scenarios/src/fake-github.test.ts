@@ -2,34 +2,16 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import { Clock, Effect, FileSystem } from "effect";
 
+import { acquireFakeGitHub } from "./acquire-fake-github.ts";
 import { acquireFakeNetwork } from "./acquire-fake-network.ts";
 import { clockFileOf, writeOffset } from "./clock.mjs";
 import { makeFakeGitHub } from "./fake-github.mjs";
-import { askHost } from "./fake-http-probe.mjs";
 import { gitOf } from "./instance-git.mjs";
 import { sendRequests } from "./proxy-requests.mjs";
 import { rejectionOf } from "./rejection-of.ts";
 
-const makeGitHub = Effect.fn("makeGitHub")(function* () {
-  const fs = yield* FileSystem.FileSystem;
-  const folder = yield* fs.makeTempDirectoryScoped();
-  const home = `${folder}/home`;
-  yield* fs.makeDirectory(home);
-  writeOffset(clockFileOf(folder), 0);
-  const github = yield* Effect.promise(() => makeFakeGitHub(folder, home));
-  const remote = `${folder}/github/acme/example.git`;
-  const git = (...args: Parameters<ReturnType<typeof gitOf>>) => Effect.promise(() => gitOf(home)(...args));
-  const ask = (path: string, options: { method?: string; body?: unknown } = {}) =>
-    Effect.promise(() =>
-      askHost(github.handle, { path, authorization: `Bearer ${github.token}`, ...options }),
-    );
-  const open = (branch: string) =>
-    Effect.promise(() => github.openPullRequest({ title: `The ${branch}`, branch }));
-  return { folder, github, remote, git, ask, open };
-});
-
-const acquireFakeGitHub = Effect.fn("acquireFakeGitHub")(function* () {
-  const setup = yield* makeGitHub();
+const acquireServedGitHub = Effect.fn("acquireServedGitHub")(function* () {
+  const setup = yield* acquireFakeGitHub(makeFakeGitHub);
   const { github } = setup;
   const { environment } = yield* acquireFakeNetwork({ "api.github.com": github.handle });
   const send = (path: string, options: { method?: string; body?: string } = {}) =>
@@ -67,7 +49,7 @@ interface PullTimes {
 
 const makePulls = Effect.fn("makePulls")(function* () {
   const fs = yield* FileSystem.FileSystem;
-  const { folder, github, remote, git, ask, open } = yield* makeGitHub();
+  const { folder, github, remote, git, ask, open } = yield* acquireFakeGitHub(makeFakeGitHub);
   const { checkout } = github;
   const pulls = {
     verb: yield* open("verb"),
@@ -176,7 +158,7 @@ const checkMergeOfClient = Effect.fn("checkMergeOfClient")(function* (setup: Pul
 describe("the fake GitHub", () => {
   it.live("[FG-02] records a request that it has no answer for", () =>
     Effect.gen(function* () {
-      const { github, send } = yield* acquireFakeGitHub();
+      const { github, send } = yield* acquireServedGitHub();
       assert.deepStrictEqual(yield* send("/user"), [{ status: 200, body: '{"login":"cogwork-scenario"}' }]);
       assert.deepStrictEqual(yield* send("/not-there"), [{ status: 404, body: '{"message":"Not Found"}' }]);
       assert.deepStrictEqual(github.unanswered, ["GET /not-there"]);
@@ -185,7 +167,7 @@ describe("the fake GitHub", () => {
 
   it.live("[FG-03] is the remote of the Project folder, through the home of the instance", () =>
     Effect.gen(function* () {
-      const { folder, github, remote, git } = yield* acquireFakeGitHub();
+      const { folder, github, remote, git } = yield* acquireServedGitHub();
       const { checkout } = github;
       assert.strictEqual(
         yield* git(checkout, "config", "--get", "remote.origin.url"),
@@ -206,10 +188,11 @@ describe("the fake GitHub", () => {
 
   it.live("gives the comments of a Scenario and of a client of the API", () =>
     Effect.gen(function* () {
-      const { github, send } = yield* acquireFakeGitHub();
+      const { github, send } = yield* acquireServedGitHub();
       const { number } = yield* Effect.promise(() =>
         github.openPullRequest({ title: "A change", branch: "change" }),
       );
+      yield* Effect.promise(() => github.person({ login: "ada" }));
       github.comment(number, { author: "ada", body: "From the Scenario" });
       yield* send(`/repos/acme/example/issues/${number}/comments`, {
         method: "POST",
@@ -279,7 +262,7 @@ describe("the fake GitHub", () => {
 
   it.live("[AS-2315] does the merges that come together one after the other", () =>
     Effect.gen(function* () {
-      const { github, remote, git, ask, open } = yield* makeGitHub();
+      const { github, remote, git, ask, open } = yield* acquireFakeGitHub(makeFakeGitHub);
       const first = yield* open("first");
       const second = yield* open("second");
       const base = yield* git(remote, "rev-parse", "main");
