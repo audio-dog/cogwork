@@ -1,0 +1,21 @@
+packages/scenarios/src/open-instance-probe.mjs
+  s_2d03c4765315f4::t_87b11d0bad8171 2,10-11,13,21-25,58-62,77,81-82,86,91,93
+packages/scenarios/src/open-instance.test.ts
+  s_2d03c4765315f4::t_639c03622930bb 11-13,17,25,40,45-46,49-50,58-60,62-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2b1f935c2305abd5a7d4a7e661cf454162aedee5",
+  "prompts": {},
+  "sessions": {
+    "s_2d03c4765315f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b28222be-8dcf-47e2-b8a6-85679320ff2a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
