@@ -61,6 +61,7 @@
       "entry": [
         "src/**/*.test.{ts,tsx}",
         "src/**/*.scenario.mjs",
+        "src/abilities/*.mjs",
         "src/prove-reporter.mjs",
         "playwright.live.config.mjs"
       ],
