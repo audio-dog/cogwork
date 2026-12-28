@@ -1,0 +1,19 @@
+packages/scenarios/src/welcome-page-probe.mjs
+  s_4f7918a21ab300::t_9193cd8292742f 1-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "21262cb70562caa4eac4cb770a5b236d146366bb",
+  "prompts": {},
+  "sessions": {
+    "s_4f7918a21ab300": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9cf22a4-64bd-4059-8f19-e1b944c3822e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
