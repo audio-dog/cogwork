@@ -1,0 +1,14 @@
+configs/lint/tests/harness-structure.test.mjs
+  h_46518a29d4dd91 34,36-38,40-41,45-46,49-52,55,83-90,92-94,108-110,113-116,120,122,134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66f30652366f183215ff371638c1fef3f10caacf",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
