@@ -2,7 +2,7 @@ import type { ConnectionBindingId, PrBaseDivergence } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
-import { IssueTrackerError } from "../issue-tracker";
+import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { type GitHubRepoRef, type RawPull, repoRefFromRepository } from "./client";
 

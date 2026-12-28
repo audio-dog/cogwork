@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import { IssueTracker, type IssueTrackerService } from "../issue-tracker";
+import { IssueTracker, type IssueTrackerService } from "../issue-tracker/issue-tracker";
 import { LinearClient, type LinearClientService } from "./client";
 import { issueActionsOf, issueReadsOf } from "./host";
 

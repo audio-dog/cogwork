@@ -13,9 +13,9 @@ import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import type { WorkspaceIssueTrackerBinding } from "./projector";
-import type { RequestCaller } from "./request-budget";
-import type { ReadFreshness } from "./shared-read";
+import type { WorkspaceIssueTrackerBinding } from "../projector";
+import type { RequestCaller } from "../request-budget";
+import type { ReadFreshness } from "../shared-read";
 
 export { IssueTrackerError };
 
@@ -242,7 +242,7 @@ export const makeEmpty = Effect.succeed({
 export type IssueTrackerService = Effect.Success<typeof makeEmpty>;
 
 export class IssueTracker extends Context.Service<IssueTracker, IssueTrackerService>()(
-  "@cogwork/engine/issue-tracker/IssueTracker",
+  "@cogwork/engine/issue-tracker/issue-tracker/IssueTracker",
 ) {}
 
 export const emptyLayer = Layer.effect(IssueTracker, makeEmpty);

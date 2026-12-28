@@ -4,7 +4,7 @@ import * as Option from "effect/Option";
 
 import { Coordination } from "./coordination";
 import type { HarnessRunnerEnv } from "./harness";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import { WorkspaceRegistry } from "./registry-service";
 import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
