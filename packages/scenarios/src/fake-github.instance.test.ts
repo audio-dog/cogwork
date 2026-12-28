@@ -5,7 +5,7 @@ import { acquireCogwork } from "./acquire-cogwork.ts";
 import { addPeople } from "./acquire-fake-github.ts";
 import { acquireInstance } from "./acquire-instance.ts";
 import { sendRequests } from "./proxy-requests.mjs";
-import { registerWorkspace } from "./registered-workspace.ts";
+import { registerWorkspace, registrationOf } from "./registered-workspace.ts";
 
 const PullAnswer = Schema.Struct({
   status: Schema.Finite,
@@ -50,6 +50,35 @@ describe("the fake GitHub of an instance", () => {
       assert.deepStrictEqual(people, [
         { identity: github.login, label: github.login },
         { identity: "ada", label: "ada" },
+      ]);
+    }),
+  );
+
+  it.live("[AS-2316] gives the engine the labels of each repository", () =>
+    Effect.gen(function* () {
+      const cogwork = yield* acquireCogwork();
+      const { github, send } = cogwork;
+      const docs = yield* Effect.promise(() => github.repository("docs"));
+      yield* Effect.promise(() => github.openIssue({ title: "An issue", labels: ["only-example"] }));
+      yield* Effect.promise(() =>
+        github.openIssue({ title: "A page", labels: ["only-docs"], repository: docs.repository }),
+      );
+      const { id: inExample } = yield* Effect.promise(() => registerWorkspace(cogwork));
+      const { id: inDocs } = yield* Effect.promise(() =>
+        send("RegisterWorkspace", registrationOf(docs.checkout)),
+      );
+      assert.isDefined(inExample);
+      assert.isDefined(inDocs);
+      const options = yield* Effect.promise(() =>
+        send("ListWorkflowOptions", {
+          entry: "github.add-label",
+          parameter: "label",
+          workspaces: [inExample, inDocs],
+        }),
+      );
+      assert.deepStrictEqual(options, [
+        { value: "only-example", name: "only-example", listedIn: [inExample] },
+        { value: "only-docs", name: "only-docs", listedIn: [inDocs] },
       ]);
     }),
   );
