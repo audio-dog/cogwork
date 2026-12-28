@@ -4,7 +4,7 @@ import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
 const Duration = Schema.String.check(Schema.isPattern(/^[1-9]\d*(m|h|d)$/));
-const DurationOrZero = Schema.String.check(Schema.isPattern(/^(0m|[1-9]\d*(m|h|d))$/));
+const DurationOrZero = Schema.Union([Schema.Literal("0m"), Duration]);
 const TimeOfDay = Schema.String.check(Schema.isPattern(/^([01]\d|2[0-3]):[0-5]\d$/));
 const Weekday = Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 6 }));
 
