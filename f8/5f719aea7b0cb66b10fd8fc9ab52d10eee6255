@@ -1,0 +1,19 @@
+configs/lint/tests/settings-frame.test.mjs
+  s_6aa97e282abe01::t_71bb8295c8d93a 9,90,275-332
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f85f719aea7b0cb66b10fd8fc9ab52d10eee6255",
+  "prompts": {},
+  "sessions": {
+    "s_6aa97e282abe01": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5efb024-73ad-4da9-bc0b-10d2686188ec",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
