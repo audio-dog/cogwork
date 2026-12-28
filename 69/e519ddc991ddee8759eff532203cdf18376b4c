@@ -1,0 +1,20 @@
+apps/desktop/package.json
+  h_46518a29d4dd91 48
+apps/desktop/src/main/machine-settings.test.ts
+  h_46518a29d4dd91 1-259
+apps/desktop/src/main/machine-settings.ts
+  h_46518a29d4dd91 1-102
+pnpm-lock.yaml
+  h_46518a29d4dd91 477-479
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69e519ddc991ddee8759eff532203cdf18376b4c",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
