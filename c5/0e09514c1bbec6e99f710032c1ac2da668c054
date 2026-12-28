@@ -1,0 +1,21 @@
+packages/scenarios/AGENTS.md
+  s_71e75ed0138ed2::t_88d058e4bcd377 92-99,115-116,174-176
+packages/scenarios/prototype-states.md
+  s_71e75ed0138ed2::t_380bf2efc9afda 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c50e09514c1bbec6e99f710032c1ac2da668c054",
+  "prompts": {},
+  "sessions": {
+    "s_71e75ed0138ed2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a59d4400b08b91973",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
