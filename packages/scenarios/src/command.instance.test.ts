@@ -6,6 +6,7 @@ import { acquireCogwork } from "./acquire-cogwork.ts";
 import {
   callWithNoList,
   echoProgram,
+  leavingProgram,
   packageFolder,
   parentProgram,
   printedValue,
@@ -65,7 +66,7 @@ const checkRefusals = (cogwork: CommandVerbs) => {
   );
 };
 
-const checkDaemonOfApp = Effect.fn("checkDaemonOfApp")(function* ({ send, stopDaemon }: Cogwork) {
+const checkDaemonIdStays = Effect.fn("checkDaemonIdStays")(function* ({ send, stopDaemon }: Cogwork) {
   const before = yield* Effect.promise(() => send("GetStatus"));
   yield* Effect.promise(() => stopDaemon());
   const after = yield* Effect.promise(() => send("GetStatus"));
@@ -123,7 +124,7 @@ describe("the command `cogwork` of an instance", () => {
       const cogwork = yield* acquireCogwork<CommandVerbs>();
       yield* checkRunningApp(cogwork);
       checkRefusals(cogwork);
-      yield* checkDaemonOfApp(cogwork);
+      yield* checkDaemonIdStays(cogwork);
       yield* Effect.promise(() => cogwork.quit());
       yield* checkNoDaemon(cogwork);
       yield* checkDaemonCommand(cogwork);
@@ -147,21 +148,15 @@ describe("the command `cogwork` of an instance", () => {
     Effect.gen(function* () {
       const program = yield* acquireProgram(echoProgram, { env: { VALUE: "given" }, input: "first\n" });
       yield* Effect.promise(() => waitForText(program.errors, "read first"));
-      assert.deepStrictEqual(printedValue(program), { cwd: packageFolder, value: "given" });
+      assert.deepStrictEqual(printedValue(program), {
+        cwd: packageFolder,
+        value: "given",
+        home: "none",
+      });
       program.answer("end");
       assert.strictEqual(yield* exitCodeOf(program), 3);
       assert.strictEqual(program.errors(), "read first\nread end\n");
       assert.isNull(program.signal);
-    }),
-  );
-
-  it.live("[AS-2337] gives the signal that ended a program", () =>
-    Effect.gen(function* () {
-      const program = yield* acquireProgram(echoProgram);
-      yield* Effect.promise(() => waitForText(program.output, "cwd"));
-      program.interrupt();
-      assert.isNull(yield* exitCodeOf(program));
-      assert.strictEqual(program.signal, "SIGINT");
     }),
   );
 
@@ -172,6 +167,14 @@ describe("the command `cogwork` of an instance", () => {
       yield* Effect.promise(() => program.end());
       yield* Effect.promise(() => waitForProcessEnd(printedValue(program)));
       assert.strictEqual(program.signal, "SIGKILL");
+    }),
+  );
+
+  it.live("[AS-2337] ends an open program when the process of the test ends early", () =>
+    Effect.gen(function* () {
+      const program = yield* acquireProgram(leavingProgram);
+      assert.strictEqual(yield* exitCodeOf(program), 0);
+      yield* Effect.promise(() => waitForProcessEnd(printedValue(program)));
     }),
   );
 

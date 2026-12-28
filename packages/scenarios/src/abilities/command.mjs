@@ -18,7 +18,8 @@ import { ability } from "../ability.mjs";
  * @property {NodeJS.Signals | null} signal The name of the signal that ended the command, and `null` for each other
  *   command.
  * @property {() => Promise<void>} end Sends SIGKILL to the command and to the processes that it started, and waits for
- *   the end. After the end of the command it does nothing.
+ *   the end of the command. After that end it does nothing. A process with a group of its own gets no signal, for
+ *   example a Harness that `cogwork daemon` started.
  */
 
 /**
@@ -35,8 +36,8 @@ import { ability } from "../ability.mjs";
  * @typedef {object} CommandVerbs
  * @property {(args: ReadonlyArray<string>, options?: CommandOptions) => CommandHandle} command Runs the `cogwork` of
  *   the app under test on the Data folder of the instance, for example `command(["workflow", "list", "--json"])`. An
- *   empty list is `cogwork` with no command. The call gives the handle with no Promise, after the process started, so
- *   a Scenario does its next step while a command such as `cogwork watch` runs. The command has the environment and
+ *   empty list is `cogwork` with no command. The call gives the handle and no Promise, after the process started. So a
+ *   Scenario does its next step while a command such as `cogwork watch` runs. The command has the environment and
  *   the clock of the instance. The call works also between `quit` and `start`, when no daemon runs, and in a live
  *   run. It throws with no list, and for a `cwd` that is no folder. The end of the Scenario ends each command that is
  *   open.
@@ -74,7 +75,10 @@ export const startCommand = (file, args, { cwd, env, input = "" }) => {
   requireFolder(cwd);
   // `end` sends its signal to the process group: `tsx` starts the CLI in a second process.
   const child = spawn(file, args, { cwd, env, detached: true });
-  const closed = once(child, "close");
+  const killGroup = () => process.kill(-child.pid, "SIGKILL");
+  // A process that ends early calls no `end`, and a signal of its terminal does not reach the group of the command.
+  child.once("spawn", () => process.once("exit", killGroup));
+  child.once("exit", () => process.off("exit", killGroup));
   const isOpen = () => child.exitCode === null && child.signalCode === null;
   // A command can end before it reads its input, and the write then fails.
   child.stdin.on("error", () => {});
@@ -88,21 +92,22 @@ export const startCommand = (file, args, { cwd, env, input = "" }) => {
     interrupt: () => {
       child.kill("SIGINT");
     },
-    exitCode: closed.then(([code]) => code),
+    exitCode: once(child, "close").then(([code]) => code),
     get signal() {
       return child.signalCode;
     },
     end: async () => {
       if (!isOpen()) return;
-      process.kill(-child.pid, "SIGKILL");
-      await closed;
+      const ended = once(child, "exit");
+      killGroup();
+      await ended;
     },
   };
 };
 
 /**
- * The environment of a command. In the part `prepare` of an ability it is built from the values that `instance` has at
- * the call, and no host answers: the proxy does not run yet. Later it is the environment of the launch.
+ * The environment of a command. In the part `prepare` of an ability, it has the values that `instance` has at the
+ * call. No host answers there, because the proxy does not run yet. Later it is the environment of the launch.
  *
  * @param {import("../instance.mjs").Instance} instance
  */
@@ -119,8 +124,9 @@ export const commandEnvironment = (instance) =>
   };
 
 /**
- * Runs `cogwork` as `cogwork.command` does, also in the part `prepare` of an ability. Wait there for `exitCode`: the
- * fixture ends an open command only at the end of a Scenario that started.
+ * Runs `cogwork` as `cogwork.command` does, also in the part `prepare` of an ability. The name of the file of that
+ * ability comes after `clock.mjs`, which makes the clock. Wait there for `exitCode`: `stop` ends an open command only
+ * for an instance that started.
  *
  * @param {import("../instance.mjs").Instance} instance
  * @param {ReadonlyArray<string>} args

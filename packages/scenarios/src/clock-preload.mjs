@@ -1,4 +1,5 @@
-// The Node wrapper of `abilities/clock.mjs` loads this script into the daemon of an instance.
+// The Node wrapper of `abilities/clock.mjs` loads this script into the daemon of an instance, and
+// `abilities/command.mjs` loads it into each command of the CLI.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { syncBuiltinESMExports } from "node:module";
 import timers from "node:timers";

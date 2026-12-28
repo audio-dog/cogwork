@@ -2,7 +2,7 @@ import path from "node:path";
 
 import { startCommand } from "./abilities/command.mjs";
 import { isRunning } from "./is-running.mjs";
-import { processTree } from "./start-cogwork-probe.mjs";
+import { processTree, stillRunning } from "./start-cogwork-probe.mjs";
 import { waitUntil } from "./wait-until.mjs";
 
 export const packageFolder = path.resolve(import.meta.dirname, "..");
@@ -13,7 +13,7 @@ const deadline = "30 seconds";
 export const echoProgram = `
 import { createInterface } from "node:readline";
 
-console.log(JSON.stringify({ cwd: process.cwd(), value: process.env.VALUE, home: process.env.HOME }));
+console.log(JSON.stringify({ cwd: process.cwd(), value: process.env.VALUE, home: process.env.HOME ?? "none" }));
 for await (const line of createInterface({ input: process.stdin })) {
   console.error("read " + line);
   if (line === "end") process.exit(3);
@@ -38,6 +38,17 @@ export const parentProgram = `
 import { spawn } from "node:child_process";
 
 console.log(spawn("/bin/sleep", ["60"], { stdio: "ignore" }).pid);
+`;
+
+/** Starts a command that prints its process ID and stays open, prints that ID, and ends with no call of `end`. */
+export const leavingProgram = `
+import { startCommand } from ${JSON.stringify(new URL("./abilities/command.mjs", import.meta.url).href)};
+import { waitUntil } from ${JSON.stringify(new URL("./wait-until.mjs", import.meta.url).href)};
+
+const { output } = startCommand("/bin/sh", ["-c", "echo $$; exec sleep 60"], { cwd: "/", env: {} });
+await waitUntil(() => output().includes("\\n"), "10 seconds", "The command did not start");
+console.log(output());
+process.exit();
 `;
 
 /**
@@ -97,5 +108,5 @@ export const uptimeOf = (firstLine) => Number(/\(uptime (\d+)s\)$/.exec(firstLin
  */
 export const printedValue = ({ output }) => JSON.parse(output());
 
-/** The processes that this test process started, and their processes. */
-export const startedProcesses = async () => (await processTree(process.pid)).slice(1);
+/** The processes that this test process started, and their processes, without the `ps` that reads them. */
+export const startedProcesses = async () => stillRunning((await processTree(process.pid)).slice(1));
