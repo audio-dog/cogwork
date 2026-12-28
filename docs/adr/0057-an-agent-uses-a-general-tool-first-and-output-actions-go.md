@@ -181,3 +181,5 @@ that repeats one that is there.
   [#1532](https://github.com/audio-dog/cogwork/issues/1532) has the list.
 - **How a Tool reaches a Harness** is ADR
   [0058](./0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md).
+
+Proves: FS-R2, TO-01, TO-03, TO-70
