@@ -1,0 +1,16 @@
+packages/scenarios/src/fake-github.mjs
+  h_46518a29d4dd91 5
+packages/scenarios/src/fake-http.mjs
+  h_46518a29d4dd91 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "259043ba534ed363e2f83ed8a9e4e416dbdb9e55",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
