@@ -12,13 +12,18 @@ const requireFolder = async (folder) => {
 };
 
 /**
- * Gives the function that runs Git with the home folder of an instance, so Git reads no settings of the
- * person, and a push to `https://github.com/` goes to the fake remote.
+ * Gives the function `cogwork.git` for a home folder.
  *
  * @param {string} home The home folder of the instance.
  */
 export const gitOf = (home) => {
-  const env = { HOME: home, PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: "1" };
+  // OpenSSH finds the keys of the person through the account and not through `HOME`. The fake remotes are folders.
+  const env = {
+    HOME: home,
+    PATH: process.env.PATH,
+    GIT_CONFIG_NOSYSTEM: "1",
+    GIT_ALLOW_PROTOCOL: "file",
+  };
   /**
    * @param {string} folder
    * @param {ReadonlyArray<string>} args

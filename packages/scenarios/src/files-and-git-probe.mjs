@@ -32,7 +32,7 @@ export const startShell = async (file) => {
   return {
     pid: shell.pid,
     end: async () => {
-      const ended = once(shell, "exit", { signal: AbortSignal.timeout(timeout) });
+      const ended = once(shell, "exit");
       shell.stdin.end();
       await ended;
     },
@@ -47,7 +47,7 @@ export const askForProcess = async (id) => process.kill(id, 0);
  *
  * @param {import("@playwright/test").Page} window
  */
-export const closeToHideIsOn = async (window) => {
+export const readCloseToHide = async (window) => {
   await window.getByRole("button", { name: "Account" }).click();
   await window.getByRole("menuitem", { name: "Settings" }).click();
   await window.getByRole("link", { name: "General", exact: true }).click();

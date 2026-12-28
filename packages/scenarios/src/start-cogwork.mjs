@@ -19,7 +19,8 @@ import { fakeHarness } from "./live-harness.mjs";
  *   new Data folder.
  * @property {string} dataFolder The Data folder of the instance. Write a file below it with Node while the app
  *   runs, as a person does with an editor. Do not open a database of the app.
- * @property {string} homeFolder The absolute path of the home folder of the instance.
+ * @property {string} homeFolder The absolute path of the home folder of the instance. In a live run it has links to
+ *   the sign-in of the person (`signIn` in `live-harness.mjs`): do not write, change or delete at or below one.
  * @property {string} instanceFolder The absolute path of the instance folder. A Scenario makes its own folders only
  *   below `scenario/` in it: each other name there belongs to the fixture. To read if a process of the instance
  *   runs, type a command that writes its process ID into a file there: `echo $$ > <file>` for the shell of a
@@ -27,7 +28,8 @@ import { fakeHarness } from "./live-harness.mjs";
  *   `process.kill(id, 0)`: it throws when no process has the ID.
  * @property {(folder: string, ...args: ReadonlyArray<string>) => Promise<string>} git Runs Git in a folder, an
  *   absolute path that exists, and gives its standard output with no space at the ends. Git has the home folder
- *   of the instance, so a push goes to the fake remote and Git reads no settings of the person. When Git fails,
+ *   of the instance, so a push goes to the fake remote and Git reads no settings of the person. It reaches only a remote
+ *   that is a folder. When Git fails,
  *   it rejects with an error that has the arguments, the code and the error output. It works also while the app
  *   does not run, and in a live run.
  * @property {import("./fake-github.mjs").FakeGitHub} github

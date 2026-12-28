@@ -2,7 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { Effect } from "effect";
 
 import { acquireCogwork } from "./acquire-cogwork.ts";
-import { askForProcess, closeToHideIsOn, readText, startShell, writeText } from "./files-and-git-probe.mjs";
+import { askForProcess, readCloseToHide, readText, startShell, writeText } from "./files-and-git-probe.mjs";
 import { rejectionOf } from "./rejection-of.ts";
 import { liveHarness, readMainProcess } from "./start-cogwork-probe.mjs";
 import { applicationOf, type Cogwork } from "./start-cogwork.mjs";
@@ -51,6 +51,11 @@ const checkGit = Effect.fn("checkGit")(function* ({ git, github, homeFolder, ins
     "message",
     "`git switch no-branch` ended with the code 128: fatal: invalid reference: no-branch",
   );
+  assert.propertyVal(
+    yield* rejectionOf(() => git(checkout, "ls-remote", "ssh://git@example.invalid/one.git")),
+    "message",
+    "`git ls-remote ssh://git@example.invalid/one.git` ended with the code 128: fatal: transport 'ssh' not allowed",
+  );
   const noFolder = `${instanceFolder}/scenario/none`;
   assert.propertyVal(
     yield* rejectionOf(() => git(noFolder, "status")),
@@ -92,18 +97,20 @@ describe("the files and the Git of an instance", () => {
           "settings.jsonc": "{",
         },
       });
-      assert.isFalse(yield* Effect.promise(() => closeToHideIsOn(window)));
+      assert.isFalse(yield* Effect.promise(() => readCloseToHide(window)));
       assert.strictEqual(yield* read(`${dataFolder}/settings.jsonc`), "{");
     }),
   );
 
-  it.live("[AS-2329] gives the home folder, Git and the processes of the instance to Node", () =>
-    Effect.gen(function* () {
-      const cogwork = yield* acquireCogwork({ homeFiles });
-      yield* checkHome(cogwork);
-      yield* checkGit(cogwork);
-      yield* checkProcess(cogwork);
-    }),
+  it.live(
+    "[AS-2329] gives the home folder and the Git of the instance, and Node reads if a process runs",
+    () =>
+      Effect.gen(function* () {
+        const cogwork = yield* acquireCogwork({ homeFiles });
+        yield* checkHome(cogwork);
+        yield* checkGit(cogwork);
+        yield* checkProcess(cogwork);
+      }),
   );
 
   it.live.each(refusedKeys)(

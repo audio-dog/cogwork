@@ -38,7 +38,7 @@ const requireBuild = () =>
  * @typedef {object} Instance
  * @property {string} folder The instance folder. It holds each file of the instance.
  * @property {string} bin The folder of the fake CLIs.
- * @property {string} home The home folder of the instance.
+ * @property {string} home
  * @property {string} dataFolder The Data folder of the instance.
  * @property {string[]} path The folders of the `PATH`.
  * @property {Record<string, string>} env The variables of the launch. The Data folder, `HOME`, the `PATH`
@@ -84,13 +84,13 @@ const crossesLink = async (folder, key) => {
   return (await Promise.all(files.map(isLink))).includes(true);
 };
 
-const keyRefusal = {
+const outsideFolder = {
   holds: (_folder, key) => path.isAbsolute(key) || key.split("/").includes(".."),
   reason: "A key is a path below the folder, and it has no `..`.",
 };
 
 const homeKeyRefusals = [
-  keyRefusal,
+  outsideFolder,
   {
     // A write through the link changes the sign-in of the person.
     holds: crossesLink,
@@ -181,7 +181,7 @@ const fillInstance = async (folder, live, options) => {
     option: "dataFiles",
     folder: instance.dataFolder,
     texts: options.dataFiles,
-    refusals: [keyRefusal],
+    refusals: [outsideFolder],
   });
   await writeTexts({
     option: "homeFiles",
@@ -215,7 +215,7 @@ const fillInstance = async (folder, live, options) => {
 };
 
 /**
- * Makes the folders of one instance: a new Data folder, an empty home, and the fake Harness CLIs. Then
+ * Makes the folders of one instance: a new Data folder, a new home, and the fake Harness CLIs. Then
  * it runs the part `prepare` of each ability, and writes the files of `dataFiles` and `homeFiles`.
  *
  * @param {import("./live-harness.mjs").LiveHarness} [live]
