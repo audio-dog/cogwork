@@ -1,5 +1,4 @@
-// PROTOTYPE — throwaway. The settings of a picture of a prototype, and the address of its state. Delete
-// this file with prototype-states.mjs.
+// PROTOTYPE — throwaway. Delete this file with prototype-states.mjs, when the last prototype goes.
 
 import { expect, test } from "./cogwork.mjs";
 import { openPrototypeState, preparePrototypeWindow } from "./prototype-states.mjs";

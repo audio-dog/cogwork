@@ -91,8 +91,6 @@ export const preparePrototypeWindow = async (window) => {
 };
 
 /**
- * Opens the place of a state, without the acts of `reach`.
- *
  * @param {import("./start-cogwork.mjs").Cogwork} cogwork
  * @param {Pick<PrototypeStates, "viewport" | "ready">} prototype
  * @param {Pick<PrototypeState, "place" | "viewport">} state

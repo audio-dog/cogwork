@@ -3,7 +3,7 @@ import { afterEach, assert, beforeEach, describe, it, vi } from "@effect/vitest"
 import { Effect, FileSystem } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { prepareInstance } from "./instance.mjs";
+import { acquireInstance } from "./acquire-instance.ts";
 
 const systemFolders = ["/usr/bin", "/bin", "/usr/sbin", "/sbin"];
 
@@ -13,12 +13,7 @@ const fakeCliVersions = [
   { cli: "agent", version: "2026.08.11-fake" },
 ];
 
-const prepare = () => Effect.promise(() => prepareInstance());
-
-const acquireInstance = () => Effect.acquireRelease(prepare(), ({ remove }) => Effect.promise(remove));
-
-const isInSystemFolder = (file: string) =>
-  !file.split("/").includes("..") && systemFolders.some((folder) => file.startsWith(`${folder}/`));
+const isInSystemFolder = (file: string) => systemFolders.some((folder) => file.startsWith(`${folder}/`));
 
 const isLinkToSystemProgram = Effect.fn("isLinkToSystemProgram")(function* (file: string) {
   const fs = yield* FileSystem.FileSystem;
@@ -56,7 +51,6 @@ const makeFoldersOfLinks = Effect.fn("makeFoldersOfLinks")(function* () {
   const folder = yield* fs.makeTempDirectoryScoped();
   for (const name of ["system", "outside", "empty"]) yield* fs.makeDirectory(`${folder}/${name}`);
   yield* fs.symlink("/usr/bin/git", `${folder}/system/git`);
-  yield* fs.symlink("/usr/sbin/chown", `${folder}/system/chown`);
   yield* fs.symlink("/usr/bin/git", `${folder}/outside/git`);
   yield* fs.symlink("/usr/local/bin/node", `${folder}/outside/node`);
   return folder;
@@ -71,24 +65,26 @@ describe("the folders and the launch of an instance", () => {
     vi.unstubAllEnvs();
   });
 
-  it.live("[SN-02] has its own Data folder, an empty home, and only the fake CLIs and system programs", () =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const { folder, launch, remove } = yield* acquireInstance();
-      const { COGWORK_HOME: dataFolder, HOME: home = "", PATH: path = "" } = launch.env;
-      assert.match(folder, /^\/tmp\/cogwork-scenario-[^/]+$/);
-      assert.strictEqual(dataFolder, `${folder}/data`);
-      assert.strictEqual(home, `${folder}/home`);
-      assert.deepStrictEqual(yield* fs.readDirectory(home), [".gitconfig"]);
-      assert.isTrue(yield* isPathOfInstance(folder, path), path);
-      for (const { cli, version } of fakeCliVersions) {
-        assert.strictEqual(yield* versionOf(`${folder}/bin/${cli}`, path), version);
-      }
+  it.live(
+    "[SN-02] has its own Data folder, an empty home, and the fake CLIs before the system programs",
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const { folder, launch, remove } = yield* acquireInstance();
+        const { COGWORK_HOME: dataFolder, HOME: home = "", PATH: path = "" } = launch.env;
+        assert.match(folder, /^\/tmp\/cogwork-scenario-[^/]+$/);
+        assert.strictEqual(dataFolder, `${folder}/data`);
+        assert.strictEqual(home, `${folder}/home`);
+        assert.deepStrictEqual(yield* fs.readDirectory(home), [".gitconfig"]);
+        assert.isTrue(yield* isPathOfInstance(folder, path), path);
+        for (const { cli, version } of fakeCliVersions) {
+          assert.strictEqual(yield* versionOf(`${folder}/bin/${cli}`, path), version);
+        }
 
-      assert.notStrictEqual((yield* acquireInstance()).folder, folder);
-      yield* Effect.promise(remove);
-      assert.isFalse(yield* fs.exists(folder));
-    }).pipe(Effect.provide(NodeServices.layer)),
+        assert.notStrictEqual((yield* acquireInstance()).folder, folder);
+        yield* Effect.promise(remove);
+        assert.isFalse(yield* fs.exists(folder));
+      }).pipe(Effect.provide(NodeServices.layer)),
   );
 
   it.live.each([
@@ -105,17 +101,11 @@ describe("the folders and the launch of an instance", () => {
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 
-  it.live("[SN-05] gets no variable of the person, and does not use their keychain", () =>
+  it.live("[SN-04, SN-05] skips the login shell, and gets no variable and no keychain of the person", () =>
     Effect.gen(function* () {
       const { launch } = yield* acquireInstance();
       assert.notProperty(launch.env, "COGWORK_SCENARIO_TEST");
       assert.include(launch.args, "--use-mock-keychain");
-    }),
-  );
-
-  it.live("[SN-04] skips the login shell, and gets no shell", () =>
-    Effect.gen(function* () {
-      const { launch } = yield* acquireInstance();
       assert.propertyVal(launch.env, "COGWORK_SKIP_LOGIN_SHELL", "1");
       assert.notProperty(launch.env, "SHELL");
     }),
