@@ -98,6 +98,10 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   - `node:timers/promises` in the daemon keeps the real time.
   - The main process of the desktop app keeps the real time, and so does the instance of a live run and of
     `pnpm scenarios:open`. `moveClock` rejects in a live run.
+- No file dialog of the system shows on the screen. Call `cogwork.chooseFiles([paths])`,
+  `cogwork.chooseSavePath(path)` or `cogwork.chooseFolder(folder)` before the act that opens the dialog. A
+  dialog with no answer is cancelled. `cogwork.fileDialogs()` lists the dialogs that opened. The typedefs
+  in `src/abilities/file-dialogs.mjs` and `src/abilities/choose-folder.mjs` hold the rules.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
   to `.ts` files.
 - When a Scenario fails, its pictures and the desktop log are in `packages/scenarios/test-results/`.
