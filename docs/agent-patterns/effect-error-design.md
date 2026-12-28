@@ -165,7 +165,7 @@ no `reason` enum with one value that nothing branches on, no `retryable` nobody 
 - `packages/contracts/src/issue-tracker.ts`: `IssueTrackerError` and
   `issueTrackerErrorIsPermanent`. `packages/contracts/GLOSSARY.md`: the binding `retryable`
   vocabulary.
-- `packages/engine/src/harness.ts`: `HarnessError` reason literals. `packages/engine/src/git.ts`:
+- `packages/engine/src/harness.ts`: `HarnessError` reason literals. `packages/engine/src/git/git.ts`:
   optional single-literal `reason`.
 - `packages/engine/src/linear/client.ts`, `packages/engine/src/github/client.ts`: private
   `Data.TaggedError` wrappers, unwrapped before escaping. `packages/engine/src/control-store.ts`:
