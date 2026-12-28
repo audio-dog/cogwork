@@ -171,16 +171,16 @@ const closingReferencePage = (github: FakeGitHub, { variables }: GraphqlRequest)
   };
 };
 
-const pullAliasPattern = /(\w+): pullRequest\(number: \$(\w+)\)/g;
+const aliasPattern = /(\w+): (?:pullRequest|issue)\(number: \$(\w+)\)/g;
 
-export const pullRequestAliases = <V>(query: string, variables: Readonly<Record<string, V>>) =>
-  [...query.matchAll(pullAliasPattern)].map(
+export const numberAliases = <V>(query: string, variables: Readonly<Record<string, V>>) =>
+  [...query.matchAll(aliasPattern)].map(
     ([, alias = "", variable = ""]) => [alias, variables[variable]] as const,
   );
 
 const namedPullReferences = (github: FakeGitHub, { query, variables }: GraphqlRequest) =>
   Object.fromEntries(
-    pullRequestAliases(query, variables).map(([alias, number]) => [
+    numberAliases(query, variables).map(([alias, number]) => [
       alias,
       Option.getOrNull(
         Option.map(Option.fromUndefinedOr(github.pulls.get(Number(number))), closingReferences),
@@ -188,14 +188,43 @@ const namedPullReferences = (github: FakeGitHub, { query, variables }: GraphqlRe
     ]),
   );
 
-const graphqlResponse = (github: FakeGitHub, request: GraphqlRequest) =>
-  Response.json({
-    data: {
-      repository: request.query.includes("query ClosingReferences(")
-        ? closingReferencePage(github, request)
-        : namedPullReferences(github, request),
-    },
-  });
+const blockedIssue = (issue: FakeGitHubItem) => ({
+  number: issue.number,
+  blockedBy: {
+    pageInfo: { hasNextPage: false },
+    nodes: issue.blockers.map((number) => ({
+      number,
+      state: "OPEN",
+      repository: { nameWithOwner: repository },
+    })),
+  },
+  timelineItems: {
+    pageInfo: { hasPreviousPage: false },
+    nodes: issue.labels.map((name) => ({
+      createdAt: isoMillis(issue.createdAtMillis),
+      label: { name, updatedAt: isoMillis(0) },
+    })),
+  },
+});
+
+const namedIssues = (github: FakeGitHub, { query, variables }: GraphqlRequest) =>
+  Object.fromEntries(
+    numberAliases(query, variables).map(([alias, number]) => [
+      alias,
+      Option.getOrNull(Option.map(Option.fromUndefinedOr(github.issues.get(Number(number))), blockedIssue)),
+    ]),
+  );
+
+const graphqlOperations = [
+  { operation: "query ClosingReferences(", answer: closingReferencePage },
+  { operation: "query BlockedIssues(", answer: namedIssues },
+];
+
+const graphqlResponse = (github: FakeGitHub, request: GraphqlRequest) => {
+  const known = graphqlOperations.find(({ operation }) => request.query.includes(operation));
+  const answer = known?.answer ?? namedPullReferences;
+  return Response.json({ data: { repository: answer(github, request) } });
+};
 
 type ItemsOf = (github: FakeGitHub) => Map<number, FakeGitHubItem>;
 
