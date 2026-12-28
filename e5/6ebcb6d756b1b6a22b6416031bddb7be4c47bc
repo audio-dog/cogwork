@@ -1,0 +1,14 @@
+configs/lint/tests/harness-test-cases.test.mjs
+  h_46518a29d4dd91 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e56ebcb6d756b1b6a22b6416031bddb7be4c47bc",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
