@@ -1,0 +1,92 @@
+packages/engine/src/issue-tracker-router.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 25-26
+packages/engine/src/github/client-graphql.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 164-169,172-173,178,184,195,197
+packages/engine/src/github/host-blocked-issues.test.ts
+  s_f376c9d29ac6fb::t_aaae5d50195fac 105
+  s_f376c9d29ac6fb::t_636e4826d98546 6,49-51,53,56,58-62
+  s_f376c9d29ac6fb::t_cc5aeecebf49fe 1-5,7-48,52,54-55,57,63-103,106-117,119-122,128-130
+  s_f376c9d29ac6fb::t_d0d8b49fc68444 104,118,123-127
+packages/engine/src/github/host-blocked-issues.ts
+  s_f376c9d29ac6fb::t_c265d4dd5d129e 1-14,17-27,29-56
+  s_f376c9d29ac6fb::t_aaae5d50195fac 15-16,28
+packages/engine/src/tracker-trigger-source-blocked-reads.test.ts
+  s_f376c9d29ac6fb::t_f8c082880dc86e 151
+  s_f376c9d29ac6fb::t_636e4826d98546 101,103
+  s_f376c9d29ac6fb::t_98a5bd8a72db21 5,86,93-100,105-107,111-122
+  s_f376c9d29ac6fb::t_aaae5d50195fac 134-150,152-157
+  s_f376c9d29ac6fb::t_cc5aeecebf49fe 87-92,102,104,108-110,123-133
+packages/engine/src/tracker-trigger-source-cause.ts
+  s_f376c9d29ac6fb::t_6312f8722c6e22 1-28
+packages/engine/src/linear/host.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 257
+packages/engine/src/github/client-pulls.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 27,400
+packages/engine/src/tracker-trigger-source-poll-state.ts
+  s_f376c9d29ac6fb::t_aaae5d50195fac 75-76,81-85,107,109,113
+  s_f376c9d29ac6fb::t_a6cc731071b567 72-74,118
+  s_f376c9d29ac6fb::t_4f010ce737f89f 4,35-36,69-71,77-80,104-106,108,110-111,115-117
+  s_f376c9d29ac6fb::t_e57c1d6434cecc 112,114
+packages/engine/src/github/host-item-ids.ts
+  s_f376c9d29ac6fb::t_9f78bb5c6dc191 1-28
+packages/engine/src/github/host.ts
+  s_f376c9d29ac6fb::t_5024f30f3f70bb 294
+  s_f376c9d29ac6fb::t_4f010ce737f89f 19,37-38,285-293
+packages/engine/src/linear/adapter.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 20
+packages/engine/src/provider-request-counts.test.ts
+  s_f376c9d29ac6fb::t_636e4826d98546 62-63
+  s_f376c9d29ac6fb::t_aaae5d50195fac 60-61
+  s_f376c9d29ac6fb::t_d33ee933a3ca1a 331-333
+  s_f376c9d29ac6fb::t_98a5bd8a72db21 64,326
+  s_f376c9d29ac6fb::t_cc5aeecebf49fe 65-66,138-142,156,158,206-213,264-269,317-325,327-330
+packages/engine/src/tracker-trigger-source.ts
+  s_f376c9d29ac6fb::t_aaae5d50195fac 51,307,315-317,328-333,340-349,359,374,378
+  s_f376c9d29ac6fb::t_6312f8722c6e22 49,255
+  s_f376c9d29ac6fb::t_608df676cb1e69 325-326
+  s_f376c9d29ac6fb::t_4f010ce737f89f 55,84,337
+  s_f376c9d29ac6fb::t_f8c082880dc86e 350-357
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 127
+packages/engine/src/github/client.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 17,292,335
+packages/engine/src/github/client-pull-closing-references.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 17,70
+packages/engine/src/github/client-blocked-issues.ts
+  s_f376c9d29ac6fb::t_65e81fa1eccb1b 2,36,45,55,63-66,69,85
+  s_f376c9d29ac6fb::t_4f010ce737f89f 1,3-9,11-19,21-35,37-44,46-49,72-84,87-89
+  s_f376c9d29ac6fb::t_0b24b9f0225d2f 10,20
+  s_f376c9d29ac6fb::t_aaae5d50195fac 50-54,56-62,67-68,70-71,86
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_f376c9d29ac6fb::t_6a130267ec2232 304
+packages/engine/src/github/request-count-fixtures.ts
+  s_f376c9d29ac6fb::t_aaae5d50195fac 174,176-177,183,212
+  s_f376c9d29ac6fb::t_cc5aeecebf49fe 191-211,213-227
+packages/engine/src/trigger-observation-engine-writes.test.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 63
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_f376c9d29ac6fb::t_aaae5d50195fac 11,106
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 138
+packages/engine/src/issue-tracker.ts
+  s_f376c9d29ac6fb::t_4f010ce737f89f 109-113,230-233
+  s_f376c9d29ac6fb::t_0a4c87231ef519 107
+  s_f376c9d29ac6fb::t_aaae5d50195fac 108
+  s_f376c9d29ac6fb::t_d0d8b49fc68444 234-235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "651b7f9e1fc6bd7f55ffc9e74301115dcab7a817",
+  "prompts": {},
+  "sessions": {
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    }
+  }
+}
