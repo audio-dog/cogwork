@@ -1,0 +1,37 @@
+.github/workflows/prototype-states.yml
+  s_7f54b520c1e253::t_76785f783d4867 4-16
+apps/cli/src/node-fs.ts
+  s_7f54b520c1e253::t_d3978d707f9fbf 1-2,4-6,8-12,14-15,17-28,30-31
+apps/cli/src/process-profile-ipc.ts
+  s_7f54b520c1e253::t_6333b804760fa9 17,90,117,127
+apps/desktop/src/main/engine-command.test.ts
+  s_7f54b520c1e253::t_ac61c10ed0df5a 20,30,110
+apps/desktop/src/main/engine-command.ts
+  s_7f54b520c1e253::t_b537747c907969 59,63
+configs/lint/package.json
+  s_7f54b520c1e253::t_60a6c89b8a16e1 7
+configs/lint/tests/node-builtin-edges.test.mjs
+  s_7f54b520c1e253::t_fb48cf29912a52 9
+docs/adr/0041-node-built-ins-that-effect-requires-live-in-one-edge-module.md
+  s_7f54b520c1e253::t_7e075a3497aac0 17-18,36,42-43,59
+packages/decisions/build-a-ticket.md
+  s_7f54b520c1e253::t_aff6c9615cb9c9 28-30
+packages/scenarios/prototype-states.md
+  s_7f54b520c1e253::t_aba76b139e7f54 17-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1f78e858acef365b36de0a2a3d05fe76dc534b74",
+  "prompts": {},
+  "sessions": {
+    "s_7f54b520c1e253": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "338da073-1b8b-4e2b-b285-3d6f122cef94",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
