@@ -1,0 +1,29 @@
+packages/engine/src/cogwork-tools/tool-host-fixtures.ts
+  s_b4f3d775858d00::t_d241fbec340b7a 6,8,39-46,49
+packages/engine/src/cogwork-tools/tool-list.test.ts
+  s_2a1d3021edf89f::t_c4a7f79e7912d5 4,6,26,31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ddd647137e55be81ccd828309237f44e8541c36",
+  "prompts": {},
+  "sessions": {
+    "s_2a1d3021edf89f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-afb8f10b01bab324e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b4f3d775858d00": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2f537868-0e43-4c14-9340-c56d2aef60ec",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
