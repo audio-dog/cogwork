@@ -1,0 +1,16 @@
+packages/harness/src/handoff/handoff-selection.ts
+  h_46518a29d4dd91 66,71,99,135,137,145
+packages/harness/src/handoff/handoff-text.ts
+  h_46518a29d4dd91 75-79,81,85,100,105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f7d166769c0086d052b169cb72e65a159ac7ee1",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
