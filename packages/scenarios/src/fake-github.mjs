@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { clockFileOf, now } from "./clock.mjs";
+import { json, readBody } from "./fake-http.mjs";
 import { gitOf } from "./instance-git.mjs";
 
 const owner = "acme";
@@ -27,16 +28,6 @@ const compareStatusOf = (ahead, behind) =>
 const decode = (value) => (value === undefined ? undefined : decodeURIComponent(value));
 
 const onRepository = (suffix) => new RegExp(`^/repos/${owner}/${name}${suffix.source}$`);
-
-const json = (response, status, body) => {
-  response.writeHead(status, { "content-type": "application/json" });
-  response.end(JSON.stringify(body));
-};
-
-const readBody = async (request) => {
-  const text = Buffer.concat(await Array.fromAsync(request)).toString("utf8");
-  return text === "" ? {} : JSON.parse(text);
-};
 
 const pullJson = (pull) => ({
   number: pull.number,
