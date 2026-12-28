@@ -1,0 +1,19 @@
+packages/scenarios/src/menus-probe.mjs
+  s_441de9b6520a2d::t_5ed57f022adbfe 1-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a485107cb6143dbb099c08e214896f826e9a785a",
+  "prompts": {},
+  "sessions": {
+    "s_441de9b6520a2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1153a-6d46-411b-82fb-0743842ceb18",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
