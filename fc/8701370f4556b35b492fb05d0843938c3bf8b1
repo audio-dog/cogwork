@@ -1,0 +1,23 @@
+packages/scenarios/src/abilities/open-link.mjs
+  s_9609f9676dc1ee::t_9f771ba8f35f1f 1-29
+packages/scenarios/src/open-link-probe.mjs
+  s_9609f9676dc1ee::t_19dcf63ee4ce68 1-20
+packages/scenarios/src/open-link.instance.test.ts
+  s_9609f9676dc1ee::t_291cec6e346210 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fc8701370f4556b35b492fb05d0843938c3bf8b1",
+  "prompts": {},
+  "sessions": {
+    "s_9609f9676dc1ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f70a7db-7e5f-4be8-9492-e2cd89c47ea3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
