@@ -1,0 +1,19 @@
+configs/lint/tests/deletion-list-engine.test.mjs
+  s_b4f3d775858d00::t_fc4ed23ef2a72a 1-129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f67072d47c5a11ca54dd0b5dc77878b781f1cef",
+  "prompts": {},
+  "sessions": {
+    "s_b4f3d775858d00": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2f537868-0e43-4c14-9340-c56d2aef60ec",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
