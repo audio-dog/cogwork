@@ -1,0 +1,19 @@
+packages/scenarios/fixture.md
+  s_6326e6ab31fb29::t_2ff5cff9919f0e 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "99a21d23859a96d4e55f6ab1c6b074c0b557ec6a",
+  "prompts": {},
+  "sessions": {
+    "s_6326e6ab31fb29": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "916d7321-5402-4547-a247-2d3a321a1928",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
