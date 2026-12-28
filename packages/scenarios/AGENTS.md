@@ -26,8 +26,8 @@ cannot reach the app or the data of the person.
   real GitHub adapter and sees only HTTP answers. The fake sits at the network edge, not at the
   Engine ports (ADR 0004), so the built app carries no fake code path. The proxy refuses each host that
   has no fake.
-  Use `github.openPullRequest`, `github.failCheck`, and `github.comment` to change the repository,
-  and `github.comments` to read what Cogwork wrote.
+  Use `github.openPullRequest`, `github.mergePullRequest`, `github.closePullRequest`, `github.failCheck`,
+  and `github.comment` to change the repository, and `github.comments` to read what Cogwork wrote.
 - **Linear.** `linear` (the fixture) is a fake Linear at `api.linear.app`, in the same proxy. At the start it has
   no workspace, so it rejects each key.
   - `await linear.workspace({ key, name: "Acme", account: "Sam Rivera" })` adds a workspace that accepts the key.

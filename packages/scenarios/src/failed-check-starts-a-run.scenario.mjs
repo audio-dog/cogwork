@@ -12,15 +12,25 @@ const endStates = ["Succeeded", "Declined", "Failed", "Exhausted", "Interrupted"
 const card = (window, title) =>
   window.locator("[data-slot=card]", { has: window.getByText(title, { exact: true }) });
 
-test("A failed check on a pull request starts a Run of the GitHub stacked follow-up Workflow", async ({
-  cogwork,
-}) => {
+const pull = { title: "Add the greeting", branch: "add-greeting" };
+
+const scenarioTitle =
+  "A failed check on a pull request starts a Run of the GitHub stacked follow-up Workflow";
+const scenarioDetails = { annotation: [{ type: "step", description: "FG-04" }] };
+
+test(scenarioTitle, scenarioDetails, async ({ cogwork }) => {
   const { window, github, harness } = cogwork;
-  const pull = await github.openPullRequest({ title: "Add the greeting", branch: "add-greeting" });
-  // A real model does the task of the check, so the summary names the one change that passes it.
-  github.failCheck(pull.number, {
-    name: "greeting",
-    summary: "The file `add-greeting.txt` must hold the one line `Hello, world!`. It holds a different line.",
+  await cogwork.step("FG-04", async () => {
+    const { number } = await github.openPullRequest(pull);
+    // A real model does the task of the check, so the summary names the one change that passes it.
+    github.failCheck(number, {
+      name: "greeting",
+      summary:
+        "The file `add-greeting.txt` must hold the one line `Hello, world!`. It holds a different line.",
+    });
+    const comment = { author: "cogwork-scenario", body: "The check `greeting` names the change to make." };
+    github.comment(number, comment);
+    expect(github.comments(number)).toEqual([comment]);
   });
   await cogwork.scriptTurn({
     result: {
@@ -59,7 +69,7 @@ test("A failed check on a pull request starts a Run of the GitHub stacked follow
 
   await window.getByRole("link", { name: "Feed" }).click();
   const ended = window
-    .getByRole("row", { name: new RegExp(`^(${endStates.join("|")}) PR #${pull.number} ${pull.title}`) })
+    .getByRole("row", { name: new RegExp(`^(${endStates.join("|")}) PR #1 ${pull.title}`) })
     .first();
   await expect(ended).toBeVisible({ timeout: cogwork.turnTimeout });
   await expect(ended).toHaveAccessibleName(/^Succeeded /);
