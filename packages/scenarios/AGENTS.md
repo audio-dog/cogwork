@@ -105,6 +105,9 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
 - `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
   Use it for a change that comes from a different place than the window: the CLI, an agent, a second
   client.
+- `cogwork.command(["status"])` runs the `cogwork` of the app under test on the Data folder of the instance, also
+  between `cogwork.quit()` and `cogwork.start()`. Use it for the words, the exit code and the questions of the CLI.
+  The typedef in `src/abilities/command.mjs` holds the options and the parts of the handle.
 - An instance has one clock, and it runs on from the time at the start: 16 December 2026, 10:00 UTC.
   `test.use({ cogworkOptions: { startTime: "2026-12-14T09:51:00Z" } })` gives a different start.
   `await cogwork.moveClock({ minutes: 61 })` moves the daemon, the window and the fakes forward together, and
@@ -155,23 +158,8 @@ package that starts an instance.
 
 ## Prove a change
 
-`pnpm scenarios:prove <file> --base <commit> [--head <commit>]` runs one Scenario on the app of the
-base commit and on the app of the head commit (default `HEAD`). Commit the change first: a commit
-that is not the clean checkout runs in a temporary worktree. The Scenario and the fake CLIs come
-from your checkout on both sides.
-
-| Exit | Meaning                                                            |
-| ---- | ------------------------------------------------------------------ |
-| 0    | Proven: the Scenario fails on the base and passes on the head.     |
-| 1    | Not proven: the result on a side is not that.                      |
-| 2    | The app did not start, or the file does not hold exactly one test. |
-| 3    | The Scenario stopped before its `expect`. Correct the Scenario.    |
-
-The proof is `packages/scenarios/.prove/proof.md`: the verdict and the pictures of the two sides. Put the
-verdict in the Verification section of the pull request.
-
-The CI job `decisions` runs `prove` on each Scenario file that a pull request adds. The base commit
-is the base of the pull request. The proofs are in the artifact `scenario-proofs` of the run.
+`pnpm scenarios:prove` runs one Scenario on the app of the base commit and on the app of the head commit.
+[prove-a-change.md](prove-a-change.md) gives the command, the exit codes, and where the proof is.
 
 ## The states of a UI prototype
 

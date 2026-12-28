@@ -20,6 +20,8 @@ other file. `src/ability.mjs` holds the typedef of the six parts (`prepare`, `on
 - `makeProgram(instance, { name, kind, work })` of `src/system-calls.mjs` puts a program into the `PATH` of the
   instance. Its start is an entry of `cogwork.systemCalls()`. `addSystemCall(instance, entry)` adds a different
   entry. `src/caffeinate.mjs` is an example of a `work` file. Add a new `work` file to `knip.json`.
+- `startCogworkCommand(instance, args, options)` of `src/abilities/command.mjs` runs `cogwork` in the part `prepare`,
+  where no host answers. `startCommand(file, args, options)` of the same file starts any program with the same handle.
 - `src/system-calls-preload.mjs` replaces the calls of Electron before the first script of the app. When the app
   uses a new call that leaves the window, replace it there.
 
