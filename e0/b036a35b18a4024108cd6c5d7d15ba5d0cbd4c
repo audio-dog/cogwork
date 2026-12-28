@@ -1,0 +1,19 @@
+configs/lint/tests/package-structure.test.mjs
+  s_a7dcdd8c0ef835::t_359a3e25ffc533 7,74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0b036a35b18a4024108cd6c5d7d15ba5d0cbd4c",
+  "prompts": {},
+  "sessions": {
+    "s_a7dcdd8c0ef835": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c7fba21-1a88-46bd-b910-f61055083c98",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
