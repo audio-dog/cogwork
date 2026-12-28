@@ -1,0 +1,19 @@
+packages/scenarios/src/prototype-states.mjs
+  s_7f54b520c1e253::t_e456798fb383a5 104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ad34b6a9d9d454a0cca50c347e1941e14e803bbe",
+  "prompts": {},
+  "sessions": {
+    "s_7f54b520c1e253": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "338da073-1b8b-4e2b-b285-3d6f122cef94",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
