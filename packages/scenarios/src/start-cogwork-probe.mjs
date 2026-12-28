@@ -85,6 +85,11 @@ export const abilityFiles = {
     `{ prepare: (instance) => instance.addHosts({ "api.github.com": () => {} }, { provider: "probe" }) }`,
   ),
   "failed-ready.mjs": abilityOf(`{ onReady: () => Promise.reject(new Error("The probe is not ready.")) }`),
+  "first-focus.mjs": abilityOf(`{
+    onWindow: (window) => window.addInitScript(() => {
+      globalThis.firstFocus = document.hasFocus();
+    }),
+  }`),
 };
 
 /** @param {ReadonlyArray<keyof typeof abilityFiles>} names */
