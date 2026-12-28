@@ -27,3 +27,5 @@ Spec produced from the wayfinder map #7 (**Wayfinder: desktop shell layout revam
 - [Testing Decisions](./desktop-shell-revamp-testing-decisions.md)
 - [Out of Scope](./desktop-shell-revamp-out-of-scope.md)
 - [Further Notes](./desktop-shell-revamp-further-notes.md)
+
+Proves: PD-12
