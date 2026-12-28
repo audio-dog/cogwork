@@ -10,7 +10,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import type * as Redacted from "effect/Redacted";
 
-import type { IssueTrackerError } from "../issue-tracker";
+import type { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { PullRequestStack } from "../source-control";
 import { isoMillis } from "../time";
 import { actionsJobLogExcerpt } from "./actions-job-log";

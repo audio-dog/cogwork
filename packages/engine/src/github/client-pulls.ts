@@ -5,7 +5,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import type { CheckRun } from "../ci";
-import type { IssueTrackerError } from "../issue-tracker";
+import type { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RequestCaller } from "../request-budget";
 import type { OpenPullRequestInput, PullRequestState } from "../source-control";
 import type {

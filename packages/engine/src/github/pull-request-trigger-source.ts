@@ -15,7 +15,7 @@ import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import type { IssueTrackerError } from "../issue-tracker";
+import type { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { itemReportOf, providerPollingStream, type WorkspaceConditions } from "../provider-polling-stream";
 import {

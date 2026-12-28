@@ -9,7 +9,7 @@ import {
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 
-import type { ListedTrackerItem, TrackerComment, TrackerTriggerRead } from "./issue-tracker";
+import type { ListedTrackerItem, TrackerComment, TrackerTriggerRead } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
 import { emptyService } from "./source-control";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";

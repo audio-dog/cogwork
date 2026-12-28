@@ -19,7 +19,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import { ControlStore } from "./control-store";
 import { Coordination, type CoordinationError, type CoordinationService } from "./coordination";
 import { DaemonEventBus, DaemonEventInput } from "./daemon-event-bus";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunCancellation, RunControl, type RunControlService } from "./run-control";
