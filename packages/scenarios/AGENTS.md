@@ -24,9 +24,18 @@ cannot reach the app or the data of the person.
 - **GitHub.** `github` (the fixture) is a fake GitHub that holds one repository, `acme/example`. The
   instance reaches it through an HTTPS proxy with a Scenario certificate authority: the app runs its
   real GitHub adapter and sees only HTTP answers. The fake sits at the network edge, not at the
-  Engine ports (ADR 0004), so the built app carries no fake code path. Every other host is refused.
+  Engine ports (ADR 0004), so the built app carries no fake code path. The proxy refuses each host that
+  has no fake.
   Use `github.openPullRequest`, `github.failCheck`, and `github.comment` to change the repository,
   and `github.comments` to read what Cogwork wrote.
+- **Linear.** `linear` (the fixture) is a fake Linear at `api.linear.app`, in the same proxy. At the start it has
+  no workspace, so it rejects each key.
+  - `await linear.workspace({ key, name: "Acme", account: "Sam Rivera" })` adds a workspace that accepts the key.
+    `linear.team({ name: "Engineering", key: "ENG" })` and `linear.removeTeam("ENG")` change its teams.
+  - `await linear.issue({ team: "ENG", number: 42, title, state: "In Progress" })` adds the issue `ENG-42`, and gives
+    its key and its URL. An issue has no label, no assignee, no comment and no relation.
+  - `linear.revokeKey`, `linear.answer`, `linear.requests` and `linear.unanswered` give the failures and the
+    requests. The typedef `FakeLinear` in `src/fake-linear.mjs` holds the rules.
 - **Harness CLIs.** `claude`, `codex`, and `agent` are the fake CLIs of the Harness packages
   (`packages/*/src/fixtures/fake-*.mjs`). `PATH` holds only the fake CLIs and the system folders, so
   a Scenario makes no model call. `COGWORK_SKIP_LOGIN_SHELL=1` tells the desktop app to keep that
@@ -133,7 +142,9 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   rules.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
   to `.ts` files.
-- When a Scenario fails, its pictures and the desktop log are in `packages/scenarios/test-results/`.
+- When a Scenario fails, its pictures, the desktop log and `network.json` are in
+  `packages/scenarios/test-results/`. `network.json` lists the requests that a fake did not answer (`unanswered`)
+  and the requests that the proxy refused (`refused`).
 
 ## Change the fixture
 
@@ -183,7 +194,7 @@ The command and that file stop with an error when `CI` is set.
 ### The instance of a live run
 
 The instance is the instance of a Scenario, with three changes. Each other part stays: the Data
-folder and the home are new, and GitHub is the fake one.
+folder and the home are new, and GitHub and Linear are the fake ones.
 
 - **The CLI.** The CLI of the Harness on `PATH` is a link to the real CLI of the person. The two
   other CLIs stay fake.
@@ -272,6 +283,6 @@ change from run to run.
 ## What a Scenario cannot do yet
 
 - **Start a Run from a Trigger other than a failed check.** `failed-check-starts-a-run` starts one
-  through GitHub. Linear has no fake, and no Scenario drives a Connection other than GitHub.
+  through GitHub. No Scenario drives a Connection other than GitHub.
 - **Replay recorded CLI output.** The fake CLIs print fixed output. No command records the output
   of a real CLI.
