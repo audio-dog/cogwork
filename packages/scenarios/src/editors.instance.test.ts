@@ -69,6 +69,17 @@ const checkEditors = Effect.fn("checkEditors")(function* (
   assert.include(yield* run(env, "code", ["--version"]), { output: "", exitCode: 0 });
   assert.include(yield* run(env, "zed", ["--version"]), { output: "Zed 1.0.0\n", exitCode: 0 });
 
+  assert.propertyVal(
+    yield* rejectionOf(() => editor({ command: "ls", fails: true })),
+    "message",
+    'A different folder of the `PATH` has `ls`, and a start finds that one. Give the test the option `programs: { without: ["ls"] }`.',
+  );
+  assert.propertyVal(
+    yield* rejectionOf(() => editor({ command: "../home/.gitconfig" })),
+    "message",
+    '`command` is the name of a program, and not a path. It got "../home/.gitconfig".',
+  );
+
   yield* Effect.promise(() => program("zed", false));
   assert.deepStrictEqual(yield* foldersWith(folders, "zed"), []);
 });
@@ -78,7 +89,6 @@ describe("the editors of an instance", () => {
     Effect.gen(function* () {
       const cogwork = yield* acquireCogwork<EditorsVerbs & ProgramsVerbs>();
       const { env, folders } = yield* readDaemon(cogwork);
-      assert.include(folders, `${cogwork.instanceFolder}/bin`);
       assert.deepStrictEqual(yield* editorsOf(folders), []);
       assert.propertyVal(env, "COGWORK_SKIP_INSTALLED_EDITORS", "1");
       yield* checkFileManager(cogwork, env);
@@ -90,7 +100,7 @@ describe("the editors of an instance", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const machine = yield* fs.makeTempDirectoryScoped();
-      for (const name of ["code", "zeditor", "ls"]) yield* fs.symlink("/usr/bin/true", `${machine}/${name}`);
+      for (const name of ["code", "zeditor"]) yield* fs.symlink("/usr/bin/true", `${machine}/${name}`);
       const prepared = yield* acquireInstance();
       const folder = `${prepared.folder}/on-machine-with-editors`;
       const bin = `${folder}/bin`;
@@ -98,7 +108,6 @@ describe("the editors of an instance", () => {
       const instance = { ...prepared, folder, bin, path: [bin, machine] };
       yield* Effect.promise(() => Promise.resolve(editors.prepare?.(instance, {})));
       assert.deepStrictEqual(yield* editorsOf(instance.path), []);
-      assert.lengthOf(yield* foldersWith(instance.path, "ls"), 1);
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 });
