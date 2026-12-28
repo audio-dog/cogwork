@@ -6,9 +6,12 @@ import { Effect } from "effect";
 
 import { daemonIdFileOf } from "./clock.mjs";
 import { sendCommand } from "./daemon-client.ts";
+import { isRunning } from "./is-running.mjs";
 import { waitUntil } from "./wait-until.mjs";
 
-const electronHold = path.join(import.meta.dirname, "electron-hold.cjs");
+const preloads = ["electron-hold.cjs", "system-calls-preload.mjs"].map((name) =>
+  path.join(import.meta.dirname, name),
+);
 
 const startDeadline = "10 seconds";
 const endDeadline = "30 seconds";
@@ -24,14 +27,6 @@ const absences = {
 
 // `process.kill` takes 0 and a negative number for a group of processes.
 const isProcessId = (id) => Number.isSafeInteger(id) && id > 1;
-
-const isRunning = (id) => {
-  try {
-    return process.kill(id, 0);
-  } catch {
-    return false;
-  }
-};
 
 // Playwright sends the text of the next three functions to the main process, so they can use nothing outside them.
 const closeByButton = ({ app, BrowserWindow }) => {
@@ -89,7 +84,7 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
   const load = async (run) => {
     run.launched = _electron.launch({
       ...instance.launch,
-      args: ["-r", electronHold, ...instance.launch.args],
+      args: [...preloads.flatMap((file) => ["-r", file]), ...instance.launch.args],
     });
     const app = await run.launched;
     Object.assign(run, { app, process: app.process() });

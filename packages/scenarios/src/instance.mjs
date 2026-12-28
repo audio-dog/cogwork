@@ -37,7 +37,7 @@ const requireBuild = () =>
 /**
  * @typedef {object} Instance
  * @property {string} folder The instance folder. It holds each file of the instance.
- * @property {string} bin The folder of the fake CLIs.
+ * @property {string} bin The folder of the fake CLIs and of the programs of `makeProgram` (`system-calls.mjs`).
  * @property {string} home
  * @property {string} dataFolder The Data folder of the instance.
  * @property {string[]} path The folders of the `PATH`.

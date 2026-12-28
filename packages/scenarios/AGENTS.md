@@ -37,7 +37,7 @@ cannot reach the app or the data of the person.
   - `linear.revokeKey`, `linear.answer`, `linear.requests` and `linear.unanswered` give the failures and the
     requests. The typedef `FakeLinear` in `src/fake-linear.mjs` holds the rules.
 - **Harness CLIs.** `claude`, `codex`, and `agent` are the fake CLIs of the Harness packages
-  (`packages/*/src/fixtures/fake-*.mjs`). `PATH` holds only the fake CLIs and the system folders, so
+  (`packages/*/src/fixtures/fake-*.mjs`). `PATH` holds only `bin` of the instance and system folders, so
   a Scenario makes no model call. `COGWORK_SKIP_LOGIN_SHELL=1` tells the desktop app to keep that
   `PATH` and not to add the `PATH` of a login shell. `cogwork.scriptTurn({ result })` makes the next
   turns of the fake `claude` end with that result; `result: null` ends a turn with no result.
@@ -136,6 +136,8 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   `cogwork.chooseSavePath(path)` or `cogwork.chooseFolder(folder)` before the act that opens the dialog. A
   dialog with no answer is cancelled. `cogwork.fileDialogs()` lists the dialogs that opened. The typedefs
   in `src/abilities/file-dialogs.mjs` and `src/abilities/choose-folder.mjs` hold the rules.
+- `await cogwork.systemCalls()` lists the calls that leave the window (a link, a notification). None
+  reaches the machine. The typedef `Cogwork` in `src/start-cogwork.mjs` holds the kinds and the limits.
 - `cogwork.failPage({ message, times })` makes the next page that the window opens throw an error, and
   `cogwork.openAddress(path)` opens a path of the router. Use them for a state that no act of a person makes:
   the error screen, and an address that is no page. The typedef in `src/abilities/page-faults.mjs` holds the
