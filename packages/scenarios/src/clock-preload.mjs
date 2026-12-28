@@ -6,6 +6,9 @@ import timers from "node:timers";
 import { appliedFileOf, readOffset, replaceFile, writeOffset } from "./clock.mjs";
 
 const file = process.env.COGWORK_SCENARIO_CLOCK;
+// Only the wrapper sets the variable. A command of the CLI gets this script too, and it must not replace the ID of the
+// daemon, or report a move of the clock that the daemon did not make yet.
+const daemonIdFile = process.env.COGWORK_SCENARIO_DAEMON_ID_FILE;
 const longestDelay = 2 ** 31 - 1;
 const millisecondsBetweenReads = 20;
 
@@ -117,7 +120,9 @@ const installClock = () => {
   RealDate.prototype.constructor = InstanceDate;
   globalThis.Date = InstanceDate;
 
-  const reportOffset = () => writeOffset(appliedFileOf(file), clock.offset);
+  const reportOffset = () => {
+    if (daemonIdFile !== undefined) writeOffset(appliedFileOf(file), clock.offset);
+  };
 
   const refuse = (offset) => {
     if (offset === clock.refused) return;
@@ -142,11 +147,9 @@ const installClock = () => {
 };
 
 const reportDaemonId = () => {
-  // Only the wrapper sets the variable. A command of the CLI gets this script too, and it must not replace the ID.
-  const idFile = process.env.COGWORK_SCENARIO_DAEMON_ID_FILE;
-  if (idFile === undefined) return;
+  if (daemonIdFile === undefined) return;
   delete process.env.COGWORK_SCENARIO_DAEMON_ID_FILE;
-  replaceFile(idFile, String(process.pid));
+  replaceFile(daemonIdFile, String(process.pid));
 };
 
 if (!startsTheEngine) {

@@ -2,7 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { Clock, Effect } from "effect";
 
 import { moveDaemon } from "./abilities/clock.mjs";
-import { runThroughTsx, startTimers } from "./clock-probe.mjs";
+import { commandReportsMove, runThroughTsx, startTimers } from "./clock-probe.mjs";
 import { writeOffset } from "./clock.mjs";
 
 const minute = 60_000;
@@ -47,6 +47,12 @@ describe("the clock of the daemon", () => {
         yield* Effect.promise(end),
         "The clock of the instance only goes forward: it keeps the difference 600000 ms and refuses 300000 ms.\n",
       );
+    }),
+  );
+
+  it.live("[AS-2337] reports no move from a command of the CLI, so `moveClock` waits for the daemon", () =>
+    Effect.gen(function* () {
+      assert.isFalse(yield* Effect.promise(commandReportsMove));
     }),
   );
 
