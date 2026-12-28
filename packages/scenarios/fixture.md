@@ -52,6 +52,7 @@ it.live("answers the folder dialog", () =>
   the environment of the instance. A Scenario does what a person does, so it does not use `applicationOf`.
 - `daemonClient(cogwork.dataFolder)` of `src/daemon-client.ts` reads an RPC that gives a stream. Its
   connection closes with the Scope.
+- `daemonEnvironment(cogwork.dataFolder)` of `src/daemon-environment.mjs` reads the variables of the daemon process.
 - Use one instance for the file where you can. The CI job has 15 minutes.
 - Put code that needs files, processes or HTTP in a `.mjs` module beside the test: the Effect lint rules
   apply to `.ts` files.
