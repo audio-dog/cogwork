@@ -1,4 +1,5 @@
 import { ability } from "../ability.mjs";
+import { fileInputsAnswered } from "./file-dialogs.mjs";
 
 /**
  * @typedef {object} ChooseFolderVerbs
@@ -20,8 +21,10 @@ export default ability({
   },
   verbs: (context) => ({
     chooseFolder: async (folder) => {
-      await answerFolderDialogs(context.app, folder);
-      chosenFolders.set(context.instance, folder);
+      const { app, instance } = context;
+      await fileInputsAnswered(instance);
+      await answerFolderDialogs(app, folder);
+      chosenFolders.set(instance, folder);
     },
   }),
 });
