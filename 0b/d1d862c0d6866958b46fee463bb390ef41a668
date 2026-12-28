@@ -1,0 +1,19 @@
+configs/lint/tests/git-module.test.mjs
+  s_d2e3c6d6d48c9b::t_84aa4def1bc14c 1-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0bd1d862c0d6866958b46fee463bb390ef41a668",
+  "prompts": {},
+  "sessions": {
+    "s_d2e3c6d6d48c9b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ab39122a-c6e7-4e5a-a1a6-71999a509bc5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
