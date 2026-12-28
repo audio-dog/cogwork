@@ -1,0 +1,19 @@
+packages/scenarios/src/fake-open-vsx.test.ts
+  s_c880ae661779b7::t_63eb92bcc48a3b 1-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7bd1aa554eda92d5e4bf4c205c7f06cfa55cb979",
+  "prompts": {},
+  "sessions": {
+    "s_c880ae661779b7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10edad15-ff42-449c-8a74-bc689c1c4b9a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
