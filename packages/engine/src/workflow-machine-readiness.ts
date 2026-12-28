@@ -22,7 +22,7 @@ import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import { ControlStore } from "./control-store";
 import { HarnessReadinessCache } from "./harness-readiness";
 import { PluginManager } from "./plugin";

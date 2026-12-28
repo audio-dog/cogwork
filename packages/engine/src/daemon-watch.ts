@@ -11,7 +11,7 @@ import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import { ControlStore, type ControlStoreService } from "./control-store";
 import { DaemonEventBus, DaemonEventInput, runActivityStream } from "./daemon-event-bus";
 import { controlStoreWithDiagnostics, DaemonEventPublisher, readyToMergeEvents } from "./event-publisher";

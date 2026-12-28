@@ -16,6 +16,9 @@ import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Struct from "effect/Struct";
 
+import { ConnectionVerifier } from "../connection-verify";
+import { ControlStore, type ControlStoreService } from "../control-store";
+import { CredentialStore, type CredentialStoreService } from "../credential-store";
 import { ConnectionStore, layer } from "./connection";
 import {
   RemovedConnections,
@@ -24,9 +27,6 @@ import {
   controlStoreService,
   unusedCredentialStore,
 } from "./connection-fixtures";
-import { ConnectionVerifier } from "./connection-verify";
-import { ControlStore, type ControlStoreService } from "./control-store";
-import { CredentialStore, type CredentialStoreService } from "./credential-store";
 
 class CredentialConfigurationGate extends Context.Service<
   CredentialConfigurationGate,
@@ -34,7 +34,7 @@ class CredentialConfigurationGate extends Context.Service<
     readonly started: Deferred.Deferred<void>;
     readonly release: Deferred.Deferred<void>;
   }
->()("@cogwork/engine/connection-recovery.test/CredentialConfigurationGate") {
+>()("@cogwork/engine/connections/connection-recovery.test/CredentialConfigurationGate") {
   static readonly layer = Layer.effect(
     CredentialConfigurationGate,
     Effect.all({ started: Deferred.make<void>(), release: Deferred.make<void>() }, { concurrency: 1 }),
@@ -44,7 +44,7 @@ class CredentialConfigurationGate extends Context.Service<
 type FailingWriteState = { readonly attempts: number; readonly connection: Connection };
 
 class FailingConnectionWrite extends Context.Service<FailingConnectionWrite, Ref.Ref<FailingWriteState>>()(
-  "@cogwork/engine/connection-recovery.test/FailingConnectionWrite",
+  "@cogwork/engine/connections/connection-recovery.test/FailingConnectionWrite",
 ) {
   static readonly layer = Layer.effect(
     FailingConnectionWrite,
