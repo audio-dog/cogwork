@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { once } from "node:events";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import http from "node:http";
 import https from "node:https";
@@ -126,7 +127,7 @@ export const startFakeNetwork = async (folder, hosts, realHosts = []) => {
     socket.write("HTTP/1.1 200 Connection Established\r\n\r\n");
     route.open(socket, hostname, head);
   });
-  await new Promise((resolve) => proxy.listen(0, "127.0.0.1", resolve));
+  await once(proxy.listen(0, "127.0.0.1"), "listening");
   const { port } = /** @type {import("node:net").AddressInfo} */ (proxy.address());
   const proxyUrl = `http://127.0.0.1:${port}`;
   return {
