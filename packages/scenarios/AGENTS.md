@@ -106,6 +106,10 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   - The typedefs in `src/start-cogwork.mjs` hold the rules, and the way to read if a process runs.
 - `test.use({ cogworkOptions: { env: { SHELL: "/bin/zsh" } } })` adds variables for the app, and the daemon gets
   them. With no option, `SHELL` has no value. The typedef in `src/abilities/environment.mjs` holds the rules.
+- `test.use({ cogworkOptions: { programs: { without: ["git"] } } })` starts from a machine with no `git`, and
+  `await cogwork.program("git", true)` puts it back. The option `path` adds folders of the home folder to the `PATH`.
+  Call `cogwork.needsProgram("python3")` before a step that runs a program of the machine. The typedef in
+  `src/abilities/programs.mjs` holds the rules.
 - `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
   Use it for a change that comes from a different place than the window: the CLI, an agent, a second
   client.
