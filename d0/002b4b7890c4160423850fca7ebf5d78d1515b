@@ -1,0 +1,19 @@
+packages/scenarios/AGENTS.md
+  s_a7dcdd8c0ef835::t_224b91a6b1f0fd 8,16-19,93-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d0002b4b7890c4160423850fca7ebf5d78d1515b",
+  "prompts": {},
+  "sessions": {
+    "s_a7dcdd8c0ef835": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c7fba21-1a88-46bd-b910-f61055083c98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
