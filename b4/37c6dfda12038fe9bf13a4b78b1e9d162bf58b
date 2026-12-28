@@ -1,0 +1,25 @@
+packages/engine/src/workflows/template-granola-to-issue-github.md
+  s_25595104b497f5::t_9be9654e4fd791 1-8
+packages/engine/src/workflows/template-granola-to-issue-linear.md
+  s_25595104b497f5::t_74ce08b22430bf 1-9
+packages/engine/src/workflows/template-triage-github.md
+  s_25595104b497f5::t_135e06252b37f4 1-502
+packages/engine/src/workflows/template-triage-linear.md
+  s_25595104b497f5::t_c59f5611862210 1-503
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b437c6dfda12038fe9bf13a4b78b1e9d162bf58b",
+  "prompts": {},
+  "sessions": {
+    "s_25595104b497f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f7fc9f6f-8faa-415f-afac-039b0d8c5e40",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
