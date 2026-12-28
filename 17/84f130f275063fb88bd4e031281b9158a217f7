@@ -1,0 +1,42 @@
+packages/engine/src/trigger-observation-admit.ts
+  s_a62c1e61445231::t_fd5c2c7234a145 236-248
+packages/engine/src/workflow-run-attempts.ts
+  s_a62c1e61445231::t_fd5c2c7234a145 37,377-387,492,512
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_a62c1e61445231::t_2ff61f817dda62 1,67
+  s_a62c1e61445231::t_09b4b570eb513c 54
+  s_a62c1e61445231::t_fd5c2c7234a145 446-486,527-530
+packages/engine/src/trigger-observation.ts
+  s_a62c1e61445231::t_fd5c2c7234a145 41,74,113,134
+packages/engine/src/github/pull-request-conflicts.ts
+  s_a62c1e61445231::t_09b4b570eb513c 1-33
+packages/engine/src/run-completion.ts
+  s_a62c1e61445231::t_fd5c2c7234a145 91-93
+packages/engine/src/workflow-run-settlement.test.ts
+  s_a62c1e61445231::t_fd5c2c7234a145 1,189-224
+  s_a62c1e61445231::t_f3ca59799c848b 225-226
+packages/engine/src/github/trigger-source-pull-request-read.test.ts
+  s_a62c1e61445231::t_fd5c2c7234a145 169-233
+packages/engine/src/workflow-run-fixtures.ts
+  s_a62c1e61445231::t_fd5c2c7234a145 224,316
+packages/engine/src/trigger-source.ts
+  s_a62c1e61445231::t_fd5c2c7234a145 199-202,290-292
+packages/engine/src/workflow-run.ts
+  s_a62c1e61445231::t_fd5c2c7234a145 34,100,147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1784f130f275063fb88bd4e031281b9158a217f7",
+  "prompts": {},
+  "sessions": {
+    "s_a62c1e61445231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c8aad86-8277-482f-8bfb-c55a728c8b79",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
