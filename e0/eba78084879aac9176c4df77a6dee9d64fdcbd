@@ -1,0 +1,31 @@
+configs/lint/tests/package-structure.test.mjs
+  s_56f3c529ce9ee1::t_82d53d3e6c562e 1-175
+configs/lint/tests/renderer-flat-components.txt
+  s_2b9fa21f1b94a1::t_567fcef7955b67 1-421
+configs/lint/tests/renderer-flat-features.txt
+  s_2b9fa21f1b94a1::t_206b0a3abdb1cf 1-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0eba78084879aac9176c4df77a6dee9d64fdcbd",
+  "prompts": {},
+  "sessions": {
+    "s_2b9fa21f1b94a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "510d2790-c36e-42bc-b450-8bd38adf5464",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_56f3c529ce9ee1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c6554958-ed48-4478-a8db-76353d695472",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
