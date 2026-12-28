@@ -19,6 +19,8 @@ export * from "./run";
 export * from "./run-plan";
 export * from "./scheduler-defaults";
 export * from "./settings";
+export * from "./settings/definitions";
+export * from "./settings/resolve";
 export * from "./work-item";
 export * from "./workflow";
 export * from "./workflow-catalog";
