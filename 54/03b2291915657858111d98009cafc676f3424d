@@ -1,0 +1,21 @@
+packages/scenarios/src/proxy-requests.mjs
+  s_9609f9676dc1ee::t_32ab9f83e77bac 1-32
+packages/scenarios/src/start-cogwork.instance.test.ts
+  s_9609f9676dc1ee::t_0ef8be2dff7de7 5,38-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5403b2291915657858111d98009cafc676f3424d",
+  "prompts": {},
+  "sessions": {
+    "s_9609f9676dc1ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f70a7db-7e5f-4be8-9492-e2cd89c47ea3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
