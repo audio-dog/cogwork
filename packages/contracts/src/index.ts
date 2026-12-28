@@ -19,8 +19,15 @@ export * from "./run";
 export * from "./run-plan";
 export * from "./scheduler-defaults";
 export * from "./settings";
+export * from "./thread/cogwork-events";
 export * from "./thread/thread-event";
 export * from "./thread/thread-fold";
+export type {
+  ThreadFinalReply,
+  ThreadTurn,
+  ThreadTurnFailure,
+  ThreadTurnStatus,
+} from "./thread/thread-turns";
 export * from "./work-item";
 export * from "./workflow";
 export * from "./workflow-catalog";
