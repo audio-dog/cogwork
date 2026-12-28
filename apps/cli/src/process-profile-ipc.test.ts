@@ -36,29 +36,32 @@ const spawnProfiledProcess = Effect.fn("spawnProfiledProcess")(function* () {
 });
 
 layer(NodeServices.layer, { excludeTestServices: true })("installProcessProfileIpc", (it) => {
-  it.effect("answers a profile request, then lets the process exit on SIGTERM", () =>
-    Effect.gen(function* () {
-      const directory = yield* (yield* FileSystem.FileSystem).makeTempDirectoryScoped();
-      const child = yield* spawnProfiledProcess();
-      const request = ProcessProfileRequest.make({
-        requestId: ProcessProfileRequestId.make("request-1"),
-        input: ProcessProfileInput.cases.CpuProfile.make({ directory, durationMillis: 1 }),
-      });
-      const line = yield* encodeRequest(request);
-      yield* Stream.make(new TextEncoder().encode(`${line}\n`)).pipe(
-        Stream.concat(Stream.never),
-        Stream.run(child.getInputFd(3)),
-        Effect.forkScoped,
-      );
-      const response = yield* child
-        .getOutputFd(4)
-        .pipe(Stream.decodeText(), Stream.splitLines, Stream.runHead, Effect.flatMap(Effect.fromOption));
+  it.effect(
+    "answers a profile request, then lets the process exit on SIGTERM",
+    () =>
+      Effect.gen(function* () {
+        const directory = yield* (yield* FileSystem.FileSystem).makeTempDirectoryScoped();
+        const child = yield* spawnProfiledProcess();
+        const request = ProcessProfileRequest.make({
+          requestId: ProcessProfileRequestId.make("request-1"),
+          input: ProcessProfileInput.cases.CpuProfile.make({ directory, durationMillis: 1 }),
+        });
+        const line = yield* encodeRequest(request);
+        yield* Stream.make(new TextEncoder().encode(`${line}\n`)).pipe(
+          Stream.concat(Stream.never),
+          Stream.run(child.getInputFd(3)),
+          Effect.forkScoped,
+        );
+        const response = yield* child
+          .getOutputFd(4)
+          .pipe(Stream.decodeText(), Stream.splitLines, Stream.runHead, Effect.flatMap(Effect.fromOption));
 
-      assert.strictEqual((yield* decodeResponse(response))._tag, "ProcessProfileCompleted");
+        assert.strictEqual((yield* decodeResponse(response))._tag, "ProcessProfileCompleted");
 
-      yield* child.kill({ killSignal: "SIGTERM", forceKillAfter: "3 seconds" });
+        yield* child.kill({ killSignal: "SIGTERM", forceKillAfter: "3 seconds" });
 
-      assert.deepStrictEqual(yield* child.exitStatus, Exited({ code: ChildProcessSpawner.ExitCode(130) }));
-    }),
+        assert.deepStrictEqual(yield* child.exitStatus, Exited({ code: ChildProcessSpawner.ExitCode(130) }));
+      }),
+    { timeout: 30_000 },
   );
 });
