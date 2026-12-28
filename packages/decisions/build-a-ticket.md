@@ -2,7 +2,8 @@
 
 The rules for an agent that builds a build ticket of a spec. They add to the Run's own instructions. The
 words, the keys and the proof names are in [AGENTS.md](AGENTS.md) (this package). The commands and the
-live-run rules are in [`packages/scenarios/AGENTS.md`](../scenarios/AGENTS.md).
+live-run rules are in [`packages/scenarios/AGENTS.md`](../scenarios/AGENTS.md) and
+[`packages/scenarios/live-run.md`](../scenarios/live-run.md).
 
 This file is temporary. It goes with this package (AGENTS.md, "This package is temporary").
 
@@ -78,7 +79,7 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
 
 The last feature of a journey merges in its own pull request. Then the agent that merged it runs the
 journey once for each Harness, on `main`, with the commands of
-[`packages/scenarios/AGENTS.md`](../scenarios/AGENTS.md) ("Run a journey on a real Harness"):
+[`packages/scenarios/live-run.md`](../scenarios/live-run.md):
 
 ```sh
 pnpm scenarios:live packages/scenarios/src/<journey>.scenario.mjs --harness codex
@@ -86,19 +87,19 @@ pnpm scenarios:live packages/scenarios/src/<journey>.scenario.mjs --harness curs
 pnpm scenarios:live packages/scenarios/src/<journey>.scenario.mjs --harness claude-ramp-router
 ```
 
-- **The Claude Code run uses `claude-ramp-router` until 2027-01-01** (`packages/scenarios/AGENTS.md`).
+- **The Claude Code run uses `claude-ramp-router` until 2027-01-01** (`packages/scenarios/live-run.md`).
   Its entry is `"harness": "claude-code"` with `"authentication": "ramp-router"`, and `pnpm decisions
   report` stops counting it on 2027-01-01.
 - **Each run writes its entry** to `docs/decisions/results/<journey ID>.json` ("The result" in
-  `packages/scenarios/AGENTS.md`): the commit, the date, the CLI version and `passed`. Run the journey
+  `packages/scenarios/live-run.md`): the commit, the date, the CLI version and `passed`. Run the journey
   on `main`, after the merge: a pass counts only on a commit whose history holds each merged pull
   request of the features of the journey. Commit the changed files in a pull request of their own,
   merged into `main`. A `failed` run writes `passed: false`, and the agent reads the events of the Run
-  (`packages/scenarios/AGENTS.md`, "A failed run") before it reports the cause on the journey's ticket.
+  (`packages/scenarios/live-run.md`, "A failed run") before it reports the cause on the journey's ticket.
   A `not-run` run writes no entry: the journey stays open in `pnpm decisions report`, and the agent
   says so on the journey's ticket.
 - **A live run needs the sign-in of the person.** An agent that does not have it reports "not run" and
-  does not start a sign-in (`packages/scenarios/AGENTS.md`).
+  does not start a sign-in (`packages/scenarios/live-run.md`).
 
 Done when `pnpm decisions report --pull-request <number>` reports no finding for the rows that the
 pull request serves, and the pull request body has the Line review and the verdict of each proof.

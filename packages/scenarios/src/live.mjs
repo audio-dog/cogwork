@@ -88,7 +88,7 @@ const liveRun = async (scenario, harness) => {
       ...(result.reason === undefined ? [] : [result.reason]),
       `The result is in ${resultFile}`,
       entryFile === undefined
-        ? 'No entry in docs/decisions/results. "The result" in packages/scenarios/AGENTS.md says when a run writes none.'
+        ? 'No entry in docs/decisions/results. "The result" in packages/scenarios/live-run.md says when a run writes none.'
         : `The entry is in ${entryFile}`,
     ].join("\n"),
   );

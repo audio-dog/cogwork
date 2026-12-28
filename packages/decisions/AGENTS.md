@@ -116,7 +116,7 @@ A result has one of two forms:
 
 - A live run is a run of a journey on a real Harness, with a real model call:
   `{ "kind": "live-run", "journey": "<ID>", "harness": "claude-code" | "codex" | "cursor", "passed": true, "commit": "<SHA>", "date": "<ISO timestamp>", "cliVersion": "<the output of --version>", "authentication": "ramp-router" }`. `authentication` is optional; with `ramp-router` the pass counts for Claude Code only until 2027-01-01.
-  `pnpm scenarios:live` writes it into `<journey ID>.json`. See "The result" in `packages/scenarios/AGENTS.md`.
+  `pnpm scenarios:live` writes it into `<journey ID>.json`. See "The result" in `packages/scenarios/live-run.md`.
 - A picture compare is the result of a reviewer that compares a picture of the built screen with the
   prototype: `{ "kind": "picture-compare", "row": "<ID>", "agrees": true }`.
 
