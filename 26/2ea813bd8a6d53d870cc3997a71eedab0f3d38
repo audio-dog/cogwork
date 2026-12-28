@@ -1,0 +1,19 @@
+docs/adr/0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md
+  s_108430d8997727::t_7e7c85e984bdab 151-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "262ea813bd8a6d53d870cc3997a71eedab0f3d38",
+  "prompts": {},
+  "sessions": {
+    "s_108430d8997727": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e9113bf-59bf-4579-8af1-e2ac0a9244a9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
