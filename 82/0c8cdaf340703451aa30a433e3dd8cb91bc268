@@ -1,0 +1,19 @@
+configs/lint/tests/scenario-instance.test.mjs
+  s_723984bd214891::t_fe0a8f2833b44b 1-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "820c8cdaf340703451aa30a433e3dd8cb91bc268",
+  "prompts": {},
+  "sessions": {
+    "s_723984bd214891": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aeb7fddb6771c6925",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
