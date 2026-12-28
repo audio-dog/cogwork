@@ -10,13 +10,13 @@ import {
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
 
 import {
   type CreateIssueInput,
   convergeTrackerState,
   emptyTriggerRead,
   IssueTrackerError,
+  type LabelTimesAndBlockers,
   type ListedTrackerItem,
   isParkNoticeMarker,
   providerWorkContext,
@@ -34,6 +34,8 @@ import {
   trustedAuthor,
 } from "./client";
 import { machineAuthored } from "./feedback";
+import { readBlockedIssues } from "./host-blocked-issues";
+import { blockerIdOf, issueNumberOf, itemId } from "./host-item-ids";
 import { wireCodec } from "./markers";
 import { type BotAllowlist, sourceControlTargetFor } from "./source-control-target";
 
@@ -62,27 +64,12 @@ export const targetFor = (workspace: WorkspaceIssueTrackerBinding) => {
 
 const sinceQuery = (since: number) => (since > 0 ? { since } : {});
 
-const decodeItemId = Schema.decodeUnknownEffect(WorkItemId);
-
 const authoredByPerson = (trust: AuthorTrust, botAllowlist: BotAllowlist) => (comment: RawIssueComment) => {
   const { authorLogin, authorAssociation } = comment;
   const notPerson = authorLogin === null || machineAuthored(botAllowlist)({ ...comment, authorLogin });
   if (notPerson) return Effect.succeed(false);
   return trust({ authorLogin, authorAssociation });
 };
-const itemId = (issueNumber: number) => decodeItemId(`#${issueNumber}`).pipe(Effect.orDie);
-
-const issueNumberOf = Effect.fn("github.issueNumberOf")(function* (id: string) {
-  const parsed = Number.parseInt(id.replace(/^#/, ""), 10);
-  if (Number.isNaN(parsed)) {
-    return yield* new IssueTrackerError({
-      reason: "unavailable",
-      message: `unrecognized work item id ${id}`,
-    });
-  }
-  return parsed;
-});
-
 const notGitHub = (workspace: WorkspaceIssueTrackerBinding) =>
   new IssueTrackerError({
     reason: "unavailable",
@@ -295,10 +282,16 @@ export const issueReadsOf = (client: GitHubClientService) => {
     ) {
       const { target, number } = yield* issueRef(workspace, id);
       const blockers = yield* client.listOpenBlockers(target, number);
-      const ownRepository = `${target.owner}/${target.name}`.toLowerCase();
-      return blockers.map(({ number: blocker, repository }) =>
-        repository.toLowerCase() === ownRepository ? `#${blocker}` : `${repository}#${blocker}`,
-      );
+      return blockers.map(blockerIdOf(target));
+    }),
+    labelTimesAndBlockers: Effect.fn("github.labelTimesAndBlockers")(function* (
+      workspace: WorkspaceIssueTrackerBinding,
+      ids: ReadonlyArray<WorkItemId>,
+      labels: ReadonlyArray<string>,
+    ) {
+      const target = targetFor(workspace);
+      if (Option.isNone(target)) return new Map<WorkItemId, LabelTimesAndBlockers>();
+      return yield* readBlockedIssues(client, target.value, ids, labels);
     }),
     listLabels: Effect.fn("github.listLabels")(function* (workspace: WorkspaceIssueTrackerBinding) {
       const target = targetFor(workspace);

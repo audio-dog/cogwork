@@ -14,6 +14,7 @@ import type { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { PullRequestStack } from "../source-control";
 import { isoMillis } from "../time";
 import { actionsJobLogExcerpt } from "./actions-job-log";
+import * as BlockedIssueClient from "./client-blocked-issues";
 import * as BranchClient from "./client-branches";
 import * as IssueClient from "./client-issues";
 import * as PullClient from "./client-pulls";
@@ -288,6 +289,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     return user.login;
   });
   const issues = IssueClient.make(transport);
+  const blockedIssues = BlockedIssueClient.make(transport);
   const pulls = PullClient.make(transport);
   const stacks = StackClient.make(transport);
   const branches = BranchClient.make(transport);
@@ -330,6 +332,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       return { remaining: core.remaining, resetAt: isoMillis(core.reset * 1000) };
     }),
     ...issues,
+    ...blockedIssues,
     ...pulls,
     ...stacks,
     ...branches,
