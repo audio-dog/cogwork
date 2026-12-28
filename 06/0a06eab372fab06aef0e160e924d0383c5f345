@@ -1,0 +1,19 @@
+packages/scenarios/src/abilities/window-settings.mjs
+  s_d3f7a2ddc51545::t_6746fb9cf94ea2 47-54,65,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "060a06eab372fab06aef0e160e924d0383c5f345",
+  "prompts": {},
+  "sessions": {
+    "s_d3f7a2ddc51545": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "038e0310-cf92-4204-be80-838d04827c0f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
