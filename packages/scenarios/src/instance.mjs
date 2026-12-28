@@ -5,6 +5,7 @@ import path from "node:path";
 import { loadAbilities } from "./ability.mjs";
 import { makeFakeGitHub } from "./fake-github.mjs";
 import { startFakeNetwork } from "./fake-network.mjs";
+import { reachesHost } from "./live-run.ts";
 
 const repository = path.resolve(import.meta.dirname, "../../..");
 const appCheckout = process.env.COGWORK_SCENARIO_APP_DIR ?? repository;
@@ -40,8 +41,8 @@ const requireBuild = () =>
  * @property {string} home
  * @property {string} dataFolder The Data folder of the instance.
  * @property {string[]} path The folders of the `PATH`.
- * @property {Record<string, string>} env The variables of the launch. The Data folder, the `PATH` and the
- *   variables of the proxy come after them.
+ * @property {Record<string, string>} env The variables of the launch. The Data folder, `HOME`, the `PATH`
+ *   and the variables of the proxy come after them.
  * @property {string[]} args The arguments of the launch. The first one is the folder of the app.
  * @property {(hosts: Record<string, import("node:http").RequestListener>, options: { provider: string }) => void} addHosts
  *   Adds fake hosts to the proxy. Call it in the part `prepare` of an ability: the certificate of the
@@ -55,13 +56,15 @@ const requireBuild = () =>
  * @property {import("./fake-network.mjs").FakeNetwork} network
  */
 
-const makeHosts = () => {
+const makeHosts = (realHosts = []) => {
   const hosts = {};
   const providers = new Map();
   const hostsOf = (provider) => providers.get(provider) ?? [];
   const addHosts = (added, { provider }) => {
     const names = Object.keys(added);
-    const taken = names.find((name) => Object.hasOwn(hosts, name));
+    const taken = names.find(
+      (name) => Object.hasOwn(hosts, name) || realHosts.some((host) => reachesHost(host, name)),
+    );
     if (taken !== undefined) throw new Error(`The proxy of the instance has the host ${taken} already.`);
     Object.assign(hosts, added);
     providers.set(provider, [...hostsOf(provider), ...names]);
@@ -101,7 +104,7 @@ const fillInstance = async (folder, live, options) => {
     }),
   );
   const github = await makeFakeGitHub(folder, home);
-  const { hosts, addHosts, hostsOf } = makeHosts();
+  const { hosts, addHosts, hostsOf } = makeHosts(live?.hosts);
   addHosts({ "api.github.com": github.handle }, { provider: "github" });
   const instance = {
     folder,
@@ -123,9 +126,6 @@ const fillInstance = async (folder, live, options) => {
       // Without this, the desktop app puts the PATH of a login shell before the PATH below, and a
       // real Harness CLI in that PATH comes before the fake one.
       COGWORK_SKIP_LOGIN_SHELL: "1",
-      // `~/.agents`, the `gh` login, and the Git settings are in the home folder and not in the
-      // Data folder. The test suites of Git and Cargo give each test its own `HOME` for the same reason.
-      HOME: home,
       // The app shows a time in the time zone of the machine, and a picture must not depend on it.
       TZ: "UTC",
     },
@@ -146,6 +146,9 @@ const fillInstance = async (folder, live, options) => {
         ...instance.env,
         ...network.environment,
         COGWORK_HOME: instance.dataFolder,
+        // `~/.agents`, the `gh` login, and the Git settings are in the home folder and not in the
+        // Data folder. The test suites of Git and Cargo give each test its own `HOME` for the same reason.
+        HOME: instance.home,
         PATH: instance.path.join(":"),
       },
     },

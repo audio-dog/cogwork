@@ -43,6 +43,11 @@ const electronHold = path.join(import.meta.dirname, "electron-hold.cjs");
 // `cogwork.mjs` adds these to `cogwork` after the start.
 const fixtureParts = ["capture", "step"];
 
+const absences = {
+  app: "The app of the instance does not run.",
+  window: "The app of the instance does not run, or it has no window yet.",
+};
+
 const contexts = new WeakMap();
 
 const settingsOf = (live) =>
@@ -79,23 +84,21 @@ const runEach = async (steps) => {
 export const applicationOf = (cogwork) => contexts.get(cogwork).app;
 
 /**
- * Starts the built desktop app on a new instance.
- *
  * @template [Verbs=unknown]
  * @param {CogworkOptions} [options]
  * @returns {Promise<StartedCogwork<Verbs>>}
  */
 export const startCogwork = async (options = {}) => {
   const { live } = options;
-  // An ability takes effect when its file is in the folder. Do not name an ability here: the tickets
-  // of the abilities run beside each other, and they then change the same file.
+  // A new ability takes effect when its file is in the folder, with no change to a different file. So
+  // name no ability here.
   const abilities = await loadAbilities(options.abilityFolder);
   const instance = await prepareInstance(live, options);
   const running = { app: undefined, window: undefined };
-  const openings = [];
+  const windowErrors = [];
 
   const present = (part) => {
-    if (running[part] === undefined) throw new Error(`The instance has no ${part}: the app does not run.`);
+    if (running[part] === undefined) throw new Error(absences[part]);
     return running[part];
   };
   const cogwork = {
@@ -139,10 +142,11 @@ export const startCogwork = async (options = {}) => {
     });
     running.app = app;
     app.on("close", () => Object.assign(running, { app: undefined, window: undefined }));
+    const openings = [];
     app.on("window", (window) => {
       const opening = openWindow(app, window);
       // `stop` reports the error of a window that opens after the start.
-      opening.catch(() => {});
+      opening.catch((error) => windowErrors.push(error));
       openings.push(opening);
     });
     await runParts((ability) => ability.onStart?.(app, context));
@@ -157,7 +161,7 @@ export const startCogwork = async (options = {}) => {
     if (state.stopped) return;
     state.stopped = true;
     await runEach([
-      () => Promise.all(openings),
+      ...windowErrors.map((error) => () => Promise.reject(error)),
       ...abilities.map((ability) => () => ability.stop?.(context)),
       () => running.app?.close(),
       () => beforeRemove?.(),

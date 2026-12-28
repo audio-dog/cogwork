@@ -17,7 +17,7 @@ import { pathToFileURL } from "node:url";
  * @property {(instance: import("./instance.mjs").Instance, options: import("./start-cogwork.mjs").CogworkOptions) => unknown} [prepare]
  *   Runs one time, before the first start of the app. It can write files, add hosts with
  *   `instance.addHosts`, and give `dataFolder`, `path`, `env` and `args` a new value.
- *   `pnpm scenarios:open` runs this part too, in plain Node.
+ *   `pnpm scenarios:open` runs this part too, in plain Node, so the file and its imports must load there.
  * @property {(app: import("@playwright/test").ElectronApplication, context: AbilityContext) => unknown} [onStart]
  *   Runs in each start of the app, before the code of the app gets the event `ready`.
  * @property {(window: import("@playwright/test").Page, context: AbilityContext) => unknown} [onWindow]
