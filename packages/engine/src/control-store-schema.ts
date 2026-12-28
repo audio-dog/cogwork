@@ -122,6 +122,10 @@ export const coordinationSourceRevisions = sqliteTable(
   ],
 );
 
+// SQLite reads the expression from an index only when a query repeats it, so the index and the read
+// of the processed admissions share this text.
+export const admissionPayloadWithoutProse = `json_remove("payload", '$.event.workContext', '$.event.payload.title', '$.event.payload.attendees', '$.event.payload.calendarEvent', '$.event.payload.summary', '$.event.payload.transcript')`;
+
 export const triggerAdmissions = sqliteTable(
   "trigger_admissions",
   {
@@ -142,6 +146,11 @@ export const triggerAdmissions = sqliteTable(
       table.revision,
       table.workflow,
       table.trigger,
+    ),
+    index("trigger_admissions_processed_item_without_prose").on(
+      table.processed,
+      table.workItem,
+      sql.raw(admissionPayloadWithoutProse),
     ),
     check("trigger_admissions_payload_json", sql`json_valid(${table.payload})`),
   ],
@@ -381,6 +390,7 @@ export const runs = sqliteTable(
     startedAt: integer("started_at").notNull(),
     endedAt: integer("ended_at"),
     eventCount: integer("event_count").notNull().default(0),
+    eventBytes: integer("event_bytes"),
     eventsPrunedAt: integer("events_pruned_at"),
   },
   (table) => [index("runs_started_at").on(desc(table.startedAt))],

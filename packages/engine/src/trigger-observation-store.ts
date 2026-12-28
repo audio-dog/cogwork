@@ -1,4 +1,4 @@
-import { keyOf, type WorkItemKey } from "@cogwork/contracts";
+import { keyOf, type RunPlanWorkContextProse, type WorkItemKey } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -8,6 +8,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { ControlStore } from "./control-store";
+import { admissionPayloadWithoutProse } from "./control-store-schema";
 import {
   admissionKey,
   checkpointOf,
@@ -15,6 +16,7 @@ import {
   sameRevision,
   subscriptionKey,
   TriggerAdmission,
+  TriggerAdmissionWithoutProse,
 } from "./trigger-observation-admission";
 import type { TriggerSubscription } from "./trigger-source";
 
@@ -38,7 +40,13 @@ type AdmissionOutcome = "acted" | "withdrawn";
 
 export interface TriggerObservationStoreService {
   readonly admissions: Effect.Effect<ReadonlyArray<TriggerAdmission>, TriggerObservationStoreError>;
-  readonly processed: Effect.Effect<ReadonlyArray<TriggerAdmission>, TriggerObservationStoreError>;
+  readonly processed: Effect.Effect<
+    ReadonlyArray<TriggerAdmissionWithoutProse>,
+    TriggerObservationStoreError
+  >;
+  readonly workContextOf: (
+    admission: TriggerAdmissionWithoutProse,
+  ) => Effect.Effect<RunPlanWorkContextProse | undefined, TriggerObservationStoreError>;
   readonly putAll: (
     admissions: ReadonlyArray<TriggerAdmission>,
   ) => Effect.Effect<void, TriggerObservationStoreError>;
@@ -70,6 +78,13 @@ const decodeAdmission = Schema.decodeUnknownEffect(admissionJson);
 const storeError = (error: Error) => new TriggerObservationStoreError({ message: String(error) });
 const decodeStoredAdmission = ({ payload }: StoredAdmission) =>
   Effect.mapError(decodeAdmission(payload), storeError);
+const decodeAdmissionWithoutProse = Schema.decodeUnknownEffect(
+  Schema.fromJsonString(TriggerAdmissionWithoutProse),
+);
+const decodeStoredAdmissionWithoutProse = ({ payload }: StoredAdmission) =>
+  Effect.mapError(decodeAdmissionWithoutProse(payload), storeError);
+const withoutProse = (admission: TriggerAdmission) =>
+  encodeAdmission(admission).pipe(Effect.flatMap(decodeAdmissionWithoutProse), Effect.orDie);
 const checkpointsOf = (rows: ReadonlyArray<StoredCheckpoint>): Checkpoints =>
   new Map(
     rows.map(({ workflow, trigger, active, checkpointMillis }) => [
@@ -183,7 +198,15 @@ export const makeMemoryTriggerObservationStore = Effect.gen(function* () {
     Ref.update(admissions, (current) => settledAdmissions(current, admission, outcome));
   return {
     admissions: Effect.map(Ref.get(admissions), (current) => [...current.pending.values()]),
-    processed: Effect.map(Ref.get(admissions), (current) => [...current.processed.values()]),
+    processed: Effect.flatMap(Ref.get(admissions), (current) =>
+      Effect.forEach(current.processed.values(), withoutProse, { concurrency: 1 }),
+    ),
+    workContextOf: (admission) =>
+      Effect.map(
+        Ref.get(admissions),
+        ({ pending, processed }) =>
+          (pending.get(admissionKey(admission)) ?? processed.get(admissionKey(admission)))?.event.workContext,
+      ),
     putAll: (batch) => completionGate.withPermit(putAll(batch)),
     complete: (admission, outcome) => completionGate.withPermit(settle(admission, outcome)),
     fanOut: (admission, children) =>
@@ -232,7 +255,7 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
     );
   const write = <A, E extends Error, R>(statements: Effect.Effect<A, E, R>) =>
     controlStore.withWrite(sql.withTransaction(statements)).pipe(Effect.asVoid, Effect.mapError(storeError));
-  const admissionRow = (admission: TriggerAdmission) =>
+  const admissionRow = (admission: TriggerAdmissionWithoutProse) =>
     sql.and([
       sql`work_item = ${keyOf(admission.event.key)}`,
       sql`revision = ${admission.event.revision}`,
@@ -260,11 +283,15 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
     processes(admission, outcome)
       ? processStatements(admission)
       : sql`DELETE FROM trigger_admissions WHERE ${admissionRow(admission)} AND processed = 0`;
-  const readAdmissions = (processed: 0 | 1) =>
-    sql<StoredAdmission>`SELECT payload FROM trigger_admissions WHERE processed = ${processed}`.pipe(
-      Effect.mapError(storeError),
-      Effect.flatMap((rows) => Effect.forEach(rows, decodeStoredAdmission, { concurrency: 1 })),
-    );
+  const workContextOf = Effect.fn("TriggerObservationStore.workContextOf")(function* (
+    admission: TriggerAdmissionWithoutProse,
+  ) {
+    const [row] = yield* sql<StoredAdmission>`
+      SELECT payload FROM trigger_admissions WHERE ${admissionRow(admission)}
+    `.pipe(Effect.mapError(storeError));
+    if (row === undefined) return undefined;
+    return (yield* decodeStoredAdmission(row)).event.workContext;
+  });
   const activateStatements = (subscriptions: ReadonlyArray<TriggerSubscription>, atMillis: number) =>
     sql<StoredCheckpoint>`
       SELECT workflow, trigger, active, checkpoint_millis AS checkpointMillis
@@ -290,8 +317,18 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
       ),
     );
   return {
-    admissions: readAdmissions(0),
-    processed: readAdmissions(1),
+    admissions:
+      sql<StoredAdmission>`SELECT payload FROM trigger_admissions WHERE processed = 0 ORDER BY rowid`.pipe(
+        Effect.mapError(storeError),
+        Effect.flatMap((rows) => Effect.forEach(rows, decodeStoredAdmission, { concurrency: 1 })),
+      ),
+    processed: sql<StoredAdmission>`
+      SELECT ${sql.literal(admissionPayloadWithoutProse)} AS payload FROM trigger_admissions WHERE processed = 1 ORDER BY rowid
+    `.pipe(
+      Effect.mapError(storeError),
+      Effect.flatMap((rows) => Effect.forEach(rows, decodeStoredAdmissionWithoutProse, { concurrency: 1 })),
+    ),
+    workContextOf,
     putAll: (admissions) => completionGate.withPermit(write(putStatements(admissions))),
     complete: (admission, outcome) => completionGate.withPermit(write(settleStatements(admission, outcome))),
     fanOut: (admission, children) =>

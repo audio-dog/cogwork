@@ -14,7 +14,7 @@ import type { RegisteredWorkspace } from "./projector";
 import { providerPollInterval, providerSubject } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
 import { RequestCaller } from "./request-budget";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import { admissionKey, type TriggerAdmissionWithoutProse } from "./trigger-observation-admission";
 import { AssigneeGate, layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import {
@@ -50,12 +50,15 @@ const sweepFailure = (error: Error | string) =>
 const servesSystems = (systems: ReadonlySet<string>, trackerType: string) =>
   systems.size === 0 || trackerSystems.some((system) => systems.has(system) && trackerType === system);
 
-const withSweepTime = (times: ReadonlyMap<string, number>, admission: TriggerAdmission) => {
+const withSweepTime = (times: ReadonlyMap<string, number>, admission: TriggerAdmissionWithoutProse) => {
   const item = keyOf(admission.event.key);
   return new Map(times).set(item, Math.max(times.get(item) ?? 0, admission.event.atMillis));
 };
 
-const withLatestAdmission = (items: ReadonlyMap<string, TriggerAdmission>, admission: TriggerAdmission) => {
+const withLatestAdmission = (
+  items: ReadonlyMap<string, TriggerAdmissionWithoutProse>,
+  admission: TriggerAdmissionWithoutProse,
+) => {
   const item = keyOf(admission.event.key);
   const current = items.get(item);
   return current === undefined || current.event.atMillis < admission.event.atMillis
@@ -64,10 +67,11 @@ const withLatestAdmission = (items: ReadonlyMap<string, TriggerAdmission>, admis
 };
 
 const workflowCandidateOf = (
-  admission: TriggerAdmission,
+  admission: TriggerAdmissionWithoutProse,
   view: CoordinationView,
   state: string,
   sweptAt: ReadonlyMap<string, number>,
+  loadWorkContext: SweepCandidate["loadWorkContext"],
 ): ReadonlyArray<SweepCandidate> =>
   state === "parked" && view.park !== null
     ? [
@@ -80,7 +84,7 @@ const workflowCandidateOf = (
             view.park.atMillis,
             sweptAt.get(keyOf(admission.event.key)) ?? 0,
           ),
-          loadWorkContext: Effect.sync(() => admission.event.workContext),
+          loadWorkContext,
           pullRequest: admission.event.pullRequest,
         },
       ]
@@ -179,22 +183,26 @@ export const make = Effect.gen(function* () {
     state: string,
     sweptAt: ReadonlyMap<string, number>,
   ) {
-    const admissions = yield* Effect.all([store.admissions, store.processed], { concurrency: 1 }).pipe(
-      Effect.map((all) => all.flat()),
+    const pending = yield* store.admissions;
+    const pendingWorkContexts = new Map(
+      pending.map((admission) => [admissionKey(admission), Effect.sync(() => admission.event.workContext)]),
     );
-    const latest = admissions
+    const loadWorkContext = (admission: TriggerAdmissionWithoutProse) =>
+      pendingWorkContexts.get(admissionKey(admission)) ??
+      store.workContextOf(admission).pipe(Effect.mapError(sweepFailure));
+    const latest = [...pending, ...(yield* store.processed)]
       .filter(
         (admission) =>
           admission.subscription.workflow === subscription.workflow &&
           admission.event.entry !== sweepKey &&
           !WorkItemRef.guards.Issue(admission.event.key),
       )
-      .reduce(withLatestAdmission, new Map<string, TriggerAdmission>());
+      .reduce(withLatestAdmission, new Map<string, TriggerAdmissionWithoutProse>());
     return yield* Effect.forEach(
       [...latest.values()],
       (admission) =>
         Effect.map(coordination.read(admission.event.key), (view) =>
-          workflowCandidateOf(admission, view, state, sweptAt),
+          workflowCandidateOf(admission, view, state, sweptAt, loadWorkContext(admission)),
         ),
       { concurrency: 1 },
     ).pipe(Effect.map((candidates) => candidates.flat()));

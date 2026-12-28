@@ -9,7 +9,12 @@ import * as Schema from "effect/Schema";
 
 import { matchesScheduledInstant } from "./clock-source";
 import type { TriggerAdmission } from "./trigger-observation-admission";
-import type { TriggerEvent, TriggerSource, TriggerSubscription } from "./trigger-source";
+import type {
+  TriggerEvent,
+  TriggerEventWithoutProse,
+  TriggerSource,
+  TriggerSubscription,
+} from "./trigger-source";
 
 export const failingTriggerFilters = (subscription: TriggerSubscription, event: TriggerEvent) =>
   subscription.filters.filter((filter) => !event.passes?.includes(filter));
@@ -31,7 +36,7 @@ export const passesTriggerFilters = (subscription: TriggerSubscription, event: T
 
 const addressesSubscription = (
   subscription: TriggerSubscription,
-  event: TriggerEvent,
+  event: TriggerEventWithoutProse,
   observed: ReadonlyMap<string, string>,
 ) => {
   const sameScheduleWorkflow =
@@ -60,7 +65,7 @@ const addressesSubscription = (
 
 export const addressedSubscriptions = (
   subscriptions: ReadonlyArray<TriggerSubscription>,
-  event: TriggerEvent,
+  event: TriggerEventWithoutProse,
 ) => {
   const observed = new Map((event.parameters ?? []).map(({ id, value }) => [id, value]));
   return subscriptions.filter((subscription) => addressesSubscription(subscription, event, observed));

@@ -36,6 +36,7 @@ import * as Option from "effect/Option";
 import * as SqlError from "effect/sql/SqlError";
 import * as Stream from "effect/Stream";
 
+import { appendRunEvent } from "./ledger-append-event";
 import {
   decodeAll,
   decodeEvent,
@@ -222,10 +223,14 @@ const make = Effect.fn("ledger.make")(function* () {
       if (record.id !== plan.id) {
         return yield* runPlanError(`Run ${record.id} does not match Plan ${plan.id}`);
       }
+      const values = runValues(record);
       yield* hardWrite(() =>
         sqlClient.withTransaction(
           Effect.gen(function* () {
-            yield* db.insert(runs).values(runValues(record)).run();
+            yield* db
+              .insert(runs)
+              .values({ ...values, eventBytes: 0 })
+              .run();
             yield* db
               .insert(runPlans)
               .values({ runId: record.id, plan: yield* encodeRunPlan(plan) })
@@ -248,7 +253,11 @@ const make = Effect.fn("ledger.make")(function* () {
     insertRun: (record: RunRecord) => {
       const values = runValues(record);
       return write("insertRun", () =>
-        db.insert(runs).values(values).onConflictDoUpdate({ target: runs.id, set: values }).run(),
+        db
+          .insert(runs)
+          .values({ ...values, eventBytes: 0 })
+          .onConflictDoUpdate({ target: runs.id, set: values })
+          .run(),
       );
     },
 
@@ -430,43 +439,11 @@ const make = Effect.fn("ledger.make")(function* () {
       ).pipe(Effect.map((rows) => rows[0]?.count ?? 0)),
 
     appendEvent: Effect.fn("RunLedger.appendEvent")(function* (runId: RunId, event: RunEvent) {
-      const values = {
-        runId,
-        seq: event.seq,
-        type: event.type,
-        name: event.name,
-        data: event.data,
-        at: event.atMillis,
-      };
       yield* write("appendEvent", () =>
-        sqlClient
-          .withTransaction(
-            Effect.gen(function* () {
-              const inserted = yield* db
-                .insert(runEvents)
-                .values(values)
-                .onConflictDoNothing()
-                .returning({ seq: runEvents.seq })
-                .all();
-              if (inserted.length === 0) {
-                yield* db
-                  .update(runEvents)
-                  .set(values)
-                  .where(and(eq(runEvents.runId, runId), eq(runEvents.seq, event.seq)))
-                  .run();
-                return;
-              }
-              yield* db
-                .update(runs)
-                .set({ eventCount: sql`${runs.eventCount} + 1` })
-                .where(eq(runs.id, runId))
-                .run();
-            }),
-          )
-          .pipe(
-            Effect.trackDuration(runLedgerAppendDuration),
-            Effect.tap(() => RunLedger.logRunEventAppended(event)),
-          ),
+        appendRunEvent(db, sqlClient, runId, event).pipe(
+          Effect.trackDuration(runLedgerAppendDuration),
+          Effect.tap(() => RunLedger.logRunEventAppended(event)),
+        ),
       );
     }),
 

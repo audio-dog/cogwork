@@ -22,19 +22,20 @@ import * as Predicate from "effect/Predicate";
 import { Coordination, type CoordinationView } from "./coordination";
 import { RunLedger } from "./run-ledger";
 import { TriggerObservation } from "./trigger-observation";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmissionWithoutProse } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
-import { type TriggerEvent, TriggerEventPayload } from "./trigger-source";
+import { type TriggerEventWithoutProse, TriggerEventPayloadWithoutProse } from "./trigger-source";
 import { Workflows } from "./workflow";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 
-const skipReasonOfPayload = TriggerEventPayload.match({
+const skipReasonOfPayload = TriggerEventPayloadWithoutProse.match({
   GranolaNote: () => null,
   GranolaNoteRejected: ({ reason }) => reason,
   NoLongerMatches: ({ reason }) => reason,
 });
 
-const skipReasonOf = ({ payload }: TriggerEvent) => (payload ? skipReasonOfPayload(payload) : null);
+const skipReasonOf = ({ payload }: TriggerEventWithoutProse) =>
+  payload ? skipReasonOfPayload(payload) : null;
 
 export const parkCommandsByReason = {
   Stuck: ["hand-back"],
@@ -87,21 +88,21 @@ const summaryByReason = {
 
 export const parkSummary = (reason: ParkReason) => ParkReason.match(reason, summaryByReason);
 
-const itemWorkflowOf = (admission: TriggerAdmission) =>
+const itemWorkflowOf = (admission: TriggerAdmissionWithoutProse) =>
   `${keyOf(admission.event.key)}:${admission.subscription.workflow}`;
 
-const byArrival = (admissions: ReadonlyArray<TriggerAdmission>) =>
+const byArrival = (admissions: ReadonlyArray<TriggerAdmissionWithoutProse>) =>
   admissions.toSorted((left, right) => left.event.atMillis - right.event.atMillis);
 
-const parkedAdmissions = (admissions: ReadonlyArray<TriggerAdmission>) =>
+const parkedAdmissions = (admissions: ReadonlyArray<TriggerAdmissionWithoutProse>) =>
   byArrival(admissions).filter(
     (admission, index, ordered) =>
       ordered.findIndex((candidate) => itemWorkflowOf(candidate) === itemWorkflowOf(admission)) === index,
   );
 
 const latestProcessedOf = (
-  processed: ReadonlyArray<TriggerAdmission>,
-  pending: ReadonlyArray<TriggerAdmission>,
+  processed: ReadonlyArray<TriggerAdmissionWithoutProse>,
+  pending: ReadonlyArray<TriggerAdmissionWithoutProse>,
   stackedItems: ReadonlySet<string>,
 ) => {
   const pendingKeys = new Set(pending.map(itemWorkflowOf));
@@ -128,12 +129,12 @@ const oneStackedOnClosedPerItem = <Park extends { readonly item: WorkItemRef; re
   );
 
 interface ParkSources {
-  readonly admissions: ReadonlyArray<TriggerAdmission>;
+  readonly admissions: ReadonlyArray<TriggerAdmissionWithoutProse>;
   readonly plans: ReadonlyArray<WorkflowActionPlan>;
   readonly records: ReadonlyMap<string, WorkflowList["workflows"][number]>;
 }
 
-const parkOf = (admission: TriggerAdmission, view: CoordinationView, sources: ParkSources) => {
+const parkOf = (admission: TriggerAdmissionWithoutProse, view: CoordinationView, sources: ParkSources) => {
   const operation = {
     workflow: admission.subscription.workflow,
     operation: admission.subscription.operation,
@@ -169,7 +170,7 @@ const parkOf = (admission: TriggerAdmission, view: CoordinationView, sources: Pa
   });
 };
 
-const skippedEventsOf = (admission: TriggerAdmission, workflow: string) => {
+const skippedEventsOf = (admission: TriggerAdmissionWithoutProse, workflow: string) => {
   const reason = skipReasonOf(admission.event);
   return admission.subscription.workflow === workflow && reason !== null
     ? [{ summary: admission.event.entry, reason, atMillis: admission.event.atMillis }]
@@ -179,7 +180,7 @@ const skippedEventsOf = (admission: TriggerAdmission, workflow: string) => {
 const skippedOf = (
   workflow: WorkflowId,
   plans: ReadonlyArray<WorkflowActionPlan>,
-  processed: ReadonlyArray<TriggerAdmission>,
+  processed: ReadonlyArray<TriggerAdmissionWithoutProse>,
 ) => ({
   workflow,
   steps: plans
@@ -204,7 +205,7 @@ export const make = Effect.gen(function* () {
   const ledger = yield* RunLedger;
   const observation = yield* TriggerObservation;
 
-  const stillHeld = (admissions: ReadonlyArray<TriggerAdmission>) =>
+  const stillHeld = (admissions: ReadonlyArray<TriggerAdmissionWithoutProse>) =>
     Effect.filter(admissions, (admission) =>
       Effect.map(observation.ended(admission.event), (ended) => !ended),
     );
@@ -220,14 +221,14 @@ export const make = Effect.gen(function* () {
       );
   };
 
-  const stackedItemsOf = (processed: ReadonlyArray<TriggerAdmission>) =>
+  const stackedItemsOf = (processed: ReadonlyArray<TriggerAdmissionWithoutProse>) =>
     Effect.forEach(
       new Set(processed.flatMap(({ event: { key } }) => (isTrackerItem(key) ? [key.workspace] : []))),
       (workspace) => coordination.stackedOnIn(workspace),
       { concurrency: 1 },
     ).pipe(Effect.map((records) => new Set(records.flat().map(({ item }) => keyOf(item)))));
 
-  const parksOf = (candidates: ReadonlyArray<TriggerAdmission>, sources: ParkSources) =>
+  const parksOf = (candidates: ReadonlyArray<TriggerAdmissionWithoutProse>, sources: ParkSources) =>
     Effect.forEach(
       candidates,
       (admission) =>
@@ -236,7 +237,7 @@ export const make = Effect.gen(function* () {
     );
 
   const stackedOnClosedParksOf = Effect.fn("WorkflowAttention.stackedOnClosedParksOf")(function* (
-    processed: ReadonlyArray<TriggerAdmission>,
+    processed: ReadonlyArray<TriggerAdmissionWithoutProse>,
     sources: ParkSources,
   ) {
     const stackedItems = yield* stackedItemsOf(processed);
@@ -246,8 +247,8 @@ export const make = Effect.gen(function* () {
   });
 
   const attentionOf = Effect.fn("WorkflowAttention.attentionOf")(function* (
-    admissions: ReadonlyArray<TriggerAdmission>,
-    processed: ReadonlyArray<TriggerAdmission>,
+    admissions: ReadonlyArray<TriggerAdmissionWithoutProse>,
+    processed: ReadonlyArray<TriggerAdmissionWithoutProse>,
     plans: ReadonlyArray<WorkflowActionPlan>,
     listed: WorkflowList,
   ) {
