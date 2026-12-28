@@ -1,0 +1,139 @@
+apps/cli/scripts/count-worktree-git-invocations.ts
+  s_385a97c709d805::t_daa7086ded017c 2-8
+apps/cli/src/login.test.ts
+  s_385a97c709d805::t_f282468e1a392b 2
+apps/cli/src/rpc.ts
+  s_385a97c709d805::t_5c26d06c643e86 7-16
+apps/cli/src/worktree-commands.ts
+  s_385a97c709d805::t_f27bbcf1a43351 4,10
+configs/lint/oxlint/module-table.ts
+  s_385a97c709d805::t_77608443fd9208 34
+packages/engine/package.json
+  s_385a97c709d805::t_bf0b80a77366c0 7-8
+packages/engine/src/daemon-composition-fixtures.ts
+  s_385a97c709d805::t_2d0ab453fb1fd1 38-39
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_385a97c709d805::t_a04dfff3e85132 11
+packages/engine/src/daemon-engine.ts
+  s_385a97c709d805::t_4b14815a174a15 30-32
+packages/engine/src/github/provider.ts
+  s_385a97c709d805::t_57f3dd14a52750 12-13
+packages/engine/src/index.ts
+  s_385a97c709d805::t_ab8a6237813c23 10-13,37
+packages/engine/src/maintenance-request-counts.test.ts
+  s_385a97c709d805::t_3f383c2cb5e1b3 26-27
+packages/engine/src/publish-pull-request-tool-fixtures.ts
+  s_385a97c709d805::t_70d8855f822e93 19-22
+packages/engine/src/publish-pull-request-tool.test.ts
+  s_385a97c709d805::t_7d4fd0d3509067 10
+packages/engine/src/pull-request-publication-fixtures.ts
+  s_385a97c709d805::t_dbec668b13ab9f 3
+packages/engine/src/pull-request-publication-stack.ts
+  s_385a97c709d805::t_c38d9718b3e921 9
+packages/engine/src/pull-request-publication-verify.test.ts
+  s_385a97c709d805::t_65668f887401fd 6
+packages/engine/src/pull-request-publication.ts
+  s_385a97c709d805::t_84c335c80881d6 13-16
+packages/engine/src/registry-loading.ts
+  s_385a97c709d805::t_d299122a79960e 15
+packages/engine/src/registry.ts
+  s_385a97c709d805::t_00c5d3b306f23d 15
+packages/engine/src/restack-pull-request-tool.test.ts
+  s_385a97c709d805::t_692816bee8dbb0 6
+packages/engine/src/restack-pull-request-tool.ts
+  s_385a97c709d805::t_324c2c18451b06 11
+packages/engine/src/run-plan-resolution.ts
+  s_385a97c709d805::t_0c210e8e674ec1 44-46
+packages/engine/src/run-preparation.test.ts
+  s_385a97c709d805::t_dd3c5d60ef5498 31-32
+packages/engine/src/run-preparation.ts
+  s_385a97c709d805::t_4d5a70e6d1f144 31-35
+packages/engine/src/stack-selection.ts
+  s_385a97c709d805::t_aea7f777f16b24 5
+packages/engine/src/stack-state-tool.test.ts
+  s_385a97c709d805::t_fbf037a78f8974 8-11
+packages/engine/src/stack-state-tool.ts
+  s_385a97c709d805::t_77b5693f182c98 9-11
+packages/engine/src/stacks/tracker-trigger-source-stack.ts
+  s_385a97c709d805::t_6bb1d91118e589 4
+packages/engine/src/start-over-fixtures.ts
+  s_385a97c709d805::t_28381e842c6998 23
+packages/engine/src/start-over.test.ts
+  s_385a97c709d805::t_440c106d82a018 25-26
+packages/engine/src/start-over.ts
+  s_385a97c709d805::t_3b15b1684f7a36 22-23
+packages/engine/src/testing/git-invocation-counting.test.ts
+  s_385a97c709d805::t_26f0c632b3adc4 5
+packages/engine/src/testing/git-invocation-counting.ts
+  s_385a97c709d805::t_3576c8020db193 6
+packages/engine/src/triggers/trigger-observation-assignees.ts
+  s_385a97c709d805::t_58ad7833182cc6 7
+packages/engine/src/workflow-action-entry.ts
+  s_385a97c709d805::t_26dcf5cc937abb 17
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_385a97c709d805::t_75c1972a817096 35
+packages/engine/src/workflow-action-plan-pull-requests.test.ts
+  s_385a97c709d805::t_0cb0bb229b9285 18-19
+packages/engine/src/workflow-action-plan.ts
+  s_385a97c709d805::t_f1534ff60f4522 31
+packages/engine/src/workflow-actions-publication.ts
+  s_385a97c709d805::t_ca65f98a21100e 5
+packages/engine/src/workflow-actions-source-control.test.ts
+  s_385a97c709d805::t_bb5d0702eb422d 20
+packages/engine/src/workflow-actions-source-control.ts
+  s_385a97c709d805::t_ed7ead176a81c7 16-17
+packages/engine/src/workflow-machine-readiness.ts
+  s_385a97c709d805::t_b503fad9b05ee5 27
+packages/engine/src/workflow-run-attempts.ts
+  s_385a97c709d805::t_418f5c0fc5e11c 21
+packages/engine/src/workflow-run-checkout.test.ts
+  s_385a97c709d805::t_7bfaa4d2ec8915 15-24
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_385a97c709d805::t_fe1834496a3c97 25
+packages/engine/src/workflow-run-engine-tools.ts
+  s_385a97c709d805::t_853264370ec47a 10-11
+packages/engine/src/workflow-run-execution-context.ts
+  s_385a97c709d805::t_b09b4296f03f0f 6
+packages/engine/src/workflow-run-fixtures.ts
+  s_385a97c709d805::t_5594d734d16f40 26
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_385a97c709d805::t_a580c6efb9e67a 23
+packages/engine/src/workflow-run-retry.test.ts
+  s_385a97c709d805::t_2410af35cc8fa7 19-20
+packages/engine/src/workflow-run-touchpoints.ts
+  s_385a97c709d805::t_ceee57936e1b24 17-19
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  s_385a97c709d805::t_202daa8dc6a39a 17-18
+packages/engine/src/workflow-run.ts
+  s_385a97c709d805::t_fd124ef5152410 29
+packages/engine/src/workspace-registry-fixtures.ts
+  s_385a97c709d805::t_ccb64ebd43ff45 13
+packages/engine/src/workspace-registry-repository.test.ts
+  s_385a97c709d805::t_d53ac7899634c2 13
+packages/engine/src/worktree-item.ts
+  s_385a97c709d805::t_8a684cd6c6a64f 4
+packages/engine/src/worktree-maintenance.ts
+  s_385a97c709d805::t_97b610ef9daecb 7-8
+packages/engine/src/worktree-push.ts
+  s_385a97c709d805::t_718b448a98eecf 3-4
+packages/engine/src/worktree-setup-tool.test.ts
+  s_385a97c709d805::t_a18e4827c6b85f 11-14
+packages/engine/src/worktree-setup-tool.ts
+  s_385a97c709d805::t_26a557250386db 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69a2de5a7b16a99bae77b55a2930d0e170eeb0e0",
+  "prompts": {},
+  "sessions": {
+    "s_385a97c709d805": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ab079d946836a5b63",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
