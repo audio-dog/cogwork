@@ -1,0 +1,21 @@
+.github/workflows/pull-request.yml
+  s_da16d09d1e3900::t_1201650571aa94 149-152,154,204-207,218
+configs/lint/tests/scenario-instance.test.mjs
+  s_da16d09d1e3900::t_10e816d54cb2e0 51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eac1d27872770d28963f90419ce5354606ec4f60",
+  "prompts": {},
+  "sessions": {
+    "s_da16d09d1e3900": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60392015-edd2-43a1-9402-987c36b8866e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
