@@ -1,0 +1,19 @@
+packages/decisions/AGENTS.md
+  s_9609f9676dc1ee::t_b2bff8b65face9 20-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ad48b9a03e9e3d2eee3868e9abfb3c547b08321",
+  "prompts": {},
+  "sessions": {
+    "s_9609f9676dc1ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f70a7db-7e5f-4be8-9492-e2cd89c47ea3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
