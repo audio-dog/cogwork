@@ -2,6 +2,7 @@ import { keyOf, type WorkItemId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
@@ -79,6 +80,78 @@ describe("reads the blocked issues of a long list over more than one poll", () =
       assert.deepStrictEqual(sizes(perPoll), [51, 50, 20, 0]);
       assert.strictEqual(itemsOf(states).size, 121);
       assert.isTrue(states.every(({ conditions }) => conditions.length > 0));
+    }),
+  );
+
+  it.effect("reads 1,000 blocked issues on one poll when the tracker reads them together", () =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(pollStart);
+      const issues = Array.from({ length: 1_200 }, (_, index) =>
+        item(index + 1, { openBlockers: 1, changedAtMillis }),
+      );
+      const appliedAt = 700_000_000;
+      const readTogether = {
+        labelAppliedAt: new Map([
+          ["needs-triage", appliedAt],
+          ["ready", appliedAt],
+        ]),
+        openBlockerIds: ["#9000"],
+      };
+      const idsPerPoll = yield* Ref.make<ReadonlyArray<number>>([]);
+      const base = tracker({ labelled: issues });
+      const source = sourceOf("github", {
+        ...base,
+        labelTimesAndBlockers: (_workspace: WorkspaceIssueTrackerBinding, ids: ReadonlyArray<WorkItemId>) =>
+          Effect.as(
+            Ref.update(idsPerPoll, (counts) => [...counts, ids.length]),
+            new Map(ids.map((id) => [id, readTogether])),
+          ),
+      });
+      const ready = { ...labelled, parameters: [{ id: "label", value: "ready" }] };
+      const reports = yield* Queue.unbounded<ConditionState | TriggerEvent>();
+      yield* source.observe([labelled, ready]).pipe(
+        Stream.runForEach((report) => Queue.offer(reports, report)),
+        Effect.forkScoped,
+      );
+      const firstPoll = yield* Queue.takeN(reports, 1_000);
+      yield* TestClock.adjust("60 seconds");
+      const secondPoll = yield* Queue.takeN(reports, 200);
+      const states = [...firstPoll, ...secondPoll].filter(isConditionState);
+
+      assert.deepStrictEqual(yield* Ref.get(idsPerPoll), [1_000, 200]);
+      assert.strictEqual(itemsOf(states).size, issues.length);
+      assert.deepStrictEqual(
+        new Set(states.map(({ conditions }) => conditions.map(({ revision }) => revision).join())),
+        new Set([`label:needs-triage:${appliedAt}`]),
+      );
+      assert.deepStrictEqual(
+        new Set(states.flatMap(({ filters }) => filters.map(({ reason }) => reason))),
+        new Set(["blocked by #9000"]),
+      );
+    }),
+  );
+
+  it.effect("reads the unblocked issue first, then the batch, then at most 50 that the batch left out", () =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(pollStart);
+      const reads = yield* Ref.make<ReadonlyArray<string>>([]);
+      const record = (read: string) => Ref.update(reads, (earlier) => [...earlier, read]);
+      const base = tracker({ labelled: [...blocked, item(200)] });
+      const inBatch = numbers.slice(0, 60).map((number) => item(number).id);
+      const source = sourceOf("github", {
+        ...base,
+        labelAppliedAt: (workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) =>
+          Effect.andThen(record(id), base.labelAppliedAt(workspace, id)),
+        labelTimesAndBlockers: () =>
+          Effect.as(
+            record("batch"),
+            new Map(inBatch.map((id) => [id, { labelAppliedAt: new Map(), openBlockerIds: ["#9000"] }])),
+          ),
+      });
+      yield* observePolls(source, [labelled], 1);
+
+      const alone = numbers.slice(60, 110).map((number) => item(number).id);
+      assert.deepStrictEqual(yield* Ref.get(reads), [item(200).id, "batch", ...alone]);
     }),
   );
 
