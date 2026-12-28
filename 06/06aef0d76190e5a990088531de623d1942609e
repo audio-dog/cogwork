@@ -1,0 +1,19 @@
+configs/lint/tests/deletion-list-notifications.test.mjs
+  s_9b5168a77c82ea::t_936969cfc4185d 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0606aef0d76190e5a990088531de623d1942609e",
+  "prompts": {},
+  "sessions": {
+    "s_9b5168a77c82ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7b279dd6-1599-4eb3-8996-f6f22f14e3f9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
