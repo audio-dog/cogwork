@@ -1,0 +1,29 @@
+packages/scenarios/src/downloads-probe.mjs
+  s_45679b913e73ed::t_8332692b68fda3 1-73
+packages/scenarios/src/downloads.instance.test.ts
+  s_f88dfc0a3966c4::t_e7009fb6ce3edb 1-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "162b6a3cefae184ffc2d4880b6f128a7748a53bd",
+  "prompts": {},
+  "sessions": {
+    "s_45679b913e73ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0dc6343a-82b9-454b-8dcb-105243462a9f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f88dfc0a3966c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ba465cc-7ec9-414a-93fb-c03b91832d32",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
