@@ -1,0 +1,59 @@
+.github/workflows/prototype-states.yml
+  s_be3a0d4db53b2b::t_60eba7d4cad9ae 2,5-10,27-28
+apps/cli/src/fixtures/profiled-process.ts
+  s_be3a0d4db53b2b::t_759cc73efe8b57 1-9
+apps/cli/src/process-profile-ipc.test.ts
+  s_be3a0d4db53b2b::t_c49ccf0da28668 1-9,11-20,22-33,35-59,61,63-64
+apps/cli/src/process-profile-ipc.ts
+  s_f376c9d29ac6fb::t_db18474fdfda56 1-2,10,20-28,101-106,133-139,149
+apps/desktop/src/main/engine-command.test.ts
+  s_be3a0d4db53b2b::t_507fa3905a2a3f 20,28,31-32,112,114
+apps/desktop/src/main/engine-command.ts
+  s_be3a0d4db53b2b::t_9d8019f78cca37 32,63
+configs/lint/tests/node-builtin-edges.test.mjs
+  s_be3a0d4db53b2b::t_6db6930ece53f9 9
+docs/adr/0041-node-built-ins-that-effect-requires-live-in-one-edge-module.md
+  s_be3a0d4db53b2b::t_49677ec047dff1 17,35,41-44,60
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions-amendment-2026-12-28-a-blocked-issue-can-wait.md
+  s_be3a0d4db53b2b::t_e01d371b779b3b 1-25
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md
+  s_be3a0d4db53b2b::t_7578dd85c04567 15-16
+packages/decisions/build-a-ticket.md
+  s_be3a0d4db53b2b::t_3ba159743478ad 28-41
+packages/engine/src/provider-polling-stream.ts
+  s_be3a0d4db53b2b::t_fb89ea9bc725e0 53,58-60,68,91,94-99,103,190-194,199-202,214-218,295
+packages/engine/src/tracker-trigger-source-blocked-reads.test.ts
+  s_be3a0d4db53b2b::t_6f3e86f77b5be3 1-145
+packages/engine/src/tracker-trigger-source-poll-state.ts
+  s_be3a0d4db53b2b::t_df6b99bf1779fa 21,24,35-72
+packages/engine/src/tracker-trigger-source.ts
+  s_be3a0d4db53b2b::t_9628d9b851104a 53,118-125,227-233,242,245,315,337-338,342,365,369-370
+packages/scenarios/AGENTS.md
+  s_be3a0d4db53b2b::t_572e7afa09e9e5 128-129
+packages/scenarios/src/daemon-heap-snapshot.scenario.mjs
+  s_be3a0d4db53b2b::t_7426e95a143b36 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dc717f5f592e8ca2b43b1d481b2d333ecd31c7f0",
+  "prompts": {},
+  "sessions": {
+    "s_be3a0d4db53b2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3865f2af-9529-406c-a156-e8a77bd0b6a8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
