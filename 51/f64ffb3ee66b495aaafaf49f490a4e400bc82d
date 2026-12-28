@@ -1,0 +1,39 @@
+packages/engine/src/settings/settings-files.ts
+  s_a399dfc39a98a9::t_bc701185eb1b43 1-61
+packages/engine/src/settings/settings-store.test.ts
+  s_994923bfca0528::t_77729e79a0d1a5 1-298
+packages/engine/src/settings/settings-store.ts
+  s_2d03c4765315f4::t_bc2b3ca5ed1048 1-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51f64ffb3ee66b495aaafaf49f490a4e400bc82d",
+  "prompts": {},
+  "sessions": {
+    "s_2d03c4765315f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b28222be-8dcf-47e2-b8a6-85679320ff2a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_994923bfca0528": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df1e6f93-af36-4e51-a8f6-3c9a5a2b88c8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_a399dfc39a98a9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ad5a800a-f94b-4254-a333-e62b5b8ec03c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
