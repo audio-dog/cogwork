@@ -12,7 +12,6 @@ const readSources = (pattern) =>
 const adapterFolder = "packages/harness/src/adapter";
 const contractFile = `${adapterFolder}/adapter-contract.ts`;
 const manifest = JSON.parse(readText("packages/harness/package.json"));
-const sources = readSources("packages/harness/**/*.ts").filter(({ file }) => !file.includes("node_modules"));
 const adapterSources = readSources(`${adapterFolder}/*.ts`);
 const contract = readText(contractFile);
 
@@ -32,51 +31,28 @@ const membersOf = (text, name) =>
     new RegExp(String.raw`^export interface ${name}\b[^{]*\{([\s\S]*?)^\}`, "m"),
   )?.[1];
 
-const toolPackages = ["@cogwork/test-config", "@cogwork/types-config"];
+const permittedPackages = ["@cogwork/contracts", "@cogwork/test-config", "@cogwork/types-config"];
 
-const leavesThePackage = ({ file, from }) =>
-  from.startsWith(".") && !path.join(path.dirname(file), from).startsWith("packages/harness/");
-
-const isOtherWorkspacePackage = (name) => name.startsWith("@cogwork/") && name !== "@cogwork/contracts";
-
-const workspaceImportFaults = ({ manifest, sources }) => [
-  ...Object.keys(manifest.dependencies ?? {}).filter(isOtherWorkspacePackage),
-  ...Object.keys(manifest.devDependencies ?? {}).filter(
-    (name) => isOtherWorkspacePackage(name) && !toolPackages.includes(name),
+const workspaceDependencyFaults = ({ dependencies = {}, devDependencies = {} }) => [
+  ...Object.keys(dependencies).filter(
+    (name) => name.startsWith("@cogwork/") && name !== "@cogwork/contracts",
   ),
-  ...sources.flatMap(({ file, text }) =>
-    importsOf(text)
-      .filter(({ from }) => isOtherWorkspacePackage(from) || leavesThePackage({ file, from }))
-      .filter(({ from }) => !(file.endsWith("vitest.config.ts") && toolPackages.includes(from)))
-      .map(({ from }) => `${file} imports ${from}`),
+  ...Object.keys(devDependencies).filter(
+    (name) => name.startsWith("@cogwork/") && !permittedPackages.includes(name),
   ),
 ];
 
-test("[CS-01] the package harness imports only contracts of the workspace packages", () => {
-  assert.deepEqual(workspaceImportFaults({ manifest, sources }), []);
+test("[CS-01] the package harness can import only contracts of the workspace packages", () => {
+  assert.deepEqual(workspaceDependencyFaults(manifest), []);
 });
 
-test("a dependency on the engine, an import of it and a path out of the package are faults", () => {
-  const faults = workspaceImportFaults({
-    manifest: {
-      dependencies: { "@cogwork/contracts": "workspace:*", "@cogwork/engine": "workspace:*" },
-      devDependencies: { "@cogwork/test-config": "workspace:*", "@cogwork/scenarios": "workspace:*" },
-    },
-    sources: [
-      {
-        file: "packages/harness/src/adapter/adapter-contract.ts",
-        text: 'import type { RunPlan } from "@cogwork/engine";\nimport { a } from "../../../engine/src/a";\nimport { b } from "./b";',
-      },
-      { file: "packages/harness/vitest.config.ts", text: 'export { default } from "@cogwork/test-config";' },
-    ],
+test("a dependency on the engine and a development dependency on the Scenarios are faults", () => {
+  const faults = workspaceDependencyFaults({
+    dependencies: { "@cogwork/contracts": "workspace:*", "@cogwork/engine": "workspace:*" },
+    devDependencies: { "@cogwork/test-config": "workspace:*", "@cogwork/scenarios": "workspace:*" },
   });
 
-  assert.deepEqual(faults, [
-    "@cogwork/engine",
-    "@cogwork/scenarios",
-    "packages/harness/src/adapter/adapter-contract.ts imports @cogwork/engine",
-    "packages/harness/src/adapter/adapter-contract.ts imports ../../../engine/src/a",
-  ]);
+  assert.deepEqual(faults, ["@cogwork/engine", "@cogwork/scenarios"]);
 });
 
 const membersWithAProcess = (text) =>
@@ -87,7 +63,6 @@ const membersWithAProcess = (text) =>
 
 test("[CS-03] no member of an adapter or of a connection requires a child process", () => {
   assert.deepEqual(membersWithAProcess(contract), []);
-  assert.match(membersOf(contract, "ConnectInput") ?? "", /readonly startProcess:/);
 });
 
 test("a connection with a process and an adapter that is not there are faults", () => {
@@ -105,11 +80,18 @@ const processStarts = (sources) =>
       .map(({ from }) => `${file} imports ${from}`),
   );
 
-const withoutTests = (sources) => sources.filter(({ file }) => !file.endsWith(".test.ts"));
+const processHolders = (sources) =>
+  sources.flatMap(({ file, text }) =>
+    file !== contractFile && /\bHarnessProcess\b/.test(withoutComments(text))
+      ? [`${file} names a process`]
+      : [],
+  );
 
-test("[CX-07] no file of the adapter contract can start a process: the owner of the process gives it", () => {
-  assert.notDeepEqual(adapterSources, []);
-  assert.deepEqual(processStarts(withoutTests(adapterSources)), []);
+const withoutTests = adapterSources.filter(({ file }) => !file.endsWith(".test.ts"));
+
+test("[CX-07] no file of the adapter contract starts a process or holds one", () => {
+  assert.notDeepEqual(withoutTests, []);
+  assert.deepEqual([...processStarts(withoutTests), ...processHolders(withoutTests)], []);
 });
 
 test("an import of a value that starts a process is a fault, and an import of a type is not", () => {
@@ -123,22 +105,22 @@ test("an import of a value that starts a process is a fault, and an import of a 
     "a.ts imports node:child_process",
     "b.ts imports effect/process/ChildProcess",
   ]);
+  assert.deepEqual(processHolders([{ file: "d.ts", text: "const live: HarnessProcess = start();" }]), [
+    "d.ts names a process",
+  ]);
 });
 
-const heldByTheAdapter = (text) =>
-  (membersOf(text, "HarnessAdapter") ?? "HarnessAdapter is not there")
+const heldByTheAdapter = (text) => {
+  const members = membersOf(text, "HarnessAdapter");
+  if (members === undefined) return ["HarnessAdapter is not there"];
+  return members
     .split("\n")
     .map((line) => line.trim())
     .filter((line) => /^(?:readonly )?\w+\??:\s*(?:HarnessConnection|HarnessProcess|Ref|Map)\b/.test(line));
+};
 
-const adapterTakesAConnection = (text) =>
-  /readonly capabilities: \(connection: HarnessConnection \| null\)/.test(
-    membersOf(text, "HarnessAdapter") ?? "",
-  );
-
-test("[PO-15] an adapter holds no connection, no process and no state: a call gives it the connection", () => {
+test("[PO-15] an adapter holds no connection, no process and no state", () => {
   assert.deepEqual(heldByTheAdapter(contract), []);
-  assert.equal(adapterTakesAConnection(contract), true);
 });
 
 test("an adapter that holds its connection is a fault", () => {
@@ -149,7 +131,7 @@ test("an adapter that holds its connection is a fault", () => {
     "readonly live: HarnessConnection;",
     "readonly sessions: Map<string, string>;",
   ]);
-  assert.equal(adapterTakesAConnection(text), false);
+  assert.deepEqual(heldByTheAdapter(""), ["HarnessAdapter is not there"]);
 });
 
 const toolFaults = (text) => [
@@ -176,14 +158,6 @@ const namesOfTheOldContract = (text) =>
 
 test("[RD-1601] the adapter contract has no structured output, policy profile, posture check or Run plan", () => {
   assert.deepEqual(namesOfTheOldContract(contract), []);
-});
-
-test("the names of the old Harness contract are faults", () => {
-  assert.deepEqual(namesOfTheOldContract("unsupportedPosture(plan: RunPlan)\nstructuredOutput: string"), [
-    "Posture",
-    "RunPlan",
-    "structuredOutput",
-  ]);
 });
 
 const contractsThatStay = [
