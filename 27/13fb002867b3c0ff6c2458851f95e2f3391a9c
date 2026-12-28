@@ -1,0 +1,14 @@
+packages/scenarios/AGENTS.md
+  h_46518a29d4dd91 24-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2713fb002867b3c0ff6c2458851f95e2f3391a9c",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
