@@ -1,0 +1,19 @@
+packages/scenarios/src/app-lifecycle-probe.mjs
+  s_2c821b6ac63bfe::t_8bca905d4f09c7 1-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "13c58359f4d46e9479393aae848f4d08bc3a55d5",
+  "prompts": {},
+  "sessions": {
+    "s_2c821b6ac63bfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10f99d35-289b-4f88-ba8a-5ab3890fc240",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
