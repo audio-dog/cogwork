@@ -1,0 +1,19 @@
+packages/scenarios/src/open-link.instance.test.ts
+  s_e9841d5f84a73e::t_e745ff23bfb684 14,16-17,26,35,42,46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f1d8e32ce2e74ab66c7c6d18d9462bbaf4246fe",
+  "prompts": {},
+  "sessions": {
+    "s_e9841d5f84a73e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e940c8d6-3a7d-4f5c-b4ab-34447f3b09d6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
