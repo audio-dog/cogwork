@@ -102,6 +102,9 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
 - `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
   Use it for a change that comes from a different place than the window: the CLI, an agent, a second
   client.
+- `cogwork.command(["status"])` runs the `cogwork` of the app under test on the Data folder of the instance, also
+  between `cogwork.quit()` and `cogwork.start()`. Use it for the words, the exit code and the questions of the CLI.
+  The typedef in `src/abilities/command.mjs` holds the options and the parts of the handle.
 - An instance has one clock, and it runs on from the time at the start: 16 December 2026, 10:00 UTC.
   `test.use({ cogworkOptions: { startTime: "2026-12-14T09:51:00Z" } })` gives a different start.
   `await cogwork.moveClock({ minutes: 61 })` moves the daemon, the window and the fakes forward together, and
