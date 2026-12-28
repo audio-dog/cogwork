@@ -62,11 +62,17 @@
         "src/**/*.test.{ts,tsx}",
         "src/**/*.scenario.mjs",
         "src/abilities/*.mjs",
+        "src/caffeinate.mjs",
         "src/clock-preload.mjs",
+        "src/program-of-the-fixture.mjs",
         "src/prove-reporter.mjs",
+        "src/state-of-the-machine.mjs",
+        "src/system-calls-preload.mjs",
+        "src/systemd-inhibit.mjs",
         "playwright.live.config.mjs"
       ],
-      "project": ["src/**/*.{mjs,ts,tsx}", "*.mjs"]
+      "project": ["src/**/*.{mjs,ts,tsx}", "*.mjs"],
+      "ignoreDependencies": ["electron"]
     },
     "packages/ui": {
       "entry": ["src/components/*.tsx", "src/hooks/*.ts", "src/lib/*.ts"],
