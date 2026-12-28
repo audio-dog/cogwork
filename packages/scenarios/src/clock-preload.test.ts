@@ -2,7 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { Clock, Effect } from "effect";
 
 import { moveDaemon } from "./abilities/clock.mjs";
-import { runAsEngine, startTimers } from "./clock-probe.mjs";
+import { runThroughTsx, startTimers } from "./clock-probe.mjs";
 import { writeOffset } from "./clock.mjs";
 
 const minute = 60_000;
@@ -50,12 +50,12 @@ describe("the clock of the daemon", () => {
     }),
   );
 
-  it.live("[AS-2305] is in the engine process, and not in a program of that process", () =>
+  it.live("[AS-2305] is in the process that `tsx` starts, and not in a program of that process", () =>
     Effect.gen(function* () {
-      const engine = yield* Effect.promise(() => runAsEngine(61 * minute));
+      const engine = yield* Effect.promise(() => runThroughTsx(61 * minute));
       const time = yield* Clock.currentTimeMillis;
       assert.approximately(engine.now, time + 61 * minute, 30_000);
-      assert.approximately(engine.nowOfProgram, time, 30_000);
+      assert.strictEqual(engine.optionsOfProgram, "undefined");
     }),
   );
 });
