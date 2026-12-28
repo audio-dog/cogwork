@@ -20,6 +20,7 @@ export * from "./run";
 export * from "./run-plan";
 export * from "./scheduler-defaults";
 export * from "./settings";
+export * from "./trigger-catalog";
 export * from "./work-item";
 export * from "./workflow";
 export * from "./workflow-catalog";
