@@ -181,3 +181,5 @@ ADR [0062](./0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-i
 contract stays the one path for the app, the CLI and the `settings` Tool: the daemon is the one part
 of Cogwork that writes a Settings file. A person can also edit the file by hand, and the daemon
 watches the file, so a change does not always come through this contract.
+
+Proves: PD-05
