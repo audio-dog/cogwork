@@ -1,0 +1,29 @@
+AGENTS.md
+  s_487ae597eb88f6::t_85ec40c2045ad7 130
+docs/agents/scenario-instance.md
+  s_2e42fe357eaca9::t_8adb170a285102 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4253458dab33bcf6b16a26f69ab2b500dc7c1828",
+  "prompts": {},
+  "sessions": {
+    "s_2e42fe357eaca9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7771ebc1-a6c3-4934-8604-ccdcbc1e8cb5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_487ae597eb88f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e34ac922-fe43-4681-bcb6-f79c72c3a5ba",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
