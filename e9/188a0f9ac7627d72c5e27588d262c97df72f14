@@ -1,0 +1,14 @@
+packages/engine/src/control-store-rename-shaped.test.ts
+  h_46518a29d4dd91 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e9188a0f9ac7627d72c5e27588d262c97df72f14",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
