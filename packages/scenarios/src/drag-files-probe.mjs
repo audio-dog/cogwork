@@ -16,8 +16,6 @@ export const writeDraggedFiles = async () => {
 };
 
 /**
- * Adds two areas above the page of the app. The second one is below the part of the list that shows.
- *
  * @param {import("@playwright/test").Page} window
  */
 export const addAreas = async (window) => {
@@ -25,12 +23,11 @@ export const addAreas = async (window) => {
     globalThis.dragEvents = [];
     const list = document.createElement("div");
     list.style.cssText = "position: fixed; inset: 0; z-index: 2147483647; overflow: auto; background: white";
+    const typesOf = (event) => ({ types: [...event.dataTransfer.types] });
     const droppedOf = (item) => {
       const file = item.getAsFile();
       const { isDirectory } = item.webkitGetAsEntry();
-      return isDirectory
-        ? { name: file.name, isDirectory }
-        : { name: file.name, isDirectory, size: file.size };
+      return { name: file.name, isDirectory, ...(!isDirectory && { size: file.size }) };
     };
     const areaOf = (name) => {
       const area = document.createElement("div");
@@ -38,10 +35,10 @@ export const addAreas = async (window) => {
       area.style.cssText = "height: 120px; margin-bottom: 200vh";
       const record = (event, details) =>
         globalThis.dragEvents.push({ area: name, type: event.type, ...details });
-      area.addEventListener("dragenter", (event) => record(event, { types: [...event.dataTransfer.types] }));
+      area.addEventListener("dragenter", (event) => record(event, typesOf(event)));
       area.addEventListener("dragover", (event) => {
         event.preventDefault();
-        record(event, { types: [...event.dataTransfer.types] });
+        record(event, typesOf(event));
       });
       area.addEventListener("dragleave", (event) => record(event));
       area.addEventListener("drop", (event) => {
@@ -57,19 +54,7 @@ export const addAreas = async (window) => {
 };
 
 /**
- * Gives the events since the last call.
- *
  * @param {import("@playwright/test").Page} window
  * @returns {Promise<ReadonlyArray<{ area: string, type: string, types?: string[], dropped?: object[] }>>}
  */
 export const takeEvents = (window) => window.evaluate(() => globalThis.dragEvents.splice(0));
-
-/**
- * @param {() => Promise<unknown>} call
- * @returns {Promise<string>}
- */
-export const rejectionOf = (call) =>
-  call().then(
-    () => "The call did not reject.",
-    (error) => error.message,
-  );
