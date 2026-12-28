@@ -1,0 +1,25 @@
+docs/adr/0030-work-context-carries-the-work-item-prose.md
+  s_4c7302ed1747c4::t_ad64aa6e51ddbd 9-10,88-89
+docs/adr/0035-freeze-output-actions-before-writing.md
+  s_4c7302ed1747c4::t_1457724f829816 36-37
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  s_4c7302ed1747c4::t_77113bd4926988 90-91
+docs/spec/customizable-workflows.md
+  s_4c7302ed1747c4::t_166abaaad11cb0 42-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "40a0eec9b109a6927e50b52f5afea91034a67aba",
+  "prompts": {},
+  "sessions": {
+    "s_4c7302ed1747c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5dcd34c1-8fbf-409e-933c-b80836e49afc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
