@@ -1,0 +1,29 @@
+apps/desktop/src/renderer/src/features/keybindings/context-keys.test.ts
+  s_b6741c22e40926::t_7dea00af771f94 1-62
+apps/desktop/src/renderer/src/features/keybindings/context-keys.ts
+  s_4d94cfcb785325::t_5ba76139236e9b 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d79eee7415960748ec54851e7b2bad4d72390e4a",
+  "prompts": {},
+  "sessions": {
+    "s_4d94cfcb785325": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a77f11366988c5d12",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b6741c22e40926": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5ca1413a426ee264",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
