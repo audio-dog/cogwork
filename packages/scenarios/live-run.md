@@ -88,8 +88,8 @@ change from run to run.
 - **Give the task one correct result.** The words that the agent reads (a check summary, a comment,
   a message) must name the one change that completes the task. "1 test failed" in a repository with
   no test gave "stuck" from each real model.
-- **Give the task only the tools of the instance.** `PATH` holds Git and the system tools. It does
-  not hold `gh`.
+- **Give the task only the tools of the instance.** `PATH` holds Git and the system tools. Its `gh` is the one of
+  the fixture, which reads and writes nothing on GitHub.
 - **Assert what Cogwork shows, not what the model says:** a state, a row, a control, a count. Do not
   assert the text of a reply.
 - **Wait for each end state, then assert the good one.** A step that waits only for "Succeeded"

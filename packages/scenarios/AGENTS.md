@@ -20,7 +20,8 @@ fixture in `src/cogwork.mjs` calls `startCogwork` for each Scenario. `pnpm scena
 (`COGWORK_HOME`), so it has its own single-instance lock, daemon, socket, and Control store. It
 cannot reach the app or the data of the person.
 
-- **Home.** `HOME` is a new folder that holds only `.gitconfig`: no `~/.agents`, no `gh` login, no Harness login.
+- **Home.** `HOME` is a new folder that holds only `.gitconfig`: no `~/.agents`, no login of the real `gh`, no
+  Harness login.
 - **GitHub.** `github` (the fixture) is a fake GitHub with the repository `acme/example`, and
   `github.repository(name)` adds one. The instance reaches it through an HTTPS proxy with a Scenario
   certificate authority: the app runs its real GitHub adapter and sees only HTTP answers. The fake sits
@@ -37,11 +38,20 @@ cannot reach the app or the data of the person.
     its key and its URL. An issue has no label, no assignee, no comment and no relation.
   - `linear.revokeKey`, `linear.answer`, `linear.requests` and `linear.unanswered` give the failures and the
     requests. The typedef `FakeLinear` in `src/fake-linear.mjs` holds the rules.
+- **`gh`.** The program `gh` of the instance is a small one of the fixture. It answers only `gh --version`,
+  `gh auth status` and `gh auth token`. At the start it has one login of github.com: `github.login` with
+  `github.token`.
+  - `await cogwork.gh({ version: "2.40.1", logins: [{ name: "octocat", token }] })` changes its state, and the option
+    `gh` gives the state before the start. `valid: false` makes a login that is not valid, and `logins: []` is a
+    `gh` with no login. The fake GitHub accepts the token of a `github.person`.
+  - `await cogwork.gh({ output: "text" })` gives a text that Cogwork cannot read, and
+    `await cogwork.program("gh", false)` takes `gh` away. The typedef in `src/abilities/gh.mjs` holds the rules.
 - **Harness CLIs.** `claude`, `codex`, and `agent` are the fake CLIs of the Harness packages
-  (`packages/*/src/fixtures/fake-*.mjs`). `PATH` holds only `bin` of the instance and system folders, so
-  a Scenario makes no model call. `COGWORK_SKIP_LOGIN_SHELL=1` tells the desktop app to keep that
-  `PATH` and not to add the `PATH` of a login shell. `cogwork.scriptTurn({ result })` makes the next
-  turns of the fake `claude` end with that result; `result: null` ends a turn with no result.
+  (`packages/*/src/fixtures/fake-*.mjs`). `PATH` holds only `bin` of the instance, with the fake CLIs and the `gh`
+  of the fixture, and the programs of the system folders without their `gh`. So a Scenario makes no model call.
+  `COGWORK_SKIP_LOGIN_SHELL=1` tells the desktop app to keep that `PATH` and not to add the `PATH` of a login shell.
+  `cogwork.scriptTurn({ result })` makes the next turns of the fake `claude` end with that result; `result: null`
+  ends a turn with no result.
 - **App.** The app is the build in `apps/desktop/out`. `pnpm scenarios` builds it first. If you run
   Playwright directly (`pnpm --filter @cogwork/scenarios scenarios <file>`), build first:
   `pnpm --filter @cogwork/desktop build`.
