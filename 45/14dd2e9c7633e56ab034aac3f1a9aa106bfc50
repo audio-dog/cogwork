@@ -1,0 +1,23 @@
+configs/lint/tests/scenario-fake-github.test.mjs
+  s_431f835955298a::t_1c0530236f6059 11,17,68,128,146
+packages/scenarios/src/failed-check-starts-a-run.scenario.mjs
+  s_431f835955298a::t_b75f5a817a5de4 17-19,21,72
+packages/scenarios/src/failed-scenario.mjs
+  s_431f835955298a::t_9ac2c5b9cadd70 15,61-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4514dd2e9c7633e56ab034aac3f1a9aa106bfc50",
+  "prompts": {},
+  "sessions": {
+    "s_431f835955298a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "23e7ef71-6d1e-488a-8184-e15fd31f5c07",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
