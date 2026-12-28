@@ -1,0 +1,19 @@
+configs/lint/tests/deletion-list-issue-trackers.test.mjs
+  s_9a0eea40f04c14::t_8d4f82b48f6f86 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f9fdbd0e732437ccbafbc7b99d46ccb9183b70a7",
+  "prompts": {},
+  "sessions": {
+    "s_9a0eea40f04c14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "388c270a-9263-488a-941c-e8be9102fc92",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
