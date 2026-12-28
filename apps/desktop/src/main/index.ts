@@ -60,7 +60,7 @@ import {
   type WindowPreferencesStoreService,
 } from "./window-preferences";
 
-const dataFolder = adoptDataFolder();
+const dataFolder = adoptDataFolder(app);
 const path: Path.Path = Path.Path.pipe(Effect.provide(NodePath.layer), Effect.runSync);
 startMainLogging(dataFolder.cache.desktopLog);
 
