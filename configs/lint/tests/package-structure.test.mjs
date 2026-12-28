@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { globSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
 import { foldersThatImportTheRoot, modulesUnderRule } from "../oxlint/module-table.ts";
-import { repoRoot } from "./rule-test-harness.mjs";
+import { repoRoot, trackedFiles } from "./rule-test-harness.mjs";
 
 const readText = (file) => readFileSync(path.join(repoRoot, file), "utf8");
 const readJson = (file) => JSON.parse(readText(file));
@@ -72,13 +71,7 @@ test("a workspace package with the folder name or the package name of a module i
 
 const newFlatFiles = (files, knownNames) => files.filter((file) => !knownNames.includes(path.basename(file)));
 
-const flatFilesOf = (folder) =>
-  linesOf(
-    execFileSync("git", ["ls-files", `:(glob)apps/desktop/src/renderer/src/${folder}/*`], {
-      cwd: repoRoot,
-      encoding: "utf8",
-    }),
-  );
+const flatFilesOf = (folder) => trackedFiles(`:(glob)apps/desktop/src/renderer/src/${folder}/*`);
 
 const knownFlatNames = (folder) => linesOf(readText(`configs/lint/tests/renderer-flat-${folder}.txt`));
 

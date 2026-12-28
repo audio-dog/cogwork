@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -10,6 +10,11 @@ const require = createRequire(import.meta.url);
 const lintRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const fixtureRoot = path.join(lintRoot, "tests", "fixtures");
 export const repoRoot = path.resolve(lintRoot, "../..");
+
+export const trackedFiles = (pathspec) =>
+  execFileSync("git", ["ls-files", pathspec], { cwd: repoRoot, encoding: "utf8" })
+    .split("\n")
+    .filter(Boolean);
 
 const resolveOxlintBin = () =>
   path.resolve(path.dirname(require.resolve("oxlint/package.json")), "bin", "oxlint");
