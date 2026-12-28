@@ -1,0 +1,20 @@
+packages/scenarios/AGENTS.md
+  h_46518a29d4dd91 87-88
+packages/scenarios/src/abilities/downloads.mjs
+  h_46518a29d4dd91 16-17,20,23-24,27,29,33-34,37,40-41,45,57-59,64-65,67,69
+packages/scenarios/src/downloads-probe.mjs
+  h_46518a29d4dd91 29
+packages/scenarios/src/downloads.instance.test.ts
+  h_46518a29d4dd91 11,20,25-28,47,61,65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1395952c37124fc4a6a7dfecb1cf1d8e041ede54",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
