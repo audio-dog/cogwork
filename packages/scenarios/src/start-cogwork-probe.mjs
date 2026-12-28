@@ -122,19 +122,6 @@ export const readMainProcess = (app) =>
 /** @param {import("@playwright/test").Page} window */
 export const scriptsBeforeProbe = (window) => window.evaluate(() => globalThis.scriptsBeforeProbe);
 
-/**
- * @param {Record<string, string | undefined>} environment
- * @param {string} host
- */
-export const readThroughProxy = async (environment, host) => {
-  const script = `process.stdout.write(await (await fetch("https://${host}/")).text())`;
-  const { stdout } = await run(process.execPath, ["--input-type=module", "--eval", script], {
-    env: environment,
-    timeout,
-  });
-  return stdout;
-};
-
 const readProcesses = async () => {
   const { stdout } = await run("ps", ["-axo", "pid,ppid"], { timeout });
   return stdout

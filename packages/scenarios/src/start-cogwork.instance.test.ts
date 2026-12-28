@@ -2,6 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { Effect } from "effect";
 
 import { acquireCogwork } from "./acquire-cogwork.ts";
+import { sendRequests } from "./proxy-requests.mjs";
 import {
   exists,
   liveHarness,
@@ -11,7 +12,6 @@ import {
   processTree,
   readEvents,
   readMainProcess,
-  readThroughProxy,
   removeFolder,
   scriptsBeforeProbe,
   writeAbilityFolder,
@@ -35,7 +35,10 @@ const checkRunningInstance = Effect.fn("checkRunningInstance")(function* (abilit
 
   assert.strictEqual(environment.COGWORK_PROBE, "prepared");
   assert.deepStrictEqual(cogwork.probeHosts(), [probeHost]);
-  assert.strictEqual(yield* Effect.promise(() => readThroughProxy(environment, probeHost)), "the probe host");
+  assert.deepStrictEqual(
+    yield* Effect.promise(() => sendRequests(environment, [{ url: `https://${probeHost}/` }])),
+    [{ status: 200, body: "the probe host" }],
+  );
   assert.strictEqual(yield* Effect.promise(() => scriptsBeforeProbe(cogwork.window)), 0);
   const events = yield* Effect.promise(() => readEvents(abilityFolder));
   assert.deepStrictEqual(events.slice(1), [
