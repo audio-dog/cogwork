@@ -1,0 +1,25 @@
+packages/scenarios/src/abilities/clock.mjs
+  s_7f54b520c1e253::t_a2ae5f13220d9f 59-61
+packages/scenarios/src/clock-preload.mjs
+  s_7f54b520c1e253::t_c1ba8550dea703 12-86,89-141,144-148
+packages/scenarios/src/clock-preload.test.ts
+  s_7f54b520c1e253::t_7766d8836f166a 5,53,55,58
+packages/scenarios/src/clock-probe.mjs
+  s_7f54b520c1e253::t_93803d765e133a 11,34-36,43,48,65-69,91,94,96,100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b11fbf71c42ba2bab22d125ec8f348d33200ce2",
+  "prompts": {},
+  "sessions": {
+    "s_7f54b520c1e253": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "338da073-1b8b-4e2b-b285-3d6f122cef94",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
