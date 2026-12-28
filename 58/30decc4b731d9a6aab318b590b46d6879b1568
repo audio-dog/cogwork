@@ -1,0 +1,98 @@
+.github/workflows/pull-request.yml
+  h_46518a29d4dd91 146-148,197-199
+knip.json
+  h_46518a29d4dd91 67
+packages/scenarios/AGENTS.md
+  h_46518a29d4dd91 24-31,53-54,86,91-101,141-143,162,275
+packages/scenarios/fixture.md
+  h_46518a29d4dd91 57
+packages/scenarios/fonts/LICENSES.txt
+  h_46518a29d4dd91 1-133
+packages/scenarios/look-at-an-instance.md
+  h_46518a29d4dd91 1-20
+packages/scenarios/src/abilities/clipboard.mjs
+  h_46518a29d4dd91 1-198
+packages/scenarios/src/abilities/editors.mjs
+  h_46518a29d4dd91 1-102
+packages/scenarios/src/abilities/environment.mjs
+  h_46518a29d4dd91 1-37
+packages/scenarios/src/abilities/fonts.mjs
+  h_46518a29d4dd91 1-57
+packages/scenarios/src/abilities/programs.mjs
+  h_46518a29d4dd91 1-154
+packages/scenarios/src/abilities/system-calls.mjs
+  h_46518a29d4dd91 26-27,29,73,75
+packages/scenarios/src/acquire-fake-github.ts
+  h_46518a29d4dd91 1-50
+packages/scenarios/src/clipboard-probe.mjs
+  h_46518a29d4dd91 1-147
+packages/scenarios/src/clipboard.instance.test.ts
+  h_46518a29d4dd91 1-230
+packages/scenarios/src/clock-probe.mjs
+  h_46518a29d4dd91 133
+packages/scenarios/src/clock.instance.test.ts
+  h_46518a29d4dd91 53
+packages/scenarios/src/daemon-environment.mjs
+  h_46518a29d4dd91 1-59
+packages/scenarios/src/editor-outputs.mjs
+  h_46518a29d4dd91 1-11
+packages/scenarios/src/editors.instance.test.ts
+  h_46518a29d4dd91 1-113
+packages/scenarios/src/environment-probe.mjs
+  h_46518a29d4dd91 1-4
+packages/scenarios/src/environment.instance.test.ts
+  h_46518a29d4dd91 1-92
+packages/scenarios/src/fake-github-checks.mjs
+  h_46518a29d4dd91 1-35
+packages/scenarios/src/fake-github-commits.mjs
+  h_46518a29d4dd91 1-123
+packages/scenarios/src/fake-github-commits.test.ts
+  h_46518a29d4dd91 1-178
+packages/scenarios/src/fake-github-events.test.ts
+  h_46518a29d4dd91 1-299
+packages/scenarios/src/fake-github-issues.mjs
+  h_46518a29d4dd91 1-186
+packages/scenarios/src/fake-github-people.mjs
+  h_46518a29d4dd91 1-51
+packages/scenarios/src/fake-github-pull-requests.mjs
+  h_46518a29d4dd91 1-321
+packages/scenarios/src/fake-github-repositories.mjs
+  h_46518a29d4dd91 1-167
+packages/scenarios/src/fake-github-repositories.test.ts
+  h_46518a29d4dd91 1-215
+packages/scenarios/src/fake-github-repository.mjs
+  h_46518a29d4dd91 1-18
+packages/scenarios/src/fake-github-stacks.mjs
+  h_46518a29d4dd91 1-40
+packages/scenarios/src/fake-github.instance.test.ts
+  h_46518a29d4dd91 4-5,8,37-76
+packages/scenarios/src/fake-github.mjs
+  h_46518a29d4dd91 5-7,30-92,94-102,104-115,117-119,121-134,142,162,164-181,184-188,191,200-202,206-210,212,234,240-241,243,246-247
+packages/scenarios/src/fake-github.test.ts
+  h_46518a29d4dd91 5,13-14,52,161,170,191,195,237-238,267
+packages/scenarios/src/folders-with.ts
+  h_46518a29d4dd91 1-6
+packages/scenarios/src/fonts-probe.mjs
+  h_46518a29d4dd91 1-33
+packages/scenarios/src/fonts.instance.test.ts
+  h_46518a29d4dd91 1-63
+packages/scenarios/src/instance-git.mjs
+  h_46518a29d4dd91 14-22,30
+packages/scenarios/src/programs.instance.test.ts
+  h_46518a29d4dd91 1-126
+packages/scenarios/src/prove.mjs
+  h_46518a29d4dd91 2
+packages/scenarios/src/start-cogwork.mjs
+  h_46518a29d4dd91 78-80,90-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5830decc4b731d9a6aab318b590b46d6879b1568",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
