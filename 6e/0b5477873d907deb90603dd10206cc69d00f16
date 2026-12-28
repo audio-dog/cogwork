@@ -1,0 +1,21 @@
+packages/scenarios/src/fake-http-probe.mjs
+  s_2d03c4765315f4::t_3373d0f662b456 1-17
+packages/scenarios/src/fake-linear-probe.mjs
+  s_2d03c4765315f4::t_e36bbc6b75555e 1,35,37-39,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6e0b5477873d907deb90603dd10206cc69d00f16",
+  "prompts": {},
+  "sessions": {
+    "s_2d03c4765315f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b28222be-8dcf-47e2-b8a6-85679320ff2a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
