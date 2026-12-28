@@ -1,0 +1,18 @@
+apps/desktop/src/renderer/src/features/app-shell/desktop-notifications.tsx
+  h_46518a29d4dd91 16-18
+apps/desktop/src/renderer/src/features/workflow-session.tsx
+  h_46518a29d4dd91 31
+apps/desktop/src/renderer/src/routes/_app/attention.tsx
+  h_46518a29d4dd91 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7ef011177b5768b7e4ab871e837e0d04857007ed",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
