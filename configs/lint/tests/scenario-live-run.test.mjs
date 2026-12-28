@@ -15,7 +15,7 @@ const importFile = (file) => import(pathToFileURL(path.join(repoRoot, file)).hre
 const readText = (file) => readFileSync(path.join(repoRoot, file), "utf8");
 const readTracked = (pathspec) => trackedFiles(pathspec).map((file) => ({ file, text: readText(file) }));
 
-const withoutComments = (text) => text.replaceAll(/\/\*[\s\S]*?\*\/|^\s*(?:\/\/|#).*$/gm, "");
+const withoutComments = (text) => text.replaceAll(/\/\*[\s\S]*?\*\/|(?:^|\s)(?:\/\/|#).*$/gm, "");
 
 const filesWith = (files, pattern) =>
   files.filter(({ text }) => pattern.test(withoutComments(text))).map(({ file }) => file);
@@ -68,9 +68,15 @@ const isCode = ({ file }) => /\.(?:mjs|cjs|js|ts|tsx)$/.test(file);
 
 test("[LJ-06] only the live config gives a Scenario a real Harness, and the default is none", () => {
   const code = readTracked(scenarios).filter(isCode);
+  const harnessModule = `${scenarios}/src/live-harness`;
 
   assert.deepEqual(filesWith(code, givesALiveHarness), [liveConfig, fixture]);
-  assert.match(readText(liveConfig), /\buse: \{ liveHarness\b/);
+  assert.deepEqual(filesWith(code, /\bfindLiveHarness\b/), [
+    fixture,
+    `${harnessModule}.mjs`,
+    `${harnessModule}.test.ts`,
+    liveCommand,
+  ]);
   assert.match(readText(fixture), /\bliveHarness: \[undefined, \{ option: true \}\]/);
 });
 
@@ -79,14 +85,15 @@ test("a Scenario or a config that gives a real Harness is a fault, and a comment
     { file: "a.mjs", text: 'test.use({ liveHarness: "codex" });' },
     { file: "b.mjs", text: "export default { use: { viewport: { width: 1 }, liveHarness } };" },
     { file: "c.mjs", text: '// use: { liveHarness: "codex" }' },
-    { file: "d.ts", text: "const liveHarness = { cli };\nstart({ live: liveHarness, cli });" },
+    { file: "d.mjs", text: 'export default { timeout: 1, // long\n  liveHarness: "codex" };' },
+    { file: "e.ts", text: "const liveHarness = { cli };\nstart({ live: liveHarness, cli });" },
   ];
 
-  assert.deepEqual(filesWith(files, givesALiveHarness), ["a.mjs", "b.mjs"]);
+  assert.deepEqual(filesWith(files, givesALiveHarness), ["a.mjs", "b.mjs", "d.mjs"]);
 });
 
 const startsALiveRun =
-  /\blive\.mjs\b|\bscenarios:live\b|playwright\.live\.config|@cogwork\/scenarios (?:run )?live\b/;
+  /\blive\.mjs\b|\bscenarios:live\b|playwright\.live\.config|\b(?:pnpm|npm|turbo)\b[^&|;\n]*\slive(?:\s|$)/m;
 
 const scriptsThatStartALiveRun = (manifests) =>
   manifests.flatMap(({ file, text }) =>
@@ -96,14 +103,12 @@ const scriptsThatStartALiveRun = (manifests) =>
   );
 
 test("[LJ-06] only the command uses the live config, and no other script and no CI workflow runs it", () => {
-  const code = [...readTracked(scenarios).filter(isCode), ...readTracked("scripts")];
-
-  assert.deepEqual(filesWith(code, namesTheLiveConfig), [liveCommand]);
+  assert.deepEqual(filesWith(readTracked(scenarios).filter(isCode), namesTheLiveConfig), [liveCommand]);
   assert.deepEqual(scriptsThatStartALiveRun(readTracked("*package.json")), [
     "package.json scenarios:live",
     `${scenarios}/package.json live`,
   ]);
-  assert.deepEqual(filesWith(readTracked(".github"), startsALiveRun), []);
+  assert.deepEqual(filesWith([...readTracked(".github"), ...readTracked("scripts")], startsALiveRun), []);
 });
 
 test("a script and a workflow that start a live run are faults, and `pnpm scenarios` is not", () => {
@@ -111,7 +116,8 @@ test("a script and a workflow that start a live run are faults, and `pnpm scenar
     scenarios: "pnpm --filter @cogwork/scenarios scenarios",
     nightly: "pnpm scenarios:live a.scenario.mjs --harness codex",
     direct: "playwright test --config playwright.live.config.mjs",
-    filtered: "pnpm --filter @cogwork/scenarios live a.scenario.mjs",
+    filtered: 'pnpm --filter "@cogwork/scenarios" live a.scenario.mjs',
+    inFolder: "cd packages/scenarios && pnpm live",
   };
   const workflows = [
     { file: "live.yml", text: "- run: node packages/scenarios/src/live.mjs a.scenario.mjs" },
@@ -120,7 +126,7 @@ test("a script and a workflow that start a live run are faults, and `pnpm scenar
 
   assert.deepEqual(
     scriptsThatStartALiveRun([{ file: "package.json", text: JSON.stringify({ scripts: manifest }) }]),
-    ["package.json nightly", "package.json direct", "package.json filtered"],
+    ["package.json nightly", "package.json direct", "package.json filtered", "package.json inFolder"],
   );
   assert.deepEqual(filesWith(workflows, startsALiveRun), ["live.yml"]);
 });
