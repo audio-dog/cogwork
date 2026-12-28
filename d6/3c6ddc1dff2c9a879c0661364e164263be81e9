@@ -1,0 +1,18 @@
+packages/engine/src/workflows/document-decoder.test.ts
+  h_46518a29d4dd91 42,44-45,47-55,137-143,246-250,309-314,321,327-333,337-340
+packages/engine/src/workflows/document-decoder.ts
+  h_46518a29d4dd91 42,60-62,73,78,80,88,98-107,122-124,132,146,176-177,179-181,183-185,188,191,201-202,204-206,208,213-219,239,248,255-260
+packages/engine/src/workflows/result-check.ts
+  h_46518a29d4dd91 6,9-13,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d63c6ddc1dff2c9a879c0661364e164263be81e9",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
