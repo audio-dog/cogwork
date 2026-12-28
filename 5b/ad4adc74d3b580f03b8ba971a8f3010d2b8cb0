@@ -1,0 +1,27 @@
+knip.json
+  s_55a318d526b4eb::t_7fbb80260a2149 67
+packages/scenarios/src/acquire-clone.ts
+  s_55a318d526b4eb::t_0b8d5ccacda7f1 1-21
+packages/scenarios/src/clone-probe.mjs
+  s_55a318d526b4eb::t_3b293af09ca9cf 1-47
+packages/scenarios/src/fake-github.instance.test.ts
+  s_55a318d526b4eb::t_b093a197eefb36 4,78-95
+packages/scenarios/src/fake-github.test.ts
+  s_55a318d526b4eb::t_00fcdc8e4b07f5 5-6,13,160-178,307-408
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5bad4adc74d3b580f03b8ba971a8f3010d2b8cb0",
+  "prompts": {},
+  "sessions": {
+    "s_55a318d526b4eb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3921d78a-4609-4a6d-a80d-8f70035cbb8f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
