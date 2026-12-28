@@ -1,12 +1,8 @@
 import { assert, describe, it } from "@effect/vitest";
 import { Effect, Schema } from "effect";
 
-import { prepareInstance } from "./instance.mjs";
+import { acquireInstance } from "./acquire-instance.ts";
 import { sendRequests } from "./proxy-requests.mjs";
-
-const prepare = () => Effect.promise(() => prepareInstance());
-
-const acquireInstance = () => Effect.acquireRelease(prepare(), ({ remove }) => Effect.promise(remove));
 
 const PullAnswer = Schema.Struct({
   status: Schema.Finite,
