@@ -910,6 +910,12 @@ importers:
       '@cogwork/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@tanstack/ai':
+        specifier: 'catalog:'
+        version: 1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4)
+      effect:
+        specifier: catalog:effect
+        version: 4.2.1
     devDependencies:
       '@cogwork/test-config':
         specifier: workspace:*
@@ -917,6 +923,9 @@ importers:
       '@cogwork/types-config':
         specifier: workspace:*
         version: link:../../configs/types
+      '@effect/vitest':
+        specifier: catalog:effect
+        version: 4.2.1(effect@4.2.1)(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.1)))
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -925,7 +934,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: 'catalog:'
-        version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0))
+        version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.1))
 
   packages/process-diagnostics:
     dependencies:

@@ -301,6 +301,7 @@ const flakyCreateClient = Layer.effect(
       readIssue: unexpectedClientCall,
       readIssueIfPresent: unexpectedClientCall,
       listOpenBlockers: unexpectedClientCall,
+      listBlockedIssues: unexpectedClientCall,
       listIssueFieldValues: unexpectedClientCall,
       listPriorityFields: unexpectedClientCall,
       issuePullReferences: noPullReferences,

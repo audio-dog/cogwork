@@ -14,6 +14,8 @@
   replaces it closes.
 - **Amended:** 2026-12-28 — a blocked issue can wait for its first read, see
   [Amendment](./0043-trigger-observation-holds-condition-state-and-writes-only-decisions-amendment-2026-12-28-a-blocked-issue-can-wait.md)
+- **Amended:** 2026-12-28 — one request reads 50 blocked GitHub issues, see
+  [Amendment](./0043-trigger-observation-holds-condition-state-and-writes-only-decisions-amendment-2026-12-28-one-request-reads-50-blocked-issues.md)
 
 ## Context
 

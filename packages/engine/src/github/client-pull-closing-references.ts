@@ -14,7 +14,7 @@ import {
   pullAliasesPerQuery,
   pullClosingReferencesFor,
   pullClosingReferencesQuery,
-  pullNumbersVariables,
+  numberAliasesVariables,
 } from "./client-graphql";
 import type { PullSchema } from "./client-responses";
 import { type GitHubTransport, toUnavailable, withPaginationDeadline } from "./client-transport";
@@ -67,7 +67,7 @@ export const make = ({ graphql }: GitHubTransport) => {
     const data = yield* graphql(
       repo,
       pullClosingReferencesQuery(numbers.length),
-      pullNumbersVariables(repo, numbers),
+      numberAliasesVariables(repo, numbers),
     );
     const payload = yield* Effect.mapError(decodePullClosingReferences(data), toUnavailable);
     return pullClosingReferencesFor(repo, payload);
