@@ -1,4 +1,3 @@
-import { ContextFs, Git, WorktreeFs } from "@cogwork/engine";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it, layer } from "@effect/vitest";
 import * as Context from "effect/Context";
@@ -11,6 +10,8 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
+import * as ContextFs from "../context-fs";
+import * as Git from "./git";
 import { contextFsLayer, gitLayer } from "./platform";
 import {
   GitCommands,
@@ -30,6 +31,7 @@ import {
 } from "./platform-fixtures";
 import { SetupSandbox } from "./platform-setup-sandbox";
 import { worktreeFsLayer } from "./platform-worktree-fs";
+import * as WorktreeFs from "./worktree-fs";
 
 describe("worktree setup commands", () => {
   it.layer(setupEnvironmentLayer)((it) => {
@@ -182,7 +184,7 @@ describe("worktree debris removal", () => {
 class ConfinedSteps extends Context.Service<
   ConfinedSteps,
   Ref.Ref<ReadonlyArray<{ readonly operation: string; readonly worktree: string }>>
->()("@cogwork/cli/platform-worktree-fs.test/ConfinedSteps") {
+>()("@cogwork/engine/git/platform-worktree-fs.test/ConfinedSteps") {
   static readonly layer = Layer.effect(
     ConfinedSteps,
     Ref.make<ReadonlyArray<{ readonly operation: string; readonly worktree: string }>>([]),

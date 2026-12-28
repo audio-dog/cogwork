@@ -1,4 +1,3 @@
-import { WorktreeFs } from "@cogwork/engine";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -13,6 +12,7 @@ import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 import { describe, recoverNotFound } from "./platform-failure";
 import { isNestedSandboxRefusal, nestedSandboxMessage, SetupSandbox } from "./platform-setup-sandbox";
 import { captureWith, timeoutMessage } from "./platform-subprocess";
+import * as WorktreeFs from "./worktree-fs";
 
 const setupCommandDeadline = "30 minutes";
 

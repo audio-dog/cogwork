@@ -1,4 +1,3 @@
-import { ContextFs } from "@cogwork/engine";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -8,6 +7,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 
+import * as ContextFs from "../context-fs";
 import { contextFsLayer } from "./platform";
 import { missing } from "./platform-fixtures";
 

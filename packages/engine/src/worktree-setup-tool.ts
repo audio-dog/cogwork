@@ -1,7 +1,7 @@
 import { toolDefinition } from "@tanstack/ai";
 import * as Effect from "effect/Effect";
 
-import type { WorktreeFsError } from "./worktree-fs";
+import type { WorktreeFsError } from "./git/worktree-fs";
 
 const inputSchema = { type: "object", properties: {}, additionalProperties: false } as const;
 

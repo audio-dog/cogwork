@@ -152,4 +152,4 @@ export const withTransitionLogging = (service: GitService) =>
     }),
   }) satisfies GitService;
 
-export class Git extends Context.Service<Git, GitService>()("@cogwork/engine/git") {}
+export class Git extends Context.Service<Git, GitService>()("@cogwork/engine/git/git") {}

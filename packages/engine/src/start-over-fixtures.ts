@@ -20,6 +20,7 @@ import * as Struct from "effect/Struct";
 
 import { layer as coordinationLayer } from "./coordination-control-store";
 import * as DaemonEventBus from "./daemon-event-bus";
+import { decodeBranchName, recordedManagerLayer, workspaceWith, worktreePath } from "./git/worktree-fixtures";
 import { IssueTracker, type IssueTrackerError } from "./issue-tracker";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import * as RunControl from "./run-control";
@@ -33,7 +34,6 @@ import { controlStoreTriggerObservationStoreLayer } from "./triggers/trigger-obs
 import { controlStoreLayer as actionPlanStoreLayer } from "./workflow-action-plan-store";
 import { controlStoreLayer as artifactStoreLayer } from "./workflow-artifact-store";
 import { WorkflowRun } from "./workflow-run";
-import { decodeBranchName, recordedManagerLayer, workspaceWith, worktreePath } from "./worktree-fixtures";
 
 export const workspace = WorkspaceId.make("workspace");
 export const issue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#1") });

@@ -6,14 +6,14 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { Coordination } from "./coordination";
+import { WorktreeManager } from "./git/worktree";
+import { recordForPullRequest } from "./git/worktree-link-key";
+import { baseBranchOf } from "./git/worktree-settings";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { type OpenPullRequest, SourceControlProvider } from "./source-control";
 import { blockerPullRequests, type StackPullRequest } from "./stack-selection";
 import { stackPullRequestOf } from "./stacks/tracker-trigger-source-stack";
-import { WorktreeManager } from "./worktree";
-import { recordForPullRequest } from "./worktree-link-key";
-import { baseBranchOf } from "./worktree-settings";
 import type { RunPromise } from "./worktree-setup-tool";
 
 const inputSchema = Schema.toStandardJSONSchemaV1(Schema.toStandardSchemaV1(Schema.Struct({})));

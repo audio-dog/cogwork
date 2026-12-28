@@ -15,7 +15,8 @@ import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Struct from "effect/Struct";
 
-import { GitError } from "./git";
+import { GitError } from "./git/git";
+import { PullRequestReadiness, WorktreeManager } from "./git/worktree";
 import { githubSourceControlActionEntries } from "./github/provider";
 import { RunLedger } from "./run-ledger";
 import { emptyService as emptySourceControl, SourceControlProvider } from "./source-control";
@@ -54,7 +55,6 @@ import {
   WorkflowArtifactStore,
   controlStoreLayer as workflowArtifactControlStoreLayer,
 } from "./workflow-artifact-store";
-import { PullRequestReadiness, WorktreeManager } from "./worktree";
 
 const reviewedPullRequest = { number: 826, url: "https://github.com/owner/repo/pull/826" };
 const reviewSourceControlLayer = Layer.effect(

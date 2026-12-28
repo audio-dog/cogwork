@@ -4,7 +4,16 @@ import { claudeCodeRunner } from "@cogwork/claude-code";
 import { codexRunner } from "@cogwork/codex-cli";
 import { DaemonRpcs, type DataFolder, HarnessName, type WorkspaceId } from "@cogwork/contracts";
 import { cursorRunner } from "@cogwork/cursor-acp";
-import { ContextAssembler, Daemon, PerformanceHealth, Provider, Replay } from "@cogwork/engine";
+import {
+  ContextAssembler,
+  contextFsLayer,
+  Daemon,
+  gitLayer,
+  PerformanceHealth,
+  Provider,
+  Replay,
+  worktreeManagerLayer,
+} from "@cogwork/engine";
 import * as NodeSocket from "@effect/platform-node/NodeSocket";
 import * as NodeSocketServer from "@effect/platform-node/NodeSocketServer";
 import * as Cause from "effect/Cause";
@@ -37,7 +46,6 @@ import { magicPatternsLoginLayer } from "./magic-patterns-login";
 import { loopbackServerLayer } from "./node-http";
 import { notionLoginLayer } from "./notion-login";
 import { readPerformanceHealthSnapshot } from "./performance-health";
-import { contextFsLayer, gitLayer, worktreeManagerLayer } from "./platform";
 import { slackLoginLayer } from "./slack-login";
 
 export interface DaemonOptions {

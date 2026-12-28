@@ -1,4 +1,5 @@
 import { CredentialStore } from "@cogwork/engine";
+import { processHandle } from "@cogwork/engine/testing/platform-fixtures";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeSocket from "@effect/platform-node/NodeSocket";
@@ -22,7 +23,6 @@ import { TestClock } from "effect/testing";
 import { makeFileStore } from "./credentials";
 import { BrowserOpener, browserOpenerLayer, type LinearLoginConfig, loginKey, loginLinear } from "./login";
 import { loopbackServer } from "./node-http";
-import { processHandle } from "./platform-fixtures";
 
 const interruptionGate = Latch.makeUnsafe();
 

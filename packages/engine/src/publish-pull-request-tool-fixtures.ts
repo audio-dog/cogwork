@@ -15,9 +15,11 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
-import * as BranchLeases from "./branch-lease";
 import { Coordination, fold } from "./coordination";
-import type { BranchDivergence, BranchPush, GitError } from "./git";
+import * as BranchLeases from "./git/branch-lease";
+import type { BranchDivergence, BranchPush, GitError } from "./git/git";
+import * as Worktree from "./git/worktree";
+import { fakeFs, fakeGit, provide, WorktreeRecorder } from "./git/worktree-fixtures";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import type { PublicationInput } from "./pull-request-publication";
 import { issue, openPullRequestIn, runBranch, workspace } from "./pull-request-publication-fixtures";
@@ -32,8 +34,6 @@ import {
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { admission } from "./workflow-run-admissions-fixtures";
 import * as EngineTools from "./workflow-run-engine-tools";
-import * as Worktree from "./worktree";
-import { fakeFs, fakeGit, provide, WorktreeRecorder } from "./worktree-fixtures";
 
 const admissionOf = (item: TrackerItem) => ({
   ...admission,

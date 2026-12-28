@@ -32,6 +32,7 @@ import * as Ref from "effect/Ref";
 import * as Struct from "effect/Struct";
 
 import { Coordination, type CoordinationService, fold } from "./coordination";
+import { WorktreeManager } from "./git/worktree";
 import { emptyLayer as emptyIssueTrackerLayer, IssueTracker, IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
@@ -47,7 +48,6 @@ import type { TriggerAdmission } from "./triggers/trigger-observation-admission"
 import { memoryTriggerObservationStoreLayer } from "./triggers/trigger-observation-store";
 import { memoryLayer as workflowActionPlanStoreLayer } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore, memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
-import { WorktreeManager } from "./worktree";
 
 export const decodeNode = (id: string) => WorkflowNodeId.make(id);
 export const decodeRun = (id: string) => RunId.make(id);

@@ -24,11 +24,11 @@ import * as Schema from "effect/Schema";
 
 import { ConnectionStore } from "./connection";
 import { ControlStore } from "./control-store";
+import { worktreeSetupDeclared } from "./git/worktree-settings";
 import { HarnessReadinessCache } from "./harness-readiness";
 import { PluginManager } from "./plugin";
 import { WorkspaceRegistry } from "./registry-service";
 import { mcpServerSwitchedOn } from "./run-plan-mcp";
-import { worktreeSetupDeclared } from "./worktree-settings";
 
 export interface MachineReadinessSourceService {
   readonly current: Effect.Effect<MachineReadiness>;

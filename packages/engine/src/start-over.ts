@@ -19,6 +19,8 @@ import * as SqlClient from "effect/sql/SqlClient";
 import { ControlStore } from "./control-store";
 import { Coordination, type CoordinationError, type CoordinationService } from "./coordination";
 import { DaemonEventBus, DaemonEventInput } from "./daemon-event-bus";
+import { WorktreeManager } from "./git/worktree";
+import { branchBelongsToTicketSlug, ticketSlug } from "./git/worktree-naming";
 import { IssueTracker } from "./issue-tracker";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
@@ -30,8 +32,6 @@ import { TriggerObservationStore } from "./triggers/trigger-observation-store";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorkflowRun } from "./workflow-run";
-import { WorktreeManager } from "./worktree";
-import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 
 const runEndDeadline = "5 seconds";
 const claimReleaseInterval = "25 millis";

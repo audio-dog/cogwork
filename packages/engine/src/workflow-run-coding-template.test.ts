@@ -22,6 +22,7 @@ import * as Ref from "effect/Ref";
 import * as Struct from "effect/Struct";
 
 import { CredentialStore } from "./credential-store";
+import { PullRequestReadiness, WorktreeManager } from "./git/worktree";
 import { githubSourceControlActionEntries } from "./github/provider";
 import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
@@ -39,7 +40,6 @@ import {
   workflowServiceWith,
 } from "./workflow-run-documents-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
-import { PullRequestReadiness, WorktreeManager } from "./worktree";
 
 class CodingPipelineProbe extends Context.Service<CodingPipelineProbe, Ref.Ref<ReadonlyArray<string>>>()(
   "@cogwork/engine/workflow-run-coding-template.test/CodingPipelineProbe",

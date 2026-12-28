@@ -9,6 +9,8 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
+import { pullClosesWorkItem, pullMatchesLinkKey } from "../git/worktree-link-key";
+import { branchName } from "../git/worktree-naming";
 import { IssueTrackerError } from "../issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { WorkspaceRegistry } from "../registry-service";
@@ -25,8 +27,6 @@ import {
 import { workspaceOptionReader } from "../triggers/provider-trigger-source";
 import { sourceControlActionEntries } from "../workflow-actions-source-control";
 import type { WorkflowCatalogContribution } from "../workflow-catalog";
-import { pullClosesWorkItem, pullMatchesLinkKey } from "../worktree-link-key";
-import { branchName } from "../worktree-naming";
 import {
   GitHubClient,
   type GitHubClientService,

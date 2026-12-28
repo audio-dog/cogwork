@@ -1,4 +1,3 @@
-import { Git, WorktreeFs } from "@cogwork/engine";
 import * as NodeChildProcessSpawner from "@effect/platform-node/NodeChildProcessSpawner";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
@@ -21,9 +20,11 @@ import * as Ref from "effect/Ref";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 
+import * as Git from "./git";
 import { gitLayer } from "./platform";
 import { SetupSandbox } from "./platform-setup-sandbox";
 import { worktreeFsLayer } from "./platform-worktree-fs";
+import * as WorktreeFs from "./worktree-fs";
 
 const { Exited } = Data.taggedEnum<ChildProcessSpawner.ExitStatus>();
 
@@ -132,13 +133,13 @@ export const gitLayerWithSpawner = (spawner: ChildProcessSpawner.ChildProcessSpa
   gitLayer.pipe(Layer.provide(platformDependenciesWithSpawner(spawner)));
 
 export class GitCommands extends Context.Service<GitCommands, Ref.Ref<ReadonlyArray<string>>>()(
-  "@cogwork/cli/platform-fixtures/GitCommands",
+  "@cogwork/engine/git/platform-fixtures/GitCommands",
 ) {
   static readonly layer = Layer.effect(GitCommands, Ref.make<ReadonlyArray<string>>([]));
 }
 
 export class GitLogProbe extends Context.Service<GitLogProbe, Ref.Ref<ReadonlyArray<unknown>>>()(
-  "@cogwork/cli/platform-fixtures/GitLogProbe",
+  "@cogwork/engine/git/platform-fixtures/GitLogProbe",
 ) {
   static readonly layer = Layer.effect(GitLogProbe, Ref.make<ReadonlyArray<unknown>>([]));
   static readonly captureLayer = Logger.layer([

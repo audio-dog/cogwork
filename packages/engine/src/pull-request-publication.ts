@@ -10,7 +10,10 @@ import * as Exit from "effect/Exit";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
-import type { GitError } from "./git";
+import type { GitError } from "./git/git";
+import { PullRequestReadiness, WorktreeManager } from "./git/worktree";
+import { branchBelongsToTicketSlug, ticketSlug } from "./git/worktree-naming";
+import { baseBranchOf } from "./git/worktree-settings";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import {
@@ -39,9 +42,6 @@ import {
 import { blockerPullRequests } from "./stack-selection";
 import { stackPullRequestOf } from "./stacks/tracker-trigger-source-stack";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
-import { PullRequestReadiness, WorktreeManager } from "./worktree";
-import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
-import { baseBranchOf } from "./worktree-settings";
 
 export const PublicationInput = Schema.Struct({
   title: Schema.optional(Schema.String),

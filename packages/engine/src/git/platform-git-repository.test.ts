@@ -1,4 +1,3 @@
-import { Git } from "@cogwork/engine";
 import { assert, describe, it, layer } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -8,6 +7,7 @@ import * as Path from "effect/Path";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
+import * as Git from "./git";
 import {
   conflictedFixture,
   executeFixtureCommand,

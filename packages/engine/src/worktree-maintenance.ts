@@ -4,14 +4,14 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 
+import { WorktreeManager } from "./git/worktree";
+import { ticketSlug, worktreePathFor, worktreeRoot } from "./git/worktree-naming";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
 import type { ReadFreshness } from "./shared-read";
 import { SourceControlProvider } from "./source-control";
-import { WorktreeManager } from "./worktree";
-import { ticketSlug, worktreePathFor, worktreeRoot } from "./worktree-naming";
 
 const canonicalWorktreeRoot = Effect.fn("WorktreeMaintenance.canonicalWorktreeRoot")(function* (
   workspace: RegisteredWorkspace,

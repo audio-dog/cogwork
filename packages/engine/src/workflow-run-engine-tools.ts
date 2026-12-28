@@ -6,8 +6,9 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
 
-import { BranchLease } from "./branch-lease";
 import { Coordination } from "./coordination";
+import { BranchLease } from "./git/branch-lease";
+import { WorktreeManager } from "./git/worktree";
 import * as IssueSearchTool from "./issue-search-tool";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
@@ -22,7 +23,6 @@ import { runWorkItemOf, type TriggerAdmission } from "./triggers/trigger-observa
 import * as VerifyPublicationTool from "./verify-publication-tool";
 import type { EngineToolName } from "./workflow-action-entry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
-import { WorktreeManager } from "./worktree";
 import * as WorktreeSetupTool from "./worktree-setup-tool";
 
 const publicationToolNames = [

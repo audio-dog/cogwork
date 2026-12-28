@@ -1,12 +1,12 @@
 import { BranchName, type StackedOn, WorkItemId, WorkItemRef } from "@cogwork/contracts";
 
+import { workspaceWith } from "./git/worktree-fixtures";
 import type {
   OpenPullRequest,
   PullRequestStack,
   PullRequestState,
   ResolvedPullRequest,
 } from "./source-control";
-import { workspaceWith } from "./worktree-fixtures";
 
 export const workspace = workspaceWith();
 export const runBranch = "1445-publish-pull-request";

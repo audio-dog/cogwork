@@ -31,6 +31,7 @@ export const foldersThatImportTheRoot: ReadonlyArray<string> = [
   "granola",
   "slack",
   "connections",
+  "git",
 ];
 
 export const testAndFixtureFiles = ["**/*.test.ts", "**/*-fixtures.ts", "**/fixtures/**", "**/testing/**"];

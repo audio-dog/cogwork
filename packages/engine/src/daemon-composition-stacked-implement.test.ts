@@ -8,11 +8,11 @@ import * as Stream from "effect/Stream";
 
 import { Coordination } from "./coordination";
 import { enableGithubWorkflow, resultEvent, runner, testLayer } from "./daemon-composition-fixtures";
+import { PullRequestReadiness, type EnsureOptions, WorktreeManager } from "./git/worktree";
 import { pullRequestAliases } from "./github/request-count-fixtures";
 import type { HarnessRunner } from "./harness";
 import { RunLedger } from "./run-ledger";
 import { Scheduler } from "./scheduler";
-import { PullRequestReadiness, type EnsureOptions, WorktreeManager } from "./worktree";
 
 const repository = "https://api.github.com/repos/owner/repo";
 const blockerPullRequest = { number: 10, head: "1-blocker", closes: 1 };

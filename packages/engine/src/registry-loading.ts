@@ -12,7 +12,7 @@ import * as Predicate from "effect/Predicate";
 import type * as SqlClient from "effect/sql/SqlClient";
 
 import type { ScanAuthoringTreesRequest, scanAuthoringTrees } from "./authoring-tree";
-import type { GitError } from "./git";
+import type { GitError } from "./git/git";
 import type { RegisteredWorkspace, RegisteredWorkspaceFailure, RegistryState } from "./projector";
 import { messageOf, registrationError } from "./registry-errors";
 import {

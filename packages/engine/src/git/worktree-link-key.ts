@@ -1,6 +1,6 @@
 import * as Predicate from "effect/Predicate";
 
-import type { OpenPullRequest, StackedOnRecord } from "./source-control";
+import type { OpenPullRequest, StackedOnRecord } from "../source-control";
 import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 
 interface LinkKeyPull {

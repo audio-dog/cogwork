@@ -41,7 +41,9 @@ import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
 import type { AssembledContext } from "./context-assembler";
-import type { GitOperationInProgress } from "./git";
+import type { GitOperationInProgress } from "./git/git";
+import type { EnsureOptions } from "./git/worktree";
+import { worktreeSetupDeclared } from "./git/worktree-settings";
 import type { HarnessCapabilityProfile } from "./harness";
 import type { RegisteredWorkspace } from "./projector";
 import { resourceReferencesOf } from "./resource-references";
@@ -52,8 +54,6 @@ import type { TriggerAdmission } from "./triggers/trigger-observation-admission"
 import { TriggerEventPayload } from "./triggers/trigger-source";
 import { type EngineToolName, engineToolNames, itemWorkspaceOf } from "./workflow-action-entry";
 import { actionEntryFor } from "./workflow-action-registry";
-import type { EnsureOptions } from "./worktree";
-import { worktreeSetupDeclared } from "./worktree-settings";
 
 export interface PreparedHarness {
   readonly name: HarnessName;

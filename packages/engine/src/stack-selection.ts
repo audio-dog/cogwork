@@ -2,7 +2,7 @@ import * as Arr from "effect/Array";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { pullClosesWorkItem, pullMatchesLinkKey } from "./worktree-link-key";
+import { pullClosesWorkItem, pullMatchesLinkKey } from "./git/worktree-link-key";
 
 const PositiveInt = Schema.Int.check(Schema.isGreaterThan(0));
 

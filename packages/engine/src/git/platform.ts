@@ -1,4 +1,3 @@
-import { ContextFs, Git, Worktree } from "@cogwork/engine";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -8,6 +7,8 @@ import type * as PlatformError from "effect/PlatformError";
 import * as ChildProcess from "effect/process/ChildProcess";
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 
+import * as ContextFs from "../context-fs";
+import * as Git from "./git";
 import {
   decodeOperationRecord,
   encodeOperationRecord,
@@ -19,6 +20,7 @@ import { describe, recoverNotFound } from "./platform-failure";
 import { seatbeltSetupSandboxLayer } from "./platform-setup-sandbox";
 import { captureWith, timeoutMessage } from "./platform-subprocess";
 import { worktreeFsLayer } from "./platform-worktree-fs";
+import * as Worktree from "./worktree";
 
 const refWithObject = (objects: ReadonlyMap<string, string>, ref: string) => {
   const objectId = objects.get(ref);

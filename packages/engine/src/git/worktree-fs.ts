@@ -25,5 +25,5 @@ export interface WorktreeFsService {
 }
 
 export class WorktreeFs extends Context.Service<WorktreeFs, WorktreeFsService>()(
-  "@cogwork/engine/worktree-fs/WorktreeFs",
+  "@cogwork/engine/git/worktree-fs/WorktreeFs",
 ) {}

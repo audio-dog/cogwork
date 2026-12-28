@@ -16,7 +16,8 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { GitError } from "./git";
+import { GitError } from "./git/git";
+import { PullRequestReadiness, WorktreeManager } from "./git/worktree";
 import { HarnessError, HarnessPreflightInput } from "./harness";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
@@ -46,7 +47,6 @@ import {
   runSessions,
   testProgram,
 } from "./workflow-run-fixtures";
-import { PullRequestReadiness, WorktreeManager } from "./worktree";
 
 const mismatchedResult = { summary: "Done", stuck: false, answers: { done: "maybe" } };
 const acceptedResult = {

@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./testing/git-invocation-counting": "./src/testing/git-invocation-counting.ts"
+    "./testing/git-invocation-counting": "./src/testing/git-invocation-counting.ts",
+    "./testing/platform-fixtures": "./src/git/platform-fixtures.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

@@ -1,4 +1,3 @@
-import { WorktreeFs } from "@cogwork/engine";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -11,6 +10,7 @@ import type * as Scope from "effect/Scope";
 
 import { describe } from "./platform-failure";
 import { captureWith } from "./platform-subprocess";
+import * as WorktreeFs from "./worktree-fs";
 
 export interface SetupSandboxService {
   readonly confine: (
@@ -21,7 +21,7 @@ export interface SetupSandboxService {
 }
 
 export class SetupSandbox extends Context.Service<SetupSandbox, SetupSandboxService>()(
-  "@cogwork/cli/platform-setup-sandbox/SetupSandbox",
+  "@cogwork/engine/git/platform-setup-sandbox/SetupSandbox",
 ) {}
 
 // Only the system copy: a sandbox-exec found on PATH could be a binary the agent planted.

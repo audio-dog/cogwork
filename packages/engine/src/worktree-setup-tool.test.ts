@@ -7,16 +7,16 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 
-import * as BranchLeases from "./branch-lease";
 import { Coordination, fold } from "./coordination";
+import * as BranchLeases from "./git/branch-lease";
+import * as Worktree from "./git/worktree";
+import { fakeFs, fakeGit, makeRecorder, provide, workspaceWith } from "./git/worktree-fixtures";
+import { WorktreeFsError } from "./git/worktree-fs";
 import { IssueTracker } from "./issue-tracker";
 import { record } from "./run-ledger-fixtures";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { admission } from "./workflow-run-admissions-fixtures";
 import * as EngineTools from "./workflow-run-engine-tools";
-import * as Worktree from "./worktree";
-import { fakeFs, fakeGit, makeRecorder, provide, workspaceWith } from "./worktree-fixtures";
-import { WorktreeFsError } from "./worktree-fs";
 
 const runWorktreePath = "/repo.worktrees/1030";
 const workspace = workspaceWith({ linkPaths: [".env"], setup: ["pnpm install", "pnpm setup-worktree"] });

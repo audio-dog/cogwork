@@ -22,7 +22,8 @@ import { TestClock } from "effect/testing";
 
 import { makeControlStoreCoordination } from "./coordination-control-store";
 import * as DaemonEventBus from "./daemon-event-bus";
-import { GitError } from "./git";
+import { GitError } from "./git/git";
+import { WorktreeRecorder } from "./git/worktree-fixtures";
 import { IssueTrackerError } from "./issue-tracker";
 import { RunLedger } from "./run-ledger";
 import { StackSelection } from "./stack-selection";
@@ -56,7 +57,6 @@ import {
 import { plan } from "./workflow-action-plan-fixtures";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
-import { WorktreeRecorder } from "./worktree-fixtures";
 
 const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
   const sql = yield* SqlClient.SqlClient;

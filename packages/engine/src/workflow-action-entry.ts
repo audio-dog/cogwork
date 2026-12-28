@@ -14,6 +14,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { Coordination } from "./coordination";
+import type { WorktreeManager, WorktreeManagerService } from "./git/worktree";
 import { type IssueTrackerActionService, IssueTrackerError, type IssueTrackerService } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
 import type { RequestCaller } from "./request-budget";
@@ -28,7 +29,6 @@ import type { TriggerAdmission } from "./triggers/trigger-observation-admission"
 import type { TriggerObservationStore } from "./triggers/trigger-observation-store";
 import type { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import type { WorkflowNotifications } from "./workflow-notification";
-import type { WorktreeManager, WorktreeManagerService } from "./worktree";
 
 export class WorkflowActionPlanDecodeError extends Schema.TaggedError<
   WorkflowActionPlanDecodeError,

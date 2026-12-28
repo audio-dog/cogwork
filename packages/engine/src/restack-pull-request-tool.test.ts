@@ -3,7 +3,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
 
-import { busyReason } from "./branch-lease";
+import { busyReason } from "./git/branch-lease";
 import {
   blocker,
   blockerBranch,

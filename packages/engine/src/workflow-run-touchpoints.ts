@@ -14,7 +14,9 @@ import * as Predicate from "effect/Predicate";
 import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
-import type { GitError } from "./git";
+import type { GitError } from "./git/git";
+import { WorktreeManager } from "./git/worktree";
+import { operationInProgressSummary } from "./git/worktree-diagnostics";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { SourceControlProvider } from "./source-control";
@@ -23,8 +25,6 @@ import { TriggerObservationStore } from "./triggers/trigger-observation-store";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { operationKeyOf } from "./workflow-run-admission";
 import * as PendingPlan from "./workflow-run-pending-plan";
-import { WorktreeManager } from "./worktree";
-import { operationInProgressSummary } from "./worktree-diagnostics";
 
 type WorktreeBlocked = Extract<ParkReason, { readonly _tag: "WorktreeBlocked" }>;
 

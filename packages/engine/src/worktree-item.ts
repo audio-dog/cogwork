@@ -1,7 +1,7 @@
 import type { BranchName } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 
-import type { GitService } from "./git";
+import type { GitService } from "./git/git";
 
 interface ItemWorktreeLocation {
   readonly repoPath: string;
