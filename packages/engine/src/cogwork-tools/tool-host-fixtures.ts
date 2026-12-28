@@ -3,9 +3,9 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
+import type * as Schema from "effect/Schema";
 
-import { type CallerFacts, CallerFactsSource, defineTool, ThreadId } from "./tool-definition";
+import { type CallerFacts, CallerFactsSource, defineTool, noInput, ThreadId } from "./tool-definition";
 import type { ToolCall } from "./tool-host";
 
 export const heron = ThreadId.make("thread-heron");
@@ -36,14 +36,19 @@ export const callerFactsLayer = Layer.effect(
 export const changeFacts = (change: Partial<CallerFacts>) =>
   Effect.flatMap(StoredFacts, (stored) => Ref.update(stored, (facts) => ({ ...facts, ...change })));
 
+export const plainTool = {
+  description: "A Tool of a test.",
+  input: noInput,
+  facts: { onlyReads: false, canDestroy: false, reachesOutsideSystem: false },
+  listedFor: () => true,
+  checksByAction: {},
+};
+
 export const readTool = (name: string, listedFor: (caller: CallerFacts) => boolean = () => true) =>
   defineTool({
+    ...plainTool,
     name,
-    description: `The test Tool ${name}.`,
-    input: Schema.Struct({}),
-    facts: { onlyReads: true, canDestroy: false, reachesOutsideSystem: false },
     listedFor,
-    checksByAction: {},
     handler: () => Effect.succeed({ value: `${name} ran` }),
   });
 

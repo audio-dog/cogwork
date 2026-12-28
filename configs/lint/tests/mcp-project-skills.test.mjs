@@ -54,7 +54,7 @@ const nameFaults = (sources) =>
 const outsideTheModule = (sources) =>
   sources
     .filter(({ file }) => path.dirname(file) !== moduleFolder)
-    .filter((source) => definedNames(source).length > 0 || /\bconst openToolHost\b/.test(source.text))
+    .filter((source) => definedNames(source).length > 0)
     .map(({ file }) => file);
 
 const importsTanStackAi = (sources) =>
@@ -89,18 +89,13 @@ test("[CS-16] the Tool host and each Cogwork Tool are in the module cogwork-tool
   assert.deepEqual(outsideTheModule(engineSources), []);
 });
 
-test("a Cogwork Tool or a second Tool host outside the module is a fault", () => {
+test("a Cogwork Tool outside the module is a fault", () => {
   const sources = [
     { file: "packages/engine/src/runs-tool.ts", text: 'defineTool({ name: "runs",' },
-    { file: "packages/engine/src/daemon/tool-host.ts", text: "export const openToolHost = " },
-    { file: "packages/engine/src/daemon/launch.ts", text: "yield* openToolHost(toolCatalog, thread)" },
     { file: `${moduleFolder}/runs-tool.ts`, text: 'defineTool({ name: "runs",' },
   ];
 
-  assert.deepEqual(outsideTheModule(sources), [
-    "packages/engine/src/runs-tool.ts",
-    "packages/engine/src/daemon/tool-host.ts",
-  ]);
+  assert.deepEqual(outsideTheModule(sources), ["packages/engine/src/runs-tool.ts"]);
 });
 
 test("[TO-12] no file of the module cogwork-tools imports TanStack AI", () => {

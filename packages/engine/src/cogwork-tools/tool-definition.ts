@@ -1,9 +1,12 @@
 import { type HarnessName, makeBrand } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
+import * as Record from "effect/Record";
 import * as Schema from "effect/Schema";
 
-import { type ToolFailure, wrongInput } from "./tool-failure";
+import { modeRefused, type ToolFailure, wrongInput } from "./tool-failure";
 
 export const ThreadId = makeBrand("ThreadId");
 export type ThreadId = typeof ThreadId.Type;
@@ -55,6 +58,8 @@ export interface ToolValue {
   readonly images?: ReadonlyArray<ToolImage>;
 }
 
+export const noInput = Schema.Record(Schema.String, Schema.Never);
+
 export interface ListedTool {
   readonly name: string;
   readonly description: string;
@@ -66,12 +71,8 @@ export interface ListedTool {
   };
 }
 
-interface ToolRules {
+export interface CogworkTool<R = never> extends ListedTool {
   readonly listedFor: (caller: CallerFacts) => boolean;
-  readonly checksByAction: Readonly<Record<string, PermissionModeCheck>>;
-}
-
-export interface CogworkTool<R = never> extends ListedTool, ToolRules {
   readonly run: (
     input: Schema.Json,
     caller: CallerFacts,
@@ -79,24 +80,51 @@ export interface CogworkTool<R = never> extends ListedTool, ToolRules {
   ) => Effect.Effect<ToolValue, ToolFailure, R>;
 }
 
-interface ToolDefinition<Input, R> extends Omit<ListedTool, "input">, ToolRules {
+type ActionOf<Input> = Input extends { readonly action: infer Action extends string } ? Action : never;
+
+interface ToolDefinition<Input, R> extends Omit<ListedTool, "input"> {
   readonly input: Schema.Codec<Input, unknown>;
+  readonly listedFor: (caller: CallerFacts) => boolean;
+  readonly checksByAction: { readonly [Action in ActionOf<Input>]?: PermissionModeCheck };
   readonly handler: (input: Input) => Effect.Effect<ToolValue, ToolFailure, R>;
 }
 
+const actionOf = Schema.decodeUnknownOption(Schema.Struct({ action: Schema.String }));
+
+type ChecksByAction = Readonly<Record<string, PermissionModeCheck | undefined>>;
+
+const refuseByMode = (
+  checks: ChecksByAction,
+  caller: CallerFacts,
+  called: ReturnType<typeof actionOf>,
+): Effect.Effect<void, ToolFailure> =>
+  called.pipe(
+    Option.flatMap(({ action }) => Record.get(checks, action)),
+    Option.filter(Predicate.isNotUndefined),
+    Option.filter(({ permits }) => !permits(caller)),
+    Option.match({
+      onNone: () => Effect.void,
+      onSome: ({ cause }) => Effect.fail(modeRefused(cause)),
+    }),
+  );
+
 export const defineTool = <Input, R>({
   handler,
+  checksByAction,
   ...tool
 }: ToolDefinition<Input, R>): CogworkTool<Exclude<Exclude<R, CallingThread>, ToolCallId>> => {
   const decode = Schema.decodeUnknownEffect(Schema.toCodecJson(tool.input), {
     errors: "all",
     onExcessProperty: "error",
   });
+  const parse = (input: Schema.Json) =>
+    decode(input).pipe(Effect.mapError((error) => wrongInput(tool.name, error)));
   return {
     ...tool,
     run: (input, caller, callId) =>
-      decode(input).pipe(
-        Effect.mapError((error) => wrongInput(tool.name, error)),
+      refuseByMode(checksByAction, caller, actionOf(input)).pipe(
+        Effect.andThen(() => parse(input)),
+        Effect.tap((decoded) => refuseByMode(checksByAction, caller, actionOf(decoded))),
         Effect.flatMap(handler),
         Effect.provideService(CallingThread, caller),
         Effect.provideService(ToolCallId, callId),

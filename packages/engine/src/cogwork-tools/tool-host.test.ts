@@ -7,47 +7,39 @@ import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Inspectable from "effect/Inspectable";
 import * as Layer from "effect/Layer";
-import * as Logger from "effect/Logger";
-import * as MutableRef from "effect/MutableRef";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 
+import { LogProbe } from "../testing/log-probe";
 import {
   type CallerFacts,
   CallingThread,
   defineTool,
   fullAccessOutsidePlanMode,
+  noInput,
   ThreadId,
   ToolCallId,
 } from "./tool-definition";
 import { ToolFailure } from "./tool-failure";
 import { type CallRecord, openToolHost, type ToolResult } from "./tool-host";
-import { callerFactsLayer, callOf, changeFacts, heron, readTool } from "./tool-host-fixtures";
-
-const setsState = { onlyReads: false, canDestroy: false, reachesOutsideSystem: false };
+import { callerFactsLayer, callOf, changeFacts, heron, plainTool, readTool } from "./tool-host-fixtures";
 
 const settingsTool = defineTool({
+  ...plainTool,
   name: "settings",
-  description: "Reads and changes settings.",
   input: Schema.Struct({
     action: Schema.Literals(["find", "set"]),
     limit: Schema.optionalKey(Schema.Int),
   }),
-  facts: setsState,
-  listedFor: () => true,
   checksByAction: { set: fullAccessOutsidePlanMode },
   handler: ({ action }) => Effect.succeed({ value: `${action} ran` }),
 });
 
 const callerTool = defineTool({
+  ...plainTool,
   name: "thread-start",
-  description: "Gives the thread of its caller and the id of its call.",
-  input: Schema.Struct({}),
-  facts: setsState,
-  listedFor: () => true,
-  checksByAction: {},
   handler: () =>
     Effect.gen(function* () {
       const { id, projectId, lineage, permissionMode } = yield* CallingThread;
@@ -59,26 +51,10 @@ class ThreadTitles extends Context.Service<ThreadTitles, ReadonlyArray<string>>(
   "@cogwork/engine/cogwork-tools/tool-host.test/ThreadTitles",
 ) {}
 
-class LoggedText extends Context.Service<LoggedText, MutableRef.MutableRef<ReadonlyArray<string>>>()(
-  "@cogwork/engine/cogwork-tools/tool-host.test/LoggedText",
-) {
-  static readonly layer = Logger.layer([
-    Effect.map(LoggedText, (logged) =>
-      Logger.make<unknown, void>(({ message }) =>
-        MutableRef.update(logged, (known) => [...known, Inspectable.toStringUnknown(message)]),
-      ),
-    ),
-  ]).pipe(Layer.provideMerge(Layer.sync(LoggedText, () => MutableRef.make<ReadonlyArray<string>>([]))));
-}
-
 const brokenTool = (defect: string) =>
   defineTool({
+    ...plainTool,
     name: "mark",
-    description: "Has a defect.",
-    input: Schema.Struct({}),
-    facts: setsState,
-    listedFor: () => true,
-    checksByAction: {},
     handler: () => Effect.die(defect),
   });
 
@@ -87,12 +63,8 @@ const makeWaitingTool = Effect.fn("makeWaitingTool")(function* () {
   const started = yield* Deferred.make<void>();
   const release = yield* Deferred.make<void>();
   const tool = defineTool({
+    ...plainTool,
     name: "thread-send",
-    description: "Counts its runs, and waits.",
-    input: Schema.Struct({}),
-    facts: setsState,
-    listedFor: () => true,
-    checksByAction: {},
     handler: () =>
       Effect.gen(function* () {
         const run = yield* Ref.updateAndGet(runs, (count) => count + 1);
@@ -106,9 +78,21 @@ const makeWaitingTool = Effect.fn("makeWaitingTool")(function* () {
 
 const readJson = Schema.decodeOption(Schema.fromJsonString(Schema.Json));
 
+const readIssues = ({ content: [{ text }] }: ToolResult) =>
+  Schema.decodeEffect(
+    Schema.fromJsonString(
+      Schema.Struct({ issues: Schema.Array(Schema.Struct({ path: Schema.Array(Schema.String) })) }),
+    ),
+  )(text);
+
 const textOf = ({ content: [{ text }] }: ToolResult) => Option.getOrThrow(readJson(text));
 
 const statesOf = (records: ReadonlyArray<CallRecord>) => records.map(({ state }) => state);
+
+const internalOfMark = {
+  reason: "internal",
+  cause: "The Cogwork Tool `mark` met an error that it did not expect. The log of the daemon has the error.",
+};
 
 describe("the Tool host", () => {
   it.effect("[TO-22] a handler reads the thread of its caller and the call id of its call", () =>
@@ -136,12 +120,8 @@ describe("the Tool host", () => {
   it.effect("[TO-22] a handler gets the services that the opener of the scope has", () =>
     Effect.gen(function* () {
       const titles = defineTool({
+        ...plainTool,
         name: "thread-list",
-        description: "Reads the titles of the threads.",
-        input: Schema.Struct({}),
-        facts: setsState,
-        listedFor: () => true,
-        checksByAction: {},
         handler: () => Effect.map(ThreadTitles, (value) => ({ value })),
       });
       const host = yield* openToolHost([titles], heron).pipe(
@@ -206,11 +186,7 @@ describe("the Tool host", () => {
         reason: "tool-not-listed",
         cause: "This thread does not have the Cogwork Tool `result`.",
       });
-      assert.deepStrictEqual(textOf(defect), {
-        reason: "internal",
-        cause:
-          "The Cogwork Tool `mark` met an error that it did not expect. The log of the daemon has the error.",
-      });
+      assert.deepStrictEqual(textOf(defect), internalOfMark);
       assert.deepStrictEqual(textOf(wrongInput), {
         reason: "wrong-input",
         cause:
@@ -228,26 +204,86 @@ describe("the Tool host", () => {
     }).pipe(Effect.provide(callerFactsLayer)),
   );
 
-  it.effect("[TO-40] a defect of a handler is in the log, and the agent does not get its text", () =>
+  const wrongInputs: ReadonlyArray<{
+    readonly form: string;
+    readonly schema: Schema.Codec<unknown, unknown>;
+    readonly input: Schema.Json;
+    readonly paths: ReadonlyArray<ReadonlyArray<string>>;
+  }> = [
+    {
+      form: "a wrong value and an excess field",
+      schema: Schema.Struct({ action: Schema.Literal("find") }),
+      input: { action: "burn", colour: "red" },
+      paths: [["colour"], ["action"]],
+    },
+    {
+      form: "two fields for a Tool with no input",
+      schema: noInput,
+      input: { colour: "red", size: 1 },
+      paths: [["colour"], ["size"]],
+    },
+  ];
+
+  it.effect.each(wrongInputs)(
+    "[TO-40] $form give the path of each issue, and the handler does not run",
+    ({ schema, input, paths }) =>
+      Effect.gen(function* () {
+        const runs = yield* Ref.make(0);
+        const counted = defineTool({
+          ...plainTool,
+          name: "mark",
+          input: schema,
+          handler: () =>
+            Effect.as(
+              Ref.update(runs, (count) => count + 1),
+              { value: null },
+            ),
+        });
+        const host = yield* openToolHost([counted], heron);
+
+        const answer = yield* host.call(callOf("mark", input));
+
+        assert.isTrue(answer.isError);
+        assert.deepStrictEqual(
+          (yield* readIssues(answer)).issues.map(({ path }) => path),
+          paths,
+        );
+        assert.strictEqual(yield* Ref.get(runs), 0);
+      }).pipe(Effect.provide(callerFactsLayer)),
+  );
+
+  it.effect("[TO-40] the log has the defect of a handler with the thread, the Tool and the call id", () =>
     Effect.gen(function* () {
       const host = yield* openToolHost([brokenTool("the secret detail")], heron);
 
-      const [{ text }] = (yield* host.call(callOf("mark"))).content;
+      yield* host.call(callOf("mark", {}, "call-1"));
 
-      assert.notInclude(text, "the secret detail");
-      assert.include(MutableRef.get(yield* LoggedText).join(), "the secret detail");
-    }).pipe(Effect.provide(Layer.merge(callerFactsLayer, LoggedText.layer))),
+      const entries = yield* (yield* LogProbe).entries;
+      assert.deepStrictEqual(
+        entries.map(({ annotations }) => annotations),
+        [{ thread: "thread-heron", tool: "mark", callId: "call-1" }],
+      );
+      assert.include(Inspectable.toStringUnknown(entries), "the secret detail");
+    }).pipe(Effect.provide(Layer.merge(callerFactsLayer, LogProbe.captureLayer))),
+  );
+
+  it.effect("[TO-40] a handler that ends with its own interrupt gives an `internal` failure", () =>
+    Effect.gen(function* () {
+      const stopped = defineTool({ ...plainTool, name: "mark", handler: () => Effect.interrupt });
+      const host = yield* openToolHost([stopped], heron);
+
+      const answer = yield* Effect.exit(host.call(callOf("mark")));
+
+      assert.deepStrictEqual(Exit.map(answer, textOf), Exit.succeed(internalOfMark));
+      assert.deepStrictEqual(statesOf(yield* host.records), ["ended"]);
+    }).pipe(Effect.provide(callerFactsLayer)),
   );
 
   it.effect("[TO-40] a failure of a handler has the state that the Tool reached and an ISO retry time", () =>
     Effect.gen(function* () {
       const limited = defineTool({
+        ...plainTool,
         name: "stack-state",
-        description: "Meets a request budget.",
-        input: Schema.Struct({}),
-        facts: setsState,
-        listedFor: () => true,
-        checksByAction: {},
         handler: () =>
           Effect.fail(
             new ToolFailure({
@@ -273,12 +309,8 @@ describe("the Tool host", () => {
     Effect.gen(function* () {
       const image = { mimeType: "image/png", data: new Uint8Array([1, 2]) };
       const pictures = defineTool({
+        ...plainTool,
         name: "thread-read",
-        description: "Gives two images.",
-        input: Schema.Struct({}),
-        facts: setsState,
-        listedFor: () => true,
-        checksByAction: {},
         handler: () => Effect.succeed({ value: { title: "Heron" }, images: [image, image] }),
       });
       const host = yield* openToolHost([pictures], heron);
@@ -418,6 +450,24 @@ describe("the Tool host", () => {
         yield* changeFacts(change);
         assert.deepInclude(textOf(yield* set), { reason: "mode-refused" });
       }).pipe(Effect.provide(callerFactsLayer)),
+  );
+
+  it.effect("[AM-02] an action that the schema changes to `set` does not pass the check", () =>
+    Effect.gen(function* () {
+      const trimmed = defineTool({
+        ...plainTool,
+        name: "settings",
+        input: Schema.Struct({ action: Schema.Trim.pipe(Schema.decodeTo(Schema.Literal("set"))) }),
+        checksByAction: { set: fullAccessOutsidePlanMode },
+        handler: ({ action }) => Effect.succeed({ value: `${action} ran` }),
+      });
+      yield* changeFacts({ permissionMode: "approval-required" });
+      const host = yield* openToolHost([trimmed], heron);
+
+      const answer = yield* host.call(callOf("settings", { action: "set " }));
+
+      assert.deepInclude(textOf(answer), { reason: "mode-refused" });
+    }).pipe(Effect.provide(callerFactsLayer)),
   );
 
   it.effect("[AM-03] a handler gets the Permission mode that its caller has at the time of the call", () =>

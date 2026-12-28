@@ -5,7 +5,8 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { toolCatalog } from "./tool-catalog";
-import { defineTool, type ListedTool } from "./tool-definition";
+import { defineTool, type ListedTool, noInput } from "./tool-definition";
+import { plainTool } from "./tool-host-fixtures";
 
 type Facts = ListedTool["facts"];
 
@@ -49,21 +50,22 @@ const toolsWithWrongFacts = (tools: ReadonlyArray<ListedTool>) =>
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
-const toolsWithOpenNumbers = (tools: ReadonlyArray<ListedTool>) =>
+const toolsWithInput = (fault: string) => (tools: ReadonlyArray<ListedTool>) =>
   tools.flatMap(({ name, input }) =>
-    Option.getOrThrow(encodeJson(Schema.toJsonSchemaDocument(input))).includes('"Infinity"') ? [name] : [],
+    Option.getOrThrow(encodeJson(Schema.toJsonSchemaDocument(input))).includes(fault) ? [name] : [],
   );
+
+const toolsWithOpenNumbers = toolsWithInput('"Infinity"');
+const toolsWithEmptyStruct = toolsWithInput('{"not":{"type":"null"}}');
 
 const openNumber = Schema.DurationFromMillis;
 
 const toolWith = <Input>(name: string, facts: Facts, input: Schema.Codec<Input, unknown>) =>
   defineTool({
+    ...plainTool,
     name,
-    description: `The test Tool ${name}.`,
     input,
     facts,
-    listedFor: () => true,
-    checksByAction: {},
     handler: () => Effect.succeed({ value: null }),
   });
 
@@ -73,7 +75,6 @@ describe("the facts of the Cogwork Tools", () => {
   });
 
   it("[AS-6504, TO-23] a wrong fact and a name with no row are faults", () => {
-    const noInput = Schema.Struct({});
     const tools = [
       toolWith("projects", destroysOutside, noInput),
       toolWith("harness-accounts", destroys, noInput),
@@ -96,5 +97,19 @@ describe("the facts of the Cogwork Tools", () => {
     ];
 
     assert.deepStrictEqual(toolsWithOpenNumbers(tools), ["settings", "mark"]);
+  });
+
+  it("[TO-40] no input schema of the catalog has an empty struct, which accepts each field", () => {
+    assert.deepStrictEqual(toolsWithEmptyStruct(toolCatalog), []);
+  });
+
+  it("[TO-40] an empty struct is a fault, also inside a field, and the schema for no input is not", () => {
+    const tools = [
+      toolWith("runs", destroys, noInput),
+      toolWith("settings", destroys, Schema.Struct({})),
+      toolWith("mark", changes, Schema.Struct({ options: Schema.Struct({}) })),
+    ];
+
+    assert.deepStrictEqual(toolsWithEmptyStruct(tools), ["settings", "mark"]);
   });
 });

@@ -1,11 +1,10 @@
+import type * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as FiberSet from "effect/FiberSet";
-import * as Option from "effect/Option";
-import * as Record from "effect/Record";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as SynchronizedRef from "effect/SynchronizedRef";
@@ -18,7 +17,7 @@ import {
   type ToolImage,
   type ToolValue,
 } from "./tool-definition";
-import { encodeFailure, internalFailure, modeRefused, type ToolFailure, toolNotListed } from "./tool-failure";
+import { encodeFailure, internalFailure, type ToolFailure, toolNotListed } from "./tool-failure";
 import { toolListOf } from "./tool-list";
 
 export interface ToolCall {
@@ -55,11 +54,6 @@ interface ClaimedCall {
 
 type FirstCalls = ReadonlyMap<string, Fiber.Fiber<ToolResult>>;
 
-const actionOf = Schema.decodeUnknownOption(Schema.Struct({ action: Schema.String }));
-
-const checkOf = ({ checksByAction }: Pick<CogworkTool, "checksByAction">, input: Schema.Json) =>
-  Option.flatMap(actionOf(input), ({ action }) => Record.get(checksByAction, action));
-
 const encodeValue = Schema.encodeEffect(Schema.fromJsonString(Schema.Json));
 
 const valueResult = ({ value, images = [] }: ToolValue) =>
@@ -79,6 +73,14 @@ const failureResult = (failure: ToolFailure) =>
     Effect.orDie,
     Effect.map((text): ToolResult => ({ content: [{ type: "text", text }], isError: true })),
   );
+
+const unexpectedResult = Effect.fn("ToolHost.unexpectedResult")(function* (
+  tool: string,
+  cause: Cause.Cause<never>,
+) {
+  yield* Effect.logError("a Cogwork Tool met an error that it did not expect", { cause });
+  return yield* failureResult(internalFailure(tool));
+});
 
 const without = (known: FirstCalls, key: string) => {
   const next = new Map(known);
@@ -101,22 +103,21 @@ export const openToolHost = Effect.fn("ToolHost.open")(function* <R>(
     const caller = yield* callerFacts.read(thread);
     const tool = listed.find((candidate) => candidate.name === name);
     if (!tool) return yield* toolNotListed(name);
-    const check = checkOf(tool, input);
-    if (Option.isSome(check) && !check.value.permits(caller)) return yield* modeRefused(check.value.cause);
     return yield* tool
       .run(input, caller, callId)
       .pipe(Effect.updateContext((ofCall: Context.Context<never>) => Context.merge(services, ofCall)));
   });
 
-  const answer = (toolCall: ToolCall) =>
-    runTool(toolCall).pipe(
+  const answer = (toolCall: ToolCall) => {
+    const correlation = { thread, tool: toolCall.tool, callId: toolCall.callId };
+    return runTool(toolCall).pipe(
       Effect.flatMap(valueResult),
       Effect.catchTag("ToolFailure", failureResult),
-      Effect.tapDefect((defect) =>
-        Effect.logError("a Cogwork Tool met a defect", { tool: toolCall.tool, defect }),
-      ),
-      Effect.catchDefect(() => failureResult(internalFailure(toolCall.tool))),
+      Effect.catchCause((cause) => unexpectedResult(toolCall.tool, cause)),
+      Effect.annotateLogs(correlation),
+      Effect.annotateSpans(correlation),
     );
+  };
 
   const startRecord = Effect.fn("ToolHost.startRecord")(function* (toolCall: ToolCall) {
     const startedAtMillis = yield* Clock.currentTimeMillis;
