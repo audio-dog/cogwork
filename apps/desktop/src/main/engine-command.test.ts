@@ -17,7 +17,7 @@ describe("resolveEngineShutdownBudgets", () => {
 });
 
 layer(NodePath.layer)("resolveEngineCommand", (it) => {
-  it.effect("starts development diagnostics before the CLI's tsx loader", () =>
+  it.effect("starts the daemon in the unpackaged engine process with the diagnostic flags", () =>
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const command = resolveEngineCommand(path, { diagnosticsDirectory, packaged: false, baseDir: "/repo" });
@@ -25,9 +25,11 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
       assert.strictEqual(command.command, "node");
       assert.deepStrictEqual(command.args, [
         "--report-on-fatalerror",
+        "--report-dir=/home/me/.cogwork/cache/diagnostics",
         "--diagnostic-dir=/home/me/.cogwork/cache/diagnostics",
         "--heapsnapshot-near-heap-limit=3",
-        "/repo/apps/cli/node_modules/tsx/dist/cli.mjs",
+        "--import",
+        "tsx",
         "/repo/apps/cli/src/main.ts",
         "daemon",
         "--drain-grace",
@@ -107,8 +109,9 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
         profiling: true,
       });
 
-      assert.deepStrictEqual(command.args.slice(0, 5), [
+      assert.deepStrictEqual(command.args.slice(0, 6), [
         "--report-on-fatalerror",
+        "--report-dir=/home/me/.cogwork/cache/diagnostics",
         "--diagnostic-dir=/home/me/.cogwork/cache/diagnostics",
         "--heapsnapshot-near-heap-limit=3",
         "--cpu-prof",

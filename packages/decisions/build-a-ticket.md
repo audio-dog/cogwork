@@ -25,9 +25,20 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
    - The built screen's Scenario saves its picture with `cogwork.capture("<state ID>")`. The state ID is
      the ID of the prototype state. It sets the same clock as the prototype harness
      (`packages/scenarios/src/prototype-states.mjs`, `clockAfter`).
-   - The prototype picture comes from a run of `pnpm scenarios:states` on the base commit. It is the
-     artifact "Prototype States" of CI, kept 7 days, or a local run with `--output=<folder>`. Take it
-     from the base commit: the pull request of the deletion row deletes the prototype.
+   - The prototype picture comes from the base commit: the pull request of the deletion row deletes the
+     prototype. The CI workflow "Prototype States" makes it, and it runs only when you start it. First
+     look for a run whose title has the SHA of the base commit; its artifacts are kept 7 days. If there
+     is none, start one:
+
+     ```sh
+     base=$(git merge-base origin/main HEAD)
+     gh run list --workflow prototype-states.yml --json databaseId,displayTitle,conclusion --jq ".[] | select(.displayTitle | endswith(\"$base\"))"
+     gh workflow run prototype-states.yml -f commit="$base"
+     gh run download <run ID> --dir <folder>
+     ```
+
+     A local run of `pnpm scenarios:states` on the base commit gives the same states.
+
    - The reviewer of step 2 compares the two pictures of each state, with a small tolerance, and writes
      a result `{ "kind": "picture-compare", "row": "<ID>", "agrees": true|false }` into
      `docs/decisions/results/*.json`, in the pull request that holds the change.
