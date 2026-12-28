@@ -1,0 +1,21 @@
+configs/lint/AGENTS.md
+  s_2b9fa21f1b94a1::t_4fc6ea41fba437 19-35
+configs/lint/package.json
+  s_2b9fa21f1b94a1::t_48d539cfb0664c 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "75bcf08d350af10f4015309a4fc0870db1140e05",
+  "prompts": {},
+  "sessions": {
+    "s_2b9fa21f1b94a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "510d2790-c36e-42bc-b450-8bd38adf5464",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
