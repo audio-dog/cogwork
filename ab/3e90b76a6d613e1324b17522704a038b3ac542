@@ -1,0 +1,41 @@
+knip.json
+  s_441de9b6520a2d::t_c7977519ad8ea8 67
+packages/scenarios/src/abilities/editors.mjs
+  s_6127e36a38f85c::t_f2f11039343702 1-84
+packages/scenarios/src/editor-outputs.mjs
+  s_c94c3c7afeb16b::t_8d7589456458c7 1-11
+packages/scenarios/src/editors.instance.test.ts
+  s_6127e36a38f85c::t_a2845e6789d332 1-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ab3e90b76a6d613e1324b17522704a038b3ac542",
+  "prompts": {},
+  "sessions": {
+    "s_441de9b6520a2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1153a-6d46-411b-82fb-0743842ceb18",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6127e36a38f85c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5c24ff1a-cc3b-4fb3-b573-a80980e2f3eb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c94c3c7afeb16b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79c4b737-57e4-43ef-a370-c40f1ccdbc06",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
