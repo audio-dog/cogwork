@@ -12,6 +12,7 @@ const moduleUrl = (file) => JSON.stringify(new URL(file, import.meta.url).href);
 const config = `
 export default {
   testMatch: "*.scenario.mjs",
+  outputDir: "test-results",
   reporter: "json",
   retries: 0,
   timeout: 60_000,
@@ -57,6 +58,8 @@ const runPlaywright = async (folder) => {
     env: { ...process.env, PLAYWRIGHT_JSON_OUTPUT_FILE: reportFile },
     stdio: ["ignore", "inherit", "inherit"],
     timeout: 90_000,
+    // Playwright closes the app and removes the instance after a SIGINT, and not after a SIGTERM.
+    killSignal: "SIGINT",
   });
   const [exitCode] = await once(child, "close");
   const [{ specs }] = JSON.parse(await readFile(reportFile, "utf8")).suites;
@@ -66,9 +69,6 @@ const runPlaywright = async (folder) => {
 };
 
 /**
- * Runs a Scenario that sends a request to a host with no fake and a request that the fake GitHub does not
- * know, and then fails.
- *
  * @returns {Promise<{
  *   exitCode: number | null,
  *   network: { unanswered: ReadonlyArray<string>, refused: ReadonlyArray<string> },

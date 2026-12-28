@@ -14,10 +14,11 @@ const card = (window, title) =>
 
 const pull = { title: "Add the greeting", branch: "add-greeting" };
 
-const title = "A failed check on a pull request starts a Run of the GitHub stacked follow-up Workflow";
-const details = { annotation: [{ type: "step", description: "FG-04" }] };
+const scenarioTitle =
+  "A failed check on a pull request starts a Run of the GitHub stacked follow-up Workflow";
+const scenarioDetails = { annotation: [{ type: "step", description: "FG-04" }] };
 
-test(title, details, async ({ cogwork }) => {
+test(scenarioTitle, scenarioDetails, async ({ cogwork }) => {
   const { window, github, harness } = cogwork;
   await cogwork.step("FG-04", async () => {
     const { number } = await github.openPullRequest(pull);
@@ -68,7 +69,7 @@ test(title, details, async ({ cogwork }) => {
 
   await window.getByRole("link", { name: "Feed" }).click();
   const ended = window
-    .getByRole("row", { name: new RegExp(`^(${endStates.join("|")}) PR #\\d+ ${pull.title}`) })
+    .getByRole("row", { name: new RegExp(`^(${endStates.join("|")}) PR #1 ${pull.title}`) })
     .first();
   await expect(ended).toBeVisible({ timeout: cogwork.turnTimeout });
   await expect(ended).toHaveAccessibleName(/^Succeeded /);

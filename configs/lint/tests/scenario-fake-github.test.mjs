@@ -8,12 +8,13 @@ import { repoRoot } from "./rule-test-harness.mjs";
 
 const scenarioFolder = "packages/scenarios";
 const sourceFolder = `${scenarioFolder}/src`;
+const instanceFile = `${sourceFolder}/instance.mjs`;
 
 const readText = (file) => readFileSync(path.join(repoRoot, file), "utf8");
 const readTexts = (files) => Object.fromEntries(files.map((file) => [file, readText(file)]));
 
 const trackedCode = (...folders) =>
-  spawnSync("git", ["ls-files", ...folders], { cwd: repoRoot, encoding: "utf8", maxBuffer: 2 ** 26 })
+  spawnSync("git", ["ls-files", ...folders], { cwd: repoRoot, encoding: "utf8" })
     .stdout.split("\n")
     .filter((file) => /\.[cm]?[jt]sx?$/.test(file));
 
@@ -64,7 +65,7 @@ test("[FG-01] the app and the engine import no Scenario file, and get the fake f
   assert.deepEqual(
     proxyEnvironmentFaults({
       fakeNetwork: readText(`${sourceFolder}/fake-network.mjs`),
-      instance: readText(`${sourceFolder}/instance.mjs`),
+      instance: readText(instanceFile),
     }),
     [],
   );
@@ -124,9 +125,7 @@ test("an import between the scripted source and the fake GitHub is a fault in ea
   ]);
 });
 
-const instanceFile = `${sourceFolder}/instance.mjs`;
-
-const fileCalls = (text = "", name) => new RegExp(`\\b${name}\\(`).test(text);
+const fileCalls = (text, name) => new RegExp(`\\b${name}\\(`).test(text);
 
 const callFaults = (texts) => [
   ...["makeFakeGitHub", "startFakeNetwork"].flatMap((name) => [
@@ -144,7 +143,7 @@ const callFaults = (texts) => [
   ),
 ];
 
-test("[FG-08] only prepareInstance starts the fake GitHub and the proxy, for a Scenario and for an open instance", () => {
+test("[FG-08] a Scenario and an open instance get the fake GitHub and the proxy from prepareInstance only", () => {
   assert.deepEqual(callFaults(readTexts(globSync(`${sourceFolder}/**/*.mjs`, { cwd: repoRoot }))), []);
 });
 
