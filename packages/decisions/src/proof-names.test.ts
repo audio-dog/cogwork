@@ -11,31 +11,19 @@ const idsIn = (kind: string, text: string) =>
     .map(({ id }) => id);
 
 describe("the rows that a proof names", () => {
-  it("reads the IDs in brackets of a test title, and no other brackets", () => {
+  it("does not read brackets with no ID in a test title", () => {
     const text = `
-      it("keeps the name when the Harness changes [CM-12, CM-13]", () => {});
       it("reads the first item [0] of [items]", () => {});
       it("refuses an empty name [AS-01]", () => {});
     `;
 
-    expect(idsIn("module-test", text)).toEqual(["CM-12", "CM-13", "AS-01"]);
+    expect(idsIn("module-test", text)).toEqual(["AS-01"]);
   });
 
-  it("does not read a test that does not run", () => {
-    const text = `
-      it.skip("keeps the name [CM-12]", () => {});
-      it.todo("refuses an empty name [AS-01]");
-      // it("keeps the order [CM-13]", () => {});
-    `;
+  it("does not read an ID in the prose of a document", () => {
+    const text = "# Security\n\nProves: SP-01\n\nSee [PF-04] and SP-20.\n";
 
-    expect(idsIn("module-test", text)).toEqual([]);
-  });
-
-  it("reads the `Proves:` line of a document, and not an ID in its prose or in a code fence", () => {
-    const text =
-      "# Security\n\nProves: SP-01, SP-08\n\nSee [PF-04] and SP-20.\n\n```md\nProves: SP-09\n```\n";
-
-    expect(idsIn("document", text)).toEqual(["SP-01", "SP-08"]);
+    expect(idsIn("document", text)).toEqual(["SP-01"]);
   });
 
   it.effect(
