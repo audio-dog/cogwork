@@ -1,0 +1,27 @@
+{
+  "name": "@cogwork/harness-claude",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "models:sync": "node --experimental-strip-types scripts/sync-models.ts",
+    "models:check": "node --experimental-strip-types scripts/sync-models.ts --check"
+  },
+  "dependencies": {
+    "@cogwork/contracts": "workspace:*",
+    "effect": "catalog:effect"
+  },
+  "devDependencies": {
+    "@cogwork/test-config": "workspace:*",
+    "@cogwork/types-config": "workspace:*",
+    "@effect/platform-node": "catalog:effect",
+    "@effect/vitest": "catalog:effect",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

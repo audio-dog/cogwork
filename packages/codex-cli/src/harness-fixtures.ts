@@ -23,6 +23,7 @@ import {
   WorkItemId,
 } from "@cogwork/contracts";
 import { ContextAssembler, CredentialStore, type Harness, SessionStore, ToolPolicy } from "@cogwork/engine";
+import { defaultCodexModel } from "@cogwork/harness-codex";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
@@ -47,7 +48,6 @@ import {
   codexRunner,
   type MakeCodexAdapter,
 } from "./harness";
-import { defaultCodexModel } from "./models.generated";
 
 const name = HarnessName.make("codex");
 const freshSession = SessionId.make("session-codex-fresh");

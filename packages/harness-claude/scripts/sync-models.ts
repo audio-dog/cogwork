@@ -179,7 +179,7 @@ NodeRuntime.runMain(
       );
     }
     return yield* new StaleModelCatalog({
-      message: "Claude model catalog is stale. Run `pnpm --filter @cogwork/claude-code models:sync`.",
+      message: "Claude model catalog is stale. Run `pnpm --filter @cogwork/harness-claude models:sync`.",
     });
   }).pipe(Effect.provide(NodeServices.layer)),
 );

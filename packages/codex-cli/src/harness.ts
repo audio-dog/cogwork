@@ -8,6 +8,13 @@ import {
   SubagentRunner,
 } from "@cogwork/engine";
 import {
+  type CodexModel,
+  codexCatalog,
+  codexModels,
+  codexNativeEffort,
+  defaultCodexModel,
+} from "@cogwork/harness-codex";
+import {
   type CodexTextAdapter,
   type CodexTextConfig,
   type CodexTextProviderOptions,
@@ -20,8 +27,10 @@ import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 
-import { codexModelLevels, codexNativeEffort } from "./model";
-import { type CodexModel, codexCatalog, codexModels, defaultCodexModel } from "./models.generated";
+const codexModelLevels = {
+  light: "gpt-5.6-luna",
+  deep: "gpt-5.6-sol",
+} satisfies SubagentRunner.ModelLevels<CodexModel>;
 
 export type MakeCodexAdapter = (model: CodexModel, config: CodexTextConfig) => CodexTextAdapter<CodexModel>;
 

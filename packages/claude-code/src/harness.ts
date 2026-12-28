@@ -6,7 +6,15 @@ import {
   Harness,
   HarnessBridge,
   Provider,
+  type SubagentRunner,
 } from "@cogwork/engine";
+import {
+  type ClaudeCatalogModel,
+  ClaudeNativeSelectionResult,
+  claudeModelCatalog,
+  claudeNativeSelection,
+  rampRouterModelCatalog,
+} from "@cogwork/harness-claude";
 import {
   type ClaudeCodeModel,
   type ClaudeCodeTextAdapter,
@@ -23,8 +31,11 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 import { claudeExecutableFor } from "./harness-native-arguments";
-import { ClaudeNativeSelectionResult, claudeModelLevels, claudeNativeSelection } from "./model";
-import { claudeModelCatalog, rampRouterModelCatalog } from "./models.generated";
+
+const claudeModelLevels = {
+  light: "haiku",
+  deep: "opus",
+} satisfies SubagentRunner.ModelLevels<ClaudeCatalogModel>;
 
 export interface ClaudeCodeRunnerOptions {
   readonly name: HarnessName;
