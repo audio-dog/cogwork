@@ -86,6 +86,9 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   - The Scenario fails when the declared steps and the steps that ran are not the same.
 - `cogwork.dataFolder` is the path of the Data folder of the instance. Use it for a change to the
   files that the app writes.
+- `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
+  Use it for a change that comes from a different place than the window: the CLI, an agent, a second
+  client. The input is the payload as JSON. A failure rejects, and its `cause` is the failure of the RPC.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
   to `.ts` files.
 - When a Scenario fails, its pictures and the desktop log are in `packages/scenarios/test-results/`.
@@ -99,6 +102,8 @@ other file. `src/ability.mjs` holds the typedef of the six parts (`prepare`, `on
 
 - Each file of `abilities/` holds the typedef of its verbs. The typedefs `Cogwork`
   (`src/start-cogwork.mjs`) and `FakeGitHub` list the verbs of the fixture itself.
+- An ability calls `context.cogwork.send`. It does not import `src/daemon-client.ts`: plain Node loads
+  each ability, and it cannot load `@cogwork/contracts`.
 - Keep the state of an ability for each `context.instance`: one process starts many instances.
 
 ## Write a test with an instance
@@ -128,6 +133,8 @@ it.live("answers the folder dialog", () =>
   daemon, and the main process: `applicationOf(cogwork)` of `src/start-cogwork.mjs` gives the
   `ElectronApplication` of Playwright, and `evaluate` runs in the main process. Its `process.env` is
   the environment of the instance. A Scenario does what a person does, so it does not use `applicationOf`.
+- `daemonClient(cogwork.dataFolder)` of `src/daemon-client.ts` reads an RPC that gives a stream. Its
+  connection closes with the Scope.
 - Use one instance for the file where you can. The CI job has 15 minutes.
 - Put code that needs files, processes or HTTP in a `.mjs` module beside the test: the Effect lint rules
   apply to `.ts` files.
