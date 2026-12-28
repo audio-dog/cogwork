@@ -87,10 +87,9 @@ describe("the fake GitHub of an instance", () => {
       const { health, uptimeMillis } = yield* Effect.promise(() => send("GetStatus"));
       assert.strictEqual(health, "running");
       assert.isAtLeast(uptimeMillis, 21_000);
-      assert.isTrue(clone.runs());
 
       yield* Effect.promise(() => github.releaseClone());
-      assert.strictEqual(yield* Effect.promise(clone.ended), 0);
+      assert.strictEqual(yield* Effect.promise(() => clone.exitCode), 0);
     }),
   );
 });

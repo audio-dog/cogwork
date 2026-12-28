@@ -6,6 +6,8 @@ import { acquireClone, receivedPercent } from "./acquire-clone.ts";
 import { acquireFakeGitHub, checkRejection } from "./acquire-fake-github.ts";
 import { acquireFakeNetwork } from "./acquire-fake-network.ts";
 import { clockFileOf, writeOffset } from "./clock.mjs";
+import { cloneHoldFiles } from "./clone-hold-files.mjs";
+import { waitForProcessEnd } from "./command-probe.mjs";
 import { makeFakeGitHub } from "./fake-github.mjs";
 import { gitOf } from "./instance-git.mjs";
 import { sendRequests } from "./proxy-requests.mjs";
@@ -157,23 +159,24 @@ const checkMergeOfClient = Effect.fn("checkMergeOfClient")(function* (setup: Pul
   return body.merged_at;
 });
 
-const acquireClones = Effect.fn("acquireClones")(function* () {
+const acquireCloneSetup = Effect.fn("acquireCloneSetup")(function* () {
   const setup = yield* acquireFakeGitHub(makeFakeGitHub);
   const { folder, github } = setup;
   const clone = (name: string) => acquireClone(`${folder}/home`, `${folder}/${name}`);
   const hold = (after: "start" | "part") => Effect.promise(() => github.holdClone({ after }));
   const release = (options?: { error: string }) => Effect.promise(() => github.releaseClone(options));
-  return { ...setup, clone, hold, release };
+  const { holder } = cloneHoldFiles(`${folder}/clone-hold`);
+  return { ...setup, clone, hold, release, holder };
 });
 
 // Its pack is larger than the buffer of a pipe.
 const largeText = Array.from({ length: 100_000 }, (_, index) => index).join("\n");
 
-const secondHold = "`holdClone` set a hold already, and no clone came to it yet.";
+const secondHoldProblem = "`holdClone` set a hold already, and no clone came to it yet.";
 
 const cancels = [
-  { of: "the clone alone", cancel: "cancel" },
-  { of: "each program of the clone", cancel: "cancelGroup" },
+  { of: "the clone alone", cancel: "interrupt" },
+  { of: "each program of the clone", cancel: "end" },
 ] as const;
 
 describe("the fake GitHub", () => {
@@ -309,25 +312,26 @@ describe("the fake GitHub", () => {
     "[AS-2348] holds the next clone before the first object, and lets a fetch pass",
     () =>
       Effect.gen(function* () {
-        const { folder, github, remote, git, open, clone, hold, release } = yield* acquireClones();
+        const { folder, github, remote, git, open, clone, hold, release, holder } =
+          yield* acquireCloneSetup();
         const before = yield* clone("before");
-        assert.strictEqual(yield* Effect.promise(before.ended), 0);
+        assert.strictEqual(yield* Effect.promise(() => before.exitCode), 0);
 
         yield* hold("start");
-        yield* checkRejection(() => github.holdClone({ after: "part" }), secondHold);
+        yield* checkRejection(() => github.holdClone({ after: "part" }), secondHoldProblem);
         const { headSha } = yield* open("change");
         yield* git(`${folder}/before`, "fetch", "origin");
         assert.strictEqual(yield* git(`${folder}/before`, "rev-parse", "origin/change"), headSha);
 
         const held = yield* clone("held");
-        yield* Effect.sleep("2 seconds");
-        assert.isTrue(held.runs());
-        assert.notMatch(held.output(), /remote:|%/);
+        yield* Effect.promise(() =>
+          waitUntil(() => holder() !== undefined, "20 seconds", "The clone did not come to the hold"),
+        );
         const other = yield* clone("other");
-        assert.strictEqual(yield* Effect.promise(other.ended), 0);
-        assert.isTrue(held.runs());
+        assert.strictEqual(yield* Effect.promise(() => other.exitCode), 0);
+        assert.notMatch(held.errors(), /remote:|%/);
         yield* release();
-        assert.strictEqual(yield* Effect.promise(held.ended), 0);
+        assert.strictEqual(yield* Effect.promise(() => held.exitCode), 0);
         assert.strictEqual(
           yield* git(`${folder}/held`, "rev-parse", "HEAD", "origin/change"),
           yield* git(remote, "rev-parse", "main", "change"),
@@ -340,13 +344,13 @@ describe("the fake GitHub", () => {
     "[AS-2348] holds a clone after a part of the objects, and ends it with the text of an error",
     () =>
       Effect.gen(function* () {
-        const { folder, github, remote, git, open, clone, hold, release } = yield* acquireClones();
+        const { folder, github, remote, git, open, clone, hold, release } = yield* acquireCloneSetup();
         yield* hold("part");
         const failed = yield* clone("failed");
         assert.isBelow(yield* receivedPercent(failed), 100);
         yield* release({ error: "quota" });
-        assert.strictEqual(yield* Effect.promise(failed.ended), 128);
-        assert.include(failed.output(), "remote: quota");
+        assert.strictEqual(yield* Effect.promise(() => failed.exitCode), 128);
+        assert.include(failed.errors(), "remote: quota");
 
         const { number } = yield* open("large");
         yield* Effect.promise(() => github.pushCommit(number, { files: { "numbers.txt": largeText } }));
@@ -354,7 +358,7 @@ describe("the fake GitHub", () => {
         const complete = yield* clone("complete");
         assert.isBelow(yield* receivedPercent(complete), 100);
         yield* release();
-        assert.strictEqual(yield* Effect.promise(complete.ended), 0);
+        assert.strictEqual(yield* Effect.promise(() => complete.exitCode), 0);
         assert.strictEqual(
           yield* git(`${folder}/complete`, "rev-parse", "HEAD"),
           yield* git(remote, "rev-parse", "main"),
@@ -367,19 +371,19 @@ describe("the fake GitHub", () => {
     "[AS-2348] ends the hold when a signal ends $of",
     ({ cancel }) =>
       Effect.gen(function* () {
-        const { github, clone, hold, release } = yield* acquireClones();
+        const { github, clone, hold, release, holder } = yield* acquireCloneSetup();
         yield* hold("part");
         const cancelled = yield* clone("cancelled");
         yield* receivedPercent(cancelled);
-        cancelled[cancel]();
+        const program = holder();
+        assert.isDefined(program);
+        yield* Effect.promise(() => Promise.resolve(cancelled[cancel]()));
         yield* hold("start");
-        yield* Effect.promise(() =>
-          waitUntil(() => !cancelled.groupRuns(), "2 seconds", "The program of the fixture did not end"),
-        );
+        yield* Effect.promise(() => waitForProcessEnd(program));
 
         const next = yield* clone("next");
         yield* release();
-        assert.strictEqual(yield* Effect.promise(next.ended), 0);
+        assert.strictEqual(yield* Effect.promise(() => next.exitCode), 0);
         yield* checkRejection(
           () => github.releaseClone(),
           "`releaseClone` needs a hold. Call `holdClone` before it.",
@@ -392,7 +396,7 @@ describe("the fake GitHub", () => {
     "[AS-2348] refuses a second hold while a clone stays on hold",
     () =>
       Effect.gen(function* () {
-        const { github, clone, hold, release } = yield* acquireClones();
+        const { github, clone, hold, release } = yield* acquireCloneSetup();
         yield* hold("part");
         const held = yield* clone("held");
         yield* receivedPercent(held);
@@ -400,9 +404,8 @@ describe("the fake GitHub", () => {
           () => github.holdClone({ after: "part" }),
           "The clone that is on hold did not end within 5 seconds.",
         );
-        assert.isTrue(held.runs());
         yield* release();
-        assert.strictEqual(yield* Effect.promise(held.ended), 0);
+        assert.strictEqual(yield* Effect.promise(() => held.exitCode), 0);
       }).pipe(Effect.provide(NodeServices.layer)),
     30_000,
   );
