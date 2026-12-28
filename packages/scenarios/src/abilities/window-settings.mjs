@@ -44,13 +44,14 @@ const changeSystemColorScheme = ({ nativeTheme }, colorScheme) => {
   nativeTheme.emit("updated");
 };
 
-const showMacPlatform = async (window, app) => {
-  const userAgent = await app.evaluate((electron) => electron.app.userAgentFallback);
-  // The override ends with its session, so nothing detaches the session.
-  const devtools = await app.context().newCDPSession(window);
-  await devtools.send("Emulation.setUserAgentOverride", {
-    userAgent: userAgent.replace(/\([^)]*\)/, "(Macintosh; Intel Mac OS X 10_15_7)"),
-    platform: "MacIntel",
+// Playwright sends the text of this function to each page of the window, so it can use nothing outside it.
+// `Emulation.setUserAgentOverride` does not do this: the window opens on `about:blank`, and the platform of
+// that command is gone on the page of the app.
+const showMacPlatform = () => {
+  const userAgent = navigator.userAgent.replace(/\([^)]*\)/, "(Macintosh; Intel Mac OS X 10_15_7)");
+  Object.defineProperties(Navigator.prototype, {
+    platform: { configurable: true, get: () => "MacIntel" },
+    userAgent: { configurable: true, get: () => userAgent },
   });
 };
 
@@ -61,11 +62,11 @@ export default ability({
     settings.set(instance, { size: windowSize, colorScheme });
   },
   onStart: (app, { instance }) => app.evaluate(replaceSystemColorScheme, settings.get(instance).colorScheme),
-  onWindow: async (window, { app, instance }) => {
+  onWindow: async (window, { instance }) => {
     const { size, colorScheme } = settings.get(instance);
     await window.setViewportSize(size);
     await window.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-    await showMacPlatform(window, app);
+    await window.addInitScript(showMacPlatform);
   },
   verbs: (context) => ({
     resizeWindow: async (size) => {
