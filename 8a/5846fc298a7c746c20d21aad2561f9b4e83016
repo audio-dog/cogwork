@@ -1,0 +1,29 @@
+packages/contracts/src/data-folder.test.ts
+  s_2d03c4765315f4::t_14e1be0c793ea4 29-31,40-41
+packages/contracts/src/data-folder.ts
+  s_472dc61f67fdee::t_d2ccc0c718a1b4 19-21,30-31,48-49,59-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8a5846fc298a7c746c20d21aad2561f9b4e83016",
+  "prompts": {},
+  "sessions": {
+    "s_2d03c4765315f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b28222be-8dcf-47e2-b8a6-85679320ff2a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_472dc61f67fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fbcc2fd1-1574-422b-986f-27a3f8209a08",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
