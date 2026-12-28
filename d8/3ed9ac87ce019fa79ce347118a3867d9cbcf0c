@@ -1,0 +1,19 @@
+apps/cli/src/process-profile-ipc.test.ts
+  s_a62c1e61445231::t_fd5c2c7234a145 39-57,59,61,63-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d83ed9ac87ce019fa79ce347118a3867d9cbcf0c",
+  "prompts": {},
+  "sessions": {
+    "s_a62c1e61445231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c8aad86-8277-482f-8bfb-c55a728c8b79",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
