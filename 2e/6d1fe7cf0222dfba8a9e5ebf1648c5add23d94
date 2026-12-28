@@ -1,0 +1,75 @@
+configs/lint/oxlint/module-table.ts
+  s_f376c9d29ac6fb::t_81d37e75d5a6df 25-31
+docs/agent-patterns/effect-service-layers.md
+  s_f376c9d29ac6fb::t_98ecb650edbfa8 13
+packages/engine/src/commands-connections.ts
+  s_f376c9d29ac6fb::t_e2b980d5d38afe 18
+packages/engine/src/commands.ts
+  s_f376c9d29ac6fb::t_0c0421f749410d 42
+packages/engine/src/connections/connection-account.test.ts
+  s_f376c9d29ac6fb::t_c1104b866852ed 14-16
+packages/engine/src/connections/connection-fixtures.ts
+  s_f376c9d29ac6fb::t_10017d9df6134f 14-16,28,35,42
+packages/engine/src/connections/connection-readiness.test.ts
+  s_f376c9d29ac6fb::t_aed2803320a01e 17-19
+packages/engine/src/connections/connection-recovery.test.ts
+  s_f376c9d29ac6fb::t_1955abb4e8aaec 19-21,37,47
+packages/engine/src/connections/connection.test.ts
+  s_f376c9d29ac6fb::t_f6147bf05fe717 8-9
+packages/engine/src/connections/connection.ts
+  s_f376c9d29ac6fb::t_eaa7ed0c4c7301 20-21,27,231
+packages/engine/src/daemon-engine.ts
+  s_f376c9d29ac6fb::t_2ba5ef4bc28c6a 22
+packages/engine/src/daemon-handlers.ts
+  s_f376c9d29ac6fb::t_90157e5987d4e6 37
+packages/engine/src/daemon-watch.ts
+  s_f376c9d29ac6fb::t_3ffaf80c8ebd0a 14
+packages/engine/src/granola-source-fixtures.ts
+  s_f376c9d29ac6fb::t_3a0fb5982ef886 21
+packages/engine/src/granola-source.ts
+  s_f376c9d29ac6fb::t_4850643a926deb 14
+packages/engine/src/harness-readiness.test.ts
+  s_f376c9d29ac6fb::t_a3880ddfc634da 11
+packages/engine/src/hosted-plugin-install.test.ts
+  s_f376c9d29ac6fb::t_3b7d591875864f 16
+packages/engine/src/plugin-fixtures.ts
+  s_f376c9d29ac6fb::t_970ea91a18fc8d 13
+packages/engine/src/plugin.ts
+  s_f376c9d29ac6fb::t_813c13cae145ce 24
+packages/engine/src/slack-client.ts
+  s_f376c9d29ac6fb::t_5e772e699e04e8 15
+packages/engine/src/slack-source-fixtures.ts
+  s_f376c9d29ac6fb::t_ab383fbcba4a25 16
+packages/engine/src/slack-source.test.ts
+  s_f376c9d29ac6fb::t_24af2856264b3b 17
+packages/engine/src/slack-source.ts
+  s_f376c9d29ac6fb::t_eb69127932760f 19
+packages/engine/src/slack-write.test.ts
+  s_f376c9d29ac6fb::t_3f5a59f2431db9 23
+packages/engine/src/slack-write.ts
+  s_f376c9d29ac6fb::t_d1d37b2365c43b 21
+packages/engine/src/tool-gate-fixtures.ts
+  s_f376c9d29ac6fb::t_f10fb09eda4c74 23
+packages/engine/src/tool-gate.ts
+  s_f376c9d29ac6fb::t_9d789767a3368f 14
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_f376c9d29ac6fb::t_f011df2e505893 22
+packages/engine/src/workflow-machine-readiness.ts
+  s_f376c9d29ac6fb::t_97078750484f52 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2e6d1fe7cf0222dfba8a9e5ebf1648c5add23d94",
+  "prompts": {},
+  "sessions": {
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
