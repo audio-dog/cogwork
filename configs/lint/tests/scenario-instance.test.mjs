@@ -48,7 +48,7 @@ test("[SN-09] CI runs the Scenarios under Xvfb, after it permits the Chromium sa
   const permits = steps.findIndex((step) =>
     /^ *run: sudo sysctl -w kernel\.apparmor_restrict_unprivileged_userns=0$/m.test(step),
   );
-  const runs = steps.findIndex((step) => /^ *run: xvfb-run .*\bpnpm scenarios$/m.test(step));
+  const runs = steps.findIndex((step) => /^ *run: xvfb-run .*\bpnpm scenarios'?$/m.test(step));
 
   assert.notEqual(permits, -1);
   assert.ok(permits < runs, "no later step runs `pnpm scenarios` with xvfb-run");

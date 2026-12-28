@@ -5,10 +5,15 @@ import { written } from "./system-calls-probe.mjs";
 
 export const png = Buffer.from(written.png, "base64");
 
-/** The clipboard is of the person, so no check prints this value. Linux has no `pbpaste`. */
+/**
+ * The clipboard is of the person, so no check prints this value. The error of a full buffer has the content, so the
+ * buffer has no limit. Linux has no `pbpaste`.
+ */
 export const hashOfMachineClipboard = () =>
   process.platform === "darwin"
-    ? createHash("sha256").update(execFileSync("/usr/bin/pbpaste")).digest("hex")
+    ? createHash("sha256")
+        .update(execFileSync("/usr/bin/pbpaste", { maxBuffer: Infinity }))
+        .digest("hex")
     : undefined;
 
 /**

@@ -143,6 +143,10 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
 - Do not press the keys of a paste, a copy or a cut: Chromium then uses the clipboard of the person. Call
   `cogwork.paste()`, `cogwork.copy()`, `cogwork.cut()` and `cogwork.setClipboard(content)`. The typedef in
   `src/abilities/clipboard.mjs` holds the rules.
+- The menu bar and a right-click menu are parts of the system, and not of the page. `cogwork.menu()` and
+  `cogwork.contextMenu()` read them, and `await cogwork.clickMenuItem(["View", "Zoom In"])` clicks an item.
+  `cogwork.zoom()` and `cogwork.windowState()` give what the click changed. Name only an item that the menu has on
+  macOS and on Linux, and do not press its key. The typedef in `src/abilities/menus.mjs` holds the rules.
 - `cogwork.failPage({ message, times })` makes the next page that the window opens throw an error, and
   `cogwork.openAddress(path)` opens a path of the router. Use them for a state that no act of a person makes:
   the error screen, and an address that is no page. The typedef in `src/abilities/page-faults.mjs` holds the
