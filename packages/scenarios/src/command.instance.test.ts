@@ -2,6 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { Effect } from "effect";
 
 import type { CommandHandle, CommandOptions, CommandVerbs } from "./abilities/command.mjs";
+import { acquireAbilityFolder } from "./acquire-ability-folder.ts";
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import {
   callWithNoList,
@@ -19,12 +20,7 @@ import {
   waitForStatus,
   waitForText,
 } from "./command-probe.mjs";
-import {
-  type PreparedCommandVerbs,
-  processesLeft,
-  removeFolder,
-  writeAbilityFolder,
-} from "./start-cogwork-probe.mjs";
+import { type PreparedCommandVerbs, processesLeft } from "./start-cogwork-probe.mjs";
 import type { Cogwork } from "./start-cogwork.mjs";
 
 type CommandCogwork = Cogwork & CommandVerbs;
@@ -92,11 +88,6 @@ const checkDaemonCommand = Effect.fn("checkDaemonCommand")(function* (cogwork: C
   assert.strictEqual((yield* run(cogwork, ["status"])).firstLine, noDaemon);
 });
 
-const writeAbilities = () => Effect.promise(() => writeAbilityFolder(["prepared-command.mjs"]));
-
-const acquireAbilityFolder = () =>
-  Effect.acquireRelease(writeAbilities(), (folder) => Effect.promise(() => removeFolder(folder)));
-
 const checkPreparedCommand = (cogwork: Cogwork & PreparedCommandVerbs) => {
   const { exitCode, output, environment } = cogwork.preparedCommand();
   assert.strictEqual(exitCode, 0);
@@ -133,7 +124,7 @@ describe("the command `cogwork` of an instance", () => {
 
   it.live("[AS-2337] runs before the first start of the app, and ends with the instance", () =>
     Effect.gen(function* () {
-      const abilityFolder = yield* acquireAbilityFolder();
+      const abilityFolder = yield* acquireAbilityFolder(["prepared-command.mjs"]);
       const { watch, processes } = yield* leaveWatchOpen(abilityFolder);
       // An open command also ends by itself, with an error, when the instance folder is gone.
       assert.isNull(yield* exitCodeOf(watch));
