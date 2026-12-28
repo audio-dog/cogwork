@@ -1,17 +1,26 @@
 import { execFile } from "node:child_process";
+import { createHash, createPublicKey, randomBytes } from "node:crypto";
 import { once } from "node:events";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import http from "node:http";
 import https from "node:https";
 import { connect } from "node:net";
 import path from "node:path";
+import { createSecureContext } from "node:tls";
 import { promisify } from "node:util";
+
+import { Predicate } from "effect";
 
 import { reachesHost } from "./live-run.ts";
 
 const run = promisify(execFile);
 
-const makeCertificates = async (folder, hostnames) => {
+const fingerprintOf = (key) =>
+  createHash("sha256")
+    .update(createPublicKey(key).export({ type: "spki", format: "der" }))
+    .digest("base64");
+
+const makeCertificates = async (folder) => {
   await mkdir(folder);
   const openssl = (...args) => run("openssl", args, { cwd: folder });
   await openssl(
@@ -39,39 +48,110 @@ const makeCertificates = async (folder, hostnames) => {
     "-out",
     "host.csr",
     "-subj",
-    `/CN=${hostnames[0]}`,
+    "/CN=Cogwork Scenario host",
   );
-  await writeFile(
-    path.join(folder, "host.ext"),
-    `subjectAltName=${hostnames.map((hostname) => `DNS:${hostname}`).join(",")}\n`,
-  );
-  await openssl(
-    "x509",
-    "-req",
-    "-days",
-    "1",
-    "-in",
-    "host.csr",
-    "-CA",
-    "ca.pem",
-    "-CAkey",
-    "ca.key",
-    "-CAcreateserial",
-    "-out",
-    "host.pem",
-    "-extfile",
-    "host.ext",
-  );
+  const key = await readFile(path.join(folder, "host.key"));
+
+  const makeSecureContext = async (hostname) => {
+    await writeFile(path.join(folder, `${hostname}.ext`), `subjectAltName=DNS:${hostname}\n`);
+    await openssl(
+      "x509",
+      "-req",
+      "-days",
+      "1",
+      "-in",
+      "host.csr",
+      "-CA",
+      "ca.pem",
+      "-CAkey",
+      "ca.key",
+      "-set_serial",
+      `0x${randomBytes(8).toString("hex")}`,
+      "-out",
+      `${hostname}.pem`,
+      "-extfile",
+      `${hostname}.ext`,
+    );
+    return createSecureContext({ key, cert: await readFile(path.join(folder, `${hostname}.pem`)) });
+  };
+  const secureContexts = new Map();
   return {
     authority: path.join(folder, "ca.pem"),
-    key: await readFile(path.join(folder, "host.key")),
-    cert: await readFile(path.join(folder, "host.pem")),
+    fingerprint: fingerprintOf(key),
+    secureContextOf: (hostname) => {
+      const secureContext = secureContexts.get(hostname) ?? makeSecureContext(hostname);
+      secureContexts.set(hostname, secureContext);
+      return secureContext;
+    },
   };
+};
+
+/**
+ * @typedef {object} WebFile
+ * @property {string} url The full `https:` address, with its path and its query. The part after `#` does not count.
+ * @property {string} type The MIME type of the answer, for example `image/png`.
+ * @property {string | Buffer} body
+ */
+
+/**
+ * @typedef {object} ProxyHosts
+ * @property {Record<string, http.RequestListener>} hosts
+ * @property {ReadonlyArray<string>} [realHosts]
+ */
+
+const webFileRefusals = [
+  {
+    holds: ({ address }) => address?.protocol !== "https:",
+    reason: "It is not a full `https:` address.",
+  },
+  {
+    holds: ({ address }) => address.port !== "",
+    reason: "The proxy answers only the port 443.",
+  },
+  {
+    holds: ({ address }, { hosts }) => Object.hasOwn(hosts, address.hostname),
+    reason: "The host has a fake of its own.",
+  },
+  {
+    holds: ({ address }, { realHosts = [] }) => realHosts.some((host) => reachesHost(host, address.hostname)),
+    reason: "The live run reaches the host on the real network.",
+  },
+  {
+    holds: ({ type }) => !/^[\w.+-]+\/[\x20-\x7e]+$/.test(type),
+    reason: "The `type` is not a MIME type.",
+  },
+  {
+    holds: ({ body }) => !Predicate.isString(body) && !Buffer.isBuffer(body),
+    reason: "The `body` is not a text or a `Buffer`.",
+  },
+];
+
+/**
+ * Gives the address of a file, and throws for a file that the proxy cannot give.
+ *
+ * @param {WebFile} file
+ * @param {ProxyHosts} proxyHosts
+ */
+export const webFileAddress = ({ url, type, body }, proxyHosts) => {
+  const address = URL.parse(url);
+  const refusal = webFileRefusals.find(({ holds }) => holds({ address, type, body }, proxyHosts));
+  if (refusal !== undefined) throw new Error(`The proxy cannot give a file at ${url}. ${refusal.reason}`);
+  address.hash = "";
+  return address;
+};
+
+const sendFile = (response, { type, bytes }) => {
+  response.sendDate = false;
+  response.removeHeader("connection");
+  response.writeHead(200, { "content-type": type, "content-length": bytes.length }).end(bytes);
 };
 
 /**
  * @typedef {object} FakeNetwork
  * @property {Record<string, string>} environment
+ * @property {ReadonlyArray<string>} launchArguments The arguments that give Chromium the proxy and its certificates.
+ * @property {(file: WebFile) => Promise<void>} webFile Answers the address with the file. A second call with the
+ *   same address replaces the file.
  * @property {ReadonlyArray<string>} refused
  * @property {() => Promise<void>} close
  */
@@ -82,17 +162,28 @@ const makeCertificates = async (folder, hostnames) => {
  * @param {ReadonlyArray<string>} realHosts The hosts that the instance reaches on the real network.
  */
 export const startFakeNetwork = async (folder, hosts, realHosts = []) => {
-  const { authority, key, cert } = await makeCertificates(folder, Object.keys(hosts));
+  const { authority, fingerprint, secureContextOf } = await makeCertificates(folder);
   const refused = [];
+  const files = new Map();
+  const fileHosts = new Set();
   const tunnels = new Set();
   const forbid = (response, entry) => {
     refused.push(entry);
     response.writeHead(403).end();
   };
-  const fakeHosts = https.createServer({ key, cert }, (request, response) => {
+  const isFakeHost = (hostname) => Object.hasOwn(hosts, hostname) || fileHosts.has(hostname);
+  const chooseCertificate = (hostname, done) => {
+    if (!isFakeHost(hostname)) return done(new Error(`The proxy has no fake for the host ${hostname}.`));
+    secureContextOf(hostname).then((secureContext) => done(null, secureContext), done);
+  };
+  const fakeHosts = https.createServer({ SNICallback: chooseCertificate }, (request, response) => {
     const handle = hosts[request.headers.host ?? ""];
     if (handle) return handle(request, response);
-    forbid(response, `${request.method} https://${request.headers.host}${request.url}`);
+    const address = `https://${request.headers.host}${request.url}`;
+    const file = files.get(address);
+    const isAnswered = file !== undefined && ["GET", "HEAD"].includes(request.method);
+    if (!isAnswered) return forbid(response, `${request.method} ${address}`);
+    sendFile(response, file);
   });
   const proxy = http.createServer((request, response) => {
     forbid(response, `${request.method} ${request.url}`);
@@ -111,10 +202,12 @@ export const startFakeNetwork = async (folder, hosts, realHosts = []) => {
     socket.pipe(upstream).pipe(socket);
   };
   const routes = [
-    { holds: (hostname) => hostname in hosts, open: (socket) => fakeHosts.emit("connection", socket) },
+    { holds: isFakeHost, open: (socket) => fakeHosts.emit("connection", socket) },
     { holds: (hostname) => realHosts.some((host) => reachesHost(host, hostname)), open: openRealHost },
   ];
   proxy.on("connect", (request, socket, head) => {
+    // Node takes its own listener away before this event, and a reset of the client then ends the process.
+    socket.on("error", () => socket.destroy());
     const [hostname, port] = (request.url ?? "").split(":");
     const route = port === "443" ? routes.find(({ holds }) => holds(hostname)) : undefined;
     if (route === undefined) {
@@ -137,6 +230,12 @@ export const startFakeNetwork = async (folder, hosts, realHosts = []) => {
       NO_PROXY: "localhost,127.0.0.1,::1",
       NODE_USE_ENV_PROXY: "1",
       NODE_EXTRA_CA_CERTS: authority,
+    },
+    launchArguments: [`--proxy-server=${proxyUrl}`, `--ignore-certificate-errors-spki-list=${fingerprint}`],
+    webFile: async (file) => {
+      const address = webFileAddress(file, { hosts, realHosts });
+      files.set(address.href, { type: file.type, bytes: Buffer.from(file.body) });
+      fileHosts.add(address.hostname);
     },
     refused,
     close: async () => {
