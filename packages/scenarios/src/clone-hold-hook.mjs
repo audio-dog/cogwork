@@ -27,7 +27,6 @@ const claimHold = () => {
 const isOnHold = () => process.ppid === parent && existsSync(claimed) && !existsSync(files.release);
 
 const waitAtHold = async () => {
-  if (!claimHold()) return;
   // Each fetch of the daemon starts this program, and only a hold needs the time of this import.
   const { Effect, Schedule } = await import("effect");
   await Effect.sync(isOnHold).pipe(
@@ -57,13 +56,15 @@ const input = readFileSync(standardInput, "utf8");
 const [, commitsOfClient] = input.split("--not\n");
 const isClone = commitsOfClient?.trim() === "";
 const after = isClone ? readJson(files.hold)?.after : undefined;
+// The claim comes before the first part of the pack: a Scenario that sees the percent can cancel the clone at once.
+const isHeld = after !== undefined && claimHold();
 
-if (after === "part") {
+if (isHeld && after === "part") {
   const pack = packObjects(input, "pipe");
   writeFileSync(standardOutput, pack.subarray(0, -lastBytes));
   await waitAtHold();
   writeFileSync(standardOutput, pack.subarray(-lastBytes));
 } else {
-  if (after === "start") await waitAtHold();
+  if (isHeld) await waitAtHold();
   packObjects(input, "inherit");
 }
