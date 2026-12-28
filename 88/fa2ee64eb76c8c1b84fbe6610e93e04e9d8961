@@ -1,0 +1,31 @@
+packages/scenarios/AGENTS.md
+  s_daa5ebb26c38e3::t_acf6344f66d704 139-140
+packages/scenarios/fixture.md
+  s_2d03c4765315f4::t_310c51dcb05cc0 20-25
+packages/scenarios/src/start-cogwork.mjs
+  s_daa5ebb26c38e3::t_23033063752582 75-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88fa2ee64eb76c8c1b84fbe6610e93e04e9d8961",
+  "prompts": {},
+  "sessions": {
+    "s_2d03c4765315f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b28222be-8dcf-47e2-b8a6-85679320ff2a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_daa5ebb26c38e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a0fc45537a21f487b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
