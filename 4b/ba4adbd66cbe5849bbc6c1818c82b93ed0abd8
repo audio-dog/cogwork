@@ -1,0 +1,14 @@
+packages/scenarios/src/electron-hold.cjs
+  h_46518a29d4dd91 43-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4bba4adbd66cbe5849bbc6c1818c82b93ed0abd8",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
