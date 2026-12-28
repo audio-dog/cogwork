@@ -1,0 +1,19 @@
+packages/engine/src/workflows/document-decoder.ts
+  s_e57602d418d599::t_497eed755e4f7e 6-7,54-58,67-72,91,95,98-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd4eb917903f46f919fc3624dcbd498f7b869b7c",
+  "prompts": {},
+  "sessions": {
+    "s_e57602d418d599": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60809064-a817-47d1-94c7-2545b7950c15",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
