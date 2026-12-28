@@ -1,0 +1,19 @@
+turbo.json
+  s_be3a0d4db53b2b::t_e69bc19d41fccb 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c6efb522620c39d166ce4ef889a0d9cd7c05b61a",
+  "prompts": {},
+  "sessions": {
+    "s_be3a0d4db53b2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3865f2af-9529-406c-a156-e8a77bd0b6a8",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
