@@ -37,10 +37,9 @@ interface Fault {
   readonly key: string;
   readonly message: string;
   readonly when: string;
-  readonly sendsMessage: boolean;
 }
 
-interface Row {
+interface RefusalCase {
   readonly applies: (fault: Fault) => boolean;
   readonly path?: (fault: Fault) => RefusalPath;
   readonly reason: (fault: Fault) => string;
@@ -58,7 +57,9 @@ const durationFields = [
   "triggers.*.catch-up-at-most",
 ];
 
-const isAbsent = ({ message }: Fault) => message === "Missing key";
+const isMissing = ({ message }: Fault) => message === "Missing key";
+const isEmptyList = (fault: Fault) => isMissing(fault) && fault.field.endsWith(".*");
+const isAbsent = (fault: Fault) => isMissing(fault) && !isEmptyList(fault);
 const isExcess = ({ message }: Fault) => message === "Expected no excess property";
 const isUnknownSetting = (fault: Fault) => isExcess(fault) && fault.path.length === 1;
 const isUnknownParameter = (fault: Fault) => isExcess(fault) && fault.path.length === 3;
@@ -69,14 +70,14 @@ const isTimeOfOnce = isTimeOf("schedule.once");
 
 const pathOfWhen = ({ path }: Fault) => [...path, "when"];
 
-const unknownParameterRow = (key: string, reason: string): Row => ({
+const unknownParameterCase = (key: string, reason: string): RefusalCase => ({
   applies: (fault) => isUnknownParameter(fault) && fault.key === key,
   reason: () => reason,
 });
 
-const rowsBeforeWrongValue: ReadonlyArray<Row> = [
+const refusalCasesByPriority: ReadonlyArray<RefusalCase> = [
   {
-    applies: (fault) => isUnknownSetting(fault) && !(fault.sendsMessage && runKeys.includes(fault.key)),
+    applies: (fault) => isUnknownSetting(fault) && !runKeys.includes(fault.key),
     reason: ({ key }) => `"${key}" is not a field of a Workflow`,
   },
   {
@@ -84,7 +85,7 @@ const rowsBeforeWrongValue: ReadonlyArray<Row> = [
     reason: ({ key }) => `A Workflow that sends a message has no setting of a Run: "${key}"`,
   },
   {
-    applies: (fault) => isAbsent(fault) && !isTriggerItem(fault) && !isTimeOfOnce(fault),
+    applies: (fault) => isAbsent(fault) && !isTimeOfOnce(fault),
     reason: () => "The document does not have this field",
   },
   {
@@ -93,11 +94,17 @@ const rowsBeforeWrongValue: ReadonlyArray<Row> = [
   },
   { applies: isTimeOf("schedule.daily"), reason: () => "Use a time of day, for example 09:00" },
   { applies: isTimeOfOnce, reason: () => "Use a date and a time, for example 2026-12-19T12:00" },
-];
-
-const rowsAfterWrongValue: ReadonlyArray<Row> = [
   {
-    applies: (fault) => isTriggerItem(fault) && isAbsent(fault),
+    applies: (fault) => isEmptyList(fault) && !isTriggerItem(fault),
+    path: ({ path }) => path.slice(0, -1),
+    reason: () => "Use a list with at least one item",
+  },
+  {
+    applies: (fault) => !isTriggerItem(fault) && !isUnknownParameter(fault),
+    reason: ({ message }) => message,
+  },
+  {
+    applies: (fault) => isTriggerItem(fault) && isEmptyList(fault),
     path: () => ["triggers"],
     reason: () => "A Workflow needs a Trigger",
   },
@@ -112,26 +119,17 @@ const rowsAfterWrongValue: ReadonlyArray<Row> = [
     path: pathOfWhen,
     reason: () => "A Workflow that sends a message has only schedule Triggers",
   },
-  unknownParameterRow("started-by", "Only a GitHub Trigger says who can start a Run"),
-  unknownParameterRow("filters", "This Trigger has no filter"),
-  unknownParameterRow("where", 'Only the Trigger "A Run of a Workflow ended" has a match'),
+  unknownParameterCase("started-by", "Only a GitHub Trigger says who can start a Run"),
+  unknownParameterCase("filters", "This Trigger has no filter"),
+  unknownParameterCase("where", 'Only the Trigger "A Run of a Workflow ended" has a match'),
   {
     applies: isUnknownParameter,
     reason: ({ when, key }) => `The Trigger "${when}" has no parameter "${key}"`,
   },
 ];
 
-const rows: ReadonlyArray<Row> = [
-  ...rowsBeforeWrongValue,
-  {
-    applies: (fault) => !rowsAfterWrongValue.some(({ applies }) => applies(fault)),
-    reason: ({ message }) => message,
-  },
-  ...rowsAfterWrongValue,
-];
-
 const settingsProblem = (faults: ReadonlyArray<Fault>) =>
-  rows.flatMap(({ applies, path, reason }) =>
+  refusalCasesByPriority.flatMap(({ applies, path, reason }) =>
     faults.flatMap((fault) =>
       applies(fault) ? [{ path: path?.(fault) ?? fault.path, reason: reason(fault) }] : [],
     ),
@@ -145,11 +143,7 @@ const whenAt = ({ triggers }: Settings, [, index]: RefusalPath) => {
   return Predicate.hasProperty(trigger, "when") && Predicate.isString(trigger.when) ? trigger.when : "";
 };
 
-const settingsFaults = (
-  { issue }: Schema.SchemaError,
-  settings: Settings,
-  sendsMessage: boolean,
-): ReadonlyArray<Fault> =>
+const settingsFaults = ({ issue }: Schema.SchemaError, settings: Settings) =>
   formatIssue(issue)
     .issues.map(({ message, path = [] }) => ({ message, segments: path.filter(isSegment) }))
     .filter(({ segments }) => segments[0] === "settings")
@@ -159,7 +153,6 @@ const settingsFaults = (
       key: String(path.at(-1)),
       message,
       when: whenAt(settings, path),
-      sendsMessage,
     }));
 
 const nodeAt = (document: Document, path: RefusalPath) => {
@@ -180,20 +173,22 @@ const lineOf = (document: Document, lines: LineCounter, path: RefusalPath): numb
 };
 
 const unresolvedAlias = (document: Document) => {
-  const aliases: Array<Alias> = [];
+  const anchors = new Set<string>();
+  const unresolved: Array<Alias> = [];
   visit(document, {
+    Value: (_key, { anchor }) => {
+      if (anchor) anchors.add(anchor);
+    },
     Alias: (_key, alias) => {
-      if (alias.resolve(document) === undefined) aliases.push(alias);
+      if (anchors.has(alias.source)) return undefined;
+      unresolved.push(alias);
+      return visit.BREAK;
     },
   });
-  return aliases[0];
+  return unresolved[0];
 };
 
-const refusal = (line: number, reason: string, path: RefusalPath = []): WorkflowTextRefusal => ({
-  path,
-  line,
-  reason,
-});
+const refusal = (line: number, reason: string, path: RefusalPath = []) => ({ path, line, reason });
 
 const syntaxReason = (message: string) =>
   message
@@ -203,22 +198,25 @@ const syntaxReason = (message: string) =>
 
 const decodeSettings = Schema.decodeUnknownOption(Settings);
 
+const longestFrontMatter = 65_536;
+
 const readFrontMatter = (frontMatter: string) => {
+  if (frontMatter.length > longestFrontMatter) {
+    return Result.fail(refusal(2, `The front matter is longer than ${longestFrontMatter} characters`));
+  }
   const lines = new LineCounter();
-  const document = parseDocument(frontMatter, { lineCounter: lines });
+  const document = parseDocument(frontMatter, { lineCounter: lines, logLevel: "error" });
   const [error] = document.errors;
   if (error) {
     return Result.fail(refusal((error.linePos?.[0].line ?? 1) + 1, syntaxReason(error.message)));
   }
-  return Result.try({
-    try: () => decodeSettings(document.toJS()),
-    catch: (cause) =>
-      refusal(
-        lineOfNode(lines, unresolvedAlias(document)) ?? 2,
-        syntaxReason(String(cause).replace(/^\w+: /, "")),
-      ),
-  }).pipe(
-    Result.flatMap(Result.fromOption(() => refusal(2, "The front matter is not a list of fields"))),
+  const alias = unresolvedAlias(document);
+  if (alias) {
+    return Result.fail(refusal(lineOfNode(lines, alias) ?? 2, `The alias "*${alias.source}" has no anchor`));
+  }
+  return Result.fromOption(decodeSettings(document.toJS()), () =>
+    refusal(2, "The front matter is not a list of fields"),
+  ).pipe(
     Result.map((settings) => ({ settings, lineAt: (path: RefusalPath) => lineOf(document, lines, path) })),
   );
 };
@@ -238,7 +236,7 @@ const decodeForm = (
   return decode({ settings: { ...settings, triggers: settings.triggers ?? [] }, body }, { errors: "all" });
 };
 
-export const decodeWorkflowText = (text: string): Result.Result<WorkflowDocument, WorkflowTextRefusal> => {
+const readWorkflowText = (text: string): Result.Result<WorkflowDocument, WorkflowTextRefusal> => {
   const parts = textParts.exec(text);
   if (parts === null) return Result.fail(refusal(1, "The text has no front matter"));
   const [, frontMatter = "", body = ""] = parts;
@@ -247,10 +245,16 @@ export const decodeWorkflowText = (text: string): Result.Result<WorkflowDocument
   const { settings, lineAt } = read.success;
   const sendsMessage = Object.hasOwn(settings, "sends-to");
   const decoded = decodeForm(settings, body, sendsMessage);
-  const faults = Result.isFailure(decoded) ? settingsFaults(decoded.failure, settings, sendsMessage) : [];
+  const faults = Result.isFailure(decoded) ? settingsFaults(decoded.failure, settings) : [];
   const problem = settingsProblem(faults) ?? resultProblem(settings);
   if (problem) return Result.fail(refusal(lineAt(problem.path), problem.reason, problem.path));
   return Result.mapError(decoded, () =>
     refusal(frontMatter.split("\n").length + 2, emptyBodyReason(sendsMessage)),
   );
 };
+
+export const decodeWorkflowText = (text: string) =>
+  Result.try({
+    try: () => readWorkflowText(text),
+    catch: (cause) => refusal(2, syntaxReason(String(cause).replace(/^\w+: /, ""))),
+  }).pipe(Result.flatMap((read) => read));

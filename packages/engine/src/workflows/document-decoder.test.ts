@@ -21,8 +21,6 @@ const triggerText = (...trigger: ReadonlyArray<string>) =>
 const messageText = (...settings: ReadonlyArray<string>) =>
   textOf(["name: Summary", "triggers:", "  - when: schedule.every", "    interval: 1h", ...settings]);
 
-const refusalOf = (text: string) => Result.getOrThrow(Result.flip(decodeWorkflowText(text)));
-
 const absent = "The document does not have this field";
 const wrongDuration = "Use a number and m, h or d, for example 30m";
 const wrongDate = "Use a date and a time, for example 2026-12-19T12:00";
@@ -41,12 +39,20 @@ const refusals: ReadonlyArray<
     6,
     "Nested mappings are not allowed in compact mappings",
   ],
+  ["an alias with no anchor", runText("model: *fast"), [], 6, 'The alias "*fast" has no anchor'],
   [
-    "an alias with no anchor",
-    runText("model: *fast"),
+    "more aliases than the parser expands",
+    runText("requires: &a [x]", `model-options: [${"*a, ".repeat(200)}]`),
     [],
-    6,
-    "Unresolved alias (the anchor must be set before the alias): fast",
+    2,
+    "Excessive alias count indicates a resource exhaustion attack",
+  ],
+  [
+    "a front matter that is too long",
+    runText(`model: ${"x".repeat(65_536)}`),
+    [],
+    2,
+    "The front matter is longer than 65536 characters",
   ],
   ["a front matter that is a list", textOf(["- name"]), [], 2, "The front matter is not a list of fields"],
   ["an empty front matter", textOf([]), [], 2, "The front matter is not a list of fields"],
@@ -127,6 +133,13 @@ const refusals: ReadonlyArray<
     ["triggers", 0, "workflow"],
     6,
     "Expected a value with a length of at least 1",
+  ],
+  [
+    "an empty list of `people`",
+    triggerText("  - when: github.new-issue", "    started-by: { people: [] }"),
+    ["triggers", 0, "started-by", "people"],
+    6,
+    "Use a list with at least one item",
   ],
   ["`sends-to` with no value", messageText("sends-to:"), ["sends-to"], 6, "Expected string"],
   [
@@ -230,6 +243,11 @@ const unsupportedResults: ReadonlyArray<readonly [name: string, schema: string, 
     "{ type: object, properties: { a: { type: string, pattern: x } } }",
     unsupported("pattern"),
   ],
+  [
+    "a `pattern` of a field with the name `properties`",
+    "{ type: object, properties: { properties: { type: string, pattern: x } } }",
+    unsupported("pattern"),
+  ],
   ["`patternProperties`", "{ type: object, patternProperties: { x: {} } }", unsupported("patternProperties")],
   ["an `enum` of lists", "{ type: object, properties: { a: { enum: [[1]] } } }", unsupported("enum")],
   [
@@ -288,27 +306,38 @@ layer(NodeServices.layer)("the example documents", (it) => {
 
   it.effect.each(examples.refused)("[MA-511, MA-513] %s is a refusal", ([name, path]) =>
     Effect.gen(function* () {
-      assert.deepStrictEqual<unknown>(refusalOf(yield* readExample(name)).path, path);
+      const decoded = decodeWorkflowText(yield* readExample(name));
+
+      assert.deepStrictEqual<unknown>(
+        Result.mapError(decoded, (refusal) => refusal.path),
+        Result.fail(path),
+      );
     }),
   );
 });
 
 describe("decodeWorkflowText", () => {
   it.each(refusals)("[MA-511, MA-513] refuses %s", (_name, text, path, line, reason) => {
-    assert.deepStrictEqual(refusalOf(text), { path, line, reason });
+    assert.deepStrictEqual<unknown>(decodeWorkflowText(text), Result.fail({ path, line, reason }));
   });
 
   it("accepts an empty list of Projects and the line ends of Windows", () => {
     const text = textOf(["name: Triage", "projects: []", "triggers: [{ when: github.new-issue }]"]);
 
-    assert.deepStrictEqual<unknown>(Result.getOrThrow(decodeWorkflowText(text.replaceAll("\n", "\r\n"))), {
-      settings: { name: "Triage", projects: [], triggers: [{ when: "github.new-issue" }] },
-      body: "\r\nDo the work.\r\n",
-    });
+    assert.deepStrictEqual<unknown>(
+      decodeWorkflowText(text.replaceAll("\n", "\r\n")),
+      Result.succeed({
+        settings: { name: "Triage", projects: [], triggers: [{ when: "github.new-issue" }] },
+        body: "\r\nDo the work.\r\n",
+      }),
+    );
   });
 
   it.each(unsupportedResults)("[MA-512, WM-34] refuses a `result` with %s", (_name, schema, reason) => {
-    assert.deepStrictEqual(refusalOf(runText(`result: ${schema}`)), { path: ["result"], line: 6, reason });
+    assert.deepStrictEqual<unknown>(
+      decodeWorkflowText(runText(`result: ${schema}`)),
+      Result.fail({ path: ["result"], line: 6, reason }),
+    );
   });
 });
 
