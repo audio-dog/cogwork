@@ -1,0 +1,19 @@
+configs/lint/tests/contracts-structure.test.mjs
+  s_2a8858bc899bd4::t_657aff59aecf7f 1-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e90e3baf3619a774243240b5eb621a98a169fdca",
+  "prompts": {},
+  "sessions": {
+    "s_2a8858bc899bd4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6d2ed3a7-e091-4be5-950c-93519e80b379",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
