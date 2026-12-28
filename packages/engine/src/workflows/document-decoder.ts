@@ -3,6 +3,8 @@ import {
   decodeRunWorkflowDocument,
   type MessageWorkflowDocument,
   RunWorkflowDocument,
+  triggerCatalog,
+  type TriggerCatalogEntry,
   WorkflowDocumentTrigger,
   type WorkflowTextRefusal,
 } from "@cogwork/contracts";
@@ -49,13 +51,11 @@ const textParts = /^---\r?\n((?:[\s\S]*?\r?\n)??)---(?:\r?\n|$)([\s\S]*)$/;
 
 const runKeys = Object.keys(RunWorkflowDocument.fields.settings.fields);
 const triggerWords = new Set<string>(WorkflowDocumentTrigger.discriminants);
-const durationFields = [
-  "time-limit",
-  "triggers.*.interval",
-  "triggers.*.quiet-for",
-  "triggers.*.at-most-every",
-  "triggers.*.catch-up-at-most",
-];
+const parameterKinds = new Map(
+  triggerCatalog.flatMap(({ key, parameters }) =>
+    parameters.map(({ name, kind }) => [`${key} ${name}`, kind] as const),
+  ),
+);
 
 const isMissing = ({ message }: Fault) => message === "Missing key";
 const isEmptyList = (fault: Fault) => isMissing(fault) && fault.field.endsWith(".*");
@@ -64,9 +64,12 @@ const isExcess = ({ message }: Fault) => message === "Expected no excess propert
 const isUnknownSetting = (fault: Fault) => isExcess(fault) && fault.path.length === 1;
 const isUnknownParameter = (fault: Fault) => isExcess(fault) && fault.path.length === 3;
 const isTriggerItem = ({ field }: Fault) => field === "triggers.*";
-const isTimeOf = (when: string) => (fault: Fault) =>
-  fault.field === "triggers.*.at" && fault.when === when && !isExcess(fault);
-const isTimeOfOnce = isTimeOf("schedule.once");
+const isParameterOf =
+  (kind: TriggerCatalogEntry["parameters"][number]["kind"]) =>
+  ({ path, key, when }: Fault) =>
+    path.length === 3 && parameterKinds.get(`${when} ${key}`) === kind;
+const isDuration = isParameterOf("duration");
+const isDateTime = isParameterOf("date-time");
 
 const pathOfWhen = ({ path }: Fault) => [...path, "when"];
 
@@ -85,15 +88,15 @@ const refusalCasesByPriority: ReadonlyArray<RefusalCase> = [
     reason: ({ key }) => `A Workflow that sends a message has no setting of a Run: "${key}"`,
   },
   {
-    applies: (fault) => isAbsent(fault) && !isTimeOfOnce(fault),
+    applies: (fault) => isAbsent(fault) && !isDateTime(fault),
     reason: () => "The document does not have this field",
   },
   {
-    applies: (fault) => durationFields.includes(fault.field) && !isExcess(fault),
+    applies: (fault) => fault.field === "time-limit" || isDuration(fault),
     reason: () => "Use a number and m, h or d, for example 30m",
   },
-  { applies: isTimeOf("schedule.daily"), reason: () => "Use a time of day, for example 09:00" },
-  { applies: isTimeOfOnce, reason: () => "Use a date and a time, for example 2026-12-19T12:00" },
+  { applies: isParameterOf("time-of-day"), reason: () => "Use a time of day, for example 09:00" },
+  { applies: isDateTime, reason: () => "Use a date and a time, for example 2026-12-19T12:00" },
   {
     applies: (fault) => isEmptyList(fault) && !isTriggerItem(fault),
     path: ({ path }) => path.slice(0, -1),
