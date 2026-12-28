@@ -1,0 +1,19 @@
+packages/scenarios/src/clock.instance.test.ts
+  s_cc8f26ed4b22b7::t_597747da3abd53 1-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7169b42cb1bac347a151549b99f27bf30a13224e",
+  "prompts": {},
+  "sessions": {
+    "s_cc8f26ed4b22b7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68370f39-6064-45fd-b51a-cf2b3267c076",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
