@@ -1,0 +1,16 @@
+apps/desktop/src/renderer/src/features/composer/composer-card.test.tsx
+  h_46518a29d4dd91 48,53,63
+apps/desktop/src/renderer/src/features/composer/composer-card.tsx
+  h_46518a29d4dd91 32,34,38-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9e766ee80e29d483c8949f901e998c0326b97a2a",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
