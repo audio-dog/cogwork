@@ -1,0 +1,27 @@
+packages/scenarios/src/abilities/linear.mjs
+  s_4395010e242ab8::t_b3eed38d6c1d28 1-20
+packages/scenarios/src/cogwork.mjs
+  s_4395010e242ab8::t_1ffe41de5473c8 79-82
+packages/scenarios/src/fake-linear-probe.mjs
+  s_4395010e242ab8::t_70a6f1b4a3b17f 1-46
+packages/scenarios/src/fake-linear.instance.test.ts
+  s_4395010e242ab8::t_e3c12078e081fd 1-193
+packages/scenarios/src/fake-linear.mjs
+  s_4395010e242ab8::t_92b4803acb0abb 1-306
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8fd612ef85ee351479dc2fe97803ac17a2f422ef",
+  "prompts": {},
+  "sessions": {
+    "s_4395010e242ab8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebeed1ea-55c5-4d58-8c45-fe78e9138d73",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
