@@ -45,8 +45,9 @@ const requireBuild = () =>
  *   and the variables of the proxy come after them.
  * @property {string[]} args The arguments of the launch. The first one is the folder of the app.
  * @property {(hosts: Record<string, import("node:http").RequestListener>, options: { provider: string }) => void} addHosts
- *   Adds fake hosts to the proxy. Call it in the part `prepare` of an ability: the certificate of the
- *   proxy names each host.
+ *   Adds fake hosts to the proxy. Call it in the part `prepare` of an ability, so that no file of
+ *   `cogwork.webFile` takes the host first.
+ * @property {Record<string, import("node:http").RequestListener>} hosts Each fake host of `addHosts`.
  * @property {(provider: string) => ReadonlyArray<string>} hostsOf The names of the fake hosts of a provider.
  * @property {{ executablePath: string, args: string[], cwd: string, env: Record<string, string> }} launch
  *   The command that starts the built desktop app on the Data folder of the instance.
@@ -175,6 +176,7 @@ const fillInstance = async (folder, live, options) => {
       LANG: "en_US.UTF-8",
       LC_ALL: "en_US.UTF-8",
     },
+    hosts,
     addHosts,
     hostsOf,
   };
@@ -198,7 +200,7 @@ const fillInstance = async (folder, live, options) => {
     network,
     launch: {
       executablePath,
-      args: instance.args,
+      args: [...instance.args, ...network.launchArguments],
       cwd: desktop,
       env: {
         ...instance.env,
