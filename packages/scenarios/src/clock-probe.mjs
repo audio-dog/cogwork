@@ -8,7 +8,7 @@ import { text } from "node:stream/consumers";
 
 import { writeClock } from "./abilities/clock.mjs";
 
-const tsx = path.resolve(import.meta.dirname, "../../../apps/cli/node_modules/tsx/dist/cli.mjs");
+const cliFolder = path.resolve(import.meta.dirname, "../../../apps/cli");
 
 const timersProgram = `
 import { setTimeout as setNodeTimeout } from "node:timers";
@@ -31,22 +31,22 @@ process.send("ready");
 const engineProgram = `
 import { execFileSync } from "node:child_process";
 
-const print = "process.stdout.write(String(process.env.NODE_OPTIONS))";
-const optionsOfProgram = execFileSync(process.execPath, ["--eval", print], { encoding: "utf8" });
-console.log(JSON.stringify({ now: Date.now(), optionsOfProgram }));
+const print = "process.stdout.write(String(Date.now()))";
+const nowOfProgram = Number(execFileSync(process.execPath, ["--eval", print], { encoding: "utf8" }));
+console.log(JSON.stringify({ now: Date.now(), nowOfProgram }));
 `;
 
 const timeout = 30_000;
 
 const messageOf = (child) => once(child, "message", { signal: AbortSignal.timeout(timeout) });
 
-const startWithClock = async (offsetMillis, args, stdio) => {
+const startWithClock = async (offsetMillis, args, options) => {
   const folder = await mkdtemp(path.join(os.tmpdir(), "cogwork-clock-"));
   const variables = await writeClock(folder, process.execPath, offsetMillis);
   const child = spawn(variables.COGWORK_NODE, args, {
     env: { ...process.env, ...variables },
-    stdio,
     timeout,
+    ...options,
   });
   return { child, folder, file: variables.COGWORK_SCENARIO_CLOCK };
 };
@@ -62,11 +62,9 @@ const removeFolder = (folder) => rm(folder, { recursive: true, force: true });
 
 /** Starts a Node program with the clock of an instance. It has some long timers, and it reports the ones that ended. */
 export const startTimers = async () => {
-  const { child, folder, file } = await startWithClock(
-    0,
-    ["--input-type=module", "--eval", timersProgram],
-    ["ignore", "ignore", "pipe", "ipc"],
-  );
+  const { child, folder, file } = await startWithClock(0, ["--input-type=module", "--eval", timersProgram], {
+    stdio: ["ignore", "ignore", "pipe", "ipc"],
+  });
   const errorOutput = text(child.stderr);
   await messageOf(child);
   return {
@@ -88,16 +86,19 @@ export const startTimers = async () => {
 };
 
 /**
- * Starts a program as the desktop app starts the engine: `tsx` starts it in a second Node process.
+ * Starts a program as the desktop app starts the engine: one Node process that loads `tsx`.
  *
  * @param {number} offsetMillis
- * @returns {Promise<{ now: number, optionsOfProgram: string }>}
+ * @returns {Promise<{ now: number, nowOfProgram: number }>}
  */
-export const runThroughTsx = async (offsetMillis) => {
+export const runAsEngine = async (offsetMillis) => {
   const programs = await mkdtemp(path.join(os.tmpdir(), "cogwork-clock-program-"));
   const program = path.join(programs, "engine.mjs");
   await writeFile(program, engineProgram);
-  const { child, folder } = await startWithClock(offsetMillis, [tsx, program], ["ignore", "pipe", "inherit"]);
+  const { child, folder } = await startWithClock(offsetMillis, ["--import", "tsx", program], {
+    cwd: cliFolder,
+    stdio: ["ignore", "pipe", "inherit"],
+  });
   const output = await text(child.stdout);
   await Promise.all([programs, folder].map(removeFolder));
   return JSON.parse(output);
