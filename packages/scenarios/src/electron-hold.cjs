@@ -37,7 +37,17 @@ for (const name of ["loadFile", "loadURL"]) {
   };
 }
 
+const readyToShow = new WeakMap();
+
+app.on("browser-window-created", (_event, window) => {
+  const ready = Promise.withResolvers();
+  readyToShow.set(window, ready.promise);
+  // The app shows its window at this event. The promise is a microtask, so the listener of the app ran before it.
+  window.once("ready-to-show", () => ready.resolve());
+});
+
 globalThis.cogworkHold = {
+  windowShown: (window) => readyToShow.get(window),
   releaseReady: () =>
     nativeReady.promise.then((args) => {
       state.ready = true;

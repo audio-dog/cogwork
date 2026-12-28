@@ -1,10 +1,9 @@
 import { writeFile } from "node:fs/promises";
-import path from "node:path";
 
-import { _electron } from "@playwright/test";
 import { Effect } from "effect";
 
 import { loadAbilities } from "./ability.mjs";
+import { makeAppLifecycle } from "./app-lifecycle.mjs";
 import { sendCommand } from "./daemon-client.ts";
 import { gitOf } from "./instance-git.mjs";
 import { prepareInstance } from "./instance.mjs";
@@ -15,8 +14,28 @@ import { fakeHarness } from "./live-harness.mjs";
  * `resizeWindow` and `setColorScheme`, which each test gets.
  *
  * @typedef {object} Cogwork
- * @property {import("@playwright/test").Page} window The window of a desktop app that started on a
- *   new Data folder.
+ * @property {import("@playwright/test").Page} window The window of the present start of the desktop app. Read it
+ *   again after `start`, and keep no old value. It throws while the app does not run. After `closeWindow` it is the
+ *   same window, which is hidden.
+ * @property {() => Promise<void>} quit Closes the app as a person does, and ends when the app process and the daemon
+ *   process ended. When the start did not end yet, it waits for that first, 10 seconds at most. It does nothing
+ *   while the app does not run. After 30 seconds with no end it rejects, and the end of the Scenario stops the
+ *   processes.
+ * @property {() => Promise<void>} start Starts the app again with the same folders, the same clock and the same
+ *   fakes, and ends when the first window loaded and shows. It does not write `dataFiles` or `homeFiles` again. It
+ *   rejects while the app runs. Before it, a Scenario can change a file, remove a folder or move the clock.
+ * @property {() => Promise<void>} restart Calls `quit` and then `start`.
+ * @property {() => Promise<void>} closeWindow Closes the window as its close button does. "Close to hide" is on at the
+ *   first start: the window is then hidden, and the app, the daemon and the Harness process run on. When the
+ *   Scenario turned it off, the app quits, and the call ends as `quit` does. It does nothing for a hidden window, and
+ *   it rejects while the app does not run.
+ * @property {() => Promise<void>} openWindow Shows the window as a click on the icon of the app does, and ends when it
+ *   shows. It does nothing for a window that shows, and it rejects while the app does not run.
+ * @property {() => Promise<boolean>} windowShows Tells if the window shows. It is false while the app does not run.
+ * @property {(signal?: "SIGTERM" | "SIGKILL") => Promise<void>} stopDaemon Sends the signal (SIGTERM when absent) to the
+ *   daemon process. The desktop app starts the daemon again by itself, the window stays open, and the call ends when
+ *   the new daemon answers. The app does that 3 times at most in one start, so the fourth call in a start rejects and
+ *   sends no signal. It also rejects while the app does not run.
  * @property {string} dataFolder The Data folder of the instance. Write a file below it with Node while the app
  *   runs, as a person does with an editor. Do not open a database of the app.
  * @property {string} homeFolder The absolute path of the home folder of the instance. In a live run it has links to
@@ -85,18 +104,11 @@ import { fakeHarness } from "./live-harness.mjs";
  *   between the end of the app and the removal of the instance folder.
  */
 
-const electronHold = path.join(import.meta.dirname, "electron-hold.cjs");
-
 // The time of the pictures of the prototypes (UP-14), so that a picture of a built screen compares with them.
 const defaultStartTime = "2026-12-16T10:00:00Z";
 
 // `cogwork.mjs` adds these to `cogwork` after the start.
 const fixtureParts = ["capture", "step"];
-
-const absences = {
-  app: "The app of the instance does not run.",
-  window: "The app of the instance does not run, or it has no window yet.",
-};
 
 const contexts = new WeakMap();
 
@@ -145,13 +157,15 @@ export const startCogwork = async (given = {}) => {
   // name no ability here.
   const abilities = await loadAbilities(options.abilityFolder);
   const instance = await prepareInstance(live, options);
-  const running = { app: undefined, window: undefined };
-  const windowErrors = [];
-
-  const present = (part) => {
-    if (running[part] === undefined) throw new Error(absences[part]);
-    return running[part];
+  const runParts = async (run) => {
+    for (const ability of abilities) await run(ability);
   };
+  const lifecycle = makeAppLifecycle({
+    instance,
+    onStart: (app) => runParts((ability) => ability.onStart?.(app, context)),
+    onWindow: (window) => runParts((ability) => ability.onWindow?.(window, context)),
+  });
+  const { present } = lifecycle;
   const cogwork = {
     get window() {
       return context.window;
@@ -166,6 +180,7 @@ export const startCogwork = async (given = {}) => {
       present("app");
       return Effect.runPromise(sendCommand(instance.dataFolder, command, input));
     },
+    ...lifecycle.verbs,
     ...settingsOf(live),
   };
   const context = {
@@ -182,46 +197,14 @@ export const startCogwork = async (given = {}) => {
   };
   contexts.set(cogwork, context);
 
-  const runParts = async (run) => {
-    for (const ability of abilities) await run(ability);
-  };
-
-  const openWindow = async (app, window) => {
-    running.window ??= window;
-    await runParts((ability) => ability.onWindow?.(window, context));
-    const browserWindow = await app.browserWindow(window);
-    await browserWindow.evaluate((opened) => globalThis.cogworkHold.releaseWindow(opened));
-  };
-
-  const startApp = async () => {
-    const app = await _electron.launch({
-      ...instance.launch,
-      args: ["-r", electronHold, ...instance.launch.args],
-    });
-    running.app = app;
-    app.on("close", () => Object.assign(running, { app: undefined, window: undefined }));
-    const openings = [];
-    app.on("window", (window) => {
-      const opening = openWindow(app, window);
-      // `stop` reports the error of a window that opens after the start.
-      opening.catch((error) => windowErrors.push(error));
-      openings.push(opening);
-    });
-    await runParts((ability) => ability.onStart?.(app, context));
-    await app.evaluate(() => globalThis.cogworkHold.releaseReady());
-    const window = await app.firstWindow();
-    await Promise.all(openings);
-    await window.waitForURL((url) => url.href !== "about:blank");
-  };
-
   const state = { stopped: false };
   const stop = async ({ beforeRemove } = {}) => {
     if (state.stopped) return;
     state.stopped = true;
     await runEach([
-      ...windowErrors.map((error) => () => Promise.reject(error)),
+      ...lifecycle.windowErrors.map((error) => () => Promise.reject(error)),
       ...abilities.map((ability) => () => ability.stop?.(context)),
-      () => running.app?.close(),
+      lifecycle.end,
       () => beforeRemove?.(),
       instance.remove,
     ]);
@@ -229,7 +212,7 @@ export const startCogwork = async (given = {}) => {
 
   try {
     await runParts(async (ability) => addVerbs(cogwork, (await ability.verbs?.(context)) ?? {}));
-    await startApp();
+    await lifecycle.verbs.start();
     await runParts((ability) => ability.onReady?.(context));
   } catch (error) {
     await stop().catch(() => {});
