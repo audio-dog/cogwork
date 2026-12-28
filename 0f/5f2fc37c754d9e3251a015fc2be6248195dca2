@@ -1,0 +1,16 @@
+.github/workflows/pull-request.yml
+  h_46518a29d4dd91 149-152,154,204-207,218
+configs/lint/tests/scenario-instance.test.mjs
+  h_46518a29d4dd91 51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f5f2fc37c754d9e3251a015fc2be6248195dca2",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
