@@ -3,13 +3,9 @@ import { Effect, Schema } from "effect";
 
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import { addPeople } from "./acquire-fake-github.ts";
-import { prepareInstance } from "./instance.mjs";
+import { acquireInstance } from "./acquire-instance.ts";
 import { sendRequests } from "./proxy-requests.mjs";
 import { registerWorkspace } from "./registered-workspace.ts";
-
-const prepare = () => Effect.promise(() => prepareInstance());
-
-const acquireInstance = () => Effect.acquireRelease(prepare(), ({ remove }) => Effect.promise(remove));
 
 const PullAnswer = Schema.Struct({
   status: Schema.Finite,

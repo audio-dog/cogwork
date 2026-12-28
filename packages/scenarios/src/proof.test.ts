@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildProof, type Report, readSide } from "./proof.ts";
+import ProveReporter from "./prove-reporter.mjs";
 
 const reportOf = (
   ...tests: ReadonlyArray<{ status: string; failedExpectation?: boolean; message?: string }>
@@ -40,7 +41,7 @@ describe("a proof", () => {
     { name: "ran two tests", base: twoTests, head: passed, exitCode: 2 },
     { name: "stopped on a control on base", base: stoppedOnControl, head: passed, exitCode: 3 },
     { name: "stopped on a control on head", base: failedExpectation, head: stoppedOnControl, exitCode: 3 },
-  ])("exits with $exitCode when the scenario $name", ({ base, head, exitCode }) => {
+  ])("[SN-01] exits with $exitCode when the scenario $name", ({ base, head, exitCode }) => {
     const proof = proofOf(base, head);
 
     expect(proof.exitCode).toBe(exitCode);
@@ -53,5 +54,35 @@ describe("a proof", () => {
     expect(proof.markdown).toContain(
       "| reply | ![Base base000000: reply](/results/reply.png) | ![Head head000000: reply](/results/reply.png) |",
     );
+  });
+});
+
+const error = { message: "It failed" };
+
+const reportedExpectation = (steps: ReadonlyArray<object>) => {
+  const reporter = new ProveReporter();
+  const test = { id: "thread", title: "The thread shows the reply", tags: [] };
+  reporter.onTestEnd(test, { status: "failed", error, steps, attachments: [] });
+  return reporter.tests.get("thread").failedExpectation;
+};
+
+describe("the report of a failed Scenario", () => {
+  it.each([
+    { name: "a failed `expect`", steps: [{ category: "expect", error, steps: [] }], expected: true },
+    {
+      name: "a failed `expect` in a different step",
+      steps: [{ category: "test.step", error, steps: [{ category: "expect", error, steps: [] }] }],
+      expected: true,
+    },
+    {
+      name: "a control that is not there, after an `expect` that passed",
+      steps: [
+        { category: "expect", steps: [] },
+        { category: "pw:api", error, steps: [] },
+      ],
+      expected: false,
+    },
+  ])("[SN-06] has `failedExpectation: $expected` for $name", ({ steps, expected }) => {
+    expect(reportedExpectation(steps)).toBe(expected);
   });
 });

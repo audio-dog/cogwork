@@ -290,7 +290,7 @@ describe("desktop environment", () => {
   );
 
   it.effect(
-    "returns the inherited environment without spawning when the launcher skips the login shell",
+    "[SN-04] returns the inherited environment without spawning when the launcher skips the login shell",
     () =>
       Effect.gen(function* () {
         const probe = yield* ResolverProbe;
