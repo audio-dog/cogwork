@@ -1,0 +1,19 @@
+packages/contracts/GLOSSARY-operations.md
+  s_36fb7910d673ad::t_7e6d06b79d2835 79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6559289cd7ee6a29efb9c738b6f5321b0f23aa80",
+  "prompts": {},
+  "sessions": {
+    "s_36fb7910d673ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a092635e13691b593",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
