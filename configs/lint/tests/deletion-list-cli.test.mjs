@@ -29,10 +29,6 @@ test("[RD-120, RD-219] main.ts stays in apps/cli/src", () => {
   assertSourceFile("main.ts");
 });
 
-test("[RD-122, RD-216] node-fs.ts stays in apps/cli/src", () => {
-  assertSourceFile("node-fs.ts");
-});
-
 test("[RD-126, RD-210] performance-health.ts stays in apps/cli/src", () => {
   assertSourceFile("performance-health.ts");
 });
@@ -41,7 +37,7 @@ test("[RD-132] plugin-commands.ts stays in apps/cli/src", () => {
   assertSourceFile("plugin-commands.ts");
 });
 
-test("[RD-133] process-profile-ipc.ts stays in apps/cli/src", () => {
+test("[RD-122, RD-133, RD-216] process-profile-ipc.ts stays in apps/cli/src", () => {
   assertSourceFile("process-profile-ipc.ts");
 });
 
