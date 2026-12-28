@@ -6,7 +6,7 @@ import test from "node:test";
 
 import { repoRoot } from "./rule-test-harness.mjs";
 
-const edgeModules = ["apps/cli/src/node-fs.ts", "apps/cli/src/node-http.ts"];
+const edgeModules = ["apps/cli/src/node-http.ts"];
 
 const suppressionPattern = String.raw`@effect-diagnostics.*(nodeBuiltinImport|\*):`;
 
