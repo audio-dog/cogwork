@@ -1,0 +1,19 @@
+packages/contracts/src/index.ts
+  s_17336210a5318f::t_a706a59be64ab1 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f0fc738cf371a9ad3dc382d25b494a83b8282bcd",
+  "prompts": {},
+  "sessions": {
+    "s_17336210a5318f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5b854f5c16ca92ce",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
