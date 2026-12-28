@@ -1,0 +1,14 @@
+configs/lint/tests/timeline-replies-structure.test.mjs
+  h_46518a29d4dd91 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "657331ce4c68f02b5add51568de8b5aff8a8229a",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
