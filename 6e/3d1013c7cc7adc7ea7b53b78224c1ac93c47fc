@@ -1,0 +1,19 @@
+configs/lint/tests/decisions-spec.test.mjs
+  s_10f2076bdbb710::t_3e1990434f074c 1-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6e3d1013c7cc7adc7ea7b53b78224c1ac93c47fc",
+  "prompts": {},
+  "sessions": {
+    "s_10f2076bdbb710": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c50b87db-d1d6-42d5-bcc7-8e42d90d4330",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
