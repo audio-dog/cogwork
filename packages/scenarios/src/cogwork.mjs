@@ -76,7 +76,10 @@ export const test = base.extend({
       await writeFile(
         network,
         JSON.stringify(
-          { unanswered: instance.github.unanswered, refused: instance.network.refused },
+          {
+            unanswered: [...cogwork.github.unanswered, ...cogwork.linear.unanswered],
+            refused: instance.network.refused,
+          },
           null,
           2,
         ),
