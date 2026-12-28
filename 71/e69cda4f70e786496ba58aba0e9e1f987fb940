@@ -1,0 +1,16 @@
+packages/scenarios/src/fake-open-vsx.instance.test.ts
+  h_46518a29d4dd91 215
+packages/scenarios/src/fake-open-vsx.mjs
+  h_46518a29d4dd91 33,46,49,52,101-103,114,119-124,127-134,136,155,219,221-222,235,237-239,243-245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "71e69cda4f70e786496ba58aba0e9e1f987fb940",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
