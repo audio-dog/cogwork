@@ -1,0 +1,63 @@
+packages/contracts/package.json
+  s_2a8858bc899bd4::t_538043d429bebd 13
+packages/contracts/src/index.ts
+  s_487ac5c1222c40::t_070e97172a9cdb 22-23
+packages/contracts/src/thread/thread-event.ts
+  s_2037888db77038::t_9cb18f975f6f28 1-19
+packages/contracts/src/thread/thread-fold-fixtures.ts
+  s_a110b258d2232b::t_b01a031eacc22f 1-113
+packages/contracts/src/thread/thread-fold.test.ts
+  s_a110b258d2232b::t_a80ee59c981067 1-348
+packages/contracts/src/thread/thread-fold.ts
+  s_0f324ec046af85::t_daf8e86c9656a5 1-257
+pnpm-lock.yaml
+  s_487ac5c1222c40::t_f91cd67915f3d1 720-722
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3a3556dc1c551724435d1f5c144a2d68f47236a4",
+  "prompts": {},
+  "sessions": {
+    "s_0f324ec046af85": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44783bfd-b203-4213-a23f-7a455f53a8e1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2037888db77038": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a57d5bb0150e4dfd5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2a8858bc899bd4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6d2ed3a7-e091-4be5-950c-93519e80b379",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_487ac5c1222c40": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a6681dc90641b83d2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_a110b258d2232b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d60bcdc-583f-49a1-8dfd-b15bc3a3a9d4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
