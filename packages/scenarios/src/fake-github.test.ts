@@ -95,7 +95,7 @@ const checkMerge = Effect.fn("checkMerge")(function* ({ github, remote, git, ask
   const seconds = Math.floor(Date.parse(mergedAt) / 1000);
   assert.strictEqual(
     yield* git(remote, "log", "-1", "--format=%P|%s|%an|%at|%ct", "main"),
-    `${before} ${headSha}|Merge pull request #${number} from acme/verb|Cogwork Scenario|${seconds}|${seconds}`,
+    `${before} ${headSha}|Merge pull request #${number} from acme/verb|cogwork-scenario|${seconds}|${seconds}`,
   );
   return { sha, mergedAt };
 });

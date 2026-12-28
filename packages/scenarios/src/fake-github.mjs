@@ -5,6 +5,7 @@ import { clockFileOf, now } from "./clock.mjs";
 import { makePeople } from "./fake-github-people.mjs";
 import { defaultRepository, makeRepositories, organization } from "./fake-github-repositories.mjs";
 import { GitHubRefusal } from "./fake-github-repository.mjs";
+import { makeRequests, requireWriteForChange, requireWriteForMutation } from "./fake-github-requests.mjs";
 import { json, readBody } from "./fake-http.mjs";
 
 const login = "cogwork-scenario";
@@ -31,10 +32,14 @@ const decode = (value) => (value === undefined ? undefined : decodeURIComponent(
  * @property {string} login
  * @property {"write" | "read"} [permission] The permission for the repository. The default is "write".
  * @property {"User" | "Bot"} [type] The default is "User".
+ * @property {string} [token] The token that the fake accepts for the account. No other account has it. With none, no
+ *   request can act as the account.
  */
 
 /**
  * @typedef {object} NewPullRequest
+ * @property {number} [number] A whole number above 0 that no issue and no pull request of the repository has. The default
+ *   is the number after the highest one of the repository.
  * @property {string} title
  * @property {string} branch The head branch. A branch that is in the remote stays as it is: its tip is the head of the
  *   pull request. It needs a commit that the base branch does not have, and no open pull request to that base. The fake
@@ -50,6 +55,7 @@ const decode = (value) => (value === undefined ? undefined : decodeURIComponent(
 
 /**
  * @typedef {object} NewIssue
+ * @property {number} [number] As in `NewPullRequest`.
  * @property {string} title
  * @property {string} [body] The default is an empty text.
  * @property {ReadonlyArray<string>} [labels] The names of the labels. Each one is an act of `by`.
@@ -57,6 +63,13 @@ const decode = (value) => (value === undefined ? undefined : decodeURIComponent(
  * @property {ReadonlyArray<number>} [blockedBy] The numbers of the issues that block it.
  * @property {string} [by] The login of the author.
  * @property {string} [repository] The full name of the repository. The default is `acme/example`.
+ */
+
+/**
+ * @typedef {object} FakeRequest
+ * @property {string} method
+ * @property {string} path The path with the query.
+ * @property {string | undefined} token The token of the header `authorization`, with no `Bearer` and no `token` before it.
  */
 
 /**
@@ -83,12 +96,21 @@ const decode = (value) => (value === undefined ? undefined : decodeURIComponent(
  * `by` and `author` are the login of an account. The default is the account of the instance, and a login that
  * `person` did not add is an error. A number that the repository does not have is an error too. A verb works on a
  * closed issue or pull request, but `mergePullRequest` and `closePullRequest` do not. `comment`, `comments`,
- * `failCheck`, `repositories` and `remote` give no Promise and throw their errors. Each other verb rejects.
+ * `failCheck`, `repositories`, `remote` and `requests` give no Promise and throw their errors. Each other verb rejects.
  *
  * The key `repository` of a verb is the full name of a repository, for example "acme/docs". The default is
  * `acme/example`, and a name that the fake does not have is an error. Each repository counts its issues and pull
  * requests from 1. The people and their permissions are the same for each repository. The fake also makes a repository
- * for `POST /user/repos` of the API: it is of the account of the instance, its remote has no commit, and it has no clone.
+ * for `POST /user/repos` of the API: it is of the account of the request, its remote has no commit, and it has no clone.
+ *
+ * A request to the API is an act of the account of its token. The fake takes the header `authorization` as
+ * `Bearer <token>` and as `token <token>`, and gives the status 401 for a token that no account has. An account with the
+ * permission `read` can read, write a comment and open an issue: each other change of a repository gets the status 403,
+ * and each GraphQL mutation but `addComment` gets an error of the type `FORBIDDEN`. An account has the permission `write`
+ * for a repository of its own login.
+ *
+ * The fake asks Git for the merge state of an open pull request at each read. So a push that has the commits of the base
+ * ends the conflict of `makeConflict`.
  *
  * @typedef {object} FakeGitHub
  * @property {string} defaultRepository The full name of the repository that each instance has: `acme/example`.
@@ -103,7 +125,7 @@ const decode = (value) => (value === undefined ? undefined : decodeURIComponent(
  * @property {string} token
  * @property {string} login The account of the instance. It is a `User` with the permission `write`.
  * @property {(person: FakePerson) => Promise<{ login: string }>} person Adds an account. Rejects for a login that
- *   exists.
+ *   exists and for a token that a different account has.
  * @property {(issue: NewIssue) => Promise<{ number: number, title: string }>} openIssue
  * @property {(number: number, options?: { by?: string, repository?: string }) => Promise<void>} closeIssue Changes nothing for an issue
  *   that is closed. Rejects for a pull request.
@@ -125,13 +147,16 @@ const decode = (value) => (value === undefined ? undefined : decodeURIComponent(
  *   A push with `cogwork.git` changes the head of the pull request too.
  * @property {(number: number, options?: { repository?: string }) => Promise<{ sha: string }>} makeConflict Adds a commit to the base branch in the remote.
  *   It gives a different text to the first file that the pull request changes, so the pull request cannot merge.
- * @property {(number: number, check: { name: string, summary?: string, repository?: string }) => void} failCheck Gives the present head
+ * @property {(number: number, check: { name: string, summary?: string, log?: string, repository?: string }) => void} failCheck Gives the present head
  *   commit of a pull request a failed check. It replaces the check of that commit with the same `name`. `summary` is
- *   the text of the output, and there is none by default.
+ *   the text of the output, and there is none by default. With `log`, a text that can be empty, the check is a job of
+ *   GitHub Actions, and the API gives the text as the log of that job.
  * @property {(number: number, comment: { author?: string, body: string, repository?: string }) => void} comment Adds a comment to an
  *   issue or a pull request.
  * @property {(number: number, options?: { repository?: string }) => ReadonlyArray<FakeComment>} comments Gives each comment of an issue or a pull
  *   request, the oldest first: those of a Scenario and those that Cogwork wrote. It has no review comment.
+ * @property {() => ReadonlyArray<FakeRequest>} requests Gives each request to the API from the start of the fake, the
+ *   oldest first, also one that the fake refused or has no answer for. A push, a fetch and a clone of Git are not in it.
  * @property {ReadonlyArray<string>} unanswered
  * @property {import("node:http").RequestListener} handle
  */
@@ -170,7 +195,8 @@ export const makeFakeGitHub = async (root, home) => {
       queue.last = changed.catch(() => {});
       return changed;
     };
-  const people = makePeople(login);
+  const people = makePeople({ login, token });
+  const { record, requests } = makeRequests();
   const repositories = await makeRepositories({
     remotes,
     projects: path.join(root, "projects"),
@@ -182,14 +208,16 @@ export const makeFakeGitHub = async (root, home) => {
   const unanswered = [];
 
   const fieldValues = { marker: "query IssueFieldValues(", answer: () => ({ data: { nodes: [] } }) };
-  const answerGraphql = (_url, body) => {
-    const { owner, name } = body.variables;
-    const answers = [...(repositories.find(`${owner}/${name}`)?.graphqlAnswers ?? []), fieldValues];
+  const answerGraphql = (_url, body, _captured, by) => {
+    const { owner, name } = body.variables ?? {};
+    const repository = repositories.find(`${owner}/${name}`);
+    requireWriteForMutation(body.query, (repository ?? people).hasWrite(by));
+    const answers = [...(repository?.graphqlAnswers ?? []), fieldValues];
     return answers.find(({ marker }) => body.query.includes(marker))?.answer(body);
   };
 
   const accountRoutes = [
-    { method: "GET", pattern: /^\/user$/, answer: () => ({ login }) },
+    { method: "GET", pattern: /^\/user$/, answer: (_url, _body, _captured, by) => ({ login: by }) },
     {
       method: "GET",
       pattern: /^\/rate_limit$/,
@@ -198,19 +226,23 @@ export const makeFakeGitHub = async (root, home) => {
       }),
     },
     { method: "GET", pattern: new RegExp(`^/orgs/${organization}/issue-fields$`), answer: () => [] },
-    { method: "POST", pattern: /^\/graphql$/, answer: answerGraphql },
+    { method: "POST", pattern: /^\/graphql$/, status: 200, answer: answerGraphql },
     ...repositories.routes,
   ];
 
-  const answer = async (method, url, body) => {
-    const { routes, pathname } = repositories.routesFor(url.pathname) ?? {
+  const answer = async (method, url, body, by) => {
+    const { routes, pathname, hasWrite } = repositories.routesFor(url.pathname) ?? {
       routes: accountRoutes,
       pathname: url.pathname,
+      hasWrite: () => true,
     };
+    requireWriteForChange({ method, pathname }, hasWrite(by));
     const route = routes.find((candidate) => candidate.method === method && candidate.pattern.test(pathname));
     if (route === undefined) return undefined;
     const [, captured] = route.pattern.exec(pathname);
-    return route.answer(url, body, decode(captured));
+    const { status = method === "POST" ? 201 : 200, send = json } = route;
+    const value = await route.answer(url, body, decode(captured), by);
+    return value === undefined ? undefined : { send, status, value };
   };
 
   const reportUnanswered = (response, entry, message) => {
@@ -220,16 +252,17 @@ export const makeFakeGitHub = async (root, home) => {
 
   /** @type {import("node:http").RequestListener} */
   const handle = async (request, response) => {
-    const url = new URL(request.url ?? "/", "https://api.github.com");
-    if (request.headers.authorization !== `Bearer ${token}`) {
+    const url = new URL(`https://api.github.com${request.url}`);
+    const by = people.loginOf(record(request, url));
+    if (by === undefined) {
       json(response, 401, { message: "Bad credentials" });
       return;
     }
     const label = `${request.method} ${url.pathname}${url.search}`;
     try {
-      const body = await answer(request.method, url, await readBody(request));
-      if (body === undefined) return reportUnanswered(response, label, "Not Found");
-      return json(response, request.method === "POST" ? 201 : 200, body);
+      const answered = await answer(request.method, url, await readBody(request), by);
+      if (answered === undefined) return reportUnanswered(response, label, "Not Found");
+      return answered.send(response, answered.status, answered.value);
     } catch (error) {
       if (error instanceof GitHubRefusal) return json(response, error.status, error.body);
       return reportUnanswered(response, `${label}: ${error.message}`, error.message);
@@ -243,6 +276,7 @@ export const makeFakeGitHub = async (root, home) => {
     login,
     handle,
     unanswered,
+    requests,
     person: inTurn((_at, person) => people.person(person)),
     ...repositories.verbs,
   };
