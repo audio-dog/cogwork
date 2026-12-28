@@ -1038,12 +1038,18 @@ importers:
 
   packages/scenarios:
     devDependencies:
+      '@cogwork/contracts':
+        specifier: workspace:*
+        version: link:../contracts
       '@cogwork/test-config':
         specifier: workspace:*
         version: link:../../configs/test
       '@cogwork/types-config':
         specifier: workspace:*
         version: link:../../configs/types
+      '@effect/platform-node':
+        specifier: catalog:effect
+        version: 4.2.1(effect@4.2.1)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@effect/vitest':
         specifier: catalog:effect
         version: 4.2.1(effect@4.2.1)(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0)))
