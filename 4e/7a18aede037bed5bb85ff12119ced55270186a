@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/features/composer/composer-card.test.tsx
+  s_a7dcdd8c0ef835::t_4dd94ae818dcff 1-80
+apps/desktop/src/renderer/src/features/composer/composer-card.tsx
+  s_a7dcdd8c0ef835::t_370d1d0a93669e 1-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4e7a18aede037bed5bb85ff12119ced55270186a",
+  "prompts": {},
+  "sessions": {
+    "s_a7dcdd8c0ef835": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c7fba21-1a88-46bd-b910-f61055083c98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
