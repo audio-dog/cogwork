@@ -1,0 +1,19 @@
+docs/adr/0064-a-workflow-is-one-text-document-and-it-starts-a-run-or-sends-a-message.md
+  s_f376c9d29ac6fb::t_9296538d66a646 166-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e692f2100b761d13bc60bdbcba7aa7c49fb11e40",
+  "prompts": {},
+  "sessions": {
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
