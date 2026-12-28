@@ -10,7 +10,8 @@ import { prepareInstance } from "./instance.mjs";
 import { fakeHarness } from "./live-harness.mjs";
 
 /**
- * The verbs of an ability are in the typedef of its file in `abilities/`.
+ * The verbs of an ability are in the typedef of its file in `abilities/`, except `now` and `moveClock`,
+ * which each test gets.
  *
  * @typedef {object} Cogwork
  * @property {import("@playwright/test").Page} window The window of a desktop app that started on a
@@ -23,6 +24,11 @@ import { fakeHarness } from "./live-harness.mjs";
  *   does, and gives the decoded answer. The input is the encoded payload. A failure rejects with an error whose
  *   `cause` is the failure of the RPC. While the daemon starts, it waits 10 seconds at most. For an RPC that gives
  *   a stream, use `daemonClient` of `daemon-client.ts`.
+ * @property {() => string} now The time of the instance as an ISO text.
+ * @property {(amounts: { days?: number, hours?: number, minutes?: number, seconds?: number }) => Promise<string>} moveClock
+ *   Moves the daemon, the window and the fakes forward together, and gives the new time as an ISO text. Each
+ *   timer that is then due ends one time. While the app does not run, the next start has the new time. It
+ *   rejects for a sum of 0, for a negative number, and in a live run.
  * @property {{ name: string, label: string }} harness The Harness that the Scenario drives: its name in
  *   the app, and its label in the window.
  * @property {number} turnTimeout The time in milliseconds that a step can wait for a turn of the Harness.
@@ -31,6 +37,8 @@ import { fakeHarness } from "./live-harness.mjs";
 /**
  * @typedef {object} CogworkOptions
  * @property {import("./live-harness.mjs").LiveHarness} [live]
+ * @property {string} [startTime] The time of the instance at its start: an ISO time in UTC with `Z`, for
+ *   example "2026-12-14T09:51:00Z". With no option it is "2026-12-16T10:00:00Z". A live run has the real time.
  * @property {string} [abilityFolder] The absolute path of one more folder of abilities. Only a test of
  *   the module gives it.
  */
@@ -45,6 +53,9 @@ import { fakeHarness } from "./live-harness.mjs";
  */
 
 const electronHold = path.join(import.meta.dirname, "electron-hold.cjs");
+
+// The time of the pictures of the prototypes (UP-14), so that a picture of a built screen compares with them.
+const defaultStartTime = "2026-12-16T10:00:00Z";
 
 // `cogwork.mjs` adds these to `cogwork` after the start.
 const fixtureParts = ["capture", "step"];
@@ -91,10 +102,11 @@ export const applicationOf = (cogwork) => contexts.get(cogwork).app;
 
 /**
  * @template [Verbs=unknown]
- * @param {CogworkOptions} [options]
+ * @param {CogworkOptions} [given]
  * @returns {Promise<StartedCogwork<Verbs>>}
  */
-export const startCogwork = async (options = {}) => {
+export const startCogwork = async (given = {}) => {
+  const options = { ...given, startTime: given.startTime ?? defaultStartTime };
   const { live } = options;
   // A new ability takes effect when its file is in the folder, with no change to a different file. So
   // name no ability here.

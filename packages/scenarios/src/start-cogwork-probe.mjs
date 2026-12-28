@@ -12,6 +12,19 @@ const abilityModule = JSON.stringify(new URL("./ability.mjs", import.meta.url).h
 
 export const probeHost = "probe.example";
 
+/** A live run that needs no real Harness: the CLI ends with no output. */
+export const liveHarness = {
+  name: "claude",
+  label: "Claude Code",
+  cli: "claude",
+  cliPath: "/usr/bin/true",
+  cliVersion: "1.0.0",
+  home: "/nonexistent",
+  signIn: [],
+  hosts: [],
+  variables: {},
+};
+
 /**
  * @typedef {object} ProbeVerbs
  * @property {() => Promise<string>} probeTitle

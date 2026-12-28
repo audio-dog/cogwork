@@ -4,6 +4,7 @@ import { Effect, Stream } from "effect";
 
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import { CommandError, daemonClient, sendCommand } from "./daemon-client.ts";
+import { rejectionOf } from "./rejection-of.ts";
 import type { Cogwork } from "./start-cogwork.mjs";
 
 const refusedNames = [
@@ -29,15 +30,16 @@ const registration = (checkoutPath: string) => ({
   },
 });
 
-const rejectionOf = <A>(send: () => Promise<A>) =>
-  Effect.promise(send).pipe(Effect.as("The command gave an answer."), Effect.catchDefect(Effect.succeed));
+// The clock of the instance gives each load of the page the same `performance.timeOrigin`.
+const markPage = ({ window }: Cogwork) =>
+  Effect.promise(() => window.evaluate("globalThis.isMarkedPage = true"));
 
-const loadedAt = ({ window }: Cogwork) =>
-  Effect.promise(() => window.evaluate<number>("performance.timeOrigin"));
+const isMarkedPage = ({ window }: Cogwork) =>
+  Effect.promise(() => window.evaluate<boolean>("globalThis.isMarkedPage === true"));
 
 const checkChangeInWindow = Effect.fn("checkChangeInWindow")(function* (cogwork: Cogwork) {
   const link = cogwork.window.getByRole("link", { name: "example" });
-  const loaded = yield* loadedAt(cogwork);
+  yield* markPage(cogwork);
   assert.strictEqual(yield* Effect.promise(() => link.count()), 0);
 
   yield* Effect.promise(() => cogwork.send("EstablishConnection", githubConnection));
@@ -49,7 +51,7 @@ const checkChangeInWindow = Effect.fn("checkChangeInWindow")(function* (cogwork:
     ["example"],
   );
   yield* Effect.promise(() => link.waitFor());
-  assert.strictEqual(yield* loadedAt(cogwork), loaded);
+  assert.isTrue(yield* isMarkedPage(cogwork));
 });
 
 const checkRefusals = Effect.fn("checkRefusals")(function* (cogwork: Cogwork) {
