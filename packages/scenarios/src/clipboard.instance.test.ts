@@ -8,14 +8,15 @@ import {
   answerEvent,
   hashOfMachineClipboard,
   png,
+  readDuringWrite,
   readFields,
   readInMainProcess,
   readInWindow,
   selectField,
   selectNothing,
   selectPageText,
+  startWrite,
   takeEvents,
-  writeInWindow,
 } from "./clipboard-probe.mjs";
 import { rejectionOf } from "./rejection-of.ts";
 import { applicationOf, type Cogwork } from "./start-cogwork.mjs";
@@ -52,7 +53,7 @@ const lastEntry = (cogwork: ClipboardCogwork) =>
 
 const fieldsOf = ({ window }: ClipboardCogwork) => Effect.promise(() => readFields(window));
 
-const eventsOf = ({ window }: ClipboardCogwork) => Effect.promise(() => takeEvents(window));
+const drainEvents = ({ window }: ClipboardCogwork) => Effect.promise(() => takeEvents(window));
 
 const checkReads = Effect.fn("checkReads")(function* (cogwork: ClipboardCogwork) {
   yield* Effect.promise(() => cogwork.setClipboard({ text: "echo hello" }));
@@ -75,7 +76,7 @@ const checkPaste = Effect.fn("checkPaste")(function* (cogwork: ClipboardCogwork)
   yield* Effect.promise(() => cogwork.paste());
   assert.propertyVal(yield* fieldsOf(cogwork), "field", "echo hello");
   const target = "probe-field";
-  assert.deepStrictEqual<object>(yield* eventsOf(cogwork), [
+  assert.deepStrictEqual<object>(yield* drainEvents(cogwork), [
     { type: "paste", target, parts: ["echo hello", ""], files: [], inputType: undefined },
     { type: "input", target, parts: [undefined, undefined], files: [], inputType: "insertFromPaste" },
   ]);
@@ -88,6 +89,10 @@ const checkPaste = Effect.fn("checkPaste")(function* (cogwork: ClipboardCogwork)
   yield* Effect.promise(() => window.locator("#probe-editor").focus());
   yield* Effect.promise(() => cogwork.paste());
   assert.propertyVal(yield* fieldsOf(cogwork), "editor", "echo hello");
+
+  yield* Effect.promise(() => selectField(window, "probe-fixed", "fixed"));
+  yield* Effect.promise(() => cogwork.paste());
+  assert.propertyVal(yield* fieldsOf(cogwork), "fixed", "fixed");
 
   const lines = `${"x".repeat(39)}\n`.repeat(3000);
   yield* Effect.promise(() => cogwork.setClipboard({ text: lines }));
@@ -104,9 +109,9 @@ const checkPaste = Effect.fn("checkPaste")(function* (cogwork: ClipboardCogwork)
 const checkPasteOfImage = Effect.fn("checkPasteOfImage")(function* (cogwork: ClipboardCogwork) {
   yield* Effect.promise(() => cogwork.setClipboard({ image }));
   yield* Effect.promise(() => selectField(cogwork.window, "probe-field", ""));
-  yield* eventsOf(cogwork);
+  yield* drainEvents(cogwork);
   yield* Effect.promise(() => cogwork.paste());
-  assert.deepStrictEqual<object>(yield* eventsOf(cogwork), [
+  assert.deepStrictEqual<object>(yield* drainEvents(cogwork), [
     {
       type: "paste",
       target: "probe-field",
@@ -131,6 +136,11 @@ const checkCopyAndCut = Effect.fn("checkCopyAndCut")(function* (cogwork: Clipboa
   assert.propertyVal(yield* fieldsOf(cogwork), "field", "");
   yield* Effect.promise(() => cogwork.paste());
   assert.propertyVal(yield* fieldsOf(cogwork), "field", "a line");
+
+  yield* Effect.promise(() => selectField(window, "probe-field", ""));
+  yield* Effect.promise(() => startWrite(window, "the app copied this"));
+  yield* Effect.promise(() => cogwork.paste());
+  assert.propertyVal(yield* fieldsOf(cogwork), "field", "the app copied this");
 });
 
 const checkCopyOfPage = Effect.fn("checkCopyOfPage")(function* (cogwork: ClipboardCogwork) {
@@ -139,7 +149,7 @@ const checkCopyOfPage = Effect.fn("checkCopyOfPage")(function* (cogwork: Clipboa
   assert.deepStrictEqual(yield* Effect.promise(() => cogwork.cut()), { text: "a text of the page" });
   assert.propertyVal(yield* fieldsOf(cogwork), "text", "a text of the page");
 
-  yield* eventsOf(cogwork);
+  yield* drainEvents(cogwork);
   const content = { text: "of the listener", html: "<b>of the listener</b>" };
   const parts: ReadonlyArray<[string, string]> = [
     ["text/plain", content.text],
@@ -150,7 +160,7 @@ const checkCopyOfPage = Effect.fn("checkCopyOfPage")(function* (cogwork: Clipboa
   assert.deepStrictEqual(yield* lastEntry(cogwork), { kind: "clipboard", ...content });
   yield* Effect.promise(() => window.locator("#probe-field").focus());
   yield* Effect.promise(() => cogwork.paste());
-  const events = yield* eventsOf(cogwork);
+  const events = yield* drainEvents(cogwork);
   assert.deepInclude(events[0], { type: "copy", target: "probe-text", parts: ["", ""] });
   assert.deepInclude(events[1], { type: "paste", parts: [content.text, content.html] });
 });
@@ -195,7 +205,7 @@ describe("the clipboard of an instance", () => {
         yield* checkCopyAndCut(cogwork);
         yield* checkCopyOfPage(cogwork);
         yield* checkListener(cogwork);
-        assert.strictEqual(hashOfMachineClipboard(), machine);
+        assert.isTrue(hashOfMachineClipboard() === machine, "the clipboard of the machine changed");
       }),
   );
 
@@ -206,7 +216,8 @@ describe("the clipboard of an instance", () => {
         inWindow: { text: "", items: [] },
         inMainProcess: emptyReads,
       });
-      yield* Effect.promise(() => writeInWindow(cogwork.window, "the app wrote this"));
+      assert.strictEqual(yield* Effect.promise(() => readDuringWrite(cogwork.window)), "written");
+      yield* Effect.promise(() => startWrite(cogwork.window, "the app wrote this"));
       assert.deepStrictEqual<object>(yield* readsOf(cogwork), readsOfText("the app wrote this"));
       yield* Effect.promise(() => cogwork.restart());
       assert.deepStrictEqual<object>(yield* readsOf(cogwork), readsOfText("the app wrote this"));

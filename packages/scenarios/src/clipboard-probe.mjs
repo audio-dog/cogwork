@@ -1,24 +1,35 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 
-/** A picture of one pixel. */
-export const png = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
-  "base64",
-);
+import { written } from "./system-calls-probe.mjs";
 
-/** The hash, because a failed check prints its values and the clipboard is of the person. Linux has no `pbpaste`. */
+export const png = Buffer.from(written.png, "base64");
+
+/** The clipboard is of the person, so no check prints this value. Linux has no `pbpaste`. */
 export const hashOfMachineClipboard = () =>
   process.platform === "darwin"
     ? createHash("sha256").update(execFileSync("/usr/bin/pbpaste")).digest("hex")
     : undefined;
 
 /**
+ * Does not wait for the write, as a "Copy" button of the app does not.
+ *
  * @param {import("@playwright/test").Page} window
  * @param {string} text
  */
-export const writeInWindow = (window, text) =>
-  window.evaluate((written) => navigator.clipboard.writeText(written), text);
+export const startWrite = (window, text) =>
+  window.evaluate((plain) => {
+    navigator.clipboard.write([
+      new ClipboardItem({ "text/plain": new Blob([plain], { type: "text/plain" }) }),
+    ]);
+  }, text);
+
+/** @param {import("@playwright/test").Page} window */
+export const readDuringWrite = (window) =>
+  window.evaluate(() => {
+    navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob(["written"]) })]);
+    return navigator.clipboard.readText();
+  });
 
 /** @param {import("@playwright/test").Page} window */
 export const readInWindow = (window) =>
@@ -51,16 +62,12 @@ export const readInMainProcess = (app) =>
     ],
   }));
 
-/**
- * Adds a `textarea`, an `input`, an editable element and a paragraph, and records the events of the clipboard.
- *
- * @param {import("@playwright/test").Page} window
- */
+/** @param {import("@playwright/test").Page} window */
 export const addProbe = (window) =>
   window.evaluate(() => {
     const probe = document.createElement("section");
     probe.innerHTML =
-      '<textarea id="probe-field"></textarea><input id="probe-line"><div id="probe-editor" contenteditable="true"></div><p id="probe-text">a text of the page</p>';
+      '<textarea id="probe-field"></textarea><textarea id="probe-fixed" readonly></textarea><input id="probe-line"><div id="probe-editor" contenteditable="true"></div><p id="probe-text">a text of the page</p>';
     document.body.append(probe);
     globalThis.probeEvents = [];
     globalThis.probeAnswer = undefined;
@@ -85,11 +92,7 @@ export const addProbe = (window) =>
     for (const type of ["paste", "copy", "cut", "input"]) document.addEventListener(type, record);
   });
 
-/**
- * Gives the recorded events, and starts a new list.
- *
- * @param {import("@playwright/test").Page} window
- */
+/** @param {import("@playwright/test").Page} window */
 export const takeEvents = (window) => window.evaluate(() => Promise.all(globalThis.probeEvents.splice(0)));
 
 /**
@@ -104,8 +107,6 @@ export const answerEvent = (window, answer) =>
   }, answer);
 
 /**
- * Puts a value into the field, and the focus on it with the value selected.
- *
  * @param {import("@playwright/test").Page} window
  * @param {string} id
  * @param {string} value
@@ -139,6 +140,7 @@ export const selectNothing = (window) =>
 export const readFields = (window) =>
   window.evaluate(() => ({
     field: document.getElementById("probe-field").value,
+    fixed: document.getElementById("probe-fixed").value,
     line: document.getElementById("probe-line").value,
     editor: document.getElementById("probe-editor").textContent,
     text: document.getElementById("probe-text").textContent,

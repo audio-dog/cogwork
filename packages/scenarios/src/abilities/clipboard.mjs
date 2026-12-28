@@ -1,4 +1,3 @@
-import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { ability } from "../ability.mjs";
@@ -16,7 +15,7 @@ import { addSystemCall, appendEntry, readEntries, systemCallsFileOf } from "../s
  *
  * @typedef {object} ClipboardVerbs
  * @property {(content: ClipboardText | ClipboardImage) => Promise<void>} setClipboard Gives the clipboard a new
- *   content. It works also while the app does not run.
+ *   content. It works also while the app does not run. `readImage` of the main process reads only PNG and JPEG.
  * @property {() => Promise<void>} paste Sends the event `paste` with the content to the element with the focus, or to
  *   `body`. An image is a file with the name `image` and the extension of its type, for example `image.png`. When no
  *   listener calls `preventDefault`, the text goes into the editable element with the focus, in place of the selected
@@ -47,7 +46,7 @@ const setContentsFileOf = (instanceFolder) => path.join(instanceFolder, "clipboa
  * @returns {ReadonlyArray<[type: string, data: string | Buffer]>}
  */
 export const clipboardParts = (instanceFolder) => {
-  const { content = {}, listed = 0 } = readEntries(setContentsFileOf(instanceFolder)).at(-1) ?? {};
+  const { content, listed } = readEntries(setContentsFileOf(instanceFolder)).at(-1);
   const newer = readEntries(systemCallsFileOf(instanceFolder))
     .slice(listed)
     .findLast(({ kind }) => kind === "clipboard");
@@ -88,14 +87,18 @@ const replaceReadsOfMainProcess = ({ clipboard, nativeImage }, { file, instanceF
 };
 
 const replaceReadsOfWindow = () => {
+  const partsAfterWrites = async () => {
+    await globalThis.cogworkClipboardWrites.last;
+    return globalThis.cogworkClipboardParts();
+  };
   const blobOf = ({ type, text, base64 }) => new Blob([text ?? Uint8Array.fromBase64(base64)], { type });
   Object.assign(Clipboard.prototype, {
     readText: async () => {
-      const parts = await globalThis.cogworkClipboardParts();
+      const parts = await partsAfterWrites();
       return parts.find(({ type }) => type === "text/plain")?.text ?? "";
     },
     read: async () => {
-      const parts = await globalThis.cogworkClipboardParts();
+      const parts = await partsAfterWrites();
       if (parts.length === 0) return [];
       return [new ClipboardItem(Object.fromEntries(parts.map((part) => [part.type, blobOf(part)])))];
     },
@@ -120,11 +123,11 @@ const pasteInPage = (parts) => {
     composed: true,
   });
   const isHandled = !(document.activeElement ?? document.body).dispatchEvent(event);
-  const text = parts.find(({ type }) => type === "text/plain")?.text;
-  if (isHandled || text === undefined) return "";
+  const text = parts.find(({ type }) => type === "text/plain")?.text ?? "";
+  if (isHandled) return "";
 
   const field = document.activeElement;
-  const takesRange = Number.isInteger(field?.selectionStart) && !field.readOnly;
+  const takesRange = text !== "" && Number.isInteger(field?.selectionStart) && !field.readOnly;
   if (!takesRange) return text;
   // Chromium makes the line breaks of a paste into an `input` spaces. `setRangeText` removes them.
   const data =
@@ -146,7 +149,8 @@ const copyInPage = (kind) => {
     const { startContainer } = selection.getRangeAt(0);
     return startContainer instanceof Element ? startContainer : startContainer.parentElement;
   };
-  const target = hasRange || focused?.matches(":read-write") ? focused : elementOfSelection();
+  const isFieldFocused = hasRange || focused?.matches(":read-write");
+  const target = isFieldFocused ? focused : elementOfSelection();
   const clipboardData = new DataTransfer();
   const event = new ClipboardEvent(kind, { clipboardData, bubbles: true, cancelable: true, composed: true });
   const isHandled = !target.dispatchEvent(event);
@@ -162,14 +166,14 @@ const copyInPage = (kind) => {
 
 const copyAs = async (kind, { window, instance }) => {
   const { text, html } = await window.evaluate(copyInPage, kind);
-  if (!text && !html) return undefined;
   const content = { ...(text && { text }), ...(html && { html }) };
+  if (Object.keys(content).length === 0) return undefined;
   addSystemCall(instance, { kind: "clipboard", ...content });
   return content;
 };
 
 export default ability({
-  prepare: ({ folder }) => writeFile(setContentsFileOf(folder), ""),
+  prepare: ({ folder }) => appendEntry(setContentsFileOf(folder), { content: {}, listed: 0 }),
   onStart: (app, { instance }) =>
     app.evaluate(replaceReadsOfMainProcess, { file: import.meta.filename, instanceFolder: instance.folder }),
   onWindow: async (window, { instance }) => {
@@ -184,6 +188,7 @@ export default ability({
     },
     paste: async () => {
       const { window, instance } = context;
+      await window.evaluate(() => globalThis.cogworkClipboardWrites.last);
       const text = await window.evaluate(pasteInPage, partsForWindow(instance.folder));
       if (text !== "") await window.keyboard.insertText(text);
     },

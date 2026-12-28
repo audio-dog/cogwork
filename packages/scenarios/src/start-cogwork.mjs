@@ -77,7 +77,7 @@ import { fakeHarness } from "./live-harness.mjs";
  *   - A write of the window to the clipboard that the app does not wait for can come after a later `openExternal`.
  *   - A different call reaches the machine, with no entry: a copy or a paste with a key, a `mailto:` link with no
  *     new window, or `app.dock.setBadge`. `system-calls-preload.mjs` holds the calls of Electron that the fixture
- *     replaces.
+ *     replaces, and `abilities/clipboard.mjs` holds the reads of the clipboard.
  *   - In `pnpm scenarios:open`, the fixture replaces only the programs.
  *
  *   The kinds:
