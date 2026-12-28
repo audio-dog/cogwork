@@ -1,0 +1,19 @@
+packages/scenarios/src/start-cogwork-probe.mjs
+  s_0ce685fb77d759::t_5e26e5689ab4d7 88-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3eebbec2994ec8b5f062bde3a25b120ec60b8260",
+  "prompts": {},
+  "sessions": {
+    "s_0ce685fb77d759": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80bda064-b8c0-4864-9316-e7016cca4d3c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
