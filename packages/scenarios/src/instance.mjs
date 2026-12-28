@@ -160,7 +160,7 @@ const fillInstance = async (folder, live, options) => {
     // An empty home has no login keychain on macOS. Playwright gives its own Chromium this switch.
     // With a trackpad, macOS draws a scroll bar over the content, and the content is then wider
     // than with a mouse and than on Linux. `-AppleShowScrollBars Always` gives one width.
-    args: [desktop, "--use-mock-keychain", "-AppleShowScrollBars", "Always"],
+    args: [desktop, "--use-mock-keychain", "-AppleShowScrollBars", "Always", "--lang=en-US"],
     env: {
       ...display,
       ...live?.variables,
@@ -169,8 +169,11 @@ const fillInstance = async (folder, live, options) => {
       // Without this, the desktop app puts the PATH of a login shell before the PATH below, and a
       // real Harness CLI in that PATH comes before the fake one.
       COGWORK_SKIP_LOGIN_SHELL: "1",
-      // The app shows a time in the time zone of the machine, and a picture must not depend on it.
+      // The app shows a time in the time zone and the locale of the machine, and a picture must not
+      // depend on them. The window takes its locale from `--lang`, and the daemon from these variables.
       TZ: "UTC",
+      LANG: "en_US.UTF-8",
+      LC_ALL: "en_US.UTF-8",
     },
     addHosts,
     hostsOf,

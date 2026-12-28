@@ -11,8 +11,8 @@ import { prepareInstance } from "./instance.mjs";
 import { fakeHarness } from "./live-harness.mjs";
 
 /**
- * The verbs of an ability are in the typedef of its file in `abilities/`, except `now` and `moveClock`,
- * which each test gets.
+ * The verbs of an ability are in the typedef of its file in `abilities/`, except `now`, `moveClock`,
+ * `resizeWindow` and `setColorScheme`, which each test gets.
  *
  * @typedef {object} Cogwork
  * @property {import("@playwright/test").Page} window The window of a desktop app that started on a
@@ -44,6 +44,13 @@ import { fakeHarness } from "./live-harness.mjs";
  *   Moves the daemon, the window and the fakes forward together, and gives the new time as an ISO text. Each
  *   timer that is then due ends one time. While the app does not run, the next start has the new time. It
  *   rejects for a sum of 0, for a negative number, and in a live run.
+ * @property {(size: import("./abilities/window-settings.mjs").WindowSize) => Promise<void>} resizeWindow Gives the
+ *   page in the window this size in CSS pixels, and ends when the page has it. A later window of the instance has
+ *   the size too. It rejects while the app does not run.
+ * @property {(colorScheme: import("./abilities/window-settings.mjs").ColorScheme) => Promise<void>} setColorScheme
+ *   Changes the colour scheme of the system, for the window and for `nativeTheme` of the main process, and ends
+ *   when the two have it. A mode that the app set in `nativeTheme.themeSource` stays. The scheme that the instance
+ *   has already changes nothing. It rejects while the app does not run.
  * @property {{ name: string, label: string }} harness The Harness that the Scenario drives: its name in
  *   the app, and its label in the window.
  * @property {number} turnTimeout The time in milliseconds that a step can wait for a turn of the Harness.
@@ -54,6 +61,10 @@ import { fakeHarness } from "./live-harness.mjs";
  * @property {import("./live-harness.mjs").LiveHarness} [live]
  * @property {string} [startTime] The time of the instance at its start: an ISO time in UTC with `Z`, for
  *   example "2026-12-14T09:51:00Z". With no option it is "2026-12-16T10:00:00Z". A live run has the real time.
+ * @property {import("./abilities/window-settings.mjs").WindowSize} [windowSize] The size of the page in the window
+ *   before the first step, in CSS pixels: two whole numbers above 0. With no option it is 1440 by 1000.
+ * @property {import("./abilities/window-settings.mjs").ColorScheme} [colorScheme] The colour scheme of the system
+ *   before the first step. With no option it is "light", and never the scheme of the machine.
  * @property {Record<string, string>} [dataFiles] The files that the fixture writes into the Data folder one time,
  *   before the first start of the app: `{ "desktop/window-preferences.json": "{}" }`. A key is a path below the
  *   Data folder with `/` between its parts and no `..`. A value is the text of the file, also a text that does
