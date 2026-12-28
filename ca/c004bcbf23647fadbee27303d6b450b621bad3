@@ -1,0 +1,35 @@
+packages/harness/src/handoff/handoff-budget.ts
+  s_f376c9d29ac6fb::t_c2e0ec3bf61a29 1-7
+packages/harness/src/handoff/handoff-selection.ts
+  s_f376c9d29ac6fb::t_03d292908fb2d2 1-149
+packages/harness/src/handoff/handoff-text.test.ts
+  s_f376c9d29ac6fb::t_033d0b5c61c53f 1-201
+packages/harness/src/handoff/handoff-text.ts
+  s_f376c9d29ac6fb::t_9234818168b586 1-129
+packages/harness/src/handoff/handoff-selection.test.ts
+  s_aa2d7fd3e53a45::t_e23f3929b5932c 1-224
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cac004bcbf23647fadbee27303d6b450b621bad3",
+  "prompts": {},
+  "sessions": {
+    "s_aa2d7fd3e53a45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58140b1e-be1a-4999-b801-c55be25f11c2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
