@@ -102,7 +102,10 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   `cogwork.chooseSavePath(path)` or `cogwork.chooseFolder(folder)` before the act that opens the dialog. A
   dialog with no answer is cancelled. `cogwork.fileDialogs()` lists the dialogs that opened. The typedefs
   in `src/abilities/file-dialogs.mjs` and `src/abilities/choose-folder.mjs` hold the rules.
-- `cogwork.failPage` and `cogwork.openAddress` show an error screen: `src/abilities/page-faults.mjs`.
+- `cogwork.failPage({ message, times })` makes the next page that the window opens throw an error, and
+  `cogwork.openAddress(path)` opens a path of the router. Use them for a state that no act of a person makes:
+  the error screen, and an address that is no page. The typedef in `src/abilities/page-faults.mjs` holds the
+  rules.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
   to `.ts` files.
 - When a Scenario fails, its pictures and the desktop log are in `packages/scenarios/test-results/`.
