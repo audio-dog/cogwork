@@ -1,6 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
 import { Effect, Schema } from "effect";
 
+import { acquireClone, receivedPercent } from "./acquire-clone.ts";
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import { addPeople } from "./acquire-fake-github.ts";
 import { acquireInstance } from "./acquire-instance.ts";
@@ -73,5 +74,22 @@ describe("the fake GitHub of an instance", () => {
           { value: "only-docs", name: "only-docs", listedIn: [inDocs] },
         ]);
       }),
+  );
+
+  it.live("[AS-2348] moves the clock of the daemon while a clone is on hold", () =>
+    Effect.gen(function* () {
+      const { github, homeFolder, instanceFolder, moveClock, send } = yield* acquireCogwork();
+      yield* Effect.promise(() => github.holdClone({ after: "part" }));
+      const clone = yield* acquireClone(homeFolder, `${instanceFolder}/scenario/clone`);
+      assert.isBelow(yield* receivedPercent(clone), 100);
+
+      yield* Effect.promise(() => moveClock({ seconds: 21 }));
+      const { health, uptimeMillis } = yield* Effect.promise(() => send("GetStatus"));
+      assert.strictEqual(health, "running");
+      assert.isAtLeast(uptimeMillis, 21_000);
+
+      yield* Effect.promise(() => github.releaseClone());
+      assert.strictEqual(yield* Effect.promise(() => clone.exitCode), 0);
+    }),
   );
 });
