@@ -1,0 +1,29 @@
+configs/lint/oxlint/module-table.ts
+  s_bac368f6fa503f::t_74bf4780673b3d 1,36,48
+configs/lint/tests/deletion-list-triggers.test.mjs
+  s_5be1de46bd7cb1::t_a40d6598df5164 1-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1710d58a681c3985419a722f24e79a887f60be63",
+  "prompts": {},
+  "sessions": {
+    "s_5be1de46bd7cb1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ef4d08d-2fe1-4c25-8ef9-00638074e0cc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bac368f6fa503f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0593259d-b6d2-4678-abcd-623c7f96238c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
