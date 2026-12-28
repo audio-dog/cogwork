@@ -1,0 +1,29 @@
+docs/adr/0007-autonomous-with-override-triage-self-halts.md
+  s_d59bad2eb4aacb::t_e4290fc72eee8b 64-65
+docs/adr/0016-one-management-contract-for-the-app-and-the-cli.md
+  s_d59bad2eb4aacb::t_ada0d256af0d92 184-185
+docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md
+  s_d59bad2eb4aacb::t_04933dbb8599e7 26-30,175-195
+docs/agents/product.md
+  s_d59bad2eb4aacb::t_b969d801e3823f 180-181
+docs/agents/technical-disposition-engine-and-trust.md
+  s_d59bad2eb4aacb::t_519529d7f6b6dd 144-145
+docs/spec/desktop-shell-revamp.md
+  s_d59bad2eb4aacb::t_3c005b30735722 30-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6f847f30687c0833476c0d509f0eff1f89937d81",
+  "prompts": {},
+  "sessions": {
+    "s_d59bad2eb4aacb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "638033a2-4b66-468d-813b-cf63300011c4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
