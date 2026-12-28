@@ -50,11 +50,14 @@ export interface WorkspaceRead<Cursor> {
 interface ProviderPollState<Cursor> {
   readonly cursor: Cursor | undefined;
   readonly reported: ReportedStates;
+  readonly toSendAgain: ReadonlySet<WorkItemKey>;
   readonly pending: ReadonlyArray<Report>;
   readonly admitted: number;
 }
 
-const changedStates = (reported: ReportedStates, read: WorkspaceConditions, everyState: boolean) => {
+type SentStates = Pick<ProviderPollState<unknown>, "reported" | "toSendAgain">;
+
+const changedStates = ({ reported, toSendAgain }: SentStates, read: WorkspaceConditions) => {
   const current = new Map(read.states.map((state) => [keyOf(state.key), state] as const));
   const isEnded = (item: WorkItemKey) =>
     !current.has(item) && read.unread !== "every item" && !read.unread.has(item);
@@ -62,7 +65,7 @@ const changedStates = (reported: ReportedStates, read: WorkspaceConditions, ever
     isEnded(item) ? [{ ...state, conditions: [] }] : [],
   );
   const changed = [...current].flatMap(([item, state]) =>
-    everyState || !Equal.equals(reported.get(item), state) ? [state] : [],
+    toSendAgain.has(item) || !Equal.equals(reported.get(item), state) ? [state] : [],
   );
   return [...changed, ...ended];
 };
@@ -85,15 +88,19 @@ const uniqueReports = (reports: ReadonlyArray<Report>) =>
   );
 
 const stateAfterRead = <Cursor>(
-  previous: ReportedStates,
+  previous: SentStates,
   { events, conditions, cursor }: Omit<WorkspaceRead<Cursor | undefined>, "failures">,
-  everyState: boolean,
 ): ProviderPollState<Cursor> => {
-  const changed = changedStates(previous, conditions, everyState);
-  const updated = new Map([...previous, ...changed.map((state) => [keyOf(state.key), state] as const)]);
+  const changed = changedStates(previous, conditions);
+  const sent = new Set(changed.map(({ key }) => keyOf(key)));
+  const updated = new Map([
+    ...previous.reported,
+    ...changed.map((state) => [keyOf(state.key), state] as const),
+  ]);
   return {
     cursor,
     reported: new Map([...updated].filter(([, state]) => state.conditions.length > 0)),
+    toSendAgain: new Set([...previous.toSendAgain].filter((item) => !sent.has(item))),
     pending: uniqueReports([...changed, ...events]),
     admitted: 0,
   };
@@ -180,12 +187,19 @@ interface PollCadence<Cursor, R, RI> {
   readonly report: (message: string | null) => Effect.Effect<void>;
 }
 
+const sendingEveryStateAgain = ({ reported }: SentStates): SentStates => ({
+  reported,
+  toSendAgain: new Set(reported.keys()),
+});
+
 const poll = <Cursor, R, RI>({ state, firstRead, read, report }: PollCadence<Cursor, R, RI>) =>
   pendingAfter(state, (current) =>
     Effect.zip(read(current.cursor), Ref.getAndSet(firstRead, false)).pipe(
       Effect.tap(([polled]) => report(healthMessageOf(polled.failures))),
-      Effect.flatMap(([polled, everyState]) =>
-        Ref.updateAndGet(state, (atWrite) => stateAfterRead(atWrite.reported, polled, everyState)),
+      Effect.flatMap(([polled, isFirstRead]) =>
+        Ref.updateAndGet(state, (atWrite) =>
+          stateAfterRead(isFirstRead ? sendingEveryStateAgain(atWrite) : atWrite, polled),
+        ),
       ),
     ),
   );
@@ -197,15 +211,11 @@ const pollItems = <Cursor, R, RI>(
   pendingAfter(state, () =>
     Effect.flatMap(readItemReports(source, items, readReport), (reads) =>
       Ref.updateAndGet(state, (latest) =>
-        stateAfterRead(
-          latest.reported,
-          {
-            cursor: latest.cursor,
-            events: reads.flatMap(({ report }) => report.events),
-            conditions: itemConditions(latest.reported, reads),
-          },
-          false,
-        ),
+        stateAfterRead(latest, {
+          cursor: latest.cursor,
+          events: reads.flatMap(({ report }) => report.events),
+          conditions: itemConditions(latest.reported, reads),
+        }),
       ),
     ),
   );
@@ -282,6 +292,7 @@ const withPollState = <Cursor>(current: PollStates<Cursor>, workspace: Workspace
     Ref.makeUnsafe<ProviderPollState<Cursor>>({
       cursor: undefined,
       reported: new Map(),
+      toSendAgain: new Set(),
       pending: [],
       admitted: 0,
     });

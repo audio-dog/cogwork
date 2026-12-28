@@ -17,6 +17,7 @@ const make = (client: LinearClientService) => {
     readTriggerProse: reads.readTriggerProse,
     labelAppliedAt: reads.labelAppliedAt,
     openBlockerIds: reads.openBlockerIds,
+    labelTimesAndBlockers: reads.labelTimesAndBlockers,
     listLabels: reads.listLabels,
     assignees: reads.assignees,
     createIssue: actions.createIssue,

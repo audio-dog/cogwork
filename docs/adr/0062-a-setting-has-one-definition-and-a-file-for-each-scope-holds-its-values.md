@@ -148,6 +148,17 @@ the chat spec. Each other setting is read-only in the Project view.
   Project.
 - **The pages copy the behaviour of t3code:** a Project selector at the top, and an icon on each row
   that shows the chain of sources. A UI prototype decides the look.
+- **Note (2026-12-28).** The UI prototype changed this section, and the prototype of the files changed
+  the table "A file for each Scope":
+  - A row has no mark for the source of its value and no view of the chain of sources. There is one
+    exception: with a Project selected, a row whose value comes from the Project file shows the text
+    "Project file" after its title.
+  - The words of a reset are "Reset to default" for the machine and "Reset to inherited value" for a
+    Project.
+  - The files of the table are `settings.jsonc` for the machine, `.cogwork/settings.jsonc` for the
+    Project input, and `projects/<ProjectId>/settings.jsonc` for the Private project overlay.
+
+Proves: AS-3238
 
 ### App commands and keybindings
 

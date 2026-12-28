@@ -24,7 +24,7 @@ import {
   issuePullReferencesPage,
   issuePullReferencesQuery,
   pullAliasesPerQuery,
-  pullNumbersVariables,
+  numberAliasesVariables,
   PullStateNode,
   type PullStatesPayload,
   pullStatesQuery,
@@ -397,7 +397,7 @@ export const make = (transport: GitHubTransport) => {
     repo: GitHubRepoRef,
     numbers: ReadonlyArray<number>,
   ) {
-    const data = yield* graphql(repo, pullStatesQuery(numbers.length), pullNumbersVariables(repo, numbers));
+    const data = yield* graphql(repo, pullStatesQuery(numbers.length), numberAliasesVariables(repo, numbers));
     const payload = yield* Effect.mapError(decodePullStates(data), toUnavailable);
     return pullStatesFor(payload);
   });

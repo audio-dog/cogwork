@@ -37,7 +37,7 @@ const makeHistory = Effect.fn("makeHistory")(function* () {
 });
 
 describe("the commits that the commit of a live run holds", () => {
-  it.effect("hold each earlier commit of its history, and no later commit", () =>
+  it.effect("hold each earlier commit of its history, and no later commit [LJ-16]", () =>
     Effect.gen(function* () {
       const { root, merge, liveRun } = yield* makeHistory();
 
@@ -51,7 +51,7 @@ describe("the commits that the commit of a live run holds", () => {
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );
 
-  it.effect("fail with the journey named when Git does not know the commit", () =>
+  it.effect("fail with the journey named when Git does not know the commit [LJ-16]", () =>
     Effect.gen(function* () {
       const { root } = yield* makeHistory();
 

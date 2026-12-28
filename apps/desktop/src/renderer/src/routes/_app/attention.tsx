@@ -17,8 +17,8 @@ import {
   workflowAttentionAtom,
   workflowNotificationsAtom,
 } from "../../daemon/atoms";
+import { useDesktopNotificationStatus } from "../../features/app-shell/desktop-notifications";
 import { AttentionClientProvider } from "../../features/attention-session";
-import { useDesktopNotificationStatus } from "../../features/desktop-notifications";
 import { useWorkflowSession } from "../../features/workflow-session";
 import { useRightPanelStore } from "../../store/right-panel";
 
