@@ -1,0 +1,43 @@
+packages/contracts/GLOSSARY-settings.md
+  s_4c7302ed1747c4::t_4a2f16da2f8f42 40-43
+packages/contracts/GLOSSARY.md
+  s_4c7302ed1747c4::t_731f1eb11ac95f 17
+packages/contracts/src/index.ts
+  s_ecb830c49c1363::t_9975dc9995d83c 12
+packages/contracts/src/keybinding-when.test.ts
+  s_ecb830c49c1363::t_6a79f9adb96626 1-94
+packages/contracts/src/keybinding-when.ts
+  s_4d94cfcb785325::t_1060c8474c25d2 1-122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66150f24fe1eb1a77aff44fe04edd8a7ed000a44",
+  "prompts": {},
+  "sessions": {
+    "s_4c7302ed1747c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5dcd34c1-8fbf-409e-933c-b80836e49afc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4d94cfcb785325": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a77f11366988c5d12",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ecb830c49c1363": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-af9842a6a04d77639",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
