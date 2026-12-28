@@ -1,0 +1,79 @@
+packages/scenarios/src/fake-github-commits.mjs
+  s_5358c19efa1682::t_87099edc3467e9 1-109
+packages/scenarios/src/fake-github-issues.mjs
+  s_2e42fe357eaca9::t_ab02a6f391e883 1-194
+packages/scenarios/src/fake-github-people.mjs
+  s_6326e6ab31fb29::t_f36837d9459c3c 1-51
+packages/scenarios/src/fake-github-pull-requests.mjs
+  s_4ef67e644505a9::t_e68f1d5f08ea6a 1-302
+packages/scenarios/src/fake-github-repository.mjs
+  s_723984bd214891::t_1960fd2595ebf9 1-19
+packages/scenarios/src/fake-github-stacks.mjs
+  s_32f1c2e21d73b4::t_24bed06449211b 1-37
+packages/scenarios/src/fake-github.mjs
+  s_487ae597eb88f6::t_579365d443cacc 5-9,44-97,102-112,115-116,119-125,127,136,169,171-182,184-186,188-189,191,204,228-231,261,270,273-275
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "97fbd487e14d2fc30763634bd68e8805f9cdfc6f",
+  "prompts": {},
+  "sessions": {
+    "s_2e42fe357eaca9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7771ebc1-a6c3-4934-8604-ccdcbc1e8cb5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_32f1c2e21d73b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d4857a3d-af31-4827-8d37-e6e4cd3269f8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_487ae597eb88f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e34ac922-fe43-4681-bcb6-f79c72c3a5ba",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4ef67e644505a9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a43e57881557b04b3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5358c19efa1682": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a6299d17fd44b3b9f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6326e6ab31fb29": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "916d7321-5402-4547-a247-2d3a321a1928",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_723984bd214891": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aeb7fddb6771c6925",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
