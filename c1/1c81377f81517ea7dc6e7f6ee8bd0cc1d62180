@@ -1,0 +1,16 @@
+apps/desktop/src/renderer/src/features/keybindings/context-keys.test.ts
+  h_46518a29d4dd91 1-68
+apps/desktop/src/renderer/src/features/keybindings/context-keys.ts
+  h_46518a29d4dd91 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c11c81377f81517ea7dc6e7f6ee8bd0cc1d62180",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
