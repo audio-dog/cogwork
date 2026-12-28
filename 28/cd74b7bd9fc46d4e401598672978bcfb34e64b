@@ -1,0 +1,14 @@
+packages/scenarios/src/fake-github.instance.test.ts
+  h_46518a29d4dd91 4,7,40-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "28cd74b7bd9fc46d4e401598672978bcfb34e64b",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
