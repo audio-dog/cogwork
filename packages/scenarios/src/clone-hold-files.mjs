@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import path from "node:path";
 
 import { isRunning } from "./is-running.mjs";
@@ -16,22 +16,14 @@ export const cloneHoldFiles = (folder) => ({
   release: path.join(folder, "release.json"),
   /** @param {number} id */
   claimedBy: (id) => path.join(folder, `claimed-by-${id}`),
-  isClaimed: () =>
-    readdirSync(folder).some((name) => {
-      const [, id] = claimName.exec(name) ?? [];
-      return id !== undefined && isRunning(Number(id));
-    }),
+  /**
+   * Gives the process ID of the program that has the hold. A signal can end that program before it removes its file.
+   *
+   * @returns {number | undefined}
+   */
+  holder: () =>
+    readdirSync(folder)
+      .flatMap((name) => claimName.exec(name)?.slice(1) ?? [])
+      .map(Number)
+      .find((id) => isRunning(id)),
 });
-
-/**
- * @param {string} file
- * @returns {any} `undefined` for a file that is not there.
- */
-export const readJson = (file) => {
-  try {
-    return JSON.parse(readFileSync(file, "utf8"));
-  } catch (error) {
-    if (error.code === "ENOENT") return undefined;
-    throw error;
-  }
-};

@@ -2,7 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 
-import { cloneHoldFiles, readJson } from "./clone-hold-files.mjs";
+import { cloneHoldFiles } from "./clone-hold-files.mjs";
 
 const [folder, command, ...args] = process.argv.slice(2);
 const files = cloneHoldFiles(folder);
@@ -14,6 +14,15 @@ const [standardInput, standardOutput, standardError] = [0, 1, 2];
 
 // The end of the last object and the checksum of the pack. With no such rest, the clone shows 100 % at once.
 const lastBytes = 40;
+
+const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
+
+const input = readFileSync(standardInput, "utf8");
+
+const isClone = () => {
+  const [, commitsOfClient] = input.split("--not\n");
+  return commitsOfClient?.trim() === "";
+};
 
 const claimHold = () => {
   try {
@@ -30,10 +39,10 @@ const waitAtHold = async () => {
   // Each fetch of the daemon starts this program, and only a hold needs the time of this import.
   const { Effect, Schedule } = await import("effect");
   await Effect.sync(isOnHold).pipe(
-    Effect.repeat({ while: (isHeld) => isHeld, schedule: Schedule.spaced("100 millis") }),
+    Effect.repeat({ while: (waits) => waits, schedule: Schedule.spaced("100 millis") }),
     Effect.runPromise,
   );
-  const release = readJson(files.release);
+  const release = existsSync(files.release) ? readJson(files.release) : undefined;
   rmSync(files.release, { force: true });
   rmSync(claimed, { force: true });
   if (release === undefined) process.exit(1);
@@ -42,7 +51,7 @@ const waitAtHold = async () => {
   process.exit(1);
 };
 
-const packObjects = (input, output) => {
+const packObjects = (output) => {
   const { status, stdout } = spawnSync(command, args, {
     input,
     stdio: ["pipe", output, "inherit"],
@@ -52,19 +61,20 @@ const packObjects = (input, output) => {
   return stdout;
 };
 
-const input = readFileSync(standardInput, "utf8");
-const [, commitsOfClient] = input.split("--not\n");
-const isClone = commitsOfClient?.trim() === "";
-const after = isClone ? readJson(files.hold)?.after : undefined;
-// The claim comes before the first part of the pack: a Scenario that sees the percent can cancel the clone at once.
-const isHeld = after !== undefined && claimHold();
+const answers = {
+  noHold: () => packObjects("inherit"),
+  start: async () => {
+    await waitAtHold();
+    packObjects("inherit");
+  },
+  part: async () => {
+    const pack = packObjects("pipe");
+    writeFileSync(standardOutput, pack.subarray(0, -lastBytes));
+    await waitAtHold();
+    writeFileSync(standardOutput, pack.subarray(-lastBytes));
+  },
+};
 
-if (isHeld && after === "part") {
-  const pack = packObjects(input, "pipe");
-  writeFileSync(standardOutput, pack.subarray(0, -lastBytes));
-  await waitAtHold();
-  writeFileSync(standardOutput, pack.subarray(-lastBytes));
-} else {
-  if (isHeld) await waitAtHold();
-  packObjects(input, "inherit");
-}
+// The claim comes before the first part of the pack: a Scenario that sees the percent can cancel the clone at once.
+const { after } = isClone() && claimHold() ? readJson(claimed) : { after: "noHold" };
+await answers[after]();

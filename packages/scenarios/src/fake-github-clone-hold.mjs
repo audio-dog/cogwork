@@ -18,11 +18,8 @@ const endDeadline = "5 seconds";
  */
 export const makeCloneHold = async (folder) => {
   await mkdir(folder);
-  const { hold, release, isClaimed } = cloneHoldFiles(folder);
-
-  const requireNoHold = () => {
-    if (existsSync(hold)) throw new Error("`holdClone` set a hold already, and no clone came to it yet.");
-  };
+  const { hold, release, holder } = cloneHoldFiles(folder);
+  const isClaimed = () => holder() !== undefined;
 
   const verbs = {
     holdClone: async ({ after } = {}) => {
@@ -30,18 +27,15 @@ export const makeCloneHold = async (folder) => {
         throw new Error(
           `The key \`after\` of \`holdClone\` is "start" or "part". It is ${JSON.stringify(after)}.`,
         );
-      requireNoHold();
-      if (isClaimed()) {
-        await waitUntil(() => !isClaimed(), endDeadline, "The clone that is on hold did not end");
-        requireNoHold();
-      }
+      await waitUntil(() => !isClaimed(), endDeadline, "The clone that is on hold did not end");
+      if (existsSync(hold)) throw new Error("`holdClone` set a hold already, and no clone came to it yet.");
       // A clone that ends at the moment of a release leaves the file of the release.
       rmSync(release, { force: true });
       replaceFile(hold, JSON.stringify({ after }));
     },
     releaseClone: async ({ error } = {}) => {
-      if (!existsSync(hold) && !isClaimed())
-        throw new Error("`releaseClone` needs a hold. Call `holdClone` before it.");
+      const hasHold = existsSync(hold) || isClaimed();
+      if (!hasHold) throw new Error("`releaseClone` needs a hold. Call `holdClone` before it.");
       await waitUntil(isClaimed, "60 seconds", "No clone came to the hold");
       replaceFile(release, JSON.stringify({ error }));
       await waitUntil(() => !isClaimed(), endDeadline, "The clone did not leave the hold");
