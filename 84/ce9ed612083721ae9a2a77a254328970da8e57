@@ -1,0 +1,27 @@
+knip.json
+  s_94e83657166234::t_7a800aed6013d1 74-75
+packages/harness/package.json
+  s_94e83657166234::t_15f94f442b47f1 10-11,17,19-21
+packages/harness/tsconfig.json
+  s_94e83657166234::t_6ebae44e7a8ba4 4-5,7
+packages/harness/vitest.config.ts
+  s_94e83657166234::t_1101e3957578ad 1
+pnpm-lock.yaml
+  s_94e83657166234::t_0288afbd77cf1d 914-916,920-922,926-928
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "84ce9ed612083721ae9a2a77a254328970da8e57",
+  "prompts": {},
+  "sessions": {
+    "s_94e83657166234": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a00972c16daf54c21",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
