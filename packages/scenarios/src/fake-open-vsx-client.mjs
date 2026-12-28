@@ -18,11 +18,7 @@ const startServer = async (listener) => {
 /** @param {HostAnswer} answer */
 export const jsonOf = ({ body }) => JSON.parse(body.toString("utf8"));
 
-/**
- * Starts one server on 127.0.0.1 for each host, with no proxy.
- *
- * @param {Record<string, http.RequestListener>} hosts
- */
+/** @param {Record<string, http.RequestListener>} hosts */
 export const startHosts = async (hosts) => {
   const servers = Object.fromEntries(
     await Promise.all(
@@ -31,8 +27,6 @@ export const startHosts = async (hosts) => {
   );
   return {
     /**
-     * Sends a request to the server of the host of the address. It does not follow a redirect.
-     *
      * @param {string} url
      * @param {string} [method]
      * @returns {Promise<HostAnswer>}
@@ -41,7 +35,9 @@ export const startHosts = async (hosts) => {
       const { host, pathname, search } = new URL(url);
       const { address, port } = servers[host].address();
       const path = `${pathname}${search}`;
-      const request = http.request({ host: address, port, method, path, headers: { host } }).end();
+      // The shared agent of Node can obey `HTTP_PROXY`, and then the request goes to the real host.
+      const options = { agent: false, host: address, port, method, path, headers: { host } };
+      const request = http.request(options).end();
       const [response] = await once(request, "response");
       return {
         status: response.statusCode,
@@ -50,15 +46,10 @@ export const startHosts = async (hosts) => {
         body: Buffer.concat(await Array.fromAsync(response)),
       };
     },
-    close: async () => {
-      await Promise.all(
-        Object.values(servers).map((server) => {
-          const closed = once(server, "close");
-          server.close();
-          server.closeAllConnections();
-          return closed;
-        }),
-      );
-    },
+    close: () =>
+      Object.values(servers).forEach((server) => {
+        server.close();
+        server.closeAllConnections();
+      }),
   };
 };

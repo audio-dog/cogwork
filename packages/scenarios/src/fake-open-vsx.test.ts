@@ -71,7 +71,7 @@ const start = (hosts: Parameters<typeof startHosts>[0]) => Effect.promise(() => 
 
 const acquireFake = Effect.fn("acquireFake")(function* () {
   const { hosts, openVsx } = makeFakeOpenVsx();
-  const servers = yield* Effect.acquireRelease(start(hosts), ({ close }) => Effect.promise(close));
+  const servers = yield* Effect.acquireRelease(start(hosts), ({ close }) => Effect.sync(close));
   openVsx.extension(nightPack);
   openVsx.extension(ocean);
   return { openVsx, servers };
