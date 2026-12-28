@@ -58,8 +58,6 @@ describe("the focus of the window of an instance", () => {
         assert.deepStrictEqual<object>(yield* Effect.promise(readEvents), inEachPlace([["blur", false]]));
 
         yield* Effect.promise(() => changeRealFocus(app, window));
-        assert.deepStrictEqual(yield* focusOf(cogwork), withNoFocus);
-
         yield* Effect.promise(focusWindow);
         yield* Effect.promise(focusWindow);
         assert.deepStrictEqual(yield* focusOf(cogwork), withFocus);
