@@ -36,20 +36,27 @@ const refusedStarts = [
 ];
 
 describe("the environment of an instance", () => {
-  it.live("[AS-2334] gives the daemon the variables of `env` and the variables of the fixture", () =>
+  it.live("[AS-2334] gives the daemon the variables of `env` and a Data folder in the home folder", () =>
     Effect.gen(function* () {
       const cogwork = yield* acquire({
         env: { SHELL: "/bin/zsh", COGWORK_TERMINAL_SHELL: "/bin/sh" },
+        dataFolder: "home",
+        dataFiles: { "settings.jsonc": "{" },
       });
+      const { dataFolder, homeFolder, instanceFolder, window } = cogwork;
+      assert.strictEqual(dataFolder, `${homeFolder}/.cogwork`);
       const environment = yield* readDaemon(cogwork);
       assert.propertyVal(environment, "SHELL", "/bin/zsh");
       assert.propertyVal(environment, "COGWORK_TERMINAL_SHELL", "/bin/sh");
-      assert.propertyVal(environment, "HOME", cogwork.homeFolder);
-      assert.strictEqual(environment.PATH?.split(":").at(0), `${cogwork.instanceFolder}/bin`);
+      assert.propertyVal(environment, "HOME", homeFolder);
+      assert.strictEqual(environment.PATH?.split(":").at(0), `${instanceFolder}/bin`);
+      assert.strictEqual(yield* Effect.promise(() => readText(`${dataFolder}/settings.jsonc`)), "{");
+      assert.isTrue(yield* Effect.promise(() => exists(`${dataFolder}/control.db`)));
+      assert.strictEqual(yield* Effect.promise(() => window.title()), "cogwork");
     }),
   );
 
-  it.live("[AS-2334] has no `SHELL` and the Data folder `data` with no option, until the app ends", () =>
+  it.live("[AS-2334] has no `SHELL` with no option, and finds no daemon after the app ends", () =>
     Effect.gen(function* () {
       const cogwork = yield* acquire({});
       const { dataFolder, instanceFolder, quit } = cogwork;
@@ -61,21 +68,6 @@ describe("the environment of an instance", () => {
         "message",
         `No daemon runs on the Data folder ${dataFolder}.`,
       );
-    }),
-  );
-
-  it.live("[AS-2334] puts the Data folder in the home folder", () =>
-    Effect.gen(function* () {
-      const cogwork = yield* acquire({
-        dataFolder: "home",
-        dataFiles: { "settings.jsonc": "{" },
-      });
-      const { dataFolder, homeFolder, window } = cogwork;
-      assert.strictEqual(dataFolder, `${homeFolder}/.cogwork`);
-      assert.propertyVal(yield* readDaemon(cogwork), "COGWORK_HOME", dataFolder);
-      assert.strictEqual(yield* Effect.promise(() => readText(`${dataFolder}/settings.jsonc`)), "{");
-      assert.isTrue(yield* Effect.promise(() => exists(`${dataFolder}/control.db`)));
-      assert.strictEqual(yield* Effect.promise(() => window.title()), "cogwork");
     }),
   );
 

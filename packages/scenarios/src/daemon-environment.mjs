@@ -23,6 +23,9 @@ const readMacProcesses = async () => {
   const { stdout } = await run("ps", ["-axEww", "-o", "command="], {
     timeout: 30_000,
     maxBuffer: 64 * 1024 * 1024,
+  }).catch(({ code, signal }) => {
+    // The error of `execFile` holds the output, which has the variables of each process of the person.
+    throw new Error(`\`ps\` ended with ${code ?? signal}.`);
   });
   return stdout.split("\n").map((line) => {
     const words = line.split(" ");

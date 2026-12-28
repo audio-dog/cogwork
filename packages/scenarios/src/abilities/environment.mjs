@@ -9,7 +9,7 @@ import { ability } from "../ability.mjs";
  * @property {Record<string, string>} [env] More variables for the desktop app, from the name to the text:
  *   `{ SHELL: "/bin/zsh" }`. The daemon gets them from the app. Nothing comes from the environment of the person:
  *   with no option, `SHELL` has no value. A name that the fixture sets itself stops the start with an error, for
- *   example `HOME`, `PATH`, `TZ`, `COGWORK_HOME` or `HTTPS_PROXY`.
+ *   example `HOME`, `PATH`, `TZ`, `COGWORK_HOME` or `HTTPS_PROXY`. The daemon has its own `NODE_OPTIONS`, for the clock.
  * @property {"home"} [dataFolder] Puts the Data folder at `.cogwork` in the home folder of the instance. With no
  *   option it is the folder `data` of the instance folder. `cogwork.dataFolder` gives the path in each case, and the
  *   files of `dataFiles` go into that folder.
