@@ -17,8 +17,8 @@ The change that removes it removes these things together:
 - the section "Decisions" of the root `AGENTS.md`, and the lines on rows in `packages/scenarios/AGENTS.md`;
 - the fixture `ranSteps` and `declared-steps.ts` of `packages/scenarios`, which exist for the script;
 - the entry of the decisions that `pnpm scenarios:live` writes: `resultEntryOf` and `withResultEntry`
-  of `packages/scenarios/src/live-run.ts`, the call in `live.mjs`, and `tags` of `ReportTest` in
-  `proof.ts` and of the report of `prove-reporter.mjs`;
+  of `packages/scenarios/src/live-run.ts`, `writeResultEntry` of `live-result.mjs` with its call in
+  `live.mjs`, and `tags` of `ReportTest` in `proof.ts` and of the report of `prove-reporter.mjs`;
 - `configs/lint/tests/decisions-spec.test.mjs` and `docs/agents/decisions.md`.
 
 The data files of `docs/decisions` and the spec folders `docs/spec/chat` and `docs/spec/workflows` stay.
