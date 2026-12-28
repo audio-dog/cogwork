@@ -1,4 +1,4 @@
-import { onRepository, repository } from "./fake-github-repository.mjs";
+import { onRepository } from "./fake-github-repository.mjs";
 
 export const isPullRequest = (item) => item.head !== undefined;
 
@@ -9,12 +9,11 @@ const issueFilters = [
 ];
 
 /**
- * The issues of the repository, and the parts that a pull request has as an issue: its number, labels,
+ * The issues of one repository, and the parts that a pull request has as an issue: its number, labels,
  * assignees, comments and events.
  */
-export const makeIssues = ({ people, isoNow, inTurn }) => {
+export const makeIssues = ({ repository, people, isoNow, nextId }) => {
   const items = new Map();
-  const counters = { item: 0, comment: 0, event: 0 };
 
   const itemOf = (number) => {
     const item = items.get(Number(number));
@@ -28,9 +27,8 @@ export const makeIssues = ({ people, isoNow, inTurn }) => {
   };
 
   const record = (item, { event, by, at, ...detail }) => {
-    counters.event += 1;
     item.events.push({
-      id: counters.event,
+      id: nextId(),
       event,
       actor: people.userJson(by),
       created_at: at,
@@ -54,9 +52,8 @@ export const makeIssues = ({ people, isoNow, inTurn }) => {
     record(item, { event: "closed", by, at });
   };
   const addItem = ({ title, body, by, at, ...parts }) => {
-    counters.item += 1;
     const item = {
-      number: counters.item,
+      number: items.size + 1,
       title,
       body,
       author: by,
@@ -74,41 +71,36 @@ export const makeIssues = ({ people, isoNow, inTurn }) => {
     items.set(item.number, item);
     return item;
   };
-  const nextCommentId = () => {
-    counters.comment += 1;
-    return counters.comment;
-  };
   const addComment = (number, { author = people.login, body }) => {
     const item = itemOf(number);
     const createdAt = isoNow();
-    const comment = { id: nextCommentId(), author: people.requireAccount(author), body, createdAt };
+    const comment = { id: nextId(), author: people.requireAccount(author), body, createdAt };
     item.comments.push(comment);
     item.updatedAt = createdAt;
     return comment;
   };
 
-  const openIssue = inTurn(
-    (at, { title, body = "", labels = [], assignees = [], blockedBy = [], by = people.login }) => {
-      [by, ...assignees].forEach(people.requireAccount);
-      blockedBy.forEach(issueOf);
-      const issue = addItem({ title, body, by, at, blockedBy });
-      for (const name of labels) label(issue, name, by, at);
-      for (const login of assignees) assign(issue, login, by, at);
-      return { number: issue.number, title };
-    },
-  );
+  const openIssue = (
+    at,
+    { title, body = "", labels = [], assignees = [], blockedBy = [], by = people.login },
+  ) => {
+    [by, ...assignees].forEach(people.requireAccount);
+    blockedBy.forEach(issueOf);
+    const issue = addItem({ title, body, by, at, blockedBy });
+    for (const name of labels) label(issue, name, by, at);
+    for (const login of assignees) assign(issue, login, by, at);
+    return { number: issue.number, title };
+  };
 
-  const verbs = {
+  const changes = {
     openIssue,
-    closeIssue: inTurn((at, number, { by = people.login } = {}) =>
+    closeIssue: (at, number, { by = people.login } = {}) =>
       closeItem(issueOf(number), people.requireAccount(by), at),
-    ),
-    addLabel: inTurn((at, number, name, { by = people.login } = {}) =>
+    addLabel: (at, number, name, { by = people.login } = {}) =>
       label(itemOf(number), name, people.requireAccount(by), at),
-    ),
-    assign: inTurn((at, number, login) =>
-      assign(itemOf(number), people.requireAccount(login), people.login, at),
-    ),
+    assign: (at, number, login) => assign(itemOf(number), people.requireAccount(login), people.login, at),
+  };
+  const verbs = {
     comment: (number, comment) => {
       addComment(number, comment);
     },
@@ -116,7 +108,7 @@ export const makeIssues = ({ people, isoNow, inTurn }) => {
   };
 
   const issueJson = (item) => ({
-    node_id: `I_${item.number}`,
+    node_id: `I_${repository}_${item.number}`,
     number: item.number,
     title: item.title,
     body: item.body,
@@ -190,5 +182,5 @@ export const makeIssues = ({ people, isoNow, inTurn }) => {
     },
   ];
 
-  return { items, itemOf, issueOf, addItem, closeItem, nextCommentId, commentJson, verbs, routes };
+  return { items, itemOf, issueOf, addItem, closeItem, commentJson, changes, verbs, routes };
 };

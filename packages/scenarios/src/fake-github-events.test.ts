@@ -210,7 +210,10 @@ describe("the people and the events of the fake GitHub", { timeout: 30_000 }, ()
       const { github, ask, open, read } = setup;
       const query = (text: string, variables: Readonly<Record<string, number>> = {}) =>
         Effect.map(
-          ask("/graphql", { method: "POST", body: { query: text, variables } }),
+          ask("/graphql", {
+            method: "POST",
+            body: { query: text, variables: { owner: "acme", name: "example", ...variables } },
+          }),
           ({ body: answer }) => answer.data.repository,
         );
       const { number: issue } = yield* Effect.promise(() => github.openIssue({ title: "A bug" }));

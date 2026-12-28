@@ -1,6 +1,6 @@
 import { writeText } from "./fake-github-commits.mjs";
 import { isPullRequest } from "./fake-github-issues.mjs";
-import { GitHubRefusal, onRepository, owner, repository } from "./fake-github-repository.mjs";
+import { GitHubRefusal, onRepository } from "./fake-github-repository.mjs";
 import { makeStacks } from "./fake-github-stacks.mjs";
 import { gitOf } from "./instance-git.mjs";
 
@@ -14,26 +14,10 @@ const isOpen = ({ state }) => state === "open";
 const refusal = (message, cause) =>
   new GitHubRefusal(message, { status: 405, answer: "Pull Request is not mergeable", cause });
 
-const headFilter = (url) => {
-  const head = url.searchParams.get("head");
-  return (pull) => head === null || head === `${owner}:${pull.head}`;
-};
-
 const stateFilter = (url) => {
   const state = url.searchParams.get("state") ?? "open";
   return (pull) => state === "all" || state === pull.state;
 };
-
-const closingReferences = (pull) => ({
-  number: pull.number,
-  closingIssuesReferences: {
-    nodes: pull.closes === null ? [] : [{ number: pull.closes, repository: { nameWithOwner: repository } }],
-  },
-});
-
-const pullReference = (pull) => ({
-  source: { body: pull.body, merged: isMerged(pull), repository: { nameWithOwner: repository } },
-});
 
 const pullStateNode = (pull) => ({
   number: pull.number,
@@ -51,8 +35,23 @@ const mergeStateJson = ({ hasConflict }) => ({
 
 const bodyOf = (body, closes) => (closes === undefined ? body : `${body}\n\nCloses #${closes}`.trimStart());
 
-export const makePullRequests = ({ people, issues, commits, inTurn, home, remote, checkout }) => {
+/**
+ * The pull requests of one repository. `checkout` is the folder of its clone, and a repository that Cogwork made has
+ * none.
+ */
+export const makePullRequests = ({
+  repository,
+  people,
+  issues,
+  commits,
+  inTurn,
+  nextId,
+  home,
+  remote,
+  checkout,
+}) => {
   const git = gitOf(home);
+  const [owner] = repository.split("/");
   const stacks = makeStacks();
 
   const readPulls = () => {
@@ -87,6 +86,19 @@ export const makePullRequests = ({ people, issues, commits, inTurn, home, remote
     await git(checkout, "push", "origin", branch);
     await git(checkout, "switch", "main");
   };
+  const commitOnNewBranch = async ({ at, title, branch, base, file, by }) => {
+    if (checkout !== undefined) return commitInCheckout({ title, branch, base, file });
+    const parent = await commits.tipOf(base);
+    return commits.commit({ files: { [file]: `${title}\n` }, branch, parent, by, message: title, at });
+  };
+  const requireNewPull = async ({ branch, base }) => {
+    const isSame = (pull) => isOpen(pull) && pull.head === branch && pull.base === base;
+    if (readPulls().some(isSame))
+      throw new Error(`The branch \`${branch}\` has an open pull request to \`${base}\` already`);
+    const ahead = await git(remote, "rev-list", "--count", `refs/heads/${base}..refs/heads/${branch}`);
+    if (ahead === "0")
+      throw new Error(`The branch \`${branch}\` has no commit that \`${base}\` does not have`);
+  };
   const baseAbove = (below) => {
     if (below === undefined) return "main";
     stacks.requireTop(below);
@@ -97,7 +109,9 @@ export const makePullRequests = ({ people, issues, commits, inTurn, home, remote
     if (closes !== undefined) issues.issueOf(closes);
     const base = baseAbove(below);
     const file = `${branch}.txt`;
-    await commitInCheckout({ title, branch, base, file });
+    await ((await commits.hasBranch(branch))
+      ? requireNewPull({ branch, base })
+      : commitOnNewBranch({ at, title, branch, base, file, by }));
     const pull = issues.addItem({
       title,
       body: bodyOf(body, closes),
@@ -141,7 +155,6 @@ export const makePullRequests = ({ people, issues, commits, inTurn, home, remote
     if (pull.closes !== null) issues.closeItem(issues.itemOf(pull.closes), people.login, at);
     return { sha };
   };
-  const mergePullRequest = inTurn(merge);
 
   const pushCommit = async (at, number, { by = people.login, message = "A further change", files } = {}) => {
     people.requireAccount(by);
@@ -180,19 +193,32 @@ export const makePullRequests = ({ people, issues, commits, inTurn, home, remote
     people.requireAccount(by);
     const pull = pullOf(number);
     const file = path ?? (await firstChangedFile(pull));
-    const id = issues.nextCommentId();
-    pull.reviewComments.push({ id, author: by, body, path: file, line, createdAt: at });
+    pull.reviewComments.push({ id: nextId(), author: by, body, path: file, line, createdAt: at });
     pull.updatedAt = at;
   };
 
-  const verbs = {
-    openPullRequest: inTurn(open),
-    mergePullRequest,
-    closePullRequest: inTurn((at, number) => issues.closeItem(openPullOf(number), people.login, at)),
-    pushCommit: inTurn(pushCommit),
-    makeConflict: inTurn(makeConflict),
-    reviewComment: inTurn(reviewComment),
+  const changes = {
+    openPullRequest: open,
+    mergePullRequest: merge,
+    closePullRequest: (at, number) => issues.closeItem(openPullOf(number), people.login, at),
+    pushCommit,
+    makeConflict,
+    reviewComment,
   };
+
+  const headFilter = (url) => {
+    const head = url.searchParams.get("head");
+    return (pull) => head === null || head === `${owner}:${pull.head}`;
+  };
+  const closingReferences = (pull) => ({
+    number: pull.number,
+    closingIssuesReferences: {
+      nodes: pull.closes === null ? [] : [{ number: pull.closes, repository: { nameWithOwner: repository } }],
+    },
+  });
+  const pullReference = (pull) => ({
+    source: { body: pull.body, merged: isMerged(pull), repository: { nameWithOwner: repository } },
+  });
 
   const pullJson = (pull) => ({
     number: pull.number,
@@ -282,7 +308,7 @@ export const makePullRequests = ({ people, issues, commits, inTurn, home, remote
       method: "PUT",
       pattern: onRepository(/\/pulls\/(\d+)\/merge/),
       answer: async (_url, _body, number) => ({
-        ...(await mergePullRequest(number)),
+        ...(await inTurn(merge)(number)),
         merged: true,
         message: "Pull Request successfully merged",
       }),
@@ -301,5 +327,5 @@ export const makePullRequests = ({ people, issues, commits, inTurn, home, remote
     ...stacks.routes,
   ];
 
-  return { pullOf, verbs, graphqlAnswers, routes };
+  return { pullOf, changes, graphqlAnswers, routes };
 };
