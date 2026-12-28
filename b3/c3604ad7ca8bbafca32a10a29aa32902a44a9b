@@ -1,0 +1,176 @@
+apps/cli/scripts/count-worktree-git-invocations.ts
+  h_46518a29d4dd91 2-8
+apps/cli/src/login.test.ts
+  h_46518a29d4dd91 2
+apps/cli/src/rpc.ts
+  h_46518a29d4dd91 7-16
+apps/cli/src/worktree-commands.ts
+  h_46518a29d4dd91 4,10
+configs/lint/oxlint/module-table.ts
+  h_46518a29d4dd91 34
+packages/engine/package.json
+  h_46518a29d4dd91 7-8
+packages/engine/src/daemon-composition-fixtures.ts
+  h_46518a29d4dd91 38-39
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  h_46518a29d4dd91 11
+packages/engine/src/daemon-engine.ts
+  h_46518a29d4dd91 30-32
+packages/engine/src/git/branch-lease.ts
+  h_46518a29d4dd91 70
+packages/engine/src/git/git-operation-record.ts
+  h_46518a29d4dd91 3-4
+packages/engine/src/git/git-output.ts
+  h_46518a29d4dd91 1
+packages/engine/src/git/git.test.ts
+  h_46518a29d4dd91 4
+packages/engine/src/git/git.ts
+  h_46518a29d4dd91 155
+packages/engine/src/git/platform-context-fs.test.ts
+  h_46518a29d4dd91 10
+packages/engine/src/git/platform-fixtures.ts
+  h_46518a29d4dd91 23,27,136,142
+packages/engine/src/git/platform-git-repository.test.ts
+  h_46518a29d4dd91 10
+packages/engine/src/git/platform-git.test.ts
+  h_46518a29d4dd91 11,25
+packages/engine/src/git/platform-setup-command.test.ts
+  h_46518a29d4dd91 8
+packages/engine/src/git/platform-setup-sandbox.test.ts
+  h_46518a29d4dd91 18,23
+packages/engine/src/git/platform-setup-sandbox.ts
+  h_46518a29d4dd91 13,24
+packages/engine/src/git/platform-worktree-fs.test.ts
+  h_46518a29d4dd91 13-14,34,187
+packages/engine/src/git/platform-worktree-fs.ts
+  h_46518a29d4dd91 15
+packages/engine/src/git/platform.ts
+  h_46518a29d4dd91 10-11,23
+packages/engine/src/git/worktree-fixtures.ts
+  h_46518a29d4dd91 81,87
+packages/engine/src/git/worktree-fs.ts
+  h_46518a29d4dd91 28
+packages/engine/src/git/worktree-link-key.ts
+  h_46518a29d4dd91 3
+packages/engine/src/git/worktree-pull-request.test.ts
+  h_46518a29d4dd91 6
+packages/engine/src/git/worktree-reconcile.test.ts
+  h_46518a29d4dd91 8
+packages/engine/src/git/worktree.ts
+  h_46518a29d4dd91 12-14,531
+packages/engine/src/github/provider.ts
+  h_46518a29d4dd91 12-13
+packages/engine/src/index.ts
+  h_46518a29d4dd91 10-13,37
+packages/engine/src/maintenance-request-counts.test.ts
+  h_46518a29d4dd91 26-27
+packages/engine/src/publish-pull-request-tool-fixtures.ts
+  h_46518a29d4dd91 19-22
+packages/engine/src/publish-pull-request-tool.test.ts
+  h_46518a29d4dd91 10
+packages/engine/src/pull-request-publication-fixtures.ts
+  h_46518a29d4dd91 3
+packages/engine/src/pull-request-publication-stack.ts
+  h_46518a29d4dd91 9
+packages/engine/src/pull-request-publication-verify.test.ts
+  h_46518a29d4dd91 6
+packages/engine/src/pull-request-publication.ts
+  h_46518a29d4dd91 13-16
+packages/engine/src/registry-loading.ts
+  h_46518a29d4dd91 15
+packages/engine/src/registry.ts
+  h_46518a29d4dd91 15
+packages/engine/src/restack-pull-request-tool.test.ts
+  h_46518a29d4dd91 6
+packages/engine/src/restack-pull-request-tool.ts
+  h_46518a29d4dd91 11
+packages/engine/src/run-plan-resolution.ts
+  h_46518a29d4dd91 44-46
+packages/engine/src/run-preparation.test.ts
+  h_46518a29d4dd91 31-32
+packages/engine/src/run-preparation.ts
+  h_46518a29d4dd91 31-35
+packages/engine/src/stack-selection.ts
+  h_46518a29d4dd91 5
+packages/engine/src/stack-state-tool.test.ts
+  h_46518a29d4dd91 8-11
+packages/engine/src/stack-state-tool.ts
+  h_46518a29d4dd91 9-11
+packages/engine/src/stacks/tracker-trigger-source-stack.ts
+  h_46518a29d4dd91 4
+packages/engine/src/start-over-fixtures.ts
+  h_46518a29d4dd91 23
+packages/engine/src/start-over.test.ts
+  h_46518a29d4dd91 25-26
+packages/engine/src/start-over.ts
+  h_46518a29d4dd91 22-23
+packages/engine/src/testing/git-invocation-counting.test.ts
+  h_46518a29d4dd91 5
+packages/engine/src/testing/git-invocation-counting.ts
+  h_46518a29d4dd91 6
+packages/engine/src/triggers/trigger-observation-assignees.ts
+  h_46518a29d4dd91 7
+packages/engine/src/workflow-action-entry.ts
+  h_46518a29d4dd91 17
+packages/engine/src/workflow-action-plan-fixtures.ts
+  h_46518a29d4dd91 35
+packages/engine/src/workflow-action-plan-pull-requests.test.ts
+  h_46518a29d4dd91 18-19
+packages/engine/src/workflow-action-plan.ts
+  h_46518a29d4dd91 31
+packages/engine/src/workflow-actions-publication.ts
+  h_46518a29d4dd91 5
+packages/engine/src/workflow-actions-source-control.test.ts
+  h_46518a29d4dd91 20
+packages/engine/src/workflow-actions-source-control.ts
+  h_46518a29d4dd91 16-17
+packages/engine/src/workflow-machine-readiness.ts
+  h_46518a29d4dd91 27
+packages/engine/src/workflow-run-attempts.ts
+  h_46518a29d4dd91 21
+packages/engine/src/workflow-run-checkout.test.ts
+  h_46518a29d4dd91 15-24
+packages/engine/src/workflow-run-coding-template.test.ts
+  h_46518a29d4dd91 25
+packages/engine/src/workflow-run-engine-tools.ts
+  h_46518a29d4dd91 10-11
+packages/engine/src/workflow-run-execution-context.ts
+  h_46518a29d4dd91 6
+packages/engine/src/workflow-run-fixtures.ts
+  h_46518a29d4dd91 26
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  h_46518a29d4dd91 23
+packages/engine/src/workflow-run-retry.test.ts
+  h_46518a29d4dd91 19-20
+packages/engine/src/workflow-run-touchpoints.ts
+  h_46518a29d4dd91 17-19
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  h_46518a29d4dd91 17-18
+packages/engine/src/workflow-run.ts
+  h_46518a29d4dd91 29
+packages/engine/src/workspace-registry-fixtures.ts
+  h_46518a29d4dd91 13
+packages/engine/src/workspace-registry-repository.test.ts
+  h_46518a29d4dd91 13
+packages/engine/src/worktree-item.ts
+  h_46518a29d4dd91 4
+packages/engine/src/worktree-maintenance.ts
+  h_46518a29d4dd91 7-8
+packages/engine/src/worktree-push.ts
+  h_46518a29d4dd91 3-4
+packages/engine/src/worktree-setup-tool.test.ts
+  h_46518a29d4dd91 11-14
+packages/engine/src/worktree-setup-tool.ts
+  h_46518a29d4dd91 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b3c3604ad7ca8bbafca32a10a29aa32902a44a9b",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
