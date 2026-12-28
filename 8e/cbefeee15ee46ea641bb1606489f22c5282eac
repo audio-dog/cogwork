@@ -1,0 +1,16 @@
+configs/lint/tests/rule-test-harness.mjs
+  h_46518a29d4dd91 2,22-33,35-39,41-49,52-53,55-65
+configs/lint/tests/rules.test.mjs
+  h_46518a29d4dd91 14,68,235,256-263,266-268,272,275,283-301
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8ecbefeee15ee46ea641bb1606489f22c5282eac",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
