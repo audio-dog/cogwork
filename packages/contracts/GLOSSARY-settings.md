@@ -37,3 +37,7 @@ _Avoid_: command without a qualifier (in ADR 0050 a command is a shell command o
 **Keybinding rule**:
 One line that binds a key to an **App command**, with an optional `when` condition. The file of the person holds only the rules of the person: the defaults are in the code, a later rule has priority, and a rule can remove a default. Keybinding rules are for the machine only. See ADR [0062](../../docs/adr/0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md).
 _Avoid_: shortcut, hotkey, keymap
+
+**Context key**:
+A name in the `when` condition of a **Keybinding rule** that is true or false at each moment, such as `terminalFocus` or `isMac`. The window holds the value of each one in one table, and a Context key that is not in the table is false. `true` and `false` are Context keys that do not change. See ADR [0062](../../docs/adr/0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md).
+_Avoid_: variable, scope (the word of TanStack Hotkeys, and a different term here), flag
