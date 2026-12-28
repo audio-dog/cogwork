@@ -1,0 +1,20 @@
+packages/scenarios/fonts/LICENSES.txt
+  h_46518a29d4dd91 1-133
+packages/scenarios/src/abilities/fonts.mjs
+  h_46518a29d4dd91 1-57
+packages/scenarios/src/fonts-probe.mjs
+  h_46518a29d4dd91 1-33
+packages/scenarios/src/fonts.instance.test.ts
+  h_46518a29d4dd91 1-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "93a80eedf3a82cb11130d10bf032932bbf24d96e",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
