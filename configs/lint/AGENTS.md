@@ -15,7 +15,7 @@ config. Globs in the config are relative to the repo root.
 import only its own folder and the modules of the layers below it. A folder in `packages/engine/src`
 that is not in the table is refused. The folders that still import files at the root of `src/`
 are listed in `foldersThatImportTheRoot`: remove a folder from that list in the pull request that
-moves its code.
+removes its last import of the root.
 
 ## Structure checks
 
