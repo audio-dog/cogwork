@@ -1,8 +1,9 @@
-import { cp, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { test as base } from "@playwright/test";
 
+import { copyControlStore } from "./control-store-copy.mjs";
 import { namedRowsProblem } from "./declared-steps.ts";
 import { findLiveHarness } from "./live-harness.mjs";
 import { startCogwork } from "./start-cogwork.mjs";
@@ -16,11 +17,6 @@ import { startCogwork } from "./start-cogwork.mjs";
  */
 
 /** @typedef {import("./start-cogwork.mjs").Cogwork & FixtureVerbs} ScenarioCogwork */
-
-// A crash dump of the app holds its environment, and that can hold a key. So a failed live run keeps
-// only the Control store.
-const isControlStore = (dataFolder) => (file) =>
-  file === dataFolder || /^control\.db(-wal|-shm)?$/.test(path.basename(file));
 
 const liveHarnessOf = async (name) => {
   const found = await findLiveHarness(name);
@@ -84,10 +80,7 @@ export const test = base.extend({
     };
     const keepControlStore = async () => {
       if (!failed() || live === undefined) return;
-      await cp(dataFolder, testInfo.outputPath("data"), {
-        recursive: true,
-        filter: isControlStore(dataFolder),
-      });
+      await copyControlStore(dataFolder, testInfo.outputPath("data"));
     };
     try {
       await provide(Object.assign(cogwork, { capture, step }));
