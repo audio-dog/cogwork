@@ -1,0 +1,25 @@
+packages/scenarios/src/abilities/window-settings.mjs
+  s_7f54b520c1e253::t_eeffd710f168b1 86-87,90
+packages/scenarios/src/start-cogwork-probe.mjs
+  s_7f54b520c1e253::t_fef81ecbda14c6 114-118
+packages/scenarios/src/window-probe.mjs
+  s_7f54b520c1e253::t_2fddcbc7a667df 1
+packages/scenarios/src/window.instance.test.ts
+  s_7f54b520c1e253::t_b1fe435033cbd6 6,8,23-24,27-29,43,48,77-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1600ee92009a94439000c01043037184e1a4a02f",
+  "prompts": {},
+  "sessions": {
+    "s_7f54b520c1e253": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "338da073-1b8b-4e2b-b285-3d6f122cef94",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
