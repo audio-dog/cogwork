@@ -1,0 +1,14 @@
+configs/lint/tests/git-module.test.mjs
+  h_46518a29d4dd91 1-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "49215cc854aae89142cfa4a23aba48c49b9f44e6",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
