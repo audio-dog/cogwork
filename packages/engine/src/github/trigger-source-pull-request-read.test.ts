@@ -166,6 +166,71 @@ describe("GitHub pull request read of one item", () => {
     ),
   );
 
+  const stillHolds = Effect.fn("GitHubPullRequestTest.stillHolds")(function* (event: TriggerEvent) {
+    const client = yield* GitHubClient;
+    const [github] = combineTriggerSources([
+      githubTrackerInstance(client, Effect.succeed({ ...registryState })),
+      githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState })),
+    ]);
+    const read = github?.stillHolds?.(event, subscription(event.entry, "trigger"));
+    return yield* read ?? Effect.die("the GitHub source cannot tell if a condition still holds");
+  });
+
+  const failedJob = pullRequestEventOf(
+    "github.pull-request-checks-failed",
+    "checks:head-sha:test:failure:801",
+  );
+
+  it.effect.each([
+    {
+      case: "the same job is still failed",
+      checks: [testRun(801, "completed", "failure")],
+      detail: {},
+      holds: true,
+    },
+    {
+      case: "the job runs again",
+      checks: [testRun(802, "in_progress", null)],
+      detail: {},
+      holds: false,
+    },
+    {
+      case: "the job failed again",
+      checks: [testRun(802, "completed", "failure")],
+      detail: {},
+      holds: false,
+    },
+    {
+      case: "a push moved the head and the list still shows the old one",
+      checks: [testRun(801, "completed", "failure")],
+      detail: { headSha: "pushed-sha" },
+      holds: false,
+    },
+    {
+      case: "the pull request merged",
+      checks: [testRun(801, "completed", "failure")],
+      detail: { state: "closed", merged: true } as const,
+      holds: false,
+    },
+  ])("says whether the failure that started a Run still holds when $case", ({ checks, detail, holds }) =>
+    Effect.gen(function* () {
+      assert.strictEqual(yield* stillHolds(failedJob), holds);
+    }).pipe(
+      Effect.provide(
+        pullClientLayer({
+          listCheckRuns: () => Effect.succeed([...checks]),
+          getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean", detail)),
+        }),
+      ),
+    ),
+  );
+
+  it.effect("says that a conflict still holds while head and base stay the same", () =>
+    Effect.gen(function* () {
+      assert.isTrue(yield* stillHolds(conflictsEvent));
+    }).pipe(Effect.provide(pullClientLayer())),
+  );
+
   it.effect("carries review bodies in pull request Work Context", () =>
     Effect.gen(function* () {
       const read = yield* readPullRequest(reviewCommentEvent);

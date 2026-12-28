@@ -221,6 +221,7 @@ export interface HarnessBehavior {
   readonly pluginContributions?: Effect.Effect<ReadonlyArray<PluginContribution>>;
   readonly sourceControl?: SourceControlProviderService;
   readonly recheck?: Recheck;
+  readonly stillHolds?: boolean;
 }
 
 export const probedRequirements = Layer.merge(requirements, LogProbe.captureLayer);
@@ -312,6 +313,7 @@ export const testProgram = (
           Effect.succeed(
             behavior.recheck ?? Recheck.Matches({ workContext: undefined, stackSelection: undefined }),
           ),
+        stillHolds: () => Effect.succeed(behavior.stillHolds ?? false),
       }),
     );
     return { runner, coordination, notifications, observationStore };

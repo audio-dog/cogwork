@@ -38,6 +38,7 @@ export interface TriggerObservationService {
     ControlStoreFailure | TriggerObservationStoreError | CoordinationError
   >;
   readonly recheck: (admission: TriggerAdmission) => Effect.Effect<Recheck, ControlStoreFailure>;
+  readonly stillHolds: (admission: TriggerAdmission) => Effect.Effect<boolean>;
   readonly recordRejection: (admission: TriggerAdmission, reason: string) => Effect.Effect<void>;
   readonly clearRejection: (admission: TriggerAdmission) => Effect.Effect<void>;
   readonly changes: Stream.Stream<void>;
@@ -70,7 +71,7 @@ export const make = Effect.gen(function* () {
       (cause) => Effect.logError("unclaimed condition rows were not withdrawn", { cause }),
     ),
   );
-  const { admit, recheck, publishedSubscriptions } = yield* TriggerAdmit.make(
+  const { admit, recheck, stillHolds, publishedSubscriptions } = yield* TriggerAdmit.make(
     sources,
     conditionEntries,
     admitted,
@@ -109,6 +110,7 @@ export const make = Effect.gen(function* () {
     eligible,
     queue,
     recheck,
+    stillHolds,
     recordRejection,
     clearRejection,
     changes: Stream.merge(
@@ -129,6 +131,7 @@ const unavailableObservation: TriggerObservationService = {
   eligible: Effect.succeed([]),
   queue: Effect.succeed({ queued: [], waiting: [] }),
   recheck: () => Effect.succeed(Recheck.Matches({ workContext: undefined, stackSelection: undefined })),
+  stillHolds: () => Effect.succeed(false),
   recordRejection: () => Effect.void,
   clearRejection: () => Effect.void,
   changes: Stream.empty,

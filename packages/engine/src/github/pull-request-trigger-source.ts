@@ -1,11 +1,4 @@
-import {
-  Cause,
-  keyOf,
-  WorkflowAvailability,
-  WorkflowCatalogKey,
-  type WorkItemKey,
-  WorkItemRef,
-} from "@cogwork/contracts";
+import { Cause, keyOf, WorkflowAvailability, WorkflowCatalogKey, WorkItemRef } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -58,26 +51,20 @@ import {
   pollStackReadsOf,
   pullRequestBelowOf,
 } from "./pull-request-behind-merged";
+import { conflictObservation, type SeenConflicts } from "./pull-request-conflicts";
 import { feedbackOf, readPullRequestProse } from "./pull-request-prose";
 import {
   baseTipReadsOf,
   checkFactsOf,
   type KeptRead,
   keptAfterRead,
-  mergeabilityComputed,
   type ObservationReads,
   type PriorRead,
   reusableReadsOf,
   rollingReadOf,
   type WorkspaceReads,
 } from "./pull-request-read-plan";
-import {
-  baseDivergenceOf,
-  botAllowlistFrom,
-  headAndBaseRevision,
-  type GitHubTargetConfig,
-  sourceControlTargetFor,
-} from "./source-control-target";
+import { botAllowlistFrom, type GitHubTargetConfig, sourceControlTargetFor } from "./source-control-target";
 
 const checksFailedKey = WorkflowCatalogKey.make("github.pull-request-checks-failed");
 const conflictsKey = WorkflowCatalogKey.make("github.pull-request-conflicts-with-base");
@@ -136,32 +123,6 @@ const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull):
   );
 
 const pullLabel = ({ number }: RawPull) => `pull request #${number}`;
-
-interface Conflict {
-  readonly revision: string;
-  readonly atMillis: number;
-}
-
-type SeenConflicts = HashMap.HashMap<WorkItemKey, Conflict | null>;
-
-const conflictStartOf = (seen: SeenConflicts, item: WorkItemKey, firstSeenAtMillis: number, now: number) => {
-  // A daemon restart forgets which conflicts it saw; dating them now would wake every parked pull request.
-  if (!HashMap.has(seen, item)) return firstSeenAtMillis;
-  return Option.getOrNull(HashMap.get(seen, item))?.atMillis ?? now;
-};
-
-const conflictObservation =
-  (item: WorkItemKey, pull: RawPull, mergeableState: string | null, now: number) => (seen: SeenConflicts) => {
-    const revision = headAndBaseRevision("conflict", pull);
-    const known = Option.getOrNull(HashMap.get(seen, item));
-    if (!mergeabilityComputed(mergeableState))
-      return [known?.revision === revision ? known : null, seen] as const;
-    const conflict =
-      baseDivergenceOf(mergeableState) === "conflict"
-        ? { revision, atMillis: conflictStartOf(seen, item, pull.updatedAtMillis, now) }
-        : null;
-    return [conflict, HashMap.set(seen, item, conflict)] as const;
-  };
 
 const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* (
   client: GitHubClientService,
@@ -482,6 +443,47 @@ const readItem = Effect.fn("GitHubPullRequestTriggerSource.readItem")(function* 
   return ItemRead.Current({ filters: [], workContext });
 });
 
+const stillHolds = Effect.fn("GitHubPullRequestTriggerSource.stillHolds")(
+  function* (
+    client: GitHubClientService,
+    registry: Effect.Effect<RegistryState>,
+    seenConflicts: Ref.Ref<SeenConflicts>,
+    event: TriggerEvent,
+    subscription: TriggerSubscription,
+  ) {
+    const { key } = event;
+    if (!WorkItemRef.guards.PullRequest(key)) return false;
+    const workspace = (yield* registry).workspaces.find(({ config }) => config.id === key.workspace);
+    const target = workspace === undefined ? null : sourceControlTargetFor(workspace);
+    if (workspace === undefined || target === null) return false;
+    // The list of open pull requests can lag a push, and an old head would still show the old failure.
+    const [pull, actorLogin] = yield* Effect.all(
+      [client.getPull(target, key.number), client.authenticatedLogin(target)],
+      { concurrency: 1 },
+    );
+    const trust = trustedAuthor(client, target, actorLogin);
+    const trusted = yield* trust(pull);
+    if (pullEndRules.some(({ holds }) => holds(pull, trusted))) return false;
+    const { reports } = yield* readPull(
+      client,
+      target,
+      workspace,
+      [subscription],
+      pull,
+      yield* Clock.currentTimeMillis,
+      seenConflicts,
+      trust,
+      actorLogin,
+      undefined,
+      yield* pollStackReadsOf(client, target, [pull]),
+    );
+    return reports
+      .flatMap(({ state }) => state.conditions)
+      .some(({ entry, revision }) => entry === event.entry && revision === event.revision);
+  },
+  Effect.mapError((error) => sourceFailure("github", error)),
+);
+
 const configuredBots = ({ config }: RegisteredWorkspace) =>
   config.sourceControl?.botAllowlist ??
   (config.issueTracker.type === "github" ? config.issueTracker.botAllowlist : undefined) ??
@@ -522,6 +524,10 @@ export const githubPullRequestTriggerSourceOf = (
     },
     readItem: (event) =>
       readItem(client, registry, event).pipe(Effect.provideService(RequestCaller, "live-recheck")),
+    stillHolds: (event, subscription) =>
+      stillHolds(client, registry, seenConflicts, event, subscription).pipe(
+        Effect.provideService(RequestCaller, "live-recheck"),
+      ),
     startOver: pollingStream.startOver,
     readNow: pollingStream.readNow,
   };

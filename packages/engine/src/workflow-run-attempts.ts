@@ -34,6 +34,7 @@ import {
   fanOutCompletion,
   type RunCompletion,
   RunCompletionRoute,
+  stillHeldCompletion,
 } from "./run-completion";
 import { RunLedger } from "./run-ledger";
 import { type RunPlanRejection, rejectionReason } from "./run-plan-resolution";
@@ -373,6 +374,17 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     });
   });
 
+  const executePlan = Effect.fn("WorkflowRun.executePlan")(function* (
+    actionPlan: WorkflowActionPlan,
+    admission: TriggerAdmission,
+  ) {
+    const completion = actionPlanCompletion(yield* executeAndReadWrittenItems(actionPlan, admission));
+    if (!RunCompletionRoute.$is("Complete")(completion.route)) return completion;
+    return (yield* triggerObservation.stillHolds(admission))
+      ? stillHeldCompletion(actionPlan.summary)
+      : completion;
+  });
+
   const settleCompletion = Effect.fn("WorkflowRun.settleCompletion")(function* (
     admission: TriggerAdmission,
     claimed: Ref.Ref<ClaimState>,
@@ -477,7 +489,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
       value: { object: actionPlan, raw: yield* encodeActionPlan(actionPlan).pipe(Effect.orDie) },
     };
     yield* recorder.record(run, actionPlanEvent);
-    const completion = actionPlanCompletion(yield* executeAndReadWrittenItems(actionPlan, admission));
+    const completion = yield* executePlan(actionPlan, admission);
     yield* settleCompletion(admission, claimed, accepted, completion);
     return yield* followCompletion(admission, accepted, completion, run.id);
   });
@@ -497,6 +509,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     declineLaunch,
     refusePreparation,
     recoverClaimed,
+    executePlan,
     settleCompletion,
     followCompletion,
     actOnResult,

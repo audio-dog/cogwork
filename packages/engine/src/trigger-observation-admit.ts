@@ -233,7 +233,19 @@ export const make = (
       Effect.provideService(RequestCaller, "live-recheck"),
     );
 
-    return { admit, recheck, publishedSubscriptions };
+    const stillHolds = Effect.fn("TriggerObservation.stillHolds")(
+      (admission: TriggerAdmission) =>
+        sources
+          .find((source) => ownsEntry(source, admission.event.entry))
+          ?.stillHolds?.(admission.event, admission.subscription) ?? Effect.succeed(false),
+      Effect.catchTag("SourceFailure", (error) =>
+        Effect.logWarning("Trigger source did not read the condition after the Run; the item goes quiet", {
+          error,
+        }).pipe(Effect.as(false)),
+      ),
+    );
+
+    return { admit, recheck, stillHolds, publishedSubscriptions };
   });
 
 export type Admit = Effect.Success<ReturnType<typeof make>>["admit"];

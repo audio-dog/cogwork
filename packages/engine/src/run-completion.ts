@@ -88,6 +88,9 @@ export const stuckCompletion = (summary: string): RunCompletion => ({
   }),
 });
 
+export const stillHeldCompletion = (summary: string) =>
+  stuckCompletion(`The agent reported done, and the condition is still true. ${summary}`);
+
 export const fanOutCompletion = (
   admission: TriggerAdmission,
   run: RunId,
