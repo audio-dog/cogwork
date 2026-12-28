@@ -1,0 +1,18 @@
+apps/desktop/src/renderer/src/components/attention-board-notification.tsx
+  h_46518a29d4dd91 16
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-blocks.tsx
+  h_46518a29d4dd91 34
+apps/desktop/src/renderer/src/components/markdown.tsx
+  h_46518a29d4dd91 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "97ec4a2ecf8ee7d5f5a08f69587593de499e2daa",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
