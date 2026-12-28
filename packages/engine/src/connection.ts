@@ -18,13 +18,13 @@ import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 
 import { ConnectionVerifier } from "./connection-verify";
-import { ControlStore } from "./control-store";
 import {
   type Credential,
   type CredentialAccount,
   type CredentialError,
   CredentialStore,
-} from "./credential-store";
+} from "./connections/credential-store";
+import { ControlStore } from "./control-store";
 
 const knownSystems: ReadonlyArray<ConnectionSystem> = ConnectionSystem.literals;
 

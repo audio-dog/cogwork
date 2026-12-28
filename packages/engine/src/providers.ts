@@ -1,6 +1,10 @@
 import * as Effect from "effect/Effect";
 
-import { CredentialStore, type ProviderAccount, type ProviderKeySource } from "./credential-store";
+import {
+  CredentialStore,
+  type ProviderAccount,
+  type ProviderKeySource,
+} from "./connections/credential-store";
 
 export interface SupportedProvider {
   readonly id: string;

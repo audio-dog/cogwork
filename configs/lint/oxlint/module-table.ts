@@ -30,7 +30,6 @@ export const foldersThatImportTheRoot: ReadonlyArray<string> = [
   "stacks",
   "granola",
   "slack",
-  "connections",
   "git",
 ];
 

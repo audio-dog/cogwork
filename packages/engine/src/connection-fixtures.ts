@@ -12,8 +12,8 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
 import { ConnectionVerifier } from "./connection-verify";
+import { type CredentialStoreService } from "./connections/credential-store";
 import { ControlStore, type ControlStoreService } from "./control-store";
-import { type CredentialStoreService } from "./credential-store";
 
 export const github = Connection.make({
   id: connectionIdOf("github", "default"),

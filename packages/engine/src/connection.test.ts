@@ -8,7 +8,7 @@ import * as Ref from "effect/Ref";
 import { ConnectionStore, connectionOverview, layer } from "./connection";
 import { github, RemovedConnections, controlStoreLayer } from "./connection-fixtures";
 import { acceptingLayer as acceptingVerifierLayer } from "./connection-verify";
-import { CredentialStore, type CredentialStoreService } from "./credential-store";
+import { CredentialStore, type CredentialStoreService } from "./connections/credential-store";
 
 describe("Connection overview", () => {
   it("renders an established Connection as ready", () => {

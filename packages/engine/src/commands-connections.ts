@@ -16,10 +16,10 @@ import * as Semaphore from "effect/Semaphore";
 
 import { publishAfter, publishPluginMutation } from "./commands";
 import { ConnectionStore, type ConnectionStoreService } from "./connection";
+import { CredentialStore, type StoredCredential } from "./connections/credential-store";
 import { GranolaLogin } from "./connections/granola-login";
 import { SlackLogin } from "./connections/slack-login";
 import { ControlStore } from "./control-store";
-import { CredentialStore, type StoredCredential } from "./credential-store";
 import { DaemonEventPublisher } from "./event-publisher";
 import { MagicPatternsLogin } from "./magic-patterns-login";
 import { NotionLogin } from "./notion-login";

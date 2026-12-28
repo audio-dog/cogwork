@@ -25,8 +25,8 @@ import {
   unusedCredentialStore,
 } from "./connection-fixtures";
 import { ConnectionVerifier } from "./connection-verify";
+import { CredentialStore, type CredentialStoreService } from "./connections/credential-store";
 import { ControlStore, type ControlStoreService } from "./control-store";
-import { CredentialStore, type CredentialStoreService } from "./credential-store";
 
 class CredentialConfigurationGate extends Context.Service<
   CredentialConfigurationGate,

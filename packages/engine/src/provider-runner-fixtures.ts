@@ -36,8 +36,12 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
+import {
+  CredentialError,
+  CredentialStore,
+  type CredentialStoreService,
+} from "./connections/credential-store";
 import { ContextAssembler, type ContextAssemblerService, type InstructionLayer } from "./context-assembler";
-import { CredentialError, CredentialStore, type CredentialStoreService } from "./credential-store";
 import type { HarnessRequest } from "./harness";
 import type { RunChat, RunChatOptions } from "./provider-runner";
 import { SessionStore, type SessionStoreService } from "./session-store";

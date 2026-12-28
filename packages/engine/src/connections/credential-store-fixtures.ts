@@ -38,7 +38,7 @@ const capturedLog = (
 export class CredentialLogProbe extends Context.Service<
   CredentialLogProbe,
   MutableRef.MutableRef<ReadonlyArray<CapturedLog>>
->()("@cogwork/engine/credential-store-fixtures/CredentialLogProbe") {
+>()("@cogwork/engine/connections/credential-store-fixtures/CredentialLogProbe") {
   static readonly layer = Layer.sync(CredentialLogProbe, () =>
     MutableRef.make<ReadonlyArray<CapturedLog>>([]),
   );

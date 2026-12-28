@@ -12,8 +12,8 @@ import {
   type CredentialStoreService,
   make as makeCredentialStore,
   StoredConnectionCredential,
-} from "../credential-store";
-import { connectionId } from "../credential-store-fixtures";
+} from "../connections/credential-store";
+import { connectionId } from "../connections/credential-store-fixtures";
 import type { IssueTrackerError } from "../issue-tracker";
 import type { RequestCaller } from "../request-budget";
 import { GitHubClient, type GitHubClientService } from "./client";

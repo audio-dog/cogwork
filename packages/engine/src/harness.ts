@@ -29,8 +29,8 @@ import type * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
+import type { CredentialStore } from "./connections/credential-store";
 import type { ContextAssembler } from "./context-assembler";
-import type { CredentialStore } from "./credential-store";
 import type { ResolvedMcpSkill } from "./mcp-skill";
 import type { RunAccess } from "./run-access";
 import type { SessionStore } from "./session-store";

@@ -1,8 +1,8 @@
 export * as ContextAssembler from "./context-assembler";
 export { bootControlStoreLayer, readControlStore } from "./control-store";
 export * as ControlStoreSchema from "./control-store-schema";
-export * as CredentialStore from "./credential-store";
-export * as CredentialStoreFile from "./credential-store-file";
+export * as CredentialStore from "./connections/credential-store";
+export * as CredentialStoreFile from "./connections/credential-store-file";
 export * as Daemon from "./daemon";
 export * as DaemonEventBus from "./daemon-event-bus";
 export * as ExternalHarnessRuntime from "./external-harness-runtime";

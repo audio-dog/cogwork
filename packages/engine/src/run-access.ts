@@ -3,7 +3,7 @@ import { defineSandboxPolicy, type SandboxPolicy } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
 import type * as Redacted from "effect/Redacted";
 
-import { CredentialStore } from "./credential-store";
+import { CredentialStore } from "./connections/credential-store";
 import { githubConnectionAccount } from "./github/client-transport";
 import { sourceControlTargetFor } from "./github/source-control-target";
 import { HarnessError } from "./harness";

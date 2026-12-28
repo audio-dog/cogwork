@@ -24,8 +24,12 @@ import {
   rejectingVerifier,
 } from "./connection-fixtures";
 import { acceptingLayer as acceptingVerifierLayer, ConnectionVerifier } from "./connection-verify";
+import {
+  CredentialError,
+  CredentialStore,
+  type CredentialStoreService,
+} from "./connections/credential-store";
 import { ControlStore, type ControlStoreService } from "./control-store";
-import { CredentialError, CredentialStore, type CredentialStoreService } from "./credential-store";
 
 const unavailableVerifier = Layer.succeed(ConnectionVerifier, {
   verify: () => Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "Granola unavailable" })),

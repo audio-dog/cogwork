@@ -25,7 +25,7 @@ import * as FiberSet from "effect/FiberSet";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Stream from "effect/Stream";
 
-import { CredentialStore } from "./credential-store";
+import { CredentialStore } from "./connections/credential-store";
 import {
   fullHarnessExecution,
   HarnessError,

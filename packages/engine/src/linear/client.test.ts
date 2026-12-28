@@ -7,7 +7,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 
-import { type CredentialAccount, CredentialStore } from "../credential-store";
+import { type CredentialAccount, CredentialStore } from "../connections/credential-store";
 import * as RequestBudget from "../request-budget";
 import { RequestCaller } from "../request-budget";
 import { runCriticalCaller } from "../testing/request-caller";

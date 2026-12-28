@@ -10,7 +10,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import type { Credential } from "../credential-store";
+import type { Credential } from "../connections/credential-store";
 import { SourceFailure } from "../triggers/trigger-source";
 import { type GranolaHttpFailure, granolaHttpOf } from "./granola-http";
 

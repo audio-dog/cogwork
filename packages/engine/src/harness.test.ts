@@ -12,8 +12,8 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as Struct from "effect/Struct";
 
+import { CredentialStore, type CredentialStoreService } from "./connections/credential-store";
 import { ContextAssembler } from "./context-assembler";
-import { CredentialStore, type CredentialStoreService } from "./credential-store";
 import { ungrantedAccess } from "./external-harness-runtime-fixtures";
 import {
   fullHarnessExecution,
