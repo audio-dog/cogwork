@@ -1,0 +1,25 @@
+docs/agent-patterns/effect-error-design.md
+  s_385a97c709d805::t_f3dd23b6490f14 168
+docs/agent-patterns/effect-fiber-lifecycle.md
+  s_385a97c709d805::t_5421c313c20eec 135
+docs/agent-patterns/effect-service-layers.md
+  s_385a97c709d805::t_8019d9752a6bcf 167-169
+docs/agent-patterns/effect-time-bounds.md
+  s_385a97c709d805::t_9957f1ec3d7323 139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c1ed1737b747d9829528a08a758ba4e5414b01ed",
+  "prompts": {},
+  "sessions": {
+    "s_385a97c709d805": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ab079d946836a5b63",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
