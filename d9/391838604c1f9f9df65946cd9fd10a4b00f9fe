@@ -1,0 +1,23 @@
+configs/lint/oxlint/module-table.ts
+  s_25595104b497f5::t_00d2ba3847de3e 39
+configs/lint/tests/fixtures/source-fixtures-import/invalid-example.ts
+  s_25595104b497f5::t_87982cd125abd7 2,4
+configs/lint/tests/rules.test.mjs
+  s_25595104b497f5::t_5e812e33a33c0f 257
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d9391838604c1f9f9df65946cd9fd10a4b00f9fe",
+  "prompts": {},
+  "sessions": {
+    "s_25595104b497f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f7fc9f6f-8faa-415f-afac-039b0d8c5e40",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
