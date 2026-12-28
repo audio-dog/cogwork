@@ -1,0 +1,19 @@
+packages/contracts/src/workflow-document.test.ts
+  s_5d223ddd935c14::t_14f302ff7cd369 3-4,7,12,117-161,251-259
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "913df96eb3f42a2e5a6a90411eeec2b88539cd7d",
+  "prompts": {},
+  "sessions": {
+    "s_5d223ddd935c14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc56704f-099c-4480-a833-af61528ce13d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
