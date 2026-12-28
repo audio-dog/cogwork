@@ -1,0 +1,29 @@
+knip.json
+  s_c288688a69e068::t_101d831f02fa55 69
+packages/scenarios/AGENTS.md
+  s_c288688a69e068::t_3f2257c5e49ca9 23-24,41-48,50-52
+packages/scenarios/live-run.md
+  s_c288688a69e068::t_e088bd52eb97f6 91-92
+packages/scenarios/src/abilities/gh.mjs
+  s_c288688a69e068::t_7596e4301559c9 1-97
+packages/scenarios/src/fake-gh.mjs
+  s_c288688a69e068::t_f88cf4120651c7 1-101
+packages/scenarios/src/gh.instance.test.ts
+  s_c288688a69e068::t_f590fbd405d4ea 1-166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c2863c88188b6114beb4de504dce67c2a36228b",
+  "prompts": {},
+  "sessions": {
+    "s_c288688a69e068": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "decfa263-9c6b-439a-adfb-a8f86043609d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
