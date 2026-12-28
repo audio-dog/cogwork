@@ -34,7 +34,7 @@ import {
   reconnectConnection,
   removeConnection,
 } from "./commands-connections";
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import { ControlStore } from "./control-store";
 import { DaemonEventBus } from "./daemon-event-bus";
 import { watchActivity, watchEvents } from "./daemon-watch";

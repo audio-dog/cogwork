@@ -4,7 +4,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";

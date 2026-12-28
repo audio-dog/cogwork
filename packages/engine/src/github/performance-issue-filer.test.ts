@@ -5,7 +5,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
-import { IssueTrackerError } from "../issue-tracker";
+import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import {
   PerformanceIssueFiler,
   PerformanceIssueFingerprint,

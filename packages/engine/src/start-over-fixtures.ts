@@ -20,7 +20,7 @@ import * as Struct from "effect/Struct";
 
 import { layer as coordinationLayer } from "./coordination-control-store";
 import * as DaemonEventBus from "./daemon-event-bus";
-import { IssueTracker, type IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, type IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import * as RunControl from "./run-control";
 import { RunLedger } from "./run-ledger";

@@ -3,11 +3,11 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import { layer as githubAdapterLayer } from "./github/adapter";
+import { layer as githubAdapterLayer } from "../github/adapter";
+import { layer as linearAdapterLayer } from "../linear/adapter";
+import type { WorkspaceIssueTrackerBinding } from "../projector";
+import * as SharedRead from "../shared-read";
 import { IssueTracker, type IssueTrackerService } from "./issue-tracker";
-import { layer as linearAdapterLayer } from "./linear/adapter";
-import type { WorkspaceIssueTrackerBinding } from "./projector";
-import * as SharedRead from "./shared-read";
 
 export const route = (github: IssueTrackerService, linear: IssueTrackerService): IssueTrackerService => {
   const forWorkspace = (workspace: WorkspaceIssueTrackerBinding) =>

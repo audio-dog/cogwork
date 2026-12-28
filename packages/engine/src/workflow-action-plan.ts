@@ -28,7 +28,7 @@ import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
-import { IssueTracker, type IssueTrackerService } from "./issue-tracker";
+import { IssueTracker, type IssueTrackerService } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { RequestCaller } from "./request-budget";

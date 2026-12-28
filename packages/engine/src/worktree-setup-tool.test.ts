@@ -9,7 +9,7 @@ import * as Scope from "effect/Scope";
 
 import * as BranchLeases from "./branch-lease";
 import { Coordination, fold } from "./coordination";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import { record } from "./run-ledger-fixtures";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { admission } from "./workflow-run-admissions-fixtures";

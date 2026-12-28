@@ -11,7 +11,7 @@ import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as Stream from "effect/Stream";
 
-import type { ConnectionStoreService } from "../connection";
+import type { ConnectionStoreService } from "../connections/connection";
 import type { CoordinationService } from "../coordination";
 import { providerSubject } from "../triggers/provider-trigger-source";
 import {

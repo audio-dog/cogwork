@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
-import type { IssueTrackerError, TrackerItem } from "../issue-tracker";
+import type { IssueTrackerError, TrackerItem } from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "../projector";
 import type { RequestCaller } from "../request-budget";
 import type { OpenPullRequest } from "../source-control";

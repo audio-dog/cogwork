@@ -20,7 +20,7 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import type { IssueTrackerError } from "../issue-tracker";
+import type { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "../projector";
 import { providerPollInterval } from "./provider-trigger-source";
 import {

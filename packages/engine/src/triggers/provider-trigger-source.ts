@@ -8,7 +8,7 @@ import {
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 
-import type { IssueTrackerError, TrackerItem } from "../issue-tracker";
+import type { IssueTrackerError, TrackerItem } from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { RequestCaller } from "../request-budget";
 import { StackSelection } from "../stack-selection";

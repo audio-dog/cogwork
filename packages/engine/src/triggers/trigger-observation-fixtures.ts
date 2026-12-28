@@ -32,7 +32,7 @@ import {
   type IssueTrackerError,
   type IssueTrackerService,
   type TrackerItem,
-} from "../issue-tracker";
+} from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } from "../registry-service";
 import { scriptedSource } from "../testing/scripted-source";

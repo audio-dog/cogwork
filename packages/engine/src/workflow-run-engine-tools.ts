@@ -9,7 +9,7 @@ import * as Semaphore from "effect/Semaphore";
 import { BranchLease } from "./branch-lease";
 import { Coordination } from "./coordination";
 import * as IssueSearchTool from "./issue-search-tool";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import * as PublishPullRequestTool from "./publish-pull-request-tool";
 import * as PullRequestPublication from "./pull-request-publication";

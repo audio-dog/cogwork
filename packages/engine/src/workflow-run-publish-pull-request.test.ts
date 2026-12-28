@@ -21,7 +21,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
 import type { HarnessRequest } from "./harness";
-import { IssueTracker, IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import { emptyRegistry, type RegisteredWorkspace } from "./projector";
 import { belowBranch, openPullRequestIn, stackedOnBelow } from "./pull-request-publication-fixtures";

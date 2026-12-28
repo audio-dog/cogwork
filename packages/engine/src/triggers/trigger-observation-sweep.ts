@@ -8,7 +8,7 @@ import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 
 import { Coordination, type CoordinationView } from "../coordination";
-import { IssueTracker, type TrackerItem } from "../issue-tracker";
+import { IssueTracker, type TrackerItem } from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "../projector";
 import { WorkspaceRegistry } from "../registry-service";
 import { RequestCaller } from "../request-budget";

@@ -5,7 +5,7 @@ Data folder and drives its window. Use a Scenario to prove a change in the real 
 `pnpm scenarios:open` to look at the app when no person started it.
 
 ```sh
-pnpm scenarios                                                    # build the app, run all Scenarios
+pnpm scenarios                                                    # build the app, run all Scenarios, then the tests with an instance
 pnpm scenarios:prove packages/scenarios/src/<name>.scenario.mjs --base main   # prove one change
 pnpm scenarios:open                                               # build the app, open one instance
 pnpm scenarios:live packages/scenarios/src/<name>.scenario.mjs --harness codex   # one live run
@@ -13,9 +13,10 @@ pnpm scenarios:live packages/scenarios/src/<name>.scenario.mjs --harness codex  
 
 ## What an instance is
 
-`prepareInstance` in `src/instance.mjs` makes one instance. The `cogwork` fixture in
-`src/cogwork.mjs` uses it to start one instance for each Scenario and to remove it after.
-`pnpm scenarios:open` uses the same function. The instance has its own Data folder
+`prepareInstance` in `src/instance.mjs` makes one instance. `startCogwork` in `src/start-cogwork.mjs`
+starts the app on it, builds the object `cogwork`, and removes the instance after. The `cogwork`
+fixture in `src/cogwork.mjs` calls `startCogwork` for each Scenario. `pnpm scenarios:open` uses
+`prepareInstance` alone. The instance has its own Data folder
 (`COGWORK_HOME`), so it has its own single-instance lock, daemon, socket, and Control store. It
 cannot reach the app or the data of the person.
 
@@ -88,6 +89,48 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
   to `.ts` files.
 - When a Scenario fails, its pictures and the desktop log are in `packages/scenarios/test-results/`.
+
+## Add an ability
+
+An ability is one file `src/abilities/<name>.mjs` whose default export comes from `ability({ ... })`.
+`startCogwork` takes each file of the folder, in the order of the names, so a new ability changes no
+other file. `src/ability.mjs` holds the typedef of the six parts (`prepare`, `onStart`, `onWindow`,
+`verbs`, `onReady`, `stop`) and of their `context`. `abilities/choose-folder.mjs` is the example.
+
+- Each file of `abilities/` holds the typedef of its verbs. The typedefs `Cogwork`
+  (`src/start-cogwork.mjs`) and `FakeGitHub` list the verbs of the fixture itself.
+- Keep the state of an ability for each `context.instance`: one process starts many instances.
+
+## Write a test with an instance
+
+A test of this package that needs the running app has the file name `<name>.instance.test.ts`.
+
+```sh
+pnpm --filter @cogwork/desktop build                  # the tests use this build
+pnpm --filter @cogwork/scenarios instance-tests       # run only these tests, one file at a time
+```
+
+The script `test` leaves them out: its CI job has no built app and no display.
+
+```ts
+it.live("answers the folder dialog", () =>
+  Effect.gen(function* () {
+    const cogwork = yield* acquireCogwork<ChooseFolderVerbs>();
+    yield* Effect.promise(() => cogwork.chooseFolder("/tmp"));
+  }),
+);
+```
+
+- `acquireCogwork(options)` gives the object `cogwork` of a Scenario, without `capture` and `step`. The
+  instance stops when the Scope closes. A Scenario gives the same options with
+  `test.use({ cogworkOptions: { ... } })`.
+- A test can read the window (`cogwork.window`), the files of the instance (`cogwork.dataFolder`), the
+  daemon, and the main process: `applicationOf(cogwork)` of `src/start-cogwork.mjs` gives the
+  `ElectronApplication` of Playwright, and `evaluate` runs in the main process. Its `process.env` is
+  the environment of the instance. A Scenario does what a person does, so it does not use `applicationOf`.
+- Use one instance for the file where you can. The CI job has 15 minutes.
+- Put code that needs files, processes or HTTP in a `.mjs` module beside the test: the Effect lint rules
+  apply to `.ts` files.
 
 ## Prove a change
 
