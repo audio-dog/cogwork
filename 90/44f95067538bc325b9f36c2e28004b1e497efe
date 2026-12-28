@@ -1,0 +1,19 @@
+packages/scenarios/src/fake-github.instance.test.ts
+  s_b5d6c210ebfa8d::t_548a841cfc7915 38-55,57-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9044f95067538bc325b9f36c2e28004b1e497efe",
+  "prompts": {},
+  "sessions": {
+    "s_b5d6c210ebfa8d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a90215abb5a2bff42",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
