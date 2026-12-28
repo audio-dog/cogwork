@@ -1,0 +1,30 @@
+packages/scenarios/AGENTS.md
+  h_46518a29d4dd91 40,139-140
+packages/scenarios/src/abilities/system-calls.mjs
+  h_46518a29d4dd91 15-16,71-77,79-83
+packages/scenarios/src/program-of-the-fixture.mjs
+  h_46518a29d4dd91 5,19,31,33-34
+packages/scenarios/src/start-cogwork.mjs
+  h_46518a29d4dd91 74-83
+packages/scenarios/src/system-calls-preload.mjs
+  h_46518a29d4dd91 28-31,81-82
+packages/scenarios/src/system-calls-probe.mjs
+  h_46518a29d4dd91 77,91-100
+packages/scenarios/src/system-calls.instance.test.ts
+  h_46518a29d4dd91 13,82-92,181
+packages/scenarios/src/system-calls.mjs
+  h_46518a29d4dd91 7-8,28
+packages/scenarios/src/systemd-inhibit.mjs
+  h_46518a29d4dd91 4-5,10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "57a8ee74849fb940e4c9a5b732a1f7b0bd14c761",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
