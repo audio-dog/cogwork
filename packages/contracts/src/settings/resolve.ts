@@ -104,16 +104,19 @@ const readFile = <A, Offer>(
   definition: SettingDefinition<A, Offer>,
   file: SettingsFileKind,
   values: SettingValues,
-) =>
-  file === "projectFile" && definition.projectFileOffer
-    ? Result.map(readKey(definition, definition.projectFileOffer, file, values), (offered) => ({
-        fromFile: Option.none<{ readonly value: A; readonly source: SettingsFileKind }>(),
-        offered,
-      }))
-    : Result.map(readKey(definition, definition.schema, file, values), (read) => ({
-        fromFile: Option.map(read, (value) => ({ value, source: file })),
-        offered: Option.none<Offer>(),
-      }));
+) => {
+  const offerSchema = file === "projectFile" ? definition.projectFileOffer : undefined;
+  if (offerSchema) {
+    return Result.map(readKey(definition, offerSchema, file, values), (offered) => ({
+      fromFile: Option.none<{ readonly value: A; readonly source: SettingsFileKind }>(),
+      offered,
+    }));
+  }
+  return Result.map(readKey(definition, definition.schema, file, values), (read) => ({
+    fromFile: Option.map(read, (value) => ({ value, source: file })),
+    offered: Option.none<Offer>(),
+  }));
+};
 
 export const resolveSetting = <A, Offer>(
   definition: SettingDefinition<A, Offer>,
@@ -140,7 +143,7 @@ export const settingsFileProblems = (
   file: SettingsFileKind,
   values: SettingValues,
   families?: ReadonlyArray<SettingFamily<unknown>>,
-): ReadonlyArray<SettingProblem> => {
+) => {
   const reads = Object.keys(values)
     .filter((key) => key !== "$schema")
     .map((key) =>

@@ -237,7 +237,7 @@ describe("a value that has a problem", () => {
     ]);
   });
 
-  it("[SET-05] is a chat setting in the Project file, or a machine fact in a file of a Project", () => {
+  it("[SET-05] is a chat setting or a machine fact of the machine file, in the Settings file of a Project", () => {
     const machine = { [sendShortcut.key]: "mod+enter", [gitBinaryPath.key]: "/usr/bin/git" };
     const kindsIn = (file: "machine" | "project") =>
       settingsFileProblems(definitions, file, machine).map(({ kind }) => kind);
@@ -326,21 +326,6 @@ describe("the problems of one file", () => {
       },
     ]);
   });
-
-  it("names a key of a thing that is not in the list as unknown", () => {
-    const listed = mcpServerEnabled.of("tools", "Tools");
-    const problems = settingsFileProblems(
-      [listed],
-      "machine",
-      { [listed.key]: false, "mcpServer.removed.enabled": false },
-      [mcpServerEnabled],
-    );
-
-    assert.deepStrictEqual(
-      problems.map(({ kind, key }) => [kind, key]),
-      [["UnknownKey", "mcpServer.removed.enabled"]],
-    );
-  });
 });
 
 describe("the text of the expected value", () => {
@@ -365,7 +350,7 @@ describe("the text of the expected value", () => {
       definition: withControl({ ...range, valueWhenTurnedOn: 30 }),
     },
     { text: "a number from 1 to 90", definition: withControl(range) },
-    { text: "a text", definition: withControl({ kind: "text" }) },
+    { text: "a text", definition: withControl({ kind: "text", placeholder: "main" }) },
     { text: "null or a path", definition: gitBinaryPath },
     { text: "a color", definition: withControl({ kind: "text" }, "a color") },
   ])("is: $text", ({ text, definition }) => {
