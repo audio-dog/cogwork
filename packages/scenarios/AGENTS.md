@@ -136,6 +136,8 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   `cogwork.chooseSavePath(path)` or `cogwork.chooseFolder(folder)` before the act that opens the dialog. A
   dialog with no answer is cancelled. `cogwork.fileDialogs()` lists the dialogs that opened. The typedefs
   in `src/abilities/file-dialogs.mjs` and `src/abilities/choose-folder.mjs` hold the rules.
+- `await cogwork.systemCalls()` lists each call that leaves the window, for example a link, a notification or a copy.
+  None reaches the machine. The typedef `Cogwork` in `src/start-cogwork.mjs` holds the kinds and the limits.
 - `cogwork.failPage({ message, times })` makes the next page that the window opens throw an error, and
   `cogwork.openAddress(path)` opens a path of the router. Use them for a state that no act of a person makes:
   the error screen, and an address that is no page. The typedef in `src/abilities/page-faults.mjs` holds the

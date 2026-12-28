@@ -72,7 +72,10 @@ import { fakeHarness } from "./live-harness.mjs";
  *   has already changes nothing. It rejects while the app does not run.
  * @property {() => Promise<ReadonlyArray<import("./abilities/system-calls.mjs").SystemCall>>} systemCalls Gives each
  *   call of the app that leaves the window, in the order of the calls, from the start of the instance. No call
- *   reaches the machine. It works also while the app does not run, and in a live run. The kinds:
+ *   reaches the machine. It works also while the app does not run, and in a live run. The app gets "granted" for the
+ *   permission of notifications, and the last request for the login setting. A read of the clipboard still reads the
+ *   clipboard of the machine, and a copy with a key goes to it with no entry. In `pnpm scenarios:open`, only the
+ *   programs are of the fixture, and each other call reaches the machine. The kinds:
  *   - `openExternal`: a link opens in the browser (`url`).
  *   - `openPath`: a file opens with the default program of the system (`path`).
  *   - `showItemInFolder`: a file or a folder shows in the file manager (`path`).
