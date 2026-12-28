@@ -33,7 +33,7 @@ export const RunCompletionRoute = Data.taggedEnum<RunCompletionRoute>();
 
 export type CompletionAttempt =
   | { readonly outcome: "succeeded" }
-  | { readonly outcome: "failed"; readonly reason: string };
+  | { readonly outcome: "failed"; readonly reason: string; readonly atMillis?: number | undefined };
 
 export interface RunCompletion {
   readonly settle: Extract<
@@ -80,16 +80,26 @@ export const failedAttemptCompletion = (
       }
     : { settle: status, attempt: null, route: RunCompletionRoute.Retry() };
 
-export const stuckCompletion = (summary: string): RunCompletion => ({
+const stuckAttemptCompletion = (summary: string, attempt: CompletionAttempt): RunCompletion => ({
   settle: "failed",
-  attempt: { outcome: "failed", reason: summary },
+  attempt,
   route: RunCompletionRoute.ParkStuck({
     park: ParkReason.cases.Stuck.make({ summary }, { disableChecks: true }),
   }),
 });
 
-export const stillHeldCompletion = (summary: string) =>
-  stuckCompletion(`The agent reported done, and the condition is still true. ${summary}`);
+export const stuckCompletion = (summary: string) =>
+  stuckAttemptCompletion(summary, { outcome: "failed", reason: summary });
+
+export const stillOpenCompletion = (
+  openReason: string,
+  agentSummary: string,
+  runStartedAtMillis: number | undefined,
+) => {
+  const reason = `The agent reported done, and ${openReason}. ${agentSummary}`;
+  // A Park wakes only on input newer than its failed attempt, and input that arrived during the Run must wake it.
+  return stuckAttemptCompletion(reason, { outcome: "failed", reason, atMillis: runStartedAtMillis });
+};
 
 export const fanOutCompletion = (
   admission: TriggerAdmission,

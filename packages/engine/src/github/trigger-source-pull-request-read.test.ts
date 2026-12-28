@@ -181,43 +181,58 @@ describe("GitHub pull request read of one item", () => {
     "checks:head-sha:test:failure:801",
   );
 
+  const failedJobRun = testRun(801, "completed", "failure");
+
   it.effect.each([
     {
       case: "the same job is still failed",
-      checks: [testRun(801, "completed", "failure")],
+      checks: [failedJobRun],
       detail: {},
+      tip: "head-sha",
       holds: true,
     },
     {
       case: "the job runs again",
       checks: [testRun(802, "in_progress", null)],
       detail: {},
+      tip: "head-sha",
       holds: false,
     },
     {
       case: "the job failed again",
       checks: [testRun(802, "completed", "failure")],
       detail: {},
+      tip: "head-sha",
       holds: false,
     },
     {
-      case: "a push moved the head and the list still shows the old one",
-      checks: [testRun(801, "completed", "failure")],
-      detail: { headSha: "pushed-sha" },
+      case: "GitHub has not moved the head to the pushed commit yet",
+      checks: [failedJobRun],
+      detail: {},
+      tip: "pushed-sha",
       holds: false,
+    },
+    {
+      case: "the head is in a fork, whose branch is not in this repository",
+      checks: [failedJobRun],
+      detail: { headRepository: "maintainer/fork" },
+      tip: "other-sha",
+      holds: true,
     },
     {
       case: "the pull request merged",
-      checks: [testRun(801, "completed", "failure")],
+      checks: [failedJobRun],
       detail: { state: "closed", merged: true } as const,
+      tip: "head-sha",
       holds: false,
     },
-  ])("says whether the failure that started a Run still holds when $case", ({ checks, detail, holds }) =>
+  ])("says whether the failure that started a Run still holds when $case", ({ checks, detail, tip, holds }) =>
     Effect.gen(function* () {
       assert.strictEqual(yield* stillHolds(failedJob), holds);
     }).pipe(
       Effect.provide(
         pullClientLayer({
+          branchTip: () => Effect.succeed(`${tip}`),
           listCheckRuns: () => Effect.succeed([...checks]),
           getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean", detail)),
         }),
@@ -228,7 +243,7 @@ describe("GitHub pull request read of one item", () => {
   it.effect("says that a conflict still holds while head and base stay the same", () =>
     Effect.gen(function* () {
       assert.isTrue(yield* stillHolds(conflictsEvent));
-    }).pipe(Effect.provide(pullClientLayer())),
+    }).pipe(Effect.provide(pullClientLayer({ branchTip: () => Effect.succeed("head-sha") }))),
   );
 
   it.effect("carries review bodies in pull request Work Context", () =>

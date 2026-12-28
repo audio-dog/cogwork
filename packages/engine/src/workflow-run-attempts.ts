@@ -28,13 +28,11 @@ import {
   refusalResumesSession,
 } from "./operation-result";
 import {
-  actionPlanCompletion,
   type CompletionAttempt,
   failedAttemptCompletion,
   fanOutCompletion,
   type RunCompletion,
   RunCompletionRoute,
-  stillHeldCompletion,
 } from "./run-completion";
 import { RunLedger } from "./run-ledger";
 import { type RunPlanRejection, rejectionReason } from "./run-plan-resolution";
@@ -49,6 +47,7 @@ import { buildWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { executeAndReadWrittenItems } from "./workflow-action-plan-written-items";
 import { actedAdmission, handOffAdmission, type operationKeyOf } from "./workflow-run-admission";
+import { make as makePlanCompletion } from "./workflow-run-plan-completion";
 
 const encodeActionPlan = Schema.encodeEffect(Schema.fromJsonString(WorkflowActionPlan));
 
@@ -149,6 +148,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   const actionPlans = yield* WorkflowActionPlanStore;
   const observationStore = yield* TriggerObservationStore;
   const triggerObservation = yield* TriggerObservation;
+  const planCompletion = yield* makePlanCompletion;
   const previousRefusals = yield* Ref.make<ReadonlyMap<string, PriorRefusal>>(new Map());
 
   const takePriorRefusal = (itemKey: string) =>
@@ -374,16 +374,12 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     });
   });
 
-  const executePlan = Effect.fn("WorkflowRun.executePlan")(function* (
-    actionPlan: WorkflowActionPlan,
-    admission: TriggerAdmission,
-  ) {
-    const completion = actionPlanCompletion(yield* executeAndReadWrittenItems(actionPlan, admission));
-    if (!RunCompletionRoute.$is("Complete")(completion.route)) return completion;
-    return (yield* triggerObservation.stillHolds(admission))
-      ? stillHeldCompletion(actionPlan.summary)
-      : completion;
-  });
+  const executePlan = Effect.fn("WorkflowRun.executePlan")(
+    (actionPlan: WorkflowActionPlan, admission: TriggerAdmission) =>
+      Effect.flatMap(executeAndReadWrittenItems(actionPlan, admission), (execution) =>
+        planCompletion(actionPlan, admission, execution),
+      ),
+  );
 
   const settleCompletion = Effect.fn("WorkflowRun.settleCompletion")(function* (
     admission: TriggerAdmission,

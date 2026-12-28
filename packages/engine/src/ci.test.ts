@@ -1,12 +1,27 @@
 import { assert, describe, it } from "@effect/vitest";
 
-import { type CheckRun, checkState, latestFailingCheckAtMillis } from "./ci";
+import { type CheckRun, checkState, latestFailingCheckAtMillis, withoutReplacedCancellations } from "./ci";
 
 const run = (over: Partial<CheckRun> & { readonly name: string }): CheckRun => ({
   status: "completed",
   conclusion: "success",
   startedAtMillis: 0,
   ...over,
+});
+
+describe("withoutReplacedCancellations", () => {
+  it("drops a cancelled run that a newer run replaced, and keeps a failure with the name of a newer pass", () => {
+    const cancelled = run({ name: "pictures", conclusion: "cancelled", startedAtMillis: 1 });
+    const replacement = run({ name: "pictures", startedAtMillis: 2 });
+    const failure = run({ name: "test", conclusion: "failure", startedAtMillis: 1 });
+    const otherWorkflow = run({ name: "test", startedAtMillis: 2 });
+    const onlyCancelled = run({ name: "lint", conclusion: "cancelled" });
+
+    assert.deepStrictEqual(
+      withoutReplacedCancellations([cancelled, replacement, failure, otherWorkflow, onlyCancelled]),
+      [replacement, failure, otherWorkflow, onlyCancelled],
+    );
+  });
 });
 
 describe("checkState", () => {

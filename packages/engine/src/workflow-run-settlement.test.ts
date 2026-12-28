@@ -1,4 +1,4 @@
-import { ControlStoreFailure, LineageId, ParkReason } from "@cogwork/contracts";
+import { ControlStoreFailure, LineageId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -184,44 +184,6 @@ describe("WorkflowRun", () => {
           attempts: (yield* Ref.get(coordination.attempts)).map(({ outcome }) => outcome),
         },
         { outcome: "waiting", statuses: ["failed"], attempts: ["failed"] },
-      );
-    }).pipe(Effect.provide(requirements), Effect.scoped),
-  );
-
-  it.effect("parks the item when the agent reports done and the condition still holds", () =>
-    Effect.gen(function* () {
-      const { runner, coordination } = yield* testProgram(
-        [
-          {
-            summary: "The failure is only in CI.",
-            stuck: false,
-            answers: { done: "yes" },
-            inputs: { notification: "No change" },
-          },
-        ],
-        { stillHolds: true },
-      );
-
-      assert.strictEqual(yield* runner.execute(admission), "completed");
-
-      const runs = yield* (yield* RunLedger).listRuns(10);
-      assert.deepStrictEqual(
-        {
-          statuses: runs.map(({ status }) => status),
-          attempts: (yield* Ref.get(coordination.attempts)).map(({ outcome }) => outcome),
-          parks: (yield* Ref.get(coordination.parks)).map(({ reason }) => reason),
-          processed: yield* coordination.processed,
-        },
-        {
-          statuses: ["failed"],
-          attempts: ["failed"],
-          parks: [
-            ParkReason.cases.Stuck.make({
-              summary: "The agent reported done, and the condition is still true. The failure is only in CI.",
-            }),
-          ],
-          processed: null,
-        },
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );

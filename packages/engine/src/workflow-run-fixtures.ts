@@ -15,6 +15,7 @@ import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -126,7 +127,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
         recordAttempt: (_ref, input) =>
           Ref.update(attempts, (current) => [
             ...current,
-            AttemptRecord.make({ ...input, atMillis: current.length + 1 }),
+            AttemptRecord.make({ ...input, atMillis: input.atMillis ?? current.length + 1 }),
           ]).pipe(Effect.andThen(read())),
         park: (_ref, reason: ParkReason, operation) =>
           Ref.update(parks, (current) => [
@@ -221,7 +222,7 @@ export interface HarnessBehavior {
   readonly pluginContributions?: Effect.Effect<ReadonlyArray<PluginContribution>>;
   readonly sourceControl?: SourceControlProviderService;
   readonly recheck?: Recheck;
-  readonly stillHolds?: boolean;
+  readonly openReason?: string;
 }
 
 export const probedRequirements = Layer.merge(requirements, LogProbe.captureLayer);
@@ -313,7 +314,7 @@ export const testProgram = (
           Effect.succeed(
             behavior.recheck ?? Recheck.Matches({ workContext: undefined, stackSelection: undefined }),
           ),
-        stillHolds: () => Effect.succeed(behavior.stillHolds ?? false),
+        openReason: () => Effect.succeed(Option.fromNullishOr(behavior.openReason)),
       }),
     );
     return { runner, coordination, notifications, observationStore };

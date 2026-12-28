@@ -21,7 +21,7 @@ const startOf = ({ status, startedAtMillis }: CheckRun) =>
 
 const supersedes = (run: CheckRun, seen: CheckRun | undefined) => !seen || startOf(run) >= startOf(seen);
 
-export const latestPerName = (runs: ReadonlyArray<CheckRun>) => [
+const latestPerName = (runs: ReadonlyArray<CheckRun>) => [
   ...runs
     .reduce(
       (byName, run) => (supersedes(run, byName.get(run.name)) ? byName.set(run.name, run) : byName),
@@ -29,6 +29,11 @@ export const latestPerName = (runs: ReadonlyArray<CheckRun>) => [
     )
     .values(),
 ];
+
+export const withoutReplacedCancellations = (runs: ReadonlyArray<CheckRun>) => {
+  const latest = new Set(latestPerName(runs));
+  return runs.filter((run) => run.conclusion !== "cancelled" || latest.has(run));
+};
 
 export const checkState = (runs: ReadonlyArray<CheckRun>): CheckState => {
   const latest = latestPerName(runs);
@@ -38,6 +43,6 @@ export const checkState = (runs: ReadonlyArray<CheckRun>): CheckState => {
 };
 
 export const latestFailingCheckAtMillis = (runs: ReadonlyArray<CheckRun>) =>
-  latestPerName(runs)
+  withoutReplacedCancellations(runs)
     .filter(isFailing)
     .reduce((latest, run) => Math.max(latest, run.completedAtMillis ?? 0), 0) || null;

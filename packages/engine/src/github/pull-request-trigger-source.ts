@@ -44,6 +44,7 @@ import {
   trustedAuthor,
 } from "./client";
 import { machineAuthored, trustedBotFeedback } from "./feedback";
+import { sameRepositoryHead } from "./provider-stacks";
 import {
   behindMergedConditions,
   behindMergedKey,
@@ -415,6 +416,20 @@ const unreadable = (message: string) =>
     new SourceFailure({ source: "github", reason: "unavailable", retryAfterMillis: null, message }),
   );
 
+const readPullNow = Effect.fn("GitHubPullRequestTriggerSource.readPullNow")(function* (
+  client: GitHubClientService,
+  target: GitHubTargetConfig,
+  number: number,
+) {
+  const [pull, actorLogin] = yield* Effect.all(
+    [client.getPull(target, number), client.authenticatedLogin(target)],
+    { concurrency: 1 },
+  );
+  const trust = trustedAuthor(client, target, actorLogin);
+  const trusted = yield* trust(pull);
+  return { pull, actorLogin, trust, ended: pullEndRules.find(({ holds }) => holds(pull, trusted)) };
+});
+
 const readItem = Effect.fn("GitHubPullRequestTriggerSource.readItem")(function* (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
@@ -428,13 +443,11 @@ const readItem = Effect.fn("GitHubPullRequestTriggerSource.readItem")(function* 
   const target = registered === undefined ? null : sourceControlTargetFor(registered);
   if (target === null) return yield* unreadable(`${workspace} has no GitHub source control target`);
   const readFailure = (error: IssueTrackerError) => sourceFailure("github", error);
-  const [detail, actorLogin] = yield* Effect.all(
-    [client.getPull(target, number), client.authenticatedLogin(target)],
-    { concurrency: 1 },
-  ).pipe(Effect.mapError(readFailure));
-  const trust = trustedAuthor(client, target, actorLogin);
-  const trusted = yield* trust(detail).pipe(Effect.mapError(readFailure));
-  const ended = pullEndRules.find(({ holds }) => holds(detail, trusted));
+  const {
+    pull: detail,
+    trust,
+    ended,
+  } = yield* readPullNow(client, target, number).pipe(Effect.mapError(readFailure));
   if (ended !== undefined) return ItemRead.Ended({ reason: ended.reason(detail) });
   const below = yield* pullRequestBelowOf(client, target, detail).pipe(Effect.mapError(readFailure));
   const workContext = yield* readPullRequestProse(client, target, detail, below, trust).pipe(
@@ -454,16 +467,11 @@ const stillHolds = Effect.fn("GitHubPullRequestTriggerSource.stillHolds")(
     const { key } = event;
     if (!WorkItemRef.guards.PullRequest(key)) return false;
     const workspace = (yield* registry).workspaces.find(({ config }) => config.id === key.workspace);
-    const target = workspace === undefined ? null : sourceControlTargetFor(workspace);
-    if (workspace === undefined || target === null) return false;
-    // The list of open pull requests can lag a push, and an old head would still show the old failure.
-    const [pull, actorLogin] = yield* Effect.all(
-      [client.getPull(target, key.number), client.authenticatedLogin(target)],
-      { concurrency: 1 },
-    );
-    const trust = trustedAuthor(client, target, actorLogin);
-    const trusted = yield* trust(pull);
-    if (pullEndRules.some(({ holds }) => holds(pull, trusted))) return false;
+    if (workspace === undefined) return false;
+    const target = sourceControlTargetFor(workspace);
+    if (target === null) return false;
+    const { pull, actorLogin, trust, ended } = yield* readPullNow(client, target, key.number);
+    if (ended !== undefined) return false;
     const { reports } = yield* readPull(
       client,
       target,
@@ -477,9 +485,12 @@ const stillHolds = Effect.fn("GitHubPullRequestTriggerSource.stillHolds")(
       undefined,
       yield* pollStackReadsOf(client, target, [pull]),
     );
-    return reports
+    const isReported = reports
       .flatMap(({ state }) => state.conditions)
       .some(({ entry, revision }) => entry === event.entry && revision === event.revision);
+    if (!isReported || !sameRepositoryHead(target, pull)) return isReported;
+    // GitHub moves the head of a pull request some time after a push. The branch has the pushed commit at once.
+    return (yield* client.branchTip(target, pull.headRef)) === pull.headSha;
   },
   Effect.mapError((error) => sourceFailure("github", error)),
 );
