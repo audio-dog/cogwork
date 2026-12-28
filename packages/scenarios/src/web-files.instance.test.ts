@@ -29,7 +29,10 @@ const checkAnswers = Effect.fn("checkAnswers")(function* (
   expected: { status: number; type: string | undefined; body: string },
 ) {
   yield* Effect.promise(() => cogwork.send("GetStatus"));
-  const environment = yield* Effect.promise(() => daemonEnvironment(cogwork.dataFolder));
+  // The clock script of the daemon writes the ID of its process into a file of the instance.
+  const { NODE_OPTIONS: _clockScript, ...environment } = yield* Effect.promise(() =>
+    daemonEnvironment(cogwork.dataFolder),
+  );
   const answers = [
     yield* Effect.promise(() => askFromWindow(applicationOf(cogwork), url)),
     yield* Effect.promise(() => askFromNode(environment, url)),

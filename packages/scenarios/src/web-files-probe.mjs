@@ -1,14 +1,10 @@
-import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
 import http from "node:http";
 import { connect } from "node:tls";
-import { promisify } from "node:util";
 
-const run = promisify(execFile);
-
-const timeout = 30_000;
+import { runClient } from "./proxy-requests.mjs";
 
 const client = `
 const [url, method] = process.argv.slice(1);
@@ -25,20 +21,13 @@ process.stdout.write(JSON.stringify({ status: response.status, headers: Object.f
  */
 
 /**
- * Sends a request from a new Node process.
- *
  * @param {Record<string, string>} environment
  * @param {string} url
  * @param {string} [method]
  * @returns {Promise<WebAnswer>}
  */
-export const askFromNode = async (environment, url, method = "GET") => {
-  const { stdout } = await run(process.execPath, ["--input-type=module", "--eval", client, url, method], {
-    env: environment,
-    timeout,
-  });
-  return JSON.parse(stdout);
-};
+export const askFromNode = (environment, url, method = "GET") =>
+  runClient(environment, client, [url, method]);
 
 /**
  * Sends a request with the session of the window. The Content-Security-Policy of the page does not apply to it.
@@ -61,8 +50,10 @@ export const askFromWindow = (app, url) =>
  * @param {Record<string, string>} environment
  * @param {string} hostname
  */
-export const publicKeyOf = async ({ HTTPS_PROXY, NODE_EXTRA_CA_CERTS }, hostname) => {
-  const request = http.request(HTTPS_PROXY, { method: "CONNECT", path: `${hostname}:443`, timeout }).end();
+export const keyFingerprintOf = async ({ HTTPS_PROXY, NODE_EXTRA_CA_CERTS }, hostname) => {
+  const request = http
+    .request(HTTPS_PROXY, { method: "CONNECT", path: `${hostname}:443`, timeout: 30_000 })
+    .end();
   const [, socket] = await once(request, "connect");
   const secureSocket = connect({ socket, servername: hostname, ca: await readFile(NODE_EXTRA_CA_CERTS) });
   await once(secureSocket, "secureConnect");

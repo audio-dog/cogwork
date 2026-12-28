@@ -53,7 +53,9 @@ const makeCertificates = async (folder) => {
   const key = await readFile(path.join(folder, "host.key"));
 
   const makeSecureContext = async (hostname) => {
-    await writeFile(path.join(folder, `${hostname}.ext`), `subjectAltName=DNS:${hostname}\n`);
+    // The prefix keeps a host with the name `ca` away from the files of the authority.
+    const name = `host-${hostname}`;
+    await writeFile(path.join(folder, `${name}.ext`), `subjectAltName=DNS:${hostname}\n`);
     await openssl(
       "x509",
       "-req",
@@ -68,11 +70,11 @@ const makeCertificates = async (folder) => {
       "-set_serial",
       `0x${randomBytes(8).toString("hex")}`,
       "-out",
-      `${hostname}.pem`,
+      `${name}.pem`,
       "-extfile",
-      `${hostname}.ext`,
+      `${name}.ext`,
     );
-    return createSecureContext({ key, cert: await readFile(path.join(folder, `${hostname}.pem`)) });
+    return createSecureContext({ key, cert: await readFile(path.join(folder, `${name}.pem`)) });
   };
   const secureContexts = new Map();
   return {
@@ -83,6 +85,7 @@ const makeCertificates = async (folder) => {
       secureContexts.set(hostname, secureContext);
       return secureContext;
     },
+    certificatesMade: () => Promise.allSettled(secureContexts.values()),
   };
 };
 
@@ -105,8 +108,13 @@ const webFileRefusals = [
     reason: "It is not a full `https:` address.",
   },
   {
-    holds: ({ address }) => address.port !== "",
-    reason: "The proxy answers only the port 443.",
+    holds: ({ address }) => !address.href.startsWith(`https://${address.hostname}/`),
+    reason: "It has a port or a sign-in.",
+  },
+  {
+    // Node and Chromium send a loopback request past the proxy, and TLS names no IP address.
+    holds: ({ address }) => /^(.*\.)?localhost$|^[\d.]+$|^\[/.test(address.hostname),
+    reason: "The host is `localhost` or an IP address.",
   },
   {
     holds: ({ address }, { hosts }) => Object.hasOwn(hosts, address.hostname),
@@ -127,8 +135,6 @@ const webFileRefusals = [
 ];
 
 /**
- * Gives the address of a file, and throws for a file that the proxy cannot give.
- *
  * @param {WebFile} file
  * @param {ProxyHosts} proxyHosts
  */
@@ -162,7 +168,7 @@ const sendFile = (response, { type, bytes }) => {
  * @param {ReadonlyArray<string>} realHosts The hosts that the instance reaches on the real network.
  */
 export const startFakeNetwork = async (folder, hosts, realHosts = []) => {
-  const { authority, fingerprint, secureContextOf } = await makeCertificates(folder);
+  const { authority, fingerprint, secureContextOf, certificatesMade } = await makeCertificates(folder);
   const refused = [];
   const files = new Map();
   const fileHosts = new Set();
@@ -177,9 +183,9 @@ export const startFakeNetwork = async (folder, hosts, realHosts = []) => {
     secureContextOf(hostname).then((secureContext) => done(null, secureContext), done);
   };
   const fakeHosts = https.createServer({ SNICallback: chooseCertificate }, (request, response) => {
-    const handle = hosts[request.headers.host ?? ""];
-    if (handle) return handle(request, response);
-    const address = `https://${request.headers.host}${request.url}`;
+    const { host = "" } = request.headers;
+    if (Object.hasOwn(hosts, host)) return hosts[host](request, response);
+    const address = `https://${host}${request.url}`;
     const file = files.get(address);
     const isAnswered = file !== undefined && ["GET", "HEAD"].includes(request.method);
     if (!isAnswered) return forbid(response, `${request.method} ${address}`);
@@ -196,7 +202,6 @@ export const startFakeNetwork = async (folder, hosts, realHosts = []) => {
       socket.destroy();
     });
     upstream.on("error", () => socket.destroy());
-    socket.on("error", () => upstream.destroy());
     socket.on("close", () => upstream.destroy());
     upstream.write(head);
     socket.pipe(upstream).pipe(socket);
@@ -241,6 +246,8 @@ export const startFakeNetwork = async (folder, hosts, realHosts = []) => {
     close: async () => {
       [...tunnels].forEach((socket) => socket.destroy());
       proxy.closeAllConnections();
+      // The caller removes the folder next, and `openssl` still writes into it.
+      await certificatesMade();
       await new Promise((resolve) => proxy.close(resolve));
     },
   };

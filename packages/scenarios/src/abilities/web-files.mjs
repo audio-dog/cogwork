@@ -17,8 +17,8 @@ import { webFileAddress } from "../fake-network.mjs";
  * @property {(file: WebFile) => Promise<void>} webFile Puts a file at an `https:` address:
  *   `cogwork.webFile({ url: "https://images.example.com/cat.png", type: "image/png", body: bytes })`. It ends when
  *   the proxy has the file. A second call with the same address replaces the file. It rejects for an address that is
- *   not `https:` or that has a port, for a host with a fake of its own (`api.github.com`), and in a live run for a
- *   host of the model.
+ *   not `https:` or that has a port or a sign-in, for `localhost` and an IP address, for a host with a fake of its
+ *   own (`api.github.com`), and in a live run for a host of the model.
  */
 
 /**
@@ -29,25 +29,20 @@ import { webFileAddress } from "../fake-network.mjs";
 
 const started = new WeakSet();
 
-const namingOption = (error) => {
-  throw new Error(`The option \`webFiles\` is wrong. ${error.message}`, { cause: error });
-};
-
 export default ability({
-  prepare: async ({ hosts }, { webFiles = [], live }) => {
+  prepare: ({ hosts }, { webFiles = [], live }) => {
     for (const file of webFiles) {
       try {
         webFileAddress(file, { hosts, realHosts: live?.hosts });
       } catch (error) {
-        namingOption(error);
+        throw new Error(`The option \`webFiles\` is wrong. ${error.message}`, { cause: error });
       }
     }
   },
   onStart: async (_app, { instance, options: { webFiles = [] } }) => {
     if (started.has(instance)) return;
     started.add(instance);
-    // An ability after this one can add a host in `prepare`, so the proxy checks each file again.
-    for (const file of webFiles) await instance.network.webFile(file).catch(namingOption);
+    for (const file of webFiles) await instance.network.webFile(file);
   },
   verbs: ({ instance }) => ({ webFile: instance.network.webFile }),
 });

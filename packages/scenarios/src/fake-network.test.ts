@@ -5,7 +5,7 @@ import { Effect } from "effect";
 import { acquireFakeNetwork } from "./acquire-fake-network.ts";
 import { sendRequests } from "./proxy-requests.mjs";
 import { rejectionOf } from "./rejection-of.ts";
-import { askFromNode, publicKeyOf } from "./web-files-probe.mjs";
+import { askFromNode, keyFingerprintOf } from "./web-files-probe.mjs";
 
 const pricesUrl = "https://prices.example/list.json?version=1";
 const prices = { url: pricesUrl, type: "application/json", body: '{"first":1}' };
@@ -15,7 +15,11 @@ const forbidden = { status: 403, body: "" };
 const refusedFiles = [
   { file: { url: "http://prices.example/" }, reason: "It is not a full `https:` address." },
   { file: { url: "prices.example/list.json" }, reason: "It is not a full `https:` address." },
-  { file: { url: "https://prices.example:8443/" }, reason: "The proxy answers only the port 443." },
+  { file: { url: "https://prices.example:8443/" }, reason: "It has a port or a sign-in." },
+  { file: { url: "https://ada:key@prices.example/" }, reason: "It has a port or a sign-in." },
+  { file: { url: "https://localhost/" }, reason: "The host is `localhost` or an IP address." },
+  { file: { url: "https://10.0.0.1/" }, reason: "The host is `localhost` or an IP address." },
+  { file: { url: "https://[::1]/" }, reason: "The host is `localhost` or an IP address." },
   { file: { url: "https://api.github.com/zen" }, reason: "The host has a fake of its own." },
   {
     file: { url: "https://api.model.example/" },
@@ -45,12 +49,11 @@ describe("the proxy of an instance", () => {
       const answers = yield* Effect.promise(() =>
         sendRequests(environment, [
           { url: pricesUrl },
-          { url: `${pricesUrl}#costs` },
           { url: pricesUrl, method: "POST" },
           { url: "https://prices.example/list.json" },
         ]),
       );
-      assert.deepStrictEqual(answers, [answered, answered, forbidden, forbidden]);
+      assert.deepStrictEqual(answers, [answered, forbidden, forbidden]);
       assert.sameMembers([...refused], [`POST ${pricesUrl}`, "GET https://prices.example/list.json"]);
 
       const headers = { "content-type": "application/json", "content-length": "11" };
@@ -84,11 +87,14 @@ describe("the proxy of an instance", () => {
         "fake.example": () => {},
       });
       yield* Effect.promise(() => webFile(prices));
-      const key = yield* Effect.promise(() => publicKeyOf(environment, "fake.example"));
-      assert.strictEqual(yield* Effect.promise(() => publicKeyOf(environment, "prices.example")), key);
+      const fingerprint = yield* Effect.promise(() => keyFingerprintOf(environment, "fake.example"));
+      assert.strictEqual(
+        yield* Effect.promise(() => keyFingerprintOf(environment, "prices.example")),
+        fingerprint,
+      );
       assert.deepStrictEqual(launchArguments, [
         `--proxy-server=${environment.HTTPS_PROXY}`,
-        `--ignore-certificate-errors-spki-list=${key}`,
+        `--ignore-certificate-errors-spki-list=${fingerprint}`,
       ]);
     }).pipe(Effect.provide(NodeServices.layer)),
   );
