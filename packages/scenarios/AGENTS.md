@@ -115,6 +115,14 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   - Press `Meta` for the modifier key, and not `ControlOrMeta`: that is `Control` on Linux.
   - No option changes the locale, the time zone or the platform. The main process has the platform of the machine.
   - An instance of `pnpm scenarios:open` has only the scroll bar, the locale and the time zone of this list.
+- `await cogwork.quit()` closes the app as a person does, `await cogwork.start()` starts it on the same Data folder
+  with the same clock and fakes, and `await cogwork.restart()` does the two. Between the two calls, change a file,
+  remove a folder or move the clock. Read `cogwork.window` again after a start.
+  - `await cogwork.closeWindow()` and `await cogwork.openWindow()` hide and show the window while the app, the daemon
+    and a turn run on. `await cogwork.windowShows()` tells if it shows. With "Close to hide" off, `closeWindow` ends
+    the app.
+  - `await cogwork.stopDaemon("SIGKILL")` stops the daemon, which the app starts again 3 times at most in one start.
+  - A step, or a Scenario that ends, saves no picture while the window is hidden or the app does not run.
 - No file dialog of the system shows on the screen. Call `cogwork.chooseFiles([paths])`,
   `cogwork.chooseSavePath(path)` or `cogwork.chooseFolder(folder)` before the act that opens the dialog. A
   dialog with no answer is cancelled. `cogwork.fileDialogs()` lists the dialogs that opened. The typedefs
