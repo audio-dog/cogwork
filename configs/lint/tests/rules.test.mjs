@@ -65,7 +65,7 @@ const oxlintRuleCases = [
     reports: {
       code: "import(no-cycle)",
     },
-    rows: "[CS-22]",
+    decisionRows: "[CS-22]",
   },
   {
     count: 3,
@@ -232,7 +232,7 @@ for (const ruleCase of oxlintRuleCases) {
   const fixturePath = (example) => path.join(fixtureRoot, ruleCase.name, `${example}.${ruleCase.extension}`);
   const diagnosticsFor = (example) => oxlintRun.diagnosticsByFile.get(fixturePath(example)) ?? [];
 
-  test(`${ruleCase.name} catches its prohibited pattern ${ruleCase.rows ?? ""}`.trimEnd(), () => {
+  test(`${ruleCase.name} catches its prohibited pattern ${ruleCase.decisionRows ?? ""}`.trimEnd(), () => {
     const reported = diagnosticsFor("invalid-example").filter(matchesReport(ruleCase.reports));
 
     assert.deepEqual(
@@ -256,23 +256,28 @@ const restrictedImportCases = [
   {
     folder: "module-imports",
     refused: 5,
-    rows: "[CS-21, CS-30]",
+    decisionRows: "[CS-21, CS-30]",
     rules: moduleImportOverrides(["chat-queue"])[0].rules,
   },
-  { folder: "unlisted-folder", refused: 1, rows: "[CS-21]", rules: unlistedFolderOverride.rules },
-  { folder: "source-fixtures-import", refused: 1, rows: "[CS-23]", rules: sourceImportOverride.rules },
+  { folder: "unlisted-folder", refused: 1, decisionRows: "[CS-21]", rules: unlistedFolderOverride.rules },
+  {
+    folder: "source-fixtures-import",
+    refused: 1,
+    decisionRows: "[CS-23]",
+    rules: sourceImportOverride.rules,
+  },
 ];
 
 const isRestrictedImport = (diagnostic) => diagnostic.code === "eslint(no-restricted-imports)";
 
-for (const { folder, refused, rows, rules } of restrictedImportCases) {
+for (const { folder, refused, decisionRows, rules } of restrictedImportCases) {
   const run = lintFixturesWithOxlint({ rules });
   const restrictedImportsIn = (example) =>
     (run.diagnosticsByFile.get(path.join(fixtureRoot, folder, `${example}.ts`)) ?? []).filter(
       isRestrictedImport,
     );
 
-  test(`${folder} refuses each restricted import ${rows}`, () => {
+  test(`${folder} refuses each restricted import ${decisionRows}`, () => {
     assert.equal(restrictedImportsIn("invalid-example").length, refused, run.output);
   });
 
@@ -281,7 +286,7 @@ for (const { folder, refused, rows, rules } of restrictedImportCases) {
   });
 }
 
-test("the import rule of a module leaves out a test file and a fixtures file [CS-23]", () => {
+test("[CS-23] the import rule of a module leaves out a test file and a fixtures file", () => {
   const folder = "packages/engine/src/chat-queue";
   const importFromHigherLayer = 'import { runOf } from "../runs/run";\n\nexport const value = runOf;\n';
   const run = lintFilesWithOxlint(
