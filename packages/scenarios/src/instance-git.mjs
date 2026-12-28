@@ -15,10 +15,12 @@ const requireFolder = async (folder) => {
  * Gives the function `cogwork.git` for a home folder.
  *
  * @param {string} home The home folder of the instance.
+ * @param {Record<string, string>} [variables] More variables for Git.
  */
-export const gitOf = (home) => {
+export const gitOf = (home, variables = {}) => {
   // OpenSSH finds the keys of the person through the account and not through `HOME`. The fake remotes are folders.
   const env = {
+    ...variables,
     HOME: home,
     PATH: process.env.PATH,
     GIT_CONFIG_NOSYSTEM: "1",
