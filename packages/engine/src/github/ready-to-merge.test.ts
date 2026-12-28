@@ -13,7 +13,7 @@ import * as Struct from "effect/Struct";
 
 import type { PrSignals } from "../source-control";
 import type { RawPull } from "./client";
-import { isReadyToMerge, readyToMergeArtifact } from "./provider";
+import { isReadyToMerge, readyToMergeArtifact } from "./ready-to-merge";
 
 const pull = (over: Partial<RawPull> = {}): RawPull => ({
   number: 1,

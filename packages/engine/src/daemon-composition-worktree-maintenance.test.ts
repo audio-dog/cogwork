@@ -68,27 +68,27 @@ const withUnansweredPullStates = <A, E, R>(test: (pullStateReads: FetchMock) => 
 };
 
 describe("daemon composition", () => {
-  it.effect("maintains worktrees and reads pull requests once per poll interval", () =>
-    Effect.gen(function* () {
-      const fixture = yield* Fixture;
-      reconcileWorktrees.mockClear();
-      const workspace = yield* registerWorktreeWorkspace();
-      const pullListReads = () =>
-        fixture.fetchStub.mock.calls.filter(([input, init]) => isPullListRead(new Request(input, init)))
-          .length;
-      const readsBeforeHeartbeats = pullListReads();
+  it.effect(
+    "maintains worktrees on the pull request list that the registration read, with no list read of its own",
+    () =>
+      Effect.gen(function* () {
+        const fixture = yield* Fixture;
+        reconcileWorktrees.mockClear();
+        const workspace = yield* registerWorktreeWorkspace();
+        const pullListReads = () =>
+          fixture.fetchStub.mock.calls.filter(([input, init]) => isPullListRead(new Request(input, init)))
+            .length;
+        assert.strictEqual(pullListReads(), 1);
 
-      yield* startHeartbeats();
-      yield* TestClock.adjust("50 seconds");
+        yield* startHeartbeats();
+        yield* TestClock.adjust("50 seconds");
 
-      assert.deepStrictEqual(
-        reconcileWorktrees.mock.calls.map(([workspace]) => workspace.config.id),
-        [workspace],
-      );
-      const heartbeatReads = pullListReads() - readsBeforeHeartbeats;
-      assert.isAbove(heartbeatReads, 0);
-      assert.isAtMost(heartbeatReads, 2);
-    }).pipe(Effect.provide(testLayer()), Effect.scoped),
+        assert.deepStrictEqual(
+          reconcileWorktrees.mock.calls.map(([workspace]) => workspace.config.id),
+          [workspace],
+        );
+        assert.strictEqual(pullListReads(), 1);
+      }).pipe(Effect.provide(testLayer()), Effect.scoped),
   );
 
   it.effect("maintains worktrees while GitHub has not answered the stacked-on pull request read", () =>

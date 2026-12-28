@@ -1,5 +1,4 @@
 import {
-  type PrReviewStatus,
   WorkflowActionArtifact,
   type WorkflowActionOrigin,
   type WorkItem,
@@ -10,13 +9,13 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
-import { checkState } from "../ci";
 import { IssueTrackerError } from "../issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { workspaceOptionReader } from "../provider-trigger-source";
 import { WorkspaceRegistry } from "../registry-service";
+import * as SharedRead from "../shared-read";
+import type { ReadFreshness } from "../shared-read";
 import {
-  type PrSignals,
   type PullRequestContext,
   type PullRequestReviewEvent,
   type PullRequestReviewInput,
@@ -33,17 +32,15 @@ import {
   type GitHubClientService,
   type GitHubRepoRef,
   type RawPull,
-  type ReviewDecision,
   trustedAuthor,
-  writeAccessReviewDecision,
 } from "./client";
 import { wireCodec } from "./markers";
 import { slackReviewTemplate } from "./provider-slack-review-template";
 import { baseBranchOf, openPullRequestsOf, sameRepositoryHead, placeInStackOf } from "./provider-stacks";
 import { pullRequestBelowOf } from "./pull-request-behind-merged";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
+import { type OpenPullsRead, readyToMergeOf } from "./ready-to-merge";
 import {
-  baseDivergenceOf,
   sourceControlTarget,
   type GitHubTargetConfig,
   sourceControlTargetFor,
@@ -55,31 +52,12 @@ interface GitHubTarget extends GitHubTargetConfig {
   readonly actorLogin: string;
 }
 
-export const prReview = (pull: RawPull, decision: ReviewDecision): PrReviewStatus => {
-  if (pull.draft) return "pending";
-  if (decision === "changes-requested") return "changes-requested";
-  if (decision === "approved") return "ready";
-  return "pending";
-};
-
-const pullNumberFromUrl = (url: string) => {
-  const value = url.match(/\/pull\/(\d+)(?:$|[?#])/i)?.[1];
-  return value === undefined ? null : Number.parseInt(value, 10);
-};
-
-export const readyToMergeArtifact = (pull: RawPull, artifacts: ReadonlyArray<WorkflowActionArtifact>) =>
-  artifacts.find(
-    (artifact) => artifact.kind === "PullRequestOpened" && pullNumberFromUrl(artifact.url) === pull.number,
-  ) ?? null;
-
-export const isReadyToMerge = (signals: PrSignals) =>
-  !signals.draft &&
-  signals.checks === "passing" &&
-  signals.baseDivergence !== "conflict" &&
-  signals.review === "ready";
+const pullListKeyOf = ({ owner, name, tokenEnv, connectionId }: GitHubRepoRef) =>
+  [owner.toLowerCase(), name.toLowerCase(), tokenEnv, connectionId].join("\n");
 
 const make = (
   client: GitHubClientService,
+  openPulls: Record<ReadFreshness, OpenPullsRead>,
   registry: Effect.Effect<RegistryState>,
 ): SourceControlProviderService => {
   const authenticatedTarget = Effect.fn("github.authenticatedSourceControlTarget")(function* (
@@ -87,30 +65,6 @@ const make = (
   ) {
     const actorLogin = yield* client.authenticatedLogin(target);
     return { ...target, actorLogin } satisfies GitHubTarget;
-  });
-
-  const observePr = Effect.fn("github.observePr")(function* (target: GitHubTarget, pull: RawPull) {
-    const [checks, reviews, mergeableState] = yield* Effect.all(
-      [
-        client.listCheckRuns(target, pull.headSha),
-        client.listReviews(target, pull.number),
-        client.pullMergeableState(target, pull.number),
-      ],
-      { concurrency: 1 },
-    );
-    const decision = yield* writeAccessReviewDecision(
-      trustedAuthor(client, target, target.actorLogin),
-      reviews,
-    );
-    return {
-      number: pull.number,
-      url: pull.url,
-      review: prReview(pull, decision),
-      checks: checkState(checks),
-      baseDivergence: baseDivergenceOf(mergeableState),
-      waitingSinceMillis: pull.updatedAtMillis,
-      draft: pull.draft,
-    } satisfies PrSignals;
   });
 
   // The final key is the PR number: the higher number is the newer PR, since GitHub numbers them in
@@ -366,53 +320,21 @@ const make = (
     options: [{ system: "github", readers: { reviewer } }],
   };
 
-  const readyToMerge = Effect.fn("github.readyToMerge")(function* (
-    workspace: RegisteredWorkspace,
-    artifacts: ReadonlyArray<WorkflowActionArtifact>,
-  ) {
-    const configuredTarget = sourceControlTargetFor(workspace);
-    if (!configuredTarget) return [];
-    const target = yield* authenticatedTarget(configuredTarget);
-    const opened = (yield* client.listPulls(target)).flatMap((pull) =>
-      Option.fromNullishOr(readyToMergeArtifact(pull, artifacts)).pipe(
-        Option.map((artifact) => ({ pull, artifact })),
-        Option.toArray,
-      ),
-    );
-    const observed = yield* Effect.forEach(
-      opened,
-      ({ pull, artifact }) =>
-        observePr(target, pull).pipe(Effect.map((signals) => ({ pull, artifact, signals }))),
-      { concurrency: 1 },
-    );
-    return observed
-      .filter(({ signals }) => isReadyToMerge(signals))
-      .map(({ pull, artifact, signals }) => ({
-        id: artifact.issue,
-        title: pull.title ?? `Pull request #${pull.number}`,
-        url: pull.url,
-        pr: {
-          number: signals.number,
-          url: signals.url,
-          checks: signals.checks,
-          review: signals.review,
-          baseDivergence: signals.baseDivergence,
-          waitingSinceMillis: signals.waitingSinceMillis,
-        },
-      }));
-  });
-
   const openPullRequests = openPullRequestsOf(client);
 
-  const openPullRequestBranches = (workspace: RegisteredWorkspace) =>
-    sourceControlTargetFor(workspace) === null
-      ? Effect.succeed([])
-      : openPullRequests(workspace).pipe(Effect.map((pulls) => pulls.map(({ headBranch }) => headBranch)));
+  const openPullRequestBranches = Effect.fn("github.openPullRequestBranches")(function* (
+    workspace: RegisteredWorkspace,
+    freshness: ReadFreshness,
+  ) {
+    const target = sourceControlTargetFor(workspace);
+    if (target === null) return [];
+    return (yield* openPulls[freshness](target)).map(({ headRef }) => headRef);
+  });
 
   return {
     triggerSourcesOf: () => [githubPullRequestTriggerSourceOf(client, registry)],
     workflowCatalogContribution: contribution,
-    readyToMerge,
+    readyToMerge: readyToMergeOf(client, openPulls.shared),
     openPullRequestBranches,
     openPullRequests,
     requestBudget: Effect.fn("github.requestBudget")(function* (workspace) {
@@ -497,6 +419,9 @@ export const layer = Layer.effect(
   Effect.gen(function* () {
     const client = yield* GitHubClient;
     const registry = yield* WorkspaceRegistry;
-    return make(client, registry.state);
+    const openPulls = yield* SharedRead.make(pullListKeyOf, (repo: GitHubRepoRef) => client.listPulls(repo));
+    const listPulls: GitHubClientService["listPulls"] = (repo, headBranch) =>
+      headBranch === undefined ? openPulls.fresh(repo) : client.listPulls(repo, headBranch);
+    return make({ ...client, listPulls }, openPulls, registry.state);
   }),
 );

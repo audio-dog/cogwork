@@ -8,8 +8,10 @@ import {
   WorkspaceConfig,
 } from "@cogwork/contracts";
 import { assert, describe, it, vi } from "@effect/vitest";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -24,12 +26,14 @@ import {
   githubPullRequestTriggerSourceOf,
 } from "./github/pull-request-trigger-source";
 import { pullClientLayer } from "./github/trigger-source-fixtures";
-import { IssueTrackerError, type TrackerItem } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
+import { WorkspaceRegistry } from "./registry-service";
 import { RequestCaller } from "./request-budget";
 import { emptyService } from "./source-control";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { item, label, newCommentKey, tracker } from "./tracker-trigger-source-fixtures";
+import { AssigneeGate, layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import {
   conditionStateOf,
   issueHasLabelKey,
@@ -175,6 +179,38 @@ const pullRequestGateCases = [
     admitted: true,
   },
 ];
+
+class BoundRepository extends Context.Service<BoundRepository, Ref.Ref<string>>()(
+  "@cogwork/engine/trigger-observation-assignees.test/BoundRepository",
+) {}
+const boundWorkspaces = (boundRepository: Ref.Ref<string>) =>
+  Effect.map(Ref.get(boundRepository), (repository) => ({
+    workspaces: [{ ...selectedWorkspace, repository }],
+    failures: [],
+  }));
+const rebindingRegistry = (boundRepository: Ref.Ref<string>) => ({
+  state: boundWorkspaces(boundRepository),
+  refresh: boundWorkspaces(boundRepository),
+});
+const rebindingGateLayer = () =>
+  assigneeGateLayer.pipe(
+    Layer.provide([
+      Layer.effect(WorkspaceRegistry, Effect.map(BoundRepository, rebindingRegistry)),
+      Layer.mock(IssueTracker, {
+        observe: () => Effect.succeed([]),
+        assignees: ({ repository }) => Effect.succeed(repository === "acme/old" ? ["owner"] : []),
+      }),
+    ]),
+    Layer.provideMerge(Layer.effect(BoundRepository, Ref.make("acme/old"))),
+  );
+const linkedPullRequestPasses = () =>
+  Effect.flatMap(AssigneeGate, (gate) =>
+    gate.passesAssigneeGate({
+      key: WorkItemRef.cases.PullRequest.make({ workspace: selectedWorkspaceId, number: 7 }),
+      workspace: selectedWorkspaceId,
+      pullRequest: { author: "teammate", headRef: "5-fix", closingIssueNumbers: [] },
+    }),
+  );
 
 describe("TriggerObservation", () => {
   it.effect.each(pullRequestGateCases)("$case", ({ options, pullRequest, admitted }) =>
@@ -441,5 +477,14 @@ describe("TriggerObservation", () => {
           ],
         );
       }).pipe(Effect.scoped),
+  );
+
+  it.effect("reads a linked issue again after the repository of the Workspace changes", () =>
+    Effect.gen(function* () {
+      const beforeChange = yield* linkedPullRequestPasses();
+      yield* Ref.set(yield* BoundRepository, "acme/new");
+
+      assert.deepStrictEqual([beforeChange, yield* linkedPullRequestPasses()], [true, false]);
+    }).pipe(Effect.provideService(RequestCaller, "maintenance"), Effect.provide(rebindingGateLayer())),
   );
 });
