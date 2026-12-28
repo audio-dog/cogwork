@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import http from "node:http";
 import os from "node:os";
@@ -7,7 +8,8 @@ import path from "node:path";
 import { text } from "node:stream/consumers";
 
 import { writeClock } from "./abilities/clock.mjs";
-import { daemonIdFileOf } from "./clock.mjs";
+import { runProgramWithClock } from "./app-lifecycle-probe.mjs";
+import { appliedFileOf, daemonIdFileOf } from "./clock.mjs";
 
 const tsx = path.resolve(import.meta.dirname, "../../../apps/cli/node_modules/tsx/dist/cli.mjs");
 
@@ -104,6 +106,16 @@ export const runThroughTsx = async (offsetMillis) => {
   const reportedId = Number(await readFile(daemonIdFileOf(folder), "utf8"));
   await Promise.all([programs, folder].map(removeFolder));
   return { ...report, reportedId };
+};
+
+/** Runs a program with the clock as a command of the CLI gets it, and tells if it reported a move as the daemon does. */
+export const commandReportsMove = async () => {
+  const folder = await mkdtemp(path.join(os.tmpdir(), "cogwork-clock-"));
+  const { COGWORK_SCENARIO_CLOCK } = await writeClock(folder, process.execPath, 0);
+  await runProgramWithClock(folder);
+  const reports = existsSync(appliedFileOf(COGWORK_SCENARIO_CLOCK));
+  await removeFolder(folder);
+  return reports;
 };
 
 /**

@@ -11,6 +11,7 @@ const run = promisify(execFile);
 const timeout = 30_000;
 
 const abilityModule = JSON.stringify(new URL("./ability.mjs", import.meta.url).href);
+const commandModule = JSON.stringify(new URL("./abilities/command.mjs", import.meta.url).href);
 
 export const probeHost = "probe.example";
 
@@ -73,6 +74,28 @@ export default ability({
 });
 `;
 
+/**
+ * @typedef {object} PreparedCommandVerbs
+ * @property {() => { exitCode: number | null, output: string, environment: Record<string, string> }} preparedCommand
+ */
+
+const preparedCommand = `
+import { ability } from ${abilityModule};
+import { commandEnvironment, startCogworkCommand } from ${commandModule};
+
+const results = new WeakMap();
+
+export default ability({
+  prepare: async (instance) => {
+    const environment = commandEnvironment(instance);
+    const command = startCogworkCommand(instance, []);
+    const exitCode = await command.exitCode;
+    results.set(instance, { exitCode, output: command.output(), environment });
+  },
+  verbs: ({ instance }) => ({ preparedCommand: () => results.get(instance) }),
+});
+`;
+
 const abilityOf = (parts) => `
 import { ability } from ${abilityModule};
 export default ability(${parts});
@@ -80,11 +103,17 @@ export default ability(${parts});
 
 export const abilityFiles = {
   "probe.mjs": probe,
+  "prepared-command.mjs": preparedCommand,
   "same-verb.mjs": abilityOf(`{ verbs: () => ({ probeTitle: () => "a different title" }) }`),
   "same-host.mjs": abilityOf(
     `{ prepare: (instance) => instance.addHosts({ "api.github.com": () => {} }, { provider: "probe" }) }`,
   ),
   "failed-ready.mjs": abilityOf(`{ onReady: () => Promise.reject(new Error("The probe is not ready.")) }`),
+  "first-focus.mjs": abilityOf(`{
+    onWindow: (window) => window.addInitScript(() => {
+      globalThis.firstFocus = document.hasFocus();
+    }),
+  }`),
 };
 
 /** @param {ReadonlyArray<keyof typeof abilityFiles>} names */
