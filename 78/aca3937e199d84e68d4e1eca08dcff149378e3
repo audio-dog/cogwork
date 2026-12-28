@@ -1,0 +1,31 @@
+packages/contracts/GLOSSARY-settings.md
+  s_4c7302ed1747c4::t_d51969108839f4 40-43
+packages/contracts/GLOSSARY.md
+  s_4c7302ed1747c4::t_97998e5c0de57d 17
+packages/contracts/src/index.ts
+  s_ecb830c49c1363::t_c4e4f4ce7b0f02 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "78aca3937e199d84e68d4e1eca08dcff149378e3",
+  "prompts": {},
+  "sessions": {
+    "s_4c7302ed1747c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5dcd34c1-8fbf-409e-933c-b80836e49afc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ecb830c49c1363": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-af9842a6a04d77639",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
