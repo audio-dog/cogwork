@@ -6,6 +6,8 @@
 > **Amendment (2026-12-09).** ADR [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
 > reverses the rule that the engine owns every tracker write of a Run with no person. A write
 > becomes a Tool that the agent calls during the Run. Work Context stays as it is on `main`.
+> The writes of the engine stay on `main` until
+> [#1527](https://github.com/audio-dog/cogwork/issues/1527) closes.
 > [#1527](https://github.com/audio-dog/cogwork/issues/1527) decides the Tools, and
 > [#1526](https://github.com/audio-dog/cogwork/issues/1526) decides if a steer reaches a Run that is
 > in progress.
@@ -83,3 +85,5 @@ that must discover its own brief spends the minutes that are both the latency an
 - Once headless Runs carry no requirement on a tracker MCP server, the duplicate-Linear-surface
   question loses its stakes without a Codex-specific rule. Whether to switch off Harness-native
   connectors wholesale is a separate question about ambient optional context.
+
+Proves: PD-06
