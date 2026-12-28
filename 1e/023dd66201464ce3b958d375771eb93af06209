@@ -1,0 +1,35 @@
+packages/engine/src/cogwork-tools/tool-catalog.ts
+  s_a7dcdd8c0ef835::t_274dfc69e32f16 1-3
+packages/engine/src/cogwork-tools/tool-definition.ts
+  s_a7dcdd8c0ef835::t_4b14be2d43f863 1-105
+packages/engine/src/cogwork-tools/tool-facts.test.ts
+  s_a7dcdd8c0ef835::t_17be15e8d456e6 1-100
+packages/engine/src/cogwork-tools/tool-failure.ts
+  s_a7dcdd8c0ef835::t_66f3d6fcf7cf3a 1-63
+packages/engine/src/cogwork-tools/tool-host-fixtures.ts
+  s_a7dcdd8c0ef835::t_95a7889b8ff7ad 1-55
+packages/engine/src/cogwork-tools/tool-host.test.ts
+  s_a7dcdd8c0ef835::t_36ac51bf4cc698 1-433
+packages/engine/src/cogwork-tools/tool-host.ts
+  s_a7dcdd8c0ef835::t_c801bcf6f255a2 1-169
+packages/engine/src/cogwork-tools/tool-list.test.ts
+  s_a7dcdd8c0ef835::t_58d25bd44dab8f 1-60
+packages/engine/src/cogwork-tools/tool-list.ts
+  s_a7dcdd8c0ef835::t_f22510861687bb 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1e023dd66201464ce3b958d375771eb93af06209",
+  "prompts": {},
+  "sessions": {
+    "s_a7dcdd8c0ef835": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c7fba21-1a88-46bd-b910-f61055083c98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
