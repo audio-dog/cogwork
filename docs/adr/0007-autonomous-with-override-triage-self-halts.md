@@ -61,3 +61,5 @@ The pipeline is **autonomous-with-override**. No blocking approval gate is intro
   this is recorded rather than left implicit. As the audience trends toward casual non-coders, a
   lightweight confirmation step may re-enter for _them_ — this decision is about the maintainer-
   dogfooding phase and the product's default posture.
+
+Proves: PD-04
