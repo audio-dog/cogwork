@@ -1,0 +1,25 @@
+packages/engine/src/workflows/template-stacked-follow-up-github.md
+  s_25595104b497f5::t_771261a8da5d71 1-274
+packages/engine/src/workflows/template-stacked-follow-up-linear.md
+  s_25595104b497f5::t_4d54cd05a63712 1-274
+packages/engine/src/workflows/template-stacked-implement-github.md
+  s_25595104b497f5::t_27c052ac5edab9 1-277
+packages/engine/src/workflows/template-stacked-implement-linear.md
+  s_25595104b497f5::t_3d62f61d2f7a7a 1-278
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a6c6c6321bd32cc99b06f9873c656f5ed3a875a1",
+  "prompts": {},
+  "sessions": {
+    "s_25595104b497f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f7fc9f6f-8faa-415f-afac-039b0d8c5e40",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
