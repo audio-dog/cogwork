@@ -1,0 +1,19 @@
+configs/lint/tests/deletion-list-packages-and-scripts.test.mjs
+  s_2cb790bd49ccf5::t_53a2a5ee3779e8 1-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf9d3b51cb3e5071eecca3ed0a0b88ac470836fa",
+  "prompts": {},
+  "sessions": {
+    "s_2cb790bd49ccf5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0ab4ada1-148c-4c8f-9c14-d11749c992a1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
