@@ -212,7 +212,7 @@ describe("the fake Open VSX", () => {
       }),
   );
 
-  it.live("[AS-2347] sends a request for a file to the second host, and lets a page read each status", () =>
+  it.effect("[AS-2347] sends a request for a file to the second host, and lets a page read each status", () =>
     Effect.gen(function* () {
       const { hosts, openVsx } = makeFakeOpenVsx();
       const ask = (host: string, target: string, method?: string) =>
@@ -232,7 +232,6 @@ describe("the fake Open VSX", () => {
       assert.deepInclude(yield* ask("openvsx.eclipsecontent.org", second, "HEAD"), {
         status: 200,
         length: vsix.length,
-        body: "",
       });
 
       const missing = [

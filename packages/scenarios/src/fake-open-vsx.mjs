@@ -30,7 +30,7 @@ const littleEndian = (fields) =>
 const zipEntryOf = ({ path, text }) => {
   const name = Buffer.from(path);
   const content = Buffer.from(text);
-  const description = littleEndian({
+  const sharedHeader = littleEndian({
     versionNeeded: [2, 20],
     flags: [2, 0],
     noCompression: [2, 0],
@@ -43,13 +43,13 @@ const zipEntryOf = ({ path, text }) => {
     extraFieldLength: [2, 0],
   });
   const signature = littleEndian({ localHeader: [4, 0x04034b50] });
-  return { name, description, local: Buffer.concat([signature, description, name, content]) };
+  return { name, sharedHeader, local: Buffer.concat([signature, sharedHeader, name, content]) };
 };
 
-const directoryRecordOf = ({ name, description }, offset) =>
+const directoryRecordOf = ({ name, sharedHeader }, offset) =>
   Buffer.concat([
     littleEndian({ directoryHeader: [4, 0x02014b50], versionMadeBy: [2, 20] }),
-    description,
+    sharedHeader,
     littleEndian({
       commentLength: [2, 0],
       disk: [2, 0],
@@ -98,6 +98,9 @@ const manifestOf = ({ identity, name, publisher, themes }) =>
     },
   });
 
+const folderOf = ({ publisher, identity }) =>
+  `/${encodeURIComponent(publisher)}/${encodeURIComponent(identity)}`;
+
 const filesOf = (extension) => {
   const { identity, publisher, themes } = extension;
   const manifest = manifestOf(extension);
@@ -108,27 +111,29 @@ const filesOf = (extension) => {
   const vsix = zipOf([{ path: "extension/package.json", text: manifest }, ...themeFiles]);
   const checksum = createHash("sha256").update(vsix).digest("hex");
   const packageName = `${publisher}.${identity}-${version}`;
+  const folder = `${folderOf(extension)}/${version}`;
   return [
     { key: "manifest", name: "package.json", bytes: Buffer.from(manifest) },
     { key: "sha256", name: `${packageName}.sha256`, bytes: Buffer.from(checksum) },
     { key: "download", name: `${packageName}.vsix`, bytes: vsix },
-  ].map(({ key, name, bytes }) => ({ key, name: encodeURIComponent(name), bytes }));
+  ].map(({ key, name, bytes }) => ({
+    key,
+    bytes,
+    registryPath: `/api${folder}/file/${encodeURIComponent(name)}`,
+    path: `${folder}/${encodeURIComponent(name)}`,
+  }));
 };
 
-const makeExtension = ({
-  downloads = 0,
-  rating = 0,
-  date = "2026-01-01T00:00:00Z",
-  description = "",
-  ...given
-}) => {
-  const extension = { ...given, downloads, rating, date, description, identity: identityOf(given.name) };
-  const { publisher, identity } = extension;
-  return {
-    ...extension,
-    folder: `/${encodeURIComponent(publisher)}/${encodeURIComponent(identity)}`,
-    files: filesOf(extension),
+const makeExtension = (given) => {
+  const extension = {
+    downloads: 0,
+    rating: 0,
+    date: "2026-01-01T00:00:00Z",
+    description: "",
+    ...given,
+    identity: identityOf(given.name),
   };
+  return { ...extension, files: filesOf(extension) };
 };
 
 const summaryOf = ({ publisher, identity, name, downloads, rating, date, description }) => ({
@@ -142,16 +147,12 @@ const summaryOf = ({ publisher, identity, name, downloads, rating, date, descrip
   description,
 });
 
-const registryPathOf = ({ folder }, file) => `/api${folder}/${version}/file/${file.name}`;
-
-const filePathOf = ({ folder }, file) => `${folder}/${version}/${file.name}`;
-
 const detailsOf = (extension) => ({
   ...summaryOf(extension),
   license,
   repository: extension.source,
   files: Object.fromEntries(
-    extension.files.map((file) => [file.key, `https://${registryHost}${registryPathOf(extension, file)}`]),
+    extension.files.map(({ key, registryPath }) => [key, `https://${registryHost}${registryPath}`]),
   ),
 });
 
@@ -215,10 +216,10 @@ export const makeFakeOpenVsx = () => {
 
   const listed = () => [...extensions.values()];
 
-  const findFile = (pathOf, pathname) =>
+  const findFile = (method, holds) =>
     listed()
-      .flatMap((extension) => extension.files.map((file) => ({ extension, file })))
-      .find(({ extension, file }) => pathOf(extension, file) === pathname);
+      .flatMap(({ files }) => files)
+      .find((file) => isRead(method) && holds(file));
 
   const search = (response, query) => {
     const parameters = new URLSearchParams(query);
@@ -231,19 +232,17 @@ export const makeFakeOpenVsx = () => {
   const answerRegistry = (response, { method, pathname, query }) => {
     const target = `${method} ${pathname}`;
     if (target === "GET /api/-/search") return search(response, query);
-    const extension = listed().find(({ folder }) => target === `GET /api${folder}`);
+    const extension = listed().find((candidate) => target === `GET /api${folderOf(candidate)}`);
     if (extension !== undefined) return json(response, 200, detailsOf(extension));
-    const found = findFile(registryPathOf, pathname);
-    if (found === undefined || !isRead(method)) return json(response, 404, {});
-    const location = `https://${fileHost}${filePathOf(found.extension, found.file)}`;
-    response.writeHead(302, { location }).end();
+    const file = findFile(method, ({ registryPath }) => registryPath === pathname);
+    if (file === undefined) return json(response, 404, {});
+    response.writeHead(302, { location: `https://${fileHost}${file.path}` }).end();
   };
 
   const answerFile = (response, { method, pathname }) => {
-    const found = findFile(filePathOf, pathname);
-    if (found === undefined || !isRead(method)) return json(response, 404, {});
-    const { bytes } = found.file;
-    response.writeHead(200, { "content-length": bytes.length }).end(bytes);
+    const file = findFile(method, ({ path }) => path === pathname);
+    if (file === undefined) return json(response, 404, {});
+    response.writeHead(200, { "content-length": file.bytes.length }).end(file.bytes);
   };
 
   const listenerOf = (host, answer) => (request, response) => {

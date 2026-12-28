@@ -11,8 +11,6 @@ import { askFromWindow } from "./web-files-probe.mjs";
 const run = promisify(execFile);
 
 /**
- * Reads the JSON files of a package with `unzip` of the machine, which also checks the checksum of each file.
- *
  * @param {string} folder
  * @param {string} content The bytes of the package in Base64.
  * @returns {Promise<Record<string, unknown>>}
@@ -34,8 +32,6 @@ export const readFromWindow = async (app, url) =>
   JSON.parse(Buffer.from((await askFromWindow(app, url)).body, "base64").toString("utf8"));
 
 /**
- * Sends a request to a listener with no proxy and no port, and does not follow a redirect.
- *
  * @param {http.RequestListener} listener
  * @param {string} target
  * @param {string} [method]
