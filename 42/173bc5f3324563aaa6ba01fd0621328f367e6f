@@ -1,0 +1,39 @@
+packages/scenarios/src/abilities/page-faults.mjs
+  s_3f69027d91875d::t_1a73ea41719127 35-36
+packages/scenarios/src/page-faults-probe.mjs
+  s_aa2d7fd3e53a45::t_13cd1c764b945c 29
+packages/scenarios/src/page-faults.instance.test.ts
+  s_25595104b497f5::t_10183bf218c689 6,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "42173bc5f3324563aaa6ba01fd0621328f367e6f",
+  "prompts": {},
+  "sessions": {
+    "s_25595104b497f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f7fc9f6f-8faa-415f-afac-039b0d8c5e40",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3f69027d91875d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0c5b6a3-05c3-44d9-a0f9-f38baab11022",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_aa2d7fd3e53a45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58140b1e-be1a-4999-b801-c55be25f11c2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
