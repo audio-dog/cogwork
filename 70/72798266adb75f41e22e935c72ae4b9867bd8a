@@ -1,0 +1,143 @@
+packages/engine/src/commands-connections.ts
+  s_8e1f654787f36a::t_617ae3459fb545 19
+packages/engine/src/connection-account.test.ts
+  s_8e1f654787f36a::t_9fa37df70814a1 24
+packages/engine/src/connection-fixtures.ts
+  s_8e1f654787f36a::t_61c345bf773fe6 15
+packages/engine/src/connection-readiness.test.ts
+  s_8e1f654787f36a::t_38fc259d63d873 27-31
+packages/engine/src/connection-recovery.test.ts
+  s_8e1f654787f36a::t_8fa39bdd4fdf5b 28
+packages/engine/src/connection-verify.test.ts
+  s_8e1f654787f36a::t_9f739e729d77f3 12
+packages/engine/src/connection-verify.ts
+  s_8e1f654787f36a::t_665941810be422 8
+packages/engine/src/connection.test.ts
+  s_8e1f654787f36a::t_fea5eb8d72353d 11
+packages/engine/src/connection.ts
+  s_8e1f654787f36a::t_fc747fa1f87a0c 26-27
+packages/engine/src/connections/credential-store-client-credentials.test.ts
+  s_b24fffd6c83fad::t_0081767e558aba 29
+packages/engine/src/connections/credential-store-fixtures.ts
+  s_8e1f654787f36a::t_99dcd7c5973c7a 41
+packages/engine/src/connections/credential-store.ts
+  s_b24fffd6c83fad::t_5493020a36de0a 204
+packages/engine/src/connections/granola-login.ts
+  s_8e1f654787f36a::t_fb313917696ffa 5
+packages/engine/src/connections/slack-login.ts
+  s_8e1f654787f36a::t_d991af7b77b7df 5
+packages/engine/src/daemon-composition-fixtures.ts
+  s_8e1f654787f36a::t_2fc38c6462e217 35
+packages/engine/src/daemon-composition-slack-review-fixtures.ts
+  s_8e1f654787f36a::t_fc5eae218e275f 22
+packages/engine/src/daemon-engine.ts
+  s_8e1f654787f36a::t_310eafb3f01faf 21
+packages/engine/src/external-harness-runtime-fixtures.ts
+  s_8e1f654787f36a::t_b5e24ed0750a80 41
+packages/engine/src/github/cli-credential.ts
+  s_03f775d859c4b6::t_ab740e0287905d 14
+packages/engine/src/github/client-transport.test.ts
+  s_03f775d859c4b6::t_27ea3650cecf50 15-16
+packages/engine/src/github/client-transport.ts
+  s_03f775d859c4b6::t_9cc953c5325210 17
+packages/engine/src/granola/granola-http.ts
+  s_03f775d859c4b6::t_e2a0241d80d95a 10
+packages/engine/src/granola/granola-source-adapters.ts
+  s_03f775d859c4b6::t_c0495a2a3abbf7 13
+packages/engine/src/granola/granola-source-fixtures.ts
+  s_8e1f654787f36a::t_33b9d37aba22d9 22
+packages/engine/src/harness.test.ts
+  s_8e1f654787f36a::t_229f2b8b0a8ad8 15
+packages/engine/src/harness.ts
+  s_8e1f654787f36a::t_52b4252ab0fba6 32
+packages/engine/src/index.ts
+  s_8e1f654787f36a::t_06da20d8ad1f88 4-5
+packages/engine/src/linear/account.ts
+  s_03f775d859c4b6::t_7cf19d724a0716 8
+packages/engine/src/linear/client-credentials.test.ts
+  s_03f775d859c4b6::t_37857720f29c09 11
+packages/engine/src/linear/client-credentials.ts
+  s_03f775d859c4b6::t_26eaf4847b5eb8 16-17
+packages/engine/src/linear/client-transport.ts
+  s_03f775d859c4b6::t_cd5fde5d3174f8 8
+packages/engine/src/linear/client.test.ts
+  s_03f775d859c4b6::t_f1b59e6dd874d9 10
+packages/engine/src/linear/client.ts
+  s_03f775d859c4b6::t_577a6992f4656b 8
+packages/engine/src/linear/host.test.ts
+  s_03f775d859c4b6::t_8a564eaf1f3422 23
+packages/engine/src/linear/oauth.ts
+  s_03f775d859c4b6::t_e50edc946a713c 18
+packages/engine/src/linear/request-count-fixtures.ts
+  s_03f775d859c4b6::t_693a477291fdf1 8
+packages/engine/src/magic-patterns-login.ts
+  s_8e1f654787f36a::t_132beebc317c34 5
+packages/engine/src/mcp-skill.test.ts
+  s_8e1f654787f36a::t_837dacf3101a1c 8-12
+packages/engine/src/mcp-skill.ts
+  s_8e1f654787f36a::t_084bdf5f3f47c9 13
+packages/engine/src/notion-login.ts
+  s_8e1f654787f36a::t_4fc0180c9d387c 5
+packages/engine/src/provider-resolve.test.ts
+  s_8e1f654787f36a::t_64cbf8ccd9d666 5
+packages/engine/src/provider-resolve.ts
+  s_8e1f654787f36a::t_27c5f76e3100c0 4
+packages/engine/src/provider-runner-fixtures.ts
+  s_8e1f654787f36a::t_b23640d69634c1 39-43
+packages/engine/src/provider-runner.ts
+  s_8e1f654787f36a::t_32ae596feb4b0e 28
+packages/engine/src/providers.test.ts
+  s_8e1f654787f36a::t_9e7e039ddb31a8 7
+packages/engine/src/providers.ts
+  s_8e1f654787f36a::t_0811487b7d7e86 3-7
+packages/engine/src/run-access.test.ts
+  s_8e1f654787f36a::t_6cfeab3d209606 14
+packages/engine/src/run-access.ts
+  s_8e1f654787f36a::t_1392d5d2c21093 6
+packages/engine/src/run-preparation.test.ts
+  s_8e1f654787f36a::t_d1862a1933a41b 28
+packages/engine/src/slack-source-fixtures.ts
+  s_8e1f654787f36a::t_8805c0d622b22c 17
+packages/engine/src/slack-write.test.ts
+  s_8e1f654787f36a::t_6a2a3999b2a9fc 24
+packages/engine/src/testing/harness-probe-layer.ts
+  s_8e1f654787f36a::t_eb7296eaffdedb 6
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_8e1f654787f36a::t_7e10e039f85203 24
+packages/engine/src/workflow-run-fixtures.ts
+  s_8e1f654787f36a::t_380276df744da4 23
+packages/engine/src/workflow-templates-access.test.ts
+  s_8e1f654787f36a::t_664c63da29cb79 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7072798266adb75f41e22e935c72ae4b9867bd8a",
+  "prompts": {},
+  "sessions": {
+    "s_03f775d859c4b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2bf3424d-137f-4602-bf97-34d79b6aec92",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8e1f654787f36a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ad46e8f2-cda1-48f2-82d5-524a0ba94ad3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b24fffd6c83fad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a95cacbe-4d03-49c7-b245-71839437e0fa",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
