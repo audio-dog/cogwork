@@ -1,0 +1,27 @@
+packages/scenarios/AGENTS.md
+  s_a7dcdd8c0ef835::t_5bb63b9793e88a 113
+packages/scenarios/src/acquire-cogwork.ts
+  s_a7dcdd8c0ef835::t_61b6c19d6bfb2f 3,9-11
+packages/scenarios/src/start-cogwork-probe.mjs
+  s_a7dcdd8c0ef835::t_6fa6401bcc8469 9-10,114,120
+packages/scenarios/src/start-cogwork.instance.test.ts
+  s_a7dcdd8c0ef835::t_87f1f5790ab7a5 25,27,48-59,64,70,73-78,82,91,110,113
+packages/scenarios/vitest.instance.config.ts
+  s_a7dcdd8c0ef835::t_ff49a6fce93433 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "193fb9fcce4d68b042956453453b8f8a7213a037",
+  "prompts": {},
+  "sessions": {
+    "s_a7dcdd8c0ef835": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c7fba21-1a88-46bd-b910-f61055083c98",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
