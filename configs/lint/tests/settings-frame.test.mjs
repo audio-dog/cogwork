@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import path from "node:path";
 import test from "node:test";
+import { pathToFileURL } from "node:url";
 
 import { repoRoot } from "./rule-test-harness.mjs";
 
@@ -15,10 +16,11 @@ registerHooks({
   },
 });
 
-const { settingDefinitions, settingFamilies } =
-  await import("../../../packages/contracts/src/settings/definitions.ts");
-
 const settingsFolder = "packages/contracts/src/settings";
+
+const { settingDefinitions, settingFamilies } = await import(
+  pathToFileURL(path.join(repoRoot, settingsFolder, "definitions.ts")).href
+);
 
 const readText = (file) => readFileSync(path.join(repoRoot, file), "utf8");
 
@@ -97,7 +99,7 @@ test("a module that is not there, one that is not exported and an import from ou
     modules: [
       {
         name: "definitions",
-        text: 'import * as Schema from "effect/Schema";\nimport type { ReactNode } from "react";\nimport { x } from "../../../engine/src/x";\nimport { y } from "../base-schemas";\n',
+        text: 'import * as Schema from "effect/Schema";\nimport { chat } from "@tanstack/ai";\nimport { x } from "../../../engine/src/x";\nimport { y } from "../base-schemas";\n',
       },
       { name: "resolve", text: null },
     ],
@@ -105,7 +107,7 @@ test("a module that is not there, one that is not exported and an import from ou
 
   assert.deepEqual(faults, [
     "the index does not export definitions",
-    "definitions imports react",
+    "definitions imports @tanstack/ai",
     "definitions imports ../../../engine/src/x",
     `${settingsFolder}/resolve.ts is not there`,
   ]);
