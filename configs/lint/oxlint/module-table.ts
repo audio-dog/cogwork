@@ -36,6 +36,7 @@ const leavingTheFolder = ["..", "../**", "./../**"];
 
 const fixtureImports = [
   "./*-fixtures",
+  "./*/*-fixtures",
   "../*-fixtures",
   "../*/*-fixtures",
   "./**/fixtures/**",

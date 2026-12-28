@@ -254,7 +254,7 @@ for (const ruleCase of oxlintRuleCases) {
 const restrictedImportCases = [
   { folder: "module-imports", refused: 5, rules: moduleImportOverrides(["chat-queue"])[0].rules },
   { folder: "unlisted-folder", refused: 1, rules: unlistedFolderOverride.rules },
-  { folder: "source-fixtures-import", refused: 1, rules: sourceImportOverride.rules },
+  { folder: "source-fixtures-import", refused: 2, rules: sourceImportOverride.rules },
 ];
 
 for (const { folder, refused, rules } of restrictedImportCases) {
