@@ -1,0 +1,19 @@
+packages/scenarios/AGENTS.md
+  s_37ab21b2f6cfe4::t_32de1e5ab0aa3a 99-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3aee22505eb48b95aceae118e3ee4d866011cb92",
+  "prompts": {},
+  "sessions": {
+    "s_37ab21b2f6cfe4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aaad48ae68630fe8d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
