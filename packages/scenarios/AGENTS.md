@@ -130,6 +130,8 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   - `await cogwork.closeWindow()` and `await cogwork.openWindow()` hide and show the window while the app, the daemon
     and a turn run on. `await cogwork.windowShows()` tells if it shows. With "Close to hide" off, `closeWindow` ends
     the app.
+  - `await cogwork.blurWindow()` and `await cogwork.focusWindow()` change the focus that the app reads, and the option
+    `focused: false` starts with none. The typedef in `src/abilities/window-focus.mjs` holds the rules.
   - `await cogwork.stopDaemon("SIGKILL")` stops the daemon, which the app starts again 3 times at most in one start.
   - A step, or a Scenario that ends, saves no picture while the window is hidden or the app does not run.
 - No file dialog of the system shows on the screen. Call `cogwork.chooseFiles([paths])`,
