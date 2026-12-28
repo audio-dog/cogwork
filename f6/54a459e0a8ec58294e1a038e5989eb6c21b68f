@@ -1,0 +1,40 @@
+packages/scenarios/src/acquire-fake-github.ts
+  h_46518a29d4dd91 22
+packages/scenarios/src/fake-github-checks.mjs
+  h_46518a29d4dd91 1-2,13,20-29,33,43-48
+packages/scenarios/src/fake-github-commits.mjs
+  h_46518a29d4dd91 27-34,74
+packages/scenarios/src/fake-github-issues.mjs
+  h_46518a29d4dd91 54-60,62,91,95,172,191-202
+packages/scenarios/src/fake-github-people.mjs
+  h_46518a29d4dd91 5-7,9-11,13-16,28-68,70-71
+packages/scenarios/src/fake-github-pull-requests.mjs
+  h_46518a29d4dd91 1,14-15,31,47,61-64,102,104,112,127-128,131-132,138,141-143,147-148,150-151,154-155,171,177-179,181,201,301,303,309-310
+packages/scenarios/src/fake-github-repositories.mjs
+  h_46518a29d4dd91 15,66-76,97-98,101,104,122-123,158-159,166
+packages/scenarios/src/fake-github-repository.mjs
+  h_46518a29d4dd91 10,12-13,15
+packages/scenarios/src/fake-github-requests.mjs
+  h_46518a29d4dd91 1-41
+packages/scenarios/src/fake-github-requests.test.ts
+  h_46518a29d4dd91 1-227
+packages/scenarios/src/fake-github.mjs
+  h_46518a29d4dd91 8,35-36,41-42,58,68-74,99,104-113,128,150,152-153,158-159,198-199,211-212,219,228,232-233,236,238,242-244,255-256,262-264,278
+packages/scenarios/src/fake-github.test.ts
+  h_46518a29d4dd91 98
+packages/scenarios/src/fake-http-probe.mjs
+  h_46518a29d4dd91 4,10-11,15-21
+packages/scenarios/src/fake-http.mjs
+  h_46518a29d4dd91 11-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f654a459e0a8ec58294e1a038e5989eb6c21b68f",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
