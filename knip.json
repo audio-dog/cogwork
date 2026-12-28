@@ -73,6 +73,8 @@
       "project": ["src/**/*.{css,ts,tsx}"]
     },
     "packages/harness": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{ts,tsx}"],
       "ignoreDependencies": ["@cogwork/contracts"]
     }
   },

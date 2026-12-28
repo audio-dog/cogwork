@@ -13,9 +13,9 @@ import {
   type DesktopNotificationStatus,
   desktopNotificationIdOf,
   desktopNotificationLimits,
-} from "../../../shared/ipc";
-import { workflowAttentionAtom } from "../daemon/atoms";
-import { reportRendererError } from "./report-error";
+} from "../../../../shared/ipc";
+import { workflowAttentionAtom } from "../../daemon/atoms";
+import { reportRendererError } from "../report-error";
 
 type NotificationPark = Pick<WorkflowPark, "item" | "summary">;
 
