@@ -1,0 +1,16 @@
+packages/contracts/src/thread/thread-fold-fixtures.ts
+  h_46518a29d4dd91 247,251-252
+packages/contracts/src/thread/thread-fold-operations.test.ts
+  h_46518a29d4dd91 190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d77acc28657d50d48dc6de595aefa474166729bb",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
