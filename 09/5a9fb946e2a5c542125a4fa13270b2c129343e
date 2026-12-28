@@ -1,0 +1,23 @@
+packages/scenarios/src/ability.mjs
+  s_9a0eea40f04c14::t_522306bf70ff31 20
+packages/scenarios/src/instance.mjs
+  s_9a0eea40f04c14::t_a6862091699b16 8,44-45,59,65-67,107,149-151
+packages/scenarios/src/start-cogwork.mjs
+  s_9a0eea40f04c14::t_be5e2216034a1a 46-50,93-94,98,101,145,149,164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "095a9fb946e2a5c542125a4fa13270b2c129343e",
+  "prompts": {},
+  "sessions": {
+    "s_9a0eea40f04c14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "388c270a-9263-488a-941c-e8be9102fc92",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
