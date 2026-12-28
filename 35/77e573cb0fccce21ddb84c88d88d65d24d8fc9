@@ -1,0 +1,19 @@
+packages/scenarios/src/programs.instance.test.ts
+  s_e1d9e3020f083a::t_099cf8d5697561 63,69-71,112-117,120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3577e573cb0fccce21ddb84c88d88d65d24d8fc9",
+  "prompts": {},
+  "sessions": {
+    "s_e1d9e3020f083a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "296ed3f7-d472-4556-a2a0-ada1984c381f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
