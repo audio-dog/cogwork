@@ -1,10 +1,9 @@
-import { ConnectionSource, DaemonEvent, WorkspaceRegistrationError } from "@cogwork/contracts";
+import { DaemonEvent, WorkspaceRegistrationError } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import { Effect, Stream } from "effect";
 
 import { acquireCogwork } from "./acquire-cogwork.ts";
-import { sendUnchecked } from "./daemon-client-probe.mjs";
-import { CommandError, daemonClient } from "./daemon-client.ts";
+import { CommandError, daemonClient, sendCommand } from "./daemon-client.ts";
 import type { Cogwork } from "./start-cogwork.mjs";
 
 const refusedNames = [
@@ -18,7 +17,7 @@ const refusedNames = [
 const githubConnection = {
   establishment: {
     system: "github" as const,
-    source: ConnectionSource.cases.Env.make({ name: "GITHUB_TOKEN" }),
+    source: { _tag: "Env" as const, name: "GITHUB_TOKEN" },
   },
 };
 
@@ -62,8 +61,8 @@ const checkRefusals = Effect.fn("checkRefusals")(function* (cogwork: Cogwork) {
     new WorkspaceRegistrationError({ message: "Workspace checkout path must be absolute" }),
   );
   for (const { command, message } of refusedNames) {
-    const refusal = yield* rejectionOf(() => sendUnchecked(cogwork, command));
-    assert.propertyVal(refusal, "message", message);
+    const refusal = yield* Effect.flip(sendCommand(cogwork.dataFolder, command, undefined));
+    assert.strictEqual(refusal.message, message);
   }
 });
 
