@@ -1,0 +1,19 @@
+pnpm-lock.yaml
+  s_7d8f6a6bd13218::t_7ca7a8d3e07aa6 876-878,5299-5301,10605-10606
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4016b50bf8bf949943b126ad4da3e956babc1ff3",
+  "prompts": {},
+  "sessions": {
+    "s_7d8f6a6bd13218": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "194192e5-fcf7-4e2c-8efc-5253812f25b8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
