@@ -63,12 +63,12 @@ interface SizedItem {
   readonly sizeBytes: number;
 }
 
-function sizeItem(item: HandoffCandidate): SizedItem {
+function sizeItem(item: HandoffCandidate) {
   const text = handoffItemText(item);
   return { kind: item.kind, ref: item.ref, text, sizeBytes: Buffer.byteLength(itemSeparator + text) };
 }
 
-const conversationKinds: ReadonlySet<string> = new Set([
+const conversationKinds = new Set<HandoffCandidate["kind"]>([
   "user-message",
   "assistant-message",
   "proposed-plan",
@@ -96,7 +96,7 @@ const chooseItems = (items: ReadonlyArray<SizedItem>, freeBytes: number) =>
     { freeBytes, chosen: new Set<SizedItem>() },
   ).chosen;
 
-function widestReferences(references: ReadonlyArray<string>, budgetBytes: number) {
+function reservedReferences(references: ReadonlyArray<string>, budgetBytes: number) {
   const widest = references
     .toSorted((a, b) => Buffer.byteLength(b) - Buffer.byteLength(a))
     .slice(0, mostListedReferences);
@@ -132,9 +132,9 @@ export function selectHandoff(input: HandoffSelectionInput): HandoffSelection {
     .map(sizeItem);
   const references = items.map(({ ref }) => ref);
 
-  const widest = widestReferences(references, input.budgetBytes);
+  const reserved = reservedReferences(references, input.budgetBytes);
   const headerBytes = Buffer.byteLength(
-    handoffHeader({ ...input, went: items.length, stayed: items.length, listed: widest }),
+    handoffHeader({ ...input, went: items.length, stayed: items.length, listed: reserved }),
   );
   if (headerBytes > input.budgetBytes) return { _tag: "DoesNotFit" as const, headerBytes };
 
@@ -142,7 +142,7 @@ export function selectHandoff(input: HandoffSelectionInput): HandoffSelection {
   const wentItems = items.filter((item) => chosen.has(item));
   const went = wentItems.map(({ ref }) => ref);
   const stayed = items.filter((item) => !chosen.has(item)).map(({ ref }) => ref);
-  const listed = stayed.slice(Math.max(0, stayed.length - widest.length));
+  const listed = stayed.slice(Math.max(0, stayed.length - reserved.length));
   const header = handoffHeader({ ...input, went: went.length, stayed: stayed.length, listed });
   const text = [header, ...wentItems.map((item) => item.text)].join(itemSeparator);
   return { _tag: "Selected" as const, text, went, stayed, sizeBytes: Buffer.byteLength(text) };

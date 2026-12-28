@@ -72,12 +72,17 @@ function readLine({ thread, canReadThread, stayed }: HeaderCounts) {
     : "You cannot read the items that are not included.";
 }
 
+const textsOfReason = (reason: HandoffReason) =>
+  reason.cause === "rewind"
+    ? { items: partThatStays, files: fileRestoreText(reason.fileRestore) }
+    : { items: earlierPart, files: filesAsTheAgentLeftThem };
+
 export function handoffHeader(header: HeaderCounts & HandoffReason) {
-  const files = header.cause === "rewind" ? fileRestoreText(header.fileRestore) : filesAsTheAgentLeftThem;
+  const { items, files } = textsOfReason(header);
   return joinPresent(
     [
       `Context handoff from Cogwork: ${causeWords[header.cause]}. Thread: ${header.thread}.`,
-      header.cause === "rewind" ? partThatStays : earlierPart,
+      items,
       joinPresent(
         [
           `Items included: ${header.went}. Items not included: ${header.stayed}.`,
@@ -92,12 +97,12 @@ export function handoffHeader(header: HeaderCounts & HandoffReason) {
   );
 }
 
-const leadingHalfOfASurrogatePair = /^[\uDC00-\uDFFF]/;
+const orphanedSurrogateAtStart = /^[\uDC00-\uDFFF]/;
 
 const limitCommandOutput = (output: string) =>
   output.length <= commandOutputCharacters
     ? output
-    : `[truncated]\n${output.slice(-commandOutputCharacters).replace(leadingHalfOfASurrogatePair, "")}`;
+    : `[truncated]\n${output.slice(-commandOutputCharacters).replace(orphanedSurrogateAtStart, "")}`;
 
 const slashOfACommand = /(?<=^|\s)\/(?=[^\s/]+(?:\s|$))/g;
 
