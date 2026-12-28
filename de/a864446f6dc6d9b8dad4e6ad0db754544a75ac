@@ -1,0 +1,31 @@
+packages/scenarios/AGENTS.md
+  s_0ecdcd64687a75::t_60890da7870b38 91
+packages/scenarios/src/daemon-client.instance.test.ts
+  s_0ecdcd64687a75::t_d09e9d71b5f11a 1,6,20,64-65
+packages/scenarios/src/daemon-client.ts
+  s_5be1de46bd7cb1::t_c3a0d5d9943a12 3,17,23,49,53,64,95-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dea864446f6dc6d9b8dad4e6ad0db754544a75ac",
+  "prompts": {},
+  "sessions": {
+    "s_0ecdcd64687a75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c537935-4dd8-452c-8346-99a4dea80218",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5be1de46bd7cb1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ef4d08d-2fe1-4c25-8ef9-00638074e0cc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
