@@ -42,7 +42,7 @@ const pullRequests = `
   { "number": 13, "merged": true, "baseRefName": "stack/part-1", "mergeCommit": { "oid": "merge-13" } }`;
 
 describe("the answer of GitHub", () => {
-  it.effect("gives a ticket only the pull requests that are merged into main", () =>
+  it.effect("gives a ticket only the pull requests that are merged into main [MA-814]", () =>
     Effect.gen(function* () {
       const tickets = yield* ticketsOfIssuePages([page(pullRequests, 3), page("", 0)]);
 

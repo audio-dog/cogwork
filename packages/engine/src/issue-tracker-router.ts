@@ -22,6 +22,8 @@ export const route = (github: IssueTrackerService, linear: IssueTrackerService):
     readTriggerProse: (workspace, id) => forWorkspace(workspace).readTriggerProse(workspace, id),
     labelAppliedAt: (workspace, id, label) => forWorkspace(workspace).labelAppliedAt(workspace, id, label),
     openBlockerIds: (workspace, id) => forWorkspace(workspace).openBlockerIds(workspace, id),
+    labelTimesAndBlockers: (workspace, ids, labels) =>
+      forWorkspace(workspace).labelTimesAndBlockers(workspace, ids, labels),
     listLabels: (workspace) => forWorkspace(workspace).listLabels(workspace),
     assignees: (workspace, id) => forWorkspace(workspace).assignees(workspace, id),
     createIssue: (workspace, input) => forWorkspace(workspace).createIssue(workspace, input),
