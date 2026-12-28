@@ -1,0 +1,19 @@
+packages/scenarios/src/environment-probe.mjs
+  s_487ae597eb88f6::t_e897f0aea358a4 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "24924fb93ab5aa6b67047ee56e4f95a3f68753ee",
+  "prompts": {},
+  "sessions": {
+    "s_487ae597eb88f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e34ac922-fe43-4681-bcb6-f79c72c3a5ba",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
