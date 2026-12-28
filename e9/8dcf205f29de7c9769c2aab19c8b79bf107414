@@ -1,0 +1,23 @@
+packages/scenarios/src/abilities/drag-files.mjs
+  s_9609f9676dc1ee::t_1893111e4509de 1-76
+packages/scenarios/src/drag-files-probe.mjs
+  s_9609f9676dc1ee::t_18f2f8a4556a8e 1-75
+packages/scenarios/src/drag-files.instance.test.ts
+  s_9609f9676dc1ee::t_accfe92a3c6319 1-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e98dcf205f29de7c9769c2aab19c8b79bf107414",
+  "prompts": {},
+  "sessions": {
+    "s_9609f9676dc1ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f70a7db-7e5f-4be8-9492-e2cd89c47ea3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
