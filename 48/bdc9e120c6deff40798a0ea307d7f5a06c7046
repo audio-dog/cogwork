@@ -1,0 +1,19 @@
+configs/lint/tests/scenario-fake-github.test.mjs
+  s_e9841d5f84a73e::t_79a699644b221d 1-163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "48bdc9e120c6deff40798a0ea307d7f5a06c7046",
+  "prompts": {},
+  "sessions": {
+    "s_e9841d5f84a73e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e940c8d6-3a7d-4f5c-b4ab-34447f3b09d6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
