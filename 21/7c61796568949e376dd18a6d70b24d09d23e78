@@ -1,0 +1,19 @@
+configs/lint/tests/scenario-live-run.test.mjs
+  s_fda37997f90e2e::t_0e87b6dfac4058 18,71,74-79,88-89,92,96,106,111,119-120,129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "217c61796568949e376dd18a6d70b24d09d23e78",
+  "prompts": {},
+  "sessions": {
+    "s_fda37997f90e2e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98e98036-2111-4e0b-ae49-fa0889b23749",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
