@@ -1,4 +1,4 @@
-/** @type {ReadonlyArray<{ options: import("./start-cogwork.mjs").CogworkOptions, message: string }>} */
+/** @type {ReadonlyArray<{ options: object, message: string }>} */
 export const refusedStarts = [
   {
     options: { windowSize: { width: 0, height: 1000 } },
@@ -25,29 +25,6 @@ export const readSettings = (window) =>
   }));
 
 /** @param {import("@playwright/test").ElectronApplication} app */
-export const readLaunch = (app) =>
-  app.evaluate(() => ({
-    arguments: process.argv.join(" "),
-    languages: [process.env.LANG, process.env.LC_ALL],
-  }));
-
-/** @param {import("@playwright/test").ElectronApplication} app */
-export const usesDarkColors = (app) => app.evaluate(({ nativeTheme }) => nativeTheme.shouldUseDarkColors);
-
-/**
- * @param {import("@playwright/test").ElectronApplication} app
- * @param {"system" | "light" | "dark"} themeSource
- */
-export const setThemeSource = (app, themeSource) =>
-  app.evaluate(({ nativeTheme }, source) => {
-    nativeTheme.themeSource = source;
-  }, themeSource);
-
-/**
- * Records `shouldUseDarkColors` at each event `updated` of `nativeTheme`.
- *
- * @param {import("@playwright/test").ElectronApplication} app
- */
 export const recordThemeUpdates = async (app) => {
   await app.evaluate(({ nativeTheme }) => {
     globalThis.themeUpdates = [];

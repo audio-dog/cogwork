@@ -3,15 +3,9 @@ import { Effect } from "effect";
 
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import { rejectionOf } from "./rejection-of.ts";
+import { readMainProcess } from "./start-cogwork-probe.mjs";
 import { applicationOf, type Cogwork, startCogwork } from "./start-cogwork.mjs";
-import {
-  readLaunch,
-  readSettings,
-  recordThemeUpdates,
-  refusedStarts,
-  setThemeSource,
-  usesDarkColors,
-} from "./window-probe.mjs";
+import { readSettings, recordThemeUpdates, refusedStarts } from "./window-probe.mjs";
 
 const defaultSettings = {
   width: 1440,
@@ -26,12 +20,13 @@ const defaultSettings = {
 
 const settingsOf = ({ window }: Cogwork) => Effect.promise(() => readSettings(window));
 
-const mainProcessIsDark = (cogwork: Cogwork) => Effect.promise(() => usesDarkColors(applicationOf(cogwork)));
+const mainProcessIsDark = (cogwork: Cogwork) =>
+  Effect.promise(() => applicationOf(cogwork).evaluate(({ nativeTheme }) => nativeTheme.shouldUseDarkColors));
 
 const checkLaunch = Effect.fn("checkLaunch")(function* (cogwork: Cogwork) {
-  const launch = yield* Effect.promise(() => readLaunch(applicationOf(cogwork)));
-  assert.deepStrictEqual(launch.languages, ["en_US.UTF-8", "en_US.UTF-8"]);
-  assert.include(launch.arguments, "-AppleShowScrollBars Always");
+  const { commandLine, environment } = yield* Effect.promise(() => readMainProcess(applicationOf(cogwork)));
+  assert.deepStrictEqual([environment.LANG, environment.LC_ALL], ["en_US.UTF-8", "en_US.UTF-8"]);
+  assert.include(commandLine, "-AppleShowScrollBars Always");
 });
 
 const checkResize = Effect.fn("checkResize")(function* (cogwork: Cogwork) {
@@ -45,11 +40,12 @@ const checkResize = Effect.fn("checkResize")(function* (cogwork: Cogwork) {
 });
 
 const checkColorScheme = Effect.fn("checkColorScheme")(function* (cogwork: Cogwork) {
+  const before = yield* settingsOf(cogwork);
   assert.isFalse(yield* mainProcessIsDark(cogwork));
   const themeUpdates = yield* Effect.promise(() => recordThemeUpdates(applicationOf(cogwork)));
   yield* Effect.promise(() => cogwork.setColorScheme("dark"));
   yield* Effect.promise(() => cogwork.setColorScheme("dark"));
-  assert.deepStrictEqual(yield* settingsOf(cogwork), { ...defaultSettings, width: 600, isDark: true });
+  assert.deepStrictEqual(yield* settingsOf(cogwork), { ...before, isDark: true });
   assert.isTrue(yield* mainProcessIsDark(cogwork));
   assert.deepStrictEqual(yield* Effect.promise(themeUpdates), [true]);
 });
@@ -78,7 +74,11 @@ describe("the window of an instance", () => {
         isDark: true,
       });
       assert.isTrue(yield* mainProcessIsDark(cogwork));
-      yield* Effect.promise(() => setThemeSource(applicationOf(cogwork), "light"));
+      yield* Effect.promise(() =>
+        applicationOf(cogwork).evaluate(({ nativeTheme }) => {
+          nativeTheme.themeSource = "light";
+        }),
+      );
       assert.isFalse(yield* mainProcessIsDark(cogwork));
     }),
   );

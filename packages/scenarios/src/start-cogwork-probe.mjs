@@ -111,7 +111,11 @@ export const exists = (file) =>
 
 /** @param {import("@playwright/test").ElectronApplication} app */
 export const readMainProcess = (app) =>
-  app.evaluate(() => ({ pid: process.pid, environment: { ...process.env } }));
+  app.evaluate(() => ({
+    pid: process.pid,
+    commandLine: process.argv.join(" "),
+    environment: { ...process.env },
+  }));
 
 /** @param {import("@playwright/test").Page} window */
 export const scriptsBeforeProbe = (window) => window.evaluate(() => globalThis.scriptsBeforeProbe);

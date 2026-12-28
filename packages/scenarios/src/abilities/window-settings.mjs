@@ -83,11 +83,11 @@ export default ability({
     setColorScheme: async (colorScheme) => {
       const { app, window, instance } = context;
       requireColorScheme("`setColorScheme`", colorScheme);
-      const present = settings.get(instance);
-      if (present.colorScheme === colorScheme) return;
+      const instanceSettings = settings.get(instance);
+      if (instanceSettings.colorScheme === colorScheme) return;
       await window.emulateMedia({ colorScheme });
       await app.evaluate(changeSystemColorScheme, colorScheme);
-      present.colorScheme = colorScheme;
+      instanceSettings.colorScheme = colorScheme;
     },
   }),
 });
