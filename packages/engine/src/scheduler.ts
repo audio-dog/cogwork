@@ -19,8 +19,8 @@ import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger, type RunLedgerError } from "./run-ledger";
 import { StackSelection } from "./stack-selection";
 import { day } from "./time";
-import { TriggerObservation } from "./trigger-observation";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import { TriggerObservation } from "./triggers/trigger-observation";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import { WorkflowRun, type WorkflowRunOutcome } from "./workflow-run";
 
 const runsInFlight = Metric.gauge("cogwork_scheduler_runs_in_flight", {

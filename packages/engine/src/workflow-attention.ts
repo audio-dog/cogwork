@@ -21,10 +21,10 @@ import * as Predicate from "effect/Predicate";
 
 import { Coordination, type CoordinationView } from "./coordination";
 import { RunLedger } from "./run-ledger";
-import { TriggerObservation } from "./trigger-observation";
-import type { TriggerAdmissionWithoutProse } from "./trigger-observation-admission";
-import { TriggerObservationStore } from "./trigger-observation-store";
-import { type TriggerEventWithoutProse, TriggerEventPayloadWithoutProse } from "./trigger-source";
+import { TriggerObservation } from "./triggers/trigger-observation";
+import type { TriggerAdmissionWithoutProse } from "./triggers/trigger-observation-admission";
+import { TriggerObservationStore } from "./triggers/trigger-observation-store";
+import { type TriggerEventWithoutProse, TriggerEventPayloadWithoutProse } from "./triggers/trigger-source";
 import { Workflows } from "./workflow";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 

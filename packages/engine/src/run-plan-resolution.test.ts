@@ -25,7 +25,7 @@ import {
   resolvedPlan,
 } from "./run-plan-resolution-fixtures";
 import { enginePushCommands } from "./tools/policy";
-import { TriggerEventPayload } from "./trigger-source";
+import { TriggerEventPayload } from "./triggers/trigger-source";
 
 const encodePlan = Schema.encodeEffect(RunPlan);
 const requestOnly = "Run Workflow Operation: Implement";

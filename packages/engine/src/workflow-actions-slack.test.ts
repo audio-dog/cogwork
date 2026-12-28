@@ -17,7 +17,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 
 import { RequestCaller } from "./request-budget";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import { actionEntryFor } from "./workflow-action-registry";
 
 const admissionFor = (ref: WorkItemRef): TriggerAdmission => {

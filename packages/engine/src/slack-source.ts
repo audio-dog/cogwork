@@ -25,15 +25,20 @@ import {
   slackSession,
   timestampMillis,
 } from "./slack-client";
-import { hydratedThread, mentionedUserIds, resolvedWorkContext, rootTimestampOf } from "./slack-work-context";
+import {
+  hydratedThread,
+  mentionedUserIds,
+  resolvedWorkContext,
+  rootTimestampOf,
+} from "./slack/slack-work-context";
 import {
   SourceFailure,
   type TriggerEntry,
   type TriggerEvent,
   type TriggerSource,
   type TriggerSubscription,
-} from "./trigger-source";
-import type { SystemOptions } from "./workflow-options";
+} from "./triggers/trigger-source";
+import type { SystemOptions } from "./triggers/workflow-options";
 
 const mentionedKey = WorkflowCatalogKey.make("slack.i-am-mentioned");
 const ambientKey = WorkflowCatalogKey.make("slack.message-in-channel");

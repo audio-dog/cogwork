@@ -15,7 +15,7 @@ import * as Stream from "effect/Stream";
 import type { ConnectionStoreService } from "./connection";
 import { readJsonEventStream } from "./json-event-stream";
 import { retryAfterWait } from "./request-budget";
-import { SourceFailure } from "./trigger-source";
+import { SourceFailure } from "./triggers/trigger-source";
 
 export interface SlackSession {
   readonly team: string;

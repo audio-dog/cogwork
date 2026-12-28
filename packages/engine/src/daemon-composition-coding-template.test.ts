@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 
 import { enableGithubCodingPipeline, Fixture, testLayer } from "./daemon-composition-fixtures";
 import { Scheduler } from "./scheduler";
-import { TriggerObservation } from "./trigger-observation";
+import { TriggerObservation } from "./triggers/trigger-observation";
 
 const isLabelWrite = (request: Request) =>
   request.method === "POST" && request.url.endsWith("/issues/1/labels");

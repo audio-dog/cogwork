@@ -18,7 +18,7 @@ import { RequestCaller } from "./request-budget";
 import * as RestackPullRequestTool from "./restack-pull-request-tool";
 import { type PullRequestContext, SourceControlProvider } from "./source-control";
 import * as StackStateTool from "./stack-state-tool";
-import { runWorkItemOf, type TriggerAdmission } from "./trigger-observation-admission";
+import { runWorkItemOf, type TriggerAdmission } from "./triggers/trigger-observation-admission";
 import * as VerifyPublicationTool from "./verify-publication-tool";
 import type { EngineToolName } from "./workflow-action-entry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";

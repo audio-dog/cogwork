@@ -25,7 +25,7 @@ import {
   testLayer,
   session,
 } from "./slack-source-fixtures";
-import { SourceFailure } from "./trigger-source";
+import { SourceFailure } from "./triggers/trigger-source";
 
 describe("Slack Trigger source", () => {
   it.effect("reports the Slack Connection refresh failure", () =>

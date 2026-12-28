@@ -25,10 +25,13 @@ import * as Struct from "effect/Struct";
 import { Coordination, type CoordinationService, fold } from "./coordination";
 import { layer as daemonEventBusLayer } from "./daemon-event-bus";
 import { RunLedger, layerMemory as runLedgerLayer } from "./run-ledger";
-import { TriggerObservation } from "./trigger-observation";
-import type { TriggerAdmission } from "./trigger-observation-admission";
-import { memoryTriggerObservationStoreLayer, TriggerObservationStore } from "./trigger-observation-store";
-import { TriggerEventPayload, type TriggerEventWithoutProse } from "./trigger-source";
+import { TriggerObservation } from "./triggers/trigger-observation";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
+import {
+  memoryTriggerObservationStoreLayer,
+  TriggerObservationStore,
+} from "./triggers/trigger-observation-store";
+import { TriggerEventPayload, type TriggerEventWithoutProse } from "./triggers/trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
 import {
   WorkflowActionPlanStore,

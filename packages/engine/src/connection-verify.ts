@@ -7,7 +7,7 @@ import * as Schema from "effect/Schema";
 
 import type { Credential } from "./credential-store";
 import { GitHubClient } from "./github/client";
-import { type GranolaHttpFailure, layer as mcpHttpLayer, McpHttp } from "./granola-http";
+import { type GranolaHttpFailure, layer as mcpHttpLayer, McpHttp } from "./granola/granola-http";
 import { verifyCredential as verifyLinear } from "./linear/client-transport";
 import { mcpInitializeRequest } from "./mcp-server-verify";
 

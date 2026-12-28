@@ -10,7 +10,7 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 
 import type { CoordinationView } from "./coordination";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import { WorkflowActionPlanExecution } from "./workflow-action-plan";
 import { fanOutAdmission } from "./workflow-run-admission";
 

@@ -16,7 +16,7 @@ import {
   subscription,
   triggerId,
   ungatedWorkspace,
-} from "../trigger-observation-fixtures";
+} from "../triggers/trigger-observation-fixtures";
 import { GitHubClient, type GitHubClientService, type RawPull } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import { pullClientLayer, pullDetail, trustedPull } from "./trigger-source-fixtures";

@@ -38,10 +38,14 @@ import { RunPlanResolution, readyHarness, readyWorktreeSetup, resolveRunPlan } f
 import { CheckoutRefused, make as makeRunPreparation, selectedWorkspaceIds } from "./run-preparation";
 import { RunRecorder } from "./run-recorder";
 import { ToolGate } from "./tool-gate";
-import { TriggerObservation } from "./trigger-observation";
-import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
-import { TriggerObservationStore } from "./trigger-observation-store";
-import { Recheck, TriggerEventPayload } from "./trigger-source";
+import { TriggerObservation } from "./triggers/trigger-observation";
+import {
+  runWorkItemOf,
+  runWorkspaceOf,
+  type TriggerAdmission,
+} from "./triggers/trigger-observation-admission";
+import { TriggerObservationStore } from "./triggers/trigger-observation-store";
+import { Recheck, TriggerEventPayload } from "./triggers/trigger-source";
 import { Workflows } from "./workflow";
 import { itemWorkspaceOf } from "./workflow-action-entry";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";

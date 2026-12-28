@@ -17,8 +17,8 @@ import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
-import { make } from "./trigger-observation";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import { make } from "./triggers/trigger-observation";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import {
   coordinationService,
   event,
@@ -30,9 +30,12 @@ import {
   workflowId,
   workflowService,
   observationServicesLayer,
-} from "./trigger-observation-fixtures";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
-import { type TriggerEvent, TriggerSources } from "./trigger-source";
+} from "./triggers/trigger-observation-fixtures";
+import {
+  makeMemoryTriggerObservationStore,
+  TriggerObservationStore,
+} from "./triggers/trigger-observation-store";
+import { type TriggerEvent, TriggerSources } from "./triggers/trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
 
 const observeWaitingOrder = Effect.fn("TriggerObservationTest.observeWaitingOrder")(function* () {

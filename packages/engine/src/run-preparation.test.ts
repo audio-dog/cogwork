@@ -50,7 +50,7 @@ import {
   noInitializeEndpoint,
   toolGateTestLayer,
 } from "./tool-gate-fixtures";
-import { TriggerAdmission } from "./trigger-observation-admission";
+import { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
 import { type EnsureOptions, WorktreeManager } from "./worktree";
 

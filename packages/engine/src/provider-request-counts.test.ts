@@ -26,11 +26,11 @@ import {
   fakeLinearClientLayer,
   fakeLinearWorkspace,
 } from "./linear/request-count-fixtures";
-import { blockersHaveOpenPullRequestsFilter } from "./provider-trigger-source";
 import { RequestCaller } from "./request-budget";
 import { countingFetch } from "./testing/provider-request-counting";
-import { trackerTriggerSourceOf } from "./tracker-trigger-source";
-import type { TriggerSource, TriggerSubscription } from "./trigger-source";
+import { blockersHaveOpenPullRequestsFilter } from "./triggers/provider-trigger-source";
+import { trackerTriggerSourceOf } from "./triggers/tracker-trigger-source";
+import type { TriggerSource, TriggerSubscription } from "./triggers/trigger-source";
 
 const fixtureStartMillis = Date.UTC(2026, 10, 1);
 const pollStartMillis = Date.UTC(2026, 11, 1);

@@ -17,8 +17,8 @@ import * as Struct from "effect/Struct";
 import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { RunLedger } from "./run-ledger";
-import type { TriggerAdmission } from "./trigger-observation-admission";
-import { TriggerObservationStoreError } from "./trigger-observation-store";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
+import { TriggerObservationStoreError } from "./triggers/trigger-observation-store";
 import type { WorkflowsService } from "./workflow";
 import { admission, granolaAdmission } from "./workflow-run-admissions-fixtures";
 import {

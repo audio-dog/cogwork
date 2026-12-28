@@ -16,7 +16,7 @@ import { Git, GitError, type GitOperationInProgress, type GitOperationRecord, ty
 import { HarnessError } from "./harness";
 import { emptyRegistry } from "./projector";
 import { RunLedger } from "./run-ledger";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { document, reviewWorkspace, workflowServiceWith } from "./workflow-run-documents-fixtures";
 import { type HarnessBehavior, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";

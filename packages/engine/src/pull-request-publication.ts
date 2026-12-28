@@ -37,7 +37,7 @@ import {
   type WorkflowPullRequestInput,
 } from "./source-control";
 import { blockerPullRequests } from "./stack-selection";
-import { stackPullRequestOf } from "./tracker-trigger-source-stack";
+import { stackPullRequestOf } from "./stacks/tracker-trigger-source-stack";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
 import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";

@@ -10,7 +10,12 @@ import * as TestClock from "effect/testing/TestClock";
 
 import type { OpenPullRequest, SourceControlProviderService } from "../source-control";
 import { StackSelection } from "../stack-selection";
-import { ItemRead, isConditionState, type TriggerEvent, type ConditionState } from "../trigger-source";
+import {
+  ItemRead,
+  isConditionState,
+  type TriggerEvent,
+  type ConditionState,
+} from "../triggers/trigger-source";
 import { GitHubClient } from "./client";
 import {
   firstIssueId,

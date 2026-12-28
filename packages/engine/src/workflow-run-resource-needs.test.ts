@@ -10,7 +10,7 @@ import * as Ref from "effect/Ref";
 
 import { RunLedger } from "./run-ledger";
 import { noInitializeEndpoint } from "./tool-gate-fixtures";
-import { TriggerObservation } from "./trigger-observation";
+import { TriggerObservation } from "./triggers/trigger-observation";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
 

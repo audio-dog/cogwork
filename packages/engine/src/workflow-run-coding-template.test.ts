@@ -28,7 +28,7 @@ import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalo
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
 import { emptyService as emptySourceControl, SourceControlProvider } from "./source-control";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import type { WorkflowsService } from "./workflow";
 import { cogworkWorkflowCatalogContribution } from "./workflow-catalog";
 import {

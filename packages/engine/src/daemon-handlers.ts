@@ -49,7 +49,7 @@ import { RequestBudget } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { Scheduler } from "./scheduler";
 import { previewStartOver, startOver } from "./start-over";
-import { TriggerObservation } from "./trigger-observation";
+import { TriggerObservation } from "./triggers/trigger-observation";
 import { Workflows } from "./workflow";
 import { WorkflowAttention } from "./workflow-attention";
 import { WorkflowNotifications } from "./workflow-notification";

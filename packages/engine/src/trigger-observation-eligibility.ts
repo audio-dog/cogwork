@@ -21,8 +21,9 @@ import * as Semaphore from "effect/Semaphore";
 
 import { Coordination, type CoordinationGate, type CoordinationView, defaultClaimant } from "./coordination";
 import { CoordinationWrites } from "./coordination-writes";
-import { providerPollInterval } from "./provider-trigger-source";
 import type { StackSelection } from "./stack-selection";
+import { liveRejectionsOf, queueOf, readyOf, type Rejection, Verdict } from "./trigger-observation-verdict";
+import { providerPollInterval } from "./triggers/provider-trigger-source";
 import {
   admissionIsOlder,
   admissionKey,
@@ -31,17 +32,16 @@ import {
   revisionAdvancedParks,
   sameSubscription,
   type TriggerAdmission,
-} from "./trigger-observation-admission";
+} from "./triggers/trigger-observation-admission";
 import {
   type ConditionState,
   decisionOf,
   isConditionMatchRow,
   without,
-} from "./trigger-observation-condition-state";
-import { TriggerObservationStore } from "./trigger-observation-store";
-import { failingFilterReasons, fingerprintOf } from "./trigger-observation-subscriptions";
-import { liveRejectionsOf, queueOf, readyOf, type Rejection, Verdict } from "./trigger-observation-verdict";
-import type { TriggerEvent, TriggerSource, TriggerSubscription } from "./trigger-source";
+} from "./triggers/trigger-observation-condition-state";
+import { TriggerObservationStore } from "./triggers/trigger-observation-store";
+import { failingFilterReasons, fingerprintOf } from "./triggers/trigger-observation-subscriptions";
+import type { TriggerEvent, TriggerSource, TriggerSubscription } from "./triggers/trigger-source";
 import { Workflows } from "./workflow";
 import { operationKeyOf } from "./workflow-run-admission";
 

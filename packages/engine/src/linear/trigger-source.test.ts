@@ -22,11 +22,16 @@ import { openPullRequestsOf } from "../github/provider-stacks";
 import type { RegisteredWorkspace } from "../projector";
 import { emptyService, type OpenPullRequest, type SourceControlProviderService } from "../source-control";
 import { StackSelection } from "../stack-selection";
-import { trackerTriggerSourceOf } from "../tracker-trigger-source";
-import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
-import { matchTriggerEvent } from "../trigger-observation-subscriptions";
-import { isConditionState, ItemRead, type TriggerEvent, type TriggerSubscription } from "../trigger-source";
-import { workflowOptionsOf } from "../workflow-options";
+import { trackerTriggerSourceOf } from "../triggers/tracker-trigger-source";
+import { triggerEventsOf } from "../triggers/tracker-trigger-source-fixtures";
+import { matchTriggerEvent } from "../triggers/trigger-observation-subscriptions";
+import {
+  isConditionState,
+  ItemRead,
+  type TriggerEvent,
+  type TriggerSubscription,
+} from "../triggers/trigger-source";
+import { workflowOptionsOf } from "../triggers/workflow-options";
 import { LinearClient, type LinearClientService } from "./client";
 import type { ObservedRawIssue } from "./client-issue-mapping";
 import { issueReadsOf } from "./host";

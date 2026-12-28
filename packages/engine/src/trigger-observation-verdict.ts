@@ -8,7 +8,7 @@ import {
   queuedItemOf,
   queueEntryOf,
   type TriggerAdmission,
-} from "./trigger-observation-admission";
+} from "./triggers/trigger-observation-admission";
 
 export type Verdict = Data.TaggedEnum<{
   Ready: { readonly admission: TriggerAdmission; readonly actedOn: boolean };

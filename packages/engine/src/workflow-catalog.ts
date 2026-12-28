@@ -5,10 +5,10 @@ import * as Layer from "effect/Layer";
 
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import { SourceControlProvider } from "./source-control";
-import { type TriggerSource, TriggerSources } from "./trigger-source";
+import { type TriggerSource, TriggerSources } from "./triggers/trigger-source";
+import type { SystemOptions } from "./triggers/workflow-options";
 import { registeredActionRowsFor } from "./workflow-action-registry";
 import { issueTrackerApps } from "./workflow-actions-issue";
-import type { SystemOptions } from "./workflow-options";
 
 export interface WorkflowCatalogContribution {
   readonly entries: ReadonlyArray<WorkflowCatalogEntry>;

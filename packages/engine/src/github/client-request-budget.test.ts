@@ -3,8 +3,8 @@ import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { TestClock } from "effect/testing";
 
-import { sourceFailure } from "../provider-trigger-source";
 import { RequestBudget, RequestCaller } from "../request-budget";
+import { sourceFailure } from "../triggers/provider-trigger-source";
 import { GitHubClient } from "./client";
 import { issueResponse, jsonResponse, repo, requestUrl, withFetchClient } from "./client-fixtures";
 

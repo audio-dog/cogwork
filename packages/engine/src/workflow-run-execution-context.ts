@@ -10,7 +10,7 @@ import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { SlackWrite } from "./slack-write";
 import { SourceControlProvider } from "./source-control";
-import { TriggerObservationStore } from "./trigger-observation-store";
+import { TriggerObservationStore } from "./triggers/trigger-observation-store";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorkflowNotifications } from "./workflow-notification";

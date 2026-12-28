@@ -3,8 +3,8 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { TestClock } from "effect/testing";
 
-import { scriptedSource } from "./scripted-source";
-import { trackerTriggerEntries, trackerTriggerFilters } from "./tracker-trigger-source";
+import { scriptedSource } from "./testing/scripted-source";
+import { trackerTriggerEntries, trackerTriggerFilters } from "./triggers/tracker-trigger-source";
 import {
   conditionStateOf,
   issueHasLabelKey,
@@ -14,8 +14,8 @@ import {
   notBlockedVerdict,
   selectedEvent,
   selectedIssueId,
-} from "./trigger-observation-fixtures";
-import type { ConditionState } from "./trigger-source";
+} from "./triggers/trigger-observation-fixtures";
+import type { ConditionState } from "./triggers/trigger-source";
 
 const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* (
   reason: string | null = null,

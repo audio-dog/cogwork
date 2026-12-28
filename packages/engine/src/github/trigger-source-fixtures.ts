@@ -14,13 +14,13 @@ import * as Layer from "effect/Layer";
 
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { emptyService, type SourceControlProviderService } from "../source-control";
-import { trackerTriggerSourceOf } from "../tracker-trigger-source";
+import { trackerTriggerSourceOf } from "../triggers/tracker-trigger-source";
 import {
   type ConditionState,
   isConditionState,
   type TriggerEvent,
   type TriggerSubscription,
-} from "../trigger-source";
+} from "../triggers/trigger-source";
 import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
 import {
   GitHubClient,

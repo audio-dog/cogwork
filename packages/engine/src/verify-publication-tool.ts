@@ -9,7 +9,7 @@ import type { RegisteredWorkspace } from "./projector";
 import { failedAt, withFailureAsData } from "./pull-request-publication-failure";
 import { type OpenPullRequest, SourceControlProvider } from "./source-control";
 import { blockerPullRequests, type StackPullRequest } from "./stack-selection";
-import { stackPullRequestOf } from "./tracker-trigger-source-stack";
+import { stackPullRequestOf } from "./stacks/tracker-trigger-source-stack";
 import type { RunPromise } from "./worktree-setup-tool";
 
 const inputSchema = Schema.toStandardJSONSchemaV1(Schema.toStandardSchemaV1(Schema.Struct({})));

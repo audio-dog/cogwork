@@ -15,7 +15,7 @@ import { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import type { RequestCaller } from "./request-budget";
 import type { ReadFreshness } from "./shared-read";
-import type { TriggerSource } from "./trigger-source";
+import type { TriggerSource } from "./triggers/trigger-source";
 import type { WorkflowCatalogContribution } from "./workflow-catalog";
 
 export type PrSignals = PrSummary & { readonly draft: boolean };

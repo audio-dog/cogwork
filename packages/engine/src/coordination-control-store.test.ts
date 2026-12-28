@@ -23,8 +23,8 @@ import { CoordinationGate } from "./coordination";
 import { verifyCoordinationContract } from "./coordination-contract";
 import { makeControlStoreCoordination } from "./coordination-control-store";
 import { StackSelection } from "./stack-selection";
-import { event, subscription } from "./trigger-observation-fixtures";
-import { makeControlStoreTriggerObservationStore } from "./trigger-observation-store";
+import { event, subscription } from "./triggers/trigger-observation-fixtures";
+import { makeControlStoreTriggerObservationStore } from "./triggers/trigger-observation-store";
 
 const item = WorkItemRef.cases.SlackMessage.make({ team: "T1", channel: "C1", ts: "1234.5" });
 const issue = WorkItemRef.cases.Issue.make({

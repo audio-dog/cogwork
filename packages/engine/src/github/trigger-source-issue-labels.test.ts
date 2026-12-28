@@ -5,11 +5,11 @@ import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
 import { IssueTrackerError } from "../issue-tracker";
-import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
-import { matchTriggerEvent } from "../trigger-observation-subscriptions";
-import { ItemRead, type TriggerSubscription } from "../trigger-source";
+import { triggerEventsOf } from "../triggers/tracker-trigger-source-fixtures";
+import { matchTriggerEvent } from "../triggers/trigger-observation-subscriptions";
+import { ItemRead, type TriggerSubscription } from "../triggers/trigger-source";
+import { workflowOptionsOf } from "../triggers/workflow-options";
 import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
-import { workflowOptionsOf } from "../workflow-options";
 import { GitHubClient, type GitHubClientService, type RawIssue } from "./client";
 import {
   firstIssueId,

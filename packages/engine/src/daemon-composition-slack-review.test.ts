@@ -26,7 +26,7 @@ import {
   slackReviewServerTestLayer,
 } from "./daemon-composition-slack-review-fixtures";
 import { Scheduler } from "./scheduler";
-import { TriggerObservation } from "./trigger-observation";
+import { TriggerObservation } from "./triggers/trigger-observation";
 
 describe("daemon composition", () => {
   it.effect("runs the Slack review template through the composed daemon", () =>

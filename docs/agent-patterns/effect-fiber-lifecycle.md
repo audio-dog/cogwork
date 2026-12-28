@@ -129,7 +129,7 @@ The one smell: a bare `Effect.never` outside any scope, used as a lazy "keep the
 - `node_modules/effect/src/internal/effect.ts`: `Effect.never` is `callback<never>(constVoid)` — suspended, interruptible, resource-free.
 - `node_modules/effect/src/Layer.ts`: `Layer.launch` is `scoped(andThen(build(self), never))`.
 - `packages/engine/src/scheduler.ts`: `FiberSet` with `awaitEmpty`, `clear`, and interrupt-aware crash reporting — the in-repo exemplar.
-- `packages/engine/src/trigger-observation.ts`: one supervised `FiberMap` fiber per Trigger source, keyed by source id, restarted after a `SourceFailure` — the in-repo exemplar of this pattern's supervision section.
+- `packages/engine/src/triggers/trigger-observation.ts`: one supervised `FiberMap` fiber per Trigger source, keyed by source id, restarted after a `SourceFailure` — the in-repo exemplar of this pattern's supervision section.
 - `packages/engine/src/run-control.ts`: the in-repo `FiberMap` registry keyed by run id (`cancel` must still read-and-interrupt in one atomic step, not `has` then `remove`).
 - `packages/engine/src/tools/owned-tools.ts`: the Promise-shaped tool boundary.
 - `apps/cli/src/platform.ts`: the `git rebase --abort` cleanup wired through `Effect.onError` — the source of this doc's example.

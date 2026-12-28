@@ -9,8 +9,8 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { isTriggerEvent } from "../tracker-trigger-source-fixtures";
-import type { TriggerEvent } from "../trigger-source";
+import { isTriggerEvent } from "../triggers/tracker-trigger-source-fixtures";
+import type { TriggerEvent } from "../triggers/trigger-source";
 import { GitHubClient, type GitHubClientService, type RawIssue } from "./client";
 import {
   firstIssueId,

@@ -47,9 +47,9 @@ import * as Struct from "effect/Struct";
 import { ControlStore } from "./control-store";
 import { DaemonEventBus } from "./daemon-event-bus";
 import { Harness } from "./harness";
+import { workflowOptionsOf } from "./triggers/workflow-options";
 import { firstPartyInstructionPackages, WorkflowCatalogContributions } from "./workflow-catalog";
 import { MachineReadinessSource } from "./workflow-machine-readiness";
-import { workflowOptionsOf } from "./workflow-options";
 
 type WorkflowsError = ControlStoreFailure | WorkflowFailure;
 
