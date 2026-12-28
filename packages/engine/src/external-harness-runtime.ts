@@ -269,11 +269,16 @@ const abortOnReturn = <Value>(stream: AsyncIterable<Value>, abortController: Abo
   },
 });
 
-const childRequest = (request: ExternalHarnessResolvedRequest, model: string) =>
+const childSelection = (parent: ExternalHarnessSelection, parentNativeModel: string, model: string) => {
+  const inheritsParent = model === parentNativeModel || model === parent.model;
+  return inheritsParent ? parent : { model, options: {} };
+};
+
+const childRequest = (request: ExternalHarnessResolvedRequest, selection: ExternalHarnessSelection) =>
   ({
     ...request,
     identity: { ...request.identity, resumeHandle: null },
-    selection: { model, options: model === request.selection.model ? request.selection.options : {} },
+    selection,
     tools: [],
     subagents: [],
   }) satisfies ExternalHarnessResolvedRequest;
@@ -315,7 +320,7 @@ const openChat = <Adapter extends AnyTextAdapter>(
     ...(writesWorkspaceFiles(workspaceDefinition) ? [] : [satisfiedProjection()]),
   ];
   const runner = modelLevelRunner(descriptor.modelLevels ?? {}, model, (childModel) =>
-    childAdapter(descriptor, childRequest(request, childModel)),
+    childAdapter(descriptor, childRequest(request, childSelection(request.selection, model, childModel))),
   );
   const subagents = subagentProjection(
     request.subagents,

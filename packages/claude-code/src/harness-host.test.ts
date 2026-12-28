@@ -127,6 +127,17 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
       }),
     );
 
+    it.effect("rejects a Ramp Router org model on host login", () =>
+      Effect.gen(function* () {
+        const { handle, harness } = yield* makeLiveHarness();
+        const error = yield* harness
+          .run(makeRequest(handle.id, { model: "org/coding-anthropic" }))
+          .pipe(Stream.runDrain, Effect.flip);
+
+        assert.strictEqual(error.reason, "stale-selection");
+      }),
+    );
+
     it.effect("keeps another Harness ready when Claude Code is unavailable", () =>
       Effect.gen(function* () {
         const harness = Harness.make([
