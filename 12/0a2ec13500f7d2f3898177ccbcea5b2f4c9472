@@ -1,0 +1,23 @@
+packages/scenarios/src/acquire-fake-network.ts
+  s_552027dd496209::t_61ee5cba29e128 6,8-9,11-14,17
+packages/scenarios/src/fake-network.test.ts
+  s_552027dd496209::t_39761ff4c52029 7-25,40-94
+packages/scenarios/src/web-files-probe.mjs
+  s_552027dd496209::t_4d2a878ac348c3 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "120a2ec13500f7d2f3898177ccbcea5b2f4c9472",
+  "prompts": {},
+  "sessions": {
+    "s_552027dd496209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "937c5ad3-4259-4b25-bb15-393b59e6412e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
