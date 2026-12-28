@@ -1,0 +1,35 @@
+packages/scenarios/src/live-folder.ts
+  s_ddc346215d7ecc::t_8dbc4ce4c90170 1-8
+packages/scenarios/src/live-probe.mjs
+  s_ddc346215d7ecc::t_8a4fcdaf0dab0e 1-139
+packages/scenarios/src/live-result.mjs
+  s_ddc346215d7ecc::t_3d7c7fe57a1c81 1-29
+packages/scenarios/src/live-result.test.ts
+  s_ddc346215d7ecc::t_5ce1ad842c23e8 1-55
+packages/scenarios/src/live.mjs
+  s_e9841d5f84a73e::t_f8ab2edcf31855 3,8-9,67,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b35a895f9f0380d1adb6e09e2c4fab0a15c5d63",
+  "prompts": {},
+  "sessions": {
+    "s_ddc346215d7ecc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d4c13aa9-3da4-4c96-9ea1-438d2881d3d6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e9841d5f84a73e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e940c8d6-3a7d-4f5c-b4ab-34447f3b09d6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
