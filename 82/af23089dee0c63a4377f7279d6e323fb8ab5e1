@@ -1,0 +1,24 @@
+packages/decisions/src/checkout.test.ts
+  h_46518a29d4dd91 40,54
+packages/decisions/src/github.test.ts
+  h_46518a29d4dd91 45
+packages/decisions/src/printed-view.test.ts
+  h_46518a29d4dd91 30
+packages/decisions/src/report.test.ts
+  h_46518a29d4dd91 83,103,145,165,171,177,215,241,262,268,282,294,302
+packages/decisions/src/row.test.ts
+  h_46518a29d4dd91 5,8,22-33,46-53,56-62,67-73,84-128
+packages/scenarios/src/declared-steps.test.ts
+  h_46518a29d4dd91 8,20,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "82af23089dee0c63a4377f7279d6e323fb8ab5e1",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
