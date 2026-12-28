@@ -1,0 +1,49 @@
+packages/scenarios/src/caffeinate.mjs
+  s_25e2fec44a7f44::t_b295673d794529 1-13
+packages/scenarios/src/program-of-the-fixture.mjs
+  s_472dc61f67fdee::t_bb0e582516eeae 1-46
+packages/scenarios/src/system-calls.mjs
+  s_beabe6e9f2c6ef::t_3cee163b4a046f 1-76
+packages/scenarios/src/systemd-inhibit.mjs
+  s_2d03c4765315f4::t_d3d9806417f400 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7adcc88b1e3090bc67c75c02713d6539ee66b03f",
+  "prompts": {},
+  "sessions": {
+    "s_25e2fec44a7f44": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5e7dd37738cf7db6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2d03c4765315f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b28222be-8dcf-47e2-b8a6-85679320ff2a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_472dc61f67fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fbcc2fd1-1574-422b-986f-27a3f8209a08",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_beabe6e9f2c6ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5239d6dcc6da3ed7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
