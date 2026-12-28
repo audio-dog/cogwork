@@ -18,7 +18,8 @@ The change that removes it removes these things together:
 - the fixture `ranSteps` and `declared-steps.ts` of `packages/scenarios`, which exist for the script;
 - the entry of the decisions that `pnpm scenarios:live` writes: `resultEntryOf` and `withResultEntry`
   of `packages/scenarios/src/live-run.ts`, the call in `live.mjs`, and `tags` of `ReportTest` in
-  `proof.ts` and of the report of `prove-reporter.mjs`.
+  `proof.ts` and of the report of `prove-reporter.mjs`;
+- `configs/lint/tests/decisions-spec.test.mjs` and `docs/agents/decisions.md`.
 
 The data files of `docs/decisions` and the spec folders `docs/spec/chat` and `docs/spec/workflows` stay.
 They are the record of what was decided. The maintainer decided this. The marks in the spec files
@@ -214,7 +215,9 @@ test(
 - The script does not read a Scenario with `test.skip` or `test.fixme`. A Scenario that names a row
   and calls `test.skip()` in its body fails.
 
-The script does not read a test title on a line with `.skip`, `.todo` or `.fixme`, or in a comment.
+The script does not read a test title on a line with `.skip`, `.todo` or `.fixme`, or in a comment. It
+does not read `area-check.test.ts` and `proof-names.test.ts` of this package: they hold IDs in brackets
+as test data. Put no proof in them, and put no ID in brackets as test data in a different test file.
 
 ## What the report shows
 
@@ -258,6 +261,7 @@ request for no proof of it. A merged pull request counts only when its base is `
 
 ## The procedures
 
+- [docs/agents/decisions.md](../../docs/agents/decisions.md): how a decision is written, checked, and changed.
 - [write-a-spec.md](write-a-spec.md): the spec tickets, `/to-spec` is not used. [stages/](stages/common.md)
   holds the brief of each agent of an area.
 - [split-into-tickets.md](split-into-tickets.md): the ticket split, with the rules that `/to-tickets` lacks.
