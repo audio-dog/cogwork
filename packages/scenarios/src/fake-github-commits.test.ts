@@ -130,6 +130,39 @@ describe("the commits of the fake GitHub", { timeout: 30_000 }, () => {
           `Pull request #${number} has a conflict with main`,
         );
       }
+
+      const orphan = yield* open("orphan");
+      yield* git(github.checkout, "switch", "--orphan", "alone");
+      yield* git(github.checkout, "commit", "--allow-empty", "-m", "Of no history");
+      yield* git(github.checkout, "push", "--force", "origin", "HEAD:orphan");
+      assert.deepStrictEqual(yield* mergeStateOf(orphan.number), [false, "dirty"]);
+    }).pipe(Effect.provide(NodeServices.layer)),
+  );
+
+  it.live("[AS-2325] ends a conflict after a push that has the commits of the base", () =>
+    Effect.gen(function* () {
+      const { folder, github, git, read, open } = yield* acquireFakeGitHub(makeFakeGitHub);
+      const { checkout } = github;
+      const { number } = yield* open("change");
+      yield* git(checkout, "switch", "change");
+
+      for (const round of [1, 2]) {
+        yield* Effect.promise(() => github.makeConflict(number));
+        const before = yield* read(`/pulls/${number}`);
+        assert.containSubset(before, { mergeable: false, mergeable_state: "dirty" });
+        writeOffset(clockFileOf(folder), round * hour);
+        yield* git(checkout, "fetch", "origin");
+        yield* git(checkout, "merge", "-X", "ours", "origin/main");
+        yield* git(checkout, "push", "origin", "change");
+
+        const after = yield* read(`/pulls/${number}`);
+        const pushed = yield* git(checkout, "rev-parse", "HEAD");
+        assert.containSubset(after, { mergeable: true, mergeable_state: "clean", head: { sha: pushed } });
+        assert.isAtLeast(Date.parse(after.updated_at) - Date.parse(before.updated_at), hour / 2);
+        assert.strictEqual((yield* read(`/pulls/${number}`)).updated_at, after.updated_at);
+      }
+      yield* Effect.promise(() => github.mergePullRequest(number));
+      assert.containSubset(yield* read(`/pulls/${number}`), { merged: true });
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 

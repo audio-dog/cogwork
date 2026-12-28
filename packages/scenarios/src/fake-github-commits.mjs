@@ -24,6 +24,13 @@ while read -r old new ref; do
 done
 `;
 
+export const authorEnvironment = (by, at) => ({
+  GIT_AUTHOR_NAME: by,
+  GIT_AUTHOR_EMAIL: `${by}@cogwork.invalid`,
+  GIT_AUTHOR_DATE: at,
+  GIT_COMMITTER_DATE: at,
+});
+
 const compareStatusOf = (ahead, behind) =>
   compareStatuses.find(({ holds }) => holds(ahead, behind))?.status ?? "identical";
 
@@ -63,12 +70,7 @@ export const makeCommits = async ({ home, remote, worktree }) => {
   };
 
   const commit = async ({ branch, parent, files, flag, by, message, at }) => {
-    const gitAs = gitOf(home, {
-      GIT_AUTHOR_NAME: by,
-      GIT_AUTHOR_EMAIL: `${by}@cogwork.invalid`,
-      GIT_AUTHOR_DATE: at,
-      GIT_COMMITTER_DATE: at,
-    });
+    const gitAs = gitOf(home, authorEnvironment(by, at));
     if (!existsSync(worktree))
       await git(remote, "worktree", "add", "--no-checkout", "--detach", worktree, parent);
     // An agent of a live run can push a symbolic link to a file of the person, and a write follows a link.

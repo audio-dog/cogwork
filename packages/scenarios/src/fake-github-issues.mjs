@@ -51,9 +51,15 @@ export const makeIssues = ({ repository, people, isoNow, nextId }) => {
     Object.assign(item, { state: "closed", closedAt: at });
     record(item, { event: "closed", by, at });
   };
-  const addItem = ({ title, body, by, at, ...parts }) => {
+  const newNumber = (given = Math.max(0, ...items.keys()) + 1) => {
+    if (!Number.isSafeInteger(given) || given < 1)
+      throw new Error(`An issue or a pull request cannot have the number ${JSON.stringify(given)}`);
+    if (items.has(given)) throw new Error(`The fake GitHub has an issue or pull request #${given} already`);
+    return given;
+  };
+  const addItem = ({ number, title, body, by, at, ...parts }) => {
     const item = {
-      number: items.size + 1,
+      number,
       title,
       body,
       author: by,
@@ -82,11 +88,11 @@ export const makeIssues = ({ repository, people, isoNow, nextId }) => {
 
   const openIssue = (
     at,
-    { title, body = "", labels = [], assignees = [], blockedBy = [], by = people.login },
+    { number, title, body = "", labels = [], assignees = [], blockedBy = [], by = people.login },
   ) => {
     [by, ...assignees].forEach(people.requireAccount);
     blockedBy.forEach(issueOf);
-    const issue = addItem({ title, body, by, at, blockedBy });
+    const issue = addItem({ number: newNumber(number), title, body, by, at, blockedBy });
     for (const name of labels) label(issue, name, by, at);
     for (const login of assignees) assign(issue, login, by, at);
     return { number: issue.number, title };
@@ -163,7 +169,7 @@ export const makeIssues = ({ repository, people, isoNow, nextId }) => {
     {
       method: "POST",
       pattern: onRepository(/\/issues\/(\d+)\/comments/),
-      answer: (_url, { body }, number) => commentJson(addComment(number, { body })),
+      answer: (_url, { body }, number, by) => commentJson(addComment(number, { author: by, body })),
     },
     {
       method: "GET",
@@ -182,5 +188,16 @@ export const makeIssues = ({ repository, people, isoNow, nextId }) => {
     },
   ];
 
-  return { items, itemOf, issueOf, addItem, closeItem, commentJson, queuedVerbs, directVerbs, routes };
+  return {
+    items,
+    itemOf,
+    issueOf,
+    newNumber,
+    addItem,
+    closeItem,
+    commentJson,
+    queuedVerbs,
+    directVerbs,
+    routes,
+  };
 };

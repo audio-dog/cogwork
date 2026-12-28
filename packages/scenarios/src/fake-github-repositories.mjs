@@ -12,7 +12,7 @@ export const organization = "acme";
 export const defaultRepository = `${organization}/example`;
 
 const repositoryName = /^(?!\.{1,2}$)[\w.-]+$/;
-const repositoryPath = /^\/repos\/([^/]+\/[^/]+)(\/.+)$/;
+const repositoryPath = /^\/repos\/([^/]+\/[^/]+)(.*)$/;
 
 // GitHub, and the file system of macOS, read `Docs` and `docs` as one name.
 const keyOf = (fullName) => fullName.toLowerCase();
@@ -63,15 +63,17 @@ export const makeRepositories = async ({ remotes, projects, home, people, isoNow
     if (find(`${owner}/${name}`) === undefined) return;
     throw new GitHubRefusal(`The fake GitHub has the repository \`${owner}/${name}\` already`, {
       status: 422,
-      answer: "Repository creation failed.",
-      errors: [
-        {
-          resource: "Repository",
-          code: "custom",
-          field: "name",
-          message: "name already exists on this account",
-        },
-      ],
+      answer: {
+        message: "Repository creation failed.",
+        errors: [
+          {
+            resource: "Repository",
+            code: "custom",
+            field: "name",
+            message: "name already exists on this account",
+          },
+        ],
+      },
     });
   };
 
@@ -92,12 +94,14 @@ export const makeRepositories = async ({ remotes, projects, home, people, isoNow
     const commits = await makeCommits({ home, remote, worktree: path.join(remotes, "commits", fullName) });
     if (checkout !== undefined) await makeClone({ checkout, fullName, name });
 
-    const issues = makeIssues({ repository: fullName, people, isoNow, nextId });
+    const peopleHere = people.ofRepository(owner);
+    const issues = makeIssues({ repository: fullName, people: peopleHere, isoNow, nextId });
     const pullRequests = makePullRequests({
       repository: fullName,
-      people,
+      people: peopleHere,
       issues,
       commits,
+      isoNow,
       inTurn,
       nextId,
       home,
@@ -115,7 +119,8 @@ export const makeRepositories = async ({ remotes, projects, home, people, isoNow
       queuedVerbs: { ...issues.queuedVerbs, ...pullRequests.queuedVerbs },
       directVerbs: { ...issues.directVerbs, ...checks.directVerbs },
       graphqlAnswers: pullRequests.graphqlAnswers,
-      routes: [people, issues, pullRequests, commits, checks].flatMap(({ routes }) => routes),
+      hasWrite: peopleHere.hasWrite,
+      routes: [peopleHere, issues, pullRequests, commits, checks].flatMap(({ routes }) => routes),
     };
     repositories.set(keyOf(fullName), repository);
     return repository;
@@ -150,17 +155,15 @@ export const makeRepositories = async ({ remotes, projects, home, people, isoNow
     {
       method: "POST",
       pattern: /^\/user\/repos$/,
-      answer: inTurn(async (_at, _url, { name = "", private: isPrivate = false }) =>
-        repositoryJson(
-          await add({ owner: people.login, name, visibility: isPrivate ? "private" : "public" }),
-        ),
+      answer: inTurn(async (_at, _url, { name = "", private: isPrivate = false }, _captured, by) =>
+        repositoryJson(await add({ owner: by, name, visibility: isPrivate ? "private" : "public" })),
       ),
     },
   ];
   const routesFor = (pathname) => {
     const [, fullName = "", suffix] = repositoryPath.exec(pathname) ?? [];
     const repository = find(fullName);
-    return repository && { routes: repository.routes, pathname: suffix };
+    return repository && { ...repository, pathname: suffix };
   };
 
   return { example, verbs, routes, routesFor, find };

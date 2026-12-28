@@ -1,3 +1,4 @@
+import { authorEnvironment } from "./fake-github-commits.mjs";
 import { isPullRequest } from "./fake-github-issues.mjs";
 import { GitHubRefusal, onRepository } from "./fake-github-repository.mjs";
 import { makeStacks } from "./fake-github-stacks.mjs";
@@ -10,8 +11,8 @@ const isMerged = (pull) => pull.mergeCommit !== null;
 const pullStateOf = (pull) => (isMerged(pull) ? "merged" : pull.state);
 const isOpen = ({ state }) => state === "open";
 
-const refusal = (message, cause) =>
-  new GitHubRefusal(message, { status: 405, answer: "Pull Request is not mergeable", cause });
+const refusal = (message) =>
+  new GitHubRefusal(message, { status: 405, answer: { message: "Pull Request is not mergeable" } });
 
 const stateFilter = (url) => {
   const state = url.searchParams.get("state") ?? "open";
@@ -27,7 +28,7 @@ const pullStateNode = (pull) => ({
   mergeCommit: isMerged(pull) ? { oid: pull.mergeCommit } : null,
 });
 
-const mergeStateJson = ({ hasConflict }) => ({
+const mergeStateJson = (hasConflict) => ({
   mergeable: !hasConflict,
   mergeable_state: hasConflict ? "dirty" : "clean",
 });
@@ -43,6 +44,7 @@ export const makePullRequests = ({
   people,
   issues,
   commits,
+  isoNow,
   inTurn,
   nextId,
   home,
@@ -56,7 +58,10 @@ export const makePullRequests = ({
   const readPulls = () => {
     const tips = commits.tips();
     const all = [...issues.items.values()].filter(isPullRequest);
-    for (const pull of all) pull.headSha = tips.get(pull.head) ?? pull.headSha;
+    for (const pull of all) {
+      const headSha = tips.get(pull.head) ?? pull.headSha;
+      if (headSha !== pull.headSha) Object.assign(pull, { headSha, updatedAt: isoNow() });
+    }
     return all;
   };
   const pullOf = (number) => {
@@ -94,8 +99,9 @@ export const makePullRequests = ({
     stacks.requireTop(below);
     return pullOf(below).head;
   };
-  const open = async (at, { title, branch, body = "", by = people.login, closes, below }) => {
+  const open = async (at, { number: given, title, branch, body = "", by = people.login, closes, below }) => {
     people.requireAccount(by);
+    const number = issues.newNumber(given);
     if (closes !== undefined) issues.issueOf(closes);
     const base = baseAbove(below);
     const file = `${branch}.txt`;
@@ -103,6 +109,7 @@ export const makePullRequests = ({
       ? requireNewPull({ branch, base })
       : commitOnNewBranch({ at, title, branch, base, file, by }));
     const pull = issues.addItem({
+      number,
       title,
       body: bodyOf(body, closes),
       by,
@@ -113,36 +120,39 @@ export const makePullRequests = ({
       baseSha: await commits.tipOf(base),
       file,
       closes: closes ?? null,
-      hasConflict: false,
       reviewComments: [],
       mergedAt: null,
       mergeCommit: null,
     });
-    if (below !== undefined) stacks.place(pull.number, below);
-    return { number: pull.number, title, head: branch, headSha: pull.headSha };
+    if (below !== undefined) stacks.place(number, below);
+    return { number, title, head: branch, headSha: pull.headSha };
   };
 
-  const mergedTreeOf = async (pull, base, head) => {
+  const mergedTreeOf = async (base, head) => {
     try {
+      await git(remote, "merge-base", base, head);
       return await git(remote, "merge-tree", "--write-tree", base, head);
     } catch (error) {
-      // Git ends with the code 1 only for a conflict.
+      // Git ends with the code 1 only for a conflict, and for two histories with no commit in common.
       if (error.cause?.code !== 1) throw error;
-      throw refusal(`Pull request #${pull.number} has a conflict with ${pull.base}`, error);
+      return null;
     }
   };
-  const merge = async (at, number) => {
+  const hasConflict = async (pull) =>
+    isOpen(pull) && (await mergedTreeOf(commits.tips().get(pull.base), pull.headSha)) === null;
+  const merge = async (at, number, by) => {
     const pull = openPullOf(number);
     const base = await commits.tipOf(pull.base);
     const head = await commits.tipOf(pull.head);
-    const tree = await mergedTreeOf(pull, base, head);
+    const tree = await mergedTreeOf(base, head);
+    if (tree === null) throw refusal(`Pull request #${pull.number} has a conflict with ${pull.base}`);
     const message = `Merge pull request #${pull.number} from ${owner}/${pull.head}`;
-    const gitAtTime = gitOf(home, { GIT_AUTHOR_DATE: at, GIT_COMMITTER_DATE: at });
-    const sha = await gitAtTime(remote, "commit-tree", tree, "-p", base, "-p", head, "-m", message);
+    const gitAs = gitOf(home, authorEnvironment(by, at));
+    const sha = await gitAs(remote, "commit-tree", tree, "-p", base, "-p", head, "-m", message);
     await git(remote, "update-ref", `refs/heads/${pull.base}`, sha, base);
     Object.assign(pull, { headSha: head, mergeCommit: sha, mergedAt: at });
-    issues.closeItem(pull, people.login, at);
-    if (pull.closes !== null) issues.closeItem(issues.itemOf(pull.closes), people.login, at);
+    issues.closeItem(pull, by, at);
+    if (pull.closes !== null) issues.closeItem(issues.itemOf(pull.closes), by, at);
     return { sha };
   };
 
@@ -158,22 +168,22 @@ export const makePullRequests = ({
       message,
       at,
     });
-    pull.updatedAt = at;
+    const isFoundByRead = pull.headSha === pushed.sha;
+    if (!isFoundByRead) Object.assign(pull, { headSha: pushed.sha, updatedAt: at });
     return pushed;
   };
   const makeConflict = async (at, number) => {
     const pull = pullOf(number);
     const file = await firstChangedFile(pull);
-    const committed = await commits.commit({
-      files: { [file]: `The base changed this file after pull request #${number}.\n` },
+    const parent = await commits.tipOf(pull.base);
+    return commits.commit({
+      files: { [file]: `The base changed this file after the commit ${parent}.\n` },
       branch: pull.base,
-      parent: await commits.tipOf(pull.base),
+      parent,
       by: people.login,
       message: `Change ${file}`,
       at,
     });
-    pull.hasConflict = true;
-    return committed;
   };
   const reviewComment = async (
     at,
@@ -189,7 +199,7 @@ export const makePullRequests = ({
 
   const queuedVerbs = {
     openPullRequest: open,
-    mergePullRequest: merge,
+    mergePullRequest: (at, number) => merge(at, number, people.login),
     closePullRequest: (at, number) => issues.closeItem(openPullOf(number), people.login, at),
     pushCommit,
     makeConflict,
@@ -289,16 +299,16 @@ export const makePullRequests = ({
     {
       method: "GET",
       pattern: onRepository(/\/pulls\/(\d+)/),
-      answer: (_url, _body, number) => {
+      answer: async (_url, _body, number) => {
         const pull = pullOf(number);
-        return { ...pullJson(pull), ...mergeStateJson(pull) };
+        return { ...pullJson(pull), ...mergeStateJson(await hasConflict(pull)) };
       },
     },
     {
       method: "PUT",
       pattern: onRepository(/\/pulls\/(\d+)\/merge/),
-      answer: async (_url, _body, number) => ({
-        ...(await inTurn(merge)(number)),
+      answer: async (_url, _body, number, by) => ({
+        ...(await inTurn(merge)(number, by)),
         merged: true,
         message: "Pull Request successfully merged",
       }),
