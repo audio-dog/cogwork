@@ -36,7 +36,7 @@ const temporaryRootWith = (t, files) => {
   return root;
 };
 
-test("[AS-7702] no adapter declares structured output, and the case HT-1-01 does not exist", () => {
+test("[AS-7702] the Harness packages of ADR 0070 declare no structured output and have no case HT-1-01", () => {
   assert.deepEqual(contractFilesWithStructuredOutput(repoRoot), []);
   assert.deepEqual(adapterFilesThatDeclareStructuredOutput(repoRoot), []);
   assert.deepEqual(filesWithHarnessCase(repoRoot, "HT-1-01"), []);
@@ -45,7 +45,6 @@ test("[AS-7702] no adapter declares structured output, and the case HT-1-01 does
 test("the name structuredOutput in the contract of an adapter is a fault", (t) => {
   const root = temporaryRootWith(t, {
     "packages/harness/src/capabilities/profile.ts": "export interface Profile { structuredOutput: Mode }\n",
-    "packages/harness/src/index.ts": "export {};\n",
   });
 
   assert.deepEqual(contractFilesWithStructuredOutput(root), ["packages/harness/src/capabilities/profile.ts"]);
