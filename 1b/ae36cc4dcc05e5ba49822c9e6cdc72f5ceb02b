@@ -1,0 +1,21 @@
+packages/scenarios/src/abilities/window-focus.mjs
+  s_0ce685fb77d759::t_71cb20596947a2 6,27,32,34,37-38,47,49,53-54,56-57,63,68,77,82-83,87
+packages/scenarios/src/acquire-ability-folder.ts
+  s_0ce685fb77d759::t_2a14f673bd286c 5,7-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1bae36cc4dcc05e5ba49822c9e6cdc72f5ceb02b",
+  "prompts": {},
+  "sessions": {
+    "s_0ce685fb77d759": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80bda064-b8c0-4864-9316-e7016cca4d3c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
