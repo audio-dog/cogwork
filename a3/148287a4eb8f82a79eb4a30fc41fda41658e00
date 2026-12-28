@@ -1,0 +1,14 @@
+docs/decisions/map/1720.json
+  h_46518a29d4dd91 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a3148287a4eb8f82a79eb4a30fc41fda41658e00",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
