@@ -1,0 +1,30 @@
+packages/scenarios/AGENTS.md
+  h_46518a29d4dd91 98,113-114
+packages/scenarios/src/abilities/clock.mjs
+  h_46518a29d4dd91 103
+packages/scenarios/src/clock-preload.mjs
+  h_46518a29d4dd91 94,103-110
+packages/scenarios/src/clock-preload.test.ts
+  h_46518a29d4dd91 23
+packages/scenarios/src/clock-probe.mjs
+  h_46518a29d4dd91 22,35,39-42,46-50,71,77,98,119
+packages/scenarios/src/clock.instance.test.ts
+  h_46518a29d4dd91 6,90
+packages/scenarios/src/daemon-client.instance.test.ts
+  h_46518a29d4dd91 7
+packages/scenarios/src/rejection-of.ts
+  h_46518a29d4dd91 1-8
+packages/scenarios/src/start-cogwork.mjs
+  h_46518a29d4dd91 13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ae05396ab23a14b3beda333639fadedef3f94bc",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
