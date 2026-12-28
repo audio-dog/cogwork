@@ -1,0 +1,19 @@
+docs/workflow-templates.md
+  s_8742a4d353c9ab::t_39b0692067c057 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eab95a032741c9f6fbff4f1a4c939411d6d232a6",
+  "prompts": {},
+  "sessions": {
+    "s_8742a4d353c9ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fb3d5abc-0b89-4ed9-a8cb-780331f42fef",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
