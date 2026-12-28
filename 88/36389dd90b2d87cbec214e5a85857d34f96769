@@ -1,0 +1,49 @@
+configs/lint/tests/decisions-spec.test.mjs
+  s_be3a0d4db53b2b::t_e1a84e79fe045f 1-97
+docs/agents/decisions.md
+  s_be3a0d4db53b2b::t_39c769f89e4b99 1-31
+packages/contracts/GLOSSARY-workflows.md
+  s_be3a0d4db53b2b::t_0a41a28531e96a 48
+packages/contracts/src/index.ts
+  s_be3a0d4db53b2b::t_e8351545b5f88b 23
+packages/contracts/src/trigger-catalog.test.ts
+  s_be3a0d4db53b2b::t_2b923579deecba 1-233
+packages/contracts/src/trigger-catalog.ts
+  s_be3a0d4db53b2b::t_829e601b3ee548 1-240
+packages/decisions/AGENTS.md
+  s_be3a0d4db53b2b::t_2caf74322fcdfe 21-22,218-220,264
+packages/decisions/src/checkout.test.ts
+  s_be3a0d4db53b2b::t_a549a00ec4a373 40,54
+packages/decisions/src/github.test.ts
+  s_be3a0d4db53b2b::t_cc8e858627f4e0 45
+packages/decisions/src/printed-view.test.ts
+  s_be3a0d4db53b2b::t_d2f52270654455 30
+packages/decisions/src/proof-names.test.ts
+  s_be3a0d4db53b2b::t_c64938ce887e6e 14,20,23-24,26
+packages/decisions/src/proof-names.ts
+  s_be3a0d4db53b2b::t_fd98d27124cb2a 41-43
+packages/decisions/src/proof-title.test.ts
+  s_be3a0d4db53b2b::t_7ef5e6ca264b65 1-69
+packages/decisions/src/report.test.ts
+  s_be3a0d4db53b2b::t_9bc03011faa4b3 83,103,145,165,171,177,215,241,262,268,282,294,302
+packages/decisions/src/row.test.ts
+  s_be3a0d4db53b2b::t_b24a8cd7cd508d 5,8,22-33,46-53,56-62,67-73,84-128
+packages/scenarios/src/declared-steps.test.ts
+  s_be3a0d4db53b2b::t_99fcd17c902d6c 8,20,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8836389dd90b2d87cbec214e5a85857d34f96769",
+  "prompts": {},
+  "sessions": {
+    "s_be3a0d4db53b2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3865f2af-9529-406c-a156-e8a77bd0b6a8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
