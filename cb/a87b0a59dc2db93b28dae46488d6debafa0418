@@ -1,0 +1,33 @@
+apps/desktop/src/main/data-folder.test.ts
+  s_3e8b68246760b8::t_e5a02034044edd 12
+apps/desktop/src/main/data-folder.ts
+  s_d8f6360260a04d::t_47e453c8ee16d0 9,24-30,38,41-45
+apps/desktop/src/main/index.ts
+  s_3e8b68246760b8::t_517868a4deefc1 35,63,371
+apps/desktop/src/main/user-data-folder.test.ts
+  s_d8f6360260a04d::t_b776024a32e229 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cba87b0a59dc2db93b28dae46488d6debafa0418",
+  "prompts": {},
+  "sessions": {
+    "s_3e8b68246760b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "831299ef-0149-45b6-8d18-b9f51e01cd3e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d8f6360260a04d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f0b4c1a-db1f-4ba2-aa8f-e8dbed7701d4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
