@@ -10,7 +10,7 @@ import type * as Stream from "effect/Stream";
 
 import type { HarnessCapabilities } from "./capabilities";
 import { RunErrorCode } from "./error-code";
-import type { CanChange, LaunchInput } from "./launch-input";
+import type { CanChange, EnvironmentVariables, LaunchInput } from "./launch-input";
 
 export class HarnessConnectionError extends Schema.TaggedError<
   HarnessConnectionError,
@@ -19,9 +19,9 @@ export class HarnessConnectionError extends Schema.TaggedError<
 
 export interface ProcessCommand {
   readonly command: string;
-  readonly arguments: ReadonlyArray<string>;
+  readonly arguments: ReadonlyArray<string | Redacted.Redacted<string>>;
   readonly folder: string;
-  readonly environment: Readonly<Record<string, string | Redacted.Redacted<string>>>;
+  readonly environment: EnvironmentVariables;
 }
 
 export interface HarnessProcess {

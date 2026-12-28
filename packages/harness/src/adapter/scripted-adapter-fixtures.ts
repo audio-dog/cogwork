@@ -22,7 +22,11 @@ import type { RunErrorCode } from "./error-code";
 import type { CanChange, LaunchInput } from "./launch-input";
 
 type ScriptedMessage = Data.TaggedEnum<{
-  TurnOutput: { readonly chunks: ReadonlyArray<StreamChunk>; readonly endsTurn: boolean };
+  TurnOutput: {
+    readonly turnNumber: number;
+    readonly chunks: ReadonlyArray<StreamChunk>;
+    readonly isLast: boolean;
+  };
   BetweenTurns: { readonly answer: MessageAnswer };
 }>;
 const ScriptedMessage = Data.taggedEnum<ScriptedMessage>();
@@ -32,7 +36,10 @@ export interface ScriptedConnection {
   readonly input: ConnectInput;
   readonly turns: Effect.Effect<ReadonlyArray<Turn>>;
   readonly changes: Effect.Effect<ReadonlyArray<LaunchInput>>;
-  /** Gives chunks to the turn and holds it: the turn ends with `answerTurn` or with a `RUN_ERROR`. */
+  /**
+   * Gives chunks to the turn and holds it: the turn ends with `answerTurn` or with a `RUN_ERROR`. When
+   * a turn aborts, the output that the test gave for it goes, and the next output is of the next turn.
+   */
   readonly emitChunks: (chunks: ReadonlyArray<StreamChunk>) => Effect.Effect<void>;
   /** Gives the last chunks of the turn. The adapter adds `RUN_FINISHED` when they do not end the turn. */
   readonly answerTurn: (chunks: ReadonlyArray<StreamChunk>) => Effect.Effect<void>;
@@ -43,7 +50,6 @@ export interface ScriptedConnection {
 export interface ScriptedAdapter {
   readonly adapter: HarnessAdapter;
   readonly connections: Effect.Effect<ReadonlyArray<ScriptedConnection>>;
-  /** Waits for the next `connect`. */
   readonly nextConnection: Effect.Effect<ScriptedConnection>;
 }
 
@@ -90,9 +96,15 @@ const aborted = (signal: AbortSignal) =>
   );
 
 const startScriptedProcess = (input: ConnectInput, command: ProcessCommand) =>
-  input
-    .startProcess(command)
-    .pipe(Effect.mapError(({ message }) => new HarnessConnectionError({ code: "process-ended", message })));
+  input.startProcess(command).pipe(
+    Effect.mapError(
+      () =>
+        new HarnessConnectionError({
+          code: "process-ended",
+          message: "The Harness process did not start.",
+        }),
+    ),
+  );
 
 export const makeScriptedAdapter = Effect.fn("ScriptedAdapter.make")(function* (
   options: ScriptedAdapterOptions = {},
@@ -120,22 +132,50 @@ export const makeScriptedAdapter = Effect.fn("ScriptedAdapter.make")(function* (
     const turnOutput = yield* Queue.unbounded<TurnOutput, Cause.Done>();
     const turns = yield* Ref.make<ReadonlyArray<Turn>>([]);
     const changes = yield* Ref.make<ReadonlyArray<LaunchInput>>([]);
+    const scriptedTurnNumber = yield* Ref.make(1);
+    yield* Effect.addFinalizer(() => Queue.end(turnOutput));
     const send = (content: ScriptedMessage) => Effect.asVoid(Queue.offer(messages, { content }));
     const end = () => Effect.asVoid(Queue.end(messages));
 
     const process = options.process ? yield* startScriptedProcess(input, options.process) : null;
     if (process) {
-      yield* Stream.runDrain(process.output).pipe(Effect.ignore, Effect.andThen(end()), Effect.forkScoped);
+      yield* Effect.raceFirst(Stream.runDrain(process.output), process.exit).pipe(
+        Effect.ignore,
+        Effect.andThen(end()),
+        Effect.forkScoped,
+      );
     }
 
-    const outputOf = (turn: Turn) =>
+    const sendOutput = Effect.fn("ScriptedAdapter.sendOutput")(function* (
+      chunks: ReadonlyArray<StreamChunk>,
+      isLast: boolean,
+    ) {
+      const turnNumber = yield* Ref.getAndUpdate(scriptedTurnNumber, (number) =>
+        isLast ? number + 1 : number,
+      );
+      yield* send(ScriptedMessage.TurnOutput({ turnNumber, chunks, isLast }));
+    });
+
+    const outputOf = (turn: Turn, turnNumber: number) =>
       Stream.fromEffectRepeat(Queue.take(turnOutput)).pipe(
+        Stream.filter((output) => output.turnNumber === turnNumber),
         Stream.flatMap((output) =>
           Stream.concat(
             Stream.fromIterable(output.chunks),
-            output.endsTurn ? turnFinished(turn) : Stream.empty,
+            output.isLast ? turnFinished(turn) : Stream.empty,
           ),
         ),
+      );
+
+    const chunksOf = (turn: Turn, turnNumber: number) =>
+      turnStarted(turn).pipe(
+        Stream.concat(outputOf(turn, turnNumber)),
+        Stream.concat(processEnded),
+        Stream.takeUntil(endsTurn),
+        Stream.interruptWhen(aborted(turn.signal)),
+        Stream.takeWhile(() => !turn.signal.aborted),
+        Stream.tap((chunk) => checkChunk(turn.threadId, chunk)),
+        Stream.ensuring(Ref.update(scriptedTurnNumber, (number) => Math.max(number, turnNumber + 1))),
       );
 
     const connection: HarnessConnection = {
@@ -150,14 +190,9 @@ export const makeScriptedAdapter = Effect.fn("ScriptedAdapter.make")(function* (
         return Effect.succeed(isBetweenTurns ? content.answer : MessageAnswer.Nothing({}));
       },
       runTurn: (turn) =>
-        Stream.fromEffect(Ref.update(turns, append(turn))).pipe(
-          Stream.drain,
-          Stream.concat(turnStarted(turn)),
-          Stream.concat(outputOf(turn)),
-          Stream.concat(processEnded),
-          Stream.takeUntil(endsTurn),
-          Stream.interruptWhen(aborted(turn.signal)),
-          Stream.tap((chunk) => checkChunk(turn.threadId, chunk)),
+        Ref.updateAndGet(turns, append(turn)).pipe(
+          Effect.map(({ length: turnNumber }) => chunksOf(turn, turnNumber)),
+          Stream.unwrap,
         ),
       change: (next) => Ref.update(changes, append(next)),
       close: process?.endInput ?? end(),
@@ -167,8 +202,8 @@ export const makeScriptedAdapter = Effect.fn("ScriptedAdapter.make")(function* (
       input,
       turns: Ref.get(turns),
       changes: Ref.get(changes),
-      emitChunks: (chunks) => send(ScriptedMessage.TurnOutput({ chunks, endsTurn: false })),
-      answerTurn: (chunks) => send(ScriptedMessage.TurnOutput({ chunks, endsTurn: true })),
+      emitChunks: (chunks) => sendOutput(chunks, chunks.some(endsTurn)),
+      answerTurn: (chunks) => sendOutput(chunks, true),
       sendBetweenTurns: (answer) => send(ScriptedMessage.BetweenTurns({ answer })),
       end: end(),
     };

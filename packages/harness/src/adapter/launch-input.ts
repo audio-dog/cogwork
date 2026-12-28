@@ -2,7 +2,7 @@ import * as Equal from "effect/Equal";
 import type * as Redacted from "effect/Redacted";
 import * as Struct from "effect/Struct";
 
-type EnvironmentVariables = Readonly<Record<string, string | Redacted.Redacted<string>>>;
+export type EnvironmentVariables = Readonly<Record<string, string | Redacted.Redacted<string>>>;
 
 export interface HarnessAccount {
   readonly id: string;
@@ -32,7 +32,7 @@ export type CanChange = (atStart: LaunchInput, field: LaunchField) => boolean;
 const comparedValue = (input: LaunchInput, field: LaunchField) =>
   field === "cogworkEntry" ? input.cogworkEntry?.address : input[field];
 
-export const changedLaunchFields = (one: LaunchInput, other: LaunchInput): ReadonlyArray<LaunchField> =>
+export const changedLaunchFields = (one: LaunchInput, other: LaunchInput) =>
   [...new Set([...Struct.keys(one), ...Struct.keys(other)])].filter(
     (field) => !Equal.equals(comparedValue(one, field), comparedValue(other, field)),
   );

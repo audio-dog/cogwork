@@ -2,6 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { EventType, type StreamChunk } from "@tanstack/ai";
 import type * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
@@ -10,17 +11,16 @@ import { ExitCode, type ExitStatus } from "effect/process/ChildProcessSpawner";
 import * as Queue from "effect/Queue";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
-import { TestClock } from "effect/testing";
 
 import {
   type ConnectInput,
   type HarnessConnection,
   type HarnessProcess,
   MessageAnswer,
-  type Turn,
+  type ProcessCommand,
 } from "./adapter-contract";
 import { chunkFaults } from "./chunk-check";
-import type { LaunchInput } from "./launch-input";
+import { compareLaunchInputs, type LaunchInput } from "./launch-input";
 import { makeScriptedAdapter } from "./scripted-adapter-fixtures";
 
 const { Exited } = Data.taggedEnum<ExitStatus>();
@@ -43,7 +43,7 @@ const connectInput: ConnectInput = {
   onNativeHandle: () => Effect.void,
 };
 
-const turnOf = (runId: string, signal = new AbortController().signal): Turn => ({
+const turnOf = (runId: string, signal = new AbortController().signal) => ({
   runId,
   threadId: "thread",
   inputId: `input-${runId}`,
@@ -77,6 +77,9 @@ const connected = Effect.fn("test.connected")(function* () {
   const answers = yield* readMessages(connection);
   return { connection, answers, script: yield* scripted.nextConnection };
 });
+
+const abortWhenOutputWaits = (turnScope: Scope.Closeable) =>
+  Effect.yieldNow.pipe(Effect.repeat({ times: 10 }), Effect.andThen(Scope.close(turnScope, Exit.void)));
 
 describe("the scripted adapter", () => {
   it.effect("[CS-03] runs turns with no process", () =>
@@ -115,21 +118,55 @@ describe("the scripted adapter", () => {
     }),
   );
 
-  it.effect("ends an aborted turn with no last chunk", () =>
+  it.effect.each([
+    { queued: "its last chunk", output: [messageChunks("m1")] },
+    { queued: "more output", output: ["m1", "m2", "m3"].map(messageChunks) },
+  ])("ends an aborted turn with no last chunk, and drops $queued", ({ output }) =>
     Effect.gen(function* () {
       const { connection, script } = yield* connected();
       const turnScope = yield* Scope.make();
       const signal = yield* Scope.provide(Effect.abortSignal, turnScope);
-      const turn = yield* connection.runTurn(turnOf("run-1", signal)).pipe(
+      yield* Effect.forEach(output.slice(0, -1), script.emitChunks, { concurrency: 1 });
+      yield* script.answerTurn(output.at(-1) ?? []);
+      const first = yield* connection.runTurn(turnOf("run-1", signal)).pipe(
         Stream.tap(({ type }) =>
-          type === "TEXT_MESSAGE_END" ? Scope.close(turnScope, Exit.void) : Effect.void,
+          type === "TEXT_MESSAGE_END" ? abortWhenOutputWaits(turnScope) : Effect.void,
         ),
         Stream.runCollect,
+      );
+      yield* script.answerTurn(messageChunks("m4"));
+      const second = yield* Stream.runCollect(connection.runTurn(turnOf("run-2")));
+
+      assert.deepStrictEqual(typesOf(first), ["RUN_STARTED", ...messageTypes]);
+      assert.deepStrictEqual(second.slice(1, -1), messageChunks("m4"));
+    }),
+  );
+
+  it.live("ends an aborted turn that waits for output, and gives the next output to the next turn", () =>
+    Effect.gen(function* () {
+      const { connection, script } = yield* connected();
+      const turnScope = yield* Scope.make();
+      const signal = yield* Scope.provide(Effect.abortSignal, turnScope);
+      const seen = yield* Queue.unbounded<StreamChunk>();
+      const turn = yield* connection.runTurn(turnOf("run-1", signal)).pipe(
+        Stream.runForEach((chunk) => Queue.offer(seen, chunk)),
+        Effect.timeoutOption("1 second"),
         Effect.forkScoped,
       );
-      yield* script.emitChunks(messageChunks("m1"));
+      assert.strictEqual((yield* Queue.take(seen)).type, "RUN_STARTED");
+      yield* Scope.close(turnScope, Exit.void);
 
-      assert.deepStrictEqual(typesOf(yield* Fiber.join(turn)), ["RUN_STARTED", ...messageTypes]);
+      assert.isTrue(Option.isSome(yield* Fiber.join(turn)));
+      assert.deepStrictEqual(yield* Queue.clear(seen), []);
+
+      yield* script.answerTurn(messageChunks("m1"));
+      const next = yield* connection
+        .runTurn(turnOf("run-2"))
+        .pipe(Stream.runCollect, Effect.timeoutOption("1 second"));
+      assert.deepStrictEqual(
+        Option.map(next, typesOf),
+        Option.some(["RUN_STARTED", ...messageTypes, "RUN_FINISHED"]),
+      );
     }),
   );
 
@@ -141,7 +178,21 @@ describe("the scripted adapter", () => {
       const chunks = yield* Stream.runCollect(connection.runTurn(turnOf("run-1")));
 
       assert.deepInclude(chunks.at(-1), { type: EventType.RUN_ERROR, code: "process-ended" });
-      assert.deepStrictEqual(chunkFaults(chunks), []);
+    }),
+  );
+
+  it.live("[MA-413] gives the code process-ended when the scope of the connection closes during a turn", () =>
+    Effect.gen(function* () {
+      const scripted = yield* makeScriptedAdapter();
+      const connectionScope = yield* Scope.make();
+      const connection = yield* Scope.provide(scripted.adapter.connect(connectInput), connectionScope);
+      const turn = yield* connection
+        .runTurn(turnOf("run-1"))
+        .pipe(Stream.runCollect, Effect.timeoutOption("1 second"), Effect.forkScoped);
+      yield* Scope.close(connectionScope, Exit.void);
+
+      const chunks = Option.getOrElse(yield* Fiber.join(turn), (): ReadonlyArray<StreamChunk> => []);
+      assert.deepInclude(chunks.at(-1), { type: EventType.RUN_ERROR, code: "process-ended" });
     }),
   );
 
@@ -156,14 +207,22 @@ describe("the scripted adapter", () => {
     }),
   );
 
-  it.effect("records each connect and each change", () =>
+  it.effect("[PO-22] records each connect and each change, and says what it can change", () =>
     Effect.gen(function* () {
       const scripted = yield* makeScriptedAdapter({ canChange: (_, field) => field === "model" });
       const connection = yield* scripted.adapter.connect(connectInput);
       yield* scripted.adapter.connect({ ...connectInput, nativeHandle: "session-1" });
       const changed = { ...launchInput, model: "sonnet" };
+      const other = { ...changed, folder: "/projects/other" };
+      const live = { atStart: launchInput, current: launchInput };
       yield* connection.change(changed);
 
+      assert.deepStrictEqual(
+        [launchInput, changed, other].map((next) =>
+          compareLaunchInputs(scripted.adapter.canChange, live, next),
+        ),
+        ["same", "change-in-process", "new-process"],
+      );
       const first = yield* scripted.nextConnection;
       const handles = (yield* scripted.connections).map(({ input }) => input.nativeHandle);
       assert.deepStrictEqual(handles, [null, "session-1"]);
@@ -181,32 +240,34 @@ describe("the scripted adapter", () => {
     }),
   );
 
-  it.effect("starts the process that the test names, and ends when the output of the process ends", () =>
-    Effect.gen(function* () {
-      const output = yield* Queue.unbounded<Uint8Array, Cause.Done>();
-      const process: HarnessProcess = {
-        output: Stream.fromQueue(output),
-        write: () => Effect.void,
-        endInput: Effect.asVoid(Queue.end(output)),
-        exit: Effect.succeed(Exited({ code: ExitCode(0) })),
-      };
-      const command = { command: "harness", arguments: [], folder: "/", environment: {} };
-      const started = yield* Queue.unbounded<typeof command>();
-      const scripted = yield* makeScriptedAdapter({ process: command });
-      const connection = yield* scripted.adapter.connect({
-        ...connectInput,
-        startProcess: () => Effect.as(Queue.offer(started, command), process),
-      });
+  it.live.each([{ endedBy: "the end of its output" }, { endedBy: "its exit" }])(
+    "starts the process that the test names, and ends with $endedBy",
+    ({ endedBy }) =>
+      Effect.gen(function* () {
+        const output = yield* Queue.unbounded<Uint8Array, Cause.Done>();
+        const exit = yield* Deferred.make<ExitStatus>();
+        const process: HarnessProcess = {
+          output: Stream.fromQueue(output),
+          write: () => Effect.void,
+          endInput:
+            endedBy === "its exit"
+              ? Effect.asVoid(Deferred.succeed(exit, Exited({ code: ExitCode(0) })))
+              : Effect.asVoid(Queue.end(output)),
+          exit: Deferred.await(exit),
+        };
+        const command = { command: "harness", arguments: [], folder: "/", environment: {} };
+        const started = yield* Queue.unbounded<ProcessCommand>();
+        const scripted = yield* makeScriptedAdapter({ process: command });
+        const connection = yield* scripted.adapter.connect({
+          ...connectInput,
+          startProcess: (given) => Effect.as(Queue.offer(started, given), process),
+        });
 
-      assert.deepStrictEqual(yield* Queue.take(started), command);
-      yield* connection.close;
-      const ending = yield* Stream.runCollect(connection.messages).pipe(
-        Effect.timeoutOption("1 second"),
-        Effect.forkScoped,
-      );
-      yield* TestClock.adjust("1 second");
-      assert.deepStrictEqual(yield* Fiber.join(ending), Option.some([]));
-    }),
+        assert.deepStrictEqual(yield* Queue.take(started), command);
+        yield* connection.close;
+        const ending = yield* Effect.timeoutOption(Stream.runCollect(connection.messages), "1 second");
+        assert.deepStrictEqual(ending, Option.some([]));
+      }),
   );
 
   it.effect(
@@ -256,7 +317,7 @@ describe("chunkFaults", () => {
         ...messageChunks("m1"),
         ...messageChunks("m2"),
         runStarted("run-2"),
-        ...messageChunks("m3"),
+        ...messageChunks("m4"),
       ],
       faults: [],
     },

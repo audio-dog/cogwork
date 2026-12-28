@@ -11,14 +11,16 @@ const messageStarts: ReadonlySet<string> = new Set(["TEXT_MESSAGE_START", "REASO
 const messageIdOf = (chunk: StreamChunk) =>
   Predicate.hasProperty(chunk, "messageId") && Predicate.isString(chunk.messageId) ? chunk.messageId : null;
 
-const messageStartOf = (chunk: StreamChunk) =>
-  messageStarts.has(chunk.type) ? `${chunk.type} ${messageIdOf(chunk)}` : null;
-
-const firstIndexByKey = (keys: ReadonlyArray<string | null>) =>
-  new Map(keys.map((key, index) => [key, index] as const).reverse());
-
-const turnStartsOf = (chunks: ReadonlyArray<StreamChunk>) =>
-  chunks.flatMap(({ type }, index) => (type === "RUN_STARTED" ? [index] : []));
+const repeatedIdFaults = (chunk: StreamChunk, index: number, chunks: ReadonlyArray<StreamChunk>) => {
+  const id = messageIdOf(chunk);
+  if (id === null) return [];
+  const first = chunks.findIndex((earlier) => messageIdOf(earlier) === id);
+  const isOfEarlierTurn = chunks.slice(first, index).some(({ type }) => type === "RUN_STARTED");
+  const startsAgain =
+    messageStarts.has(chunk.type) &&
+    chunks.slice(first, index).some((earlier) => earlier.type === chunk.type && messageIdOf(earlier) === id);
+  return isOfEarlierTurn || startsAgain ? [`${chunk.type} repeats the message id ${id}`] : [];
+};
 
 const errorFaults = (chunk: StreamChunk) => {
   if (chunk.type !== "RUN_ERROR") return [];
@@ -29,21 +31,9 @@ const errorFaults = (chunk: StreamChunk) => {
 };
 
 /** `chunks` holds each turn of one thread, in order, also the turns of different Harness processes. */
-export const chunkFaults = (chunks: ReadonlyArray<StreamChunk>): ReadonlyArray<string> => {
-  const turnStarts = turnStartsOf(chunks);
-  const firstOfMessage = firstIndexByKey(chunks.map(messageIdOf));
-  const firstOfStart = firstIndexByKey(chunks.map(messageStartOf));
-
-  const repeatsMessage = (chunk: StreamChunk, index: number) => {
-    const first = firstOfMessage.get(messageIdOf(chunk)) ?? index;
-    const isOfEarlierTurn = turnStarts.some((start) => first < start && start <= index);
-    const startsAgain = messageStarts.has(chunk.type) && firstOfStart.get(messageStartOf(chunk)) !== index;
-    return messageIdOf(chunk) !== null && (isOfEarlierTurn || startsAgain);
-  };
-
-  return chunks.flatMap((chunk, index) => [
+export const chunkFaults = (chunks: ReadonlyArray<StreamChunk>) =>
+  chunks.flatMap((chunk, index) => [
     ...(chunk.timestamp === undefined ? [`${chunk.type} has no timestamp`] : []),
-    ...(repeatsMessage(chunk, index) ? [`${chunk.type} repeats the message id ${messageIdOf(chunk)}`] : []),
+    ...repeatedIdFaults(chunk, index, chunks),
     ...errorFaults(chunk),
   ]);
-};
