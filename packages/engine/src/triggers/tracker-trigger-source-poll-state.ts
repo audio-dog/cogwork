@@ -1,7 +1,7 @@
 import type { WorkItemId } from "@cogwork/contracts";
 import * as Option from "effect/Option";
 
-import type { ListedTrackerItem, TrackerProse } from "../issue-tracker";
+import type { LabelTimesAndBlockers, ListedTrackerItem, TrackerProse } from "../issue-tracker";
 import { catchUpSince, providerModifiedSinceGraceMillis } from "./provider-trigger-source";
 import type { TriggerSubscription } from "./trigger-source";
 
@@ -32,7 +32,8 @@ export const knownBlockerIds = (item: ListedTrackerItem, kept: ItemReads | undef
   return item.openBlockerIds ?? keptIds;
 };
 
-const blockedItemsReadPerPoll = 50;
+const blockedItemsReadTogetherPerPoll = 1_000;
+const blockedItemsReadAlonePerPoll = 50;
 
 export interface NeededReads {
   readonly conditionLabels: ReadonlySet<string>;
@@ -65,8 +66,23 @@ export const itemReadPlanOf = (
     (id) => waiting.get(id) ?? [],
   );
   return {
-    read: [...items.filter(({ id }) => !waiting.has(id)), ...queue.slice(0, blockedItemsReadPerPoll)],
-    deferred: queue.slice(blockedItemsReadPerPoll).map(({ id }) => id),
+    first: items.filter(({ id }) => !waiting.has(id)),
+    blocked: queue.slice(0, blockedItemsReadTogetherPerPoll),
+    later: queue.slice(blockedItemsReadTogetherPerPoll),
+  };
+};
+
+export const blockedReadPlanOf = (
+  { blocked, later }: Pick<ReturnType<typeof itemReadPlanOf>, "blocked" | "later">,
+  readTogether: ReadonlyMap<WorkItemId, LabelTimesAndBlockers>,
+) => {
+  const alone = blocked.filter(({ id }) => !readTogether.has(id));
+  return {
+    read: [
+      ...blocked.filter(({ id }) => readTogether.has(id)),
+      ...alone.slice(0, blockedItemsReadAlonePerPoll),
+    ],
+    deferred: [...later, ...alone.slice(blockedItemsReadAlonePerPoll)].map(({ id }) => id),
   };
 };
 
@@ -84,6 +100,21 @@ export const labelTimeOf = (item: ListedTrackerItem, appliedAt: number | null, n
   appliedAt === null && changedWithinGrace(item, now)
     ? Option.none()
     : Option.some(appliedAt ?? item.createdAtMillis);
+
+export const itemReadsOf = (
+  item: ListedTrackerItem,
+  { labelAppliedAt, openBlockerIds }: LabelTimesAndBlockers,
+  conditionLabels: ReadonlySet<string>,
+  now: number,
+) => ({
+  changedAtMillis: item.changedAtMillis,
+  prose: null,
+  labelAppliedAt: new Map(
+    [...conditionLabels].map((label) => [label, labelTimeOf(item, labelAppliedAt.get(label) ?? null, now)]),
+  ),
+  openBlockers: item.openBlockers,
+  openBlockerIds,
+});
 
 export const modifiedSinceLowerBound = (
   cursor: number | undefined,
