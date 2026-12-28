@@ -60,13 +60,15 @@ describe("the programs of an instance", () => {
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 
-  it.live("[AS-2335] adds folders of the home folder to the `PATH`, and keeps the system folders", () =>
+  it.live("[AS-2335] adds folders of the home folder to the `PATH`, and keeps the system programs", () =>
     Effect.gen(function* () {
       const cogwork = yield* acquire({ path: { first: [".local/bin"], last: ["tools"] } });
       const { homeFolder, instanceFolder, needsProgram, program } = cogwork;
       const folders = yield* readDaemonPath(cogwork);
       const added = [`${homeFolder}/.local/bin`, `${homeFolder}/tools`];
-      assert.deepStrictEqual(folders, [added[0], `${instanceFolder}/bin`, ...systemFolders, added[1]]);
+      assert.deepStrictEqual(folders.slice(0, 2), [added[0], `${instanceFolder}/bin`]);
+      assert.strictEqual(folders.at(-1), added[1]);
+      assert.include(yield* run(folders, "ls", ["/"]), "usr");
       const fs = yield* FileSystem.FileSystem;
       for (const folder of added) assert.isTrue(yield* fs.exists(folder), folder);
 
@@ -107,10 +109,15 @@ describe("the programs of an instance", () => {
     "[AS-2335] `leaveOut` takes the programs of each call out, and changes nothing for no program",
     () =>
       Effect.gen(function* () {
-        const instance = yield* acquireInstance();
+        const fs = yield* FileSystem.FileSystem;
+        const prepared = yield* acquireInstance();
+        const folder = `${prepared.folder}/scenario`;
+        yield* fs.makeDirectory(folder);
+        const bin = `${folder}/bin`;
+        const instance = { ...prepared, folder, bin, path: [bin, ...systemFolders] };
         leaveOut(instance, ["no-such-program"]);
         assert.deepStrictEqual(instance.path, [instance.bin, ...systemFolders]);
-        const last = `${instance.home}/tools`;
+        const last = `${folder}/tools`;
         instance.path = [...instance.path, last];
 
         leaveOut(instance, ["git"]);
