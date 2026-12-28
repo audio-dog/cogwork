@@ -1,0 +1,19 @@
+configs/lint/tests/harness-structure.test.mjs
+  s_d59bad2eb4aacb::t_39a19274c31e14 1-236
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2acd16dc8774027291a54660f510e7daa41387a5",
+  "prompts": {},
+  "sessions": {
+    "s_d59bad2eb4aacb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "638033a2-4b66-468d-813b-cf63300011c4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
