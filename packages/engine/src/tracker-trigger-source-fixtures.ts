@@ -124,6 +124,7 @@ export const tracker = (options: {
   labelAppliedAt: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) =>
     Effect.succeed(id === firstIssueId ? 1_500 : null),
   openBlockerIds: () => Effect.succeed([]),
+  labelTimesAndBlockers: () => Effect.succeed(new Map()),
   listLabels: () => Effect.succeed([]),
 });
 

@@ -104,6 +104,13 @@ export const providerWorkContext = (body: string, comments: ReadonlyArray<Provid
     providerChecks,
   );
 
+// A label that is absent from `labelAppliedAt` was never applied. An item that is absent from the read
+// of many items was not read: an adapter leaves out each item that it cannot read whole.
+export interface LabelTimesAndBlockers {
+  readonly labelAppliedAt: ReadonlyMap<string, number>;
+  readonly openBlockerIds: ReadonlyArray<string>;
+}
+
 export interface CreateIssueInput {
   readonly title: string;
   readonly body: string;
@@ -220,6 +227,12 @@ export const makeEmpty = Effect.succeed({
     emptyRead<number | null>(null)(workspace),
   openBlockerIds: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId) =>
     emptyRead<ReadonlyArray<string>>([])(workspace),
+  labelTimesAndBlockers: (
+    _workspace: WorkspaceIssueTrackerBinding,
+    _itemIds: ReadonlyArray<WorkItemId>,
+    _labels: ReadonlyArray<string>,
+  ): Effect.Effect<ReadonlyMap<WorkItemId, LabelTimesAndBlockers>, never, RequestCaller> =>
+    Effect.succeed(new Map()),
   listLabels: emptyRead<ReadonlyArray<string>>([]),
   assignees: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId) =>
     emptyRead<ReadonlyArray<string>>([])(workspace),
