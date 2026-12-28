@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { clockFileOf, now } from "./clock.mjs";
+import { makeCloneHold } from "./fake-github-clone-hold.mjs";
 import { makePeople } from "./fake-github-people.mjs";
 import { defaultRepository, makeRepositories, organization } from "./fake-github-repositories.mjs";
 import { GitHubRefusal } from "./fake-github-repository.mjs";
@@ -157,6 +158,16 @@ const decode = (value) => (value === undefined ? undefined : decodeURIComponent(
  *   request, the oldest first: those of a Scenario and those that Cogwork wrote. It has no review comment.
  * @property {() => ReadonlyArray<FakeRequest>} requests Gives each request to the API from the start of the fake, the
  *   oldest first, also one that the fake refused or has no answer for. A push, a fetch and a clone of Git are not in it.
+ * @property {(options: { after: "start" | "part" }) => Promise<void>} holdClone Holds the next clone from the fake, of any
+ *   repository: at `"start"` before the first object, when Git shows no line of progress, and at `"part"` after a part of
+ *   the objects, when Git shows a percent between 0 and 100. A fetch and a push are never on hold. A fetch of a
+ *   repository that has no commit yet is a clone for Git. The clock can move while a clone is on hold. A clone that is
+ *   cancelled at the hold ends the hold. Rejects while a hold is set that no clone came to. While a clone is on hold, it
+ *   waits 5 seconds at most for the end of that clone, and then rejects.
+ * @property {(options?: { error?: string }) => Promise<void>} releaseClone Waits 60 seconds at most until the clone is at
+ *   the hold, and then lets it continue. With `error`, the clone fails with the exit code 128, and Git shows
+ *   `remote: <error>` and lines of its own after it. Rejects when no hold is set, and after the 60 seconds, when the hold
+ *   stays.
  * @property {ReadonlyArray<string>} unanswered
  * @property {import("node:http").RequestListener} handle
  */
@@ -170,6 +181,7 @@ export const makeFakeGitHub = async (root, home) => {
   const clock = clockFileOf(root);
   const isoNow = () => new Date(now(clock)).toISOString();
   const remotes = path.join(root, "github");
+  const cloneHold = await makeCloneHold(path.join(root, "clone-hold"));
 
   const gitConfig = [
     "[user]",
@@ -177,10 +189,12 @@ export const makeFakeGitHub = async (root, home) => {
     "\temail = scenario@cogwork.invalid",
     "[init]",
     "\tdefaultBranch = main",
-    `[url "${remotes}/"]`,
+    // With a path that has no `file://`, Git copies the files of a clone: it shows no progress and calls no hook.
+    `[url "file://${remotes}/"]`,
     "\tinsteadOf = https://github.com/",
     "\tinsteadOf = git@github.com:",
     "\tinsteadOf = ssh://git@github.com/",
+    ...cloneHold.gitSettings,
     "",
   ].join("\n");
   await writeFile(path.join(home, ".gitconfig"), gitConfig);
@@ -279,5 +293,6 @@ export const makeFakeGitHub = async (root, home) => {
     requests,
     person: inTurn((_at, person) => people.person(person)),
     ...repositories.verbs,
+    ...cloneHold.verbs,
   };
 };
