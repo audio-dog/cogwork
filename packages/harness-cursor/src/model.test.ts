@@ -4,18 +4,11 @@ import {
   CursorModelSelectionResult,
   CursorNativeModelIdResult,
   createCursorModelCatalog,
-  cursorModelFlag,
   cursorModelSelectionFromNativeId,
   cursorNativeModelId,
   parseCursorModelList,
 } from "./model";
 import { cursorCatalog } from "./models.generated";
-
-describe("cursorModelFlag", () => {
-  it("shell-quotes the translated native model for agent --model", () => {
-    assert.strictEqual(cursorModelFlag("claude-opus-4-8-high"), "'claude-opus-4-8-high'");
-  });
-});
 
 describe("parseCursorModelList", () => {
   it("reads ids from agent --list-models output, ignoring headings and the trailing tip", () => {

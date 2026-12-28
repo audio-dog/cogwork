@@ -22,6 +22,7 @@ const importsEngine = (source) => /["']@cogwork\/engine["'/]/.test(source);
 
 const claudeMove = (file) => ({ file, from: "packages/claude-code", to: "packages/harness-claude" });
 const codexMove = (file) => ({ file, from: "packages/codex-cli", to: "packages/harness-codex" });
+const cursorMove = (file) => ({ file, from: "packages/cursor-acp", to: "packages/harness-cursor" });
 
 test("[RD-1906] the model file of Claude Code is in harness-claude, without the model levels", () => {
   assert.deepEqual(moveFaults(isInRepo, claudeMove("src/model.ts")), []);
@@ -57,8 +58,29 @@ test("[RD-1913] the model catalog of Codex is in harness-codex", () => {
   assert.deepEqual(moveFaults(isInRepo, codexMove("src/models.generated.ts")), []);
 });
 
-test("no source file of harness-claude and harness-codex imports the engine", () => {
-  const sources = globSync("packages/harness-{claude,codex}/{src,scripts}/**/*.{ts,mjs}", { cwd: repoRoot });
+test("[RD-1917] the model file of Cursor is in harness-cursor, without the model flag", () => {
+  assert.deepEqual(moveFaults(isInRepo, cursorMove("src/model.ts")), []);
+  assert.deepEqual(
+    exportFaults(readText("packages/harness-cursor/src/model.ts"), {
+      stays: "cursorNativeModelId",
+      goes: "cursorModelFlag",
+    }),
+    [],
+  );
+});
+
+test("[RD-1918] the model catalog of Cursor is in harness-cursor", () => {
+  assert.deepEqual(moveFaults(isInRepo, cursorMove("src/models.generated.ts")), []);
+});
+
+test("[RD-1919] the script that writes the model catalog of Cursor is in harness-cursor", () => {
+  assert.deepEqual(moveFaults(isInRepo, cursorMove("scripts/sync-models.ts")), []);
+});
+
+test("no source file of harness-claude, harness-codex and harness-cursor imports the engine", () => {
+  const sources = globSync("packages/harness-{claude,codex,cursor}/{src,scripts}/**/*.{ts,mjs}", {
+    cwd: repoRoot,
+  });
 
   assert.notEqual(sources.length, 0);
   assert.deepEqual(
