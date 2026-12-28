@@ -22,9 +22,10 @@ import { ability } from "../ability.mjs";
  *   instance does not have: `{ without: ["git"] }`. The instance then has one folder with a link to each other
  *   program of the system folders, in place of these folders, also with an empty list. A name that no system folder
  *   has changes nothing.
- * @property {{ first?: ReadonlyArray<string>, last?: ReadonlyArray<string> }} [path] Folders of the home folder of the
- *   instance that the `PATH` has before and after the others: `{ first: [".local/bin"], last: ["tools"] }`. The
- *   fixture makes each folder. A path that is absolute or has `..` stops the start with an error.
+ * @property {{ first?: ReadonlyArray<string>, last?: ReadonlyArray<string> }} [path] More folders of the `PATH`, as
+ *   paths below the home folder of the instance: `{ first: [".local/bin"], last: ["tools"] }`. The fixture makes each
+ *   folder. A path that is absolute or has `..` stops the start with an error. In a live run, give no path at or below
+ *   a link to the sign-in of the person.
  */
 
 /**
@@ -35,7 +36,8 @@ import { ability } from "../ability.mjs";
  *   - For a program that the fixture put into the folder `bin` of the instance, such as `claude`, it needs no option.
  *   - For a program of the system folders, such as `git`, the test needs the option `programs`, also with an empty
  *     list. With no such option it rejects.
- *   - When the two places have the name, the call is about the one in `bin`.
+ *   - When the two places have the name, the call is about the one in `bin`. Without it, the name then finds the
+ *     program of the system folders, so a test that needs neither gives the name to `programs.without` too.
  *   - It rejects for a name that no place has.
  * @property {(name: string) => void} needsProgram Throws when no folder of the `PATH` of the instance has the program.
  *   Call it before the step that runs a program of the machine, such as `python3`. It gives no Promise.
@@ -62,13 +64,9 @@ const isProgram = (file) => {
 
 const hasProgram = (folders, name) => folders.some((folder) => isProgram(path.join(folder, name)));
 
-const placeOf = (instance, name) => ({
-  folder: path.join(instance.folder, name),
-  takenOut: path.join(instance.folder, `${name}-taken-out`),
-});
+const linksOf = (instance) => path.join(instance.folder, "system-programs");
 
-const binOf = (instance) => placeOf(instance, "bin");
-const linksOf = (instance) => placeOf(instance, "system-programs");
+const placeOf = (folder) => ({ folder, takenOut: `${folder}-taken-out` });
 
 const holds = (folder, name) => existsSync(folder) && readdirSync(folder).includes(name);
 
@@ -80,17 +78,19 @@ const setPresent = ({ folder, takenOut }, name, present) => {
 };
 
 const linkSystemPrograms = (instance) => {
-  const { folder } = linksOf(instance);
-  if (instance.path.includes(folder)) return;
+  const links = linksOf(instance);
+  if (instance.path.includes(links)) return;
   const replaced = systemFoldersOf(instance);
-  mkdirSync(folder);
-  for (const file of replaced.flatMap((from) => readdirSync(from).map((name) => path.join(from, name)))) {
-    const link = path.join(folder, path.basename(file));
-    if (isProgram(file) && !existsSync(link)) symlinkSync(file, link);
+  mkdirSync(links);
+  for (const folder of replaced) {
+    for (const name of readdirSync(folder)) {
+      const file = path.join(folder, name);
+      const link = path.join(links, name);
+      if (isProgram(file) && !existsSync(link)) symlinkSync(file, link);
+    }
   }
-  instance.path = instance.path
-    .with(instance.path.indexOf(replaced[0]), folder)
-    .filter((kept) => !replaced.includes(kept));
+  const withLinks = instance.path.map((folder) => (replaced.includes(folder) ? links : folder));
+  instance.path = [...new Set(withLinks)];
 };
 
 /**
@@ -105,7 +105,7 @@ export const leaveOut = (instance, names) => {
   const found = names.filter((name) => hasProgram(systemFoldersOf(instance), name));
   if (found.length === 0) return;
   linkSystemPrograms(instance);
-  for (const name of found) setPresent(linksOf(instance), name, false);
+  for (const name of found) setPresent(placeOf(linksOf(instance)), name, false);
 };
 
 const makeHomeFolders = (home, folders = []) =>
@@ -133,9 +133,10 @@ export default ability({
   },
   verbs: ({ instance, options }) => ({
     program: async (name, present) => {
-      const places =
-        options.programs === undefined ? [binOf(instance)] : [binOf(instance), linksOf(instance)];
-      const place = places.find(({ folder, takenOut }) => holds(folder, name) || holds(takenOut, name));
+      const folders = options.programs === undefined ? [instance.bin] : [instance.bin, linksOf(instance)];
+      const place = folders
+        .map(placeOf)
+        .find(({ folder, takenOut }) => holds(folder, name) || holds(takenOut, name));
       if (place !== undefined) return setPresent(place, name, present);
       if (hasProgram(systemFoldersOf(instance), name))
         throw new Error(

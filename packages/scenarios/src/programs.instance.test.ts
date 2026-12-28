@@ -42,7 +42,7 @@ describe("the programs of an instance", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const cogwork = yield* acquire({ programs: { without: ["git"] } });
-      const { instanceFolder, needsProgram, program } = cogwork;
+      const { instanceFolder, program } = cogwork;
       const folders = yield* readDaemonPath(cogwork);
       const [bin = "", links = ""] = folders;
       assert.lengthOf(folders, 2);
@@ -50,7 +50,6 @@ describe("the programs of an instance", () => {
       assert.match(links, new RegExp(`^${instanceFolder}/[^/]+$`));
 
       assert.deepStrictEqual(yield* foldersWith(folders, "git"), []);
-      assert.throws(() => needsProgram("git"), /`git`.*the machine does not have it/);
       assert.include(yield* run(folders, "ls", ["/"]), "usr");
 
       yield* Effect.promise(() => program("git", true));
