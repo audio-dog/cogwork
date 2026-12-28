@@ -12,6 +12,8 @@
   the value "done" goes. The Scheduler also makes a pass when a poll ends, so a wake signal that is
   not sent costs one poll interval. The mechanism below stays on `main` until the build ticket that
   replaces it closes.
+- **Amended:** 2026-12-28 — a blocked issue can wait for its first read, see
+  [Amendment](./0043-trigger-observation-holds-condition-state-and-writes-only-decisions-amendment-2026-12-28-a-blocked-issue-can-wait.md)
 
 ## Context
 
