@@ -50,6 +50,7 @@ import type { OpenPullRequest, SourceControlProviderService } from "./source-con
 import type { StackSelection } from "./stack-selection";
 import {
   emptyPollState,
+  itemReadPlanOf,
   type ItemReads,
   knownBlockerIds,
   labelTimeOf,
@@ -113,6 +114,14 @@ const unknownCauseAfterWarning = (error: ControlStoreFailure) =>
 const workContextOf = (prose: TrackerProse) => providerWorkContext(prose.body, prose.comments);
 
 const issueRef = (workspace: WorkspaceId, id: WorkItemId) => WorkItemRef.cases.Issue.make({ workspace, id });
+
+const labelMatchesOf = (selected: ReadonlyArray<TriggerSubscription>, item: ListedTrackerItem) => {
+  const labelMatch = (subscription: TriggerSubscription) => {
+    const label = parameterValue(subscription.parameters, "label");
+    return label !== undefined && item.labels.includes(label) ? [{ subscription, label }] : [];
+  };
+  return selected.flatMap(labelMatch);
+};
 
 const uniqueItems = (items: ReadonlyArray<ListedTrackerItem>) => [
   ...new Map(items.map((item) => [item.id, item])).values(),
@@ -215,6 +224,13 @@ export const trackerTriggerSourceOf = (
     } satisfies ItemReads;
   });
 
+  const neededReadsOf = (matching: ReturnType<typeof labelMatchesOf>) => ({
+    conditionLabels: new Set(
+      matching.flatMap(({ subscription, label }) => (subscription.entry === issueHasLabelKey ? [label] : [])),
+    ),
+    readsComments: matching.some(({ subscription }) => subscription.entry === newCommentKey),
+  });
+
   const observeItem = Effect.fn("TrackerTriggerSource.observeItem")(function* (
     workspace: RegisteredWorkspace,
     selected: ReadonlyArray<TriggerSubscription>,
@@ -223,17 +239,10 @@ export const trackerTriggerSourceOf = (
     pullRequests: Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError, RequestCaller>,
     now: number,
   ) {
-    const labelMatch = (subscription: TriggerSubscription) => {
-      const label = parameterValue(subscription.parameters, "label");
-      return label !== undefined && item.labels.includes(label) ? [{ subscription, label }] : [];
-    };
-    const matching = selected.flatMap(labelMatch);
+    const matching = labelMatchesOf(selected, item);
     if (!item.open || matching.length === 0) return [];
     const workspaceId = workspace.config.id;
-    const conditionLabels = new Set(
-      matching.flatMap(({ subscription, label }) => (subscription.entry === issueHasLabelKey ? [label] : [])),
-    );
-    const readsComments = matching.some(({ subscription }) => subscription.entry === newCommentKey);
+    const { conditionLabels, readsComments } = neededReadsOf(matching);
     const reads = yield* itemReads(
       workspace,
       item,
@@ -303,7 +312,7 @@ export const trackerTriggerSourceOf = (
     const selected = workspaceSubscriptions(workspaceId, subscriptions);
     if (selected.length === 0) {
       const conditions: WorkspaceConditions = { states: [], unread: new Set() };
-      return { events: [], conditions, cursor: { ...state, kept: new Map() }, failures: [] };
+      return { events: [], conditions, cursor: { ...state, kept: new Map(), deferred: [] }, failures: [] };
     }
     const now = yield* Clock.currentTimeMillis;
     const occurrences = selected.filter(({ entry }) => !conditionEntries.has(entry));
@@ -325,11 +334,12 @@ export const trackerTriggerSourceOf = (
     const triggerReads = [changed, ...labelled];
     const items = uniqueItems(
       triggerReads.flatMap(({ targets }) => targets.flatMap((target) => target.items)),
-    );
+    ).filter((item) => item.open && labelMatchesOf(selected, item).length > 0);
+    const plan = itemReadPlanOf(items, state, (item) => neededReadsOf(labelMatchesOf(selected, item)));
     const pullRequests = yield* Effect.cached(readPullRequests(workspace));
     const [observed, itemFailures] = Arr.separate(
       yield* Effect.forEach(
-        items,
+        plan.read,
         (item) =>
           isolateProviderItemRead(
             { source: system, workspace: workspaceId, item: item.id },
@@ -352,10 +362,12 @@ export const trackerTriggerSourceOf = (
       kept: new Map(
         observations.flatMap(({ id, reads }) => (settled(reads, now) ? [[id, reads] as const] : [])),
       ),
+      deferred: plan.deferred,
     };
     const isLabelledReadIncomplete = labelled.some(({ failures }) => failures.length > 0);
     const undatedItems = new Set(observations.flatMap(({ id, state }) => (Option.isNone(state) ? [id] : [])));
-    const isUnread = ({ id }: ListedTrackerItem) => failedItems.has(id) || undatedItems.has(id);
+    const unreadItems = new Set<string>([...failedItems, ...undatedItems, ...plan.deferred]);
+    const isUnread = ({ id }: ListedTrackerItem) => unreadItems.has(id);
     const conditions: WorkspaceConditions = {
       states: observations.flatMap(({ state }) =>
         Option.toArray(Option.filter(state, ({ conditions }) => conditions.length > 0)),

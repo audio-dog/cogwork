@@ -9,6 +9,7 @@ export * from "./data-folder";
 export * from "./daemon-event";
 export * from "./harness";
 export * from "./issue-tracker";
+export * from "./keybinding-when";
 export * from "./mcp-skill";
 export * from "./plugin";
 export * from "./principal";
