@@ -1,0 +1,39 @@
+packages/scenarios/AGENTS.md
+  s_552027dd496209::t_219f5acda64364 28
+packages/scenarios/src/abilities/web-files.mjs
+  s_da16d09d1e3900::t_0cba6216f5bd0c 20-21,33,38,45
+packages/scenarios/src/fake-network.mjs
+  s_da16d09d1e3900::t_86fe0cd1ca9623 56-58,73,75,77,88,111-117,171,186-188,249-250
+packages/scenarios/src/fake-network.test.ts
+  s_552027dd496209::t_bcbfc2894f1393 8,18-22,56,90-94,97
+packages/scenarios/src/proxy-requests.mjs
+  s_552027dd496209::t_a40eb9cd5e6a7c 18-32,40-41
+packages/scenarios/src/web-files-probe.mjs
+  s_552027dd496209::t_f9c07edb870ae4 7,29-30,53-56
+packages/scenarios/src/web-files.instance.test.ts
+  s_552027dd496209::t_5f249752817d8e 32-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "54aab9af7b8cf54562d810808a7a9f46f8bf113b",
+  "prompts": {},
+  "sessions": {
+    "s_552027dd496209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "937c5ad3-4259-4b25-bb15-393b59e6412e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_da16d09d1e3900": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60392015-edd2-43a1-9402-987c36b8866e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
