@@ -6,6 +6,7 @@ import { Effect } from "effect";
 
 import { daemonIdFileOf } from "./clock.mjs";
 import { sendCommand } from "./daemon-client.ts";
+import { isRunning } from "./is-running.mjs";
 import { waitUntil } from "./wait-until.mjs";
 
 const electronHold = path.join(import.meta.dirname, "electron-hold.cjs");
@@ -24,14 +25,6 @@ const absences = {
 
 // `process.kill` takes 0 and a negative number for a group of processes.
 const isProcessId = (id) => Number.isSafeInteger(id) && id > 1;
-
-const isRunning = (id) => {
-  try {
-    return process.kill(id, 0);
-  } catch {
-    return false;
-  }
-};
 
 // Playwright sends the text of the next three functions to the main process, so they can use nothing outside them.
 const closeByButton = ({ app, BrowserWindow }) => {
