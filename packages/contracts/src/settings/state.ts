@@ -3,18 +3,17 @@ import * as Record from "effect/Record";
 import * as Schema from "effect/Schema";
 
 import { WorkspaceId } from "../base-schemas";
-import type { SettingsLayers } from "./resolve";
 
-export const SettingsFile = Schema.Union([
+export const SettingsStoreFile = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("machine") }),
   Schema.Struct({ kind: Schema.Literal("keybindings") }),
   Schema.Struct({ kind: Schema.Literal("project"), projectId: WorkspaceId }),
   Schema.Struct({ kind: Schema.Literal("projectFile"), projectId: WorkspaceId }),
 ]).pipe(Schema.toTaggedUnion("kind"));
-export type SettingsFile = typeof SettingsFile.Type;
+export type SettingsStoreFile = typeof SettingsStoreFile.Type;
 
-export const settingsFileShortPath = (file: SettingsFile) =>
-  SettingsFile.match(file, {
+export const settingsFileShortPath = (file: SettingsStoreFile) =>
+  SettingsStoreFile.match(file, {
     machine: () => "settings.jsonc",
     keybindings: () => "keybindings.jsonc",
     project: ({ projectId }) => `projects/${projectId}/settings.jsonc`,
@@ -64,7 +63,7 @@ export const SettingsState = Schema.Struct({
 });
 export type SettingsState = typeof SettingsState.Type;
 
-export const layersOf = ({ machine, projects }: SettingsState, projectId?: WorkspaceId): SettingsLayers => ({
+export const layersOf = ({ machine, projects }: SettingsState, projectId?: WorkspaceId) => ({
   machine: machine.values,
   project: Option.fromUndefinedOr(projectId).pipe(
     Option.flatMap((id) => Record.get(projects, id)),
