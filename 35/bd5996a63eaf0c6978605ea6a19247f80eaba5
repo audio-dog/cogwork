@@ -1,0 +1,29 @@
+packages/scenarios/src/live-harness.test.ts
+  s_ddc346215d7ecc::t_72fb90d5424480 1-93
+packages/scenarios/src/live-instance.test.ts
+  s_83a7b19470ce10::t_c4d9b592e75a29 1-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35bd5996a63eaf0c6978605ea6a19247f80eaba5",
+  "prompts": {},
+  "sessions": {
+    "s_83a7b19470ce10": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8a3fd1bc-a70e-464a-83bc-0cc725f44452",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ddc346215d7ecc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d4c13aa9-3da4-4c96-9ea1-438d2881d3d6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
