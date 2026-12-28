@@ -6,6 +6,7 @@ import { Effect } from "effect";
 
 import { loadAbilities } from "./ability.mjs";
 import { sendCommand } from "./daemon-client.ts";
+import { gitOf } from "./instance-git.mjs";
 import { prepareInstance } from "./instance.mjs";
 import { fakeHarness } from "./live-harness.mjs";
 
@@ -16,7 +17,19 @@ import { fakeHarness } from "./live-harness.mjs";
  * @typedef {object} Cogwork
  * @property {import("@playwright/test").Page} window The window of a desktop app that started on a
  *   new Data folder.
- * @property {string} dataFolder The Data folder of the instance.
+ * @property {string} dataFolder The Data folder of the instance. Write a file below it with Node while the app
+ *   runs, as a person does with an editor. Do not open a database of the app.
+ * @property {string} homeFolder The absolute path of the home folder of the instance.
+ * @property {string} instanceFolder The absolute path of the instance folder. A Scenario makes its own folders only
+ *   below `scenario/` in it: each other name there belongs to the fixture. To read if a process of the instance
+ *   runs, type a command that writes its process ID into a file there: `echo $$ > <file>` for the shell of a
+ *   terminal, and `<command> & echo $! > <file>` for a program. Read the file with Node and call
+ *   `process.kill(id, 0)`: it throws when no process has the ID.
+ * @property {(folder: string, ...args: ReadonlyArray<string>) => Promise<string>} git Runs Git in a folder, an
+ *   absolute path that exists, and gives its standard output with no space at the ends. Git has the home folder
+ *   of the instance, so a push goes to the fake remote and Git reads no settings of the person. When Git fails,
+ *   it rejects with an error that has the arguments, the code and the error output. It works also while the app
+ *   does not run, and in a live run.
  * @property {import("./fake-github.mjs").FakeGitHub} github
  * @property {(turn: { result: object | null }) => Promise<void>} scriptTurn In a live run, the real
  *   model gives the result, and this does nothing.
@@ -39,6 +52,13 @@ import { fakeHarness } from "./live-harness.mjs";
  * @property {import("./live-harness.mjs").LiveHarness} [live]
  * @property {string} [startTime] The time of the instance at its start: an ISO time in UTC with `Z`, for
  *   example "2026-12-14T09:51:00Z". With no option it is "2026-12-16T10:00:00Z". A live run has the real time.
+ * @property {Record<string, string>} [dataFiles] The files that the fixture writes into the Data folder one time,
+ *   before the first start of the app: `{ "desktop/window-preferences.json": "{}" }`. A key is a path below the
+ *   Data folder with `/` between its parts and no `..`. A value is the text of the file, also a text that does
+ *   not parse.
+ * @property {Record<string, string>} [homeFiles] The same for the home folder of the instance:
+ *   `{ ".claude/settings.json": "{}" }`. It cannot have `.gitconfig`, which the fixture writes, or a path of the
+ *   sign-in in a live run.
  * @property {string} [abilityFolder] The absolute path of one more folder of abilities. Only a test of
  *   the module gives it.
  */
@@ -124,6 +144,9 @@ export const startCogwork = async (given = {}) => {
       return context.window;
     },
     dataFolder: instance.dataFolder,
+    homeFolder: instance.home,
+    instanceFolder: instance.folder,
+    git: gitOf(instance.home),
     github: instance.github,
     scriptTurn: (turn) => writeFile(instance.turn, JSON.stringify(turn)),
     send: async (command, input) => {
