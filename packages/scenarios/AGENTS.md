@@ -96,6 +96,9 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   `src/abilities/programs.mjs` holds the rules.
 - An instance starts with no editor. `await cogwork.editor({ command: "zed" })` adds one, and `fails: true` makes one
   that the system cannot start. The typedef in `src/abilities/editors.mjs` holds the rules.
+- An instance lists no installed font. `test.use({ cogworkOptions: { fonts: [{ family: "Fira Code", monospace: true }] } })`
+  gives the window this list, and a font to measure for each name. The typedef in `src/abilities/fonts.mjs` holds
+  the rules.
 - `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
   Use it for a change that comes from a different place than the window: the CLI, an agent, a second
   client.
