@@ -1,0 +1,23 @@
+packages/scenarios/src/abilities/command.mjs
+  s_441de9b6520a2d::t_b44e32dbd7e4d1 81
+packages/scenarios/src/command-probe.mjs
+  s_441de9b6520a2d::t_7aa7d64aaed347 4,36-42,59-62
+packages/scenarios/src/command.instance.test.ts
+  s_441de9b6520a2d::t_580548fccb1d29 10,17,117,136-139,168-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c809968574160d271485776128a03c81c34e4ee2",
+  "prompts": {},
+  "sessions": {
+    "s_441de9b6520a2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1153a-6d46-411b-82fb-0743842ceb18",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
