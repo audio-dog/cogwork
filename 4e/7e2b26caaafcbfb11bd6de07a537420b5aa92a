@@ -1,0 +1,19 @@
+packages/scenarios/src/is-running.mjs
+  s_472dc61f67fdee::t_12063465a6d360 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4e7e2b26caaafcbfb11bd6de07a537420b5aa92a",
+  "prompts": {},
+  "sessions": {
+    "s_472dc61f67fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fbcc2fd1-1574-422b-986f-27a3f8209a08",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
