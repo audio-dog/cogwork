@@ -1,6 +1,6 @@
 import { DaemonRpcs, dataFolderSetting, resolveDataFolder } from "@cogwork/contracts";
 import * as NodeSocket from "@effect/platform-node/NodeSocket";
-import { Cause, ConfigProvider, Data, Deferred, Effect, Layer, Path, Schedule, Schema } from "effect";
+import { ConfigProvider, Data, Deferred, Effect, Layer, Path, Schedule, Schema } from "effect";
 import type * as Rpc from "effect/rpc/Rpc";
 import * as RpcClient from "effect/rpc/RpcClient";
 import type * as RpcGroup from "effect/rpc/RpcGroup";
@@ -14,12 +14,13 @@ type AnswerRpcNamed<Name extends AnswerRpc["_tag"]> = Rpc.ExtractTag<AnswerRpc, 
 type CommandInput = AnswerRpc["payloadSchema"]["Encoded"];
 type InputOf<Name extends AnswerRpc["_tag"]> = AnswerRpcNamed<Name>["payloadSchema"]["Encoded"];
 
-export type Send = <const Name extends AnswerRpc["_tag"]>(
+export type Send = <Name extends AnswerRpc["_tag"]>(
   command: Name,
   ...input: InputOf<Name> extends void ? [] : [input: InputOf<Name>]
 ) => Promise<Rpc.Success<AnswerRpcNamed<Name>>>;
 
 const connectDeadline = "10 seconds";
+const answerDeadline = "5 minutes";
 const connectAttempts = Schedule.spaced("50 millis");
 
 export class DaemonUnreachable extends Data.TaggedError("DaemonUnreachable")<{
@@ -45,11 +46,11 @@ const socketOf = (dataFolder: string) =>
     ),
   );
 
-const protocolLayer = (socket: string, onConnect: Effect.Effect<unknown>) =>
+const protocolLayer = (socket: string, connected: Deferred.Deferred<void>) =>
   RpcClient.layerProtocolSocket({ retryPolicy: connectAttempts }).pipe(
     Layer.provide(
       Layer.succeed(RpcClient.ConnectionHooks, {
-        onConnect: Effect.asVoid(onConnect),
+        onConnect: Effect.asVoid(Deferred.succeed(connected, undefined)),
         onDisconnect: Effect.void,
       }),
     ),
@@ -60,7 +61,7 @@ const protocolLayer = (socket: string, onConnect: Effect.Effect<unknown>) =>
 export const daemonClient = Effect.fn("daemonClient")(function* (dataFolder: string) {
   const socket = yield* socketOf(dataFolder);
   const connected = yield* Deferred.make<void>();
-  const protocol = yield* Layer.build(protocolLayer(socket, Deferred.succeed(connected, undefined)));
+  const protocol = yield* Layer.build(protocolLayer(socket, connected));
   yield* Deferred.await(connected).pipe(
     Effect.timeoutOrElse({
       duration: connectDeadline,
@@ -91,9 +92,7 @@ export const sendCommand = (dataFolder: string, command: string, input: CommandI
     );
   }
   return answerOf(dataFolder, rpc, input).pipe(
-    Effect.catchCause(
-      (cause) =>
-        new CommandError({ message: `The command \`${command}\` failed.`, cause: Cause.squash(cause) }),
-    ),
+    Effect.timeout(answerDeadline),
+    Effect.mapError((cause) => new CommandError({ message: `The command \`${command}\` failed.`, cause })),
   );
 };
