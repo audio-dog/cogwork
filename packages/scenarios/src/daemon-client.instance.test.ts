@@ -4,6 +4,7 @@ import { Effect, Stream } from "effect";
 
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import { CommandError, daemonClient, sendCommand } from "./daemon-client.ts";
+import { registerWorkspace, registrationOf } from "./registered-workspace.ts";
 import { rejectionOf } from "./rejection-of.ts";
 import type { Cogwork } from "./start-cogwork.mjs";
 
@@ -14,21 +15,6 @@ const refusedNames = [
     message: "`WatchEvents` gives a stream, and `send` is for one answer. Use `daemonClient`.",
   },
 ];
-
-const githubConnection = {
-  establishment: {
-    system: "github" as const,
-    source: { _tag: "Env" as const, name: "GITHUB_TOKEN" },
-  },
-};
-
-const registration = (checkoutPath: string) => ({
-  registration: {
-    displayName: "example",
-    checkoutPath,
-    issueTracker: { type: "github", connectionId: "github/cogwork-scenario" },
-  },
-});
 
 // The clock of the instance gives each load of the page the same `performance.timeOrigin`.
 const markPage = ({ window }: Cogwork) =>
@@ -42,8 +28,7 @@ const checkChangeInWindow = Effect.fn("checkChangeInWindow")(function* (cogwork:
   yield* markPage(cogwork);
   assert.strictEqual(yield* Effect.promise(() => link.count()), 0);
 
-  yield* Effect.promise(() => cogwork.send("EstablishConnection", githubConnection));
-  yield* Effect.promise(() => cogwork.send("RegisterWorkspace", registration(cogwork.github.checkout)));
+  yield* Effect.promise(() => registerWorkspace(cogwork));
 
   const status = yield* Effect.promise(() => cogwork.send("GetStatus"));
   assert.deepStrictEqual(
@@ -55,7 +40,7 @@ const checkChangeInWindow = Effect.fn("checkChangeInWindow")(function* (cogwork:
 });
 
 const checkRefusals = Effect.fn("checkRefusals")(function* (cogwork: Cogwork) {
-  const refused = yield* rejectionOf(() => cogwork.send("RegisterWorkspace", registration("example")));
+  const refused = yield* rejectionOf(() => cogwork.send("RegisterWorkspace", registrationOf("example")));
   assert.instanceOf(refused, CommandError);
   assert.strictEqual(refused.message, "The command `RegisterWorkspace` failed.");
   assert.deepStrictEqual(
