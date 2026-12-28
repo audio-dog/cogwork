@@ -1,6 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
 import { Effect } from "effect";
 
+import { acquireAbilityFolder } from "./acquire-ability-folder.ts";
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import { sendRequests } from "./proxy-requests.mjs";
 import {
@@ -12,18 +13,9 @@ import {
   processTree,
   readEvents,
   readMainProcess,
-  removeFolder,
   scriptsBeforeProbe,
-  writeAbilityFolder,
 } from "./start-cogwork-probe.mjs";
 import { applicationOf } from "./start-cogwork.mjs";
-
-type AbilityFiles = Parameters<typeof writeAbilityFolder>[0];
-
-const writeAbilities = (names: AbilityFiles) => Effect.promise(() => writeAbilityFolder(names));
-
-const acquireAbilityFolder = (names: AbilityFiles) =>
-  Effect.acquireRelease(writeAbilities(names), (folder) => Effect.promise(() => removeFolder(folder)));
 
 const checkRunningInstance = Effect.fn("checkRunningInstance")(function* (abilityFolder: string) {
   const cogwork = yield* acquireCogwork<ProbeVerbs>({ abilityFolder });
