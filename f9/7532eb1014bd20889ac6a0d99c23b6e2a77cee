@@ -1,0 +1,31 @@
+packages/scenarios/src/clock-probe.mjs
+  s_f8fcdac0877c1f::t_fe1bc4f7bae01c 121
+packages/scenarios/src/fake-github-checks.mjs
+  s_f8fcdac0877c1f::t_70d49d7ce2eccb 1-35
+packages/scenarios/src/fake-github-events.test.ts
+  s_f8fcdac0877c1f::t_7d72cd4ac54f78 213-216
+packages/scenarios/src/fake-github-pull-requests.mjs
+  s_f8fcdac0877c1f::t_059c437046484c 3,38-52,54,89-101,112-114,196,200-211,213-221,311,330
+packages/scenarios/src/fake-github-repository.mjs
+  s_f8fcdac0877c1f::t_1fd5958fa6d1ce 1-4,10-11,13,16
+packages/scenarios/src/fake-github.mjs
+  s_f8fcdac0877c1f::t_af58ac025c458a 6-7,39-41,48,59,68,76-77,85-91,94-102,108,110-112,115,119,126,128,131,133,162,174-181,184-189,191,200-202,206-210,212,234,240-241,247
+packages/scenarios/src/fake-github.test.ts
+  s_f8fcdac0877c1f::t_20e34f7f3530ef 237-238
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f97532eb1014bd20889ac6a0d99c23b6e2a77cee",
+  "prompts": {},
+  "sessions": {
+    "s_f8fcdac0877c1f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "57eea4fd-eccc-4eb7-ba27-aceb9b5f5c86",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
