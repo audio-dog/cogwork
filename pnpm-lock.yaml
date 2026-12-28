@@ -723,6 +723,9 @@ importers:
 
   packages/contracts:
     dependencies:
+      '@tanstack/ai':
+        specifier: 'catalog:'
+        version: 1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4)
       effect:
         specifier: catalog:effect
         version: 4.2.1
