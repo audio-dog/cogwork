@@ -92,7 +92,7 @@ export const makeIssues = ({ repository, people, isoNow, nextId }) => {
     return { number: issue.number, title };
   };
 
-  const changes = {
+  const queuedVerbs = {
     openIssue,
     closeIssue: (at, number, { by = people.login } = {}) =>
       closeItem(issueOf(number), people.requireAccount(by), at),
@@ -100,7 +100,7 @@ export const makeIssues = ({ repository, people, isoNow, nextId }) => {
       label(itemOf(number), name, people.requireAccount(by), at),
     assign: (at, number, login) => assign(itemOf(number), people.requireAccount(login), people.login, at),
   };
-  const verbs = {
+  const directVerbs = {
     comment: (number, comment) => {
       addComment(number, comment);
     },
@@ -182,5 +182,5 @@ export const makeIssues = ({ repository, people, isoNow, nextId }) => {
     },
   ];
 
-  return { items, itemOf, issueOf, addItem, closeItem, commentJson, changes, verbs, routes };
+  return { items, itemOf, issueOf, addItem, closeItem, commentJson, queuedVerbs, directVerbs, routes };
 };

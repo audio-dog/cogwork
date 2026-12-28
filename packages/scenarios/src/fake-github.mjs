@@ -203,7 +203,7 @@ export const makeFakeGitHub = async (root, home) => {
   ];
 
   const answer = async (method, url, body) => {
-    const { routes, pathname } = repositories.at(url.pathname) ?? {
+    const { routes, pathname } = repositories.routesFor(url.pathname) ?? {
       routes: accountRoutes,
       pathname: url.pathname,
     };

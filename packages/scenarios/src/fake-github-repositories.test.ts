@@ -68,9 +68,9 @@ describe("the repositories of the fake GitHub", { timeout: 30_000 }, () => {
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 
-  it.live("[AS-2316] changes the repository of the key, and `acme/example` with no key", () =>
+  it.live("[AS-2316] changes only the repository of the key", () =>
     Effect.gen(function* () {
-      const { github, remote, git, open, read, readDocs } = yield* acquireTwoRepositories();
+      const { github, remote, git, read, readDocs } = yield* acquireTwoRepositories();
       const baseOfExample = yield* git(remote, "rev-parse", "main");
       for (const call of verbCalls(github, "acme/docs")) yield* Effect.promise<unknown>(call);
       assert.deepStrictEqual(yield* read("/issues?state=all"), []);
@@ -93,16 +93,10 @@ describe("the repositories of the fake GitHub", { timeout: 30_000 }, () => {
       ]);
       assert.containSubset(yield* readDocs("/pulls/3"), { merged: true });
       assert.containSubset(yield* readDocs("/pulls/4"), { state: "closed", merged: false });
-
-      const docsBefore = yield* readDocs("/issues?state=all");
-      const inExample = yield* open("change");
-      assert.strictEqual(inExample.number, 1);
-      assert.containSubset(yield* read("/pulls/1"), { title: "The change", state: "open" });
-      assert.deepStrictEqual(yield* readDocs("/issues?state=all"), docsBefore);
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 
-  it.live("[AS-2316] gives the two repositories a pull request with the number 1", () =>
+  it.live("[AS-2316] changes `acme/example` with no key, and gives each repository its own number 1", () =>
     Effect.gen(function* () {
       const { github, ask, open, read, readDocs } = yield* acquireTwoRepositories();
       yield* open("change");

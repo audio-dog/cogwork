@@ -29,8 +29,7 @@ const repositoryJson = ({ owner, name, visibility, fullName }) => ({
   owner: { login: owner },
 });
 
-const mapValues = (record, change) =>
-  Object.fromEntries(Object.keys(record).map((key) => [key, change(key)]));
+const forEachVerb = (verbs, make) => Object.fromEntries(Object.keys(verbs).map((verb) => [verb, make(verb)]));
 
 /**
  * The repositories of the fake GitHub. It starts with `acme/example`.
@@ -113,8 +112,8 @@ export const makeRepositories = async ({ remotes, projects, home, people, isoNow
       visibility,
       remote,
       checkout,
-      changes: { ...issues.changes, ...pullRequests.changes },
-      verbs: { ...issues.verbs, ...checks.verbs },
+      queuedVerbs: { ...issues.queuedVerbs, ...pullRequests.queuedVerbs },
+      directVerbs: { ...issues.directVerbs, ...checks.directVerbs },
       graphqlAnswers: pullRequests.graphqlAnswers,
       routes: [people, issues, pullRequests, commits, checks].flatMap(({ routes }) => routes),
     };
@@ -129,14 +128,14 @@ export const makeRepositories = async ({ remotes, projects, home, people, isoNow
   // Each verb takes the key `repository` in its last argument.
   const repositoryOfCall = (given) => repositoryOf(given.at(-1)?.repository ?? defaultRepository);
   const verbs = {
-    ...mapValues(example.changes, (verb) =>
-      inTurn((at, ...given) => repositoryOfCall(given).changes[verb](at, ...given)),
+    ...forEachVerb(example.queuedVerbs, (verb) =>
+      inTurn((at, ...given) => repositoryOfCall(given).queuedVerbs[verb](at, ...given)),
     ),
-    ...mapValues(
-      example.verbs,
+    ...forEachVerb(
+      example.directVerbs,
       (verb) =>
         (...given) =>
-          repositoryOfCall(given).verbs[verb](...given),
+          repositoryOfCall(given).directVerbs[verb](...given),
     ),
     repository: inTurn(async (_at, name) => {
       const { fullName, checkout } = await addWithClone(name);
@@ -158,12 +157,11 @@ export const makeRepositories = async ({ remotes, projects, home, people, isoNow
       ),
     },
   ];
-  /** Gives the routes for a path of a repository that exists, and the part of the path that they match. */
-  const at = (pathname) => {
+  const routesFor = (pathname) => {
     const [, fullName = "", suffix] = repositoryPath.exec(pathname) ?? [];
     const repository = find(fullName);
     return repository && { routes: repository.routes, pathname: suffix };
   };
 
-  return { example, verbs, routes, at, find };
+  return { example, verbs, routes, routesFor, find };
 };

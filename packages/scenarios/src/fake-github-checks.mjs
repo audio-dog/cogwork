@@ -31,5 +31,5 @@ export const makeChecks = ({ pullOf, isoNow, nextId }) => {
     },
   ];
 
-  return { verbs: { failCheck }, routes };
+  return { directVerbs: { failCheck }, routes };
 };

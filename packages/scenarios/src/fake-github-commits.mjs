@@ -27,8 +27,10 @@ done
 const compareStatusOf = (ahead, behind) =>
   compareStatuses.find(({ holds }) => holds(ahead, behind))?.status ?? "identical";
 
-export const writeText = async (folder, file, text, flag = "w") => {
+const writeText = async (folder, file, text, flag = "w") => {
   const target = path.join(folder, file);
+  if (!target.startsWith(`${folder}${path.sep}`))
+    throw new Error(`The path \`${file}\` is outside the repository`);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, text, { flag });
 };
@@ -43,10 +45,7 @@ export const makeCommits = async ({ home, remote, worktree }) => {
   await chmod(path.join(remote, "hooks/post-receive"), 0o755);
 
   const tipOf = (branch) => git(remote, "rev-parse", `refs/heads/${branch}`);
-  const hasBranch = async (branch) =>
-    (await git(remote, "for-each-ref", "--format=%(refname:lstrip=2)", "refs/heads"))
-      .split("\n")
-      .includes(branch);
+  const hasBranch = async (branch) => (await git(remote, "branch", "--list", branch)) !== "";
 
   // `failCheck` gives no Promise, and its check is of the commit that is the tip at the call.
   const tips = () => {
@@ -83,7 +82,9 @@ export const makeCommits = async ({ home, remote, worktree }) => {
   };
 
   const compare = async (range) => {
-    const [base, head] = range.split("...");
+    const [base, head] = await Promise.all(
+      range.split("...").map((end) => git(remote, "rev-parse", "--verify", "--end-of-options", end)),
+    );
     const [behind, ahead] = (await git(remote, "rev-list", "--left-right", "--count", `${base}...${head}`))
       .split(/\s+/)
       .map(Number);

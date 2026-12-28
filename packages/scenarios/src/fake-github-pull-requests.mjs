@@ -1,4 +1,3 @@
-import { writeText } from "./fake-github-commits.mjs";
 import { isPullRequest } from "./fake-github-issues.mjs";
 import { GitHubRefusal, onRepository } from "./fake-github-repository.mjs";
 import { makeStacks } from "./fake-github-stacks.mjs";
@@ -77,19 +76,10 @@ export const makePullRequests = ({
     return file;
   };
 
-  const commitInCheckout = async ({ title, branch, base, file }) => {
-    await git(checkout, "fetch", "origin", base);
-    await git(checkout, "switch", "--no-track", "-c", branch, "FETCH_HEAD");
-    await writeText(checkout, file, `${title}\n`);
-    await git(checkout, "add", file);
-    await git(checkout, "commit", "-m", title);
-    await git(checkout, "push", "origin", branch);
-    await git(checkout, "switch", "main");
-  };
   const commitOnNewBranch = async ({ at, title, branch, base, file, by }) => {
-    if (checkout !== undefined) return commitInCheckout({ title, branch, base, file });
     const parent = await commits.tipOf(base);
-    return commits.commit({ files: { [file]: `${title}\n` }, branch, parent, by, message: title, at });
+    await commits.commit({ files: { [file]: `${title}\n` }, branch, parent, by, message: title, at });
+    if (checkout !== undefined) await git(checkout, "fetch", "origin", `${branch}:${branch}`);
   };
   const requireNewPull = async ({ branch, base }) => {
     const isSame = (pull) => isOpen(pull) && pull.head === branch && pull.base === base;
@@ -197,7 +187,7 @@ export const makePullRequests = ({
     pull.updatedAt = at;
   };
 
-  const changes = {
+  const queuedVerbs = {
     openPullRequest: open,
     mergePullRequest: merge,
     closePullRequest: (at, number) => issues.closeItem(openPullOf(number), people.login, at),
@@ -327,5 +317,5 @@ export const makePullRequests = ({
     ...stacks.routes,
   ];
 
-  return { pullOf, changes, graphqlAnswers, routes };
+  return { pullOf, queuedVerbs, graphqlAnswers, routes };
 };
