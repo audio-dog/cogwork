@@ -1,0 +1,33 @@
+packages/scenarios/src/acquire-fake-github.ts
+  s_487ae597eb88f6::t_40e0fd6bccedeb 1-50
+packages/scenarios/src/fake-github-commits.test.ts
+  s_487ae597eb88f6::t_62daf73d28b201 1-164
+packages/scenarios/src/fake-github-events.test.ts
+  s_487ae597eb88f6::t_5791c707074ce2 1-296
+packages/scenarios/src/fake-github-repository.mjs
+  s_723984bd214891::t_1c0b47c634c1a4 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ec7b822b97335919dc964b8fc83a4b068006ad62",
+  "prompts": {},
+  "sessions": {
+    "s_487ae597eb88f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e34ac922-fe43-4681-bcb6-f79c72c3a5ba",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_723984bd214891": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aeb7fddb6771c6925",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
