@@ -16,10 +16,12 @@ const failingConclusions = new Set(["failure", "timed_out", "cancelled", "startu
 
 export const isFailing = (run: CheckRun) => run.conclusion !== null && failingConclusions.has(run.conclusion);
 
-const supersedes = (run: CheckRun, seen: CheckRun | undefined) =>
-  !seen || run.startedAtMillis >= seen.startedAtMillis;
+const startOf = ({ status, startedAtMillis }: CheckRun) =>
+  status === "completed" ? startedAtMillis : Number.POSITIVE_INFINITY;
 
-const latestPerName = (runs: ReadonlyArray<CheckRun>) => [
+const supersedes = (run: CheckRun, seen: CheckRun | undefined) => !seen || startOf(run) >= startOf(seen);
+
+export const latestPerName = (runs: ReadonlyArray<CheckRun>) => [
   ...runs
     .reduce(
       (byName, run) => (supersedes(run, byName.get(run.name)) ? byName.set(run.name, run) : byName),

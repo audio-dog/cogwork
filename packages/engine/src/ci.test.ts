@@ -51,6 +51,16 @@ describe("checkState", () => {
     },
   );
 
+  it("reports pending when a queued run with no start time replaces a cancelled run", () => {
+    assert.strictEqual(
+      checkState([
+        run({ name: "ci", status: "queued", conclusion: null, startedAtMillis: 0 }),
+        run({ name: "ci", conclusion: "cancelled", startedAtMillis: 1 }),
+      ]),
+      "pending",
+    );
+  });
+
   it("keeps a failing check completion when the daemon clock is behind", () => {
     assert.strictEqual(
       latestFailingCheckAtMillis([run({ name: "ci", conclusion: "failure", completedAtMillis: 2_000 })]),

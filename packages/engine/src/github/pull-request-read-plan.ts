@@ -1,7 +1,7 @@
 import type { WorkspaceId } from "@cogwork/contracts";
 import * as Num from "effect/Number";
 
-import { type CheckRun, isFailing, latestFailingCheckAtMillis } from "../ci";
+import { type CheckRun, isFailing, latestFailingCheckAtMillis, latestPerName } from "../ci";
 import { fullPassPolls, providerModifiedSinceGraceMillis } from "../provider-trigger-source";
 import type { PullRequestStack } from "../source-control";
 import type { RawPull } from "./client";
@@ -61,7 +61,7 @@ const failureIdentityOf = ({ name, conclusion, actionsJobId }: CheckRun) =>
   [name, conclusion, ...(actionsJobId == null ? [] : [actionsJobId])].join(":");
 
 export const checkFactsOf = (checks: ReadonlyArray<CheckRun>): CheckFacts => ({
-  failed: checks.flatMap((run) => (isFailing(run) ? [failureIdentityOf(run)] : [])).toSorted(),
+  failed: latestPerName(checks).filter(isFailing).map(failureIdentityOf).toSorted(),
   failedAtMillis: latestFailingCheckAtMillis(checks),
   settled: checks.length > 0 && checks.every(({ status }) => status === "completed"),
 });

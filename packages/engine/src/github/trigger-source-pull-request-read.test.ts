@@ -142,6 +142,30 @@ describe("GitHub pull request read of one item", () => {
     ),
   );
 
+  const testRun = (actionsJobId: number, status: string, conclusion: string | null) => ({
+    name: "test",
+    status,
+    conclusion,
+    startedAtMillis: actionsJobId,
+    actionsJobId,
+  });
+
+  it.effect("leaves a superseded check run out of pull request Work Context", () =>
+    Effect.gen(function* () {
+      const body = bodyOf(yield* readPullRequest(checksFailedEvent));
+
+      assert.include(body, "- test: completed, success");
+      assert.notInclude(body, "cancelled");
+    }).pipe(
+      Effect.provide(
+        pullClientLayer({
+          listCheckRuns: () =>
+            Effect.succeed([testRun(802, "completed", "success"), testRun(801, "completed", "cancelled")]),
+        }),
+      ),
+    ),
+  );
+
   it.effect("carries review bodies in pull request Work Context", () =>
     Effect.gen(function* () {
       const read = yield* readPullRequest(reviewCommentEvent);
