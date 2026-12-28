@@ -11,7 +11,7 @@ import { fakeHarness } from "./live-harness.mjs";
 
 /**
  * The verbs of an ability are in the typedef of its file in `abilities/`, except `now`, `moveClock`,
- * `resizeWindow` and `setColorScheme`, which each test gets.
+ * `resizeWindow`, `setColorScheme` and `systemCalls`, which each test gets.
  *
  * @typedef {object} Cogwork
  * @property {import("@playwright/test").Page} window The window of the present start of the desktop app. Read it
@@ -70,6 +70,25 @@ import { fakeHarness } from "./live-harness.mjs";
  *   Changes the colour scheme of the system, for the window and for `nativeTheme` of the main process, and ends
  *   when the two have it. A mode that the app set in `nativeTheme.themeSource` stays. The scheme that the instance
  *   has already changes nothing. It rejects while the app does not run.
+ * @property {() => Promise<ReadonlyArray<import("./abilities/system-calls.mjs").SystemCall>>} systemCalls Gives each
+ *   call of the kinds below, from the start of the instance, in the order of the calls. None of them reaches the
+ *   machine. It works also while the app does not run, and in a live run. The app gets "granted" for the permission
+ *   of notifications, and the last request for the login setting. The limits:
+ *   - A write of the window to the clipboard that the app does not wait for can come after a later `openExternal`.
+ *   - A different call reaches the machine, with no entry: a read of the clipboard, a copy with a key, a `mailto:`
+ *     link with no new window, or `app.dock.setBadge`. `system-calls-preload.mjs` holds the calls of Electron that
+ *     the fixture replaces.
+ *   - In `pnpm scenarios:open`, the fixture replaces only the programs.
+ *
+ *   The kinds:
+ *   - `openExternal`: a link opens in the browser (`url`).
+ *   - `openPath`: a file opens with the default program of the system (`path`).
+ *   - `showItemInFolder`: a file or a folder shows in the file manager (`path`).
+ *   - `notification`: a notification shows (`title`, `body`). `await entry.click()` clicks it.
+ *   - `badge`: the number on the icon of the app (`count`).
+ *   - `loginItem`: a request to start Cogwork at login, or not to start it (`openAtLogin`).
+ *   - `clipboard`: a write to the clipboard (`text`; `html` and `types` of a `write`; `image` with `type` and `bytes`).
+ *   - `program`: a program of the fixture starts or ends (`program`, `event`, `args`, `cwd`).
  * @property {{ name: string, label: string }} harness The Harness that the Scenario drives: its name in
  *   the app, and its label in the window.
  * @property {number} turnTimeout The time in milliseconds that a step can wait for a turn of the Harness.

@@ -17,6 +17,12 @@ other file. `src/ability.mjs` holds the typedef of the six parts (`prepare`, `on
   `COGWORK_SCENARIO_CLOCK` in the environment of a fake that is a process.
 - Keep the state of an ability for each `context.instance`: one process starts many instances.
 
+- `makeProgram(instance, { name, kind, work })` of `src/system-calls.mjs` puts a program into the `PATH` of the
+  instance. Its start is an entry of `cogwork.systemCalls()`. `addSystemCall(instance, entry)` adds a different
+  entry. `src/caffeinate.mjs` is an example of a `work` file. Add a new `work` file to `knip.json`.
+- `src/system-calls-preload.mjs` replaces the calls of Electron before the first script of the app. When the app
+  uses a new call that leaves the window, replace it there.
+
 ## Write a test with an instance
 
 A test of this package that needs the running app has the file name `<name>.instance.test.ts`.
