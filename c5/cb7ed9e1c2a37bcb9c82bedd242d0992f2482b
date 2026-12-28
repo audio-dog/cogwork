@@ -1,0 +1,33 @@
+packages/engine/src/workflows/template-follow-up-github.md
+  s_25595104b497f5::t_56c2b2519c1422 1-199
+packages/engine/src/workflows/template-follow-up-linear.md
+  s_25595104b497f5::t_b313e9d4db21ad 1-199
+packages/engine/src/workflows/template-implement-github.md
+  s_25595104b497f5::t_75fae11523b48c 1-268
+packages/engine/src/workflows/template-implement-linear.md
+  s_8742a4d353c9ab::t_6114a64019d070 1-269
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c5cb7ed9e1c2a37bcb9c82bedd242d0992f2482b",
+  "prompts": {},
+  "sessions": {
+    "s_25595104b497f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f7fc9f6f-8faa-415f-afac-039b0d8c5e40",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8742a4d353c9ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fb3d5abc-0b89-4ed9-a8cb-780331f42fef",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
