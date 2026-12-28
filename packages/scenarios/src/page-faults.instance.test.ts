@@ -3,7 +3,7 @@ import { Effect } from "effect";
 
 import type { PageFaultVerbs } from "./abilities/page-faults.mjs";
 import { acquireCogwork } from "./acquire-cogwork.ts";
-import { loadPageAgain, preloadPage, readPage, waitForText } from "./page-faults-probe.mjs";
+import { loadPageAgain, preloadPage, readPage } from "./page-faults-probe.mjs";
 import type { Cogwork } from "./start-cogwork.mjs";
 
 type PageCogwork = Cogwork & PageFaultVerbs;
@@ -15,7 +15,7 @@ const checkMessage = Effect.fn("checkMessage")(function* ({ window, failPage, op
   const message = "The page is broken";
   yield* Effect.promise(() => failPage({ message, times: 1 }));
   yield* Effect.promise(() => openAddress("/"));
-  yield* Effect.promise(() => waitForText(window, message));
+  yield* Effect.promise(() => window.getByText(message).first().waitFor({ timeout: 10_000 }));
   yield* Effect.promise(() => openAddress("/"));
   assert.strictEqual(yield* Effect.promise(() => window.getByText(message).count()), 0);
   assert.deepStrictEqual(yield* Effect.promise(() => readPage(window)), homePage);

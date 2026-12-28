@@ -26,14 +26,8 @@ export const preloadPage = (window, path) =>
   }, path);
 
 /**
- * Does what "Try again" of the error screen does.
+ * Starts the load that "Try again" of the error screen starts, without its button.
  *
  * @param {import("@playwright/test").Page} window
  */
 export const loadPageAgain = (window) => window.evaluate(() => globalThis.__TSR_ROUTER__.invalidate());
-
-/**
- * @param {import("@playwright/test").Page} window
- * @param {string} text
- */
-export const waitForText = (window, text) => window.getByText(text).waitFor({ timeout: 10_000 });

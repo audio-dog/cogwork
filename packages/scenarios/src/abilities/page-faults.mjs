@@ -32,7 +32,8 @@ const setPageFault = (fault) => {
       const context = await beforeLoad?.(load);
       const isPage = load.matches.at(-1).routeId === load.routeId;
       const { cogworkPageFault } = globalThis;
-      if (load.preload || !isPage || cogworkPageFault.times === 0) return context;
+      const isFaulty = isPage && !load.preload && cogworkPageFault.times > 0;
+      if (!isFaulty) return context;
       cogworkPageFault.times -= 1;
       throw new Error(cogworkPageFault.message);
     };
