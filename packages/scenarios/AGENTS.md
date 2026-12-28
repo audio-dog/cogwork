@@ -146,6 +146,9 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   in `src/abilities/file-dialogs.mjs` and `src/abilities/choose-folder.mjs` hold the rules.
 - `await cogwork.systemCalls()` lists the calls that leave the window (a link, a notification). None
   reaches the machine. The typedef `Cogwork` in `src/start-cogwork.mjs` holds the kinds and the limits.
+- Do not press the keys of a paste, a copy or a cut: Chromium then uses the clipboard of the person. Call
+  `cogwork.paste()`, `cogwork.copy()`, `cogwork.cut()` and `cogwork.setClipboard(content)`. The typedef in
+  `src/abilities/clipboard.mjs` holds the rules.
 - `cogwork.failPage({ message, times })` makes the next page that the window opens throw an error, and
   `cogwork.openAddress(path)` opens a path of the router. Use them for a state that no act of a person makes:
   the error screen, and an address that is no page. The typedef in `src/abilities/page-faults.mjs` holds the
