@@ -1,8 +1,11 @@
 import { assert, describe, it } from "@effect/vitest";
 import { Effect, Schema } from "effect";
 
+import { acquireCogwork } from "./acquire-cogwork.ts";
+import { addPeople } from "./acquire-fake-github.ts";
 import { acquireInstance } from "./acquire-instance.ts";
 import { sendRequests } from "./proxy-requests.mjs";
+import { registerWorkspace } from "./registered-workspace.ts";
 
 const PullAnswer = Schema.Struct({
   status: Schema.Finite,
@@ -29,6 +32,25 @@ describe("the fake GitHub of an instance", () => {
         status: 200,
         body: { state: "closed", merged: true },
       });
+    }),
+  );
+
+  it.live("[AS-2325] gives the engine the people with write access, and not a reader or a bot", () =>
+    Effect.gen(function* () {
+      const cogwork = yield* acquireCogwork();
+      const { github, send } = cogwork;
+      yield* addPeople(github);
+      yield* Effect.promise(() => registerWorkspace(cogwork));
+      const { workspaces } = yield* Effect.promise(() => send("GetStatus"));
+      const [workspace] = workspaces;
+      assert.isDefined(workspace);
+      const people = yield* Effect.promise(() =>
+        send("GetIssueTrackerPeople", { workspace: workspace.id, connection: "github/cogwork-scenario" }),
+      );
+      assert.deepStrictEqual(people, [
+        { identity: github.login, label: github.login },
+        { identity: "ada", label: "ada" },
+      ]);
     }),
   );
 });
