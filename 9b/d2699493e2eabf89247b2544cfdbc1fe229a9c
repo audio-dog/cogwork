@@ -1,0 +1,14 @@
+configs/lint/tests/agent-check-mcp.test.mjs
+  h_46518a29d4dd91 1-166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9bd2699493e2eabf89247b2544cfdbc1fe229a9c",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
