@@ -1,0 +1,23 @@
+.github/workflows/prototype-states.yml
+  s_a7dcdd8c0ef835::t_116b49addcb9e7 2,5-10,27-28
+packages/decisions/build-a-ticket.md
+  s_a7dcdd8c0ef835::t_6bc937ba6c6492 28-41
+packages/scenarios/AGENTS.md
+  s_a7dcdd8c0ef835::t_f85a50c29705c6 128-129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dcc9fed80561a2ed090d250e7d9c31b7ea1bf8a5",
+  "prompts": {},
+  "sessions": {
+    "s_a7dcdd8c0ef835": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c7fba21-1a88-46bd-b910-f61055083c98",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
