@@ -23,9 +23,10 @@ import {
 
 /**
  * @typedef {object} ClipboardCall
- * @property {"clipboard"} kind A write to the clipboard, of the window or of the main process.
+ * @property {"clipboard"} kind A write to the clipboard, of the window or of the main process, or the content of
+ *   `cogwork.copy` or `cogwork.cut`.
  * @property {string} [text] The text, or the part `text/plain` of a `write`.
- * @property {string} [html] The part `text/html` of a `write`.
+ * @property {string} [html] The part `text/html` of a `write`, of a copy or of a cut.
  * @property {ReadonlyArray<string>} [types] Each type of a `write`. A write of only a picture does not have it.
  * @property {{ type: string, bytes: Buffer }} [image] The picture: its MIME type and its bytes.
  */
@@ -69,7 +70,9 @@ const replaceCallsOfWindow = () => {
     return { type, base64: new Uint8Array(await blob.arrayBuffer()).toBase64() };
   };
   // A `write` waits for its parts, and a later call must not come before it in the list.
+  // `clipboard.mjs` waits for the last one before a read.
   const writes = { last: Promise.resolve() };
+  globalThis.cogworkClipboardWrites = writes;
   const afterLastWrite = (record) => {
     const written = writes.last.then(record);
     writes.last = written.catch(() => {});

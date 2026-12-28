@@ -21,13 +21,14 @@ fixture in `src/cogwork.mjs` calls `startCogwork` for each Scenario. `pnpm scena
 cannot reach the app or the data of the person.
 
 - **Home.** `HOME` is a new folder that holds only `.gitconfig`: no `~/.agents`, no `gh` login, no Harness login.
-- **GitHub.** `github` (the fixture) is a fake GitHub that holds one repository, `acme/example`. The
-  instance reaches it through an HTTPS proxy with a Scenario certificate authority: the app runs its
-  real GitHub adapter and sees only HTTP answers. The fake sits at the network edge, not at the
-  Engine ports (ADR 0004), so the built app carries no fake code path. The proxy refuses each host that
-  has no fake.
-  Use `github.openPullRequest`, `github.mergePullRequest`, `github.closePullRequest`, `github.failCheck`,
-  and `github.comment` to change the repository, and `github.comments` to read what Cogwork wrote.
+- **GitHub.** `github` (the fixture) is a fake GitHub with the repository `acme/example`, and
+  `github.repository(name)` adds one. The instance reaches it through an HTTPS proxy with a Scenario
+  certificate authority: the app runs its real GitHub adapter and sees only HTTP answers. The fake sits
+  at the network edge, not at the Engine ports (ADR 0004), so the built app carries no fake code path.
+  The proxy refuses each host that has no fake.
+  Its verbs change a repository as the account of the instance, or as one of `github.person`: a person
+  with or without write access, or a bot. `github.comments` reads what Cogwork wrote. The typedef
+  `FakeGitHub` in `src/fake-github.mjs` holds the rules.
 - **Linear.** `linear` (the fixture) is a fake Linear at `api.linear.app`, in the same proxy. At the start it has
   no workspace, so it rejects each key.
   - `await linear.workspace({ key, name: "Acme", account: "Sam Rivera" })` adds a workspace that accepts the key.
@@ -49,24 +50,8 @@ A window opens on the screen for each Scenario. Scenarios run one at a time.
 
 ## Look at an instance
 
-Before you write a Scenario, find the role and the name of each control in the real window.
-`pnpm scenarios:open` builds the app, starts one instance with the debug port 9334, and keeps it open.
-
-1. Run the command in the background. When the port is open, it writes "The instance is open",
-   the Data folder, and the path of the desktop log.
-2. Use the `cogwork-instance` MCP server. It is `chrome-devtools-mcp` on port 9334, with the same
-   tools and rules as the `cogwork-app` server (`apps/desktop/AGENTS.md`). The server connects at
-   the first tool call, and again after the instance restarts, so the instance can start after
-   your session starts.
-3. Stop the command with Ctrl+C or SIGTERM. A SIGTERM to `pnpm` reaches the app. The command stops
-   the app and its daemon, then removes the instance folder. If the app does not stop, send the
-   signal again: the app can ignore a signal that comes while it starts.
-
-- Only one instance can be open, because the port is fixed. When the port is in use, the command
-  stops with an error and starts nothing.
-- The app is the build in `apps/desktop/out`. When the build is current,
-  `pnpm --filter @cogwork/scenarios open` opens an instance without a new build.
-- The window takes the focus of the person, as the window of a Scenario does.
+`pnpm scenarios:open` starts one instance and keeps it open for the `cogwork-instance` MCP server.
+[look-at-an-instance.md](look-at-an-instance.md) gives the steps and the limits. Do this before you write a Scenario.
 
 ## Write a Scenario
 
@@ -98,10 +83,22 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   its own folders only below `scenario/` of `cogwork.instanceFolder`.
   - `test.use({ cogworkOptions: { dataFiles: { "settings.jsonc": "{" } } })` writes files into the Data folder
     before the app starts. `homeFiles` does the same for the home folder: `{ ".zshrc": "..." }`.
+  - `test.use({ cogworkOptions: { dataFolder: "home" } })` puts the Data folder at `.cogwork` in the home folder.
   - `cogwork.git(folder, ...args)` runs Git with the home folder of the instance.
   - In a live run, the home folder has links to the sign-in of the person. Do not write, change or delete at or
     below one.
   - The typedefs in `src/start-cogwork.mjs` hold the rules, and the way to read if a process runs.
+- `test.use({ cogworkOptions: { env: { SHELL: "/bin/zsh" } } })` adds variables for the app, and the daemon gets
+  them. With no option, `SHELL` has no value. The typedef in `src/abilities/environment.mjs` holds the rules.
+- `test.use({ cogworkOptions: { programs: { without: ["git"] } } })` starts from a machine with no `git`, and
+  `await cogwork.program("git", true)` puts it back. The option `path` adds folders of the home folder to the `PATH`.
+  Call `cogwork.needsProgram("python3")` before a step that runs a program of the machine. The typedef in
+  `src/abilities/programs.mjs` holds the rules.
+- An instance starts with no editor. `await cogwork.editor({ command: "zed" })` adds one, and `fails: true` makes one
+  that the system cannot start. The typedef in `src/abilities/editors.mjs` holds the rules.
+- An instance lists no installed font. `test.use({ cogworkOptions: { fonts: [{ family: "Fira Code", monospace: true }] } })`
+  gives the window this list, and a font to measure for each name. The typedef in `src/abilities/fonts.mjs` holds
+  the rules.
 - `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
   Use it for a change that comes from a different place than the window: the CLI, an agent, a second
   client.
@@ -141,6 +138,9 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   in `src/abilities/file-dialogs.mjs` and `src/abilities/choose-folder.mjs` hold the rules.
 - `await cogwork.systemCalls()` lists the calls that leave the window (a link, a notification). None
   reaches the machine. The typedef `Cogwork` in `src/start-cogwork.mjs` holds the kinds and the limits.
+- Do not press the keys of a paste, a copy or a cut: Chromium then uses the clipboard of the person. Call
+  `cogwork.paste()`, `cogwork.copy()`, `cogwork.cut()` and `cogwork.setClipboard(content)`. The typedef in
+  `src/abilities/clipboard.mjs` holds the rules.
 - `cogwork.failPage({ message, times })` makes the next page that the window opens throw an error, and
   `cogwork.openAddress(path)` opens a path of the router. Use them for a state that no act of a person makes:
   the error screen, and an address that is no page. The typedef in `src/abilities/page-faults.mjs` holds the
@@ -159,7 +159,7 @@ package that starts an instance.
 ## Prove a change
 
 `pnpm scenarios:prove` runs one Scenario on the app of the base commit and on the app of the head commit.
-[prove-a-change.md](prove-a-change.md) gives the command, the exit codes, and where the proof is.
+[prove.md](prove.md) gives the command, the exit codes, the proof file and the CI job.
 
 ## The states of a UI prototype
 
@@ -272,7 +272,6 @@ change from run to run.
 
 ## What a Scenario cannot do yet
 
-- **Start a Run from a Trigger other than a failed check.** `failed-check-starts-a-run` starts one
-  through GitHub. No Scenario drives a Connection other than GitHub.
+- **Drive a Connection other than GitHub.** No Scenario does it.
 - **Replay recorded CLI output.** The fake CLIs print fixed output. No command records the output
   of a real CLI.

@@ -75,9 +75,9 @@ import { fakeHarness } from "./live-harness.mjs";
  *   machine. It works also while the app does not run, and in a live run. The app gets "granted" for the permission
  *   of notifications, and the last request for the login setting. The limits:
  *   - A write of the window to the clipboard that the app does not wait for can come after a later `openExternal`.
- *   - A different call reaches the machine, with no entry: a read of the clipboard, a copy with a key, a `mailto:`
- *     link with no new window, or `app.dock.setBadge`. `system-calls-preload.mjs` holds the calls of Electron that
- *     the fixture replaces.
+ *   - A different call reaches the machine, with no entry: a copy or a paste with a key, a `mailto:` link with no
+ *     new window, or `app.dock.setBadge`. `system-calls-preload.mjs` holds the calls of Electron that the fixture
+ *     replaces, and `abilities/clipboard.mjs` holds the reads of the clipboard.
  *   - In `pnpm scenarios:open`, the fixture replaces only the programs.
  *
  *   The kinds:
@@ -87,7 +87,8 @@ import { fakeHarness } from "./live-harness.mjs";
  *   - `notification`: a notification shows (`title`, `body`). `await entry.click()` clicks it.
  *   - `badge`: the number on the icon of the app (`count`).
  *   - `loginItem`: a request to start Cogwork at login, or not to start it (`openAtLogin`).
- *   - `clipboard`: a write to the clipboard (`text`; `html` and `types` of a `write`; `image` with `type` and `bytes`).
+ *   - `clipboard`: a write to the clipboard, also by `cogwork.copy` or `cogwork.cut` (`text`; `html`; `types` of a
+ *     `write`; `image` with `type` and `bytes`).
  *   - `program`: a program of the fixture starts or ends (`program`, `event`, `args`, `cwd`).
  * @property {{ name: string, label: string }} harness The Harness that the Scenario drives: its name in
  *   the app, and its label in the window.

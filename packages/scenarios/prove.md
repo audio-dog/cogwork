@@ -1,7 +1,5 @@
 # Prove a change
 
-[AGENTS.md](AGENTS.md) tells what an instance is and how to write a Scenario.
-
 `pnpm scenarios:prove <file> --base <commit> [--head <commit>]` runs one Scenario on the app of the
 base commit and on the app of the head commit (default `HEAD`). Commit the change first: a commit
 that is not the clean checkout runs in a temporary worktree. The Scenario and the fake CLIs come

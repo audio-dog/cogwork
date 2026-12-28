@@ -130,7 +130,7 @@ export const commentTimes = async (github, number) => {
   await once(server.listen(0, "127.0.0.1"), "listening");
   const { port } = /** @type {import("node:net").AddressInfo} */ (server.address());
   const answer = await fetch(
-    `http://127.0.0.1:${port}/repos/${github.repository}/issues/${number}/comments`,
+    `http://127.0.0.1:${port}/repos/${github.defaultRepository}/issues/${number}/comments`,
     { headers: { authorization: `Bearer ${github.token}` }, signal: AbortSignal.timeout(timeout) },
   );
   const comments = await answer.json();

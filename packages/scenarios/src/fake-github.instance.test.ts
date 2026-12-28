@@ -1,8 +1,11 @@
 import { assert, describe, it } from "@effect/vitest";
 import { Effect, Schema } from "effect";
 
+import { acquireCogwork } from "./acquire-cogwork.ts";
+import { addPeople } from "./acquire-fake-github.ts";
 import { acquireInstance } from "./acquire-instance.ts";
 import { sendRequests } from "./proxy-requests.mjs";
+import { registerWorkspace, registrationOf } from "./registered-workspace.ts";
 
 const PullAnswer = Schema.Struct({
   status: Schema.Finite,
@@ -30,5 +33,45 @@ describe("the fake GitHub of an instance", () => {
         body: { state: "closed", merged: true },
       });
     }),
+  );
+
+  it.live(
+    "[AS-2325, AS-2316] gives the engine the people with write access, and the labels of each repository",
+    () =>
+      Effect.gen(function* () {
+        const cogwork = yield* acquireCogwork();
+        const { github, send } = cogwork;
+        yield* addPeople(github);
+        const docs = yield* Effect.promise(() => github.repository("docs"));
+        yield* Effect.promise(() => github.openIssue({ title: "An issue", labels: ["only-example"] }));
+        yield* Effect.promise(() =>
+          github.openIssue({ title: "A page", labels: ["only-docs"], repository: docs.repository }),
+        );
+        const { id: inExample } = yield* Effect.promise(() => registerWorkspace(cogwork));
+        const { id: inDocs } = yield* Effect.promise(() =>
+          send("RegisterWorkspace", registrationOf(docs.checkout)),
+        );
+        assert.isDefined(inExample);
+        assert.isDefined(inDocs);
+
+        const people = yield* Effect.promise(() =>
+          send("GetIssueTrackerPeople", { workspace: inExample, connection: "github/cogwork-scenario" }),
+        );
+        assert.deepStrictEqual(people, [
+          { identity: github.login, label: github.login },
+          { identity: "ada", label: "ada" },
+        ]);
+        const labels = yield* Effect.promise(() =>
+          send("ListWorkflowOptions", {
+            entry: "github.add-label",
+            parameter: "label",
+            workspaces: [inExample, inDocs],
+          }),
+        );
+        assert.deepStrictEqual(labels, [
+          { value: "only-example", name: "only-example", listedIn: [inExample] },
+          { value: "only-docs", name: "only-docs", listedIn: [inDocs] },
+        ]);
+      }),
   );
 });

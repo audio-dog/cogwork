@@ -2,110 +2,15 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { clockFileOf, now } from "./clock.mjs";
+import { makePeople } from "./fake-github-people.mjs";
+import { defaultRepository, makeRepositories, organization } from "./fake-github-repositories.mjs";
+import { GitHubRefusal } from "./fake-github-repository.mjs";
 import { json, readBody } from "./fake-http.mjs";
-import { gitOf } from "./instance-git.mjs";
 
-const owner = "acme";
-const name = "example";
-const repository = `${owner}/${name}`;
 const login = "cogwork-scenario";
 const token = "scenario-github-token";
-const noPages = { hasNextPage: false, endCursor: null };
-const pullAlias = /(\w+): pullRequest\(number: \$(\w+)\)/g;
-const fileStatuses = { A: "added", D: "removed", M: "modified", R: "renamed" };
-const compareStatuses = [
-  { status: "diverged", holds: (ahead, behind) => ahead > 0 && behind > 0 },
-  { status: "ahead", holds: (ahead) => ahead > 0 },
-  { status: "behind", holds: (_ahead, behind) => behind > 0 },
-];
-
-class PullRequestRefusal extends Error {}
-
-const isPullRequest = (item) => item.head !== undefined;
-const isMerged = (pull) => pull.mergeCommit !== null;
-const pullStateOf = (pull) => (isMerged(pull) ? "merged" : pull.state);
-
-const compareStatusOf = (ahead, behind) =>
-  compareStatuses.find(({ holds }) => holds(ahead, behind))?.status ?? "identical";
 
 const decode = (value) => (value === undefined ? undefined : decodeURIComponent(value));
-
-const onRepository = (suffix) => new RegExp(`^/repos/${owner}/${name}${suffix.source}$`);
-
-const pullJson = (pull) => ({
-  number: pull.number,
-  title: pull.title,
-  body: pull.body,
-  html_url: `https://github.com/${repository}/pull/${pull.number}`,
-  user: { login: pull.author },
-  draft: false,
-  state: pull.state,
-  merged: isMerged(pull),
-  merged_at: pull.mergedAt,
-  closed_at: pull.closedAt,
-  mergeable_state: "clean",
-  head: { sha: pull.headSha, ref: pull.head, repo: { full_name: repository } },
-  base: { sha: pull.baseSha, ref: pull.base },
-  author_association: "MEMBER",
-  created_at: pull.createdAt,
-  updated_at: pull.updatedAt,
-  stack: null,
-});
-
-const issueJson = (item) => ({
-  node_id: `I_${item.number}`,
-  number: item.number,
-  title: item.title,
-  body: item.body,
-  html_url: `https://github.com/${repository}/${isPullRequest(item) ? "pull" : "issues"}/${item.number}`,
-  labels: item.labels.map((label) => ({ name: label })),
-  assignees: [],
-  state: item.state,
-  created_at: item.createdAt,
-  updated_at: item.updatedAt,
-  user: { login: item.author },
-  pull_request: isPullRequest(item) ? {} : undefined,
-});
-
-const commentJson = (comment) => ({
-  id: comment.id,
-  body: comment.body,
-  created_at: comment.createdAt,
-  author_association: comment.author === login ? "OWNER" : "MEMBER",
-  user: { login: comment.author, type: "User" },
-});
-
-const checkRunJson = (check) => ({
-  id: check.id,
-  name: check.name,
-  status: "completed",
-  conclusion: check.conclusion,
-  started_at: check.completedAt,
-  completed_at: check.completedAt,
-  details_url: null,
-  output: { title: check.name, summary: check.summary },
-});
-
-const closingReferences = (pull) => ({ number: pull.number, closingIssuesReferences: { nodes: [] } });
-
-const pullStateNode = (pull) => ({
-  number: pull.number,
-  state: pullStateOf(pull).toUpperCase(),
-  headRefName: pull.head,
-  baseRefName: pull.base,
-  mergedAt: pull.mergedAt,
-  mergeCommit: isMerged(pull) ? { oid: pull.mergeCommit } : null,
-});
-
-const headFilter = (url) => {
-  const head = url.searchParams.get("head");
-  return (pull) => head === null || head === `${owner}:${pull.head}`;
-};
-
-const stateFilter = (url) => {
-  const state = url.searchParams.get("state") ?? "open";
-  return (pull) => state === "all" || state === pull.state;
-};
 
 /**
  * @typedef {object} FakePullRequest
@@ -122,19 +27,111 @@ const stateFilter = (url) => {
  */
 
 /**
+ * @typedef {object} FakePerson
+ * @property {string} login
+ * @property {"write" | "read"} [permission] The permission for the repository. The default is "write".
+ * @property {"User" | "Bot"} [type] The default is "User".
+ */
+
+/**
+ * @typedef {object} NewPullRequest
+ * @property {string} title
+ * @property {string} branch The head branch. A branch that is in the remote stays as it is: its tip is the head of the
+ *   pull request. It needs a commit that the base branch does not have, and no open pull request to that base. The fake
+ *   makes a branch that is not in the remote, with one commit that adds the file `<branch>.txt`.
+ * @property {string} [body] The default is an empty text.
+ * @property {string} [by] The login of the author.
+ * @property {number} [closes] The number of an issue. The body gets the line `Closes #<number>`, the closing issues
+ *   of the pull request have the issue, and a merge closes it.
+ * @property {number} [below] The number of the pull request under it in the stack, which is the top of its stack or
+ *   is in no stack. The base branch is the head branch of that pull request. The default base branch is `main`.
+ * @property {string} [repository] The full name of the repository. The default is `acme/example`.
+ */
+
+/**
+ * @typedef {object} NewIssue
+ * @property {string} title
+ * @property {string} [body] The default is an empty text.
+ * @property {ReadonlyArray<string>} [labels] The names of the labels. Each one is an act of `by`.
+ * @property {ReadonlyArray<string>} [assignees] The logins of the assignees. Each one is an act of `by`.
+ * @property {ReadonlyArray<number>} [blockedBy] The numbers of the issues that block it.
+ * @property {string} [by] The login of the author.
+ * @property {string} [repository] The full name of the repository. The default is `acme/example`.
+ */
+
+/**
+ * @typedef {object} NewReviewComment
+ * @property {string} [body] The default is "A review comment".
+ * @property {string} [by] The login of the author.
+ * @property {string} [path] The default is the first file that the pull request changes.
+ * @property {number} [line] The default is 1.
+ * @property {string} [repository] The full name of the repository. The default is `acme/example`.
+ */
+
+/**
+ * @typedef {object} NewCommit
+ * @property {string} [by] The login of the account. It is the name of the Git author of the commit.
+ * @property {string} [message] The default is "A further change".
+ * @property {Record<string, string>} [files] A text for each path. With no `files`, the commit adds one line to the
+ *   file `<branch>.txt`.
+ * @property {string} [repository] The full name of the repository. The default is `acme/example`.
+ */
+
+/**
+ * The fake GitHub. Its verbs take effect in the order of the calls.
+ *
+ * `by` and `author` are the login of an account. The default is the account of the instance, and a login that
+ * `person` did not add is an error. A number that the repository does not have is an error too. A verb works on a
+ * closed issue or pull request, but `mergePullRequest` and `closePullRequest` do not. `comment`, `comments`,
+ * `failCheck`, `repositories` and `remote` give no Promise and throw their errors. Each other verb rejects.
+ *
+ * The key `repository` of a verb is the full name of a repository, for example "acme/docs". The default is
+ * `acme/example`, and a name that the fake does not have is an error. Each repository counts its issues and pull
+ * requests from 1. The people and their permissions are the same for each repository. The fake also makes a repository
+ * for `POST /user/repos` of the API: it is of the account of the instance, its remote has no commit, and it has no clone.
+ *
  * @typedef {object} FakeGitHub
- * @property {string} repository
- * @property {string} checkout
+ * @property {string} defaultRepository The full name of the repository that each instance has: `acme/example`.
+ * @property {string} checkout The folder of the clone of `defaultRepository`.
+ * @property {(name: string) => Promise<{ repository: string, checkout: string }>} repository Adds the private
+ *   repository `acme/<name>` with its own remote and its own clone, and a first commit on `main`. Gives its full name
+ *   and the folder of the clone. `name` is the short name. Rejects for a text with `/` and for a name that exists.
+ * @property {() => ReadonlyArray<{ name: string, visibility: "private" | "public" }>} repositories Gives the full name
+ *   and the visibility of each repository, in the order in which they came.
+ * @property {(name: string) => string} remote Gives the folder of the remote of a repository, for `cogwork.git`. `name`
+ *   is a full name, or the short name of a repository of `acme`.
  * @property {string} token
- * @property {(pull: { title: string; branch: string; body?: string }) => Promise<FakePullRequest>} openPullRequest
- * @property {(number: number) => Promise<{ sha: string }>} mergePullRequest Makes a merge commit on the base branch
+ * @property {string} login The account of the instance. It is a `User` with the permission `write`.
+ * @property {(person: FakePerson) => Promise<{ login: string }>} person Adds an account. Rejects for a login that
+ *   exists.
+ * @property {(issue: NewIssue) => Promise<{ number: number, title: string }>} openIssue
+ * @property {(number: number, options?: { by?: string, repository?: string }) => Promise<void>} closeIssue Changes nothing for an issue
+ *   that is closed. Rejects for a pull request.
+ * @property {(number: number, label: string, options?: { by?: string, repository?: string }) => Promise<void>} addLabel
+ *   Adds a label to an issue or a pull request. Changes nothing when it has the label.
+ * @property {(number: number, login: string, options?: { repository?: string }) => Promise<void>} assign Adds one assignee to an issue or a pull request,
+ *   as the account of the instance. Changes nothing when it has the assignee.
+ * @property {(pull: NewPullRequest) => Promise<FakePullRequest>} openPullRequest
+ * @property {(number: number, options?: { repository?: string }) => Promise<{ sha: string }>} mergePullRequest Makes a merge commit on the base branch
  *   of the remote, at the time of the instance, and gives it. The head branch and `checkout` stay as they are.
- *   Rejects for a pull request that is not open or that has a conflict, and changes nothing.
- * @property {(number: number) => Promise<void>} closePullRequest Closes a pull request with no merge, at the time of
+ *   Closes the issue of `closes`. Rejects for a pull request that is not open or that has a conflict, and changes
+ *   nothing.
+ * @property {(number: number, options?: { repository?: string }) => Promise<void>} closePullRequest Closes a pull request with no merge, at the time of
  *   the instance. Rejects for a pull request that is not open.
- * @property {(number: number, check: { name: string; summary?: string }) => void} failCheck
- * @property {(number: number, comment: FakeComment) => void} comment
- * @property {(number: number) => ReadonlyArray<FakeComment>} comments
+ * @property {(number: number, comment?: NewReviewComment) => Promise<void>} reviewComment Adds a comment to a line of a
+ *   pull request.
+ * @property {(number: number, commit?: NewCommit) => Promise<{ sha: string }>} pushCommit Adds a commit to the head
+ *   branch in the remote, at the time of the instance. The new commit has no check, and `checkout` stays as it is.
+ *   A push with `cogwork.git` changes the head of the pull request too.
+ * @property {(number: number, options?: { repository?: string }) => Promise<{ sha: string }>} makeConflict Adds a commit to the base branch in the remote.
+ *   It gives a different text to the first file that the pull request changes, so the pull request cannot merge.
+ * @property {(number: number, check: { name: string, summary?: string, repository?: string }) => void} failCheck Gives the present head
+ *   commit of a pull request a failed check. It replaces the check of that commit with the same `name`. `summary` is
+ *   the text of the output, and there is none by default.
+ * @property {(number: number, comment: { author?: string, body: string, repository?: string }) => void} comment Adds a comment to an
+ *   issue or a pull request.
+ * @property {(number: number, options?: { repository?: string }) => ReadonlyArray<FakeComment>} comments Gives each comment of an issue or a pull
+ *   request, the oldest first: those of a Scenario and those that Cogwork wrote. It has no review comment.
  * @property {ReadonlyArray<string>} unanswered
  * @property {import("node:http").RequestListener} handle
  */
@@ -142,14 +139,12 @@ const stateFilter = (url) => {
 /**
  * @param {string} root
  * @param {string} home
+ * @returns {Promise<FakeGitHub>}
  */
 export const makeFakeGitHub = async (root, home) => {
   const clock = clockFileOf(root);
   const isoNow = () => new Date(now(clock)).toISOString();
   const remotes = path.join(root, "github");
-  const remote = path.join(remotes, owner, `${name}.git`);
-  const checkout = path.join(root, "projects", name);
-  const git = gitOf(home);
 
   const gitConfig = [
     "[user]",
@@ -164,168 +159,36 @@ export const makeFakeGitHub = async (root, home) => {
     "",
   ].join("\n");
   await writeFile(path.join(home, ".gitconfig"), gitConfig);
-  await mkdir(path.dirname(remote), { recursive: true });
-  await mkdir(checkout, { recursive: true });
-  await git(remotes, "init", "--bare", remote);
-  await git(checkout, "init");
-  await writeFile(path.join(checkout, "README.md"), "# example\n");
-  await git(checkout, "add", "README.md");
-  await git(checkout, "commit", "-m", "Initial commit");
-  await git(checkout, "remote", "add", "origin", `https://github.com/${repository}.git`);
-  await git(checkout, "push", "origin", "main");
+  await mkdir(remotes);
 
-  const items = new Map();
-  const checks = new Map();
-  const unanswered = [];
-  const counters = { item: 0, comment: 0, check: 0 };
-  const tipOf = (branch) => git(remote, "rev-parse", `refs/heads/${branch}`);
-
-  const compare = async (range) => {
-    const [base, head] = range.split("...");
-    const [behind, ahead] = (await git(remote, "rev-list", "--left-right", "--count", `${base}...${head}`))
-      .split(/\s+/)
-      .map(Number);
-    const changed = (await git(remote, "diff", "--numstat", base, head)).split("\n").filter(Boolean);
-    const files = await Promise.all(
-      changed.map(async (line) => {
-        const [additions, deletions, filename] = line.split("\t");
-        const letter = (await git(remote, "diff", "--name-status", base, head, "--", filename)).charAt(0);
-        return {
-          filename,
-          status: fileStatuses[letter] ?? "modified",
-          additions: Number(additions),
-          deletions: Number(deletions),
-          changes: Number(additions) + Number(deletions),
-          patch: await git(remote, "diff", base, head, "--", filename),
-        };
-      }),
-    );
-    return { status: compareStatusOf(ahead, behind), files };
-  };
-
-  const itemOf = (number) => {
-    const item = items.get(Number(number));
-    if (item === undefined) throw new Error(`The fake GitHub has no issue or pull request #${number}`);
-    return item;
-  };
-  const pullOf = (number) => {
-    const item = itemOf(number);
-    if (!isPullRequest(item)) throw new Error(`#${number} is an issue, not a pull request`);
-    return item;
-  };
-  const touch = (item) => {
-    item.updatedAt = isoNow();
-  };
-  const report = (number, check, conclusion) => {
-    const pull = pullOf(number);
-    const runs = (checks.get(pull.headSha) ?? []).filter(({ name: existing }) => existing !== check.name);
-    counters.check += 1;
-    checks.set(pull.headSha, [
-      ...runs,
-      {
-        id: counters.check,
-        name: check.name,
-        conclusion,
-        summary: check.summary ?? null,
-        completedAt: isoNow(),
-      },
-    ]);
-  };
-  const addComment = (number, comment) => {
-    const item = itemOf(number);
-    counters.comment += 1;
-    const added = { id: counters.comment, ...comment, createdAt: isoNow() };
-    item.comments.push(added);
-    touch(item);
-    return added;
-  };
-  const pulls = () => [...items.values()].filter(isPullRequest);
-  const openPulls = () => pulls().filter(({ state }) => state === "open");
-  const openPullOf = (number) => {
-    const pull = pullOf(number);
-    if (pull.state !== "open")
-      throw new PullRequestRefusal(`Pull request #${number} is ${pullStateOf(pull)} already`);
-    return pull;
-  };
-  const mergedTreeOf = async (pull, base, head) => {
-    try {
-      return await git(remote, "merge-tree", "--write-tree", base, head);
-    } catch (error) {
-      // Git ends with the code 1 only for a conflict.
-      if (error.cause?.code !== 1) throw error;
-      throw new PullRequestRefusal(`Pull request #${pull.number} has a conflict with ${pull.base}`, {
-        cause: error,
-      });
-    }
-  };
-  const merge = async (number, at) => {
-    const pull = openPullOf(number);
-    const base = await tipOf(pull.base);
-    const head = await tipOf(pull.head);
-    const tree = await mergedTreeOf(pull, base, head);
-    const message = `Merge pull request #${pull.number} from ${owner}/${pull.head}`;
-    const gitAtTime = gitOf(home, { GIT_AUTHOR_DATE: at, GIT_COMMITTER_DATE: at });
-    const sha = await gitAtTime(remote, "commit-tree", tree, "-p", base, "-p", head, "-m", message);
-    await git(remote, "update-ref", `refs/heads/${pull.base}`, sha, base);
-    Object.assign(pull, {
-      state: "closed",
-      headSha: head,
-      mergeCommit: sha,
-      mergedAt: at,
-      closedAt: at,
-      updatedAt: at,
-    });
-    return { sha };
-  };
-  const close = (number, at) => {
-    Object.assign(openPullOf(number), { state: "closed", closedAt: at, updatedAt: at });
-  };
   const queue = { last: Promise.resolve() };
-  const inTurn = (change) => (number) => {
-    const at = isoNow();
-    const changed = queue.last.then(() => change(number, at));
-    queue.last = changed.catch(() => {});
-    return changed;
+  const inTurn =
+    (change) =>
+    (...given) => {
+      const at = isoNow();
+      const changed = queue.last.then(() => change(at, ...given));
+      queue.last = changed.catch(() => {});
+      return changed;
+    };
+  const people = makePeople(login);
+  const repositories = await makeRepositories({
+    remotes,
+    projects: path.join(root, "projects"),
+    home,
+    people,
+    isoNow,
+    inTurn,
+  });
+  const unanswered = [];
+
+  const fieldValues = { marker: "query IssueFieldValues(", answer: () => ({ data: { nodes: [] } }) };
+  const answerGraphql = (_url, body) => {
+    const { owner, name } = body.variables;
+    const answers = [...(repositories.find(`${owner}/${name}`)?.graphqlAnswers ?? []), fieldValues];
+    return answers.find(({ marker }) => body.query.includes(marker))?.answer(body);
   };
-  const mergePullRequest = inTurn(merge);
-  const closePullRequest = inTurn(close);
 
-  const answerEachPull =
-    (nodeOf) =>
-    ({ query, variables }) => ({
-      data: {
-        repository: Object.fromEntries(
-          [...query.matchAll(pullAlias)].map(([, alias, variable]) => {
-            const pull = pulls().find(({ number }) => number === variables[variable]);
-            return [alias, pull === undefined ? null : nodeOf(pull)];
-          }),
-        ),
-      },
-    });
-
-  const graphqlAnswers = [
-    {
-      marker: "query ClosingReferences(",
-      answer: () => ({
-        data: {
-          repository: {
-            pullRequests: { pageInfo: noPages, nodes: openPulls().map(closingReferences) },
-          },
-        },
-      }),
-    },
-    { marker: "query PullClosingReferences(", answer: answerEachPull(closingReferences) },
-    { marker: "query PullStates(", answer: answerEachPull(pullStateNode) },
-    {
-      marker: "query IssuePullReferences(",
-      answer: () => ({
-        data: { repository: { issue: { timelineItems: { pageInfo: noPages, nodes: [] } } } },
-      }),
-    },
-    { marker: "query IssueFieldValues(", answer: () => ({ data: { nodes: [] } }) },
-  ];
-
-  const routes = [
+  const accountRoutes = [
     { method: "GET", pattern: /^\/user$/, answer: () => ({ login }) },
     {
       method: "GET",
@@ -334,97 +197,19 @@ export const makeFakeGitHub = async (root, home) => {
         resources: { core: { remaining: 5000, reset: Math.floor(now(clock) / 1000) + 3600 } },
       }),
     },
-    { method: "GET", pattern: new RegExp(`^/orgs/${owner}/issue-fields$`), answer: () => [] },
-    {
-      method: "POST",
-      pattern: /^\/graphql$/,
-      answer: (_url, body) => graphqlAnswers.find(({ marker }) => body.query.includes(marker))?.answer(body),
-    },
-    {
-      method: "GET",
-      pattern: onRepository(/\/pulls/),
-      answer: (url) => pulls().filter(stateFilter(url)).filter(headFilter(url)).map(pullJson),
-    },
-    {
-      method: "GET",
-      pattern: onRepository(/\/pulls\/(\d+)/),
-      answer: (_url, _body, number) => pullJson(pullOf(number)),
-    },
-    {
-      method: "PUT",
-      pattern: onRepository(/\/pulls\/(\d+)\/merge/),
-      answer: async (_url, _body, number) => ({
-        ...(await mergePullRequest(number)),
-        merged: true,
-        message: "Pull Request successfully merged",
-      }),
-    },
-    { method: "GET", pattern: onRepository(/\/pulls\/\d+\/(?:reviews|comments)/), answer: () => [] },
-    {
-      method: "GET",
-      pattern: onRepository(/\/pulls\/\d+\/requested_reviewers/),
-      answer: () => ({ users: [] }),
-    },
-    {
-      method: "GET",
-      pattern: onRepository(/\/commits\/([^/]+)\/check-runs/),
-      answer: (_url, _body, sha) => ({ check_runs: (checks.get(sha) ?? []).map(checkRunJson) }),
-    },
-    {
-      method: "GET",
-      pattern: onRepository(/\/compare\/(.+)/),
-      answer: (_url, _body, range) => compare(range),
-    },
-    {
-      method: "GET",
-      pattern: onRepository(/\/git\/ref\/heads\/(.+)/),
-      answer: async (_url, _body, branch) => ({ object: { sha: await tipOf(branch) } }),
-    },
-    {
-      method: "GET",
-      pattern: onRepository(/\/collaborators\/[^/]+\/permission/),
-      answer: () => ({ permission: "write" }),
-    },
-    { method: "GET", pattern: onRepository(/\/assignees/), answer: () => [{ login, type: "User" }] },
-    {
-      method: "GET",
-      pattern: onRepository(/\/issues/),
-      answer: () =>
-        items
-          .values()
-          .filter(({ state }) => state === "open")
-          .map(issueJson)
-          .toArray(),
-    },
-    {
-      method: "GET",
-      pattern: onRepository(/\/issues\/(\d+)/),
-      answer: (_url, _body, number) => issueJson(itemOf(number)),
-    },
-    {
-      method: "GET",
-      pattern: onRepository(/\/issues\/(\d+)\/comments/),
-      answer: (_url, _body, number) => itemOf(number).comments.map(commentJson),
-    },
-    {
-      method: "POST",
-      pattern: onRepository(/\/issues\/(\d+)\/comments/),
-      answer: (_url, body, number) => commentJson(addComment(number, { author: login, body: body.body })),
-    },
-    {
-      method: "GET",
-      pattern: onRepository(/\/issues\/\d+\/(?:events|dependencies\/blocked_by)/),
-      answer: () => [],
-    },
-    { method: "GET", pattern: onRepository(/\/labels/), answer: () => [] },
+    { method: "GET", pattern: new RegExp(`^/orgs/${organization}/issue-fields$`), answer: () => [] },
+    { method: "POST", pattern: /^\/graphql$/, answer: answerGraphql },
+    ...repositories.routes,
   ];
 
   const answer = async (method, url, body) => {
-    const route = routes.find(
-      (candidate) => candidate.method === method && candidate.pattern.test(url.pathname),
-    );
+    const { routes, pathname } = repositories.routesFor(url.pathname) ?? {
+      routes: accountRoutes,
+      pathname: url.pathname,
+    };
+    const route = routes.find((candidate) => candidate.method === method && candidate.pattern.test(pathname));
     if (route === undefined) return undefined;
-    const [, captured] = route.pattern.exec(url.pathname);
+    const [, captured] = route.pattern.exec(pathname);
     return route.answer(url, body, decode(captured));
   };
 
@@ -446,54 +231,19 @@ export const makeFakeGitHub = async (root, home) => {
       if (body === undefined) return reportUnanswered(response, label, "Not Found");
       return json(response, request.method === "POST" ? 201 : 200, body);
     } catch (error) {
-      if (error instanceof PullRequestRefusal)
-        return json(response, 405, { message: "Pull Request is not mergeable" });
+      if (error instanceof GitHubRefusal) return json(response, error.status, error.body);
       return reportUnanswered(response, `${label}: ${error.message}`, error.message);
     }
   };
 
   return {
-    repository,
-    checkout,
+    defaultRepository,
+    checkout: repositories.example.checkout,
     token,
+    login,
     handle,
     unanswered,
-    openPullRequest: async ({ title, branch, body = "" }) => {
-      await git(checkout, "switch", "-c", branch, "main");
-      await writeFile(path.join(checkout, `${branch}.txt`), `${title}\n`);
-      await git(checkout, "add", `${branch}.txt`);
-      await git(checkout, "commit", "-m", title);
-      await git(checkout, "push", "origin", branch);
-      await git(checkout, "switch", "main");
-      counters.item += 1;
-      const openedAt = isoNow();
-      const pull = {
-        number: counters.item,
-        title,
-        body,
-        head: branch,
-        headSha: await tipOf(branch),
-        base: "main",
-        baseSha: await tipOf("main"),
-        author: login,
-        state: "open",
-        labels: [],
-        comments: [],
-        createdAt: openedAt,
-        updatedAt: openedAt,
-        closedAt: null,
-        mergedAt: null,
-        mergeCommit: null,
-      };
-      items.set(pull.number, pull);
-      return { number: pull.number, title, head: branch, headSha: pull.headSha };
-    },
-    mergePullRequest,
-    closePullRequest,
-    failCheck: (number, check) => report(number, check, "failure"),
-    comment: (number, comment) => {
-      addComment(number, comment);
-    },
-    comments: (number) => itemOf(number).comments.map(({ author, body }) => ({ author, body })),
+    person: inTurn((_at, person) => people.person(person)),
+    ...repositories.verbs,
   };
 };

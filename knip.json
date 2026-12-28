@@ -64,6 +64,7 @@
         "src/abilities/*.mjs",
         "src/caffeinate.mjs",
         "src/clock-preload.mjs",
+        "src/editor-outputs.mjs",
         "src/program-of-the-fixture.mjs",
         "src/prove-reporter.mjs",
         "src/state-of-the-machine.mjs",

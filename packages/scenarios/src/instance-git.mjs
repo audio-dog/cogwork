@@ -11,6 +11,15 @@ const requireFolder = async (folder) => {
     throw new Error(`Git needs the absolute path of a folder that exists. It got ${JSON.stringify(folder)}.`);
 };
 
+/** @param {string} home The home folder of the instance. */
+export const gitEnvironment = (home) => ({
+  HOME: home,
+  PATH: process.env.PATH,
+  GIT_CONFIG_NOSYSTEM: "1",
+  // OpenSSH finds the keys of the person through the account and not through `HOME`. The fake remotes are folders.
+  GIT_ALLOW_PROTOCOL: "file",
+});
+
 /**
  * Gives the function `cogwork.git` for a home folder.
  *
@@ -18,14 +27,7 @@ const requireFolder = async (folder) => {
  * @param {Record<string, string>} [variables] More variables for Git.
  */
 export const gitOf = (home, variables = {}) => {
-  // OpenSSH finds the keys of the person through the account and not through `HOME`. The fake remotes are folders.
-  const env = {
-    ...variables,
-    HOME: home,
-    PATH: process.env.PATH,
-    GIT_CONFIG_NOSYSTEM: "1",
-    GIT_ALLOW_PROTOCOL: "file",
-  };
+  const env = { ...variables, ...gitEnvironment(home) };
   /**
    * @param {string} folder
    * @param {ReadonlyArray<string>} args

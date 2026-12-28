@@ -50,7 +50,7 @@ const checkMove = Effect.fn("checkMove")(function* (cogwork: Cogwork) {
   assert.isAtLeast(status.uptimeMillis, 61 * minute);
   assert.strictEqual(status.health, "running");
 
-  github.comment(pull.number, { author: "ada", body: "Later" });
+  github.comment(pull.number, { body: "Later" });
   const [commented] = yield* Effect.promise(() => commentTimes(github, pull.number));
   assertInMinuteAfter(timeOf(String(commented)), moved);
   assertInMinuteAfter(timeOf(cogwork.now()), moved);
