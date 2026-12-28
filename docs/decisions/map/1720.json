@@ -26,7 +26,7 @@
       {
         "words": "When the port is busy, Electron writes \"Cannot start http server for devtools.\" and continues to run",
         "rows": [],
-        "none": "built: `packages/scenarios/src/open.mjs` on `main` has `portBusy = /Cannot start http server for devtools/`, a comment with the fact, and the stop of the app on that line."
+        "none": "built: `packages/scenarios/src/open-instance.mjs` on `main` has `portBusy = /Cannot start http server for devtools/`, a comment with the fact, and the stop of the app on that line."
       },
       {
         "words": "`pnpm --filter <package> <script>` reports a failed script as exit code 1 ... The exit code table of",
