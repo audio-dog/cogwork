@@ -2,8 +2,10 @@ import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { _electron } from "@playwright/test";
+import { Effect } from "effect";
 
 import { loadAbilities } from "./ability.mjs";
+import { sendCommand } from "./daemon-client.ts";
 import { prepareInstance } from "./instance.mjs";
 import { fakeHarness } from "./live-harness.mjs";
 
@@ -17,6 +19,10 @@ import { fakeHarness } from "./live-harness.mjs";
  * @property {import("./fake-github.mjs").FakeGitHub} github
  * @property {(turn: { result: object | null }) => Promise<void>} scriptTurn In a live run, the real
  *   model gives the result, and this does nothing.
+ * @property {import("./daemon-client.ts").Send} send Sends an RPC of the daemon by its name, as a second client
+ *   does, and gives the decoded answer. The input is the encoded payload. A failure rejects with an error whose
+ *   `cause` is the failure of the RPC. While the daemon starts, it waits 10 seconds at most. For an RPC that gives
+ *   a stream, use `daemonClient` of `daemon-client.ts`.
  * @property {{ name: string, label: string }} harness The Harness that the Scenario drives: its name in
  *   the app, and its label in the window.
  * @property {number} turnTimeout The time in milliseconds that a step can wait for a turn of the Harness.
@@ -108,6 +114,10 @@ export const startCogwork = async (options = {}) => {
     dataFolder: instance.dataFolder,
     github: instance.github,
     scriptTurn: (turn) => writeFile(instance.turn, JSON.stringify(turn)),
+    send: async (command, input) => {
+      present("app");
+      return Effect.runPromise(sendCommand(instance.dataFolder, command, input));
+    },
     ...settingsOf(live),
   };
   const context = {
