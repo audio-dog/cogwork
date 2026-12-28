@@ -11,7 +11,7 @@ import {
   unlistedFolderOverride,
 } from "../oxlint/module-table.ts";
 import oxlintConfig from "../oxlint/root.ts";
-import { fixtureRoot, lintFixturesWithOxlint, repoRoot } from "./rule-test-harness.mjs";
+import { fixtureRoot, lintFilesWithOxlint, lintFixturesWithOxlint, repoRoot } from "./rule-test-harness.mjs";
 
 const oxlintRuleCases = [
   {
@@ -65,6 +65,7 @@ const oxlintRuleCases = [
     reports: {
       code: "import(no-cycle)",
     },
+    rows: "[CS-22]",
   },
   {
     count: 3,
@@ -231,7 +232,7 @@ for (const ruleCase of oxlintRuleCases) {
   const fixturePath = (example) => path.join(fixtureRoot, ruleCase.name, `${example}.${ruleCase.extension}`);
   const diagnosticsFor = (example) => oxlintRun.diagnosticsByFile.get(fixturePath(example)) ?? [];
 
-  test(`${ruleCase.name} catches its prohibited pattern`, () => {
+  test(`${ruleCase.name} catches its prohibited pattern ${ruleCase.rows ?? ""}`.trimEnd(), () => {
     const reported = diagnosticsFor("invalid-example").filter(matchesReport(ruleCase.reports));
 
     assert.deepEqual(
@@ -252,19 +253,26 @@ for (const ruleCase of oxlintRuleCases) {
 }
 
 const restrictedImportCases = [
-  { folder: "module-imports", refused: 5, rules: moduleImportOverrides(["chat-queue"])[0].rules },
-  { folder: "unlisted-folder", refused: 1, rules: unlistedFolderOverride.rules },
-  { folder: "source-fixtures-import", refused: 1, rules: sourceImportOverride.rules },
+  {
+    folder: "module-imports",
+    refused: 5,
+    rows: "[CS-21, CS-30]",
+    rules: moduleImportOverrides(["chat-queue"])[0].rules,
+  },
+  { folder: "unlisted-folder", refused: 1, rows: "[CS-21]", rules: unlistedFolderOverride.rules },
+  { folder: "source-fixtures-import", refused: 1, rows: "[CS-23]", rules: sourceImportOverride.rules },
 ];
 
-for (const { folder, refused, rules } of restrictedImportCases) {
+const isRestrictedImport = (diagnostic) => diagnostic.code === "eslint(no-restricted-imports)";
+
+for (const { folder, refused, rows, rules } of restrictedImportCases) {
   const run = lintFixturesWithOxlint({ rules });
   const restrictedImportsIn = (example) =>
     (run.diagnosticsByFile.get(path.join(fixtureRoot, folder, `${example}.ts`)) ?? []).filter(
-      (diagnostic) => diagnostic.code === "eslint(no-restricted-imports)",
+      isRestrictedImport,
     );
 
-  test(`${folder} refuses each restricted import`, () => {
+  test(`${folder} refuses each restricted import ${rows}`, () => {
     assert.equal(restrictedImportsIn("invalid-example").length, refused, run.output);
   });
 
@@ -272,3 +280,22 @@ for (const { folder, refused, rules } of restrictedImportCases) {
     assert.deepEqual(restrictedImportsIn("valid-example"), [], run.output);
   });
 }
+
+test("the import rule of a module leaves out a test file and a fixtures file [CS-23]", () => {
+  const folder = "packages/engine/src/chat-queue";
+  const importFromHigherLayer = 'import { runOf } from "../runs/run";\n\nexport const value = runOf;\n';
+  const run = lintFilesWithOxlint(
+    { overrides: moduleImportOverrides(["chat-queue"]) },
+    {
+      [`${folder}/queue.ts`]: importFromHigherLayer,
+      [`${folder}/queue.test.ts`]: importFromHigherLayer,
+      [`${folder}/queue-fixtures.ts`]: importFromHigherLayer,
+    },
+  );
+
+  assert.deepEqual(
+    run.diagnostics.filter(isRestrictedImport).map(({ filename }) => filename),
+    [`${folder}/queue.ts`],
+    run.output,
+  );
+});
