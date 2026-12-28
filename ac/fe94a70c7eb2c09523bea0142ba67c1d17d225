@@ -1,0 +1,21 @@
+packages/scenarios/src/fake-open-vsx-client.mjs
+  s_bcc75277cebe69::t_911eee82c466a1 21,38-40,49-53
+packages/scenarios/src/fake-open-vsx.test.ts
+  s_bcc75277cebe69::t_ef799141f50e4d 74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "acfe94a70c7eb2c09523bea0142ba67c1d17d225",
+  "prompts": {},
+  "sessions": {
+    "s_bcc75277cebe69": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "490d742f-97dd-4268-80f9-cb6c5b9f2107",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
