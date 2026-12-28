@@ -11,7 +11,7 @@ const readText = (file) => readFileSync(path.join(repoRoot, file), "utf8");
 const readJson = (file) => JSON.parse(readText(file));
 const linesOf = (text) => text.split("\n").filter(Boolean);
 
-const rootManifest = readJson("package.json");
+const { scripts } = readJson("package.json");
 const pullRequestWorkflow = readText(".github/workflows/pull-request.yml");
 const workspacePackages = globSync("{packages,apps,configs}/*/package.json", { cwd: repoRoot }).map(
   (file) => ({ folder: path.dirname(file), manifest: readJson(file) }),
@@ -22,6 +22,11 @@ const structureJobRuns = (workflow, command) => {
   const structureJob = jobs.find((job) => job.startsWith("structure:")) ?? "";
   return structureJob.split("\n").some((line) => line.trim().replace(/^- /, "") === `run: ${command}`);
 };
+
+const structureStepFaults = ({ scripts, workflow }, name, tool) => [
+  ...(scripts[name] === tool ? [] : [`the script ${name} is not ${tool}`]),
+  ...(structureJobRuns(workflow, `pnpm ${name}`) ? [] : [`the job structure does not run pnpm ${name}`]),
+];
 
 const workflowWithStructureCommand = (command) => `jobs:
   test:
@@ -97,26 +102,20 @@ const dependencyFields = ["dependencies", "devDependencies", "peerDependencies"]
 
 const importedWithoutExports = (manifests) => {
   const importedNames = manifests.flatMap((manifest) =>
-    dependencyFields
-      .flatMap((field) => Object.keys(manifest[field] ?? {}))
-      .filter((name) => name !== manifest.name),
+    dependencyFields.flatMap((field) => Object.keys(manifest[field] ?? {})),
   );
   return manifests.filter(({ name, exports }) => importedNames.includes(name) && !exports);
 };
 
-const packageEdgeFaults = ({ manifests, boundariesScript, workflow }) => [
+const packageEdgeFaults = ({ manifests, ci }) => [
   ...importedWithoutExports(manifests).map(({ name }) => `${name} has no exports field`),
-  ...(boundariesScript === "turbo boundaries" ? [] : ["the script boundaries is not turbo boundaries"]),
-  ...(structureJobRuns(workflow, "pnpm boundaries")
-    ? []
-    : ["the job structure does not run pnpm boundaries"]),
+  ...structureStepFaults(ci, "boundaries", "turbo boundaries"),
 ];
 
 test("[CS-20] an imported package has an exports field, and CI runs turbo boundaries", () => {
   const faults = packageEdgeFaults({
-    manifests: [rootManifest, ...workspacePackages.map(({ manifest }) => manifest)],
-    boundariesScript: rootManifest.scripts.boundaries,
-    workflow: pullRequestWorkflow,
+    manifests: workspacePackages.map(({ manifest }) => manifest),
+    ci: { scripts, workflow: pullRequestWorkflow },
   });
 
   assert.deepEqual(faults, []);
@@ -136,8 +135,10 @@ test("a missing exports field, a different boundaries script and a missing CI st
       { name: "tooling" },
       { name: "host" },
     ],
-    boundariesScript: "echo boundaries",
-    workflow: workflowWithStructureCommand("pnpm knip"),
+    ci: {
+      scripts: { boundaries: "echo boundaries" },
+      workflow: workflowWithStructureCommand("pnpm knip"),
+    },
   });
 
   assert.deepEqual(faults, [
@@ -149,27 +150,34 @@ test("a missing exports field, a different boundaries script and a missing CI st
   ]);
 });
 
-const knipFaults = ({ knipConfig, workflow }) => [
+const knipFaults = ({ knipConfig, ci }) => [
   ...(knipConfig.workspaces["packages/engine"]?.includeEntryExports === true
     ? []
     : ["Knip does not count the exports of the entry of the engine"]),
-  ...(structureJobRuns(workflow, "pnpm knip") ? [] : ["the job structure does not run pnpm knip"]),
+  ...structureStepFaults(ci, "knip", "knip"),
 ];
 
 test("[CS-24] CI runs Knip, and Knip counts the exports of the entry of the engine", () => {
-  const faults = knipFaults({ knipConfig: readJson("knip.json"), workflow: pullRequestWorkflow });
+  const faults = knipFaults({
+    knipConfig: readJson("knip.json"),
+    ci: { scripts, workflow: pullRequestWorkflow },
+  });
 
   assert.deepEqual(faults, []);
 });
 
-test("a Knip configuration without the entry exports and a missing CI step are faults", () => {
+test("a Knip configuration without the entry exports, a different knip script and a missing CI step are faults", () => {
   const faults = knipFaults({
     knipConfig: { workspaces: { "packages/engine": { entry: ["src/**/*.test.ts"] } } },
-    workflow: workflowWithStructureCommand("pnpm boundaries"),
+    ci: {
+      scripts: { knip: "knip --no-exit-code" },
+      workflow: workflowWithStructureCommand("pnpm boundaries"),
+    },
   });
 
   assert.deepEqual(faults, [
     "Knip does not count the exports of the entry of the engine",
+    "the script knip is not knip",
     "the job structure does not run pnpm knip",
   ]);
 });
