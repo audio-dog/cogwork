@@ -1,0 +1,25 @@
+packages/scenarios/src/abilities/command.mjs
+  s_441de9b6520a2d::t_e136aea5321392 1-156
+packages/scenarios/src/command-probe.mjs
+  s_441de9b6520a2d::t_0ddd16b5783f49 1-89
+packages/scenarios/src/command.instance.test.ts
+  s_441de9b6520a2d::t_ee8ec16fc7b678 1-172
+packages/scenarios/src/start-cogwork-probe.mjs
+  s_441de9b6520a2d::t_d93eab1397d837 14,77-98,106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "63f4d2006b5575f215637edc1d9e72a04b87a520",
+  "prompts": {},
+  "sessions": {
+    "s_441de9b6520a2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1153a-6d46-411b-82fb-0743842ceb18",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
