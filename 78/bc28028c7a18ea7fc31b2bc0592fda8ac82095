@@ -1,0 +1,18 @@
+packages/scenarios/src/abilities/compose.mjs
+  h_46518a29d4dd91 1-42
+packages/scenarios/src/compose-probe.mjs
+  h_46518a29d4dd91 1-40
+packages/scenarios/src/compose.instance.test.ts
+  h_46518a29d4dd91 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "78bc28028c7a18ea7fc31b2bc0592fda8ac82095",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
