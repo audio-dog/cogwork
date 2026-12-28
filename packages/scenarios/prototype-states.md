@@ -28,7 +28,8 @@ pnpm --filter @cogwork/scenarios prototype-states src/prototype-states-settings-
   window (`location.hash = "/settings-prototype?page=tools"`, then reload), and do the acts of `reach`.
 - The harness (`src/prototype-states.mjs`) makes a picture the same on each run: it reloads the window
   for each state, sets the clock to 16 December 2026, 10:00 UTC, puts the pointer in a corner, and stops
-  each animation. The clock of an instance starts at the same time.
+  each animation. The clock of an instance starts at the same time. The colour scheme, reduced motion, the
+  scroll bar, the locale, the time zone and the platform are those of each instance ([AGENTS.md](AGENTS.md)).
 - `docs/spec/prototype-states-with-no-picture.md` lists the states that a catalog names and that have
   no picture, with the reason.
 - Two runs give pictures that are different in some pixels at round corners and shadows. Compare two
