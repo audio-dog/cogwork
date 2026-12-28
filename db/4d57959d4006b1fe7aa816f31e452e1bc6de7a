@@ -1,0 +1,14 @@
+packages/scenarios/src/clipboard-probe.mjs
+  h_46518a29d4dd91 8-11,14-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "db4d57959d4006b1fe7aa816f31e452e1bc6de7a",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
