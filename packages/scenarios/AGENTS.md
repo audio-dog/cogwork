@@ -84,6 +84,9 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
     with the ID as its label.
   - Declare each step in the details of the test: `annotation: [{ type: "step", description: "TH-27.1" }]`.
   - The Scenario fails when the declared steps and the steps that ran are not the same.
+- A file that the window downloads opens no save dialog and goes into the instance folder. `cogwork.downloads()`
+  gives the name and the text of each one. Repeat the read after the click:
+  `await expect.poll(() => cogwork.downloads()).toEqual([{ name: "notes.md", text: "# Notes" }])`.
 - `cogwork.dataFolder` is the path of the Data folder of the instance. Use it for a change to the
   files that the app writes.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
