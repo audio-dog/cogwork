@@ -1,0 +1,28 @@
+packages/scenarios/src/abilities/clock.mjs
+  h_46518a29d4dd91 8,10,77-80
+packages/scenarios/src/app-lifecycle-probe.mjs
+  h_46518a29d4dd91 11-12
+packages/scenarios/src/app-lifecycle.instance.test.ts
+  h_46518a29d4dd91 184,191,193
+packages/scenarios/src/app-lifecycle.mjs
+  h_46518a29d4dd91 1,5,9,15,25-26,71-72,75-78,90,94,102-105,114-118,123,125,158-163,165,191,209,213
+packages/scenarios/src/clock-probe.mjs
+  h_46518a29d4dd91 103,106
+packages/scenarios/src/clock.mjs
+  h_46518a29d4dd91 14
+packages/scenarios/src/electron-hold.cjs
+  h_46518a29d4dd91 40,43-44,48
+packages/scenarios/src/wait-until.mjs
+  h_46518a29d4dd91 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ccb0335d85f89a381ec71ef23aaea13c6641ebaf",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
