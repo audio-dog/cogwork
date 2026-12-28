@@ -1,0 +1,43 @@
+packages/scenarios/src/abilities/clock.mjs
+  s_f376c9d29ac6fb::t_42a3c2ebc150bf 1-121
+knip.json
+  s_cc8f26ed4b22b7::t_8d5b799005dff4 65
+packages/scenarios/src/clock-preload.test.ts
+  s_cc8f26ed4b22b7::t_ab7423218f6d5e 1-61
+packages/scenarios/src/clock-probe.mjs
+  s_cc8f26ed4b22b7::t_e393a93a0f4003 1-117
+packages/scenarios/src/clock.mjs
+  s_be3a0d4db53b2b::t_bf151b728d63a5 1-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74dda6cb9aab592c5405f0bb4d40680ac5f01f99",
+  "prompts": {},
+  "sessions": {
+    "s_be3a0d4db53b2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3865f2af-9529-406c-a156-e8a77bd0b6a8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_cc8f26ed4b22b7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68370f39-6064-45fd-b51a-cf2b3267c076",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
