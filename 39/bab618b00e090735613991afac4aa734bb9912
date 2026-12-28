@@ -1,0 +1,19 @@
+configs/lint/tests/template-instructions.test.mjs
+  s_81e97196c1c145::t_c9919be0cfaf25 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "39bab618b00e090735613991afac4aa734bb9912",
+  "prompts": {},
+  "sessions": {
+    "s_81e97196c1c145": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c9dbe70e-26b6-4189-b3fd-14c6cedcb6f2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
