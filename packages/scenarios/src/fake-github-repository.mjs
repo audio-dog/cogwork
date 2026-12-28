@@ -7,12 +7,11 @@ export const onRepository = (suffix) => new RegExp(`^${suffix.source}$`);
 export class GitHubRefusal extends Error {
   /**
    * @param {string} message The text for the test that calls a verb.
-   * @param {{ status: number, answer: string, errors?: ReadonlyArray<object>, cause?: unknown }} refusal `answer` and
-   *   `errors` are for a client of the API.
+   * @param {{ status: number, answer: object }} refusal `answer` is the body for a client of the API.
    */
-  constructor(message, { status, answer, errors, cause }) {
-    super(message, { cause });
+  constructor(message, { status, answer }) {
+    super(message);
     this.status = status;
-    this.body = { message: answer, errors };
+    this.body = answer;
   }
 }

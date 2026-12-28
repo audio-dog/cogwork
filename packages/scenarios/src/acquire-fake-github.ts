@@ -19,7 +19,7 @@ export const acquireFakeGitHub = Effect.fn("acquireFakeGitHub")(function* (make:
   const github = yield* Effect.promise(() => make(folder, home));
   const remote = `${folder}/github/acme/example.git`;
   const git = (...args: Parameters<ReturnType<typeof gitOf>>) => Effect.promise(() => gitOf(home)(...args));
-  const ask = (path: string, options: { method?: string; body?: unknown } = {}) =>
+  const ask = (path: string, options: { method?: string; body?: unknown; authorization?: string } = {}) =>
     Effect.promise(() =>
       askHost(github.handle, { path, authorization: `Bearer ${github.token}`, ...options }),
     );
