@@ -1,0 +1,283 @@
+configs/lint/AGENTS.md
+  s_f376c9d29ac6fb::t_0f62657e5dac00 16
+docs/agent-patterns/effect-fiber-lifecycle.md
+  s_f376c9d29ac6fb::t_5c521b0ae4e7bf 132
+packages/engine/src/commands-connections.ts
+  s_f376c9d29ac6fb::t_846f060ea2790b 19-20
+packages/engine/src/connection-verify.ts
+  s_f376c9d29ac6fb::t_2d07cd96038417 10
+packages/engine/src/connections/granola-login.ts
+  s_f376c9d29ac6fb::t_f44378197677f0 5,23
+packages/engine/src/connections/slack-login.ts
+  s_f376c9d29ac6fb::t_c6b8fd2d499458 5,21-26
+packages/engine/src/coordination-control-store.test.ts
+  s_f376c9d29ac6fb::t_b03db33385c5ac 26-27
+packages/engine/src/daemon-composition-attention.test.ts
+  s_f376c9d29ac6fb::t_f9a252bf454542 8-9
+packages/engine/src/daemon-composition-behind-merged.test.ts
+  s_f376c9d29ac6fb::t_013ebcbf87fb4a 8-9
+packages/engine/src/daemon-composition-coding-template.test.ts
+  s_f376c9d29ac6fb::t_3cc2eb2aa98025 7
+packages/engine/src/daemon-composition-slack-review.test.ts
+  s_f376c9d29ac6fb::t_d6c5a86d8c7fe8 29
+packages/engine/src/daemon-engine.ts
+  s_f376c9d29ac6fb::t_42e5ca29d2196c 35-36,65-69
+packages/engine/src/daemon-handlers.ts
+  s_f376c9d29ac6fb::t_e642653b8bb782 52
+packages/engine/src/event-publisher.test.ts
+  s_f376c9d29ac6fb::t_7059e7055d504b 27
+packages/engine/src/event-publisher.ts
+  s_f376c9d29ac6fb::t_0a0c608da0a6f4 24
+packages/engine/src/github/client-request-budget.test.ts
+  s_f376c9d29ac6fb::t_981fbaad895c45 7
+packages/engine/src/github/provider.ts
+  s_f376c9d29ac6fb::t_6f20ac4fe6ef67 25
+packages/engine/src/github/pull-request-behind-merged.ts
+  s_f376c9d29ac6fb::t_0995d4694b7ad9 6
+packages/engine/src/github/pull-request-read-plan.ts
+  s_f376c9d29ac6fb::t_783cf3c2c0495e 6
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_f376c9d29ac6fb::t_ee73e5d0198692 20-25,40,49
+packages/engine/src/github/trigger-source-blocker-pull-requests.test.ts
+  s_f376c9d29ac6fb::t_c75e9a633c0653 13-18
+packages/engine/src/github/trigger-source-comments.test.ts
+  s_f376c9d29ac6fb::t_c5ba6f7a7ce16d 9-10
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_f376c9d29ac6fb::t_2dddef0c3d1eec 17,23
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_f376c9d29ac6fb::t_a1bcaeddd72501 8-11
+packages/engine/src/github/trigger-source-polling.test.ts
+  s_f376c9d29ac6fb::t_03e81aa86b9efd 12-13
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_f376c9d29ac6fb::t_0158bc37bdfcd6 11
+packages/engine/src/github/trigger-source-pull-request-read.test.ts
+  s_f376c9d29ac6fb::t_1f70bd38070fea 6
+packages/engine/src/github/trigger-source-pull-request-reads.test.ts
+  s_f376c9d29ac6fb::t_cee4e28a2dba6a 9
+packages/engine/src/github/trigger-source-pull-request-scope.test.ts
+  s_f376c9d29ac6fb::t_33fe93378a5cf7 19
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_f376c9d29ac6fb::t_fa0a504a2c730b 12-13
+packages/engine/src/granola/granola-http.ts
+  s_f376c9d29ac6fb::t_9e5d2006a09453 10-12,98
+packages/engine/src/granola/granola-source-adapters.ts
+  s_f376c9d29ac6fb::t_c5b8d1135797e9 13-14
+packages/engine/src/granola/granola-source-fixtures.ts
+  s_f376c9d29ac6fb::t_b11f3edb38e517 21-24
+packages/engine/src/granola/granola-source.test.ts
+  s_f376c9d29ac6fb::t_4a2e4d46400b16 10
+packages/engine/src/granola/granola-source.ts
+  s_f376c9d29ac6fb::t_d5cb3260bf754d 14-16,24-30
+packages/engine/src/index.ts
+  s_f376c9d29ac6fb::t_8c3fb76969bcc8 13,31
+packages/engine/src/linear/client.test.ts
+  s_f376c9d29ac6fb::t_49c22617eb42f3 14
+packages/engine/src/linear/labelled-reads.ts
+  s_f376c9d29ac6fb::t_b5f748b11d48cf 8
+packages/engine/src/linear/trigger-source.test.ts
+  s_f376c9d29ac6fb::t_629032730ba704 25-34
+packages/engine/src/maintenance-request-counts.test.ts
+  s_f376c9d29ac6fb::t_8ccd8efb32ac21 45
+packages/engine/src/provider-request-counts.test.ts
+  s_f376c9d29ac6fb::t_f66164dd0a49db 31-33
+packages/engine/src/pull-request-publication.ts
+  s_f376c9d29ac6fb::t_edd63ac04e89a8 40
+packages/engine/src/run-completion.ts
+  s_f376c9d29ac6fb::t_ed960f8e8b473a 13
+packages/engine/src/run-plan-resolution-fixtures.ts
+  s_f376c9d29ac6fb::t_258a6a976681de 25
+packages/engine/src/run-plan-resolution.test.ts
+  s_f376c9d29ac6fb::t_c6d71ba03a05f9 28
+packages/engine/src/run-plan-resolution.ts
+  s_f376c9d29ac6fb::t_b8cdb5ee6d757b 51-52
+packages/engine/src/run-preparation.test.ts
+  s_f376c9d29ac6fb::t_b6dd656f917a6c 53
+packages/engine/src/run-preparation.ts
+  s_f376c9d29ac6fb::t_9ed1f23a4cb939 50-54
+packages/engine/src/scheduler.test.ts
+  s_f376c9d29ac6fb::t_b56d4182985e25 24-25
+packages/engine/src/scheduler.ts
+  s_f376c9d29ac6fb::t_eda03b4f4b0bea 22-23
+packages/engine/src/slack-client.ts
+  s_f376c9d29ac6fb::t_2d10c088fab2a1 18
+packages/engine/src/slack-source-ambient.test.ts
+  s_f376c9d29ac6fb::t_b7dfd5d02a2247 13
+packages/engine/src/slack-source-fixtures.ts
+  s_f376c9d29ac6fb::t_598f33a1376b2a 19
+packages/engine/src/slack-source.test.ts
+  s_f376c9d29ac6fb::t_721e470d508cc4 28
+packages/engine/src/slack-source.ts
+  s_f376c9d29ac6fb::t_291680afe9654c 28-33,40-41
+packages/engine/src/slack/slack-work-context.ts
+  s_f376c9d29ac6fb::t_b9efeb32e79abb 10-11
+packages/engine/src/source-control.ts
+  s_f376c9d29ac6fb::t_65dbb4c558652e 18
+packages/engine/src/stack-state-tool.ts
+  s_f376c9d29ac6fb::t_8785dd8dd9e656 13
+packages/engine/src/stacks/tracker-trigger-source-stack.ts
+  s_f376c9d29ac6fb::t_8d359d63ba5562 4-9
+packages/engine/src/start-over-fixtures.ts
+  s_f376c9d29ac6fb::t_0460f6c754d589 31-32
+packages/engine/src/start-over.ts
+  s_f376c9d29ac6fb::t_535d3f04ed5964 28-29
+packages/engine/src/testing/scripted-source.ts
+  s_f376c9d29ac6fb::t_cda9c0b64b05fa 16
+packages/engine/src/trigger-observation-decide.test.ts
+  s_f376c9d29ac6fb::t_4794ed26085128 26-28,41-42
+packages/engine/src/trigger-observation-eligibility.ts
+  s_f376c9d29ac6fb::t_c71cabb145f940 25-26,35,41-44
+packages/engine/src/trigger-observation-eligible-filters.test.ts
+  s_f376c9d29ac6fb::t_785b8048a3d829 12,27
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_f376c9d29ac6fb::t_584570e013b424 12-13,21-26
+packages/engine/src/trigger-observation-eligible.test.ts
+  s_f376c9d29ac6fb::t_7cbbd4ea58b149 20-21,33-38
+packages/engine/src/trigger-observation-verdict.ts
+  s_f376c9d29ac6fb::t_1b09aabb15c617 11
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_f376c9d29ac6fb::t_ca82c09be31ac5 6-7,17-18
+packages/engine/src/triggers/provider-polling-stream.test.ts
+  s_f376c9d29ac6fb::t_e32632b20e3378 17-18
+packages/engine/src/triggers/provider-polling-stream.ts
+  s_f376c9d29ac6fb::t_02ba8e6354da9c 23-24
+packages/engine/src/triggers/provider-trigger-source.ts
+  s_f376c9d29ac6fb::t_48d975a23c44c0 11-14
+packages/engine/src/triggers/tracker-trigger-source-fixtures.ts
+  s_f376c9d29ac6fb::t_e6eeb0f543427b 12-15
+packages/engine/src/triggers/tracker-trigger-source-poll-state.ts
+  s_f376c9d29ac6fb::t_1915aed0d18520 4
+packages/engine/src/triggers/tracker-trigger-source-read.test.ts
+  s_f376c9d29ac6fb::t_1e58516cd6a034 15
+packages/engine/src/triggers/tracker-trigger-source-reuse.test.ts
+  s_f376c9d29ac6fb::t_edd7a1b0c5fb71 8-10
+packages/engine/src/triggers/tracker-trigger-source.test.ts
+  s_f376c9d29ac6fb::t_2747735f82d812 17-18
+packages/engine/src/triggers/tracker-trigger-source.ts
+  s_f376c9d29ac6fb::t_cb432d378b90fe 26-32
+packages/engine/src/triggers/trigger-observation-admit.ts
+  s_f376c9d29ac6fb::t_2183cd41aa0729 6-10
+packages/engine/src/triggers/trigger-observation-assignees.test.ts
+  s_f376c9d29ac6fb::t_728ca75742aa18 21-23,27-33,184
+packages/engine/src/triggers/trigger-observation-assignees.ts
+  s_f376c9d29ac6fb::t_e02caa377cb608 7-12,117
+packages/engine/src/triggers/trigger-observation-condition-state.test.ts
+  s_f376c9d29ac6fb::t_5c7c350dad623d 23-28
+packages/engine/src/triggers/trigger-observation-condition-state.ts
+  s_f376c9d29ac6fb::t_61b1ad916b06e7 10-12
+packages/engine/src/triggers/trigger-observation-engine-writes.test.ts
+  s_f376c9d29ac6fb::t_cfa0bf10d99521 15-20
+packages/engine/src/triggers/trigger-observation-fixtures.ts
+  s_f376c9d29ac6fb::t_8dfbe38bcbbf5f 27-28,35-40
+packages/engine/src/triggers/trigger-observation-latency.test.ts
+  s_f376c9d29ac6fb::t_74ffd0ef13c5b3 11-14
+packages/engine/src/triggers/trigger-observation-recheck.test.ts
+  s_f376c9d29ac6fb::t_63ce45c2520927 14-19
+packages/engine/src/triggers/trigger-observation-source-fibers.ts
+  s_f376c9d29ac6fb::t_50947120ed788f 13-16
+packages/engine/src/triggers/trigger-observation-sources.test.ts
+  s_f376c9d29ac6fb::t_e328c9eeca1a87 24-33
+packages/engine/src/triggers/trigger-observation-store.test.ts
+  s_f376c9d29ac6fb::t_e28373a8e2e989 11-14
+packages/engine/src/triggers/trigger-observation-store.ts
+  s_f376c9d29ac6fb::t_db2add387a91c2 10-11,73
+packages/engine/src/triggers/trigger-observation-sweep.test.ts
+  s_f376c9d29ac6fb::t_3f21fe681cdf6a 24-28
+packages/engine/src/triggers/trigger-observation-sweep.ts
+  s_f376c9d29ac6fb::t_c76330f956c10f 10-15,94
+packages/engine/src/triggers/trigger-observation.test.ts
+  s_f376c9d29ac6fb::t_c6a27fca2b0e42 13-20
+packages/engine/src/triggers/trigger-observation.ts
+  s_f376c9d29ac6fb::t_db0dead1413509 17-19,144
+packages/engine/src/triggers/trigger-source.test.ts
+  s_f376c9d29ac6fb::t_9574425b9559f9 8
+packages/engine/src/triggers/trigger-source.ts
+  s_f376c9d29ac6fb::t_4d3131b737d33a 25,292
+packages/engine/src/verify-publication-tool.ts
+  s_f376c9d29ac6fb::t_c963dd6de574ed 12
+packages/engine/src/workflow-action-entry.ts
+  s_f376c9d29ac6fb::t_11d8ded7a9ed35 27-28
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_f376c9d29ac6fb::t_9f027ed17fb800 46-47
+packages/engine/src/workflow-action-plan-parking.test.ts
+  s_f376c9d29ac6fb::t_96339f4647fd83 15
+packages/engine/src/workflow-action-plan-written-items.ts
+  s_f376c9d29ac6fb::t_998ba0d7fd4e84 12-13
+packages/engine/src/workflow-action-plan.ts
+  s_f376c9d29ac6fb::t_3f4164667ec604 38-39
+packages/engine/src/workflow-actions-issue.test.ts
+  s_f376c9d29ac6fb::t_b3d4d42168ff9f 31-36
+packages/engine/src/workflow-actions-issue.ts
+  s_f376c9d29ac6fb::t_d807dcf0258c81 16
+packages/engine/src/workflow-actions-slack.test.ts
+  s_f376c9d29ac6fb::t_d5747709b85fc2 20
+packages/engine/src/workflow-actions-source-control.test.ts
+  s_f376c9d29ac6fb::t_f662a9fd12bd5a 23
+packages/engine/src/workflow-attention.test.ts
+  s_f376c9d29ac6fb::t_3864611a00fd69 28-34
+packages/engine/src/workflow-attention.ts
+  s_f376c9d29ac6fb::t_23ff6beaf5c291 24-27
+packages/engine/src/workflow-catalog.ts
+  s_f376c9d29ac6fb::t_ad690880e07d82 8-9
+packages/engine/src/workflow-fixtures.ts
+  s_f376c9d29ac6fb::t_7a0854ad96d1de 24,28-30
+packages/engine/src/workflow-run-access.ts
+  s_f376c9d29ac6fb::t_b4f95c29d3e274 6
+packages/engine/src/workflow-run-admission.test.ts
+  s_f376c9d29ac6fb::t_1506a184e728a9 9-10
+packages/engine/src/workflow-run-admission.ts
+  s_f376c9d29ac6fb::t_38757a887f4bcc 16
+packages/engine/src/workflow-run-admissions-fixtures.ts
+  s_f376c9d29ac6fb::t_e6e8598090efa9 10-11
+packages/engine/src/workflow-run-attempts.ts
+  s_f376c9d29ac6fb::t_85507f485f2e4a 42-45
+packages/engine/src/workflow-run-cancel.ts
+  s_f376c9d29ac6fb::t_8110cbe0ca6eee 7-8
+packages/engine/src/workflow-run-checkout.test.ts
+  s_f376c9d29ac6fb::t_668e35c09ca029 19
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_f376c9d29ac6fb::t_d51a294607ad22 31
+packages/engine/src/workflow-run-documents-fixtures.ts
+  s_f376c9d29ac6fb::t_0a4764f86683f5 23
+packages/engine/src/workflow-run-engine-tools.ts
+  s_f376c9d29ac6fb::t_29941f153035b0 21
+packages/engine/src/workflow-run-execution-context.ts
+  s_f376c9d29ac6fb::t_7cf391809974b8 13
+packages/engine/src/workflow-run-fan-out.test.ts
+  s_f376c9d29ac6fb::t_05ff1e59cff6c6 20-21
+packages/engine/src/workflow-run-fixtures.ts
+  s_f376c9d29ac6fb::t_cb56be59493ff2 48-50,55-56
+packages/engine/src/workflow-run-pending-plan.ts
+  s_f376c9d29ac6fb::t_331c94446a2f4c 19-20
+packages/engine/src/workflow-run-resource-needs.test.ts
+  s_f376c9d29ac6fb::t_4a457db5c59ab3 13
+packages/engine/src/workflow-run-retry.test.ts
+  s_f376c9d29ac6fb::t_0095f9ccb3dfd6 25
+packages/engine/src/workflow-run-stacked-on.test.ts
+  s_f376c9d29ac6fb::t_7f2ac349b8d452 8-9
+packages/engine/src/workflow-run-touchpoints.ts
+  s_f376c9d29ac6fb::t_50fa45ab3628b2 21-22
+packages/engine/src/workflow-run-without-claim.test.ts
+  s_f376c9d29ac6fb::t_ff4df37b967d94 10
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  s_f376c9d29ac6fb::t_34574338c6e896 20-21
+packages/engine/src/workflow-run.ts
+  s_f376c9d29ac6fb::t_10e3d143fa638d 41-48
+packages/engine/src/workflow.ts
+  s_f376c9d29ac6fb::t_f378b573ca4ab5 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7fcedda57dc477138c9e8398ba38df9e6e22149a",
+  "prompts": {},
+  "sessions": {
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
