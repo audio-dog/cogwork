@@ -1,17 +1,18 @@
-import { readFileSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 
 import { _electron } from "@playwright/test";
-import { Effect, Schedule } from "effect";
+import { Effect } from "effect";
 
 import { daemonIdFileOf } from "./clock.mjs";
 import { sendCommand } from "./daemon-client.ts";
+import { waitUntil } from "./wait-until.mjs";
 
 const electronHold = path.join(import.meta.dirname, "electron-hold.cjs");
 
 const startDeadline = "10 seconds";
 const endDeadline = "30 seconds";
-const windowDeadline = "10 seconds";
+const windowDeadline = "30 seconds";
 
 // `maxRestarts` of `engine-supervisor.ts` in the desktop app.
 const daemonRestarts = 3;
@@ -21,15 +22,8 @@ const absences = {
   window: "The app of the instance does not run, or it has no window yet.",
 };
 
-const waitUntil = (holds, deadline, problem) =>
-  Effect.promise(async () => holds()).pipe(
-    Effect.repeat({ until: (isDone) => isDone, schedule: Schedule.spaced("20 millis") }),
-    Effect.timeoutOrElse({
-      duration: deadline,
-      orElse: () => Effect.fail(new Error(`${problem} within ${deadline}.`)),
-    }),
-    Effect.runPromise,
-  );
+// `process.kill` takes 0 and a negative number for a group of processes.
+const isProcessId = (id) => Number.isSafeInteger(id) && id > 1;
 
 const isRunning = (id) => {
   try {
@@ -55,8 +49,6 @@ const clickAppIcon = ({ app }) => {
 const readWindowShows = ({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.isVisible() ?? false;
 
 /**
- * Starts and ends the app of one instance.
- *
  * @param {object} parts
  * @param {import("./instance.mjs").Instance} parts.instance
  * @param {(app: import("@playwright/test").ElectronApplication) => Promise<void>} parts.onStart
@@ -76,14 +68,14 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
   };
 
   const daemonId = () => {
-    try {
-      return Number(readFileSync(daemonIdFile, "utf8"));
-    } catch {
-      return undefined;
-    }
+    const id = existsSync(daemonIdFile) ? Number(readFileSync(daemonIdFile, "utf8")) : undefined;
+    return isProcessId(id) ? id : undefined;
   };
 
-  const runningDaemon = () => [daemonId()].find((id) => id !== undefined && isRunning(id));
+  const runningDaemon = () => {
+    const id = daemonId();
+    return isRunning(id) ? id : undefined;
+  };
 
   const daemonAnswer = () => sendCommand(instance.dataFolder, "GetStatus");
 
@@ -95,10 +87,11 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
   };
 
   const load = async (run) => {
-    const app = await _electron.launch({
+    run.launched = _electron.launch({
       ...instance.launch,
       args: ["-r", electronHold, ...instance.launch.args],
     });
+    const app = await run.launched;
     Object.assign(run, { app, process: app.process() });
     app.on("close", () => {
       state.run = undefined;
@@ -106,8 +99,10 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
     const openings = [];
     app.on("window", (window) => {
       const opening = prepareWindow(run, window);
-      // `stop` reports the error of a window that opens after the start.
-      opening.catch((error) => windowErrors.push(error));
+      // The `stop` of `startCogwork` reports the error of a window that opens after the start.
+      opening.catch((error) => {
+        if (!run.isClosing) windowErrors.push(error);
+      });
       openings.push(opening);
     });
     await onStart(app);
@@ -116,13 +111,18 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
     await Promise.all(openings);
     await window.waitForURL((url) => url.href !== "about:blank");
     const browserWindow = await app.browserWindow(window);
-    await browserWindow.evaluate((opened) => globalThis.cogworkHold.windowShown(opened));
+    await waitUntil(
+      () => browserWindow.evaluate((opened) => globalThis.cogworkHold.windowShown(opened)),
+      windowDeadline,
+      "The window did not show",
+    );
   };
 
   const start = async () => {
     if (state.run !== undefined) throw new Error("The app of the instance runs already.");
-    const run = { app: undefined, process: undefined, window: undefined, loaded: undefined, stops: 0 };
+    const run = { stops: 0 };
     state.run = run;
+    state.isStuck = false;
     run.loaded = load(run);
     try {
       await run.loaded;
@@ -155,8 +155,14 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
     rmSync(daemonIdFile, { force: true });
   };
 
+  const closeWhenLaunched = async (run) => {
+    run.isClosing = true;
+    const app = await run.launched.catch(() => undefined);
+    await app?.close();
+  };
+
   // A second `close` of Playwright ends at once, also when the app still runs.
-  const closeApp = () => Promise.all([state.run?.app?.close(), processesEnded()]);
+  const closeApp = () => Promise.all([state.run && closeWhenLaunched(state.run), processesEnded()]);
 
   const quit = async () => {
     if (state.run === undefined) return;
@@ -182,9 +188,8 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
 
   const closeWindow = async () => {
     const app = present("app");
-    const { run } = state;
+    await startEnded(state.run);
     if (!(await windowShows())) return;
-    await startEnded(run);
     await app.evaluate(closeByButton);
     await waitUntil(async () => !(await windowShows()), windowDeadline, "The window did not close");
     const quits = await app.evaluate(() => globalThis.cogworkQuits).catch(() => true);
@@ -201,13 +206,13 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
   const stopDaemon = async (signal = "SIGTERM") => {
     present("app");
     const { run } = state;
-    if (run.stops === daemonRestarts)
+    if (run.stops >= daemonRestarts)
       throw new Error(
         `\`stopDaemon\` stops the daemon ${daemonRestarts} times at most in one start of the app: the app starts it no more. Call \`cogwork.restart()\` first.`,
       );
+    run.stops += 1;
     await Effect.runPromise(daemonAnswer());
     const id = daemonId();
-    run.stops += 1;
     process.kill(id, signal);
     await waitUntil(() => !isRunning(id), endDeadline, `The daemon did not end after ${signal}`);
     await Effect.runPromise(daemonAnswer());
@@ -216,7 +221,6 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
   return {
     present,
     windowErrors,
-    /** Ends the app at the end of the instance, and stops the processes that do not end. */
     end: async () => {
       if (state.isStuck) return killProcesses();
       try {

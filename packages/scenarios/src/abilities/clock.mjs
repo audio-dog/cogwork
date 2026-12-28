@@ -3,12 +3,11 @@ import { chmod, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { Effect, Schedule } from "effect";
-
 import { ability } from "../ability.mjs";
 import { appliedFileOf, clockFileOf, daemonIdFileOf, now, readOffset, writeOffset } from "../clock.mjs";
+import { waitUntil } from "../wait-until.mjs";
 
-export const preload = pathToFileURL(path.join(import.meta.dirname, "../clock-preload.mjs")).href;
+const preload = pathToFileURL(path.join(import.meta.dirname, "../clock-preload.mjs")).href;
 
 const unitMilliseconds = { days: 86_400_000, hours: 3_600_000, minutes: 60_000, seconds: 1000 };
 
@@ -75,13 +74,10 @@ export const writeClock = async (folder, node, offsetMillis) => {
 export const moveDaemon = (file, offsetMillis) => {
   writeOffset(file, offsetMillis);
   const applied = appliedFileOf(file);
-  return Effect.sync(() => existsSync(applied) && readOffset(applied) >= offsetMillis).pipe(
-    Effect.repeat({ until: (isApplied) => isApplied, schedule: Schedule.spaced("20 millis") }),
-    Effect.timeoutOrElse({
-      duration: moveDeadline,
-      orElse: () => Effect.fail(new Error(`The daemon did not move its clock within ${moveDeadline}.`)),
-    }),
-    Effect.runPromise,
+  return waitUntil(
+    () => existsSync(applied) && readOffset(applied) >= offsetMillis,
+    moveDeadline,
+    "The daemon did not move its clock",
   );
 };
 

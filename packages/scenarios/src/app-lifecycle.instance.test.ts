@@ -181,15 +181,16 @@ describe("the start and the end of the app of an instance", () => {
       const processes = yield* Effect.gen(function* () {
         const cogwork = yield* acquireCogwork();
         const appId = yield* mainProcessId(cogwork);
+        const running = yield* Effect.promise(() => processTree(appId));
         yield* Effect.promise(() => refuseQuit(applicationOf(cogwork)));
         assert.propertyVal(
           yield* rejectionOf(() => cogwork.quit()),
           "message",
           "The app and its daemon did not end within 30 seconds.",
         );
-        return [appId];
+        return running;
       }).pipe(Effect.scoped);
-      assert.deepStrictEqual(yield* Effect.promise(() => stillRunning(processes)), []);
+      assert.deepStrictEqual(yield* Effect.promise(() => processesLeft(processes)), []);
     }),
   );
 });

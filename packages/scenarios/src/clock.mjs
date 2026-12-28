@@ -11,11 +11,7 @@ export const clockFileOf = (instanceFolder) => path.join(instanceFolder, "clock.
  */
 export const appliedFileOf = (file) => path.join(path.dirname(file), "clock-applied.json");
 
-/**
- * The file that holds the process ID of the daemon of the app.
- *
- * @param {string} instanceFolder
- */
+/** @param {string} instanceFolder */
 export const daemonIdFileOf = (instanceFolder) => path.join(instanceFolder, "daemon.pid");
 
 /**

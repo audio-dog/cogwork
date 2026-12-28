@@ -15,7 +15,6 @@ export const registrationOf = (checkoutPath: string) => ({
   },
 });
 
-/** Registers the repository of the fake GitHub as the Workspace `example`. */
 export const registerWorkspace = ({ send, github }: Cogwork) =>
   send("EstablishConnection", githubConnection).then(() =>
     send("RegisterWorkspace", registrationOf(github.checkout)),

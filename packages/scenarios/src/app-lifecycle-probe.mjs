@@ -2,12 +2,13 @@ import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { promisify } from "node:util";
 
-import { preload } from "./abilities/clock.mjs";
 import { clockFileOf, daemonIdFileOf } from "./clock.mjs";
 
 const run = promisify(execFile);
 
 const timeout = 30_000;
+
+const preload = new URL("./clock-preload.mjs", import.meta.url).href;
 
 /**
  * @param {string} instanceFolder

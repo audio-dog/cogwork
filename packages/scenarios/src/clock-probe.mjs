@@ -100,10 +100,10 @@ export const runThroughTsx = async (offsetMillis) => {
   const program = path.join(programs, "engine.mjs");
   await writeFile(program, engineProgram);
   const { child, folder } = await startWithClock(offsetMillis, [tsx, program], ["ignore", "pipe", "inherit"]);
-  const output = await text(child.stdout);
+  const report = JSON.parse(await text(child.stdout));
   const reportedId = Number(await readFile(daemonIdFileOf(folder), "utf8"));
   await Promise.all([programs, folder].map(removeFolder));
-  return { ...JSON.parse(output), reportedId };
+  return { ...report, reportedId };
 };
 
 /**
