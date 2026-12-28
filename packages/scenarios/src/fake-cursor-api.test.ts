@@ -33,7 +33,7 @@ describe("the fake Cursor API", () => {
   it.live("[AS-2317] answers the check of an account, and the proxy refuses a host with no fake", () =>
     Effect.gen(function* () {
       const { environment, refused } = yield* acquireNetwork();
-      const { refusedHost, checks, unknownToken, otherPath } = yield* Effect.promise(() =>
+      const { refusedHost, checks, keyWithNoScheme, unknownToken, otherPath } = yield* Effect.promise(() =>
         runCursorClient(environment, Object.keys(accounts)),
       );
 
@@ -57,6 +57,7 @@ describe("the fake Cursor API", () => {
       assert.deepStrictEqual(checks.eachFailure, { exchange: invalidKey });
       assert.deepStrictEqual(checks.noPaidPlanAndCheckError, { exchange: planRequired });
 
+      assert.deepStrictEqual(keyWithNoScheme, invalidKey);
       assert.strictEqual(unknownToken.status, 401);
       assert.strictEqual(otherPath.status, 404);
     }),

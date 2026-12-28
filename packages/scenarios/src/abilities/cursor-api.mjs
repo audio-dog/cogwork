@@ -19,7 +19,6 @@ const defaultAccount = {
 
 export default ability({
   prepare: (instance, { live }) => {
-    // The live Harness reaches the real hosts.
     if (live !== undefined) return;
     instance.addHosts(
       { "api2.cursor.sh": makeFakeCursorApi({ accountOf: () => defaultAccount }) },

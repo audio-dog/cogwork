@@ -13,14 +13,16 @@ import { randomUUID } from "node:crypto";
 const answer = (response, status, body) =>
   response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(body));
 
-const bearerOf = (request) => request.headers.authorization?.replace(/^Bearer /, "");
+const bearerOf = (request) => /^Bearer (.+)$/.exec(request.headers.authorization ?? "")?.[1];
+
+const invalidKey = { code: "error", message: "Invalid User API Key" };
 
 // The order is the rule: the first one that holds gives the answer.
 const exchangeFailures = [
   {
     holds: ({ signedIn }) => !signedIn,
     status: 401,
-    body: () => ({ code: "error", message: "Invalid User API Key" }),
+    body: () => invalidKey,
   },
   {
     holds: ({ paidPlan }) => !paidPlan,
@@ -57,6 +59,7 @@ export const makeFakeCursorApi = ({ accountOf }) => {
 
   const exchangeKey = (request, response) => {
     const key = bearerOf(request);
+    if (key === undefined) return answer(response, 401, invalidKey);
     const account = accountOf(key);
     const failure = exchangeFailures.find(({ holds }) => holds(account));
     if (failure !== undefined) return answer(response, failure.status, failure.body(account));

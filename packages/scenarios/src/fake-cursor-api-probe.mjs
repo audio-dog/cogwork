@@ -10,7 +10,7 @@ import { startFakeNetwork } from "./fake-network.mjs";
 
 const run = promisify(execFile);
 
-/** @param {Record<string, import("./fake-cursor-api.mjs").CursorAccount>} accounts The account of each key. */
+/** @param {Record<string, import("./fake-cursor-api.mjs").CursorAccount>} accounts */
 export const startCursorNetwork = async (accounts) => {
   const folder = await mkdtemp(path.join(os.tmpdir(), "cogwork-cursor-api-"));
   const network = await startFakeNetwork(path.join(folder, "network"), {
@@ -27,39 +27,40 @@ export const startCursorNetwork = async (accounts) => {
 };
 
 const client = `
-const post = async (path, bearer) => {
+const post = async (path, authorization) => {
   const response = await fetch("https://api2.cursor.sh" + path, {
     method: "POST",
-    headers: { authorization: "Bearer " + bearer, "content-type": "application/json" },
+    headers: { authorization, "content-type": "application/json" },
     body: "{}",
   });
   return { status: response.status, body: await response.json() };
 };
-const readUsage = (token) => post("/aiserver.v1.DashboardService/GetCurrentPeriodUsage", token);
+const exchangeKey = (authorization) => post("/auth/exchange_user_api_key", authorization);
+const readUsage = (token) => post("/aiserver.v1.DashboardService/GetCurrentPeriodUsage", "Bearer " + token);
 const check = async (key) => {
-  const exchange = await post("/auth/exchange_user_api_key", key);
+  const exchange = await exchangeKey("Bearer " + key);
   const { accessToken } = exchange.body;
   return { exchange, usage: accessToken === undefined ? undefined : await readUsage(accessToken) };
 };
 const refusedHost = await fetch("https://provider.invalid/").then(() => "answered", () => "failed");
-const checks = {};
-for (const key of process.argv.slice(1)) checks[key] = await check(key);
+const checks = Object.fromEntries(
+  await Promise.all(process.argv.slice(1).map(async (key) => [key, await check(key)])),
+);
+const keyWithNoScheme = await exchangeKey(process.argv[1]);
 const unknownToken = await readUsage("a-token-that-no-exchange-gave");
-const otherPath = await post("/auth/other", "key");
-process.stdout.write(JSON.stringify({ refusedHost, checks, unknownToken, otherPath }));
+const otherPath = await post("/auth/other", "Bearer a-key");
+process.stdout.write(JSON.stringify({ refusedHost, checks, keyWithNoScheme, unknownToken, otherPath }));
 `;
 
 /** @typedef {{ status: number, body: Record<string, unknown> }} Answer */
 
 /**
- * One Node process with `environment` asks `https://provider.invalid/`, and then checks the Cursor
- * account of each key.
- *
  * @param {Record<string, string | undefined>} environment
  * @param {ReadonlyArray<string>} keys
  * @returns {Promise<{
  *   refusedHost: "answered" | "failed",
  *   checks: Record<string, { exchange: Answer, usage?: Answer }>,
+ *   keyWithNoScheme: Answer,
  *   unknownToken: Answer,
  *   otherPath: Answer,
  * }>}
@@ -72,7 +73,6 @@ export const runCursorClient = async (environment, keys) => {
   return JSON.parse(stdout);
 };
 
-/** The hosts that the part `prepare` of the ability adds, for each provider. */
 export const hostsOfPrepare = async (options) => {
   const added = {};
   const addHosts = (hosts, { provider }) => Object.assign(added, { [provider]: Object.keys(hosts) });

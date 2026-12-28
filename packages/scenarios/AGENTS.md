@@ -217,9 +217,10 @@ folder is new, the home is empty, and GitHub is the fake one.
   holds the sign-in. The CLI reads and renews the sign-in in its own place, and the command reads no
   credential of a Harness. The agent does not get the settings, the MCP servers, the hooks, the Git
   settings or the `gh` login of the person.
-- **The network.** The proxy of the instance also lets the hosts of the model through. Each other
-  host stays refused for Claude Code and Cursor. The Engine does not give Codex the proxy variables,
-  so in a live run the real `codex` and its commands reach each host directly.
+- **The network.** The proxy of the instance also lets the hosts of the model through, and it has no
+  fake `api2.cursor.sh`. Each other host stays refused for Claude Code and Cursor. The Engine does not
+  give Codex the proxy variables, so in a live run the real `codex` and its commands reach each host
+  directly.
 
 | `--harness`          | The sign-in                                                                           | Hosts                                      |
 | -------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------ |
