@@ -88,7 +88,7 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   files that the app writes.
 - `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
   Use it for a change that comes from a different place than the window: the CLI, an agent, a second
-  client. The input is the payload as JSON. A failure rejects, and its `cause` is the failure of the RPC.
+  client.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
   to `.ts` files.
 - When a Scenario fails, its pictures and the desktop log are in `packages/scenarios/test-results/`.
