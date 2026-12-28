@@ -1,0 +1,29 @@
+packages/contracts/GLOSSARY-harness-contract.md
+  s_c288688a69e068::t_fb6902385b1fad 81
+packages/decisions/AGENTS.md
+  s_c288688a69e068::t_b956fca3b4e2f3 119
+packages/decisions/build-a-ticket.md
+  s_c288688a69e068::t_2955f98b8506ba 5-6,82,90,94,98,102
+packages/scenarios/AGENTS.md
+  s_c288688a69e068::t_ab617995d26238 178-180
+packages/scenarios/live-run.md
+  s_c288688a69e068::t_ffe5b39986a27a 1-102
+packages/scenarios/src/live.mjs
+  s_c288688a69e068::t_dd5c1a119f505f 91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "547883e12b9d602761a8f230ab065cd2a4b516cc",
+  "prompts": {},
+  "sessions": {
+    "s_c288688a69e068": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "decfa263-9c6b-439a-adfb-a8f86043609d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
