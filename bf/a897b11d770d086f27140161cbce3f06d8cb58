@@ -1,0 +1,19 @@
+configs/lint/tests/deletion-list-credential-store.test.mjs
+  s_03f775d859c4b6::t_854fe9e3b30e8a 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bfa897b11d770d086f27140161cbce3f06d8cb58",
+  "prompts": {},
+  "sessions": {
+    "s_03f775d859c4b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2bf3424d-137f-4602-bf97-34d79b6aec92",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
