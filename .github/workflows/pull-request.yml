@@ -143,6 +143,9 @@ jobs:
       - name: Permit the Chromium sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
+      - name: Install zsh
+        run: command -v zsh || (sudo apt-get update && sudo apt-get install --yes zsh)
+
       - name: Run scenarios
         run: xvfb-run --auto-servernum pnpm scenarios
 
@@ -190,6 +193,9 @@ jobs:
 
       - name: Permit the Chromium sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Install zsh
+        run: command -v zsh || (sudo apt-get update && sudo apt-get install --yes zsh)
 
       - name: Prove each new Scenario
         # A prototype Scenario saves pictures of a UI prototype and proves no row, and 54 of them came
