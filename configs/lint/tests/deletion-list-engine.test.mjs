@@ -9,7 +9,7 @@ import { repoRoot } from "./rule-test-harness.mjs";
 const readText = (file) => readFileSync(path.join(repoRoot, file), "utf8");
 const isInEngineSource = (file) => existsSync(path.join(repoRoot, "packages/engine/src", file));
 
-const { dependencies, exports: entries } = JSON.parse(readText("packages/engine/package.json"));
+const { dependencies, exports: packageExports } = JSON.parse(readText("packages/engine/package.json"));
 
 const goneModules = [
   { title: "[RD-1240] the resume policy is gone", module: "resume-policy" },
@@ -88,7 +88,7 @@ const sourcesThatNameTheEngine = () =>
     .map(readText);
 
 test("[RD-1814] the entry of the engine is src/index.ts, and each export has an importer outside the engine", () => {
-  assert.equal(entries["."], "./src/index.ts");
+  assert.equal(packageExports["."], "./src/index.ts");
   assert.deepEqual(
     exportsWithNoImporter(readText("packages/engine/src/index.ts"), sourcesThatNameTheEngine()),
     [],
