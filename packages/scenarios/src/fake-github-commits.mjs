@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { chmod, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -26,23 +27,25 @@ done
 const compareStatusOf = (ahead, behind) =>
   compareStatuses.find(({ holds }) => holds(ahead, behind))?.status ?? "identical";
 
-export const writeText = async (folder, file, text, flag = "w") => {
+const writeText = async (folder, file, text, flag = "w") => {
   const target = path.join(folder, file);
+  if (!target.startsWith(`${folder}${path.sep}`))
+    throw new Error(`The path \`${file}\` is outside the repository`);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, text, { flag });
 };
 
 /**
- * @param {{ home: string, remote: string, worktree: string }} folders `worktree` is a folder that this makes, for the
+ * @param {{ home: string, remote: string, worktree: string }} folders `worktree` is a folder that the first commit makes, for the
  *   commits that come from no Project folder.
  */
 export const makeCommits = async ({ home, remote, worktree }) => {
   const git = gitOf(home);
   await writeText(remote, "hooks/post-receive", keepDeletedTips);
   await chmod(path.join(remote, "hooks/post-receive"), 0o755);
-  await git(remote, "worktree", "add", "--detach", worktree, "main");
 
   const tipOf = (branch) => git(remote, "rev-parse", `refs/heads/${branch}`);
+  const hasBranch = async (branch) => (await git(remote, "branch", "--list", branch)) !== "";
 
   // `failCheck` gives no Promise, and its check is of the commit that is the tip at the call.
   const tips = () => {
@@ -66,6 +69,8 @@ export const makeCommits = async ({ home, remote, worktree }) => {
       GIT_AUTHOR_DATE: at,
       GIT_COMMITTER_DATE: at,
     });
+    if (!existsSync(worktree))
+      await git(remote, "worktree", "add", "--no-checkout", "--detach", worktree, parent);
     // An agent of a live run can push a symbolic link to a file of the person, and a write follows a link.
     await git(worktree, "-c", "core.symlinks=false", "checkout", "--force", "--detach", parent);
     for (const [file, text] of Object.entries(files)) await writeText(worktree, file, text, flag);
@@ -77,7 +82,9 @@ export const makeCommits = async ({ home, remote, worktree }) => {
   };
 
   const compare = async (range) => {
-    const [base, head] = range.split("...");
+    const [base, head] = await Promise.all(
+      range.split("...").map((end) => git(remote, "rev-parse", "--verify", "--end-of-options", end)),
+    );
     const [behind, ahead] = (await git(remote, "rev-list", "--left-right", "--count", `${base}...${head}`))
       .split(/\s+/)
       .map(Number);
@@ -112,5 +119,5 @@ export const makeCommits = async ({ home, remote, worktree }) => {
     },
   ];
 
-  return { tipOf, tips, commit, routes };
+  return { tipOf, hasBranch, tips, commit, routes };
 };

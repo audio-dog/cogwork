@@ -234,6 +234,8 @@ describe("the fake GitHub", () => {
           body: {
             query: pullStatesQuery,
             variables: {
+              owner: "acme",
+              name: "example",
               number0: verb.number,
               number1: closed.number,
               number2: conflict.number,
