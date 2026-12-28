@@ -25,7 +25,7 @@ cannot reach the app or the data of the person.
   `github.repository(name)` adds one. The instance reaches it through an HTTPS proxy with a Scenario
   certificate authority: the app runs its real GitHub adapter and sees only HTTP answers. The fake sits
   at the network edge, not at the Engine ports (ADR 0004), so the built app carries no fake code path.
-  The proxy refuses each host that has no fake.
+  The proxy refuses each other host. `cogwork.webFile` adds one file (`src/abilities/web-files.mjs`).
   Its verbs change a repository as the account of the instance, or as one of `github.person`: a person
   with or without write access, or a bot. `github.comments` reads what Cogwork wrote. The typedef
   `FakeGitHub` in `src/fake-github.mjs` holds the rules.
