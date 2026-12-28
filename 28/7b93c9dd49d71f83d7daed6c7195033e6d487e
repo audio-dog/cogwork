@@ -1,0 +1,14 @@
+packages/scenarios/src/command.instance.test.ts
+  h_46518a29d4dd91 5,23,127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "287b93c9dd49d71f83d7daed6c7195033e6d487e",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
