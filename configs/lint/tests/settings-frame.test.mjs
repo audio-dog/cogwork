@@ -23,16 +23,12 @@ const settingsFolder = "packages/contracts/src/settings";
 const readText = (file) => readFileSync(path.join(repoRoot, file), "utf8");
 
 const sourceFiles = () =>
-  execFileSync(
-    "git",
-    ["ls-files", "--", "apps/**/*.ts", "apps/**/*.tsx", "packages/**/*.ts", "packages/**/*.tsx"],
-    {
-      cwd: repoRoot,
-      encoding: "utf8",
-    },
-  )
+  execFileSync("git", ["ls-files", "--", "apps/*.ts", "apps/*.tsx", "packages/*.ts", "packages/*.tsx"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  })
     .split("\n")
-    .filter((file) => file && existsSync(path.join(repoRoot, file)))
+    .filter(Boolean)
     .map((file) => ({ file, text: readText(file) }));
 
 const makesTestDefinitions = (file) => /(?:\.test\.tsx?|-fixtures\.ts)$/.test(file);
