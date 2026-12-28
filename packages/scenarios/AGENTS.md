@@ -21,13 +21,13 @@ fixture in `src/cogwork.mjs` calls `startCogwork` for each Scenario. `pnpm scena
 cannot reach the app or the data of the person.
 
 - **Home.** `HOME` is a new folder that holds only `.gitconfig`: no `~/.agents`, no `gh` login, no Harness login.
-- **GitHub.** `github` (the fixture) is a fake GitHub that holds one repository, `acme/example`. The
-  instance reaches it through an HTTPS proxy with a Scenario certificate authority: the app runs its
-  real GitHub adapter and sees only HTTP answers. The fake sits at the network edge, not at the
-  Engine ports (ADR 0004), so the built app carries no fake code path. The proxy refuses each host that
-  has no fake.
-  Its verbs change the repository as the account of the instance, or as an account of `github.person`: a
-  person with or without write access, or a bot. `github.comments` reads what Cogwork wrote. The typedef
+- **GitHub.** `github` (the fixture) is a fake GitHub with the repository `acme/example`, and
+  `github.repository(name)` adds one. The instance reaches it through an HTTPS proxy with a Scenario
+  certificate authority: the app runs its real GitHub adapter and sees only HTTP answers. The fake sits
+  at the network edge, not at the Engine ports (ADR 0004), so the built app carries no fake code path.
+  The proxy refuses each host that has no fake.
+  Its verbs change a repository as the account of the instance, or as one of `github.person`: a person
+  with or without write access, or a bot. `github.comments` reads what Cogwork wrote. The typedef
   `FakeGitHub` in `src/fake-github.mjs` holds the rules.
 - **Linear.** `linear` (the fixture) is a fake Linear at `api.linear.app`, in the same proxy. At the start it has
   no workspace, so it rejects each key.

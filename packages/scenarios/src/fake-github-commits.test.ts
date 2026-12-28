@@ -69,10 +69,10 @@ describe("the commits of the fake GitHub", { timeout: 30_000 }, () => {
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 
-  it.live("writes no file outside its folders through a symbolic link of the branch", () =>
+  it.live("writes no file outside its folders through a symbolic link of the branch or a path", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const { folder, github, git, open } = yield* acquireFakeGitHub(makeFakeGitHub);
+      const { folder, github, remote, git, ask, open } = yield* acquireFakeGitHub(makeFakeGitHub);
       const { checkout } = github;
       const { number } = yield* open("change");
       const outside = `${folder}/outside.txt`;
@@ -80,10 +80,24 @@ describe("the commits of the fake GitHub", { timeout: 30_000 }, () => {
       yield* git(checkout, "switch", "change");
       yield* fs.remove(`${checkout}/change.txt`);
       yield* fs.symlink(outside, `${checkout}/change.txt`);
-      yield* git(checkout, "commit", "--all", "-m", "Add a link");
+      yield* fs.symlink(outside, `${checkout}/next.txt`);
+      yield* git(checkout, "add", "--all");
+      yield* git(checkout, "commit", "-m", "Add two links");
       yield* git(checkout, "push", "origin", "change");
       yield* Effect.promise(() => github.pushCommit(number));
+      yield* Effect.promise(() =>
+        github.openPullRequest({ title: "Above the links", branch: "next", below: number }),
+      );
+      const file = "../../../../outside.txt";
+      yield* checkRejection(
+        () => github.pushCommit(number, { files: { [file]: "Of the fake" } }),
+        `The path \`${file}\` is outside the repository`,
+      );
       assert.strictEqual(yield* fs.readFileString(outside), "Of the person\n");
+
+      const { status } = yield* ask("/repos/acme/example/compare/--output=written...main");
+      assert.strictEqual(status, 404);
+      assert.isFalse(yield* fs.exists(`${remote}/written...main`));
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 
