@@ -14,6 +14,8 @@ import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 
+import { acceptingLayer as acceptingVerifierLayer, ConnectionVerifier } from "../connection-verify";
+import { ControlStore, type ControlStoreService } from "../control-store";
 import { ConnectionStore, layer } from "./connection";
 import {
   github,
@@ -23,13 +25,7 @@ import {
   unusedCredentialStore,
   rejectingVerifier,
 } from "./connection-fixtures";
-import { acceptingLayer as acceptingVerifierLayer, ConnectionVerifier } from "./connection-verify";
-import {
-  CredentialError,
-  CredentialStore,
-  type CredentialStoreService,
-} from "./connections/credential-store";
-import { ControlStore, type ControlStoreService } from "./control-store";
+import { CredentialError, CredentialStore, type CredentialStoreService } from "./credential-store";
 
 const unavailableVerifier = Layer.succeed(ConnectionVerifier, {
   verify: () => Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "Granola unavailable" })),

@@ -34,7 +34,7 @@ import type { WorktreeError } from "./git/worktree-error";
 import { ticketSlug } from "./git/worktree-naming";
 import { baseBranchOf } from "./git/worktree-settings";
 import { Harness } from "./harness";
-import { IssueTrackerError } from "./issue-tracker";
+import { IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { PluginManager } from "./plugin";
 import type { RegisteredWorkspace } from "./projector";
 import { resourceReferencesOf } from "./resource-references";

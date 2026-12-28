@@ -16,7 +16,7 @@ import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 import * as Stream from "effect/Stream";
 
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import {
   SlackClient,
   type SlackClientService,

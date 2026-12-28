@@ -1,9 +1,11 @@
-import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { access, chmod, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 
+import { loadAbilities } from "./ability.mjs";
 import { makeFakeGitHub } from "./fake-github.mjs";
 import { startFakeNetwork } from "./fake-network.mjs";
+import { reachesHost } from "./live-run.ts";
 
 const repository = path.resolve(import.meta.dirname, "../../..");
 const appCheckout = process.env.COGWORK_SCENARIO_APP_DIR ?? repository;
@@ -25,9 +27,27 @@ const writeExecutable = async (file, contents) => {
 
 const electronBinary = () => createRequire(path.join(desktop, "package.json"))("electron");
 
+const requireBuild = () =>
+  access(path.join(desktop, "out/main/index.js")).catch(() => {
+    throw new Error(
+      `${appCheckout} has no build of the desktop app. Build it: pnpm --filter @cogwork/desktop build`,
+    );
+  });
+
 /**
  * @typedef {object} Instance
+ * @property {string} folder The instance folder. It holds each file of the instance.
+ * @property {string} bin The folder of the fake CLIs.
+ * @property {string} home
  * @property {string} dataFolder The Data folder of the instance.
+ * @property {string[]} path The folders of the `PATH`.
+ * @property {Record<string, string>} env The variables of the launch. The Data folder, `HOME`, the `PATH`
+ *   and the variables of the proxy come after them.
+ * @property {string[]} args The arguments of the launch. The first one is the folder of the app.
+ * @property {(hosts: Record<string, import("node:http").RequestListener>, options: { provider: string }) => void} addHosts
+ *   Adds fake hosts to the proxy. Call it in the part `prepare` of an ability: the certificate of the
+ *   proxy names each host.
+ * @property {(provider: string) => ReadonlyArray<string>} hostsOf The names of the fake hosts of a provider.
  * @property {{ executablePath: string, args: string[], cwd: string, env: Record<string, string> }} launch
  *   The command that starts the built desktop app on the Data folder of the instance.
  * @property {() => Promise<void>} remove Removes the instance folder. Call it after the app stops.
@@ -36,19 +56,26 @@ const electronBinary = () => createRequire(path.join(desktop, "package.json"))("
  * @property {import("./fake-network.mjs").FakeNetwork} network
  */
 
-/**
- * Makes the folders of one instance: a new Data folder, an empty home, and the fake Harness CLIs.
- *
- * @param {import("./live-harness.mjs").LiveHarness} [live]
- * @returns {Promise<Instance>}
- */
-export const prepareInstance = async (live) => {
-  // A socket path has a limit of 103 bytes, and the temp folder of macOS uses 49 of them.
-  const root = await mkdtemp("/tmp/cogwork-scenario-");
-  const bin = path.join(root, "bin");
-  const home = path.join(root, "home");
-  const dataFolder = path.join(root, "data");
-  const turn = path.join(root, "turn.json");
+const makeHosts = (realHosts = []) => {
+  const hosts = {};
+  const providers = new Map();
+  const hostsOf = (provider) => providers.get(provider) ?? [];
+  const addHosts = (added, { provider }) => {
+    const names = Object.keys(added);
+    const taken = names.find(
+      (name) => Object.hasOwn(hosts, name) || realHosts.some((host) => reachesHost(host, name)),
+    );
+    if (taken !== undefined) throw new Error(`The proxy of the instance has the host ${taken} already.`);
+    Object.assign(hosts, added);
+    providers.set(provider, [...hostsOf(provider), ...names]);
+  };
+  return { hosts, addHosts, hostsOf };
+};
+
+const fillInstance = async (folder, live, options) => {
+  const bin = path.join(folder, "bin");
+  const home = path.join(folder, "home");
+  const turn = path.join(folder, "turn.json");
   await mkdir(bin);
   await mkdir(home);
   // The Engine passes a Harness CLI only the variables that it allows, so the wrapper sets this one.
@@ -76,45 +103,78 @@ export const prepareInstance = async (live) => {
       return value === undefined ? [] : [[name, value]];
     }),
   );
-  const github = await makeFakeGitHub(root, home);
-  const network = await startFakeNetwork(
-    path.join(root, "network"),
-    { "api.github.com": github.handle },
-    live?.hosts,
-  );
-  return {
-    dataFolder,
+  const github = await makeFakeGitHub(folder, home);
+  const { hosts, addHosts, hostsOf } = makeHosts(live?.hosts);
+  addHosts({ "api.github.com": github.handle }, { provider: "github" });
+  const instance = {
+    folder,
+    bin,
+    home,
+    dataFolder: path.join(folder, "data"),
     turn,
     github,
+    path: [bin, "/usr/bin", "/bin", "/usr/sbin", "/sbin"],
+    // An empty home has no login keychain on macOS. Playwright gives its own Chromium this switch.
+    // With a trackpad, macOS draws a scroll bar over the content, and the content is then wider
+    // than with a mouse and than on Linux. `-AppleShowScrollBars Always` gives one width.
+    args: [desktop, "--use-mock-keychain", "-AppleShowScrollBars", "Always"],
+    env: {
+      ...display,
+      ...live?.variables,
+      GITHUB_TOKEN: github.token,
+      COGWORK_NODE: process.execPath,
+      // Without this, the desktop app puts the PATH of a login shell before the PATH below, and a
+      // real Harness CLI in that PATH comes before the fake one.
+      COGWORK_SKIP_LOGIN_SHELL: "1",
+      // The app shows a time in the time zone of the machine, and a picture must not depend on it.
+      TZ: "UTC",
+    },
+    addHosts,
+    hostsOf,
+  };
+  for (const ability of await loadAbilities(options.abilityFolder))
+    await ability.prepare?.(instance, options);
+  const executablePath = electronBinary();
+  const network = await startFakeNetwork(path.join(folder, "network"), hosts, live?.hosts);
+  return Object.assign(instance, {
     network,
     launch: {
-      executablePath: electronBinary(),
-      // An empty home has no login keychain on macOS. Playwright gives its own Chromium this switch.
-      // With a trackpad, macOS draws a scroll bar over the content, and the content is then wider
-      // than with a mouse and than on Linux. `-AppleShowScrollBars Always` gives one width.
-      args: [desktop, "--use-mock-keychain", "-AppleShowScrollBars", "Always"],
+      executablePath,
+      args: instance.args,
       cwd: desktop,
       env: {
-        ...display,
+        ...instance.env,
         ...network.environment,
-        ...live?.variables,
-        GITHUB_TOKEN: github.token,
-        COGWORK_HOME: dataFolder,
-        COGWORK_NODE: process.execPath,
-        // Without this, the desktop app puts the PATH of a login shell before the PATH below, and a
-        // real Harness CLI in that PATH comes before the fake one.
-        COGWORK_SKIP_LOGIN_SHELL: "1",
+        COGWORK_HOME: instance.dataFolder,
         // `~/.agents`, the `gh` login, and the Git settings are in the home folder and not in the
         // Data folder. The test suites of Git and Cargo give each test its own `HOME` for the same reason.
-        HOME: home,
-        // The app shows a time in the time zone of the machine, and a picture must not depend on it.
-        TZ: "UTC",
-        PATH: [bin, "/usr/bin", "/bin", "/usr/sbin", "/sbin"].join(":"),
+        HOME: instance.home,
+        PATH: instance.path.join(":"),
       },
     },
     remove: async () => {
       await network.close();
-      await rm(root, { recursive: true, force: true });
+      await rm(folder, { recursive: true, force: true });
     },
-  };
+  });
+};
+
+/**
+ * Makes the folders of one instance: a new Data folder, an empty home, and the fake Harness CLIs. Then
+ * it runs the part `prepare` of each ability.
+ *
+ * @param {import("./live-harness.mjs").LiveHarness} [live]
+ * @param {import("./start-cogwork.mjs").CogworkOptions} [options]
+ * @returns {Promise<Instance>}
+ */
+export const prepareInstance = async (live, options = {}) => {
+  await requireBuild();
+  // A socket path has a limit of 103 bytes, and the temp folder of macOS uses 49 of them.
+  const folder = await mkdtemp("/tmp/cogwork-scenario-");
+  try {
+    return await fillInstance(folder, live, options);
+  } catch (error) {
+    await rm(folder, { recursive: true, force: true });
+    throw error;
+  }
 };

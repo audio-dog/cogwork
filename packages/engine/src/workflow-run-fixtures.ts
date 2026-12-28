@@ -29,7 +29,7 @@ import {
   emptyLayer as emptyIssueTrackerLayer,
   IssueTracker,
   type IssueTrackerService,
-} from "./issue-tracker";
+} from "./issue-tracker/issue-tracker";
 import { PluginManager } from "./plugin";
 import { emptyRegistry, type RegistryState } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } from "./registry-service";

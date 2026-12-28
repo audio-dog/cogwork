@@ -1,7 +1,7 @@
 import type { WorkItemId } from "@cogwork/contracts";
 import * as Option from "effect/Option";
 
-import type { LabelTimesAndBlockers, ListedTrackerItem, TrackerProse } from "../issue-tracker";
+import type { LabelTimesAndBlockers, ListedTrackerItem, TrackerProse } from "../issue-tracker/issue-tracker";
 import { catchUpSince, providerModifiedSinceGraceMillis } from "./provider-trigger-source";
 import type { TriggerSubscription } from "./trigger-source";
 

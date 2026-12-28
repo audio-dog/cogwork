@@ -20,7 +20,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 
-import type { ConnectionStoreService } from "./connection";
+import type { ConnectionStoreService } from "./connections/connection";
 import type { Credential } from "./connections/credential-store";
 import type { SlackMessage, SlackSession } from "./slack-client";
 import { make } from "./slack-write";

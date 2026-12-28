@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
 import { CredentialStore, type CredentialStoreService } from "../connections/credential-store";
-import { IssueTrackerError } from "../issue-tracker";
+import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RequestCaller } from "../request-budget";
 import {
   classifyCreateFailure,

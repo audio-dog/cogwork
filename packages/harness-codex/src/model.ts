@@ -1,11 +1,4 @@
-import type { SubagentRunner } from "@cogwork/engine";
-
-import { type CodexModel, codexCatalog, codexEfforts } from "./models.generated";
-
-export const codexModelLevels = {
-  light: "gpt-5.6-luna",
-  deep: "gpt-5.6-sol",
-} satisfies SubagentRunner.ModelLevels<CodexModel>;
+import { codexCatalog, codexEfforts } from "./models.generated";
 
 export const codexNativeEffort = (modelId: string, selected: string | null) => {
   const model = codexCatalog.models.find(({ value }) => value === modelId);

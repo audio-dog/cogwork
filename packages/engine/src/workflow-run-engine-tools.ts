@@ -10,7 +10,7 @@ import { Coordination } from "./coordination";
 import { BranchLease } from "./git/branch-lease";
 import { WorktreeManager } from "./git/worktree";
 import * as IssueSearchTool from "./issue-search-tool";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import * as PublishPullRequestTool from "./publish-pull-request-tool";
 import * as PullRequestPublication from "./pull-request-publication";

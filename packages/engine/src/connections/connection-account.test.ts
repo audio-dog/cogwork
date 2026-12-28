@@ -11,6 +11,8 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 
+import { ConnectionVerifier } from "../connection-verify";
+import { ControlStore, type ControlStoreService } from "../control-store";
 import { ConnectionStore, layer } from "./connection";
 import {
   ConfiguredCredentials,
@@ -20,9 +22,7 @@ import {
   unusedCredentialStore,
   rejectingVerifier,
 } from "./connection-fixtures";
-import { ConnectionVerifier } from "./connection-verify";
-import { CredentialStore, type CredentialStoreService } from "./connections/credential-store";
-import { ControlStore, type ControlStoreService } from "./control-store";
+import { CredentialStore, type CredentialStoreService } from "./credential-store";
 
 const octocatVerifier = Layer.succeed(ConnectionVerifier, { verify: () => Effect.succeed("octocat") });
 

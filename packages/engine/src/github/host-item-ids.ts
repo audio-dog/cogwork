@@ -2,7 +2,7 @@ import { WorkItemId } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { IssueTrackerError } from "../issue-tracker";
+import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { GitHubRepoRef } from "./client";
 
 const decodeItemId = Schema.decodeUnknownEffect(WorkItemId);

@@ -9,7 +9,7 @@ import { Coordination } from "./coordination";
 import { WorktreeManager } from "./git/worktree";
 import { recordForPullRequest } from "./git/worktree-link-key";
 import { baseBranchOf } from "./git/worktree-settings";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { type OpenPullRequest, SourceControlProvider } from "./source-control";
 import { blockerPullRequests, type StackPullRequest } from "./stack-selection";

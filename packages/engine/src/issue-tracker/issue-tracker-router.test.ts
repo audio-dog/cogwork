@@ -6,12 +6,12 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
-import { GitHubClient, type RawIssue } from "./github/client";
+import { GitHubClient, type RawIssue } from "../github/client";
+import { LinearClient } from "../linear/client";
+import type { RegisteredWorkspace } from "../projector";
+import { runCriticalCaller } from "../testing/request-caller";
 import { IssueTracker } from "./issue-tracker";
 import { routedLayer } from "./issue-tracker-router";
-import { LinearClient } from "./linear/client";
-import type { RegisteredWorkspace } from "./projector";
-import { runCriticalCaller } from "./testing/request-caller";
 
 const id = (value: string) => WorkItemId.make(value);
 
@@ -362,7 +362,7 @@ it.effect.each(rebindings)(
 );
 
 class DeletedComments extends Context.Service<DeletedComments, Ref.Ref<ReadonlyArray<string>>>()(
-  "@cogwork/engine/issue-tracker-router.test/DeletedComments",
+  "@cogwork/engine/issue-tracker/issue-tracker-router.test/DeletedComments",
 ) {
   static readonly layer = Layer.effect(DeletedComments, Ref.make<ReadonlyArray<string>>([]));
 }

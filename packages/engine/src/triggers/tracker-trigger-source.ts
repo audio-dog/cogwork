@@ -21,7 +21,7 @@ import {
   providerWorkContext,
   type TrackerProse,
   type TrackerTargetRead,
-} from "../issue-tracker";
+} from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { RequestCaller } from "../request-budget";
 import type { OpenPullRequest, SourceControlProviderService } from "../source-control";

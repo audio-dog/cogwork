@@ -6,7 +6,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
-import { defaultTrackerCooldown, IssueTrackerError } from "./issue-tracker";
+import { defaultTrackerCooldown, IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { isoMillis } from "./time";
 
 /** @effect-leakable-service */

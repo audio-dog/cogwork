@@ -15,7 +15,7 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 
 import { CredentialStore } from "../connections/credential-store";
-import { IssueTrackerError } from "../issue-tracker";
+import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import { rateLimitWait, RequestBudget, type RequestBudgetService } from "../request-budget";
 import { isoMillis } from "../time";
 import type { GitHubRepoRef } from "./client";

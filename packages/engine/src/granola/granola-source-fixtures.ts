@@ -18,7 +18,7 @@ import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 
-import type { ConnectionStoreService } from "../connection";
+import type { ConnectionStoreService } from "../connections/connection";
 import type { Credential } from "../connections/credential-store";
 import { CoordinationError, type CoordinationService, fold } from "../coordination";
 import type { TriggerSubscription } from "../triggers/trigger-source";

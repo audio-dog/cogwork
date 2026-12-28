@@ -29,8 +29,8 @@ import { fetchLayer } from "./github/client-fixtures";
 import { layer as githubProviderLayer } from "./github/provider";
 import { type FakeGitHub, type FakeGitHubItem, fakeGitHub } from "./github/request-count-fixtures";
 import { subscription, workspace as githubWorkspace } from "./github/trigger-source-fixtures";
-import { IssueTracker } from "./issue-tracker";
-import { routedLayer } from "./issue-tracker-router";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
+import { routedLayer } from "./issue-tracker/issue-tracker-router";
 import {
   type FakeLinearIssue,
   fakeLinear,

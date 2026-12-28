@@ -20,7 +20,7 @@ import * as BranchLeases from "./git/branch-lease";
 import type { BranchDivergence, BranchPush, GitError } from "./git/git";
 import * as Worktree from "./git/worktree";
 import { fakeFs, fakeGit, provide, WorktreeRecorder } from "./git/worktree-fixtures";
-import { IssueTracker, IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError } from "./issue-tracker/issue-tracker";
 import type { PublicationInput } from "./pull-request-publication";
 import { issue, openPullRequestIn, runBranch, workspace } from "./pull-request-publication-fixtures";
 import type { RestackInput } from "./restack-pull-request-tool";

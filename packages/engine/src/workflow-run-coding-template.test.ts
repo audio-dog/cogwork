@@ -24,7 +24,7 @@ import * as Struct from "effect/Struct";
 import { CredentialStore } from "./connections/credential-store";
 import { PullRequestReadiness, WorktreeManager } from "./git/worktree";
 import { githubSourceControlActionEntries } from "./github/provider";
-import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
+import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker/issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";

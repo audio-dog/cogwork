@@ -14,7 +14,7 @@ import type { GitError } from "./git/git";
 import { PullRequestReadiness, WorktreeManager } from "./git/worktree";
 import { branchBelongsToTicketSlug, ticketSlug } from "./git/worktree-naming";
 import { baseBranchOf } from "./git/worktree-settings";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import {
   failedAt,

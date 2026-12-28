@@ -12,7 +12,7 @@ import * as BranchLeases from "./git/branch-lease";
 import * as Worktree from "./git/worktree";
 import { fakeFs, fakeGit, makeRecorder, provide, workspaceWith } from "./git/worktree-fixtures";
 import { WorktreeFsError } from "./git/worktree-fs";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import { record } from "./run-ledger-fixtures";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { admission } from "./workflow-run-admissions-fixtures";

@@ -14,7 +14,7 @@ import {
   StoredConnectionCredential,
 } from "../connections/credential-store";
 import { connectionId } from "../connections/credential-store-fixtures";
-import type { IssueTrackerError } from "../issue-tracker";
+import type { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RequestCaller } from "../request-budget";
 import { GitHubClient, type GitHubClientService } from "./client";
 import {
