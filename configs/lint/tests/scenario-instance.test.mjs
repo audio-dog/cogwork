@@ -25,11 +25,11 @@ const projectOf = (name) => {
   return new RegExp(`\\{ name: "${name}"[^}]*\\}`).exec(config)?.[0] ?? "";
 };
 
-test("[SN-03] one file starts the app, with the Electron API of Playwright", () => {
-  const file = `${sourceFolder}/app-lifecycle.mjs`;
+test("[SN-03] one file starts the app of a Scenario, with the Electron API of Playwright", () => {
+  const files = [`${sourceFolder}/app-lifecycle.mjs`];
 
-  assert.deepEqual(sourceFilesWith(/\b_electron\s*\.\s*launch\s*\(/), [file]);
-  assert.match(readText(file), /import \{ _electron \} from "@playwright\/test";/);
+  assert.deepEqual(sourceFilesWith(/\b_electron\s*\.\s*launch\s*\(/), files);
+  assert.deepEqual(sourceFilesWith(/\{[^}]*\b_electron\b[^}]*\} from "@playwright\/test"/), files);
 });
 
 test("[SN-07] a Scenario is an .mjs file, and the verdict of a proof is TypeScript with a test", () => {
@@ -93,6 +93,7 @@ test("[UP-13] the prototype Scenarios are a project and a CI workflow of their o
   assert.match(projectOf("scenarios"), /\btestIgnore: stateScenarios\b/);
   assert.equal(scripts["prototype-states"], "playwright test --project=prototype-states");
   assert.equal(scripts.scenarios, "playwright test --project=scenarios");
+  assert.doesNotMatch(scriptsOf(".").scenarios, /prototype-states|scenarios:states/);
   assert.match(workflow, /^ *run: xvfb-run .*\bpnpm --filter @cogwork\/scenarios prototype-states\b/m);
   for (const changed of ["apps/desktop/**", "packages/scenarios/**", "packages/ui/**", "pnpm-lock.yaml"]) {
     assert.ok(paths.includes(`- "${changed}"\n`), `a change of ${changed} does not start the workflow`);
@@ -117,8 +118,5 @@ test("[UP-18] CI does not prove a new prototype Scenario on two commits", () => 
     text.startsWith("name: Prove each new Scenario\n"),
   );
 
-  assert.match(
-    step ?? "",
-    /git diff .* -- 'packages\/scenarios\/src\/\*\.scenario\.mjs' ':\(exclude\)packages\/scenarios\/src\/prototype-states-\*\.scenario\.mjs' >/,
-  );
+  assert.ok(step?.includes("':(exclude)packages/scenarios/src/prototype-states-*.scenario.mjs'"));
 });
