@@ -1,0 +1,16 @@
+packages/scenarios/src/abilities/programs.mjs
+  h_46518a29d4dd91 25-28,39-40,67,69,81-82,84-90,92-93,108,136-139
+packages/scenarios/src/programs.instance.test.ts
+  h_46518a29d4dd91 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c4d28ffcc5b44dbdd4e2581f56c3a588f876b879",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
