@@ -1,0 +1,16 @@
+packages/scenarios/src/folders-with.ts
+  h_46518a29d4dd91 1-7
+packages/scenarios/src/programs.instance.test.ts
+  h_46518a29d4dd91 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ad6108b78b3c21983ca8b944e9f7b0cbc6a96194",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
