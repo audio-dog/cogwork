@@ -1,0 +1,25 @@
+packages/scenarios/src/abilities/choose-folder.mjs
+  s_f376c9d29ac6fb::t_5f638f26071832 5-6,11-14,19,23
+packages/scenarios/src/abilities/file-dialogs.mjs
+  s_f376c9d29ac6fb::t_9327defdb8683d 1-123
+packages/scenarios/src/file-dialogs-probe.mjs
+  s_f376c9d29ac6fb::t_41544cbbf907d3 1-49
+packages/scenarios/src/file-dialogs.instance.test.ts
+  s_f376c9d29ac6fb::t_d1d9fc621333ac 1-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1bbe3b3fc2bc12df9ed71f6f0d616a5f1278ae0a",
+  "prompts": {},
+  "sessions": {
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
