@@ -10,6 +10,7 @@ import { applicationOf, type Cogwork, startCogwork } from "./start-cogwork.mjs";
 import {
   actInMainProcess,
   actInWindow,
+  makeOtherCalls,
   makeProbePrograms,
   readMachine,
   readOpenAtLogin,
@@ -74,6 +75,17 @@ const checkMainProcess = Effect.fn("checkMainProcess")(function* (cogwork: Cogwo
     { kind: "badge", count: 3 },
     { kind: "loginItem", openAtLogin: true },
     { kind: "clipboard", image: { type: "image/png", bytes: Buffer.from(png, "base64") } },
+    { kind: "clipboard", text: written.text, html: written.html, types: ["text/plain", "text/html"] },
+  ]);
+});
+
+const checkOtherCalls = Effect.fn("checkOtherCalls")(function* (cogwork: Cogwork) {
+  const listed = (yield* systemCalls(cogwork)).length;
+  assert.strictEqual(yield* Effect.promise(() => makeOtherCalls(applicationOf(cogwork))), "");
+  assert.deepStrictEqual((yield* systemCalls(cogwork)).slice(listed), [
+    { kind: "openPath", path: "/nonexistent/a file.md" },
+    { kind: "showItemInFolder", path: "/nonexistent/a folder" },
+    { kind: "clipboard", text: written.text },
     { kind: "clipboard", text: written.text, html: written.html, types: ["text/plain", "text/html"] },
   ]);
 });
@@ -166,6 +178,7 @@ describe("the calls of an instance that leave the window", () => {
       yield* checkWindow(cogwork);
       yield* checkClick(cogwork);
       yield* checkMainProcess(cogwork);
+      yield* checkOtherCalls(cogwork);
       yield* checkRestart(cogwork);
       assert.deepStrictEqual(yield* machineOf(cogwork), { openAtLogin, clipboardHasWritten: false });
     }),

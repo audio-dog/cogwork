@@ -71,11 +71,16 @@ import { fakeHarness } from "./live-harness.mjs";
  *   when the two have it. A mode that the app set in `nativeTheme.themeSource` stays. The scheme that the instance
  *   has already changes nothing. It rejects while the app does not run.
  * @property {() => Promise<ReadonlyArray<import("./abilities/system-calls.mjs").SystemCall>>} systemCalls Gives each
- *   call of the app that leaves the window, in the order of the calls, from the start of the instance. No call
- *   reaches the machine. It works also while the app does not run, and in a live run. The app gets "granted" for the
- *   permission of notifications, and the last request for the login setting. A read of the clipboard still reads the
- *   clipboard of the machine, and a copy with a key goes to it with no entry. In `pnpm scenarios:open`, only the
- *   programs are of the fixture, and each other call reaches the machine. The kinds:
+ *   call of the kinds below, from the start of the instance, in the order of the calls. None of them reaches the
+ *   machine. It works also while the app does not run, and in a live run. The app gets "granted" for the permission
+ *   of notifications, and the last request for the login setting. The limits:
+ *   - A write of the window to the clipboard that the app does not wait for can come after a later `openExternal`.
+ *   - A different call reaches the machine, with no entry: a read of the clipboard, a copy with a key, a `mailto:`
+ *     link with no new window, or `app.dock.setBadge`. `system-calls-preload.mjs` holds the calls of Electron that
+ *     the fixture replaces.
+ *   - In `pnpm scenarios:open`, the fixture replaces only the programs.
+ *
+ *   The kinds:
  *   - `openExternal`: a link opens in the browser (`url`).
  *   - `openPath`: a file opens with the default program of the system (`path`).
  *   - `showItemInFolder`: a file or a folder shows in the file manager (`path`).

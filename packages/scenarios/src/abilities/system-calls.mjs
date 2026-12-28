@@ -12,7 +12,8 @@ import {
 
 /**
  * @typedef {object} NotificationCall
- * @property {"notification"} kind A notification of the main process that shows.
+ * @property {"notification"} kind A notification of the main process that shows. A `new Notification` of the window
+ *   throws an error: no entry has its click.
  * @property {string} title
  * @property {string} body
  * @property {() => Promise<void>} click Sends the event `click` of that `Notification` in the main process, so the
@@ -67,10 +68,19 @@ const replaceCallsOfWindow = () => {
     const blob = await item.getType(type);
     return { type, base64: new Uint8Array(await blob.arrayBuffer()).toBase64() };
   };
+  // A `write` waits for its parts, and a later call must not come before it in the list.
+  const writes = { last: Promise.resolve() };
+  const afterLastWrite = (record) => {
+    const written = writes.last.then(record);
+    writes.last = written.catch(() => {});
+    return written;
+  };
   Object.assign(Clipboard.prototype, {
-    writeText: async (text) => globalThis.cogworkRecordText(String(text)),
-    write: async ([item]) =>
-      globalThis.cogworkRecordParts(await Promise.all(item.types.map((type) => partOf(item, type)))),
+    writeText: (text) => afterLastWrite(() => globalThis.cogworkRecordText(String(text))),
+    write: ([item]) =>
+      afterLastWrite(async () =>
+        globalThis.cogworkRecordParts(await Promise.all(item.types.map((type) => partOf(item, type)))),
+      ),
   });
 
   globalThis.Notification = class {

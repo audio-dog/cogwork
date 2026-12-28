@@ -4,6 +4,8 @@ import path from "node:path";
 
 const programRunner = path.join(import.meta.dirname, "program-of-the-fixture.mjs");
 
+export const catchableSignals = ["SIGHUP", "SIGINT", "SIGQUIT", "SIGTERM"];
+
 /** @param {string} instanceFolder */
 export const systemCallsFileOf = (instanceFolder) => path.join(instanceFolder, "system-calls.jsonl");
 
@@ -23,16 +25,11 @@ export const readEntries = (file) =>
     .filter((line) => line !== "")
     .map((line) => JSON.parse(line, reviveBuffer));
 
-/**
- * The entry of a `write` to the clipboard.
- *
- * @param {ReadonlyArray<{ type: string, bytes: Buffer }>} parts
- */
+/** @param {ReadonlyArray<{ type: string, bytes: Buffer }>} parts */
 export const clipboardEntryOf = (parts) => {
   const bytesOf = (type) => parts.find((part) => part.type === type)?.bytes;
   const image = parts.find(({ type }) => type.startsWith("image/"));
   if (image !== undefined && parts.length === 1) return { kind: "clipboard", image };
-  // `JSON.stringify` leaves out a key with the value `undefined`.
   return {
     kind: "clipboard",
     text: bytesOf("text/plain")?.toString(),

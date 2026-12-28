@@ -2,9 +2,7 @@
 import { existsSync, watchFile } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-import { appendEntry } from "./system-calls.mjs";
-
-const signals = ["SIGHUP", "SIGINT", "SIGQUIT", "SIGTERM"];
+import { appendEntry, catchableSignals } from "./system-calls.mjs";
 
 const [file, name, kind, work, ...args] = process.argv.slice(2);
 
@@ -18,6 +16,7 @@ const writeEnd = () => {
 };
 
 const endBySignal = (signal) => {
+  for (const each of catchableSignals) process.off(each, endBySignal);
   process.off("exit", writeEnd);
   writeEnd();
   // The listeners of the `work` get the signal first. With no listener, the second signal ends the process.
@@ -29,9 +28,10 @@ const endBySignal = (signal) => {
 
 const flush = (stream) => new Promise((resolve) => stream.write("", resolve));
 
-writeEntry(isProgram ? { event: "start" } : {});
+// The listeners come first: a reader of the first entry can send a signal at once.
 process.on("exit", writeEnd);
-for (const signal of signals) process.once(signal, endBySignal);
+for (const signal of catchableSignals) process.on(signal, endBySignal);
+writeEntry(isProgram ? { event: "start" } : {});
 watchFile(file, { interval: 200 }, ({ nlink }) => {
   if (nlink === 0) process.kill(process.pid, "SIGTERM");
 });

@@ -20,20 +20,15 @@ Object.assign(shell, {
   showItemInFolder: (path) => record({ kind: "showItemInFolder", path }),
 });
 
-const login = {
-  openAtLogin: readEntries(file).findLast(({ kind }) => kind === "loginItem")?.openAtLogin ?? false,
-};
-
 Object.assign(app, {
   setBadgeCount: (count) => {
     record({ kind: "badge", count });
     return true;
   },
-  setLoginItemSettings: ({ openAtLogin = false }) => {
-    login.openAtLogin = openAtLogin;
-    record({ kind: "loginItem", openAtLogin });
-  },
-  getLoginItemSettings: () => ({ ...login }),
+  setLoginItemSettings: ({ openAtLogin = false }) => record({ kind: "loginItem", openAtLogin }),
+  getLoginItemSettings: () => ({
+    openAtLogin: readEntries(file).findLast(({ kind }) => kind === "loginItem")?.openAtLogin ?? false,
+  }),
 });
 
 const recordParts = (contents) =>
@@ -67,8 +62,6 @@ class RecordedNotification extends EventEmitter {
   static isSupported = () => true;
   static getHistory = async () => [];
   static remove = () => {};
-  static removeAll = () => {};
-  static removeGroup = () => {};
 
   constructor(options) {
     super();
@@ -85,7 +78,7 @@ class RecordedNotification extends EventEmitter {
 }
 
 // The property `Notification` of the module is a getter that nothing can configure, so the script replaces the module.
-const { Notification: _replaced, ...descriptors } = Object.getOwnPropertyDescriptors(electron);
+const descriptors = Object.getOwnPropertyDescriptors(electron);
+descriptors.Notification = { enumerable: true, value: RecordedNotification };
 const exports = Object.defineProperties({}, descriptors);
-Object.defineProperty(exports, "Notification", { enumerable: true, value: RecordedNotification });
 require.cache.electron = { ...require.cache.electron, exports };

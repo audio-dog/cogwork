@@ -74,11 +74,7 @@ export const writeTextAndHtml = (window) =>
 export const readPermissions = (window) =>
   window.evaluate(async () => [Notification.permission, await Notification.requestPermission()]);
 
-/**
- * Sets the number on the icon, asks for the start at login and writes the picture.
- *
- * @param {import("@playwright/test").ElectronApplication} app
- */
+/** @param {import("@playwright/test").ElectronApplication} app */
 export const actInMainProcess = (app) =>
   app.evaluate(({ app: main, clipboard, nativeImage }, png) => {
     const before = main.getLoginItemSettings().openAtLogin;
@@ -93,12 +89,20 @@ export const actInMainProcess = (app) =>
   }, written.png);
 
 /** @param {import("@playwright/test").ElectronApplication} app */
+export const makeOtherCalls = (app) =>
+  app.evaluate(async ({ clipboard, shell }, { text: plain, html }) => {
+    const opened = await shell.openPath("/nonexistent/a file.md");
+    shell.showItemInFolder("/nonexistent/a folder");
+    clipboard.writeText(plain);
+    clipboard.write({ text: plain, html });
+    return opened;
+  }, written);
+
+/** @param {import("@playwright/test").ElectronApplication} app */
 export const readOpenAtLogin = (app) =>
   app.evaluate(({ app: main }) => main.getLoginItemSettings().openAtLogin);
 
 /**
- * Starts a program with the environment of the instance.
- *
  * @param {NodeJS.ProcessEnv} env
  * @param {string} command
  * @param {ReadonlyArray<string>} args
@@ -135,8 +139,6 @@ export default async ([first]) => {
 `;
 
 /**
- * Makes two programs: `probe-editor` of the kind `editor`, and `probe-work` with a `work` file.
- *
  * @param {import("./instance.mjs").Instance} instance
  */
 export const makeProbePrograms = async (instance) => {
