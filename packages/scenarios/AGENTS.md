@@ -110,6 +110,8 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   `await cogwork.program("git", true)` puts it back. The option `path` adds folders of the home folder to the `PATH`.
   Call `cogwork.needsProgram("python3")` before a step that runs a program of the machine. The typedef in
   `src/abilities/programs.mjs` holds the rules.
+- An instance starts with no editor. `await cogwork.editor({ command: "zed" })` adds one, and `fails: true` makes one
+  that the system cannot start. The typedef in `src/abilities/editors.mjs` holds the rules.
 - `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
   Use it for a change that comes from a different place than the window: the CLI, an agent, a second
   client.

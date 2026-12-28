@@ -7,6 +7,7 @@ import { leaveOut, type ProgramsOptions, type ProgramsVerbs } from "./abilities/
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import { acquireInstance } from "./acquire-instance.ts";
 import { daemonEnvironment } from "./daemon-environment.mjs";
+import { foldersWith } from "./folders-with.ts";
 import { prepareInstance } from "./instance.mjs";
 import { rejectionOf } from "./rejection-of.ts";
 import type { Cogwork, CogworkOptions } from "./start-cogwork.mjs";
@@ -21,11 +22,6 @@ const readDaemonPath = Effect.fn("readDaemonPath")(function* ({ dataFolder, send
   yield* Effect.promise(() => send("GetStatus"));
   const { PATH = "" } = yield* Effect.promise(() => daemonEnvironment(dataFolder));
   return PATH.split(":");
-});
-
-const foldersWith = Effect.fn("foldersWith")(function* (folders: ReadonlyArray<string>, name: string) {
-  const fs = yield* FileSystem.FileSystem;
-  return yield* Effect.filter(folders, (folder) => fs.exists(`${folder}/${name}`));
 });
 
 const run = Effect.fn("run")(function* (
