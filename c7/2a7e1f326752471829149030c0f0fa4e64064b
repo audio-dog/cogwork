@@ -1,0 +1,14 @@
+packages/decisions/src/proof-names.test.ts
+  h_46518a29d4dd91 14,20,23-24,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c72a7e1f326752471829149030c0f0fa4e64064b",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
