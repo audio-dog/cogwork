@@ -60,6 +60,7 @@ const trackerOf = (items: Ref.Ref<ReadonlyArray<ListedTrackerItem>>) => ({
   labelAppliedAt: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) =>
     Effect.succeed(id === undatedLabel ? null : 2_000),
   openBlockerIds: () => Effect.succeed([]),
+  labelTimesAndBlockers: () => Effect.succeed(new Map()),
   listLabels: () => Effect.succeed([]),
 });
 
