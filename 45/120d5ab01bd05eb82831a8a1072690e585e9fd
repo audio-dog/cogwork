@@ -1,0 +1,14 @@
+configs/lint/tests/package-structure.test.mjs
+  h_46518a29d4dd91 14,26-30,105,110,112,117-118,138-141,153,157,161-164,169,172-175,180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "45120d5ab01bd05eb82831a8a1072690e585e9fd",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
