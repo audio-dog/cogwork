@@ -15,7 +15,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import { publishAfter, publishPluginMutation } from "./commands";
-import { ConnectionStore, type ConnectionStoreService } from "./connection";
+import { ConnectionStore, type ConnectionStoreService } from "./connections/connection";
 import { GranolaLogin } from "./connections/granola-login";
 import { SlackLogin } from "./connections/slack-login";
 import { ControlStore } from "./control-store";

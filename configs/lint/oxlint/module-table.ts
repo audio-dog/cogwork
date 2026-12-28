@@ -23,15 +23,16 @@ export const layers: ReadonlyArray<ReadonlyArray<string>> = [
 ];
 
 export const foldersThatImportTheRoot: ReadonlyArray<string> = [
-  "github",
-  "linear",
-  "tools",
-  "triggers",
-  "stacks",
-  "granola",
-  "slack",
   "connections",
   "git",
+  "github",
+  "granola",
+  "issue-tracker",
+  "linear",
+  "slack",
+  "stacks",
+  "tools",
+  "triggers",
 ];
 
 export const testAndFixtureFiles = ["**/*.test.ts", "**/*-fixtures.ts", "**/fixtures/**", "**/testing/**"];
@@ -40,6 +41,7 @@ const leavingTheFolder = ["..", "../**", "./../**"];
 
 const fixtureImports = [
   "./*-fixtures",
+  "./*/*-fixtures",
   "../*-fixtures",
   "../*/*-fixtures",
   "./**/fixtures/**",

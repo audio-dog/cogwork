@@ -3,18 +3,10 @@ import {
   type HarnessManagedCatalogModel,
   harnessModelOptionAccepts,
 } from "@cogwork/contracts";
-import type { SubagentRunner } from "@cogwork/engine";
 import * as Data from "effect/Data";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
-
-import type { ClaudeCatalogModel } from "./models.generated";
-
-export const claudeModelLevels = {
-  light: "haiku",
-  deep: "opus",
-} satisfies SubagentRunner.ModelLevels<ClaudeCatalogModel>;
 
 type ClaudeModelOptions = Readonly<Record<string, string | boolean>>;
 

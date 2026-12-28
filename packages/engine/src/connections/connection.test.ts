@@ -5,10 +5,10 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 
+import { acceptingLayer as acceptingVerifierLayer } from "../connection-verify";
+import { CredentialStore, type CredentialStoreService } from "../credential-store";
 import { ConnectionStore, connectionOverview, layer } from "./connection";
 import { github, RemovedConnections, controlStoreLayer } from "./connection-fixtures";
-import { acceptingLayer as acceptingVerifierLayer } from "./connection-verify";
-import { CredentialStore, type CredentialStoreService } from "./credential-store";
 
 describe("Connection overview", () => {
   it("renders an established Connection as ready", () => {

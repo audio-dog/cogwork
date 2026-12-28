@@ -23,7 +23,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { DaemonEventInput, make as makeDaemonEventBus } from "../daemon-event-bus";
 import { granolaEntries } from "../granola/granola-source";
-import { makeEmpty as makeEmptyIssueTracker } from "../issue-tracker";
+import { makeEmpty as makeEmptyIssueTracker } from "../issue-tracker/issue-tracker";
 import { LinearClient } from "../linear/client";
 import type { LinearTeamRef } from "../linear/client-transport";
 import { issueReadsOf } from "../linear/host";

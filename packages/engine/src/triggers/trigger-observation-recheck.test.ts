@@ -12,7 +12,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { make as makeDaemonEventBus } from "../daemon-event-bus";
-import { makeEmpty as makeEmptyIssueTracker } from "../issue-tracker";
+import { makeEmpty as makeEmptyIssueTracker } from "../issue-tracker/issue-tracker";
 import { emptyRegistry } from "../projector";
 import { readOnlyRegistry } from "../registry-service";
 import { StackSelection } from "../stack-selection";

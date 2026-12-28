@@ -2,7 +2,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
 import { type CheckRun, isFailing } from "../ci";
-import { providerWorkContext } from "../issue-tracker";
+import { providerWorkContext } from "../issue-tracker/issue-tracker";
 import type { PullRequestBelow, PullRequestState } from "../source-control";
 import {
   type AuthorTrust,

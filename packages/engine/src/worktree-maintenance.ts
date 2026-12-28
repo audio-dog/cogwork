@@ -6,7 +6,7 @@ import * as Path from "effect/Path";
 
 import { WorktreeManager } from "./git/worktree";
 import { ticketSlug, worktreePathFor, worktreeRoot } from "./git/worktree-naming";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";

@@ -22,7 +22,7 @@ import {
   providerWorkContext,
   type TrackerComment,
   type TrackerTriggerRead,
-} from "../issue-tracker";
+} from "../issue-tracker/issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import {
   type AuthorTrust,

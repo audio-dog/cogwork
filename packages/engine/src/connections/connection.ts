@@ -17,14 +17,14 @@ import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 
-import { ConnectionVerifier } from "./connection-verify";
-import { ControlStore } from "./control-store";
+import { ConnectionVerifier } from "../connection-verify";
+import { ControlStore } from "../control-store";
 import {
   type Credential,
   type CredentialAccount,
   type CredentialError,
   CredentialStore,
-} from "./credential-store";
+} from "../credential-store";
 
 const knownSystems: ReadonlyArray<ConnectionSystem> = ConnectionSystem.literals;
 
@@ -228,7 +228,7 @@ const missingStore: ConnectionStoreService = {
 };
 
 export const ConnectionStore = Context.Reference<ConnectionStoreService>(
-  "@cogwork/engine/connection/ConnectionStore",
+  "@cogwork/engine/connections/connection/ConnectionStore",
   { defaultValue: () => missingStore },
 );
 

@@ -2,7 +2,7 @@ import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
 
-import type { IssueTrackerError } from "../issue-tracker";
+import type { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RequestCaller } from "../request-budget";
 import type { GitHubRepoRef } from "./client";
 import {

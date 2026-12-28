@@ -21,7 +21,7 @@ import { Coordination, type CoordinationError, type CoordinationService } from "
 import { DaemonEventBus, DaemonEventInput } from "./daemon-event-bus";
 import { WorktreeManager } from "./git/worktree";
 import { branchBelongsToTicketSlug, ticketSlug } from "./git/worktree-naming";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunCancellation, RunControl, type RunControlService } from "./run-control";

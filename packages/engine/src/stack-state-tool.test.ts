@@ -9,7 +9,7 @@ import * as BranchLeases from "./git/branch-lease";
 import { type BranchDivergence, GitError } from "./git/git";
 import * as Worktree from "./git/worktree";
 import { fakeFs, fakeGit, provide, WorktreeRecorder } from "./git/worktree-fixtures";
-import { IssueTracker, IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { issue, runBranch, workspace } from "./pull-request-publication-fixtures";
 import { record } from "./run-ledger-fixtures";
 import {

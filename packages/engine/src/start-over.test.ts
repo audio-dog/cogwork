@@ -24,7 +24,7 @@ import { makeControlStoreCoordination } from "./coordination-control-store";
 import * as DaemonEventBus from "./daemon-event-bus";
 import { GitError } from "./git/git";
 import { WorktreeRecorder } from "./git/worktree-fixtures";
-import { IssueTrackerError } from "./issue-tracker";
+import { IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { RunLedger } from "./run-ledger";
 import { StackSelection } from "./stack-selection";
 import { previewStartOver, startOver } from "./start-over";

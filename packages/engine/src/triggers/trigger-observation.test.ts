@@ -13,7 +13,7 @@ import * as TestClock from "effect/testing/TestClock";
 import { Coordination, type CoordinationService } from "../coordination";
 import { DaemonEventBus, make as makeDaemonEventBus } from "../daemon-event-bus";
 import { granolaEntries } from "../granola/granola-source";
-import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "../issue-tracker";
+import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "../issue-tracker/issue-tracker";
 import { emptyRegistry } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
 import { scriptedSource } from "../testing/scripted-source";

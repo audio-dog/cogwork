@@ -262,7 +262,7 @@ const restrictedImportCases = [
   { folder: "unlisted-folder", refused: 1, decisionRows: "[CS-21]", rules: unlistedFolderOverride.rules },
   {
     folder: "source-fixtures-import",
-    refused: 1,
+    refused: 2,
     decisionRows: "[CS-23]",
     rules: sourceImportOverride.rules,
   },
