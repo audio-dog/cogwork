@@ -1,0 +1,22 @@
+packages/scenarios/src/abilities/cursor-api.mjs
+  h_46518a29d4dd91 1-30
+packages/scenarios/src/cursor-api.instance.test.ts
+  h_46518a29d4dd91 1-28
+packages/scenarios/src/fake-cursor-api-probe.mjs
+  h_46518a29d4dd91 1-81
+packages/scenarios/src/fake-cursor-api.mjs
+  h_46518a29d4dd91 1-87
+packages/scenarios/src/fake-cursor-api.test.ts
+  h_46518a29d4dd91 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "de2dfd879059499127a4682be97fa6e482615689",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
