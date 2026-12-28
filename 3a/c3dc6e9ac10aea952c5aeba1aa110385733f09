@@ -1,0 +1,18 @@
+packages/scenarios/src/clone-hold-files.mjs
+  h_46518a29d4dd91 1,19-28
+packages/scenarios/src/clone-hold-hook.mjs
+  h_46518a29d4dd91 5,18-26,42,45,54,64-76,78-80
+packages/scenarios/src/fake-github-clone-hold.mjs
+  h_46518a29d4dd91 21-22,30-31,37-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3ac3dc6e9ac10aea952c5aeba1aa110385733f09",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
