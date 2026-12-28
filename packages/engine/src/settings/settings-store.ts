@@ -6,22 +6,24 @@ import {
   resolveSetting,
   type SettingDefinition,
   settingDefinitions,
-  type SettingsFile,
   settingsFileProblems,
   type SettingsFileState,
   type SettingsState,
+  type SettingsStoreFile,
   type SettingValues,
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
+import * as Record from "effect/Record";
 import type * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import { readSettingsFile } from "./settings-files";
 
-type MachineSettingsFile = Extract<SettingsFile, { readonly kind: "machine" | "keybindings" }>;
+type MachineSettingsFile = Extract<SettingsStoreFile, { readonly kind: "machine" | "keybindings" }>;
 
 export interface SettingsStoreService {
   readonly snapshot: Stream.Stream<SettingsState>;
@@ -35,19 +37,31 @@ export class SettingsStore extends Context.Service<SettingsStore, SettingsStoreS
   "@cogwork/engine/settings/settings-store/SettingsStore",
 ) {}
 
-const problemsOf = (values: SettingValues, lines: ReadonlyMap<string, number>) =>
-  settingsFileProblems(settingDefinitions, "machine", values)
-    .map((problem) => ({ ...problem, line: lines.get(problem.key) ?? null }))
-    // An object gives a key such as "1" before its other keys, so its order is not the order of the file.
-    .toSorted((a, b) => (a.line ?? 0) - (b.line ?? 0));
-
-const settingValuesOf = (values: SettingValues): SettingValues =>
-  Object.fromEntries(Object.entries(values).filter(([key]) => key !== "$schema"));
+const problemsOf = (values: SettingValues, lines: ReadonlyMap<string, number>) => {
+  const problems = new Map(
+    settingsFileProblems(settingDefinitions, "machine", values).map((problem) => [problem.key, problem]),
+  );
+  // The lines have the order of the file. An object does not: it gives a key such as "1" before its other keys.
+  return [...lines]
+    .toSorted(([, a], [, b]) => a - b)
+    .flatMap(([key, line]) =>
+      Option.fromUndefinedOr(problems.get(key)).pipe(
+        Option.map((problem) => ({ ...problem, line })),
+        Option.toArray,
+      ),
+    );
+};
 
 const readMachine = Effect.fn("SettingsStore.readMachine")(function* (last: SettingsFileState) {
   const { exists, fault, values, lines } = yield* readSettingsFile(last.path, "object");
   if (fault !== null) return { ...last, exists, fault };
-  return { ...last, exists, fault, values: settingValuesOf(values), problems: problemsOf(values, lines) };
+  return {
+    ...last,
+    exists,
+    fault,
+    values: Record.remove(values, "$schema"),
+    problems: problemsOf(values, lines),
+  };
 });
 
 const readKeybindings = Effect.fn("SettingsStore.readKeybindings")(function* (last: KeybindingsFileState) {
@@ -76,12 +90,13 @@ export const make = Effect.fn("SettingsStore.make")(function* (
 
   return SettingsStore.of({
     snapshot: SubscriptionRef.changes(state),
-    get: (definition) =>
-      Effect.map(SubscriptionRef.get(state), (current) => resolveSetting(definition, layersOf(current))),
-    reload: ({ kind }) =>
-      SubscriptionRef.updateEffect(state, readers[kind]).pipe(
-        Effect.provideService(FileSystem.FileSystem, fs),
-      ),
+    get: Effect.fn("SettingsStore.get")(function* <A, Offer>(definition: SettingDefinition<A, Offer>) {
+      return resolveSetting(definition, layersOf(yield* SubscriptionRef.get(state)));
+    }),
+    reload: Effect.fn("SettingsStore.reload")(
+      ({ kind }: MachineSettingsFile) => SubscriptionRef.updateEffect(state, readers[kind]),
+      Effect.provideService(FileSystem.FileSystem, fs),
+    ),
   });
 });
 

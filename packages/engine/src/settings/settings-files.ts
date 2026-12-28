@@ -1,6 +1,7 @@
 import type { SettingsFileFault, SettingValues } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as PlatformError from "effect/PlatformError";
 import * as Result from "effect/Result";
 import type * as Schema from "effect/Schema";
 
@@ -45,17 +46,25 @@ const readText = <R extends Root>(root: R, text: string) =>
     onSuccess: (contents) => settingsFileRead<R>(true, contents, null),
   });
 
-export const readSettingsFile = Effect.fn("readSettingsFile")(function* <R extends Root>(
-  path: string,
-  root: R,
-) {
+const readRegularFile = Effect.fn("readRegularFile")(function* (path: string) {
   const fs = yield* FileSystem.FileSystem;
-  return yield* fs.readFileString(path).pipe(
+  const { type } = yield* fs.stat(path);
+  if (type === "File") return yield* fs.readFileString(path);
+  // A read of a device or of a pipe can have no end, and a link in a Git repository can point to one.
+  return yield* PlatformError.badArgument({
+    module: "FileSystem",
+    method: "readFileString",
+    description: `The path is not a file, but a ${type}`,
+  });
+});
+
+export const readSettingsFile = Effect.fn("readSettingsFile")(<R extends Root>(path: string, root: R) =>
+  readRegularFile(path).pipe(
     Effect.map((text) => readText(root, text)),
     Effect.catchReason("PlatformError", "NotFound", () =>
       Effect.succeed(settingsFileRead<R>(false, noContents[root], null)),
     ),
     Effect.tapError((error) => Effect.logWarning("Cogwork cannot read a Settings file", { path, error })),
     Effect.orElseSucceed(() => settingsFileRead<R>(true, noContents[root], { kind: "NotReadable" })),
-  );
-});
+  ),
+);

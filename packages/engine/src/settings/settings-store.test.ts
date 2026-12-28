@@ -176,6 +176,18 @@ describe("the read of one file with no store", () => {
       });
     }).pipe(Effect.provide(TestFiles.layer)),
   );
+
+  it.effect("reads the target of a link, but not a device, which can give text with no end", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const { settings, keybindings } = yield* TestFiles;
+      yield* write(`${settings}.target`, settingsFile.text);
+      yield* fs.symlink(`${settings}.target`, settings);
+      yield* fs.symlink("/dev/null", keybindings);
+      assert.strictEqual((yield* readSettingsFile(settings, "object")).fault, null);
+      assert.deepStrictEqual((yield* readSettingsFile(keybindings, "list")).fault, { kind: "NotReadable" });
+    }).pipe(Effect.provide(TestFiles.layer)),
+  );
 });
 
 describe("the settings store", () => {
@@ -244,16 +256,16 @@ describe("the settings store", () => {
     }).pipe(Effect.provide(TestFiles.layer)),
   );
 
-  it.effect.each(faults)("gives the fault and no value at the start: $name", ({ file, damage, fault }) =>
+  it.effect.each(files)("[SET-24] gives no value at a start with a file that does not parse: $kind", (file) =>
     Effect.gen(function* () {
       const path = (yield* TestFiles)[file.name];
-      yield* damage(path);
+      yield* write(path, file.notParsed);
       const state = yield* stateNow(yield* startStore());
       assert.deepStrictEqual(state[file.kind], {
         path,
         exists: true,
         ...file.emptyState,
-        fault,
+        fault: { kind: "NotParsed", line: 3, message: "Comma expected" },
         watchFailed: false,
       });
     }).pipe(Effect.provide(TestFiles.layer)),
@@ -262,12 +274,12 @@ describe("the settings store", () => {
   it.effect("gives the problems in the order of the file, each with the line of the key that applies", () =>
     Effect.gen(function* () {
       const { settings } = yield* TestFiles;
-      yield* write(settings, lines("{", '  "twice": 1,', '  "other": 1,', '  "7": 1,', '  "twice": 2', "}"));
+      yield* write(settings, lines("{", '  "twice": 1,', '  "other": 1, "7": 1,', '  "twice": 2', "}"));
       const { machine } = yield* stateNow(yield* startStore());
       assert.deepStrictEqual(machine.problems, [
         unknownKey("other", 3),
-        unknownKey("7", 4),
-        unknownKey("twice", 5),
+        unknownKey("7", 3),
+        unknownKey("twice", 4),
       ]);
     }).pipe(Effect.provide(TestFiles.layer)),
   );
@@ -277,7 +289,11 @@ describe("the settings store", () => {
       const text = yield* Ref.make('{ "test.shortcut": "enter" }');
       const isSlow = yield* Ref.make(false);
       const slowReadCanEnd = yield* Deferred.make<void>();
+      const { settings } = yield* TestFiles;
+      yield* write(settings, "{}");
+      const info = yield* Ref.make(yield* (yield* FileSystem.FileSystem).stat(settings));
       const fs = FileSystem.makeNoop({
+        stat: () => Ref.get(info),
         readFileString: () =>
           Effect.gen(function* () {
             const read = yield* Ref.get(text);
