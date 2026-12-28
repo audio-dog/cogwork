@@ -1,0 +1,19 @@
+configs/lint/tests/deletion-list-contracts.test.mjs
+  s_3e4c94f82d4921::t_ab8a518dacd898 1-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ac4537eabd3824d02bdde635948a9e3d3db173bf",
+  "prompts": {},
+  "sessions": {
+    "s_3e4c94f82d4921": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "11369649-0c2c-4160-b09e-574e01924a38",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
