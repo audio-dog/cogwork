@@ -1,0 +1,20 @@
+packages/scenarios/src/live-folder.ts
+  h_46518a29d4dd91 3-4
+packages/scenarios/src/live-instance.test.ts
+  h_46518a29d4dd91 11,33,39,43-45,71,73,77
+packages/scenarios/src/live-probe.mjs
+  h_46518a29d4dd91 2,8-9,66,90,109,114,123-125,135
+packages/scenarios/src/live-run.test.ts
+  h_46518a29d4dd91 218-221,223-225
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "07830413337dda05279a0a1ab94b7da1bfe74364",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
