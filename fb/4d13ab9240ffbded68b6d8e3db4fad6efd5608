@@ -1,0 +1,187 @@
+apps/desktop/src/renderer/src/components/layout-prototype-runs-variant-c.tsx
+  s_03f775d859c4b6::t_7da79818944342 26-28,32
+apps/desktop/src/renderer/src/features/app-shell/desktop-notifications.tsx
+  s_03f775d859c4b6::t_f6479a8fee0c4b 16-18
+apps/desktop/src/renderer/src/features/workflow-session.tsx
+  s_03f775d859c4b6::t_f35f8c061fba99 31
+apps/desktop/src/renderer/src/routes/_app/attention.tsx
+  s_03f775d859c4b6::t_494b73b4b35dd9 20
+configs/lint/tests/deletion-list-cli.test.mjs
+  s_03f775d859c4b6::t_2e1bfdacb3596f 1-98
+configs/lint/tests/deletion-list-contracts.test.mjs
+  s_03f775d859c4b6::t_e010a7bf72da3e 1-38
+configs/lint/tests/deletion-list-desktop.test.mjs
+  s_03f775d859c4b6::t_4e18c65812bb4f 1-139
+configs/lint/tests/deletion-list-engine.test.mjs
+  s_03f775d859c4b6::t_93fc718ba679c2 1-129
+configs/lint/tests/deletion-list-notifications.test.mjs
+  s_03f775d859c4b6::t_e029b307edfb7f 1-19
+configs/lint/tests/direction-documents.test.mjs
+  s_03f775d859c4b6::t_4b13fc28492542 1-31
+configs/lint/tests/engine-modules.test.mjs
+  s_03f775d859c4b6::t_1010423b48ff68 1-27
+configs/lint/tests/format-config.test.mjs
+  s_03f775d859c4b6::t_ea3b66ed15506a 1-92
+configs/lint/tests/harness-structure.test.mjs
+  s_03f775d859c4b6::t_a250cdfd9500d0 1-210
+configs/lint/tests/mcp-project-skills.test.mjs
+  s_03f775d859c4b6::t_4dcd0dd5543727 1-114
+configs/lint/tests/package-structure.test.mjs
+  s_03f775d859c4b6::t_e1cd3176feb9c5 7,74
+configs/lint/tests/rule-test-harness.mjs
+  s_03f775d859c4b6::t_ebf3f6907d3ef5 1-2,14-18,22-33,35-39,41-49,52-53,55-65
+configs/lint/tests/rules.test.mjs
+  s_03f775d859c4b6::t_acd818aa0d9187 14,68,235,256-268,271-273,277,280,288-306
+configs/lint/tests/settings-frame.test.mjs
+  s_03f775d859c4b6::t_2b1111701fe364 1-154
+docs/adr/0007-autonomous-with-override-triage-self-halts.md
+  s_03f775d859c4b6::t_de6243576157a9 64-65
+docs/adr/0016-one-management-contract-for-the-app-and-the-cli.md
+  s_03f775d859c4b6::t_a4e0132e5e4018 184-185
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions-amendment-2026-12-28-one-request-reads-50-blocked-issues.md
+  s_03f775d859c4b6::t_683277b3209121 1-48
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md
+  s_03f775d859c4b6::t_35764c1db5c1f6 17-18
+docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md
+  s_03f775d859c4b6::t_47b21cd5c9b7ea 26-30,175-195
+docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md
+  s_03f775d859c4b6::t_30443268e424b4 184-185
+docs/adr/0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md
+  s_03f775d859c4b6::t_303f04929b0228 151-161
+docs/agents/dependency-updates.md
+  s_03f775d859c4b6::t_aa7b9ce056d273 152-153
+docs/agents/product.md
+  s_03f775d859c4b6::t_2678963252845e 180-181
+docs/agents/technical-disposition-engine-and-trust.md
+  s_03f775d859c4b6::t_3bfddd78588a91 144-145
+docs/spec/desktop-shell-revamp.md
+  s_03f775d859c4b6::t_0d00cf767f705b 30-31
+knip.json
+  s_03f775d859c4b6::t_7bbf50b9f6f135 74-75
+packages/contracts/src/index.ts
+  s_03f775d859c4b6::t_196d774c2e1c7f 23-24
+packages/contracts/src/settings/definitions.test.ts
+  s_03f775d859c4b6::t_f42e9a7c8c3fa5 1-277
+packages/contracts/src/settings/definitions.ts
+  s_03f775d859c4b6::t_aafe9b1cf2797f 1-196
+packages/contracts/src/settings/resolve.test.ts
+  s_03f775d859c4b6::t_47b281db5e5946 1-359
+packages/contracts/src/settings/resolve.ts
+  s_03f775d859c4b6::t_bb04db05ee8cc7 1-162
+packages/engine/GLOSSARY-coordination.md
+  s_03f775d859c4b6::t_3b46655b400f4a 24,43
+packages/engine/GLOSSARY-daemon.md
+  s_03f775d859c4b6::t_6bb5c917bd2963 22,26
+packages/engine/GLOSSARY-harness.md
+  s_03f775d859c4b6::t_ec111e629cd9e3 30,43
+packages/engine/GLOSSARY-runs.md
+  s_03f775d859c4b6::t_b2a4ace4437fe2 64
+packages/engine/src/cogwork-tools/tool-catalog.ts
+  s_03f775d859c4b6::t_b3359251408c71 1-3
+packages/engine/src/cogwork-tools/tool-definition.ts
+  s_03f775d859c4b6::t_01d4cb035487f5 1-133
+packages/engine/src/cogwork-tools/tool-facts.test.ts
+  s_03f775d859c4b6::t_1b4514a680ed29 1-115
+packages/engine/src/cogwork-tools/tool-failure.ts
+  s_03f775d859c4b6::t_47fb489aa5871e 1-63
+packages/engine/src/cogwork-tools/tool-host-fixtures.ts
+  s_03f775d859c4b6::t_51def19a2b532e 1-60
+packages/engine/src/cogwork-tools/tool-host.test.ts
+  s_03f775d859c4b6::t_05142319547fd9 1-483
+packages/engine/src/cogwork-tools/tool-host.ts
+  s_03f775d859c4b6::t_2df0ae801384fc 1-170
+packages/engine/src/cogwork-tools/tool-list.test.ts
+  s_03f775d859c4b6::t_be9aa3d9831fcf 1-39
+packages/engine/src/cogwork-tools/tool-list.ts
+  s_03f775d859c4b6::t_d4f856975242c2 1-4
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_03f775d859c4b6::t_0ecaf650059e8d 11,106
+packages/engine/src/github/client-blocked-issues.ts
+  s_03f775d859c4b6::t_7dbe7265da2d37 1-89
+packages/engine/src/github/client-graphql.ts
+  s_03f775d859c4b6::t_acd75d2ed1ee27 164-169,172-173,178,184,195,197
+packages/engine/src/github/client-pull-closing-references.ts
+  s_03f775d859c4b6::t_4255ff196a4ce4 17,70
+packages/engine/src/github/client-pulls.ts
+  s_03f775d859c4b6::t_65dd0930af91d8 27,400
+packages/engine/src/github/client.ts
+  s_03f775d859c4b6::t_f63a56d6cbfba7 17,292,335
+packages/engine/src/github/host-blocked-issues.test.ts
+  s_03f775d859c4b6::t_1d245278f29992 1-130
+packages/engine/src/github/host-blocked-issues.ts
+  s_03f775d859c4b6::t_29c343a4d1083a 1-56
+packages/engine/src/github/host-item-ids.ts
+  s_03f775d859c4b6::t_8f5ea6d92f8f66 1-28
+packages/engine/src/github/host.ts
+  s_03f775d859c4b6::t_e00ec23a25cdc1 19,37-38,285-294
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_03f775d859c4b6::t_3d264996c8c684 304
+packages/engine/src/github/request-count-fixtures.ts
+  s_03f775d859c4b6::t_4ecda6e372d1e5 174,176-177,183,191-227
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_03f775d859c4b6::t_b352f787bb5132 138
+packages/engine/src/issue-tracker-router.ts
+  s_03f775d859c4b6::t_91c01600f1776d 25-26
+packages/engine/src/issue-tracker.ts
+  s_03f775d859c4b6::t_74d557ce6a3f25 107-113,230-235
+packages/engine/src/linear/adapter.ts
+  s_03f775d859c4b6::t_fd8361a3f59bff 20
+packages/engine/src/linear/host.ts
+  s_03f775d859c4b6::t_79d7a64d50f2ea 257
+packages/engine/src/provider-request-counts.test.ts
+  s_03f775d859c4b6::t_d0fa7d505ccf54 60-66,138-142,156,158,206-213,264-269,317-333
+packages/engine/src/tracker-trigger-source-blocked-reads.test.ts
+  s_03f775d859c4b6::t_97d72b71ac0c70 5,86-157
+packages/engine/src/tracker-trigger-source-cause.ts
+  s_03f775d859c4b6::t_766e384df8d95c 1-28
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_03f775d859c4b6::t_c09100f78a51ee 127
+packages/engine/src/tracker-trigger-source-poll-state.ts
+  s_03f775d859c4b6::t_1af0a182840f1d 4,35-36,69-85,104-118
+packages/engine/src/tracker-trigger-source.ts
+  s_03f775d859c4b6::t_4f4ecd8267b0b3 49,51,55,84,255,307,315-317,325-326,328-333,337,340-357,359,374,378
+packages/engine/src/trigger-observation-engine-writes.test.ts
+  s_03f775d859c4b6::t_12839a14da2005 63
+packages/harness/package.json
+  s_03f775d859c4b6::t_496a14e1ad86e3 7-9,16-18,23
+packages/harness/src/adapter/adapter-contract.ts
+  s_03f775d859c4b6::t_619b3ed3a7ebc7 1-107
+packages/harness/src/adapter/capabilities.ts
+  s_03f775d859c4b6::t_999519c83fe883 1-11
+packages/harness/src/adapter/chunk-check.ts
+  s_03f775d859c4b6::t_471619dd1a2e24 1-39
+packages/harness/src/adapter/error-code.ts
+  s_03f775d859c4b6::t_ce1f75c14a4ea1 1-13
+packages/harness/src/adapter/launch-input.test.ts
+  s_03f775d859c4b6::t_9ca4237773714c 1-107
+packages/harness/src/adapter/launch-input.ts
+  s_03f775d859c4b6::t_a9485d5b6b0f67 1-53
+packages/harness/src/adapter/scripted-adapter-fixtures.ts
+  s_03f775d859c4b6::t_2343beefd08dea 1-228
+packages/harness/src/adapter/scripted-adapter.test.ts
+  s_03f775d859c4b6::t_7c01d5f8934b9f 1-352
+packages/harness/src/index.ts
+  s_03f775d859c4b6::t_c3ab783b220d9b 1-4
+packages/ui/src/components/sidebar-menu-sub.tsx
+  s_03f775d859c4b6::t_9bdc59bd49be25 1-66
+pnpm-lock.yaml
+  s_03f775d859c4b6::t_9a146462bed2ca 913-918,926-928,937
+turbo.json
+  s_03f775d859c4b6::t_2ae7566576174e 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb4d13ab9240ffbded68b6d8e3db4fad6efd5608",
+  "prompts": {},
+  "sessions": {
+    "s_03f775d859c4b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2bf3424d-137f-4602-bf97-34d79b6aec92",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
