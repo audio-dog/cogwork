@@ -1,0 +1,23 @@
+packages/scenarios/AGENTS.md
+  s_0ac64e8ecc97e3::t_dc65b8bf580297 109-112
+packages/scenarios/src/abilities/programs.mjs
+  s_0ac64e8ecc97e3::t_0bbb53ac69add2 1-153
+packages/scenarios/src/programs.instance.test.ts
+  s_0ac64e8ecc97e3::t_fc9887ad4dfb69 1-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fbe7c2b1a1e34805b4bd22e1c52066d9ebdb3444",
+  "prompts": {},
+  "sessions": {
+    "s_0ac64e8ecc97e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7eb605f7-60be-4b54-95c9-c3832e454755",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
