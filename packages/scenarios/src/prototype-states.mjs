@@ -82,15 +82,35 @@ const savePicture = async (window, id) => {
   await test.info().attach(id, { path: file, contentType: "image/png" });
 };
 
+/** @param {Window} window */
+export const preparePrototypeWindow = async (window) => {
+  // Without this, a focus ring shows only while the window has the focus of the screen, and a
+  // second window takes that focus at any moment.
+  const devtools = await window.context().newCDPSession(window);
+  await devtools.send("Emulation.setFocusEmulationEnabled", { enabled: true });
+};
+
+/**
+ * Opens the place of a state, without the acts of `reach`.
+ *
+ * @param {import("./start-cogwork.mjs").Cogwork} cogwork
+ * @param {Pick<PrototypeStates, "viewport" | "ready">} prototype
+ * @param {Pick<PrototypeState, "place" | "viewport">} state
+ */
+export const openPrototypeState = async (cogwork, { viewport, ready }, state) => {
+  const { window } = cogwork;
+  await cogwork.resizeWindow(state.viewport ?? viewport);
+  await window.clock.setFixedTime(timeOfEachPicture);
+  await openPlace(window, state.place);
+  await ready(window).waitFor();
+};
+
 /** @param {PrototypeStates} prototype */
 export const prototypeStatesScenario = ({ title, viewport, ready, states }) =>
   test(title, async ({ cogwork }) => {
     test.setTimeout(millisecondsForStart + states.length * millisecondsForOneState);
     const { window } = cogwork;
-    // Without this, a focus ring shows only while the window has the focus of the screen, and a
-    // second window takes that focus at any moment.
-    const devtools = await window.context().newCDPSession(window);
-    await devtools.send("Emulation.setFocusEmulationEnabled", { enabled: true });
+    await preparePrototypeWindow(window);
     const errors = [];
     window.on("pageerror", (error) => errors.push(error.message));
     window.on("console", (message) => {
@@ -101,10 +121,7 @@ export const prototypeStatesScenario = ({ title, viewport, ready, states }) =>
 
     for (const state of states) {
       await test.step(state.id, async () => {
-        await cogwork.resizeWindow(state.viewport ?? viewport);
-        await window.clock.setFixedTime(timeOfEachPicture);
-        await openPlace(window, state.place);
-        await ready(window).waitFor();
+        await openPrototypeState(cogwork, { viewport, ready }, state);
         await state.reach?.(window);
         await window.evaluate(() => document.fonts.ready);
         await savePicture(window, state.id);
