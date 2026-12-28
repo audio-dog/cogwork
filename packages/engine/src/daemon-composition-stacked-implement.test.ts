@@ -9,7 +9,7 @@ import * as Stream from "effect/Stream";
 import { Coordination } from "./coordination";
 import { enableGithubWorkflow, resultEvent, runner, testLayer } from "./daemon-composition-fixtures";
 import { PullRequestReadiness, type EnsureOptions, WorktreeManager } from "./git/worktree";
-import { pullRequestAliases } from "./github/request-count-fixtures";
+import { numberAliases } from "./github/request-count-fixtures";
 import type { HarnessRunner } from "./harness";
 import { RunLedger } from "./run-ledger";
 import { Scheduler } from "./scheduler";
@@ -103,10 +103,7 @@ const githubRepository = () => {
 
   const namedClosingReferences = ({ query, variables }: typeof GraphqlRequest.Type) =>
     Object.fromEntries(
-      pullRequestAliases(query, variables).map(([alias, number]) => [
-        alias,
-        closingReferencesOfNumber(number),
-      ]),
+      numberAliases(query, variables).map(([alias, number]) => [alias, closingReferencesOfNumber(number)]),
     );
 
   const closingReferences = (graphql: typeof GraphqlRequest.Type) => ({

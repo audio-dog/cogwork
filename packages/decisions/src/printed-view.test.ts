@@ -27,7 +27,7 @@ describe("the printed view of a spec file", () => {
     expect(printChatSpec(index, printed)).toBe(printed);
   });
 
-  it("keeps the text outside the marks and replaces the text between them", () => {
+  it("keeps the text outside the marks and replaces the text between them [DC-02]", () => {
     const printed = printChatSpec(index, chatSpecTemplate);
     const changed = indexRows(rowsWith({ ...pinFeature, words: "A person pins a thread to the top." }));
     const after = printChatSpec(changed, printed);

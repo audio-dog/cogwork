@@ -38,8 +38,9 @@ export const textProofPlaces: ReadonlyArray<{
       ":(glob)packages/**/*.test.ts",
       ":(glob)packages/**/*.test.tsx",
       ":(glob,exclude)packages/harness-testing/**",
-      // The tests of this package hold IDs as test data.
-      ":(glob,exclude)packages/decisions/**",
+      // These two files hold IDs in brackets as test data.
+      ":(glob,exclude)packages/decisions/src/area-check.test.ts",
+      ":(glob,exclude)packages/decisions/src/proof-names.test.ts",
     ],
     idsIn: idsInBrackets,
   },
