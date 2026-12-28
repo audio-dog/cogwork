@@ -1,11 +1,15 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Record from "effect/Record";
+import * as Schema from "effect/Schema";
 
 import { assertRejected } from "./schema-rejection-fixtures";
+import { type TriggerCatalogEntry, triggerCatalog } from "./trigger-catalog";
 import {
   decodeMessageWorkflowDocument,
   decodeRunWorkflowDocument,
   permissionModeOfWord,
+  WorkflowDocumentTrigger,
 } from "./workflow-document";
 
 const body = "Decide what this issue needs.";
@@ -110,6 +114,51 @@ const triggerRefusals = [
   [{ when: "schedule.once", at: "2026-02-30T12:00" }, '["at"]'],
 ] as const;
 
+const decodeEntryJsonSchema = Schema.decodeUnknownEffect(
+  Schema.Struct({
+    properties: Schema.Record(
+      Schema.String,
+      Schema.Struct({
+        enum: Schema.optionalKey(Schema.Array(Schema.String)),
+        items: Schema.optionalKey(Schema.Struct({ enum: Schema.optionalKey(Schema.Array(Schema.String)) })),
+      }),
+    ),
+    required: Schema.Array(Schema.String),
+  }),
+);
+
+const keysBesideParameters = ["when", "filters", "started-by", "where"];
+
+const contractOfSchema = (schema: Schema.Top) =>
+  Effect.map(
+    decodeEntryJsonSchema(Schema.toJsonSchemaDocument(schema).schema),
+    ({ properties, required }) => ({
+      parameters: Object.fromEntries(
+        Object.entries(properties)
+          .filter(([name]) => !keysBesideParameters.includes(name))
+          .map(([name, property]) => [
+            name,
+            { required: required.includes(name), options: property.enum ?? [] },
+          ]),
+      ),
+      filters: properties["filters"]?.items?.enum ?? [],
+      startedBy: "started-by" in properties,
+      match: "where" in properties,
+    }),
+  );
+
+const contractOfCatalogEntry = ({ parameters, filters, startedBy, match }: TriggerCatalogEntry) => ({
+  parameters: Object.fromEntries(
+    parameters.map(({ name, required, options }) => [
+      name,
+      { required, options: options.map(({ value }) => value) },
+    ]),
+  ),
+  filters: filters.map(({ key }) => key),
+  startedBy,
+  match,
+});
+
 describe("a Workflow document", () => {
   it.effect.each([
     ["each field", fullRunSettings],
@@ -199,4 +248,13 @@ describe("a Workflow document", () => {
       "full-access": "full-access",
     });
   });
+
+  it.effect("[MA-537] each Trigger entry has the parameters and the filters of the Trigger catalog", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual<unknown>(
+        yield* Effect.all(Record.map(WorkflowDocumentTrigger.cases, contractOfSchema), { concurrency: 1 }),
+        Object.fromEntries(triggerCatalog.map((entry) => [entry.key, contractOfCatalogEntry(entry)])),
+      );
+    }),
+  );
 });
