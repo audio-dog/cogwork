@@ -1,0 +1,23 @@
+packages/scenarios/src/open-instance-probe.mjs
+  s_6aa97e282abe01::t_44d01505ff7aff 1-110
+packages/scenarios/src/open-instance.test.ts
+  s_6aa97e282abe01::t_7712c7d520eca0 1-71
+packages/scenarios/src/open.mjs
+  s_6aa97e282abe01::t_c8082ed8d33d13 4-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "52b20c5018822fbfb386ec132af36143544a55c0",
+  "prompts": {},
+  "sessions": {
+    "s_6aa97e282abe01": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5efb024-73ad-4da9-bc0b-10d2686188ec",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
