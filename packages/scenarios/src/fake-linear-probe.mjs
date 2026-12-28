@@ -1,4 +1,4 @@
-import { Readable } from "node:stream";
+import { askHost } from "./fake-http-probe.mjs";
 
 /**
  * @typedef {object} LinearIssue
@@ -32,13 +32,11 @@ import { Readable } from "node:stream";
  * @returns {(operation: string, variables?: object) => Promise<{ data: LinearAnswer, errors: ReadonlyArray<{ message: string }> }>}
  */
 export const askOf = (handle, key) => async (operation, variables) => {
-  const body = JSON.stringify({ query: `query ${operation} { __typename }`, variables });
-  const request = Object.assign(Readable.from([Buffer.from(body)]), {
+  const { body } = await askHost(handle, {
     method: "POST",
-    url: "/graphql",
-    headers: { authorization: key },
+    path: "/graphql",
+    authorization: key,
+    body: { query: `query ${operation} { __typename }`, variables },
   });
-  const { promise, resolve } = Promise.withResolvers();
-  await handle(request, { writeHead: () => {}, end: resolve });
-  return JSON.parse(await promise);
+  return body;
 };
