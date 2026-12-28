@@ -7,12 +7,14 @@ import {
   callWithNoList,
   echoProgram,
   packageFolder,
+  parentProgram,
   printedValue,
   questionProgram,
   resultOf,
   startedProcesses,
   startNode,
   uptimeOf,
+  waitForProcessEnd,
   waitForStatus,
   waitForText,
 } from "./command-probe.mjs";
@@ -112,7 +114,7 @@ const leaveWatchOpen = Effect.fn("leaveWatchOpen")(function* (abilityFolder: str
   const watch = cogwork.command(["watch"]);
   yield* Effect.promise(() => waitForText(watch.output, "scheduler: "));
   const started = yield* Effect.promise(startedProcesses);
-  return started.filter((id) => !before.includes(id));
+  return { watch, processes: started.filter((id) => !before.includes(id)) };
 }, Effect.scoped);
 
 describe("the command `cogwork` of an instance", () => {
@@ -131,7 +133,10 @@ describe("the command `cogwork` of an instance", () => {
   it.live("[AS-2337] runs before the first start of the app, and ends with the instance", () =>
     Effect.gen(function* () {
       const abilityFolder = yield* acquireAbilityFolder();
-      const processes = yield* leaveWatchOpen(abilityFolder);
+      const { watch, processes } = yield* leaveWatchOpen(abilityFolder);
+      // An open command also ends by itself, with an error, when the instance folder is gone.
+      assert.isNull(yield* exitCodeOf(watch));
+      assert.strictEqual(watch.signal, "SIGKILL");
       // `tsx` starts the CLI in a second process.
       assert.isAtLeast(processes.length, 2);
       assert.deepStrictEqual(yield* Effect.promise(() => processesLeft(processes)), []);
@@ -157,6 +162,16 @@ describe("the command `cogwork` of an instance", () => {
       program.interrupt();
       assert.isNull(yield* exitCodeOf(program));
       assert.strictEqual(program.signal, "SIGINT");
+    }),
+  );
+
+  it.live("[AS-2337] ends a program and the process that it started", () =>
+    Effect.gen(function* () {
+      const program = yield* acquireProgram(parentProgram);
+      yield* Effect.promise(() => waitForText(program.output, "\n"));
+      yield* Effect.promise(() => program.end());
+      yield* Effect.promise(() => waitForProcessEnd(printedValue(program)));
+      assert.strictEqual(program.signal, "SIGKILL");
     }),
   );
 

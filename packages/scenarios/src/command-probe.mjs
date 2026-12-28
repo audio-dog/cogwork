@@ -1,6 +1,7 @@
 import path from "node:path";
 
 import { startCommand } from "./abilities/command.mjs";
+import { isRunning } from "./is-running.mjs";
 import { processTree } from "./start-cogwork-probe.mjs";
 import { waitUntil } from "./wait-until.mjs";
 
@@ -32,6 +33,13 @@ Prompt.Confirm({ message: "Go on?" }).pipe(
 );
 `;
 
+/** Starts a second process, prints its ID, and ends after it. */
+export const parentProgram = `
+import { spawn } from "node:child_process";
+
+console.log(spawn("/bin/sleep", ["60"], { stdio: "ignore" }).pid);
+`;
+
 /**
  * Starts a Node program from its text with `startCommand`.
  *
@@ -47,6 +55,10 @@ export const startNode = async (program, { cwd = packageFolder, env = {}, input 
  */
 export const waitForText = (read, text) =>
   waitUntil(() => read().includes(text), deadline, `The command did not write ${JSON.stringify(text)}`);
+
+/** @param {unknown} id */
+export const waitForProcessEnd = (id) =>
+  waitUntil(() => !isRunning(id), deadline, `The process ${id} did not end`);
 
 /** @param {import("./abilities/command.mjs").CommandVerbs} cogwork */
 export const callWithNoList = (cogwork) => cogwork.command();
