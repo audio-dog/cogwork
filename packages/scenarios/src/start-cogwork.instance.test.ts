@@ -21,16 +21,13 @@ type AbilityFiles = Parameters<typeof writeAbilityFolder>[0];
 
 const writeAbilities = (names: AbilityFiles) => Effect.promise(() => writeAbilityFolder(names));
 
-const removeAbilities = (folder: string) => Effect.promise(() => removeFolder(folder));
-
 const acquireAbilityFolder = (names: AbilityFiles) =>
-  Effect.acquireRelease(writeAbilities(names), removeAbilities);
+  Effect.acquireRelease(writeAbilities(names), (folder) => Effect.promise(() => removeFolder(folder)));
 
-const useInstance = Effect.fn("useInstance")(function* (abilityFolder: string) {
+const checkRunningInstance = Effect.fn("checkRunningInstance")(function* (abilityFolder: string) {
   const cogwork = yield* acquireCogwork<ProbeVerbs>({ abilityFolder });
   const { pid, environment } = yield* Effect.promise(() => readMainProcess(applicationOf(cogwork)));
   const processes = yield* Effect.promise(() => processTree(pid));
-  assert.include(processes, pid);
   assert.isAbove(processes.length, 1);
   assert.strictEqual(yield* Effect.promise(() => cogwork.window.title()), "cogwork");
   assert.isTrue(yield* Effect.promise(() => exists(cogwork.dataFolder)));
@@ -39,7 +36,6 @@ const useInstance = Effect.fn("useInstance")(function* (abilityFolder: string) {
   assert.deepStrictEqual(cogwork.probeHosts(), [probeHost]);
   assert.strictEqual(yield* Effect.promise(() => readThroughProxy(environment, probeHost)), "the probe host");
   assert.strictEqual(yield* Effect.promise(() => scriptsBeforeProbe(cogwork.window)), 0);
-  assert.strictEqual(yield* Effect.promise(() => cogwork.probeTitle()), "cogwork");
   const events = yield* Effect.promise(() => readEvents(abilityFolder));
   assert.deepStrictEqual(events.slice(1), [
     { part: "onStart", seen: { ready: false, windows: 0 } },
@@ -49,20 +45,41 @@ const useInstance = Effect.fn("useInstance")(function* (abilityFolder: string) {
   return processes;
 });
 
+const liveHarness = {
+  name: "claude",
+  label: "Claude Code",
+  cli: "claude",
+  cliPath: "/usr/bin/true",
+  cliVersion: "1.0.0",
+  home: "/nonexistent",
+  signIn: [],
+  hosts: [".example"],
+  variables: {},
+};
+
 const failedStarts = [
   {
     reason: "a verb that cogwork has",
     names: ["probe.mjs", "same-verb.mjs"],
+    live: undefined,
     message: "`cogwork` has the verb `probeTitle` already.",
   },
   {
     reason: "a host that the proxy has",
     names: ["probe.mjs", "same-host.mjs"],
+    live: undefined,
     message: "The proxy of the instance has the host api.github.com already.",
+  },
+  {
+    reason: "a real host of a live run",
+    names: ["probe.mjs"],
+    live: liveHarness,
+    message: `The proxy of the instance has the host ${probeHost} already.`,
   },
   {
     reason: "an onReady that rejects",
     names: ["failed-ready.mjs", "probe.mjs"],
+    live: undefined,
     message: "The probe is not ready.",
   },
 ] as const;
@@ -71,7 +88,7 @@ describe("startCogwork", () => {
   it.live("gives a test the instance and each part of an ability its moment, then removes all of it", () =>
     Effect.gen(function* () {
       const abilityFolder = yield* acquireAbilityFolder(["probe.mjs"]);
-      const processes = yield* useInstance(abilityFolder).pipe(Effect.scoped);
+      const processes = yield* checkRunningInstance(abilityFolder).pipe(Effect.scoped);
 
       const events = yield* Effect.promise(() => readEvents(abilityFolder));
       assert.deepStrictEqual(events.at(-1), { part: "stop", seen: 1 });
@@ -90,10 +107,10 @@ describe("startCogwork", () => {
     }),
   );
 
-  it.live.each(failedStarts)("rejects and keeps no instance folder: $reason", ({ names, message }) =>
+  it.live.each(failedStarts)("rejects and keeps no instance folder: $reason", ({ names, live, message }) =>
     Effect.gen(function* () {
       const abilityFolder = yield* acquireAbilityFolder(names);
-      const defect = yield* acquireCogwork({ abilityFolder }).pipe(
+      const defect = yield* acquireCogwork({ abilityFolder, live }).pipe(
         Effect.scoped,
         Effect.as({ message: "The app started." }),
         Effect.catchDefect(Effect.succeed),

@@ -1,5 +1,3 @@
-// The abilities that `start-cogwork.instance.test.ts` writes into a folder of its own, and the parts of
-// that test that need the files, the processes or the network.
 import { execFile } from "node:child_process";
 import { access, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -7,6 +5,8 @@ import path from "node:path";
 import { promisify } from "node:util";
 
 const run = promisify(execFile);
+
+const timeout = 30_000;
 
 const abilityModule = JSON.stringify(new URL("./ability.mjs", import.meta.url).href);
 
@@ -104,8 +104,6 @@ export const readMainProcess = (app) =>
 export const scriptsBeforeProbe = (window) => window.evaluate(() => globalThis.scriptsBeforeProbe);
 
 /**
- * Gets the text of a host with the proxy and the certificate of the instance.
- *
  * @param {Record<string, string | undefined>} environment
  * @param {string} host
  */
@@ -113,12 +111,13 @@ export const readThroughProxy = async (environment, host) => {
   const script = `process.stdout.write(await (await fetch("https://${host}/")).text())`;
   const { stdout } = await run(process.execPath, ["--input-type=module", "--eval", script], {
     env: environment,
+    timeout,
   });
   return stdout;
 };
 
 const readProcesses = async () => {
-  const { stdout } = await run("ps", ["-axo", "pid,ppid"]);
+  const { stdout } = await run("ps", ["-axo", "pid,ppid"], { timeout });
   return stdout
     .trim()
     .split("\n")

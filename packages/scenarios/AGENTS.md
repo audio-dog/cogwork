@@ -99,7 +99,6 @@ other file. `src/ability.mjs` holds the typedef of the six parts (`prepare`, `on
 
 - Each file of `abilities/` holds the typedef of its verbs. The typedefs `Cogwork`
   (`src/start-cogwork.mjs`) and `FakeGitHub` list the verbs of the fixture itself.
-- `pnpm scenarios:open` runs the part `prepare` in plain Node, so the file and its imports must load there.
 - Keep the state of an ability for each `context.instance`: one process starts many instances.
 
 ## Write a test with an instance
@@ -111,8 +110,7 @@ pnpm --filter @cogwork/desktop build                  # the tests use this build
 pnpm --filter @cogwork/scenarios instance-tests       # run only these tests, one file at a time
 ```
 
-`pnpm scenarios` runs them after the Scenarios. The script `test` leaves them out: its CI job has no
-built app and no display.
+The script `test` leaves them out: its CI job has no built app and no display.
 
 ```ts
 it.live("answers the folder dialog", () =>
