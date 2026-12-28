@@ -127,6 +127,7 @@ A Scenario starts the built app on its own Data folder, so the instance has its 
 and data, and it cannot reach the app of the person. Start an instance only through a Scenario
 (`pnpm scenarios`) or `pnpm scenarios:open`, which keeps one instance open for an agent to look at.
 See `packages/scenarios/AGENTS.md`.
+`docs/agents/scenario-instance.md` holds this rule and its exception.
 
 ## Agent skills
 
