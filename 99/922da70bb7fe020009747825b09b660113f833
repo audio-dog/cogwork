@@ -1,0 +1,22 @@
+packages/scenarios/src/abilities/clipboard.mjs
+  h_46518a29d4dd91 18,49,90-93,97,101,126-127,130,152-153,170,176,191
+packages/scenarios/src/abilities/system-calls.mjs
+  h_46518a29d4dd91 26-27,29,73,75
+packages/scenarios/src/clipboard-probe.mjs
+  h_46518a29d4dd91 4,6-8,15-16,20-32,65,70,95,143
+packages/scenarios/src/clipboard.instance.test.ts
+  h_46518a29d4dd91 11,18,56,79,93-96,112,114,139-143,152,163,208,219-220
+packages/scenarios/src/start-cogwork.mjs
+  h_46518a29d4dd91 80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "99922da70bb7fe020009747825b09b660113f833",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
