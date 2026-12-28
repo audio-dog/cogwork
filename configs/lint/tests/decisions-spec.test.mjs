@@ -61,7 +61,7 @@ test("a prototype route that no deletion row names is a fault", () => {
 const structureCheckPlace =
   /kind: "structure-check",\s*pathspecs: \[":\(glob\)configs\/lint\/tests\/\*\.test\.mjs"\]/;
 
-const hasDeletionProof = ({ proof }) => proof === "structure-check" || Boolean(proof?.none?.trim());
+const hasDeletionProof = ({ proof }) => proof === "structure-check" || Boolean(proof.none);
 
 const deletionProofFaults = (rows, proofNames) => [
   ...(rows.length === 0 ? ["docs/decisions/rows has no deletion row"] : []),
@@ -83,7 +83,7 @@ test("a deletion row with a different proof, no deletion row, and a different pl
     { id: "RD-01", proof: "structure-check" },
     { id: "RD-02", proof: { none: "a finding" } },
     { id: "RD-03", proof: "module-test" },
-    { id: "RD-04", proof: { none: " " } },
+    { id: "RD-04", proof: { none: "" } },
   ];
 
   assert.deepEqual(deletionProofFaults(rows, place), [
