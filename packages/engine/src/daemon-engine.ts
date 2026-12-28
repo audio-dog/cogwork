@@ -18,8 +18,8 @@ import type { SqlError } from "effect/sql/SqlError";
 
 import * as BranchLease from "./branch-lease";
 import { clockSourceOf } from "./clock-source";
-import { ConnectionStore, layer as connectionStoreLayer } from "./connection";
 import { layer as connectionVerifierLayer } from "./connection-verify";
+import { ConnectionStore, layer as connectionStoreLayer } from "./connections/connection";
 import type { ContextAssembler } from "./context-assembler";
 import { bootControlStoreLayer, ControlStore } from "./control-store";
 import { Coordination } from "./coordination";

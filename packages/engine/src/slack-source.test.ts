@@ -14,7 +14,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import { make } from "./slack-source";
 import {
   clientLayer,

@@ -11,9 +11,9 @@ import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
-import { ConnectionVerifier } from "./connection-verify";
-import { ControlStore, type ControlStoreService } from "./control-store";
-import { type CredentialStoreService } from "./credential-store";
+import { ConnectionVerifier } from "../connection-verify";
+import { ControlStore, type ControlStoreService } from "../control-store";
+import { type CredentialStoreService } from "../credential-store";
 
 export const github = Connection.make({
   id: connectionIdOf("github", "default"),
@@ -25,21 +25,21 @@ export const github = Connection.make({
 export class RemovedConnections extends Context.Service<
   RemovedConnections,
   Ref.Ref<ReadonlyArray<ConnectionId>>
->()("@cogwork/engine/connection-fixtures/RemovedConnections") {
+>()("@cogwork/engine/connections/connection-fixtures/RemovedConnections") {
   static readonly layer = Layer.effect(RemovedConnections, Ref.make<ReadonlyArray<ConnectionId>>([]));
 }
 
 export class ConfiguredCredentials extends Context.Service<
   ConfiguredCredentials,
   Ref.Ref<ReadonlyArray<ConnectionId>>
->()("@cogwork/engine/connection-fixtures/ConfiguredCredentials") {
+>()("@cogwork/engine/connections/connection-fixtures/ConfiguredCredentials") {
   static readonly layer = Layer.effect(ConfiguredCredentials, Ref.make<ReadonlyArray<ConnectionId>>([]));
 }
 
 export class EstablishedConnections extends Context.Service<
   EstablishedConnections,
   Ref.Ref<ReadonlyArray<ConnectionId>>
->()("@cogwork/engine/connection-fixtures/EstablishedConnections") {
+>()("@cogwork/engine/connections/connection-fixtures/EstablishedConnections") {
   static readonly layer = Layer.effect(EstablishedConnections, Ref.make<ReadonlyArray<ConnectionId>>([]));
 }
 

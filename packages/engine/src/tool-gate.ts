@@ -11,7 +11,7 @@ import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import type * as Scope from "effect/Scope";
 
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import { McpServerUnready, verifyMcpServer } from "./mcp-server-verify";
 import { type GateRegistration, gateHandler } from "./tool-gate-http";
 
