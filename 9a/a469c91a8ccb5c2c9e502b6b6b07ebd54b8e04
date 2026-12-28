@@ -1,0 +1,81 @@
+apps/desktop/src/renderer/src/features/keybindings/context-keys.test.ts
+  s_d1d287e737a545::t_72262cddd474c5 1-68
+apps/desktop/src/renderer/src/features/keybindings/context-keys.ts
+  s_d1d287e737a545::t_19744f21fdaa9c 1-26
+configs/lint/tests/decisions-spec.test.mjs
+  s_d1d287e737a545::t_aebb70e374d4d2 1-97
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions-amendment-2026-12-28-a-blocked-issue-can-wait.md
+  s_d1d287e737a545::t_b7e0a52be1e1c5 1-25
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md
+  s_d1d287e737a545::t_29f9c5e572164b 15-16
+docs/agents/decisions.md
+  s_d1d287e737a545::t_f8e6f025272912 1-31
+packages/contracts/GLOSSARY-settings.md
+  s_d1d287e737a545::t_17b86c3b3961ab 40-43
+packages/contracts/GLOSSARY-workflows.md
+  s_d1d287e737a545::t_64980982f9d729 49
+packages/contracts/GLOSSARY.md
+  s_d1d287e737a545::t_86b3eb013ab62a 17
+packages/contracts/src/index.ts
+  s_e57602d418d599::t_af4e38c3482aae 12,32
+packages/contracts/src/keybinding-when.test.ts
+  s_d1d287e737a545::t_ea8e98a3d3722e 1-84
+packages/contracts/src/keybinding-when.ts
+  s_d1d287e737a545::t_bf491e37bd75b6 1-125
+packages/contracts/src/trigger-catalog.test.ts
+  s_d1d287e737a545::t_ae5e92ff3dfe1c 1-233
+packages/contracts/src/trigger-catalog.ts
+  s_d1d287e737a545::t_e27180e88b172d 1-240
+packages/decisions/AGENTS.md
+  s_d1d287e737a545::t_498170af5ccbc3 21-22,218-220,264
+packages/decisions/src/checkout.test.ts
+  s_d1d287e737a545::t_3e80b4a9064a9a 40,54
+packages/decisions/src/github.test.ts
+  s_d1d287e737a545::t_edb3fd7f295e48 45
+packages/decisions/src/printed-view.test.ts
+  s_d1d287e737a545::t_56f6a29446ec08 30
+packages/decisions/src/proof-names.test.ts
+  s_d1d287e737a545::t_4e908de3691d27 14,20,23-24,26
+packages/decisions/src/proof-names.ts
+  s_d1d287e737a545::t_0ca6392ee4f52a 41-43
+packages/decisions/src/proof-title.test.ts
+  s_d1d287e737a545::t_87f84015890dc2 1-69
+packages/decisions/src/report.test.ts
+  s_d1d287e737a545::t_079970ed288b54 83,103,145,165,171,177,215,241,262,268,282,294,302
+packages/decisions/src/row.test.ts
+  s_d1d287e737a545::t_317341c13b5be5 5,8,22-33,46-53,56-62,67-73,84-128
+packages/engine/src/provider-polling-stream.ts
+  s_d1d287e737a545::t_cd3bfcf1cdeb40 53,58-60,68,91,94-99,103,190-194,199-202,214-218,295
+packages/engine/src/tracker-trigger-source-blocked-reads.test.ts
+  s_d1d287e737a545::t_48a2216ad49dc9 1-145
+packages/engine/src/tracker-trigger-source-poll-state.ts
+  s_d1d287e737a545::t_cbd1940c0dea15 21,24,35-72
+packages/engine/src/tracker-trigger-source.ts
+  s_d1d287e737a545::t_40839fbf65e628 53,118-125,227-233,242,245,315,337-338,342,365,369-370
+packages/scenarios/src/declared-steps.test.ts
+  s_d1d287e737a545::t_41bb64abd0862a 8,20,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9aa469c91a8ccb5c2c9e502b6b6b07ebd54b8e04",
+  "prompts": {},
+  "sessions": {
+    "s_d1d287e737a545": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aaa37323ecaf7ee25",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e57602d418d599": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60809064-a817-47d1-94c7-2545b7950c15",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
