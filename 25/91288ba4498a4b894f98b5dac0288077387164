@@ -1,0 +1,191 @@
+apps/desktop/src/renderer/src/components/layout-prototype-runs-variant-c.tsx
+  s_00d70139eec384::t_4fe40f827fa3db 26-28,32
+apps/desktop/src/renderer/src/features/app-shell/desktop-notifications.tsx
+  s_00d70139eec384::t_2efd558d4791ba 16-18
+apps/desktop/src/renderer/src/features/workflow-session.tsx
+  s_00d70139eec384::t_2a5e245138af1e 31
+apps/desktop/src/renderer/src/routes/_app/attention.tsx
+  s_00d70139eec384::t_1e937dbd7abec0 20
+configs/lint/tests/deletion-list-cli.test.mjs
+  s_00d70139eec384::t_97f37b19224a7a 1-98
+configs/lint/tests/deletion-list-contracts.test.mjs
+  s_00d70139eec384::t_6a7775eadc6115 1-38
+configs/lint/tests/deletion-list-desktop.test.mjs
+  s_00d70139eec384::t_bee103447dc155 1-139
+configs/lint/tests/deletion-list-engine.test.mjs
+  s_00d70139eec384::t_89d98e58289af2 1-129
+configs/lint/tests/deletion-list-notifications.test.mjs
+  s_00d70139eec384::t_6197e0de076b19 1-19
+configs/lint/tests/direction-documents.test.mjs
+  s_00d70139eec384::t_51cca49f72f2c4 1-31
+configs/lint/tests/engine-modules.test.mjs
+  s_00d70139eec384::t_54f1b0e6ddde9a 1-27
+configs/lint/tests/format-config.test.mjs
+  s_00d70139eec384::t_98b7b95cf26cbc 1-92
+configs/lint/tests/harness-structure.test.mjs
+  s_00d70139eec384::t_a54ec12f703d9c 1-210
+configs/lint/tests/mcp-project-skills.test.mjs
+  s_00d70139eec384::t_b81a50384401db 1-114
+configs/lint/tests/package-structure.test.mjs
+  s_00d70139eec384::t_dd722ab1814770 7,74
+configs/lint/tests/rule-test-harness.mjs
+  s_00d70139eec384::t_37877c565067d4 1-2,14-18,22-33,35-39,41-49,52-53,55-65
+configs/lint/tests/rules.test.mjs
+  s_00d70139eec384::t_2e96a90d38bcb4 14,68,235,256-268,271-273,277,280,288-306
+configs/lint/tests/settings-frame.test.mjs
+  s_00d70139eec384::t_eb3bee4032de36 1-154
+docs/adr/0007-autonomous-with-override-triage-self-halts.md
+  s_00d70139eec384::t_6922faf62e893a 64-65
+docs/adr/0016-one-management-contract-for-the-app-and-the-cli.md
+  s_00d70139eec384::t_1c5ce5cc367e50 184-185
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions-amendment-2026-12-28-one-request-reads-50-blocked-issues.md
+  s_00d70139eec384::t_b0c65f215bc1b1 1-48
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md
+  s_00d70139eec384::t_77af8fb9749414 17-18
+docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md
+  s_00d70139eec384::t_f73dd9df132dec 26-30,175-195
+docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md
+  s_00d70139eec384::t_c4681cad155696 184-185
+docs/adr/0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md
+  s_00d70139eec384::t_8b020019eb8999 151-161
+docs/agents/dependency-updates.md
+  s_00d70139eec384::t_b2770dbc974f12 152-153
+docs/agents/product.md
+  s_00d70139eec384::t_dab7c9490b1288 180-181
+docs/agents/technical-disposition-engine-and-trust.md
+  s_00d70139eec384::t_5934bfc7cee8c3 144-145
+docs/spec/desktop-shell-revamp.md
+  s_00d70139eec384::t_d0d3edef3cbcef 30-31
+knip.json
+  s_00d70139eec384::t_b2f504649f8306 74-75
+packages/contracts/src/index.ts
+  s_00d70139eec384::t_8008c3524851fe 23-24
+packages/contracts/src/settings/definitions.test.ts
+  s_00d70139eec384::t_22a646c4dfc3a1 1-277
+packages/contracts/src/settings/definitions.ts
+  s_00d70139eec384::t_c3ebf972e47aa6 1-196
+packages/contracts/src/settings/resolve.test.ts
+  s_00d70139eec384::t_c44b9dba91624a 1-359
+packages/contracts/src/settings/resolve.ts
+  s_00d70139eec384::t_7042f4923ef735 1-162
+packages/engine/GLOSSARY-coordination.md
+  s_00d70139eec384::t_839d5b14182404 24,43
+packages/engine/GLOSSARY-daemon.md
+  s_00d70139eec384::t_a5c6bc9a62db96 22,26
+packages/engine/GLOSSARY-harness.md
+  s_00d70139eec384::t_c8d3f2f14d6d41 30,43
+packages/engine/GLOSSARY-runs.md
+  s_00d70139eec384::t_d7735ab3a9ccf9 64
+packages/engine/src/cogwork-tools/tool-catalog.ts
+  s_00d70139eec384::t_1f5a25923a2a60 1-3
+packages/engine/src/cogwork-tools/tool-definition.ts
+  s_00d70139eec384::t_422e9911b466c3 1-133
+packages/engine/src/cogwork-tools/tool-facts.test.ts
+  s_00d70139eec384::t_373e14b9e73b44 1-115
+packages/engine/src/cogwork-tools/tool-failure.ts
+  s_00d70139eec384::t_cf2a26a3214cf7 1-63
+packages/engine/src/cogwork-tools/tool-host-fixtures.ts
+  s_00d70139eec384::t_9a8f37f5a29fec 1-60
+packages/engine/src/cogwork-tools/tool-host.test.ts
+  s_00d70139eec384::t_3370810c1df441 1-483
+packages/engine/src/cogwork-tools/tool-host.ts
+  s_00d70139eec384::t_d08de6b5bf018a 1-170
+packages/engine/src/cogwork-tools/tool-list.test.ts
+  s_00d70139eec384::t_25fdfba0db3986 1-39
+packages/engine/src/cogwork-tools/tool-list.ts
+  s_00d70139eec384::t_6629a0d85bc0b6 1-4
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_00d70139eec384::t_8aedbd6f00e211 11,106
+packages/engine/src/github/client-blocked-issues.ts
+  s_00d70139eec384::t_d1221d62238f71 1-89
+packages/engine/src/github/client-graphql.ts
+  s_00d70139eec384::t_cc5c70101a573d 164-169,172-173,178,184,195,197
+packages/engine/src/github/client-pull-closing-references.ts
+  s_00d70139eec384::t_8721946283622f 17,70
+packages/engine/src/github/client-pulls.ts
+  s_00d70139eec384::t_06f83fb2c0b539 27,400
+packages/engine/src/github/client.ts
+  s_00d70139eec384::t_dec91fa031e137 17,292,335
+packages/engine/src/github/host-blocked-issues.test.ts
+  s_00d70139eec384::t_793e2fac626d61 1-130
+packages/engine/src/github/host-blocked-issues.ts
+  s_00d70139eec384::t_2ef6155f652b73 1-56
+packages/engine/src/github/host-item-ids.ts
+  s_00d70139eec384::t_906c80294c6981 1-28
+packages/engine/src/github/host.ts
+  s_00d70139eec384::t_be0caa4e3fe33e 19,37-38,285-294
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_00d70139eec384::t_3749faabd17207 304
+packages/engine/src/github/request-count-fixtures.ts
+  s_00d70139eec384::t_11e178e9563294 174,176-177,183,191-227
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_00d70139eec384::t_4d8708ae60d8a3 138
+packages/engine/src/issue-tracker-router.ts
+  s_00d70139eec384::t_99f6c7227fb28a 25-26
+packages/engine/src/issue-tracker.ts
+  s_00d70139eec384::t_9827f84cb52490 107-113,230-235
+packages/engine/src/linear/adapter.ts
+  s_00d70139eec384::t_fe9af188ea0503 20
+packages/engine/src/linear/host.ts
+  s_00d70139eec384::t_3bc9ea241643b1 257
+packages/engine/src/provider-request-counts.test.ts
+  s_00d70139eec384::t_10a68dddc127ce 60-66,138-142,156,158,206-213,264-269,317-333
+packages/engine/src/tracker-trigger-source-blocked-reads.test.ts
+  s_00d70139eec384::t_a99b216997d096 5,86-157
+packages/engine/src/tracker-trigger-source-cause.ts
+  s_00d70139eec384::t_0a4a3bcd74406a 1-28
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_00d70139eec384::t_545cc61ed306ed 127
+packages/engine/src/tracker-trigger-source-poll-state.ts
+  s_00d70139eec384::t_b70fa4daa29af3 4,35-36,69-85,104-118
+packages/engine/src/tracker-trigger-source.ts
+  s_00d70139eec384::t_9796db8d793ba0 49,51,55,84,255,307,315-317,325-326,328-333,337,340-357,359,374,378
+packages/engine/src/trigger-observation-engine-writes.test.ts
+  s_00d70139eec384::t_a299a96a2aacb5 63
+packages/harness/package.json
+  s_00d70139eec384::t_6190fba9f75e47 7-9,12-13,16-18,21,23-25
+packages/harness/src/adapter/adapter-contract.ts
+  s_00d70139eec384::t_028594c83825f5 1-107
+packages/harness/src/adapter/capabilities.ts
+  s_00d70139eec384::t_d0523d4b7ebf72 1-11
+packages/harness/src/adapter/chunk-check.ts
+  s_00d70139eec384::t_5982c72433554c 1-39
+packages/harness/src/adapter/error-code.ts
+  s_00d70139eec384::t_f105039ba36ac9 1-13
+packages/harness/src/adapter/launch-input.test.ts
+  s_00d70139eec384::t_f79ce2b913bdb7 1-107
+packages/harness/src/adapter/launch-input.ts
+  s_00d70139eec384::t_d937aa1171e443 1-53
+packages/harness/src/adapter/scripted-adapter-fixtures.ts
+  s_00d70139eec384::t_13d431afbad14d 1-228
+packages/harness/src/adapter/scripted-adapter.test.ts
+  s_00d70139eec384::t_0a639e91e25855 1-352
+packages/harness/src/index.ts
+  s_00d70139eec384::t_12d428ea60a44f 1-4
+packages/harness/tsconfig.json
+  s_00d70139eec384::t_4e3418bba71d5c 3
+packages/harness/vitest.config.ts
+  s_00d70139eec384::t_60962e50c66943 1
+packages/ui/src/components/sidebar-menu-sub.tsx
+  s_00d70139eec384::t_e81e7d960eb81f 1-66
+pnpm-lock.yaml
+  s_00d70139eec384::t_2df46b9dadd931 913-918,920-922,926-928,932-934
+turbo.json
+  s_00d70139eec384::t_44f80d4bc8d450 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2591288ba4498a4b894f98b5dac0288077387164",
+  "prompts": {},
+  "sessions": {
+    "s_00d70139eec384": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2cf92192-83bc-4726-b12d-bc01c0329fd1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
