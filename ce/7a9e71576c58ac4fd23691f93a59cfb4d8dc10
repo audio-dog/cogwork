@@ -1,0 +1,29 @@
+apps/desktop/AGENTS.md
+  s_0c252f9ae4af3f::t_742119fca69215 96-104
+docs/agents/agent-check.md
+  s_7d5ed89e0080f0::t_d31432f87103ab 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ce7a9e71576c58ac4fd23691f93a59cfb4d8dc10",
+  "prompts": {},
+  "sessions": {
+    "s_0c252f9ae4af3f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6a58ba1-d66e-4e0f-b813-04cfa1a89051",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7d5ed89e0080f0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-abffa608c1f566622",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
