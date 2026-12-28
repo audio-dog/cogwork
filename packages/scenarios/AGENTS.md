@@ -26,8 +26,9 @@ cannot reach the app or the data of the person.
   real GitHub adapter and sees only HTTP answers. The fake sits at the network edge, not at the
   Engine ports (ADR 0004), so the built app carries no fake code path. The proxy refuses each host that
   has no fake.
-  Use `github.openPullRequest`, `github.mergePullRequest`, `github.closePullRequest`, `github.failCheck`,
-  and `github.comment` to change the repository, and `github.comments` to read what Cogwork wrote.
+  Its verbs change the repository as the account of the instance, or as an account of `github.person`: a
+  person with or without write access, or a bot. `github.comments` reads what Cogwork wrote. The typedef
+  `FakeGitHub` in `src/fake-github.mjs` holds the rules.
 - **Linear.** `linear` (the fixture) is a fake Linear at `api.linear.app`, in the same proxy. At the start it has
   no workspace, so it rejects each key.
   - `await linear.workspace({ key, name: "Acme", account: "Sam Rivera" })` adds a workspace that accepts the key.
@@ -282,7 +283,6 @@ change from run to run.
 
 ## What a Scenario cannot do yet
 
-- **Start a Run from a Trigger other than a failed check.** `failed-check-starts-a-run` starts one
-  through GitHub. No Scenario drives a Connection other than GitHub.
+- **Drive a Connection other than GitHub.** No Scenario does it.
 - **Replay recorded CLI output.** The fake CLIs print fixed output. No command records the output
   of a real CLI.
