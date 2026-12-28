@@ -1,0 +1,19 @@
+packages/scenarios/src/registered-workspace.ts
+  s_2c821b6ac63bfe::t_433128e85e6d92 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d05366496ddabb8d245e470a00a899cd999cf51f",
+  "prompts": {},
+  "sessions": {
+    "s_2c821b6ac63bfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10f99d35-289b-4f88-ba8a-5ab3890fc240",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
