@@ -74,10 +74,6 @@ const installClock = () => {
       return this.#keepProcess(false);
     }
 
-    hasRef() {
-      return this.#keepsProcess;
-    }
-
     refresh() {
       this.#start(this.#delay);
       return this;
@@ -95,11 +91,7 @@ const installClock = () => {
     else clearTimeout(timer);
   };
   const instanceTimers = {
-    // `util.promisify(setTimeout)` reads a property of the function of Node.
-    setTimeout: Object.defineProperties(
-      (callback, delay, ...args) => new InstanceTimer(callback, delay, args, false),
-      Object.getOwnPropertyDescriptors(setTimeout),
-    ),
+    setTimeout: (callback, delay, ...args) => new InstanceTimer(callback, delay, args, false),
     clearTimeout: clear,
     setInterval: (callback, delay, ...args) => new InstanceTimer(callback, delay, args, true),
     clearInterval: clear,
@@ -107,6 +99,14 @@ const installClock = () => {
   Object.assign(globalThis, instanceTimers);
   Object.assign(timers, instanceTimers);
   syncBuiltinESMExports();
+
+  // The session of a Harness bounds a turn with this signal.
+  AbortSignal.timeout = (delay) => {
+    const controller = new AbortController();
+    const reason = new DOMException("The operation was aborted due to timeout", "TimeoutError");
+    new InstanceTimer(() => controller.abort(reason), delay, [], false).unref();
+    return controller.signal;
+  };
 
   const InstanceDate = new Proxy(RealDate, {
     construct: (target, args, newTarget) =>

@@ -10,7 +10,8 @@ import { prepareInstance } from "./instance.mjs";
 import { fakeHarness } from "./live-harness.mjs";
 
 /**
- * The verbs of an ability are in the typedef of its file in `abilities/`.
+ * The verbs of an ability are in the typedef of its file in `abilities/`, except `now` and `moveClock`,
+ * which each test gets.
  *
  * @typedef {object} Cogwork
  * @property {import("@playwright/test").Page} window The window of a desktop app that started on a

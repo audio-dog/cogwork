@@ -20,7 +20,7 @@ describe("the clock of the daemon", () => {
 
       yield* Effect.promise(() => moveDaemon(file, 61 * minute));
       const moved = yield* Effect.promise(report);
-      const dueAfterTheMove = ["each 20 minutes", "50 minutes", "60 minutes"];
+      const dueAfterTheMove = ["each 20 minutes", "50 minutes", "TimeoutError", "60 minutes"];
       assert.deepStrictEqual(moved.ended, dueAfterTheMove);
       const time = yield* Clock.currentTimeMillis;
       assert.approximately(moved.now, time + 61 * minute, 10_000);

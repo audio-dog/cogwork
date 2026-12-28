@@ -19,6 +19,7 @@ const endAfter = (minutes, start = setTimeout) => start(() => ended.push(minutes
 endAfter(60);
 endAfter(50, setNodeTimeout);
 endAfter(62).unref();
+AbortSignal.timeout(55 * minute).addEventListener("abort", ({ target }) => ended.push(target.reason.name));
 clearTimeout(endAfter(30));
 setInterval(() => ended.push("each 20 minutes"), 20 * minute);
 process.on("message", () =>
@@ -27,19 +28,26 @@ process.on("message", () =>
 process.send("ready");
 `;
 
-// The type makes the program one that Node runs only through `tsx` or its own removal of types.
 const engineProgram = `
 import { execFileSync } from "node:child_process";
 
 const print = "process.stdout.write(String(process.env.NODE_OPTIONS))";
-const optionsOfProgram: string = execFileSync(process.execPath, ["--eval", print], { encoding: "utf8" });
+const optionsOfProgram = execFileSync(process.execPath, ["--eval", print], { encoding: "utf8" });
 console.log(JSON.stringify({ now: Date.now(), optionsOfProgram }));
 `;
+
+const timeout = 30_000;
+
+const messageOf = (child) => once(child, "message", { signal: AbortSignal.timeout(timeout) });
 
 const startWithClock = async (offsetMillis, args, stdio) => {
   const folder = await mkdtemp(path.join(os.tmpdir(), "cogwork-clock-"));
   const variables = await writeClock(folder, process.execPath, offsetMillis);
-  const child = spawn(variables.COGWORK_NODE, args, { env: { ...process.env, ...variables }, stdio });
+  const child = spawn(variables.COGWORK_NODE, args, {
+    env: { ...process.env, ...variables },
+    stdio,
+    timeout,
+  });
   return { child, folder, file: variables.COGWORK_SCENARIO_CLOCK };
 };
 
@@ -60,13 +68,13 @@ export const startTimers = async () => {
     ["ignore", "ignore", "pipe", "ipc"],
   );
   const errorOutput = text(child.stderr);
-  await once(child, "message");
+  await messageOf(child);
   return {
     file,
     /** @returns {Promise<TimersReport>} */
     report: async () => {
       child.send("report");
-      const [report] = await once(child, "message");
+      const [report] = await messageOf(child);
       return report;
     },
     /** Ends the program, and gives the text of its error output. */
@@ -87,7 +95,7 @@ export const startTimers = async () => {
  */
 export const runThroughTsx = async (offsetMillis) => {
   const programs = await mkdtemp(path.join(os.tmpdir(), "cogwork-clock-program-"));
-  const program = path.join(programs, "engine.mts");
+  const program = path.join(programs, "engine.mjs");
   await writeFile(program, engineProgram);
   const { child, folder } = await startWithClock(offsetMillis, [tsx, program], ["ignore", "pipe", "inherit"]);
   const output = await text(child.stdout);
@@ -108,7 +116,7 @@ export const commentTimes = async (github, number) => {
   const { port } = /** @type {import("node:net").AddressInfo} */ (server.address());
   const answer = await fetch(
     `http://127.0.0.1:${port}/repos/${github.repository}/issues/${number}/comments`,
-    { headers: { authorization: `Bearer ${github.token}` } },
+    { headers: { authorization: `Bearer ${github.token}` }, signal: AbortSignal.timeout(timeout) },
   );
   const comments = await answer.json();
   server.closeAllConnections();

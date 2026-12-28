@@ -95,6 +95,7 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   each timer that is then due ends one time. `cogwork.now()` gives the time.
   - The system gives a file the real time. For a line about the age of a file, set the time of the file with
     `utimes` of Node.
+  - `node:timers/promises` in the daemon keeps the real time.
   - The main process of the desktop app keeps the real time, and so does the instance of a live run and of
     `pnpm scenarios:open`. `moveClock` rejects in a live run.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
@@ -109,7 +110,8 @@ other file. `src/ability.mjs` holds the typedef of the six parts (`prepare`, `on
 `verbs`, `onReady`, `stop`) and of their `context`. `abilities/choose-folder.mjs` is the example.
 
 - Each file of `abilities/` holds the typedef of its verbs. The typedefs `Cogwork`
-  (`src/start-cogwork.mjs`) and `FakeGitHub` list the verbs of the fixture itself.
+  (`src/start-cogwork.mjs`) and `FakeGitHub` list the verbs that each test gets: those of the fixture
+  itself, and `now` and `moveClock` of `abilities/clock.mjs`.
 - An ability calls `context.cogwork.send`. It does not import `src/daemon-client.ts`: plain Node loads
   each ability, and it cannot load `@cogwork/contracts`.
 - A fake takes each time from `now(file)` of `src/clock.mjs`. `file` is the variable

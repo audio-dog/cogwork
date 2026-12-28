@@ -100,7 +100,7 @@ export default ability({
     const file = clockFileOf(instance.folder);
     return {
       now: () => isoTime(file),
-      moveClock: async (amounts = {}) => {
+      moveClock: async (amounts) => {
         if (live !== undefined)
           throw new Error(
             "`moveClock` does nothing in a live run: a real Harness uses the real time (AS-2323).",

@@ -4,6 +4,7 @@ import { Effect, Stream } from "effect";
 
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import { CommandError, daemonClient, sendCommand } from "./daemon-client.ts";
+import { rejectionOf } from "./rejection-of.ts";
 import type { Cogwork } from "./start-cogwork.mjs";
 
 const refusedNames = [
@@ -28,9 +29,6 @@ const registration = (checkoutPath: string) => ({
     issueTracker: { type: "github", connectionId: "github/cogwork-scenario" },
   },
 });
-
-const rejectionOf = <A>(send: () => Promise<A>) =>
-  Effect.promise(send).pipe(Effect.as("The command gave an answer."), Effect.catchDefect(Effect.succeed));
 
 // The clock of the instance gives each load of the page the same `performance.timeOrigin`.
 const markPage = ({ window }: Cogwork) =>

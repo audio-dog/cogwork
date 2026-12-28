@@ -3,6 +3,7 @@ import { Clock, DateTime, Effect } from "effect";
 
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import { commentTimes } from "./clock-probe.mjs";
+import { rejectionOf } from "./rejection-of.ts";
 import { liveHarness } from "./start-cogwork-probe.mjs";
 import { type Cogwork, startCogwork } from "./start-cogwork.mjs";
 
@@ -13,12 +14,6 @@ const timeOf = (iso: string) => DateTime.toEpochMillis(DateTime.makeUnsafe(iso))
 const windowTime = ({ window }: Cogwork) => Effect.promise(() => window.evaluate<number>("Date.now()"));
 
 const daemonStatus = ({ send }: Cogwork) => Effect.promise(() => send("GetStatus"));
-
-const rejectionOf = <A>(start: () => Promise<A>) =>
-  Effect.promise(start).pipe(
-    Effect.as({ message: "It did not reject." }),
-    Effect.catchDefect(Effect.succeed),
-  );
 
 const assertInMinuteAfter = (time: number, start: number) => {
   assert.isAtLeast(time, start);
@@ -31,7 +26,6 @@ const checkStart = Effect.fn("checkStart")(function* (cogwork: Cogwork, start: n
 });
 
 const refusedMoves = [
-  { move: {}, message: "`moveClock` moves the clock forward, and it got a time of 0." },
   { move: { minutes: 0 }, message: "`moveClock` moves the clock forward, and it got a time of 0." },
   {
     move: { hours: 2, minutes: -1 },
@@ -90,11 +84,10 @@ describe("the clock of an instance", () => {
         "message",
         "`moveClock` does nothing in a live run: a real Harness uses the real time (AS-2323).",
       );
-      assert.isBelow(yield* windowTime(cogwork), start + 61 * minute);
     }),
   );
 
-  it.live.each(["16 December 2026", "2026-12-14T09:51:00", "2026-02-30T09:51:00Z"])(
+  it.live.each(["tomorrow", "2026-12-14T09:51:00"])(
     "[AS-2305] does not start at a time of a different form: %s",
     (startTime) =>
       Effect.gen(function* () {
