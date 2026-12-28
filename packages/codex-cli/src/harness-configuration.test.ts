@@ -1,5 +1,6 @@
 import { HarnessCatalogChoice, RunPlanSubagent } from "@cogwork/contracts";
 import { Harness } from "@cogwork/engine";
+import { codexCatalog } from "@cogwork/harness-codex";
 import { assert, describe, it } from "@effect/vitest";
 import { toolDefinition } from "@tanstack/ai";
 import { type CodexTextConfig, codexText } from "@tanstack/ai-codex";
@@ -29,7 +30,6 @@ import {
   sourceWrapperPath,
   structuredCapture,
 } from "./harness-fixtures";
-import { codexCatalog } from "./models.generated";
 
 const inheritedEnvironmentProbe = {
   CODEX_HOME: "/tmp/cogwork-codex-home",
