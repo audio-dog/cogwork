@@ -1,0 +1,67 @@
+package.json
+  s_a7dcdd8c0ef835::t_0ecbafa60db4ef 18
+packages/scenarios/package.json
+  s_a7dcdd8c0ef835::t_2a8db1ac430996 8,20,23
+packages/scenarios/tsconfig.json
+  s_a7dcdd8c0ef835::t_ba1b948b097df3 5,9
+packages/scenarios/vitest.config.ts
+  s_a7dcdd8c0ef835::t_b90082cd972969 1-6
+pnpm-lock.yaml
+  s_a7dcdd8c0ef835::t_d6497cbcb796a3 954-956,963-965
+packages/scenarios/src/acquire-cogwork.ts
+  s_10f2076bdbb710::t_5241f58edf1a57 1-11
+packages/scenarios/src/start-cogwork-probe.mjs
+  s_0d5da02af6a837::t_0f54d53632e9fd 1-150
+packages/scenarios/src/start-cogwork.instance.test.ts
+  s_0c252f9ae4af3f::t_c72d947eb8ef89 1-107
+packages/scenarios/vitest.instance.config.ts
+  s_91526858484ab6::t_835c4e345ed73a 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "227c58b364dfb889ad99ffec5e1d8e0ee70fb504",
+  "prompts": {},
+  "sessions": {
+    "s_0c252f9ae4af3f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6a58ba1-d66e-4e0f-b813-04cfa1a89051",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_0d5da02af6a837": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-acee0224b2fa590bd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_10f2076bdbb710": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c50b87db-d1d6-42d5-bcc7-8e42d90d4330",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_91526858484ab6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c9683cc0-3852-43d1-8485-c7f5f700f45a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_a7dcdd8c0ef835": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c7fba21-1a88-46bd-b910-f61055083c98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
