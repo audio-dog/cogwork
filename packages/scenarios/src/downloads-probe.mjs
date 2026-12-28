@@ -26,8 +26,7 @@ export const clickDownloadLink = (window, file) =>
 export const readDownload = (dataFolder, file) =>
   readFile(path.join(path.dirname(dataFolder), "downloads", file), "utf8");
 
-/** Each answer stays open after its first part, so a download stays in progress until the test ends it. */
-export const startFileServer = async () => {
+export const startHeldFileServer = async () => {
   const answers = new Map();
   const server = http.createServer((request, response) => {
     const name = path.basename(request.url ?? "");
@@ -55,8 +54,6 @@ export const startFileServer = async () => {
 };
 
 /**
- * Ends when the download started.
- *
  * @param {import("@playwright/test").ElectronApplication} app
  * @param {string} url
  */

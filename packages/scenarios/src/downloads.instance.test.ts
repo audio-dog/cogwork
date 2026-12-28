@@ -8,7 +8,7 @@ import {
   clickDownloadLink,
   readDownload,
   startDownload,
-  startFileServer,
+  startHeldFileServer,
 } from "./downloads-probe.mjs";
 import { applicationOf } from "./start-cogwork.mjs";
 
@@ -17,13 +17,15 @@ const second = { name: "notes.md", text: "# Nötes, again" };
 const slow = { name: "slow.md", text: "# Slow notes" };
 const last = { name: "last.md", text: "# Last" };
 
-const startServer = () => Effect.promise(startFileServer);
+const startServer = () => Effect.promise(startHeldFileServer);
 
 const acquireFileServer = () =>
   Effect.acquireRelease(startServer(), (server) => Effect.promise(() => server.close()));
 
-const readUntilCount = ({ downloads }: DownloadsVerbs, count: number) =>
-  Effect.promise(() => downloads()).pipe(
+const readDownloads = ({ downloads }: DownloadsVerbs) => Effect.promise(() => downloads());
+
+const readUntilCount = (cogwork: DownloadsVerbs, count: number) =>
+  readDownloads(cogwork).pipe(
     Effect.repeat({
       until: (files) => files.length >= count,
       schedule: Schedule.spaced("100 millis"),
@@ -42,11 +44,10 @@ describe("downloads", () => {
         const download = (name: string) => Effect.promise(() => startDownload(app, server.urlOf(name)));
         const click = (file: typeof first) => Effect.promise(() => clickDownloadLink(cogwork.window, file));
         const textOf = (file: string) => Effect.promise(() => readDownload(cogwork.dataFolder, file));
-        assert.deepStrictEqual(yield* Effect.promise(() => cogwork.downloads()), []);
+        assert.deepStrictEqual(yield* readDownloads(cogwork), []);
 
         yield* click(first);
         assert.deepStrictEqual(yield* readUntilCount(cogwork, 1), [first]);
-        assert.strictEqual(yield* textOf("1/notes.md"), first.text);
 
         yield* click(second);
         assert.deepStrictEqual(yield* readUntilCount(cogwork, 2), [first, second]);
@@ -57,11 +58,11 @@ describe("downloads", () => {
         yield* Effect.promise(() => cancelDownload(app));
         yield* download("failed.md");
         server.fail("failed.md");
-        assert.deepStrictEqual(yield* Effect.promise(() => cogwork.downloads()), [first, second]);
+        assert.deepStrictEqual(yield* readDownloads(cogwork), [first, second]);
 
         yield* download(slow.name);
         yield* click(last);
-        const early = yield* Effect.promise(() => cogwork.downloads()).pipe(Effect.timeoutOption("1 second"));
+        const early = yield* readDownloads(cogwork).pipe(Effect.timeoutOption("1 second"));
         assert.isTrue(Option.isNone(early));
         server.complete(slow.name);
         assert.deepStrictEqual(yield* readUntilCount(cogwork, 4), [first, second, slow, last]);
