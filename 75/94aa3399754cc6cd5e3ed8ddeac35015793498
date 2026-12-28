@@ -1,0 +1,64 @@
+AGENTS.md
+  h_46518a29d4dd91 130
+apps/desktop/src/main/desktop-environment.test.ts
+  h_46518a29d4dd91 293
+configs/lint/tests/scenario-instance.test.mjs
+  h_46518a29d4dd91 1-122
+docs/agents/scenario-instance.md
+  h_46518a29d4dd91 1-13
+knip.json
+  h_46518a29d4dd91 65,67,69-71,74-75
+packages/scenarios/AGENTS.md
+  h_46518a29d4dd91 41,140-141
+packages/scenarios/fixture.md
+  h_46518a29d4dd91 20-25
+packages/scenarios/src/abilities/system-calls.mjs
+  h_46518a29d4dd91 1-133
+packages/scenarios/src/acquire-instance.ts
+  h_46518a29d4dd91 1-7
+packages/scenarios/src/app-lifecycle.mjs
+  h_46518a29d4dd91 9,12-14,87
+packages/scenarios/src/caffeinate.mjs
+  h_46518a29d4dd91 1-13
+packages/scenarios/src/fake-github.instance.test.ts
+  h_46518a29d4dd91 6
+packages/scenarios/src/instance.instance.test.ts
+  h_46518a29d4dd91 1-113
+packages/scenarios/src/instance.mjs
+  h_46518a29d4dd91 40
+packages/scenarios/src/is-running.mjs
+  h_46518a29d4dd91 1-8
+packages/scenarios/src/program-of-the-fixture.mjs
+  h_46518a29d4dd91 1-46
+packages/scenarios/src/proof.test.ts
+  h_46518a29d4dd91 4,44,59-88
+packages/scenarios/src/prototype-states-harness-settings.scenario.mjs
+  h_46518a29d4dd91 1-57
+packages/scenarios/src/prototype-states.mjs
+  h_46518a29d4dd91 85-105,111,122
+packages/scenarios/src/start-cogwork.mjs
+  h_46518a29d4dd91 14,73-91
+packages/scenarios/src/state-of-the-machine.mjs
+  h_46518a29d4dd91 1-20
+packages/scenarios/src/system-calls-preload.mjs
+  h_46518a29d4dd91 1-84
+packages/scenarios/src/system-calls-probe.mjs
+  h_46518a29d4dd91 1-149
+packages/scenarios/src/system-calls.instance.test.ts
+  h_46518a29d4dd91 1-193
+packages/scenarios/src/system-calls.mjs
+  h_46518a29d4dd91 1-73
+packages/scenarios/src/systemd-inhibit.mjs
+  h_46518a29d4dd91 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7594aa3399754cc6cd5e3ed8ddeac35015793498",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
