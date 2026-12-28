@@ -1,0 +1,14 @@
+packages/contracts/GLOSSARY-workflows.md
+  h_46518a29d4dd91 49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fcf0669a7cf149c6429e2d2e563d1e925f8fcebc",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
