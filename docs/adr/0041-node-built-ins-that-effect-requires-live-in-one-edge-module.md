@@ -14,7 +14,8 @@ and `crypto`. The rule has no options and no allowlist.
 Some Effect constructors require one of these built-ins:
 
 - `NodeHttpServer.layer` and `NodeHttpServer.make` take a `node:http` server factory.
-- `NodeStream.fromReadable` and `NodeSink.fromWritable` take a Node stream.
+- `NodeStream.fromReadable` and `NodeSink.fromWritable` take a Node stream. Only `node:fs` opens a
+  stream on a file descriptor.
 
 A file that calls these constructors must import the built-in, and so must suppress the rule. Before
 this decision, nine files had the suppression, and some of them did not need it.
@@ -32,16 +33,14 @@ this decision, nine files had the suppression, and some of them did not need it.
    comment for `nodeBuiltinImport` or `*`, at any severity. It also fails when an edge module is not
    named for the one built-in that it imports.
 
-The only edge module is:
+The edge modules are:
 
 - `apps/cli/src/node-http.ts` — `loopbackServerLayer` and `loopbackServer`, which give the
   `node:http` server factory to `NodeHttpServer.layer` and `NodeHttpServer.make`, and
   `oauthCallbackServerLayer`, which also closes the connections that remain open 1 second after
   the server closes.
-
-The process profile transport in `apps/cli/src/process-profile-ipc.ts` opens fd 3 and fd 4 with
-`node:net`, which the rule does not report. Do not open them with `node:fs`: a read of a pipe then
-waits on a worker thread, and the daemon cannot exit until a request comes.
+- `apps/cli/src/node-fs.ts` — `profileFdTransport`, which opens the process profile streams on fd 3
+  and fd 4 and gives them as an Effect `Stream` and `Sink`.
 
 ## Considered Options
 
@@ -57,4 +56,4 @@ waits on a worker thread, and the daemon cannot exit until a request comes.
 
 - A new edge module, or a new suppression, changes the guard test. A reviewer sees each change to
   the list.
-- `node:os`, `node:url`, and `node:net` are not reported by the rule, so they need no edge module.
+- `node:os` and `node:url` are not reported by the rule, so they need no edge module.

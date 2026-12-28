@@ -1,13 +1,19 @@
 name: Prototype States
-run-name: Prototype States ${{ inputs.commit }}
 
 on:
-  workflow_dispatch:
-    inputs:
-      commit:
-        description: "The full SHA of the commit whose prototypes get a picture"
-        required: true
-        type: string
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "apps/desktop/**"
+      - "packages/scenarios/**"
+      - "packages/ui/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/prototype-states.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -24,8 +30,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.commit }}
 
       - name: Set up pnpm and Node.js
         uses: pnpm/setup@v2

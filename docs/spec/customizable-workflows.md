@@ -39,5 +39,3 @@ Every decision below has a source: a closed ticket on the map, a research docume
 - [Testing Decisions](./customizable-workflows-testing-decisions.md)
 - [Out of Scope](./customizable-workflows-out-of-scope.md)
 - [Further Notes](./customizable-workflows-further-notes.md)
-
-Proves: PD-11

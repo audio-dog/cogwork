@@ -87,5 +87,3 @@ that the transport enforces over one that a prompt or a tool allowlist asks for.
   the same file, not bypass the gate.
 - A server that is on but neither ready nor required stays out of the Run Plan with its reason, and
   the Run starts without it.
-
-Proves: PD-07

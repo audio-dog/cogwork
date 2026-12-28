@@ -33,5 +33,3 @@ An action that needs a Workspace receives the agent's constrained Workspace choi
 - Repeated delivery and process restart do not duplicate confirmed writes.
 - Action adapters must support idempotent write markers for content writes, state checks for state writes, and read-back confirmation for both.
 - Recovery uses the normal executor. There is no separate approval or retry path.
-
-Proves: PD-06

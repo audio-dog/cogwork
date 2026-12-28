@@ -29,7 +29,6 @@ const daemonArgs = (
 
 const diagnosticArgs = (directory: string, profiling: boolean): readonly string[] => [
   "--report-on-fatalerror",
-  `--report-dir=${directory}`,
   `--diagnostic-dir=${directory}`,
   "--heapsnapshot-near-heap-limit=3",
   ...(profiling ? ["--cpu-prof", "--heap-prof"] : []),
@@ -57,10 +56,11 @@ export const resolveEngineCommand = (path: Path.Path, input: ResolveEngineComman
   }
 
   const cliDir = path.join(input.baseDir, "apps", "cli");
+  const tsx = path.join(cliDir, "node_modules", "tsx", "dist", "cli.mjs");
   const cliEntry = path.join(cliDir, "src", "main.ts");
   return {
     command: input.nodeBinary ?? "node",
-    args: [...diagnostics, "--import", "tsx", cliEntry, ...args],
+    args: [...diagnostics, tsx, cliEntry, ...args],
     cwd: cliDir,
   };
 };
