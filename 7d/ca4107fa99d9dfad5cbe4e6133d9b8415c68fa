@@ -1,0 +1,22 @@
+packages/scenarios/AGENTS.md
+  h_46518a29d4dd91 92
+packages/scenarios/src/abilities/choose-folder.mjs
+  h_46518a29d4dd91 2,24-27
+packages/scenarios/src/abilities/file-dialogs.mjs
+  h_46518a29d4dd91 18,30,41,43-47,57-105,108-121,141,146,150-155
+packages/scenarios/src/file-dialogs-probe.mjs
+  h_46518a29d4dd91 21,24-26,36-46
+packages/scenarios/src/file-dialogs.instance.test.ts
+  h_46518a29d4dd91 7,67,71-72,74-78,91-92,111-113,125-138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7dca4107fa99d9dfad5cbe4e6133d9b8415c68fa",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
