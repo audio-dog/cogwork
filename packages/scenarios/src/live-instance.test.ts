@@ -1,7 +1,6 @@
 import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import { Effect } from "effect";
 
-import { startFakeNetwork } from "./fake-network.mjs";
 import { acquireFolder } from "./live-folder.ts";
 import {
   connectThrough,
@@ -9,7 +8,7 @@ import {
   linkTarget,
   prepareLiveInstance,
   readText,
-  unbuiltApp,
+  stubAppBuild,
 } from "./live-probe.mjs";
 
 const signIn = ".codex/auth.json";
@@ -31,27 +30,20 @@ const prepare = (home: string) =>
       cliVersion: "codex-cli 1.0.0",
       home,
       signIn: [signIn],
-      hosts: [],
+      hosts: ["localhost"],
       variables: {},
     }),
   );
 
 const acquireInstance = Effect.fn("acquireInstance")(function* (home: string) {
-  vi.stubEnv("COGWORK_SCENARIO_APP_DIR", yield* acquireFolder(unbuiltApp));
+  vi.stubEnv("COGWORK_SCENARIO_APP_DIR", yield* acquireFolder(stubAppBuild));
   return yield* Effect.acquireRelease(prepare(home), ({ remove }) => Effect.promise(() => remove()));
 });
 
-const start = (folder: string, realHosts: ReadonlyArray<string>) =>
-  Effect.promise(() => startFakeNetwork(folder, { "api.github.com": () => {} }, realHosts));
-
-const acquireNetwork = Effect.fn("acquireNetwork")(function* (realHosts: ReadonlyArray<string>) {
-  const folder = yield* acquireFolder();
-  return yield* Effect.acquireRelease(start(`${folder}/network`, realHosts), ({ close }) =>
-    Effect.promise(() => close()),
-  );
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.resetModules();
 });
-
-afterEach(() => vi.unstubAllEnvs());
 
 describe("the instance of a live run", () => {
   it.live(
@@ -76,13 +68,13 @@ describe("the instance of a live run", () => {
 
   it.live("reaches a host of the model through its proxy, and no other host [LJ-05]", () =>
     Effect.gen(function* () {
-      const { environment, refused } = yield* acquireNetwork(["localhost"]);
+      const { launch, network } = yield* acquireInstance(yield* acquireFolder(personFiles));
       const connect = (address: string) =>
-        Effect.promise(() => connectThrough(String(environment.HTTPS_PROXY), address));
+        Effect.promise(() => connectThrough(String(launch.env.HTTPS_PROXY), address));
 
       assert.strictEqual(yield* connect("localhost:443"), 200);
       assert.strictEqual(yield* connect("other.example:443"), 403);
-      assert.deepStrictEqual(refused, ["CONNECT other.example:443"]);
+      assert.deepStrictEqual(network.refused, ["CONNECT other.example:443"]);
     }),
   );
 });

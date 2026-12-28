@@ -215,11 +215,14 @@ describe("the entry of a live run in the results of the decisions", () => {
     }),
   );
 
-  it("marks a Ramp Router pass as Ramp Router, and writes it for Claude Code [LJ-13]", () => {
-    const entry = entryOf(played([{ status: "passed" }]), { harness: "claude-ramp-router" });
+  it.each([{ date: "2026-12-31T00:00:00.000Z" }, { date: "2027-01-01T00:00:00.000Z" }])(
+    "marks a Ramp Router pass of $date as Ramp Router, and writes it for Claude Code [LJ-13]",
+    ({ date }) => {
+      const entry = entryOf(played([{ status: "passed" }]), { harness: "claude-ramp-router", date });
 
-    expect(entry).toMatchObject({ harness: "claude-code", passed: true, authentication: "ramp-router" });
-  });
+      expect(entry).toMatchObject({ harness: "claude-code", passed: true, authentication: "ramp-router" });
+    },
+  );
 
   it("writes the Claude Code entry for the Claude sign-in [LJ-13]", () => {
     const entry = entryOf(played([{ status: "passed" }]), { harness: "claude" });
