@@ -1,0 +1,14 @@
+configs/lint/tests/settings-frame.test.mjs
+  h_46518a29d4dd91 27-28,33-34,154-273
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d2b98fce81e5252e3e50dec82591557199611605",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
