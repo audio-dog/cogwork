@@ -1,0 +1,27 @@
+docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md
+  s_a7dcdd8c0ef835::t_6d64f10a205d37 184-185
+packages/engine/GLOSSARY-coordination.md
+  s_a7dcdd8c0ef835::t_0c0a31ab733b6c 24,43
+packages/engine/GLOSSARY-daemon.md
+  s_a7dcdd8c0ef835::t_4311d7f95418e3 22,26
+packages/engine/GLOSSARY-harness.md
+  s_a7dcdd8c0ef835::t_88dd678d72c3bf 30,43
+packages/engine/GLOSSARY-runs.md
+  s_a7dcdd8c0ef835::t_83c124b49f986c 64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "815c8c580f56b3f862c7170e6fde3767bf07dd0f",
+  "prompts": {},
+  "sessions": {
+    "s_a7dcdd8c0ef835": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c7fba21-1a88-46bd-b910-f61055083c98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
