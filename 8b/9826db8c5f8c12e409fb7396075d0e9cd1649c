@@ -1,0 +1,19 @@
+packages/scenarios/src/instance-git.mjs
+  s_1abcd6f4826aeb::t_6d736cdd8378d4 14-26,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b9826db8c5f8c12e409fb7396075d0e9cd1649c",
+  "prompts": {},
+  "sessions": {
+    "s_1abcd6f4826aeb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a472034685170fd84",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
