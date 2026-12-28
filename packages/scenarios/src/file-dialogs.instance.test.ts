@@ -4,7 +4,7 @@ import { Effect } from "effect";
 import type { ChooseFolderVerbs } from "./abilities/choose-folder.mjs";
 import type { FileDialog, FileDialogVerbs } from "./abilities/file-dialogs.mjs";
 import { acquireCogwork } from "./acquire-cogwork.ts";
-import { addFileInput, clickFileInput, writeFiles } from "./file-dialogs-probe.mjs";
+import { addFileInput, clickFileInput, readFileInput, writeFiles } from "./file-dialogs-probe.mjs";
 import { removeFolder } from "./start-cogwork-probe.mjs";
 import { applicationOf, type Cogwork } from "./start-cogwork.mjs";
 
@@ -64,13 +64,18 @@ const checkFileInput = Effect.fn("checkFileInput")(function* (
   files: Array<string>,
 ) {
   const click = () => Effect.promise(() => clickFileInput(window, "probe-file"));
+  const read = (eventCount: number) => Effect.promise(() => readFileInput(window, "probe-file", eventCount));
   yield* Effect.promise(() => addFileInput(window, { id: "probe-file" }));
 
   yield* Effect.promise(() => chooseFiles(null));
-  assert.deepStrictEqual(yield* click(), { events: "cancel", names: [] });
+  yield* click();
+  // The input that opened before this call keeps its cancel.
   yield* Effect.promise(() => chooseFiles(files));
-  assert.deepStrictEqual(yield* click(), { events: "cancel change", names: ["mark.png"] });
-  assert.deepStrictEqual(yield* click(), { events: "cancel change cancel", names: ["mark.png"] });
+  assert.deepStrictEqual(yield* read(1), { events: "cancel", names: [] });
+  yield* click();
+  assert.deepStrictEqual(yield* read(2), { events: "cancel change", names: ["mark.png"] });
+  yield* click();
+  assert.deepStrictEqual(yield* read(3), { events: "cancel change cancel", names: ["mark.png"] });
 });
 
 const checkFolder = Effect.fn("checkFolder")(function* (cogwork: DialogCogwork, folder: string) {
@@ -83,7 +88,8 @@ const checkFolder = Effect.fn("checkFolder")(function* (cogwork: DialogCogwork, 
   assert.deepStrictEqual(yield* openDialog(cogwork, ["openFile", "openDirectory"]), cancelledOpen);
 
   yield* Effect.promise(() => addFileInput(window, { id: "probe-folder", webkitdirectory: true }));
-  const { names } = yield* Effect.promise(() => clickFileInput(window, "probe-folder"));
+  yield* Effect.promise(() => clickFileInput(window, "probe-folder"));
+  const { names } = yield* Effect.promise(() => readFileInput(window, "probe-folder", 1));
   assert.sameMembers([...names], ["mark.png", "logo.png"]);
 });
 
@@ -102,9 +108,9 @@ const checkRefusals = Effect.fn("checkRefusals")(function* (cogwork: DialogCogwo
   }
 });
 
-const file: FileDialog = { kind: "open", multiple: false, folders: false };
-const folder: FileDialog = { kind: "open", multiple: false, folders: true };
-const save: FileDialog = { kind: "save", multiple: false, folders: false };
+const openFile: FileDialog = { kind: "open", multiple: false, folders: false };
+const openFolder: FileDialog = { kind: "open", multiple: false, folders: true };
+const saveFile: FileDialog = { kind: "save", multiple: false, folders: false };
 
 describe("the file dialogs of an instance", () => {
   it.live("[AS-2339] answers each dialog of the main process and of a file input, and lists it", () =>
@@ -116,20 +122,20 @@ describe("the file dialogs of an instance", () => {
       yield* checkFolder(cogwork, chosen.folder);
       yield* checkRefusals(cogwork);
       assert.deepStrictEqual(yield* Effect.promise(() => cogwork.fileDialogs()), [
-        folder,
-        { ...file, multiple: true },
-        file,
-        file,
-        save,
-        save,
-        file,
-        file,
-        file,
-        folder,
-        folder,
-        file,
-        folder,
-        folder,
+        openFolder,
+        { ...openFile, multiple: true },
+        openFile,
+        openFile,
+        saveFile,
+        saveFile,
+        openFile,
+        openFile,
+        openFile,
+        openFolder,
+        openFolder,
+        openFile,
+        openFolder,
+        openFolder,
       ]);
     }),
   );
