@@ -98,10 +98,13 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   its own folders only below `scenario/` of `cogwork.instanceFolder`.
   - `test.use({ cogworkOptions: { dataFiles: { "settings.jsonc": "{" } } })` writes files into the Data folder
     before the app starts. `homeFiles` does the same for the home folder: `{ ".zshrc": "..." }`.
+  - `test.use({ cogworkOptions: { dataFolder: "home" } })` puts the Data folder at `.cogwork` in the home folder.
   - `cogwork.git(folder, ...args)` runs Git with the home folder of the instance.
   - In a live run, the home folder has links to the sign-in of the person. Do not write, change or delete at or
     below one.
   - The typedefs in `src/start-cogwork.mjs` hold the rules, and the way to read if a process runs.
+- `test.use({ cogworkOptions: { env: { SHELL: "/bin/zsh" } } })` adds variables for the app, and the daemon gets
+  them. With no option, `SHELL` has no value. The typedef in `src/abilities/environment.mjs` holds the rules.
 - `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
   Use it for a change that comes from a different place than the window: the CLI, an agent, a second
   client.
@@ -155,23 +158,8 @@ package that starts an instance.
 
 ## Prove a change
 
-`pnpm scenarios:prove <file> --base <commit> [--head <commit>]` runs one Scenario on the app of the
-base commit and on the app of the head commit (default `HEAD`). Commit the change first: a commit
-that is not the clean checkout runs in a temporary worktree. The Scenario and the fake CLIs come
-from your checkout on both sides.
-
-| Exit | Meaning                                                            |
-| ---- | ------------------------------------------------------------------ |
-| 0    | Proven: the Scenario fails on the base and passes on the head.     |
-| 1    | Not proven: the result on a side is not that.                      |
-| 2    | The app did not start, or the file does not hold exactly one test. |
-| 3    | The Scenario stopped before its `expect`. Correct the Scenario.    |
-
-The proof is `packages/scenarios/.prove/proof.md`: the verdict and the pictures of the two sides. Put the
-verdict in the Verification section of the pull request.
-
-The CI job `decisions` runs `prove` on each Scenario file that a pull request adds. The base commit
-is the base of the pull request. The proofs are in the artifact `scenario-proofs` of the run.
+`pnpm scenarios:prove` runs one Scenario on the app of the base commit and on the app of the head commit.
+[prove.md](prove.md) gives the command, the exit codes, the proof file and the CI job.
 
 ## The states of a UI prototype
 
