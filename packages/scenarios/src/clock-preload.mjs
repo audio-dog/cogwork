@@ -3,7 +3,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { syncBuiltinESMExports } from "node:module";
 import timers from "node:timers";
 
-import { appliedFileOf, readOffset, writeOffset } from "./clock.mjs";
+import { appliedFileOf, readOffset, replaceFile, writeOffset } from "./clock.mjs";
 
 const file = process.env.COGWORK_SCENARIO_CLOCK;
 const longestDelay = 2 ** 31 - 1;
@@ -141,8 +141,17 @@ const installClock = () => {
   setInterval(followFile, millisecondsBetweenReads).unref();
 };
 
+const reportDaemonId = () => {
+  // Only the wrapper sets the variable. A command of the CLI gets this script too, and it must not replace the ID.
+  const idFile = process.env.COGWORK_SCENARIO_DAEMON_ID_FILE;
+  if (idFile === undefined) return;
+  delete process.env.COGWORK_SCENARIO_DAEMON_ID_FILE;
+  replaceFile(idFile, String(process.pid));
+};
+
 if (!startsTheEngine) {
   // No Harness and no other program of the daemon gets the script.
   delete process.env.NODE_OPTIONS;
+  reportDaemonId();
   installClock();
 }

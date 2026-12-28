@@ -27,7 +27,8 @@ import { pathToFileURL } from "node:url";
  * @property {(context: AbilityContext) => unknown} [onReady]
  *   Runs one time, when the first window of the first start loaded.
  * @property {(context: AbilityContext) => unknown} [stop]
- *   Runs at the end of the Scenario or the test, before the app closes.
+ *   Runs at the end of the Scenario or the test, before the app closes. The app can have ended before: `context.app`
+ *   then throws.
  */
 
 /** @param {Ability} parts */

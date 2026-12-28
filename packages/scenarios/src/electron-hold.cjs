@@ -37,7 +37,15 @@ for (const name of ["loadFile", "loadURL"]) {
   };
 }
 
+const shownWindows = new WeakSet();
+
+app.on("browser-window-created", (_event, window) => {
+  // The app shows its window at this event.
+  window.once("ready-to-show", () => shownWindows.add(window));
+});
+
 globalThis.cogworkHold = {
+  windowShown: (window) => shownWindows.has(window),
   releaseReady: () =>
     nativeReady.promise.then((args) => {
       state.ready = true;

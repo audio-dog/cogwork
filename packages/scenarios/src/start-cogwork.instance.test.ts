@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { Effect, Schedule } from "effect";
+import { Effect } from "effect";
 
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import {
@@ -7,13 +7,13 @@ import {
   liveHarness,
   probeHost,
   type ProbeVerbs,
+  processesLeft,
   processTree,
   readEvents,
   readMainProcess,
   readThroughProxy,
   removeFolder,
   scriptsBeforeProbe,
-  stillRunning,
   writeAbilityFolder,
 } from "./start-cogwork-probe.mjs";
 import { applicationOf } from "./start-cogwork.mjs";
@@ -84,15 +84,7 @@ describe("startCogwork", () => {
       const folder = String(events[0]?.seen);
       assert.match(folder, /cogwork-scenario-/);
       assert.isFalse(yield* Effect.promise(() => exists(folder)));
-      // The crash handler of Electron ends a moment after the app.
-      const left = yield* Effect.promise(() => stillRunning(processes)).pipe(
-        Effect.repeat({
-          until: (pids) => pids.length === 0,
-          schedule: Schedule.spaced("200 millis"),
-          times: 50,
-        }),
-      );
-      assert.deepStrictEqual(left, []);
+      assert.deepStrictEqual(yield* Effect.promise(() => processesLeft(processes)), []);
     }),
   );
 

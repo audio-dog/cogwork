@@ -50,12 +50,16 @@ describe("the clock of the daemon", () => {
     }),
   );
 
-  it.live("[AS-2305] is in the process that `tsx` starts, and not in a program of that process", () =>
-    Effect.gen(function* () {
-      const engine = yield* Effect.promise(() => runThroughTsx(61 * minute));
-      const time = yield* Clock.currentTimeMillis;
-      assert.approximately(engine.now, time + 61 * minute, 30_000);
-      assert.strictEqual(engine.optionsOfProgram, "undefined");
-    }),
+  it.live(
+    "[AS-2305, AS-2319] is in the process that `tsx` starts, whose ID it reports, and not in a program of it",
+    () =>
+      Effect.gen(function* () {
+        const engine = yield* Effect.promise(() => runThroughTsx(61 * minute));
+        const time = yield* Clock.currentTimeMillis;
+        assert.approximately(engine.now, time + 61 * minute, 30_000);
+        assert.strictEqual(engine.reportedId, engine.id);
+        assert.notInclude(engine.variablesOfProgram, "NODE_OPTIONS");
+        assert.notInclude(engine.variablesOfProgram, "COGWORK_SCENARIO_DAEMON_ID_FILE");
+      }),
   );
 });

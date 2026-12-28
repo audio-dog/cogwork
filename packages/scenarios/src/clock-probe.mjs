@@ -1,12 +1,13 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { text } from "node:stream/consumers";
 
 import { writeClock } from "./abilities/clock.mjs";
+import { daemonIdFileOf } from "./clock.mjs";
 
 const tsx = path.resolve(import.meta.dirname, "../../../apps/cli/node_modules/tsx/dist/cli.mjs");
 
@@ -31,9 +32,9 @@ process.send("ready");
 const engineProgram = `
 import { execFileSync } from "node:child_process";
 
-const print = "process.stdout.write(String(process.env.NODE_OPTIONS))";
-const optionsOfProgram = execFileSync(process.execPath, ["--eval", print], { encoding: "utf8" });
-console.log(JSON.stringify({ now: Date.now(), optionsOfProgram }));
+const print = "process.stdout.write(JSON.stringify(Object.keys(process.env)))";
+const variablesOfProgram = JSON.parse(execFileSync(process.execPath, ["--eval", print], { encoding: "utf8" }));
+console.log(JSON.stringify({ now: Date.now(), id: process.pid, variablesOfProgram }));
 `;
 
 const timeout = 30_000;
@@ -91,16 +92,18 @@ export const startTimers = async () => {
  * Starts a program as the desktop app starts the engine: `tsx` starts it in a second Node process.
  *
  * @param {number} offsetMillis
- * @returns {Promise<{ now: number, optionsOfProgram: string }>}
+ * @returns {Promise<{ now: number, id: number, reportedId: number, variablesOfProgram: ReadonlyArray<string> }>}
+ *   `reportedId` is the process ID in the instance folder.
  */
 export const runThroughTsx = async (offsetMillis) => {
   const programs = await mkdtemp(path.join(os.tmpdir(), "cogwork-clock-program-"));
   const program = path.join(programs, "engine.mjs");
   await writeFile(program, engineProgram);
   const { child, folder } = await startWithClock(offsetMillis, [tsx, program], ["ignore", "pipe", "inherit"]);
-  const output = await text(child.stdout);
+  const report = JSON.parse(await text(child.stdout));
+  const reportedId = Number(await readFile(daemonIdFileOf(folder), "utf8"));
   await Promise.all([programs, folder].map(removeFolder));
-  return JSON.parse(output);
+  return { ...report, reportedId };
 };
 
 /**

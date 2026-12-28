@@ -4,6 +4,8 @@ import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 
+import { Effect, Schedule } from "effect";
+
 const run = promisify(execFile);
 
 const timeout = 30_000;
@@ -164,3 +166,18 @@ export const stillRunning = async (pids) => {
   const processes = await readProcesses();
   return pids.filter((pid) => processes.some((candidate) => candidate.pid === pid));
 };
+
+/**
+ * The processes that still run after some seconds. The crash handler of Electron ends a moment after the app.
+ *
+ * @param {ReadonlyArray<number>} pids
+ */
+export const processesLeft = (pids) =>
+  Effect.promise(() => stillRunning(pids)).pipe(
+    Effect.repeat({
+      until: (left) => left.length === 0,
+      schedule: Schedule.spaced("200 millis"),
+      times: 50,
+    }),
+    Effect.runPromise,
+  );

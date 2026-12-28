@@ -3,10 +3,9 @@ import { chmod, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { Effect, Schedule } from "effect";
-
 import { ability } from "../ability.mjs";
-import { appliedFileOf, clockFileOf, now, readOffset, writeOffset } from "../clock.mjs";
+import { appliedFileOf, clockFileOf, daemonIdFileOf, now, readOffset, writeOffset } from "../clock.mjs";
+import { waitUntil } from "../wait-until.mjs";
 
 const preload = pathToFileURL(path.join(import.meta.dirname, "../clock-preload.mjs")).href;
 
@@ -58,7 +57,10 @@ export const writeClock = async (folder, node, offsetMillis) => {
   const wrapper = path.join(folder, "clock-node");
   // `tsx` gives its own flags of Node to the engine process, and not the flags that it got. So the
   // script goes in `NODE_OPTIONS`.
-  await writeFile(wrapper, `#!/bin/sh\nNODE_OPTIONS='--import=${preload}' exec '${node}' "$@"\n`);
+  await writeFile(
+    wrapper,
+    `#!/bin/sh\nCOGWORK_SCENARIO_DAEMON_ID_FILE='${daemonIdFileOf(folder)}' NODE_OPTIONS='--import=${preload}' exec '${node}' "$@"\n`,
+  );
   await chmod(wrapper, 0o755);
   return { COGWORK_NODE: wrapper, COGWORK_SCENARIO_CLOCK: file };
 };
@@ -72,13 +74,10 @@ export const writeClock = async (folder, node, offsetMillis) => {
 export const moveDaemon = (file, offsetMillis) => {
   writeOffset(file, offsetMillis);
   const applied = appliedFileOf(file);
-  return Effect.sync(() => existsSync(applied) && readOffset(applied) >= offsetMillis).pipe(
-    Effect.repeat({ until: (isApplied) => isApplied, schedule: Schedule.spaced("20 millis") }),
-    Effect.timeoutOrElse({
-      duration: moveDeadline,
-      orElse: () => Effect.fail(new Error(`The daemon did not move its clock within ${moveDeadline}.`)),
-    }),
-    Effect.runPromise,
+  return waitUntil(
+    () => existsSync(applied) && readOffset(applied) >= offsetMillis,
+    moveDeadline,
+    "The daemon did not move its clock",
   );
 };
 
