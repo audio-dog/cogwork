@@ -1,0 +1,25 @@
+packages/scenarios/package.json
+  s_f376c9d29ac6fb::t_b80d1aa084c004 18,21
+packages/scenarios/src/daemon-client.test.ts
+  s_f376c9d29ac6fb::t_f95fddf2121751 1-21
+packages/scenarios/src/daemon-client.ts
+  s_f376c9d29ac6fb::t_49ca1dfac825ee 1-99
+pnpm-lock.yaml
+  s_f376c9d29ac6fb::t_c7cbc21f4ce497 1041-1043,1050-1052
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e817cde25c42ec5d7f5ec0c00a33c9db3ab3dcdf",
+  "prompts": {},
+  "sessions": {
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}

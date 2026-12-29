@@ -1,0 +1,21 @@
+packages/scenarios/src/daemon-client-probe.mjs
+  s_f376c9d29ac6fb::t_5fcee7405ec5b2 1-8
+packages/scenarios/src/daemon-client.instance.test.ts
+  s_f376c9d29ac6fb::t_e9975b41dc9f9f 1-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2620c25dcfad1a3fb5a1dcbbe2a1b69bb9e9b030",
+  "prompts": {},
+  "sessions": {
+    "s_f376c9d29ac6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6867996d-ef9f-45d8-b800-ee75fb13a729",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
