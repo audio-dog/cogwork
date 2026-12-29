@@ -123,6 +123,7 @@ export interface RunPlanFacts {
   readonly instructions: AssembledContext;
   readonly previousResultIssues: string | null;
   readonly resendRequest: string | null;
+  readonly continueRequest: string | null;
   readonly lineageArtifacts: ReadonlyArray<Pick<WorkflowActionArtifact, "workspace" | "issue" | "url">>;
   readonly claim: Claim;
   readonly handback: HandbackRecord | null;
@@ -268,10 +269,13 @@ const workContextFacts = (
   );
 };
 
-const operationMessage = (operation: WorkflowOperation, handback: HandbackRecord | null) => {
-  const request = `Run Workflow Operation: ${operation.name}`;
+const operationMessage = ({ operation, handback, continueRequest }: RunPlanFacts) => {
   const note = handback?.note?.trim();
-  return note ? `${request}\n\nPerson's note: ${note}` : request;
+  return [
+    `Run Workflow Operation: ${operation.name}`,
+    ...(note ? [`Person's note: ${note}`] : []),
+    ...(continueRequest === null ? [] : [continueRequest]),
+  ].join("\n\n");
 };
 
 export const readyHarness = HarnessPreflight.$match({
@@ -335,7 +339,7 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
     messages: [
       RunPlanMessage.make({
         role: "user",
-        content: facts.resendRequest ?? operationMessage(operation, facts.handback),
+        content: facts.resendRequest ?? operationMessage(facts),
       }),
     ],
     tools: harness.projectedMembers.includes("Tools")
