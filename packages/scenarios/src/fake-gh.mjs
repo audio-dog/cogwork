@@ -12,16 +12,17 @@ const versionAnswer = ({ version }) => ({
   output: `gh version ${version} (2026-09-15)\nhttps://github.com/cli/cli/releases/tag/v${version}\n`,
 });
 
-const jsonOf = ({ host, name, active, valid, error }) => ({
-  state: valid ? "success" : "error",
-  error: valid ? undefined : error,
-  active,
-  host,
-  login: name,
-  tokenSource: hostsFile,
-  scopes: valid ? "repo, read:org, workflow" : undefined,
-  gitProtocol: "https",
-});
+const refusal = {
+  errors: `The \`gh\` of the fixture does not answer the command \`gh ${args.join(" ")}\`.\n`,
+  exitCode: 1,
+};
+
+const jsonOf = ({ host, name, active, valid, error }) => {
+  const login = { active, host, login: name, tokenSource: hostsFile, gitProtocol: "https" };
+  return valid
+    ? { state: "success", ...login, scopes: "repo, read:org, workflow" }
+    : { state: "error", error, ...login };
+};
 
 const linesOf = ({ host, name, active, valid, error }) => {
   const account = `${host} account ${name} (${hostsFile})`;
@@ -37,20 +38,26 @@ const linesOf = ({ host, name, active, valid, error }) => {
   return [`  X Failed to log in to ${account}`, activeLine, ...errorLines];
 };
 
+const jsonStatus = (logins) => {
+  const hosts = Object.groupBy(logins.map(jsonOf), ({ host }) => host);
+  return { output: `${JSON.stringify({ hosts })}\n`, errors: logins.length === 0 ? noLogin : "" };
+};
+
+const textStatus = (logins) => {
+  const lines = Object.entries(Object.groupBy(logins, ({ host }) => host)).flatMap(([host, ofHost]) => [
+    host,
+    ...ofHost.flatMap(linesOf),
+  ]);
+  const text = lines.map((line) => `${line}\n`).join("") || noLogin;
+  const isLoggedIn = logins.length > 0 && logins.every(({ valid }) => valid);
+  return isLoggedIn ? { output: text } : { errors: text, exitCode: 1 };
+};
+
 const statusAnswer = ({ logins, output }, { hostname: host, json }) => {
+  if (json !== undefined && json !== "hosts") return refusal;
   if (output !== null) return { output };
   const listed = host === undefined ? logins : logins.filter((login) => login.host === host);
-  const errors = listed.length === 0 ? noLogin : "";
-  if (json !== undefined) {
-    const hosts = Object.groupBy(listed.map(jsonOf), (login) => login.host);
-    return { output: `${JSON.stringify({ hosts })}\n`, errors };
-  }
-  if (listed.length === 0) return { errors, exitCode: 1 };
-  const text = Object.entries(Object.groupBy(listed, (login) => login.host))
-    .flatMap(([name, ofHost]) => [name, ...ofHost.flatMap(linesOf)])
-    .map((line) => `${line}\n`)
-    .join("");
-  return listed.every(({ valid }) => valid) ? { output: text } : { errors: text, exitCode: 1 };
+  return json === undefined ? textStatus(listed) : jsonStatus(listed);
 };
 
 const tokenAnswer = ({ logins }, { hostname: host = "github.com", user }) => {
@@ -77,16 +84,10 @@ const readCommand = () => {
   const { words, options, answer } = command;
   try {
     const { values } = parseArgs({ args: args.slice(words.length), options });
-    const { json = "hosts" } = values;
-    return json === "hosts" ? { answer, values } : undefined;
+    return { answer, values };
   } catch {
     return undefined;
   }
-};
-
-const refusal = {
-  errors: `The \`gh\` of the fixture does not answer the command \`gh ${args.join(" ")}\`.\n`,
-  exitCode: 1,
 };
 
 const answerCommand = () => {

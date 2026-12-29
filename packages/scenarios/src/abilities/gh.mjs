@@ -38,6 +38,9 @@ import { leaveOut } from "./programs.mjs";
  *
  * `cogwork.program("gh", false)` takes the program out of the `PATH`, and the option `programs` does not.
  *
+ * A login shell of macOS puts the folders of `/etc/paths` and `/etc/paths.d` before the `PATH` that it gets. So a command
+ * in such a shell can find the `gh` of the machine.
+ *
  * @typedef {object} GhOptions
  * @property {GhState} [gh] The state of `gh` before the first start of the app.
  */
@@ -52,14 +55,7 @@ const fakeGh = path.join(import.meta.dirname, "../fake-gh.mjs");
 
 const stateFileOf = (instance) => path.join(instance.folder, "gh.json");
 
-const completeLogin = ({ host = "github.com", name, token, active, valid = true, error }) => ({
-  host,
-  name,
-  token,
-  active,
-  valid,
-  error,
-});
+const completeLogin = ({ host = "github.com", valid = true, ...login }) => ({ ...login, host, valid });
 
 const chooseActive = (loginsOfHost) => {
   const chosen = loginsOfHost.filter(({ active }) => active);
@@ -88,7 +84,7 @@ export default ability({
     await writeFile(
       path.join(instance.bin, "gh"),
       `#!/bin/sh\nexec '${process.execPath}' '${fakeGh}' '${stateFileOf(instance)}' '${hostsFile}' "$@"\n`,
-      { mode: 0o755 },
+      { flag: "wx", mode: 0o755 },
     );
   },
   verbs: ({ instance }) => ({

@@ -14,7 +14,8 @@ The change that removes it removes these things together:
 
 - `packages/decisions`, the script `decisions` of the root `package.json`, and its entry in `knip.json`;
 - the job `decisions` of `.github/workflows/pull-request.yml`;
-- the section "Decisions" of the root `AGENTS.md`, and the lines on rows in `packages/scenarios/AGENTS.md`;
+- the section "Decisions" of the root `AGENTS.md`, and the lines on rows in `packages/scenarios/AGENTS.md` and
+  `packages/scenarios/live-run.md`;
 - the fixture `ranSteps` and `declared-steps.ts` of `packages/scenarios`, which exist for the script;
 - the entry of the decisions that `pnpm scenarios:live` writes: `resultEntryOf` and `withResultEntry`
   of `packages/scenarios/src/live-run.ts`, the call in `live.mjs`, and `tags` of `ReportTest` in
