@@ -176,9 +176,9 @@ const checkMergeOfClient = Effect.fn("checkMergeOfClient")(function* (setup: Pul
 describe("the fake GitHub", () => {
   it.live("[FG-02] records a request that it has no answer for", () =>
     Effect.gen(function* () {
-      const { github, send } = yield* acquireFakeGitHub();
-      assert.deepStrictEqual(yield* send("/user"), [{ status: 200, body: '{"login":"cogwork-scenario"}' }]);
-      assert.deepStrictEqual(yield* send("/not-there"), [{ status: 404, body: '{"message":"Not Found"}' }]);
+      const { github, ask } = yield* makeGitHub();
+      assert.deepStrictEqual(yield* ask("/user"), { status: 200, body: { login: "cogwork-scenario" } });
+      assert.deepStrictEqual(yield* ask("/not-there"), { status: 404, body: { message: "Not Found" } });
       assert.deepStrictEqual(github.unanswered, ["GET /not-there"]);
     }).pipe(Effect.provide(NodeServices.layer)),
   );
