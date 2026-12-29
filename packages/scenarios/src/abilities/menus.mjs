@@ -1,6 +1,7 @@
 import { Effect, Schedule } from "effect";
 
 import { ability } from "../ability.mjs";
+import { readAgainWhenLost } from "../read-again.mjs";
 
 /**
  * The menu bar of the app, its right-click menu, and the state of its window. The menus are the ones of the machine,
@@ -121,18 +122,25 @@ const replaceMenus = ({ Menu }) => {
     item.click({}, window, window.webContents);
   };
 
+  const look = (path) => {
+    const { open } = rightClick;
+    const inOpenMenu = find(open?.menu, path);
+    const isInOpenMenu = inOpenMenu.item !== undefined;
+    const { item, isEnabled } = isInOpenMenu ? inOpenMenu : find(Menu.getApplicationMenu(), path);
+    if (item === undefined)
+      return { reason: "The menu bar does not have this path, and no open right-click menu has it." };
+    if (!isEnabled) return { reason: "The item is not enabled." };
+    return { item, open, isInOpenMenu };
+  };
+
   globalThis.cogworkMenus = {
     menuBar: () => treeOf(Menu.getApplicationMenu()),
     contextMenu: () => rightClick.last && treeOf(rightClick.last),
     closeOpenMenu: () => close(rightClick.open),
+    reasonAgainst: (path) => look(path).reason,
     click: (window, path) => {
-      const { open } = rightClick;
-      const inOpenMenu = find(open?.menu, path);
-      const isInOpenMenu = inOpenMenu.item !== undefined;
-      const { item, isEnabled } = isInOpenMenu ? inOpenMenu : find(Menu.getApplicationMenu(), path);
-      if (item === undefined)
-        return { reason: "The menu bar does not have this path, and no open right-click menu has it." };
-      if (!isEnabled) return { reason: "The item is not enabled." };
+      const { reason, item, open, isInOpenMenu } = look(path);
+      if (reason !== undefined) return { reason };
       requireAct(item);
 
       const verb = clipboardVerbs[item.role];
@@ -158,18 +166,28 @@ const readWindowState = (window) => {
 
 const browserWindowOf = ({ app, window }) => app.browserWindow(window);
 
-const clickOrFindVerb = (browserWindow, path) =>
+const failWith = (path, reason) =>
+  Effect.fail(
+    new Error(`\`clickMenuItem\` waited ${clickDeadline} for the item ${JSON.stringify(path)}. ${reason}`),
+  );
+
+const waitForItem = (browserWindow, path) =>
   Effect.promise(() =>
-    browserWindow.evaluate((window, labels) => globalThis.cogworkMenus.click(window, labels), path),
-  ).pipe(
+    readAgainWhenLost(() =>
+      browserWindow.evaluate((_window, labels) => globalThis.cogworkMenus.reasonAgainst(labels), path),
+    ),
+  ).pipe(Effect.flatMap((reason) => (reason === undefined ? Effect.void : failWith(path, reason))));
+
+// A click can do its act and lose its answer, so only the look before it can run again.
+const clickOrFindVerb = (browserWindow, path) =>
+  waitForItem(browserWindow, path).pipe(
+    Effect.andThen(
+      Effect.promise(() =>
+        browserWindow.evaluate((window, labels) => globalThis.cogworkMenus.click(window, labels), path),
+      ),
+    ),
     Effect.flatMap(({ reason, ...clicked }) =>
-      reason === undefined
-        ? Effect.succeed(clicked)
-        : Effect.fail(
-            new Error(
-              `\`clickMenuItem\` waited ${clickDeadline} for the item ${JSON.stringify(path)}. ${reason}`,
-            ),
-          ),
+      reason === undefined ? Effect.succeed(clicked) : failWith(path, reason),
     ),
     Effect.retry(Schedule.spaced("20 millis").pipe(Schedule.upTo({ duration: clickDeadline }))),
     Effect.runPromise,
@@ -178,8 +196,9 @@ const clickOrFindVerb = (browserWindow, path) =>
 export default ability({
   onStart: (app) => app.evaluate(replaceMenus),
   verbs: (context) => ({
-    menu: async () => context.app.evaluate(() => globalThis.cogworkMenus.menuBar()),
-    contextMenu: async () => context.app.evaluate(() => globalThis.cogworkMenus.contextMenu()),
+    menu: async () => readAgainWhenLost(() => context.app.evaluate(() => globalThis.cogworkMenus.menuBar())),
+    contextMenu: async () =>
+      readAgainWhenLost(() => context.app.evaluate(() => globalThis.cogworkMenus.contextMenu())),
     clickMenuItem: async (path) => {
       const { verb, isInOpenMenu } = await clickOrFindVerb(await browserWindowOf(context), path);
       if (verb === undefined) return;
@@ -188,11 +207,13 @@ export default ability({
     },
     zoom: async () => {
       const browserWindow = await browserWindowOf(context);
-      return browserWindow.evaluate(({ webContents }) => webContents.getZoomFactor());
+      return readAgainWhenLost(() =>
+        browserWindow.evaluate(({ webContents }) => webContents.getZoomFactor()),
+      );
     },
     windowState: async () => {
       const browserWindow = await browserWindowOf(context);
-      return browserWindow.evaluate(readWindowState);
+      return readAgainWhenLost(() => browserWindow.evaluate(readWindowState));
     },
   }),
 });
