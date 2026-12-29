@@ -238,6 +238,8 @@ conversation stay, because the thread can go back to it.
 - **Native conversation**: the copy of the conversation that a Harness keeps itself, which the
   native handle of a Session names. _Avoid_: native session.
 
+Proves: PH-52
+
 ## Considered options
 
 - **A summary that a model writes.** Rejected. It spends tokens with no choice of the person, and

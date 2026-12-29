@@ -28,8 +28,28 @@ const pullJson = {
   stack: { number: 3, position: 2, size: 2 },
 };
 
-const routes: ReadonlyArray<{ readonly path: RegExp; readonly body: Schema.Json }> = [
+const mergedBelow = {
+  data: {
+    repository: {
+      pullRequest0: {
+        number: below.number,
+        state: "MERGED",
+        headRefName: below.head,
+        baseRefName: "main",
+        mergedAt: "2026-11-01T12:00:00Z",
+        mergeCommit: { oid: "sha-merge" },
+      },
+    },
+  },
+};
+
+const routes: ReadonlyArray<{
+  readonly path: RegExp;
+  readonly query?: string;
+  readonly body: Schema.Json;
+}> = [
   { path: /^\/user$/, body: { login: "owner" } },
+  { path: /^\/graphql$/, query: "query PullStates(", body: mergedBelow },
   {
     path: /^\/graphql$/,
     body: {
@@ -50,16 +70,6 @@ const routes: ReadonlyArray<{ readonly path: RegExp; readonly body: Schema.Json 
       },
     },
   },
-  {
-    path: new RegExp(`/pulls/${below.number}$`),
-    body: {
-      head: { ref: below.head },
-      base: { ref: "main" },
-      merged: true,
-      merge_commit_sha: "sha-merge",
-      merged_at: "2026-11-01T12:00:00Z",
-    },
-  },
   { path: new RegExp(`/pulls/${above.number}$`), body: pullJson },
   { path: /\/stacks\/3$/, body: { pull_requests: [{ number: below.number }, { number: above.number }] } },
   { path: /\/pulls$/, body: [pullJson] },
@@ -68,9 +78,12 @@ const routes: ReadonlyArray<{ readonly path: RegExp; readonly body: Schema.Json 
   { path: /\/compare\/sha-merge\.\.\.sha-above$/, body: { status: "diverged" } },
 ];
 
+const answerTo = (pathname: string, sent: string) =>
+  json(routes.find(({ path, query = "" }) => path.test(pathname) && sent.includes(query))?.body ?? []);
+
 const github: typeof globalThis.fetch = (input, init) => {
-  const { pathname } = new URL(new Request(input, init).url);
-  return json(routes.find(({ path }) => path.test(pathname))?.body ?? []);
+  const request = new Request(input, init);
+  return request.text().then((sent) => answerTo(new URL(request.url).pathname, sent));
 };
 
 describe("daemon composition, Stacked follow-up", () => {

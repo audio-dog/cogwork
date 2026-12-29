@@ -9,6 +9,7 @@ it("[DF-06] keeps the session data and the crash dumps in the cache folder and l
   const { root } = adoptDataFolder({
     commandLine: { appendSwitch },
     getPath: () => "/home/person",
+    requestSingleInstanceLock: () => true,
     setPath,
   });
 

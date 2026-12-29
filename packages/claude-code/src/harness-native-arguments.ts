@@ -31,7 +31,10 @@ const gateHosts = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarness
 ];
 
 const sandboxNetwork = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {
-  const network = { allowedDomains: [...request.access.allowedDomains, ...gateHosts(request.mcp)] };
+  const network = {
+    allowedDomains: [...request.access.allowedDomains, ...gateHosts(request.mcp)],
+    allowLocalBinding: request.policy === "full",
+  };
   return request.access.allowedDomains.length === 0
     ? network
     : { ...network, allowMachLookup: goTlsMachServices };

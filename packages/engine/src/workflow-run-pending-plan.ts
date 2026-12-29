@@ -13,7 +13,7 @@ import * as Schema from "effect/Schema";
 
 import { Coordination } from "./coordination";
 import { WorkspaceRegistry } from "./registry-service";
-import { actionPlanCompletion, RunCompletionRoute } from "./run-completion";
+import { RunCompletionRoute } from "./run-completion";
 import { RunLedger } from "./run-ledger";
 import { RunRecorder } from "./run-recorder";
 import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
@@ -24,6 +24,7 @@ import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { executeAndReadWrittenItems } from "./workflow-action-plan-written-items";
 import { handOffAdmission, operationKeyOf } from "./workflow-run-admission";
 import type { PullRequestBuildInput, WorkflowRunAttempts } from "./workflow-run-attempts";
+import { make as makePlanCompletion } from "./workflow-run-plan-completion";
 
 const encodeDecision = Schema.encodeEffect(Schema.fromJsonString(Schema.JsonObject));
 
@@ -54,6 +55,7 @@ export const make = Effect.fn("WorkflowRun.makePendingPlans")(function* <E, R>({
   const actionPlans = yield* WorkflowActionPlanStore;
   const registry = yield* WorkspaceRegistry;
   const observationStore = yield* TriggerObservationStore;
+  const planCompletion = yield* makePlanCompletion;
 
   const currentPlan = Effect.fn("WorkflowRun.currentPlan")(function* (item: WorkItemRef, attempt: RunId) {
     const itemKey = keyOf(item);
@@ -166,10 +168,11 @@ export const make = Effect.fn("WorkflowRun.makePendingPlans")(function* <E, R>({
     admission: TriggerAdmission,
     execution: WorkflowActionPlanExecution,
   ) {
-    const { attempt, route } = actionPlanCompletion(execution);
+    const { attempt, route } = yield* planCompletion(plan, admission, execution);
     if (attempt === null) return;
+    const operation = operationKeyOf(admission, plan.operation);
     yield* coordination.recordAttempt(admission.event.key, {
-      operation: operationKeyOf(admission, plan.operation),
+      operation,
       ...attempt,
       lineage: admission.lineage,
     });
@@ -180,7 +183,7 @@ export const make = Effect.fn("WorkflowRun.makePendingPlans")(function* <E, R>({
       Replan: () => Effect.void,
       Park: () => Effect.void,
       Exhaust: () => Effect.void,
-      ParkStuck: () => Effect.void,
+      ParkStuck: ({ park }) => coordination.park(admission.event.key, park, operation),
       FanOut: () => Effect.void,
     });
   });
