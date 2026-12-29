@@ -1,0 +1,85 @@
+packages/engine/src/tracker-trigger-source-poll-state.ts
+  s_c0217b2ebf6179::t_ba74ec6a976d5b 116-119,121
+  s_c0217b2ebf6179::t_f6d246cbd72e9c 4-9,13-14,20,104-115,120,124,133-136
+packages/engine/src/github/label-application.ts
+  s_c0217b2ebf6179::t_f6d246cbd72e9c 1-18
+packages/engine/src/issue-tracker/issue-tracker.ts
+  s_c0217b2ebf6179::t_f6d246cbd72e9c 107-110,114,231
+packages/engine/src/github/host-blocked-issues.test.ts
+  s_c0217b2ebf6179::t_d995979fadc13d 25-30
+  s_c0217b2ebf6179::t_27d48e93dc196e 23-24,32,59-63,79-80,102,128-140
+  s_c0217b2ebf6179::t_fa50d8a9885b32 141-143
+packages/engine/src/github/client-responses.ts
+  s_c0217b2ebf6179::t_f6d246cbd72e9c 132
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_c0217b2ebf6179::t_d995979fadc13d 130-138
+packages/engine/src/github/trigger-source-bot-finding.test.ts
+  s_c0217b2ebf6179::t_69479cd84a0fea 1-19,22-44,46-64
+  s_c0217b2ebf6179::t_ba74ec6a976d5b 20-21,45
+packages/engine/src/tracker-trigger-source.test.ts
+  s_c0217b2ebf6179::t_bae93ed27dcdea 17
+packages/engine/src/github/request-count-fixtures.ts
+  s_c0217b2ebf6179::t_04a32fa8b81280 120,206
+packages/engine/src/issue-tracker/issue-tracker-router.test.ts
+  s_c0217b2ebf6179::t_d995979fadc13d 63-83
+packages/engine/src/github/host.ts
+  s_c0217b2ebf6179::t_f6d246cbd72e9c 39,278
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_c0217b2ebf6179::t_27d48e93dc196e 125
+packages/engine/src/tracker-trigger-source-labels.ts
+  s_c0217b2ebf6179::t_6920e2367fa889 1-50
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_c0217b2ebf6179::t_27d48e93dc196e 302-333,341-347
+  s_c0217b2ebf6179::t_d995979fadc13d 5,7,97,334-340,413-421
+packages/engine/src/github/client-issues.ts
+  s_c0217b2ebf6179::t_f6d246cbd72e9c 427
+packages/engine/src/github/client.ts
+  s_c0217b2ebf6179::t_f6d246cbd72e9c 65,157,172-173
+  s_c0217b2ebf6179::t_ba74ec6a976d5b 160,273-275
+packages/engine/src/daemon-composition-fixtures.ts
+  s_c0217b2ebf6179::t_04a32fa8b81280 194
+packages/engine/GLOSSARY-adapters.md
+  s_c0217b2ebf6179::t_df5202f050127b 10,14
+packages/engine/src/tracker-trigger-source-condition-state.test.ts
+  s_c0217b2ebf6179::t_6920e2367fa889 2-20,22-177
+  s_c0217b2ebf6179::t_bae93ed27dcdea 1,21
+packages/engine/src/github/client-blocked-issues.ts
+  s_c0217b2ebf6179::t_f6d246cbd72e9c 18-19,22,50,59-63,65
+packages/engine/src/tracker-trigger-source.ts
+  s_c0217b2ebf6179::t_6920e2367fa889 49,359-360
+  s_c0217b2ebf6179::t_d995979fadc13d 362
+  s_c0217b2ebf6179::t_f6d246cbd72e9c 57,60,189,248-261,263,350
+  s_c0217b2ebf6179::t_ba74ec6a976d5b 361
+packages/engine/src/github/trigger-source-read-now.test.ts
+  s_c0217b2ebf6179::t_27d48e93dc196e 21-23,33,41,44-51,57,60,81-95
+packages/engine/src/github/host-blocked-issues.ts
+  s_c0217b2ebf6179::t_f6d246cbd72e9c 10
+  s_c0217b2ebf6179::t_04a32fa8b81280 25-40,46
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_c0217b2ebf6179::t_04a32fa8b81280 172-178
+packages/engine/src/github/trigger-source-polling.test.ts
+  s_c0217b2ebf6179::t_d995979fadc13d 91-99,253-261
+packages/engine/src/provider-request-counts.test.ts
+  s_c0217b2ebf6179::t_04a32fa8b81280 41,323,331
+packages/engine/src/github/client.test.ts
+  s_c0217b2ebf6179::t_e5f6e1329a7c98 34,38-41,95,107-113
+  s_c0217b2ebf6179::t_f52dea04803b6f 114
+packages/engine/src/github/trigger-source-blocker-pull-requests.test.ts
+  s_c0217b2ebf6179::t_d995979fadc13d 70-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a678f0789d9e7c6791e83a89080475d3dff4e639",
+  "prompts": {},
+  "sessions": {
+    "s_c0217b2ebf6179": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25782d2e-a04d-44c9-87f5-88a424c5e0df",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
