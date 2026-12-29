@@ -1,0 +1,25 @@
+packages/decisions/AGENTS.md
+  s_c288688a69e068::t_5a3a4ad3f43456 17-18
+packages/scenarios/live-run.md
+  s_c288688a69e068::t_ccaa8c91a338be 92-93
+packages/scenarios/src/abilities/gh.mjs
+  s_c288688a69e068::t_354297f7b504f9 41-43,58,87
+packages/scenarios/src/fake-gh.mjs
+  s_c288688a69e068::t_4a440079731c9f 15-25,41-55,57,60,87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e3c8da97e190c3c661781e716bca59718045f6fe",
+  "prompts": {},
+  "sessions": {
+    "s_c288688a69e068": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "decfa263-9c6b-439a-adfb-a8f86043609d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
