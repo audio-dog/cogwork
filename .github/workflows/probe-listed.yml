@@ -1,0 +1,14 @@
+name: probe-listed
+run-name: "probe-listed action=${{ github.event.action }}"
+on:
+  pull_request:
+    branches: ["main"]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: "true"

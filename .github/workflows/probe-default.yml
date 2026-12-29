@@ -1,0 +1,13 @@
+name: probe-default
+run-name: "probe-default action=${{ github.event.action }}"
+on:
+  pull_request:
+    branches: ["main"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: "true"
