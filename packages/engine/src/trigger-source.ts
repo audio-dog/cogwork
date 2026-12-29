@@ -196,6 +196,10 @@ export interface TriggerSource<Report extends ConditionState | TriggerEvent = Co
     event: TriggerEvent,
     subscription: TriggerSubscription,
   ) => Effect.Effect<ItemRead, SourceFailure>;
+  readonly stillHolds?: (
+    event: TriggerEvent,
+    subscription: TriggerSubscription,
+  ) => Effect.Effect<boolean, SourceFailure>;
   readonly startOver?: (item: WorkItemKey) => Effect.Effect<void>;
   readonly readNow?: (item: WorkItemRef) => Effect.Effect<void>;
 }
@@ -283,6 +287,9 @@ export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
                 }),
               )
           : undefined,
+        stillHolds: (event, subscription) =>
+          grouped.find((source) => ownsEntry(source, event.entry))?.stillHolds?.(event, subscription) ??
+          Effect.succeed(false),
         startOver: (item) => startOverSources(grouped, item),
         readNow: (item) => readSourcesNow(grouped, item),
       }) satisfies TriggerSource,

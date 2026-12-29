@@ -28,7 +28,6 @@ import {
   refusalResumesSession,
 } from "./operation-result";
 import {
-  actionPlanCompletion,
   type CompletionAttempt,
   failedAttemptCompletion,
   fanOutCompletion,
@@ -48,6 +47,7 @@ import { buildWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { executeAndReadWrittenItems } from "./workflow-action-plan-written-items";
 import { actedAdmission, handOffAdmission, type operationKeyOf } from "./workflow-run-admission";
+import { make as makePlanCompletion } from "./workflow-run-plan-completion";
 
 const encodeActionPlan = Schema.encodeEffect(Schema.fromJsonString(WorkflowActionPlan));
 
@@ -148,6 +148,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   const actionPlans = yield* WorkflowActionPlanStore;
   const observationStore = yield* TriggerObservationStore;
   const triggerObservation = yield* TriggerObservation;
+  const planCompletion = yield* makePlanCompletion;
   const previousRefusals = yield* Ref.make<ReadonlyMap<string, PriorRefusal>>(new Map());
 
   const takePriorRefusal = (itemKey: string) =>
@@ -373,6 +374,13 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     });
   });
 
+  const executePlan = Effect.fn("WorkflowRun.executePlan")(
+    (actionPlan: WorkflowActionPlan, admission: TriggerAdmission) =>
+      Effect.flatMap(executeAndReadWrittenItems(actionPlan, admission), (execution) =>
+        planCompletion(actionPlan, admission, execution),
+      ),
+  );
+
   const settleCompletion = Effect.fn("WorkflowRun.settleCompletion")(function* (
     admission: TriggerAdmission,
     claimed: Ref.Ref<ClaimState>,
@@ -477,7 +485,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
       value: { object: actionPlan, raw: yield* encodeActionPlan(actionPlan).pipe(Effect.orDie) },
     };
     yield* recorder.record(run, actionPlanEvent);
-    const completion = actionPlanCompletion(yield* executeAndReadWrittenItems(actionPlan, admission));
+    const completion = yield* executePlan(actionPlan, admission);
     yield* settleCompletion(admission, claimed, accepted, completion);
     return yield* followCompletion(admission, accepted, completion, run.id);
   });
@@ -497,6 +505,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     declineLaunch,
     refusePreparation,
     recoverClaimed,
+    executePlan,
     settleCompletion,
     followCompletion,
     actOnResult,

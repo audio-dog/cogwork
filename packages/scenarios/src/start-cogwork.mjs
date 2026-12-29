@@ -15,8 +15,9 @@ import { fakeHarness } from "./live-harness.mjs";
  *   new Data folder.
  * @property {string} dataFolder The Data folder of the instance.
  * @property {import("./fake-github.mjs").FakeGitHub} github
- * @property {(turn: { result: object | null }) => Promise<void>} scriptTurn In a live run, the real
- *   model gives the result, and this does nothing.
+ * @property {(turn: { result: object | null, rerun?: { repository: string, run: number } }) => Promise<void>} scriptTurn
+ *   The turn runs the failed jobs of the CI run `rerun` again. In a live run, the real model does the
+ *   work and gives the result, and this does nothing.
  * @property {{ name: string, label: string }} harness The Harness that the Scenario drives: its name in
  *   the app, and its label in the window.
  * @property {number} turnTimeout The time in milliseconds that a step can wait for a turn of the Harness.

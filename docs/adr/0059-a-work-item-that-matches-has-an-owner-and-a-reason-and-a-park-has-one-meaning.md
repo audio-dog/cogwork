@@ -29,6 +29,10 @@
   reset time is its end. This is a fifth case in which Cogwork holds a Run back. For an account
   that is not installed or is signed out, Cogwork sends one notification and makes one entry in
   "Needs you".
+- **On `main` before the rework** (2026-12-28): "After each Run, the engine reads the item again" holds for
+  the conditions of a pull request. When the condition is still true, or when Cogwork cannot read the
+  pull request, the item is a Park with the reason `Stuck`. An issue is not read again, because
+  its label stays after a good Run.
 - **Changes:** the glossary terms **Park**, **Park reason**, **Handback record**, **Claim**,
   **Condition / occurrence** and **Source revision**. Each entry has a dated note. Each mechanism stays on `main` until the
   build ticket that replaces it closes.

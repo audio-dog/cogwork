@@ -209,7 +209,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
                       failIfUnavailable: true,
                       allowUnsandboxedCommands: false,
                       autoAllowBashIfSandboxed: !readOnly,
-                      network: { allowedDomains: [] },
+                      network: { allowedDomains: [], allowLocalBinding: !readOnly },
                       credentials: {
                         envVars: [
                           { name: "ANTHROPIC_API_KEY", mode: "deny" },
