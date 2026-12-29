@@ -18,7 +18,7 @@ import * as Ref from "effect/Ref";
 import * as BranchLeases from "./branch-lease";
 import { Coordination, fold } from "./coordination";
 import type { BranchDivergence, BranchPush, GitError } from "./git";
-import { IssueTracker, IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError } from "./issue-tracker/issue-tracker";
 import type { PublicationInput } from "./pull-request-publication";
 import { issue, openPullRequestIn, runBranch, workspace } from "./pull-request-publication-fixtures";
 import type { RestackInput } from "./restack-pull-request-tool";

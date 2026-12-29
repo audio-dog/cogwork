@@ -4,7 +4,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { IssueTrackerError } from "../issue-tracker";
+import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RequestCaller } from "../request-budget";
 import { isoMillis } from "../time";
 import type {

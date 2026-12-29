@@ -1,6 +1,6 @@
 import * as Effect from "effect/Effect";
 
-import { IssueTrackerError } from "../issue-tracker";
+import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "../projector";
 import type { OpenPullRequest, PullRequestStack } from "../source-control";
 import { type GitHubClientService, type GitHubRepoRef, type RawPull, trustedAuthor } from "./client";

@@ -19,7 +19,7 @@ import {
   type TrackerTargetFailure,
   type TrackerTargetRead,
   type TrackerTriggerRead,
-} from "../issue-tracker";
+} from "../issue-tracker/issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import type { RequestCaller } from "../request-budget";
 import { credentialAccountFor } from "./account";

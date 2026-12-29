@@ -21,7 +21,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
 
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import { ControlStore } from "./control-store";
 import {
   type CatalogEntry,

@@ -2,7 +2,7 @@ import { isTrackerItem, type TrackerItem } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { verifyPullRequest } from "./pull-request-publication";
 import { SourceControlProvider } from "./source-control";

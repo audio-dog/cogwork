@@ -22,6 +22,8 @@ export * from "./scheduler-defaults";
 export * from "./settings";
 export * from "./settings/definitions";
 export * from "./settings/resolve";
+export * from "./thread/thread-event";
+export * from "./thread/thread-fold";
 export * from "./trigger-catalog";
 export * from "./work-item";
 export * from "./workflow";

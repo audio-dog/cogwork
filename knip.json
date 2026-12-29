@@ -53,6 +53,14 @@
       "project": ["src/**/*.{ts,tsx}"],
       "includeEntryExports": true
     },
+    "packages/harness-claude": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["{scripts,src}/**/*.ts"]
+    },
+    "packages/harness-cursor": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["{scripts,src}/**/*.ts"]
+    },
     "packages/process-diagnostics": {
       "entry": ["src/**/*.test.{ts,tsx}"],
       "project": ["src/**/*.{ts,tsx}"]

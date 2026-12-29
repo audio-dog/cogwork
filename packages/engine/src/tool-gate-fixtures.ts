@@ -20,7 +20,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import { type GatedMcpServer, layer as toolGateLayer } from "./tool-gate";
 import type { GateMessage } from "./tool-gate-http";
 

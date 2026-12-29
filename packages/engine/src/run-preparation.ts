@@ -30,7 +30,7 @@ import { ContextAssembler } from "./context-assembler";
 import { ControlStore } from "./control-store";
 import { Coordination } from "./coordination";
 import { Harness } from "./harness";
-import { IssueTrackerError } from "./issue-tracker";
+import { IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { PluginManager } from "./plugin";
 import type { RegisteredWorkspace } from "./projector";
 import { resourceReferencesOf } from "./resource-references";

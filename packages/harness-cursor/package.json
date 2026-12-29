@@ -1,0 +1,26 @@
+{
+  "name": "@cogwork/harness-cursor",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "models:sync": "tsx scripts/sync-models.ts",
+    "models:check": "tsx scripts/sync-models.ts --check"
+  },
+  "dependencies": {
+    "@cogwork/contracts": "workspace:*",
+    "effect": "catalog:effect"
+  },
+  "devDependencies": {
+    "@cogwork/test-config": "workspace:*",
+    "@cogwork/types-config": "workspace:*",
+    "@effect/platform-node": "catalog:effect",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

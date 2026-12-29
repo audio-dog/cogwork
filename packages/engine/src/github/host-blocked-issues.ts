@@ -3,7 +3,7 @@ import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import type { LabelTimesAndBlockers } from "../issue-tracker";
+import type { LabelTimesAndBlockers } from "../issue-tracker/issue-tracker";
 import type { GitHubClientService, GitHubRepoRef } from "./client";
 import { blockedIssuesPerQuery, type RawBlockedIssue } from "./client-blocked-issues";
 import { blockerIdOf, issueNumberOf, itemId } from "./host-item-ids";
