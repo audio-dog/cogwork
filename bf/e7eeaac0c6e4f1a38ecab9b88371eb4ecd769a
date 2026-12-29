@@ -1,0 +1,27 @@
+packages/engine/src/daemon-composition-behind-merged.test.ts
+  s_a62c1e61445231::t_cee1df683e579e 81-83,85-86
+  s_a62c1e61445231::t_817cc7c3ecb250 31-50,52
+packages/engine/src/github/client-pulls.ts
+  s_a62c1e61445231::t_a150d5aa871893 5,410-417
+  s_a62c1e61445231::t_b257de7b2fb2f7 418
+packages/engine/src/github/client-pulls.test.ts
+  s_a62c1e61445231::t_76f6458c98d653 260-284
+packages/engine/src/github/client-responses.ts
+  s_a62c1e61445231::t_f169bd80d68978 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bfe7eeaac0c6e4f1a38ecab9b88371eb4ecd769a",
+  "prompts": {},
+  "sessions": {
+    "s_a62c1e61445231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c8aad86-8277-482f-8bfb-c55a728c8b79",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
