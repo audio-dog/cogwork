@@ -237,6 +237,7 @@ const stackedScenario = () => {
         branch: options?.branch ?? BranchName.make("unnamed"),
         path: "/worktrees/2",
         created: true,
+        shared: false,
         operationInProgress: null,
       });
     },
