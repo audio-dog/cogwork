@@ -384,6 +384,7 @@ const NativeSettings = Schema.fromJsonString(
       autoAllowBashIfSandboxed: Schema.Boolean,
       network: Schema.Struct({
         allowedDomains: Schema.Array(Schema.String),
+        allowLocalBinding: Schema.Boolean,
         allowMachLookup: Schema.optionalKey(Schema.Array(Schema.String)),
       }),
       credentials: Schema.Struct({
