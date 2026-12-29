@@ -1,0 +1,31 @@
+packages/harness/src/handoff/handoff-selection.ts
+  s_ab826e0002c15b::t_6282f2904994bd 1-7,139
+packages/harness/src/handoff/handoff-text.ts
+  s_ab826e0002c15b::t_5800c2d0cc7cd6 28-29,49-54,93,103,123,132,141-142
+packages/harness/src/handoff/handoff-text.test.ts
+  s_56146b7d909abf::t_2e3e1f874be1ff 39-40,53-54,65,68,100,104,115,126,148,152,156,160,164,168,172,176,178-183,188-189,195,199,206-308
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a1b91160834411618cd67c4b4d13d31579d38eb5",
+  "prompts": {},
+  "sessions": {
+    "s_56146b7d909abf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79690b35-c502-434a-8bce-35bf0cd1fd75",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ab826e0002c15b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7652d14-d652-4132-b430-1e8a2a32b200",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
