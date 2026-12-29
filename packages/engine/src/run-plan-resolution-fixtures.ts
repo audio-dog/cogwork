@@ -183,6 +183,7 @@ export const issueFacts = Effect.fn("RunPlanResolutionTest.issueFacts")(function
     },
     handback: null,
     gitOperationInProgress: null,
+    sharesWorktree: false,
     skills: [
       RunPlanContributionMember.make({ identity: "skill:tdd", name: "tdd", source: "/skills/tdd/SKILL.md" }),
     ],

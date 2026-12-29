@@ -250,6 +250,7 @@ export const make = Effect.gen(function* () {
       claim,
       handback: prepared.handback,
       gitOperationInProgress: prepared.checkout.operationInProgress,
+      sharesWorktree: prepared.checkout.shared,
       skills,
       mcp: prepared.mcp,
       subagents: prepared.subagents,

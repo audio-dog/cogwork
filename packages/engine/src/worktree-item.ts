@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 
 import type { GitService } from "./git";
 
-interface ItemWorktreeLocation {
+export interface ItemWorktreeLocation {
   readonly repoPath: string;
   readonly path: string;
   readonly remote: string;
