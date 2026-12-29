@@ -1,0 +1,19 @@
+packages/scenarios/src/fake-github.test.ts
+  s_ab826e0002c15b::t_780ac266f8895c 169,190-191,193,195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7016bbf5df982fcc910c4a6c91dca2d2ddd38357",
+  "prompts": {},
+  "sessions": {
+    "s_ab826e0002c15b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7652d14-d652-4132-b430-1e8a2a32b200",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
