@@ -1,0 +1,25 @@
+packages/scenarios/src/follow-up-shares-a-worktree.scenario.mjs
+  s_ab826e0002c15b::t_671eb8935b90cf 22-24
+  s_ab826e0002c15b::t_ac8d31c5a270ef 1-9,11-21,25
+  s_ab826e0002c15b::t_a1512becac46c4 10
+packages/scenarios/src/fake-github.mjs
+  s_ab826e0002c15b::t_8ad31bc9d828c8 123
+  s_ab826e0002c15b::t_ac8d31c5a270ef 416-417
+  s_ab826e0002c15b::t_3c325bfd3f94ac 418
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9b34d7a86cce6fd1a7ac667fcb275aa33a0a3035",
+  "prompts": {},
+  "sessions": {
+    "s_ab826e0002c15b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7652d14-d652-4132-b430-1e8a2a32b200",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
