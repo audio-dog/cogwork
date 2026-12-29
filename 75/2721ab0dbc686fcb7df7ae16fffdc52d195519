@@ -1,0 +1,36 @@
+packages/scenarios/AGENTS.md
+  s_a62c1e61445231::t_f8f1818b0db522 34
+  s_a62c1e61445231::t_e730695d78a000 35
+packages/scenarios/src/fake-github.mjs
+  s_a62c1e61445231::t_e730695d78a000 349-360
+packages/scenarios/src/failed-check-starts-a-run.scenario.mjs
+  s_a62c1e61445231::t_0f6e94571ec2b1 2,7,24,27
+  s_a62c1e61445231::t_e730695d78a000 15
+packages/scenarios/src/stacked-follow-up.mjs
+  s_a62c1e61445231::t_9358b2f82dc31e 1-56
+packages/scenarios/src/check-still-failed-after-a-run.scenario.mjs
+  s_a62c1e61445231::t_07ad027878ea8d 1-25
+packages/scenarios/src/start-cogwork.mjs
+  s_a62c1e61445231::t_e730695d78a000 18-20
+packages/scenarios/src/instance.mjs
+  s_a62c1e61445231::t_e730695d78a000 88
+packages/claude-code/src/fixtures/fake-claude.mjs
+  s_a62c1e61445231::t_e730695d78a000 162-167,170-171
+  s_a62c1e61445231::t_dfef2835475ee0 168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "752721ab0dbc686fcb7df7ae16fffdc52d195519",
+  "prompts": {},
+  "sessions": {
+    "s_a62c1e61445231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c8aad86-8277-482f-8bfb-c55a728c8b79",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
