@@ -1,0 +1,14 @@
+name: Probe Event Name
+run-name: "probe action=${{ github.event.action }} stack=${{ github.event.pull_request.stack.base.ref }}"
+on:
+  pull_request:
+    branches: ["main"]
+    types: [opened, synchronize, reopened, edited, ready_for_review, labeled, converted_to_draft]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: 'true'
