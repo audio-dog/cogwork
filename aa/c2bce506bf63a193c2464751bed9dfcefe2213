@@ -1,0 +1,185 @@
+apps/cli/src/process-profile-ipc.test.ts
+  s_4fa3a7c5ade76d::t_f6cb447a5e18d0 39-57,59,61,63-65
+apps/desktop/src/main/data-folder.test.ts
+  s_4fa3a7c5ade76d::t_72af7ef178f858 12
+apps/desktop/src/main/data-folder.ts
+  s_4fa3a7c5ade76d::t_467fac00bf9493 9,24-30,38,41-45
+apps/desktop/src/main/index.ts
+  s_4fa3a7c5ade76d::t_9d778d22c3f136 35,63,371
+apps/desktop/src/main/user-data-folder.test.ts
+  s_4fa3a7c5ade76d::t_893e058616c161 1-72
+configs/lint/tests/harness-model-files.test.mjs
+  s_4fa3a7c5ade76d::t_5513e963420d7d 25,61-83
+configs/lint/tests/portable-handoff.test.mjs
+  s_4fa3a7c5ade76d::t_7d76039d6395fc 1-93
+docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md
+  s_4fa3a7c5ade76d::t_c0891f46971cb8 32-35
+docs/adr/0068-a-portable-handoff-gives-a-session-the-part-of-the-conversation-that-it-did-not-see.md
+  s_4fa3a7c5ade76d::t_7e640a29ac66d3 241-242
+docs/decisions/rows/chat-verification-proof-assumptions-2.json
+  s_4fa3a7c5ade76d::t_9a9b3d12c05b61 124
+docs/spec/chat/verification-proof-4.md
+  s_4fa3a7c5ade76d::t_187b418180f14b 18
+knip.json
+  s_4fa3a7c5ade76d::t_14a6846a6845e7 60-63
+packages/claude-code/src/fixtures/fake-claude.mjs
+  s_4fa3a7c5ade76d::t_944bbdadb34a96 162-168,170-171
+packages/claude-code/src/harness-environment.test.ts
+  s_4fa3a7c5ade76d::t_685a7cf13aec9e 106-109,186
+packages/claude-code/src/harness-fixtures.ts
+  s_4fa3a7c5ade76d::t_c9e43410cfaab4 387
+packages/claude-code/src/harness-host.test.ts
+  s_4fa3a7c5ade76d::t_2392f681ad772c 212
+packages/claude-code/src/harness-native-arguments.ts
+  s_4fa3a7c5ade76d::t_0d47a02e7e74dd 34-37
+packages/contracts/GLOSSARY-triggers.md
+  s_4fa3a7c5ade76d::t_bbbed5f10676e2 17
+packages/contracts/src/index.ts
+  s_4fa3a7c5ade76d::t_54104590155453 25,28-33
+packages/contracts/src/thread/cogwork-events.ts
+  s_4fa3a7c5ade76d::t_e375c8c7b1fd5e 1-25
+packages/contracts/src/thread/thread-fold-fixtures.ts
+  s_4fa3a7c5ade76d::t_d344e253b0723d 4,14-16,24-26,40-50,53-58,62-63,67-74,114,117,119-123,127,135,144-295
+packages/contracts/src/thread/thread-fold-operations.test.ts
+  s_4fa3a7c5ade76d::t_3c04b5eff0ce12 1-260
+packages/contracts/src/thread/thread-fold.ts
+  s_4fa3a7c5ade76d::t_1bb264c12f1b68 14,16,33-41,44-46,58,62,64,68,70,74-85,88-107,125,127-131,139,141,157-164,166-167,170,174-176,190-225,227,238-239,242-243,249-269,277,280-291,296-298,300-301,305,307-318,323-326,338-341,357-377,383,385
+packages/contracts/src/thread/thread-turns.ts
+  s_4fa3a7c5ade76d::t_0552f8f69010f2 1-142
+packages/cursor-acp/GLOSSARY.md
+  s_4fa3a7c5ade76d::t_bd3fb6a5d6e915 21
+packages/cursor-acp/package.json
+  s_4fa3a7c5ade76d::t_fb441d63049497 13,19
+packages/cursor-acp/src/harness-registry.test.ts
+  s_4fa3a7c5ade76d::t_662b1d314446c0 3
+packages/cursor-acp/src/harness.test.ts
+  s_4fa3a7c5ade76d::t_3b70ee4845ee10 25,53-58
+packages/cursor-acp/src/harness.ts
+  s_4fa3a7c5ade76d::t_0ecadbe62e50f3 9-16,317-320
+packages/cursor-acp/src/index.ts
+  s_4fa3a7c5ade76d::t_26f03f961a0240 3-4,6,9-11
+packages/cursor-acp/tsconfig.json
+  s_4fa3a7c5ade76d::t_d57eca861dc426 3
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  s_4fa3a7c5ade76d::t_3b531a886e5622 29,31,87,89,107,109,111
+packages/engine/operating-instructions/follow-up-agent/LOCAL-GATE.md
+  s_4fa3a7c5ade76d::t_19d3461d8e258f 1-49
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  s_4fa3a7c5ade76d::t_f412b9036de63b 30
+packages/engine/operating-instructions/shared/stack-rules/STACK-RULES.md
+  s_4fa3a7c5ade76d::t_f2b3a9ce8068a6 148-149
+packages/engine/operating-instructions/stacked-follow-up-agent/INSTRUCTIONS.md
+  s_4fa3a7c5ade76d::t_94eeecd89c1397 40,43,120,122,124
+packages/engine/operating-instructions/stacked-follow-up-agent/LOCAL-GATE.md
+  s_4fa3a7c5ade76d::t_023491dda16023 39,41,43-49
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_4fa3a7c5ade76d::t_3a2fe492b84ace 36
+packages/engine/src/ci.test.ts
+  s_4fa3a7c5ade76d::t_ab71d37117e75b 3,12-26,69-78
+packages/engine/src/ci.ts
+  s_4fa3a7c5ade76d::t_d3a1609fbabaac 19-22,33-37,46
+packages/engine/src/coordination.ts
+  s_4fa3a7c5ade76d::t_12b0fa0e0de1ee 361,433,436
+packages/engine/src/daemon-composition-behind-merged.test.ts
+  s_4fa3a7c5ade76d::t_8e3e1487260e83 31-50,52,81-83,85-86
+packages/engine/src/github/client-pulls.test.ts
+  s_4fa3a7c5ade76d::t_4bd44edac74f8e 260-284
+packages/engine/src/github/client-pulls.ts
+  s_4fa3a7c5ade76d::t_f6783b00d79ce6 5,410-418
+packages/engine/src/github/client-responses.ts
+  s_4fa3a7c5ade76d::t_e26f02c683a0e9 8
+packages/engine/src/github/pull-request-conflicts.ts
+  s_4fa3a7c5ade76d::t_e9100f5824e5ac 1-33
+packages/engine/src/github/pull-request-prose.ts
+  s_4fa3a7c5ade76d::t_bf79b516815ca7 4,204
+packages/engine/src/github/pull-request-read-plan.ts
+  s_4fa3a7c5ade76d::t_4364eee4ed2c7d 4,64
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_4fa3a7c5ade76d::t_df55e30fbfd5c6 1,51,59,72,423-436,450-454,463-501,542-545
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_4fa3a7c5ade76d::t_1179e16ff29642 110-141
+packages/engine/src/github/trigger-source-pull-request-read.test.ts
+  s_4fa3a7c5ade76d::t_a03116e7da6af3 145-248
+packages/engine/src/run-completion.ts
+  s_4fa3a7c5ade76d::t_c7f4a6d9de83c0 36,83,85,91-103
+packages/engine/src/triggers/trigger-observation-admit.ts
+  s_4fa3a7c5ade76d::t_56ec17fd9f4958 3,237-249
+packages/engine/src/triggers/trigger-observation-open-reason.test.ts
+  s_4fa3a7c5ade76d::t_7321a4c405ac1b 1-87
+packages/engine/src/triggers/trigger-observation.ts
+  s_4fa3a7c5ade76d::t_56a4031448f48c 13,42,75,114,135
+packages/engine/src/triggers/trigger-source.ts
+  s_4fa3a7c5ade76d::t_2903dce070c507 199-202,290-292
+packages/engine/src/workflow-run-attempts.ts
+  s_4fa3a7c5ade76d::t_4edb90cb71c71e 50,151,377-383,488,508
+packages/engine/src/workflow-run-fixtures.ts
+  s_4fa3a7c5ade76d::t_5f8591012bcef7 18,130,225,317
+packages/engine/src/workflow-run-pending-plan.ts
+  s_4fa3a7c5ade76d::t_8f86823c7d36b9 16,27,58,171,173,175,186
+packages/engine/src/workflow-run-plan-completion.ts
+  s_4fa3a7c5ade76d::t_8f3c2aaa36d4ab 1-27
+packages/engine/src/workflow-run-still-open.test.ts
+  s_4fa3a7c5ade76d::t_214de5627439d0 1-101
+packages/engine/src/workflow-run.ts
+  s_4fa3a7c5ade76d::t_6fc6704c82cdcf 34,104,151
+packages/harness-cursor/package.json
+  s_4fa3a7c5ade76d::t_61aaebfa36d9a2 1-26
+packages/harness-cursor/scripts/sync-models.ts
+  s_4fa3a7c5ade76d::t_aae30005302e75 83,151
+packages/harness-cursor/src/index.ts
+  s_4fa3a7c5ade76d::t_b634c2b8474996 1-8
+packages/harness-cursor/src/models.generated.ts
+  s_4fa3a7c5ade76d::t_8a500c936df753 1
+packages/harness-cursor/tsconfig.json
+  s_4fa3a7c5ade76d::t_f9a823056bda0d 1-5
+packages/harness-cursor/vitest.config.ts
+  s_4fa3a7c5ade76d::t_f9ffc9fec16a66 1
+packages/harness/package.json
+  s_4fa3a7c5ade76d::t_d617a9ef91783d 24
+packages/harness/src/handoff/handoff-budget.ts
+  s_4fa3a7c5ade76d::t_4de355f91e4aa8 1-7
+packages/harness/src/handoff/handoff-selection.test.ts
+  s_4fa3a7c5ade76d::t_f2b668d8eb8ed2 1-224
+packages/harness/src/handoff/handoff-selection.ts
+  s_4fa3a7c5ade76d::t_aa3e0edb5468bd 1-149
+packages/harness/src/handoff/handoff-text.test.ts
+  s_4fa3a7c5ade76d::t_181fe75e547ebc 1-201
+packages/harness/src/handoff/handoff-text.ts
+  s_4fa3a7c5ade76d::t_fa23a6a29b69dd 1-134
+packages/harness/src/index.ts
+  s_4fa3a7c5ade76d::t_51954d30e7a2b2 5-6
+packages/harness/tsconfig.json
+  s_4fa3a7c5ade76d::t_039cda7fab9454 3-5
+packages/scenarios/AGENTS.md
+  s_4fa3a7c5ade76d::t_356190926b6c42 34-35
+packages/scenarios/src/check-still-failed-after-a-run.scenario.mjs
+  s_4fa3a7c5ade76d::t_d39c8d5b27d8e2 1-25
+packages/scenarios/src/failed-check-starts-a-run.scenario.mjs
+  s_4fa3a7c5ade76d::t_27c6333c145cb5 2,7,15,24,27
+packages/scenarios/src/fake-github.mjs
+  s_4fa3a7c5ade76d::t_0c71c9e7836ff7 349-360
+packages/scenarios/src/instance.mjs
+  s_4fa3a7c5ade76d::t_a26404fd37557c 88
+packages/scenarios/src/stacked-follow-up.mjs
+  s_4fa3a7c5ade76d::t_e77e19b83b2aae 1-56
+packages/scenarios/src/start-cogwork.mjs
+  s_4fa3a7c5ade76d::t_cfd3c3a79220c9 18-20
+pnpm-lock.yaml
+  s_4fa3a7c5ade76d::t_6180079b2f394a 760-762,938-940,989-1013
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aac2bce506bf63a193c2464751bed9dfcefe2213",
+  "prompts": {},
+  "sessions": {
+    "s_4fa3a7c5ade76d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68b3b403-750c-4914-a2a9-d2cfff1cd2fe",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
