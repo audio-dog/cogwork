@@ -1,0 +1,50 @@
+packages/engine/src/workflow-run-checkout.test.ts
+  s_c0217b2ebf6179::t_b72863e21db5d0 275,280-281,286,290-291
+  s_c0217b2ebf6179::t_4d5e2da06cf1d3 220-221,224-226,254,260,266,279,282-283,289,311,317,323,329,333-334,337,342,356-357,360
+packages/engine/GLOSSARY-runs.md
+  s_c0217b2ebf6179::t_f21fa0a968ca59 19
+packages/engine/src/operation-result.ts
+  s_c0217b2ebf6179::t_0f9a9755006a1c 26,150-151,154-161,164-175,188
+  s_c0217b2ebf6179::t_b72863e21db5d0 130-131,152-153
+packages/engine/src/workflow-run-attempts.ts
+  s_c0217b2ebf6179::t_ba74ec6a976d5b 91,93-94,97-100
+  s_c0217b2ebf6179::t_0f9a9755006a1c 83,95
+  s_c0217b2ebf6179::t_c23a40e46f2f3a 152-155
+  s_c0217b2ebf6179::t_194bcc048945b5 10,12,18,31,84-85,90,92,102-105,147-151,156-157,170,172-173,175-182,340,342-344,346,348-349,524
+  s_c0217b2ebf6179::t_a7a7ce59261ce4 96
+packages/engine/src/operation-result.test.ts
+  s_c0217b2ebf6179::t_4d5e2da06cf1d3 12,127,131
+packages/engine/src/workflow-run-retry.test.ts
+  s_c0217b2ebf6179::t_6920e2367fa889 33,463
+packages/engine/src/run-plan-resolution.ts
+  s_c0217b2ebf6179::t_194bcc048945b5 126,272,274-278,342
+packages/engine/src/workflow-run-documents-fixtures.ts
+  s_c0217b2ebf6179::t_6920e2367fa889 275-280
+packages/engine/src/workflow-run-stuck.test.ts
+  s_c0217b2ebf6179::t_6920e2367fa889 1-176
+packages/engine/src/workflow-run.ts
+  s_c0217b2ebf6179::t_194bcc048945b5 95,226-227,238,258,334,456
+  s_c0217b2ebf6179::t_8e3f0dfb86136b 12
+  s_c0217b2ebf6179::t_ba74ec6a976d5b 335-336
+  s_c0217b2ebf6179::t_0f9a9755006a1c 32-38,256,337-339
+packages/engine/src/run-plan-resolution-fixtures.ts
+  s_c0217b2ebf6179::t_194bcc048945b5 177
+docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md
+  s_c0217b2ebf6179::t_e338df54e5f3fd 36-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4bdfe76ea73899fdb6125b0af29b3ba31ca1367b",
+  "prompts": {},
+  "sessions": {
+    "s_c0217b2ebf6179": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25782d2e-a04d-44c9-87f5-88a424c5e0df",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
