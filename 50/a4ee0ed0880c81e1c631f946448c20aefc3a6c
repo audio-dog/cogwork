@@ -1,0 +1,19 @@
+packages/contracts/src/run-plan.ts
+  s_ab826e0002c15b::t_1c8049d42a5a85 128-129,139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "50a4ee0ed0880c81e1c631f946448c20aefc3a6c",
+  "prompts": {},
+  "sessions": {
+    "s_ab826e0002c15b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7652d14-d652-4132-b430-1e8a2a32b200",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}

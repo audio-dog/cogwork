@@ -1,0 +1,19 @@
+packages/engine/src/worktree-item.ts
+  s_ab826e0002c15b::t_8ad31bc9d828c8 14,18-28,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3d1b31597c1ee2d111280591cf3e32303ba88979",
+  "prompts": {},
+  "sessions": {
+    "s_ab826e0002c15b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7652d14-d652-4132-b430-1e8a2a32b200",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
