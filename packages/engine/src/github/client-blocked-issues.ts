@@ -15,8 +15,11 @@ const Blocker = Schema.Struct({
   repository: Schema.Struct({ nameWithOwner: Schema.String }),
 });
 
+const Actor = Schema.Struct({ __typename: Schema.String, login: Schema.String });
+
 const LabeledEvent = Schema.Struct({
   createdAt: Schema.String,
+  actor: Schema.NullOr(Actor),
   label: Schema.Struct({ name: Schema.String, updatedAt: Schema.NullOr(Schema.String) }),
 });
 
@@ -44,7 +47,7 @@ const blockedIssueFields = `
       }
       timelineItems(itemTypes: [LABELED_EVENT], last: 100) {
         pageInfo { hasPreviousPage }
-        nodes { ... on LabeledEvent { createdAt label { name updatedAt } } }
+        nodes { ... on LabeledEvent { createdAt actor { __typename login } label { name updatedAt } } }
       }`;
 
 const isWhole = ({ blockedBy, timelineItems }: typeof BlockedIssue.Type) =>
@@ -53,8 +56,13 @@ const isWhole = ({ blockedBy, timelineItems }: typeof BlockedIssue.Type) =>
   !blockedBy.nodes.includes(null) &&
   !timelineItems.nodes.includes(null);
 
-const labelEvent = ({ createdAt, label }: typeof LabeledEvent.Type) => ({
+// GraphQL gives the login of a bot without the suffix of REST, and a person can have that login.
+const restLoginOf = ({ __typename, login }: typeof Actor.Type) =>
+  __typename === "Bot" ? `${login}[bot]` : login;
+
+const labelEvent = ({ createdAt, actor, label }: typeof LabeledEvent.Type) => ({
   labelName: label.name,
+  actorLogin: actor && restLoginOf(actor),
   createdAtMillis: millisFromIso(createdAt),
   labelChangedLater: label.updatedAt === null || millisFromIso(label.updatedAt) > millisFromIso(createdAt),
 });

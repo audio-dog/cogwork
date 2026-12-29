@@ -169,7 +169,13 @@ const githubRepository = () => {
       path: /\/issues\/(\d+)\/events$/,
       respond: () =>
         json([
-          { id: 1, event: "labeled", label: { name: "ready-for-agent" }, created_at: "2026-11-01T12:00:00Z" },
+          {
+            id: 1,
+            event: "labeled",
+            label: { name: "ready-for-agent" },
+            actor: { login: "maintainer" },
+            created_at: "2026-11-01T12:00:00Z",
+          },
         ]),
     },
     {

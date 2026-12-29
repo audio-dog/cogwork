@@ -22,47 +22,43 @@ const inlineMcpConfig = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalH
   return inlineJson({ mcpServers: Object.fromEntries(servers.map(mcpServerEntry)) });
 };
 
-// Go CLIs such as `gh` verify TLS through macOS trustd. Claude Code's Seatbelt profile blocks that
-// lookup by default, and `gh` then fails with `x509: OSStatus -26276`.
-const goTlsMachServices = ["com.apple.trustd.agent"];
-
 const gateHosts = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarnessMcpServer>) => [
   ...new Set(servers.map(({ endpoint }) => new URL(endpoint).hostname)),
 ];
 
-const sandboxNetwork = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {
-  const network = {
+// Claude Code's Seatbelt profile refuses `mach-register`, and no setting permits it, so Electron cannot
+// start in this sandbox.
+const readOnlySandbox = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => ({
+  enabled: true,
+  failIfUnavailable: true,
+  allowUnsandboxedCommands: false,
+  autoAllowBashIfSandboxed: false,
+  network: {
     allowedDomains: [...request.access.allowedDomains, ...gateHosts(request.mcp)],
-    allowLocalBinding: request.policy === "full",
-  };
-  return request.access.allowedDomains.length === 0
-    ? network
-    : { ...network, allowMachLookup: goTlsMachServices };
-};
+    allowLocalBinding: false,
+  },
+  credentials: {
+    envVars: [
+      { name: "ANTHROPIC_API_KEY", mode: "deny" },
+      { name: "ANTHROPIC_AUTH_TOKEN", mode: "deny" },
+    ],
+  },
+});
 
-const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) =>
-  inlineJson({
+const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {
+  const settings = {
     // `attribution: false` needs Claude Code 2.1.281; an earlier version rejects it and drops every
-    // setting in this argument, the sandbox included.
+    // setting in this argument, the deny rules included.
     attribution: { commit: "", pr: "", sessionUrl: false },
     permissions: {
       allow: request.mcp.map(({ name }) => `mcp__${name}`),
       deny: (request.access.policy.commands?.deny ?? []).map((rule) => `Bash(${rule})`),
     },
-    sandbox: {
-      enabled: true,
-      failIfUnavailable: true,
-      allowUnsandboxedCommands: false,
-      autoAllowBashIfSandboxed: request.policy === "full",
-      network: sandboxNetwork(request),
-      credentials: {
-        envVars: [
-          { name: "ANTHROPIC_API_KEY", mode: "deny" },
-          { name: "ANTHROPIC_AUTH_TOKEN", mode: "deny" },
-        ],
-      },
-    },
-  });
+  };
+  return inlineJson(
+    request.policy === "read-only" ? { ...settings, sandbox: readOnlySandbox(request) } : settings,
+  );
+};
 
 export const claudeExecutableFor = (
   executable: string,
