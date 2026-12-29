@@ -1,7 +1,6 @@
 name: Pull Request Checks
 
 on:
-  # No `types` here: a pull request that joins a stack sends `reopened`, and not `opened`.
   pull_request:
     branches: ["main"]
   merge_group:
