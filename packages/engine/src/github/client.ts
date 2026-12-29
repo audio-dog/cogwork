@@ -62,6 +62,7 @@ export interface RawIssueEvent {
   readonly id: number;
   readonly event: string;
   readonly labelName: string | null;
+  readonly actorLogin: string | null;
   readonly createdAtMillis: number;
 }
 
@@ -153,10 +154,10 @@ const reviewDecisionOf = (reviews: ReadonlyArray<RawReview>): ReviewDecision => 
 
 interface GitHubAuthor {
   readonly authorLogin: string;
-  readonly authorAssociation: string;
+  readonly authorAssociation?: string;
 }
 
-// GitHub gives no other association to an account that can push, so only these need the permission read.
+// GitHub gives no other association to an account that can push.
 const writeAccessAssociations = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 
 // GitHub reports `maintain` as `write`, and `triage` as `read`.
@@ -168,7 +169,8 @@ const settledTrust: ReadonlyArray<{
 }> = [
   { holds: ({ authorLogin }, actorLogin) => authorLogin === actorLogin, trusted: Effect.succeed(true) },
   {
-    holds: ({ authorAssociation }) => !writeAccessAssociations.has(authorAssociation),
+    holds: ({ authorAssociation }) =>
+      authorAssociation !== undefined && !writeAccessAssociations.has(authorAssociation),
     trusted: Effect.succeed(false),
   },
 ];
@@ -268,7 +270,9 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       send(
         key,
         HttpClientRequest.get(repoPath(key, `/collaborators/${encodeURIComponent(key.login)}/permission`)),
-        (response) => response.json,
+        // GitHub answers 404 for an actor that is not a user, such as `Copilot`.
+        (response) => (response.status === 404 ? Effect.succeed({ permission: "none" }) : response.json),
+        [404],
       ),
     );
     const { permission } = yield* Effect.mapError(decodeCollaboratorPermission(json), toUnavailable);

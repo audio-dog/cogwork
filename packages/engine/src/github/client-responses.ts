@@ -129,6 +129,7 @@ export const IssueEventSchema = Schema.Struct({
   id: Schema.Finite,
   event: Schema.String,
   label: Schema.optional(Schema.NullOr(Schema.Struct({ name: Schema.String }))),
+  actor: Schema.optional(Schema.NullOr(Schema.Struct({ login: Schema.String }))),
   created_at: Schema.String,
 });
 

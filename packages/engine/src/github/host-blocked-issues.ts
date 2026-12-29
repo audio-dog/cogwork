@@ -7,6 +7,7 @@ import type { LabelTimesAndBlockers } from "../issue-tracker/issue-tracker";
 import type { GitHubClientService, GitHubRepoRef } from "./client";
 import { blockedIssuesPerQuery, type RawBlockedIssue } from "./client-blocked-issues";
 import { blockerIdOf, issueNumberOf, itemId } from "./host-item-ids";
+import { labelApplicationOf } from "./label-application";
 
 // GraphQL gives a labeled event the current name of its label, and the REST events of `labelAppliedAt`
 // keep the old name. Two times for one application of a label are two revisions, thus a second Run.
@@ -21,21 +22,28 @@ export const readBlockedIssues = Effect.fn("github.readBlockedIssues")(function*
   ids: ReadonlyArray<WorkItemId>,
   labels: ReadonlyArray<string>,
 ) {
+  const readApplication = (event: RawBlockedIssue["labelEvents"][number]) =>
+    labelApplicationOf(client, repo, event).pipe(
+      Effect.map((application) => [event.labelName, application] as const),
+    );
+  const labelTimesAndBlockersOf = Effect.fn("github.labelTimesAndBlockersOf")(function* ({
+    labelEvents,
+    openBlockers,
+  }: RawBlockedIssue) {
+    const readLabels = labelEvents.filter(({ labelName }) => labels.includes(labelName));
+    const lastEvents = new Map(readLabels.map((event) => [event.labelName, event]));
+    const applications = yield* Effect.forEach(lastEvents.values(), readApplication, { concurrency: 1 });
+    return {
+      labelAppliedAt: new Map(applications),
+      openBlockerIds: openBlockers.map(blockerIdOf(repo)),
+    } satisfies LabelTimesAndBlockers;
+  });
   const readBatch = Effect.fn("github.readBlockedIssueBatch")(function* (batch: ReadonlyArray<WorkItemId>) {
     const numbers = yield* Effect.forEach(batch, issueNumberOf, { concurrency: 1 });
     const issues = yield* client.listBlockedIssues(repo, numbers);
     return yield* Effect.forEach(
       issues.filter(({ labelEvents }) => !labelEvents.some(mayBeRenamed(labels))),
-      ({ number, labelEvents, openBlockers }) =>
-        Effect.map(itemId(number), (id): readonly [WorkItemId, LabelTimesAndBlockers] => [
-          id,
-          {
-            labelAppliedAt: new Map(
-              labelEvents.map(({ labelName, createdAtMillis }) => [labelName, createdAtMillis]),
-            ),
-            openBlockerIds: openBlockers.map(blockerIdOf(repo)),
-          },
-        ]),
+      (issue) => Effect.all([itemId(issue.number), labelTimesAndBlockersOf(issue)], { concurrency: 1 }),
       { concurrency: 1 },
     );
   });
