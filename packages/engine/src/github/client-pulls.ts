@@ -2,6 +2,7 @@ import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { CheckRun } from "../ci";
@@ -40,13 +41,11 @@ import {
   decodeCreatedPulls,
   decodePullDetail,
   decodePulls,
-  decodePullState,
   decodeReviewComments,
   decodeReviews,
   millisFromIso,
   openedPull,
   PullMergeableStateSchema,
-  pullRequestStateOf,
   type PullSchema,
   RequestedReviewersSchema,
   toRawReviewComment,
@@ -387,12 +386,6 @@ export const make = (transport: GitHubTransport) => {
     return detail;
   });
 
-  const getPullState = Effect.fn("github.getPullState")(function* (repo: GitHubRepoRef, pullNumber: number) {
-    const json = yield* fetchJson(repo, repoPath(repo, `/pulls/${pullNumber}`));
-    const pull = yield* Effect.mapError(decodePullState(json), toUnavailable);
-    return pullRequestStateOf(pull);
-  });
-
   const readPullStates = Effect.fn("github.readPullStates")(function* (
     repo: GitHubRepoRef,
     numbers: ReadonlyArray<number>,
@@ -413,6 +406,15 @@ export const make = (transport: GitHubTransport) => {
     );
     return new Map(reads.flatMap((read) => [...read]));
   });
+
+  const getPullState = Effect.fn("github.getPullState")((repo: GitHubRepoRef, pullNumber: number) =>
+    readPullStates(repo, [pullNumber]).pipe(
+      Effect.map((states) => states.get(pullNumber)),
+      Effect.filterOrFail(Predicate.isNotUndefined, () =>
+        unavailable(`GitHub gave no state for pull request #${pullNumber}`),
+      ),
+    ),
+  );
 
   const containsCommit = Effect.fn("github.containsCommit")(function* (
     repo: GitHubRepoRef,

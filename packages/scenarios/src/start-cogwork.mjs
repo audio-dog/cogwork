@@ -17,8 +17,9 @@ import { fakeHarness } from "./live-harness.mjs";
  *   new Data folder.
  * @property {string} dataFolder The Data folder of the instance.
  * @property {import("./fake-github.mjs").FakeGitHub} github
- * @property {(turn: { result: object | null }) => Promise<void>} scriptTurn In a live run, the real
- *   model gives the result, and this does nothing.
+ * @property {(turn: { result: object | null, rerun?: { repository: string, run: number } }) => Promise<void>} scriptTurn
+ *   The turn runs the failed jobs of the CI run `rerun` again. In a live run, the real model does the
+ *   work and gives the result, and this does nothing.
  * @property {import("./daemon-client.ts").Send} send Sends an RPC of the daemon by its name, as a second client
  *   does, and gives the decoded answer. The input is the encoded payload. A failure rejects with an error whose
  *   `cause` is the failure of the RPC. While the daemon starts, it waits 10 seconds at most. For an RPC that gives

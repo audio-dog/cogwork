@@ -120,6 +120,7 @@ const headFilter = (url) => {
  * @property {string} checkout
  * @property {string} token
  * @property {(pull: { title: string; branch: string; body?: string }) => Promise<FakePullRequest>} openPullRequest
+ * @property {(branch: string) => Promise<void>} checkOutInWorktree
  * @property {(number: number, check: { name: string; summary?: string }) => void} failCheck
  * @property {(number: number, comment: FakeComment) => void} comment
  * @property {(number: number) => ReadonlyArray<FakeComment>} comments
@@ -346,6 +347,18 @@ export const makeFakeGitHub = async (root, home) => {
       answer: () => [],
     },
     { method: "GET", pattern: onRepository(/\/labels/), answer: () => [] },
+    {
+      method: "POST",
+      // The CI run of a pull request has the number of the pull request.
+      pattern: onRepository(/\/actions\/runs\/(\d+)\/rerun-failed-jobs/),
+      answer: (_url, _body, number) => {
+        const failed = (checks.get(pullOf(number).headSha) ?? []).filter(
+          ({ conclusion }) => conclusion === "failure",
+        );
+        for (const check of failed) report(number, check, "success");
+        return {};
+      },
+    },
   ];
 
   const answer = async (method, url, body) => {
@@ -411,6 +424,9 @@ export const makeFakeGitHub = async (root, home) => {
       };
       items.set(pull.number, pull);
       return { number: pull.number, title, head: branch, headSha: pull.headSha };
+    },
+    checkOutInWorktree: async (branch) => {
+      await git(checkout, "worktree", "add", path.join(root, "worktrees", branch), branch);
     },
     failCheck: (number, check) => report(number, check, "failure"),
     comment: (number, comment) => {

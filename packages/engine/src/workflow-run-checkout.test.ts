@@ -72,6 +72,7 @@ const mergeWorktreeLayer = Layer.unwrap(
                 branch: BranchName.make("workflow"),
                 path: "/worktrees/workflow",
                 created: false,
+                shared: false,
                 operationInProgress: null,
               }),
         ),

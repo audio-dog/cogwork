@@ -1,6 +1,6 @@
 import * as Effect from "effect/Effect";
 
-import type { BranchDivergence, GitError, GitOperationInProgress, GitOperationRecord } from "./git";
+import { type BranchDivergence, GitError, type GitOperationInProgress, type GitOperationRecord } from "./git";
 
 export const logRemovalFailure = Effect.fn("Worktree.logRemovalFailure")(function* (
   path: string,
@@ -18,6 +18,20 @@ export const logMissingRemote = Effect.fn("Worktree.logMissingRemote")(function*
     { branch, remote },
   );
 });
+
+export const branchInProjectFolder = (branch: string, path: string) =>
+  new GitError({
+    command: `worktree add ${branch}`,
+    message: `Branch ${branch} is checked out in the Project folder ${path}. Switch that folder to another branch, then hand this item back.`,
+    retryable: false,
+  });
+
+export const busyWorktree = (branch: string, path: string, state: string) =>
+  new GitError({
+    command: `worktree add ${branch}`,
+    message: `Branch ${branch} is checked out in the worktree ${path}, which has ${state}. A Run can use that worktree when the work there is finished and pushed.`,
+    retryable: true,
+  });
 
 const commitWord = (count: number) => (count === 1 ? "commit" : "commits");
 

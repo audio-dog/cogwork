@@ -83,6 +83,7 @@ const secondCheckoutTimesOut = Layer.unwrap(
                   branch: BranchName.make("workflow"),
                   path: "/worktrees/workflow",
                   created: false,
+                  shared: false,
                   operationInProgress: null,
                 }),
         ),
@@ -168,7 +169,8 @@ const declinesEmptyPullRequest = () => {
       Effect.succeed({
         branch: BranchName.make("820"),
         path: "/worktrees/820",
-        created: true,
+        created: true as const,
+        shared: false as const,
         operationInProgress: null,
       }),
     pullRequestReadiness: () => Effect.succeed(PullRequestReadiness.Declined({ reason })),
