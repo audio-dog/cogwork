@@ -1,0 +1,19 @@
+.mcp.json
+  s_c889b7ccb9bc78::t_f1113950e13f94 10-11,22-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5e21004b5fe9ddd5f1a192beb821e92507f7b235",
+  "prompts": {},
+  "sessions": {
+    "s_c889b7ccb9bc78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a79358abdca710e0b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
