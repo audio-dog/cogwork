@@ -61,6 +61,7 @@ A person asks a question about a thread and keeps its history clean.
     - In [search-activity-2.md](search-activity-2.md): SS-40
     - In [settings-frame-10.md](settings-frame-10.md): AS-6402
     - In [diffs-rewind-toolbar-5.md](diffs-rewind-toolbar-5.md): AS-6406
+    - In [share-handoff-6.md](share-handoff-6.md): AS-6408
     - In [harness-test-recordings-2.md](harness-test-recordings-2.md): EF-2
     - In [harness-test-cases-4.md](harness-test-cases-4.md): AS-7701
 <!-- prettier-ignore-end -->
@@ -145,6 +146,7 @@ A person continues a conversation from an earlier point in a new thread.
     - In [mcp-project-skills-8.md](mcp-project-skills-8.md): LP-294
     - In [harness-test-recordings-2.md](harness-test-recordings-2.md): EF-2
     - In [diffs-rewind-toolbar-5.md](diffs-rewind-toolbar-5.md): AS-6406
+    - In [share-handoff-6.md](share-handoff-6.md): AS-6408
     - In [harness-test-cases-4.md](harness-test-cases-4.md): AS-7701
     - In [harness-test-recordings.md](harness-test-recordings.md): TS-05, MA-101
 <!-- prettier-ignore-end -->
