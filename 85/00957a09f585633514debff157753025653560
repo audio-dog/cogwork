@@ -1,0 +1,24 @@
+docs/decisions/areas/chat-share-handoff.json
+  h_46518a29d4dd91 145-148,281-284,288-291
+docs/decisions/rows/1523-features-diff-files-2.json
+  h_46518a29d4dd91 111
+docs/decisions/rows/1523-features-threads-detail-1.json
+  h_46518a29d4dd91 409
+docs/decisions/rows/1523-features-threads-detail-3.json
+  h_46518a29d4dd91 68
+docs/spec/chat/diffs-rewind-toolbar.md
+  h_46518a29d4dd91 56
+docs/spec/chat/threads-panel-11.md
+  h_46518a29d4dd91 64,149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8500957a09f585633514debff157753025653560",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
