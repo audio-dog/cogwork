@@ -370,7 +370,3 @@ export const cursorModelSelectionFromNativeId = (catalog: HarnessManagedCatalog,
   ];
   return firstMatchingResult<CursorModelSelectionResult>(rules);
 };
-
-const shellQuote = (value: string) => `'${value.replace(/'/g, `'\\''`)}'`;
-
-export const cursorModelFlag = (model: string) => shellQuote(model);

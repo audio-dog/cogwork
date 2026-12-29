@@ -142,6 +142,110 @@ describe("GitHub pull request read of one item", () => {
     ),
   );
 
+  const testRun = (actionsJobId: number, status: string, conclusion: string | null) => ({
+    name: "test",
+    status,
+    conclusion,
+    startedAtMillis: actionsJobId,
+    actionsJobId,
+  });
+
+  it.effect("leaves a superseded check run out of pull request Work Context", () =>
+    Effect.gen(function* () {
+      const body = bodyOf(yield* readPullRequest(checksFailedEvent));
+
+      assert.include(body, "- test: completed, success");
+      assert.notInclude(body, "cancelled");
+    }).pipe(
+      Effect.provide(
+        pullClientLayer({
+          listCheckRuns: () =>
+            Effect.succeed([testRun(802, "completed", "success"), testRun(801, "completed", "cancelled")]),
+        }),
+      ),
+    ),
+  );
+
+  const stillHolds = Effect.fn("GitHubPullRequestTest.stillHolds")(function* (event: TriggerEvent) {
+    const client = yield* GitHubClient;
+    const [github] = combineTriggerSources([
+      githubTrackerInstance(client, Effect.succeed({ ...registryState })),
+      githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState })),
+    ]);
+    const read = github?.stillHolds?.(event, subscription(event.entry, "trigger"));
+    return yield* read ?? Effect.die("the GitHub source cannot tell if a condition still holds");
+  });
+
+  const failedJob = pullRequestEventOf(
+    "github.pull-request-checks-failed",
+    "checks:head-sha:test:failure:801",
+  );
+
+  const failedJobRun = testRun(801, "completed", "failure");
+
+  it.effect.each([
+    {
+      case: "the same job is still failed",
+      checks: [failedJobRun],
+      detail: {},
+      tip: "head-sha",
+      holds: true,
+    },
+    {
+      case: "the job runs again",
+      checks: [testRun(802, "in_progress", null)],
+      detail: {},
+      tip: "head-sha",
+      holds: false,
+    },
+    {
+      case: "the job failed again",
+      checks: [testRun(802, "completed", "failure")],
+      detail: {},
+      tip: "head-sha",
+      holds: false,
+    },
+    {
+      case: "GitHub has not moved the head to the pushed commit yet",
+      checks: [failedJobRun],
+      detail: {},
+      tip: "pushed-sha",
+      holds: false,
+    },
+    {
+      case: "the head is in a fork, whose branch is not in this repository",
+      checks: [failedJobRun],
+      detail: { headRepository: "maintainer/fork" },
+      tip: "other-sha",
+      holds: true,
+    },
+    {
+      case: "the pull request merged",
+      checks: [failedJobRun],
+      detail: { state: "closed", merged: true } as const,
+      tip: "head-sha",
+      holds: false,
+    },
+  ])("says whether the failure that started a Run still holds when $case", ({ checks, detail, tip, holds }) =>
+    Effect.gen(function* () {
+      assert.strictEqual(yield* stillHolds(failedJob), holds);
+    }).pipe(
+      Effect.provide(
+        pullClientLayer({
+          branchTip: () => Effect.succeed(`${tip}`),
+          listCheckRuns: () => Effect.succeed([...checks]),
+          getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean", detail)),
+        }),
+      ),
+    ),
+  );
+
+  it.effect("says that a conflict still holds while head and base stay the same", () =>
+    Effect.gen(function* () {
+      assert.isTrue(yield* stillHolds(conflictsEvent));
+    }).pipe(Effect.provide(pullClientLayer({ branchTip: () => Effect.succeed("head-sha") }))),
+  );
+
   it.effect("carries review bodies in pull request Work Context", () =>
     Effect.gen(function* () {
       const read = yield* readPullRequest(reviewCommentEvent);

@@ -31,7 +31,7 @@ import { Harness, type HarnessRequest } from "./harness";
 import { acceptOperationResult, harnessStreamFailed, retryableLaunchFailure } from "./operation-result";
 import { defaultRunBudget } from "./provider-runner";
 import { WorkspaceRegistry } from "./registry-service";
-import { actionPlanCompletion, RunCompletionRoute, stuckCompletion } from "./run-completion";
+import { RunCompletionRoute, stuckCompletion } from "./run-completion";
 import { RunControl } from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { RunPlanResolution, readyHarness, readyWorktreeSetup, resolveRunPlan } from "./run-plan-resolution";
@@ -49,7 +49,6 @@ import { Recheck, TriggerEventPayload } from "./triggers/trigger-source";
 import { Workflows } from "./workflow";
 import { itemWorkspaceOf } from "./workflow-action-entry";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
-import { executeAndReadWrittenItems } from "./workflow-action-plan-written-items";
 import { admittedRunAccess } from "./workflow-run-access";
 import {
   operationKeyOf,
@@ -102,6 +101,7 @@ export const make = Effect.gen(function* () {
     declineLaunch,
     refusePreparation,
     recoverClaimed,
+    executePlan,
     settleCompletion,
     followCompletion,
     actOnResult,
@@ -148,7 +148,7 @@ export const make = Effect.gen(function* () {
     const pendingClaim = resumed === null ? null : yield* claimItem(admitted, claimed, resumed.work);
     if (resumed !== null) {
       if (yield* parkCappedLineage(admitted, resumed.work.key)) return "completed" as const;
-      const completion = actionPlanCompletion(yield* executeAndReadWrittenItems(resumed.plan, admitted));
+      const completion = yield* executePlan(resumed.plan, admitted);
       yield* settleCompletion(admitted, claimed, resumed.work, completion);
       if (!RunCompletionRoute.$is("Replan")(completion.route)) {
         return yield* followCompletion(admitted, resumed.work, completion, resumed.plan.attempt);

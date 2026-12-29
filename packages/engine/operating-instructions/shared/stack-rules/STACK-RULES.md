@@ -145,6 +145,8 @@ The shell is the fallback when the stack Tools cannot do what is necessary. On a
 enforce the Operation's command rules, the worktree has no push URL, and a push from the shell fails.
 Then the tool is the only push path: put the failure in your summary and return your result.
 
+- When a rule denies the push, use `publish-pull-request`. With `force: true` it does the force push
+  with a lease. Do not report `stuck` for a denied push before the tool refused it too.
 - Push only this Run's branch. The Run holds the Branch lease of this branch, and of no other branch.
 - A plain push: `git push origin <branch>`.
 - A force push always has a lease: `git push --force-with-lease=<branch>:<commit> origin <branch>`.

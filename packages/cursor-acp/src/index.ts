@@ -1,9 +1,11 @@
-export { type CursorRunnerOptions, cursorRunner } from "./harness";
 export {
   type CursorEffort,
+  type CursorModel,
+  cursorCatalog,
   cursorEfforts,
-  cursorModelFlag,
+  cursorModels,
   cursorNativeModelId,
   parseCursorModelList,
-} from "./model";
-export { type CursorModel, cursorCatalog, cursorModels } from "./models.generated";
+} from "@cogwork/harness-cursor";
+
+export { type CursorRunnerOptions, cursorModelFlag, cursorRunner } from "./harness";
