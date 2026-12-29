@@ -14,7 +14,8 @@ The change that removes it removes these things together:
 
 - `packages/decisions`, the script `decisions` of the root `package.json`, and its entry in `knip.json`;
 - the job `decisions` of `.github/workflows/pull-request.yml`;
-- the section "Decisions" of the root `AGENTS.md`, and the lines on rows in `packages/scenarios/AGENTS.md`;
+- the section "Decisions" of the root `AGENTS.md`, and the lines on rows in `packages/scenarios/AGENTS.md` and
+  `packages/scenarios/live-run.md`;
 - the fixture `ranSteps` and `declared-steps.ts` of `packages/scenarios`, which exist for the script;
 - the entry of the decisions that `pnpm scenarios:live` writes: `resultEntryOf` and `withResultEntry`
   of `packages/scenarios/src/live-run.ts`, the call in `live.mjs`, and `tags` of `ReportTest` in
@@ -116,7 +117,7 @@ A result has one of two forms:
 
 - A live run is a run of a journey on a real Harness, with a real model call:
   `{ "kind": "live-run", "journey": "<ID>", "harness": "claude-code" | "codex" | "cursor", "passed": true, "commit": "<SHA>", "date": "<ISO timestamp>", "cliVersion": "<the output of --version>", "authentication": "ramp-router" }`. `authentication` is optional; with `ramp-router` the pass counts for Claude Code only until 2027-01-01.
-  `pnpm scenarios:live` writes it into `<journey ID>.json`. See "The result" in `packages/scenarios/AGENTS.md`.
+  `pnpm scenarios:live` writes it into `<journey ID>.json`. See "The result" in `packages/scenarios/live-run.md`.
 - A picture compare is the result of a reviewer that compares a picture of the built screen with the
   prototype: `{ "kind": "picture-compare", "row": "<ID>", "agrees": true }`.
 
