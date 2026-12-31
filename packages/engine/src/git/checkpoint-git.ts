@@ -60,7 +60,7 @@ const captureEnvironment = {
 
 export type GitEnvironment = Readonly<Record<string, string>>;
 
-interface GitOptions {
+export interface GitOptions {
   readonly env?: GitEnvironment;
   readonly stdin?: string;
   readonly successfulExitCodes?: ReadonlyArray<number>;

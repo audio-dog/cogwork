@@ -5,7 +5,7 @@ import * as Stream from "effect/Stream";
 
 export const timeoutMessage = (command: string, deadline: string) => `${command} timed out after ${deadline}`;
 
-const readStart = <E>(output: Stream.Stream<Uint8Array, E>, maxBytes: number) =>
+const readPrefix = <E>(output: Stream.Stream<Uint8Array, E>, maxBytes: number) =>
   output.pipe(
     Stream.runFold(
       () => ({ text: "", bytes: 0, decoder: new TextDecoder() }),
@@ -25,7 +25,7 @@ export const captureWith =
       Effect.flatMap((handle) =>
         Effect.all(
           {
-            stdout: readStart(handle.stdout, maxStdoutBytes),
+            stdout: readPrefix(handle.stdout, maxStdoutBytes),
             stderr: Stream.mkString(Stream.decodeText(handle.stderr)),
             exitCode: handle.exitCode,
           },

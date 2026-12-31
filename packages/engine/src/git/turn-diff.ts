@@ -7,20 +7,23 @@ import * as Order from "effect/Order";
 
 import type { CheckpointRef } from "./checkpoint-capture";
 import {
-  type CheckpointError,
+  CheckpointError,
   CheckpointGit,
+  type GitOptions,
+  isGitFailure,
   layer as checkpointGitLayer,
   nulSeparated,
 } from "./checkpoint-git";
+import { foldersAbove } from "./checkpoint-index";
 
 const patchBytesMaximum = 10_000_000;
+const listBytesMaximum = 50_000_000;
 const filesOfOneGitCall = 200;
 
 const numstatEntry = /(\d+|-)\t(\d+|-)\t(?:\0([^\0]+)\0)?([^\0]+)\0/g;
 
-// A subject of a reflog entry that only points a ref at a commit that was there before.
-const refMoveSubject =
-  /^(?:$|(?:checkout|reset|branch|clone|fetch)\b|[^:]*\((?:start|finish|abort|reset)\): |(?:merge|pull|rebase|cherry-pick)\b[^()]*: fast-forward$)/i;
+const subjectOfMoveToExistingCommit =
+  /^(?:$|(?:checkout|reset|branch|clone|fetch)\b|[^:]*\((?:start|finish|abort|reset)\): |(?:merge|pull|rebase|cherry-pick)\b[^()]*: fast-forward(?: \(no commit created; -m option ignored\))?$)/i;
 
 export interface TurnDiffInput {
   readonly repository: string;
@@ -54,11 +57,16 @@ interface CheckpointCommit {
   readonly parents: ReadonlyArray<string>;
 }
 
-interface Turn {
+interface Comparison {
   readonly repository: string;
+  readonly start: { readonly commit: string };
+  readonly end: { readonly commit: string };
+  readonly whitespaceArguments: ReadonlyArray<string>;
+}
+
+interface Turn extends Comparison {
   readonly start: CheckpointCommit;
   readonly end: CheckpointCommit;
-  readonly whitespaceArguments: ReadonlyArray<string>;
 }
 
 interface MovedTurn extends Turn {
@@ -66,7 +74,7 @@ interface MovedTurn extends Turn {
   readonly endHead: string;
 }
 
-interface PatchStart extends TurnDiffText {
+interface PatchSoFar extends TurnDiffText {
   readonly bytesLeft: number;
 }
 
@@ -105,8 +113,20 @@ const movedTurn = (turn: Turn): MovedTurn | null => {
   return headStayed ? null : { ...turn, startHead, endHead };
 };
 
-const pathspecsOf = ({ path, previousPath }: TurnDiffFile) =>
-  [previousPath, path].flatMap((entry) => (entry === null ? [] : [`:(literal)${entry}`]));
+const pathsOf = ({ path, previousPath }: TurnDiffFile) =>
+  previousPath === null ? [path] : [previousPath, path];
+
+// A pathspec of a file also matches a folder that has the name of the file at the other checkpoint.
+const pathspecsOf = (batch: ReadonlyArray<TurnDiffFile>, files: ReadonlyArray<TurnDiffFile>) => {
+  const paths = new Set(batch.flatMap(pathsOf));
+  const othersBelow = files
+    .flatMap(pathsOf)
+    .filter((path) => !paths.has(path) && foldersAbove(path).some((folder) => paths.has(folder)));
+  return [
+    ...[...paths].map((path) => `:(literal)${path}`),
+    ...othersBelow.map((path) => `:(exclude,literal)${path}`),
+  ];
+};
 
 const annotated = <A, E, R>(effect: Effect.Effect<A, E, R>, { repository, from, to }: TurnDiffInput) =>
   effect.pipe(Effect.annotateLogs({ repository, from, to }), Effect.annotateSpans({ repository, from, to }));
@@ -117,15 +137,31 @@ const withoutCommits = (commits: ParentsByCommit, removed: ReadonlySet<string>):
 export const make = Effect.gen(function* () {
   const git = yield* CheckpointGit;
 
+  const read = Effect.fn("TurnDiff.read")(function* (
+    repository: string,
+    args: ReadonlyArray<string>,
+    options: GitOptions = {},
+  ) {
+    const { stdout, stdoutBytes } = yield* git.run(repository, args, {
+      ...options,
+      maxStdoutBytes: listBytesMaximum,
+    });
+    if (stdoutBytes <= listBytesMaximum) return stdout;
+    return yield* new CheckpointError({
+      reason: "git-failed",
+      message: `git ${args.join(" ")}: the output of ${stdoutBytes} bytes is above the limit`,
+    });
+  });
+
   const readCommit = Effect.fn("TurnDiff.readCommit")(function* (repository: string, revision: string) {
-    const { stdout } = yield* git.run(repository, [
+    const header = yield* read(repository, [
       "log",
       "--no-walk",
       "--format=%H %ct %P",
       `${revision}^{commit}`,
       "--",
     ]);
-    const [commit = "", committedAt = "", ...parents] = stdout.trim().split(" ");
+    const [commit = "", committedAt = "", ...parents] = header.trim().split(" ");
     return { commit, committedAt, parents } satisfies CheckpointCommit;
   });
 
@@ -148,72 +184,114 @@ export const make = Effect.gen(function* () {
     } satisfies Turn;
   });
 
-  const diff = (
-    { repository, start, end, whitespaceArguments }: Turn,
+  const diffArguments = (
+    { start, end, whitespaceArguments }: Comparison,
     formatArguments: ReadonlyArray<string>,
     pathspecs: ReadonlyArray<string>,
-    maxStdoutBytes?: number,
-  ) =>
-    git.run(
-      repository,
-      [
-        "-c",
-        "diff.suppressBlankEmpty=false",
-        "diff",
-        ...formatArguments,
-        "--find-renames",
-        "--no-color",
-        "--no-ext-diff",
-        "--no-textconv",
-        "--submodule=short",
-        "--ignore-submodules=none",
-        "--src-prefix=a/",
-        "--dst-prefix=b/",
-        "-O/dev/null",
-        ...whitespaceArguments,
-        start.commit,
-        end.commit,
-        "--",
-        ...pathspecs,
-      ],
-      maxStdoutBytes === undefined ? {} : { maxStdoutBytes },
-    );
+  ) => [
+    "-c",
+    "diff.suppressBlankEmpty=false",
+    "diff",
+    ...formatArguments,
+    "--find-renames",
+    "--no-color",
+    "--no-ext-diff",
+    "--no-textconv",
+    "--submodule=short",
+    "--ignore-submodules=none",
+    "--src-prefix=a/",
+    "--dst-prefix=b/",
+    "-O/dev/null",
+    ...whitespaceArguments,
+    start.commit,
+    end.commit,
+    "--",
+    ...pathspecs,
+  ];
 
-  const numstat = (turn: Turn, pathspecs: ReadonlyArray<string>) =>
-    diff(turn, ["--numstat", "-z"], pathspecs).pipe(Effect.map(({ stdout }) => parseNumstat(stdout)));
+  const numstat = (
+    comparison: Comparison,
+    pathspecs: ReadonlyArray<string>,
+    filterArguments: ReadonlyArray<string> = [],
+  ) =>
+    read(
+      comparison.repository,
+      diffArguments(comparison, ["--numstat", "-z", ...filterArguments], pathspecs),
+    ).pipe(Effect.map(parseNumstat));
+
+  // The patch of a file that became a link has a delete and an add, but --numstat compares the two.
+  const filesWithPatchCounts = Effect.fn("TurnDiff.filesWithPatchCounts")(function* (
+    turn: Turn,
+    pathspecs: ReadonlyArray<string>,
+  ) {
+    const [files, typeChanges] = yield* Effect.all(
+      [numstat(turn, pathspecs), numstat(turn, pathspecs, ["--diff-filter=T"])],
+      { concurrency: "unbounded" },
+    );
+    if (typeChanges.length === 0) return files;
+    const emptyTree = yield* read(turn.repository, ["hash-object", "-t", "tree", "--stdin"], { stdin: "" });
+    const empty = { commit: emptyTree.trim() };
+    const changedPathspecs = pathspecsOf(typeChanges, []);
+    const [deleted, added] = yield* Effect.all(
+      [
+        numstat({ ...turn, end: empty }, changedPathspecs),
+        numstat({ ...turn, start: empty }, changedPathspecs),
+      ],
+      { concurrency: "unbounded" },
+    );
+    const deletions = new Map(deleted.map((file) => [file.path, file.deletions]));
+    const additions = new Map(added.map((file) => [file.path, file.additions]));
+    return files.map((file) => ({
+      ...file,
+      additions: additions.get(file.path) ?? file.additions,
+      deletions: deletions.get(file.path) ?? file.deletions,
+    }));
+  });
 
   const pathsBetween = (repository: string, from: string, to: string) =>
-    git
-      .run(repository, [
-        "diff-tree",
-        "-r",
+    read(repository, ["diff-tree", "-r", "--name-only", "-z", "--ignore-submodules=none", from, to]).pipe(
+      Effect.map(nulSeparated),
+    );
+
+  // A new merge runs the merge drivers of the person, which can be any program.
+  const textMergeEnvironment = Effect.fn("TurnDiff.textMergeEnvironment")(function* (repository: string) {
+    const drivers = nulSeparated(
+      yield* read(repository, ["config", "--null", "--name-only", "--get-regexp", "^merge\\..*\\.driver$"], {
+        successfulExitCodes: [0, 1],
+      }),
+    );
+    return Object.fromEntries([
+      ["GIT_CONFIG_COUNT", String(drivers.length)],
+      ...drivers.flatMap((driver, index) => [
+        [`GIT_CONFIG_KEY_${index}`, driver],
+        [`GIT_CONFIG_VALUE_${index}`, "git merge-file --quiet %A %O %B"],
+      ]),
+    ]);
+  });
+
+  // A merge commit gives only the files that differ from a new merge of its parents.
+  const pathsOfCommits = Effect.fn("TurnDiff.pathsOfCommits")(function* (
+    repository: string,
+    revisions: ReadonlyArray<string>,
+    stdin = "",
+  ) {
+    const env = yield* textMergeEnvironment(repository);
+    const paths = yield* read(
+      repository,
+      [
+        "log",
+        "--format=",
         "--name-only",
         "-z",
         "--no-renames",
         "--ignore-submodules=none",
-        from,
-        to,
-      ])
-      .pipe(Effect.map(({ stdout }) => nulSeparated(stdout)));
-
-  // A merge commit gives only the files that differ from a new merge of its parents.
-  const pathsOfCommits = (repository: string, revisions: ReadonlyArray<string>, stdin = "") =>
-    git
-      .run(
-        repository,
-        [
-          "log",
-          "--format=",
-          "--name-only",
-          "-z",
-          "--no-renames",
-          "--ignore-submodules=none",
-          "--diff-merges=remerge",
-          ...revisions,
-        ],
-        { stdin },
-      )
-      .pipe(Effect.map(({ stdout }) => nulSeparated(stdout)));
+        "--diff-merges=remerge",
+        ...revisions,
+      ],
+      { stdin, env },
+    );
+    return nulSeparated(paths);
+  });
 
   const refsWithACommitOf = Effect.fn("TurnDiff.refsWithACommitOf")(function* (
     repository: string,
@@ -224,13 +302,8 @@ export const make = Effect.gen(function* () {
     const oldest = [...commits].flatMap(([commit, parents]) =>
       parents.some((parent) => commits.has(parent)) ? [] : ["--contains", commit],
     );
-    const { stdout } = yield* git.run(repository, [
-      "for-each-ref",
-      "--format=%(refname)",
-      ...oldest,
-      namespace,
-    ]);
-    return lines(stdout);
+    const refs = yield* read(repository, ["for-each-ref", "--format=%(refname)", ...oldest, namespace]);
+    return lines(refs);
   });
 
   const readReflogs = (
@@ -238,27 +311,29 @@ export const make = Effect.gen(function* () {
     revisions: ReadonlyArray<string>,
     refs: ReadonlyArray<string> = [],
   ) =>
-    git
-      .run(
-        repository,
-        [
-          "log",
-          "--walk-reflogs",
-          ...revisions,
-          `--max-age=${start.committedAt}`,
-          "--format=%H %gs",
-          "--ignore-missing",
-          "--stdin",
-        ],
-        { stdin: stdinLines(refs) },
-      )
-      .pipe(Effect.map(({ stdout }) => lines(stdout).map(parseReflogEntry)));
+    read(
+      repository,
+      [
+        "log",
+        "--walk-reflogs",
+        ...revisions,
+        `--max-age=${start.committedAt}`,
+        "--format=%H %gs",
+        "--ignore-missing",
+        "--stdin",
+      ],
+      { stdin: stdinLines(refs) },
+    ).pipe(Effect.map((entries) => lines(entries).map(parseReflogEntry)));
 
   const commitsMadeHere = (...reflogs: Parameters<typeof readReflogs>) =>
     readReflogs(...reflogs).pipe(
       Effect.map(
         (entries) =>
-          new Set(entries.filter(({ subject }) => !refMoveSubject.test(subject)).map(({ commit }) => commit)),
+          new Set(
+            entries
+              .filter(({ subject }) => !subjectOfMoveToExistingCommit.test(subject))
+              .map(({ commit }) => commit),
+          ),
       ),
     );
 
@@ -274,10 +349,10 @@ export const make = Effect.gen(function* () {
       .filter(({ subject }) => subject !== "update by push")
       .map(({ commit }) => commit);
     if (fetchedTips.length === 0) return new Set<string>();
-    const { stdout } = yield* git.run(repository, ["rev-list", `--max-age=${start.committedAt}`, "--stdin"], {
+    const fetched = yield* read(repository, ["rev-list", `--max-age=${start.committedAt}`, "--stdin"], {
       stdin: stdinLines([...fetchedTips, `^${startHead}`]),
     });
-    return new Set(lines(stdout).filter((commit) => commits.has(commit)));
+    return new Set(lines(fetched).filter((commit) => commits.has(commit)));
   });
 
   const importedCommits = Effect.fn("TurnDiff.importedCommits")(
@@ -296,18 +371,18 @@ export const make = Effect.gen(function* () {
       if (branches.length === 0) return fetched;
       return fetched.difference(yield* commitsMadeHere(turn, [], branches));
     },
-    Effect.orElseSucceed(() => new Set<string>()),
+    Effect.catchIf(isGitFailure, () => Effect.succeed(new Set<string>())),
   );
 
   const pathsOfNewCommits = Effect.fn("TurnDiff.pathsOfNewCommits")(function* (turn: MovedTurn) {
     const { repository, start, startHead, endHead } = turn;
-    const { stdout } = yield* git.run(repository, [
+    const newCommits = yield* read(repository, [
       "rev-list",
       "--parents",
       `--max-age=${start.committedAt}`,
       `${startHead}..${endHead}`,
     ]);
-    const commits = new Map(lines(stdout).map(parseCommitWithParents));
+    const commits = new Map(lines(newCommits).map(parseCommitWithParents));
     if (commits.size === 0) return [];
     const ownCommits = withoutCommits(commits, yield* importedCommits(turn, commits));
     if (ownCommits.size === 0) return [];
@@ -350,17 +425,15 @@ export const make = Effect.gen(function* () {
       concurrency: "unbounded",
     });
     if (Option.isNone(turnPaths)) return everyFile;
-    const isOfTheTurn = ({ path, previousPath }: TurnDiffFile) =>
-      turnPaths.value.has(path) || (previousPath !== null && turnPaths.value.has(previousPath));
-    const kept = files.filter(isOfTheTurn);
+    const kept = files.filter((file) => pathsOf(file).some((path) => turnPaths.value.has(path)));
     if (kept.length === files.length) return everyFile;
-    return Arr.chunksOf(kept, filesOfOneGitCall).map((batch) => batch.flatMap(pathspecsOf));
+    return Arr.chunksOf(kept, filesOfOneGitCall).map((batch) => pathspecsOf(batch, files));
   });
 
   const turnDiffFiles = Effect.fn("TurnDiff.turnDiffFiles")(function* (input: TurnDiffInput) {
     const turn = yield* openTurn(input);
     const batches = yield* pathspecBatches(turn);
-    const files = yield* Effect.forEach(batches, (pathspecs) => numstat(turn, pathspecs), {
+    const files = yield* Effect.forEach(batches, (pathspecs) => filesWithPatchCounts(turn, pathspecs), {
       concurrency: 1,
     });
     return Arr.sortWith(files.flat(), ({ path }) => path, Order.String);
@@ -368,11 +441,15 @@ export const make = Effect.gen(function* () {
 
   const addPatch = Effect.fn("TurnDiff.addPatch")(function* (
     turn: Turn,
-    patch: PatchStart,
+    patch: PatchSoFar,
     pathspecs: ReadonlyArray<string>,
   ) {
     if (!patch.complete) return patch;
-    const { stdout, stdoutBytes } = yield* diff(turn, ["--patch"], pathspecs, patch.bytesLeft);
+    const { stdout, stdoutBytes } = yield* git.run(
+      turn.repository,
+      diffArguments(turn, ["--patch"], pathspecs),
+      { maxStdoutBytes: patch.bytesLeft },
+    );
     const complete = stdoutBytes <= patch.bytesLeft;
     const added = complete ? stdout : stdout.slice(0, stdout.lastIndexOf("\n") + 1);
     return { text: patch.text + added, bytesLeft: patch.bytesLeft - stdoutBytes, complete };
@@ -383,7 +460,7 @@ export const make = Effect.gen(function* () {
     const batches = yield* pathspecBatches(turn);
     const { text, complete } = yield* Effect.reduce(
       batches,
-      (): PatchStart => ({ text: "", bytesLeft: patchBytesMaximum, complete: true }),
+      (): PatchSoFar => ({ text: "", bytesLeft: patchBytesMaximum, complete: true }),
       (patch, pathspecs) => addPatch(turn, patch, pathspecs),
     );
     return { text, complete } satisfies TurnDiffText;
