@@ -7,6 +7,7 @@ import { Effect } from "effect";
 import { daemonIdFileOf } from "./clock.mjs";
 import { sendCommand } from "./daemon-client.ts";
 import { isRunning } from "./is-running.mjs";
+import { readAgainWhenLost } from "./read-again.mjs";
 import { waitUntil } from "./wait-until.mjs";
 
 const preloads = ["electron-hold.cjs", "system-calls-preload.mjs"].map((name) =>
@@ -107,7 +108,10 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
     await window.waitForURL((url) => url.href !== "about:blank");
     const browserWindow = await app.browserWindow(window);
     await waitUntil(
-      () => browserWindow.evaluate((opened) => globalThis.cogworkHold.windowShown(opened)),
+      () =>
+        readAgainWhenLost(() =>
+          browserWindow.evaluate((opened) => globalThis.cogworkHold.windowShown(opened)),
+        ),
       windowDeadline,
       "The window did not show",
     );
@@ -178,7 +182,7 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
     const app = state.run?.app;
     if (app === undefined) return false;
     // The app can end during the call.
-    return app.evaluate(readWindowShows).catch(() => false);
+    return readAgainWhenLost(() => app.evaluate(readWindowShows)).catch(() => false);
   };
 
   const closeWindow = async () => {
@@ -187,7 +191,9 @@ export const makeAppLifecycle = ({ instance, onStart, onWindow }) => {
     if (!(await windowShows())) return;
     await app.evaluate(closeByButton);
     await waitUntil(async () => !(await windowShows()), windowDeadline, "The window did not close");
-    const quits = await app.evaluate(() => globalThis.cogworkQuits).catch(() => true);
+    const quits = await readAgainWhenLost(() => app.evaluate(() => globalThis.cogworkQuits)).catch(
+      () => true,
+    );
     if (quits) await processesEnded();
   };
 
