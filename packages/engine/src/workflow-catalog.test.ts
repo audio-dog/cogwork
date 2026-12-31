@@ -26,23 +26,20 @@ layer(NodeServices.layer)((it) => {
     }),
   );
 
-  it.effect.each([
-    { options: "schedule zones", entry: "schedule.daily", parameter: "zone", listed: "America/New_York" },
-    { options: "sweep idle days", entry: "schedule.sweep", parameter: "idle-days", listed: "30" },
-  ])("lists live $options through the Workflow catalog", ({ entry, parameter, listed }) =>
+  it.effect("lists live schedule zones through the Workflow catalog", () =>
     Effect.gen(function* () {
       const storePath = yield* temporaryStore();
       const options = yield* withWorkflows(storePath, ({ listOptions }) =>
         listOptions({
-          entry: WorkflowCatalogEntry.fields.key.make(entry),
-          parameter,
+          entry: WorkflowCatalogEntry.fields.key.make("schedule.daily"),
+          parameter: "zone",
           workspaces: [],
         }),
       );
 
       assert.include(
         options.map(({ value }) => value),
-        listed,
+        "America/New_York",
       );
     }),
   );

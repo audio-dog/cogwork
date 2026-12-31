@@ -1,4 +1,10 @@
-import { keyOf, type WorkflowDocument, WorkItemRef, type WorkspaceId } from "@cogwork/contracts";
+import {
+  keyOf,
+  WorkflowCatalogKey,
+  type WorkflowDocument,
+  WorkItemRef,
+  type WorkspaceId,
+} from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -13,7 +19,6 @@ import type { RegisteredWorkspace } from "../projector";
 import { WorkspaceRegistry } from "../registry-service";
 import { RequestCaller } from "../request-budget";
 import { Workflows } from "../workflow";
-import { sweepKey } from "./clock-source";
 import { providerPollInterval, providerSubject } from "./provider-trigger-source";
 import { admissionKey, type TriggerAdmissionWithoutProse } from "./trigger-observation-admission";
 import { AssigneeGate, layer as assigneeGateLayer } from "./trigger-observation-assignees";
@@ -24,6 +29,8 @@ import {
   type TriggerReadPort,
   type TriggerSubscription,
 } from "./trigger-source";
+
+const sweepKey = WorkflowCatalogKey.make("schedule.sweep");
 
 const trackerSystems = ["github", "linear"] as const;
 

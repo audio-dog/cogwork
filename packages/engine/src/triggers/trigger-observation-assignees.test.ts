@@ -37,6 +37,7 @@ import { AssigneeGate, layer as assigneeGateLayer } from "./trigger-observation-
 import {
   conditionStateOf,
   issueHasLabelKey,
+  lineage,
   makeWorkspaceObservation,
   selectedDocument,
   selectedEvent,
@@ -477,6 +478,26 @@ describe("TriggerObservation", () => {
           ],
         );
       }).pipe(Effect.scoped),
+  );
+
+  it.effect("holds an issue of another person at the claim check when no source has its Trigger entry", () =>
+    Effect.gen(function* () {
+      const removedKey = WorkflowCatalogKey.make("schedule.removed");
+      const document = WorkflowDocument.make({
+        ...selectedDocument,
+        triggers: selectedDocument.triggers.map((trigger) => ({ ...trigger, entry: removedKey })),
+      });
+      const { observation } = yield* makeWorkspaceObservation({ document });
+
+      assert.deepStrictEqual(
+        yield* observation.recheck({
+          event: { ...selectedEvent, entry: removedKey, assignees: ["teammate"] },
+          subscription: { ...subscription, entry: removedKey },
+          lineage,
+        }),
+        Recheck.Waiting({ reason: "no allowlisted assignee owns it now" }),
+      );
+    }).pipe(Effect.scoped),
   );
 
   it.effect("reads a linked issue again after the repository of the Workspace changes", () =>

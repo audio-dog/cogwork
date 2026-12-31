@@ -16,11 +16,6 @@ The engine's record on each artifact it creates — an issue, a pull request, a 
 _Avoid_: Bot marker, actor check (the account cannot decide), provenance (the Run Plan's stamp)
 _Note (2026-12-15)_: ADR [0066](../../docs/adr/0066-an-agent-of-a-run-marks-its-comments-and-the-work-context-marks-the-access-of-an-author.md) removes this term. An agent of a Run puts the **agent mark**, one hidden line, at the end of each comment that it posts, and a Trigger "from a person" does not fire for such a comment.
 
-**Sweep**:
-A schedule Trigger with a selector over Work items that already exist — their source, state, and idle time — that gives each selected item one Run. Each sweep starts a new lineage, and the idle time bounds how fast it can repeat.
-_Avoid_: Batch, cron job, scan
-_Note (2026-12-15)_: ADR [0063](../../docs/adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md) removes this entry. A Workflow with a schedule Trigger, whose agent lists the items itself, does that work.
-
 **Catch-up window**:
 An occurrence entry's parameter that bounds how far back its Trigger source reads after the daemon was down. Events older than the window are skipped, and the read model reports them.
 _Avoid_: Replay window, backfill

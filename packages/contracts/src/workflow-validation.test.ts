@@ -507,7 +507,7 @@ describe("Workflow validator", () => {
         system: "linear",
         connection: "linear/main",
       },
-      { ...issueTrigger, key: WorkflowCatalogKey.make("schedule.sweep"), system: null, connection: null },
+      { ...issueTrigger, key: WorkflowCatalogKey.make("clock.issue-opened"), system: null, connection: null },
       appAction("github.add-label", ["github.issue"]),
       appAction("github.open-pull-request", ["issue"]),
     ],
@@ -552,7 +552,7 @@ describe("Workflow validator", () => {
     },
     {
       case: "a github action reached by an issue of no named app",
-      trigger: "schedule.sweep",
+      trigger: "clock.issue-opened",
       action: "github.add-label",
       messages: [],
     },
