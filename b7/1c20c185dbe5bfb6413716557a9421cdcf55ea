@@ -1,0 +1,25 @@
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_a62c1e61445231::t_c9d5284c7441d2 33
+packages/engine/operating-instructions/stacked-follow-up-agent/INSTRUCTIONS.md
+  s_a62c1e61445231::t_c9d5284c7441d2 40
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  s_a62c1e61445231::t_c9d5284c7441d2 29
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  s_a62c1e61445231::t_c9d5284c7441d2 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b71c20c185dbe5bfb6413716557a9421cdcf55ea",
+  "prompts": {},
+  "sessions": {
+    "s_a62c1e61445231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c8aad86-8277-482f-8bfb-c55a728c8b79",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
