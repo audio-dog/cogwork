@@ -1,0 +1,155 @@
+apps/cli/src/platform-shared-worktree.test.ts
+  s_a62c1e61445231::t_2db0959bacf7a0 1-77
+apps/cli/src/platform.ts
+  s_a62c1e61445231::t_6874bf79508cf5 76-83,256-261
+docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md
+  s_a62c1e61445231::t_5454e3bfef9a5e 40-43
+docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md
+  s_a62c1e61445231::t_e668dcdf22f54e 36-39
+packages/claude-code/GLOSSARY.md
+  s_a62c1e61445231::t_692c8b3d3f131b 33-34,37
+packages/claude-code/src/harness-fixtures.ts
+  s_a62c1e61445231::t_00416aae218de3 380-392,394
+packages/claude-code/src/harness-host.test.ts
+  s_a62c1e61445231::t_e212b5d6b357b0 36-49,71,204,221
+packages/claude-code/src/harness-native-arguments.ts
+  s_a62c1e61445231::t_371837491cb5e7 29-36,38-46,48-49,51,57-61
+packages/claude-code/src/harness.ts
+  s_a62c1e61445231::t_8e7b4e8027c975 434,446
+packages/contracts/src/run-plan.ts
+  s_a62c1e61445231::t_6f4e5040f89ce6 128-129,139
+packages/engine/GLOSSARY-adapters.md
+  s_a62c1e61445231::t_43ecf6b1b995e3 10,14
+packages/engine/GLOSSARY-coordination.md
+  s_a62c1e61445231::t_54e2b75e25c74a 19,23-26
+packages/engine/GLOSSARY-runs.md
+  s_a62c1e61445231::t_f468754dd1c35c 19
+packages/engine/GLOSSARY.md
+  s_a62c1e61445231::t_c032a5c84f6f6b 22
+packages/engine/src/daemon-composition-fixtures.ts
+  s_a62c1e61445231::t_3dc721e0a92c57 194
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_a62c1e61445231::t_5bc13518fba824 172-178,246
+packages/engine/src/external-harness-runtime-launch.ts
+  s_a62c1e61445231::t_e0e0837c810214 153-154
+packages/engine/src/github/client-blocked-issues.ts
+  s_a62c1e61445231::t_0ffef221177599 18-19,22,50,59-63,65
+packages/engine/src/github/client-issues.ts
+  s_a62c1e61445231::t_c30cf29012bac9 427
+packages/engine/src/github/client-responses.ts
+  s_a62c1e61445231::t_7fce30fc39889e 132
+packages/engine/src/github/client.test.ts
+  s_a62c1e61445231::t_439c8dd98f0b5b 34,38-41,95,107-114
+packages/engine/src/github/client.ts
+  s_a62c1e61445231::t_9e8c0e0ee00a23 65,157,160,172-173,273-275
+packages/engine/src/github/host-blocked-issues.test.ts
+  s_a62c1e61445231::t_4b716416f568cc 23-30,32,59-63,79-80,102,128-143
+packages/engine/src/github/host-blocked-issues.ts
+  s_a62c1e61445231::t_e880ad5617a06f 10,25-40,46
+packages/engine/src/github/host.ts
+  s_a62c1e61445231::t_b67bb60090fa6d 39,278
+packages/engine/src/github/label-application.ts
+  s_a62c1e61445231::t_c3b715d0aa7dc6 1-18
+packages/engine/src/github/request-count-fixtures.ts
+  s_a62c1e61445231::t_63b22d720944e1 120,206
+packages/engine/src/github/trigger-source-blocker-pull-requests.test.ts
+  s_a62c1e61445231::t_89be2a7ad11553 75-83
+packages/engine/src/github/trigger-source-bot-finding.test.ts
+  s_a62c1e61445231::t_7282819386e73d 1-64
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_a62c1e61445231::t_741e77984201ff 130-138
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_a62c1e61445231::t_185fd37c61fb9e 5,7,97,302-347,413-421
+packages/engine/src/github/trigger-source-polling.test.ts
+  s_a62c1e61445231::t_f2b22a47f1b5cb 91-99,253-261
+packages/engine/src/github/trigger-source-read-now.test.ts
+  s_a62c1e61445231::t_3e4fe7f02c1f6c 21-23,33,41,44-51,57,60,81-95
+packages/engine/src/issue-tracker/issue-tracker-router.test.ts
+  s_a62c1e61445231::t_f0b1447ffd4850 63-83
+packages/engine/src/issue-tracker/issue-tracker.ts
+  s_a62c1e61445231::t_b7e85f45489ff4 107-110,114,231
+packages/engine/src/operation-result.test.ts
+  s_a62c1e61445231::t_3956cc5de19885 12,127,131
+packages/engine/src/operation-result.ts
+  s_a62c1e61445231::t_f7652bb0a17414 26,130-131,150-161,164-175,188
+packages/engine/src/provider-request-counts.test.ts
+  s_a62c1e61445231::t_80dbee521917e9 41,323,331
+packages/engine/src/run-plan-resolution-fixtures.ts
+  s_a62c1e61445231::t_72ddb392a81786 177,187
+packages/engine/src/run-plan-resolution.test.ts
+  s_a62c1e61445231::t_c4d27d447f1940 267-276,336,340-346,350,357,361,367
+packages/engine/src/run-plan-resolution.ts
+  s_a62c1e61445231::t_a64203d04b6d1f 126,131,157-163,254-258,261-264,266-268,270,272,274-278,342,372
+packages/engine/src/run-preparation.test.ts
+  s_a62c1e61445231::t_e166249577169b 172
+packages/engine/src/run-preparation.ts
+  s_a62c1e61445231::t_8e1daf3baea11b 288,291-296,312-317
+packages/engine/src/triggers/tracker-trigger-source-condition-state.test.ts
+  s_a62c1e61445231::t_eafd9a9d7c4b47 1-177
+packages/engine/src/triggers/tracker-trigger-source-fixtures.ts
+  s_a62c1e61445231::t_8be4dee00bc31b 125
+packages/engine/src/triggers/tracker-trigger-source-labels.ts
+  s_a62c1e61445231::t_26a3d01e435a22 1-50
+packages/engine/src/triggers/tracker-trigger-source-poll-state.ts
+  s_a62c1e61445231::t_c31ab0d037f9dd 4-9,13-14,20,104-121,124,133-136
+packages/engine/src/triggers/tracker-trigger-source.test.ts
+  s_a62c1e61445231::t_06b7294e1d7ccc 17
+packages/engine/src/triggers/tracker-trigger-source.ts
+  s_a62c1e61445231::t_d4e99ec9d4a8bc 51,59,62,189,248-261,263,350,359-362
+packages/engine/src/workflow-run-attempts.ts
+  s_a62c1e61445231::t_98a8f3f570394d 10,12,18,31,83-85,90-100,102-105,147-157,170,172-173,175-182,340,342-344,346,348-349,524
+packages/engine/src/workflow-run-checkout.test.ts
+  s_a62c1e61445231::t_e652ac3a14a610 75,220-221,224-226,254,260,266,275,279-283,286,289-291,311,317,323,329,333-334,337,342,356-357,360
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_a62c1e61445231::t_502f31bcfd6950 101
+packages/engine/src/workflow-run-documents-fixtures.ts
+  s_a62c1e61445231::t_ecbf5951f72980 275-280
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_a62c1e61445231::t_f9e3be5cd1780e 89
+packages/engine/src/workflow-run-retry.test.ts
+  s_a62c1e61445231::t_faf779480975c4 33,85,171-172,463
+packages/engine/src/workflow-run-stuck.test.ts
+  s_a62c1e61445231::t_6c87fb3c8b742c 1-176
+packages/engine/src/workflow-run-touchpoints.ts
+  s_a62c1e61445231::t_70334cadb2b861 8,15,31-42
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  s_a62c1e61445231::t_8e1cda70bf4622 65
+packages/engine/src/workflow-run.ts
+  s_a62c1e61445231::t_30ba6d8e2113fb 12,32-38,98,229-230,241,259,261,266,337-342,434,450
+packages/engine/src/worktree-diagnostics.ts
+  s_a62c1e61445231::t_8ca532dc49bf98 3,22-35
+packages/engine/src/worktree-fixtures.ts
+  s_a62c1e61445231::t_e3faf2ece0e96a 60,166-167
+packages/engine/src/worktree-item.ts
+  s_a62c1e61445231::t_e05cf4567f8d5f 6,14,18-28,37
+packages/engine/src/worktree-maintenance.test.ts
+  s_a62c1e61445231::t_eb7dc50154e36f 1-50
+packages/engine/src/worktree-maintenance.ts
+  s_a62c1e61445231::t_645b81a3b7e02b 54-57
+packages/engine/src/worktree-shared.test.ts
+  s_a62c1e61445231::t_edf79211d80f80 1-112
+packages/engine/src/worktree-shared.ts
+  s_a62c1e61445231::t_b0328778ca2154 1-26
+packages/engine/src/worktree.ts
+  s_a62c1e61445231::t_c59ce3f04fac6c 35,51,303-304,321,345,358,363-365,368
+packages/scenarios/src/fake-github.mjs
+  s_a62c1e61445231::t_4bbdd7a11dc6b6 123,428-430
+packages/scenarios/src/follow-up-shares-a-worktree.scenario.mjs
+  s_a62c1e61445231::t_83504beede3a9b 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "98f4791a2d0fc71039e1da2f17572c0405c4cb60",
+  "prompts": {},
+  "sessions": {
+    "s_a62c1e61445231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c8aad86-8277-482f-8bfb-c55a728c8b79",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
