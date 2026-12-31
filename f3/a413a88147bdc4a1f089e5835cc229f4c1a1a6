@@ -1,0 +1,23 @@
+packages/engine/src/git/checkpoint-capture.test.ts
+  s_5065dbcd40410f::t_c19581ab71e481 1-436
+packages/engine/src/git/checkpoint-fixtures.ts
+  s_5065dbcd40410f::t_b2ff54e9f5e84c 1-101
+packages/engine/src/git/platform-fixtures.ts
+  s_5065dbcd40410f::t_07be228ff0e3c2 46,88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f3a413a88147bdc4a1f089e5835cc229f4c1a1a6",
+  "prompts": {},
+  "sessions": {
+    "s_5065dbcd40410f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bf896bbd-70e5-4780-8832-76652e27128d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
