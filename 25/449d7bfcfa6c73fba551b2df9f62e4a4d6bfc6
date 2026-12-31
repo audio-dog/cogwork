@@ -1,0 +1,242 @@
+configs/lint/oxlint/module-table.ts
+  h_46518a29d4dd91 34
+packages/engine/src/commands-connections.ts
+  h_46518a29d4dd91 27-28
+packages/engine/src/commands.test.ts
+  h_46518a29d4dd91 22-24
+packages/engine/src/commands.ts
+  h_46518a29d4dd91 52-54
+packages/engine/src/coordination-stacked-on.test.ts
+  h_46518a29d4dd91 32-33
+packages/engine/src/coordination-stacked-on.ts
+  h_46518a29d4dd91 6-7
+packages/engine/src/daemon-engine.ts
+  h_46518a29d4dd91 48-49
+packages/engine/src/daemon-handlers.ts
+  h_46518a29d4dd91 46
+packages/engine/src/daemon-watch.ts
+  h_46518a29d4dd91 20-21
+packages/engine/src/event-publisher.test.ts
+  h_46518a29d4dd91 22-23
+packages/engine/src/event-publisher.ts
+  h_46518a29d4dd91 20-21
+packages/engine/src/git/worktree-reconcile.test.ts
+  h_46518a29d4dd91 8
+packages/engine/src/git/worktree.ts
+  h_46518a29d4dd91 12
+packages/engine/src/github/host.test.ts
+  h_46518a29d4dd91 14
+packages/engine/src/github/host.ts
+  h_46518a29d4dd91 26
+packages/engine/src/github/performance-issue-filer.test.ts
+  h_46518a29d4dd91 14-15
+packages/engine/src/github/performance-issue-filer.ts
+  h_46518a29d4dd91 19
+packages/engine/src/github/provider-stacks.ts
+  h_46518a29d4dd91 4
+packages/engine/src/github/provider.test.ts
+  h_46518a29d4dd91 19-20
+packages/engine/src/github/provider.ts
+  h_46518a29d4dd91 15-16
+packages/engine/src/github/pull-request-trigger-source.ts
+  h_46518a29d4dd91 19
+packages/engine/src/github/ready-to-merge.ts
+  h_46518a29d4dd91 6
+packages/engine/src/github/source-control-target.ts
+  h_46518a29d4dd91 6
+packages/engine/src/github/trigger-source-fixtures.ts
+  h_46518a29d4dd91 15
+packages/engine/src/github/trigger-source-pull-request-scope.test.ts
+  h_46518a29d4dd91 10
+packages/engine/src/index.ts
+  h_46518a29d4dd91 23,27-29
+packages/engine/src/issue-search-tool.test.ts
+  h_46518a29d4dd91 10
+packages/engine/src/issue-search-tool.ts
+  h_46518a29d4dd91 7
+packages/engine/src/issue-tracker-router.test.ts
+  h_46518a29d4dd91 13
+packages/engine/src/issue-tracker-router.ts
+  h_46518a29d4dd91 9
+packages/engine/src/issue-tracker.ts
+  h_46518a29d4dd91 16
+packages/engine/src/linear/host.test.ts
+  h_46518a29d4dd91 24
+packages/engine/src/linear/host.ts
+  h_46518a29d4dd91 23
+packages/engine/src/linear/request-count-fixtures.ts
+  h_46518a29d4dd91 9
+packages/engine/src/linear/trigger-source.test.ts
+  h_46518a29d4dd91 22
+packages/engine/src/maintenance-request-counts.test.ts
+  h_46518a29d4dd91 40-41
+packages/engine/src/park-notice.test.ts
+  h_46518a29d4dd91 14
+packages/engine/src/park-notice.ts
+  h_46518a29d4dd91 10-11
+packages/engine/src/performance-regression-sensor.ts
+  h_46518a29d4dd91 24-25
+packages/engine/src/projects/registry-loading.ts
+  h_46518a29d4dd91 14-15
+packages/engine/src/projects/registry-management.ts
+  h_46518a29d4dd91 33
+packages/engine/src/projects/registry-service.ts
+  h_46518a29d4dd91 14
+packages/engine/src/projects/registry.ts
+  h_46518a29d4dd91 13-15
+packages/engine/src/projects/workspace-registry-fixtures.ts
+  h_46518a29d4dd91 12-13,54
+packages/engine/src/projects/workspace-registry-registration.test.ts
+  h_46518a29d4dd91 15
+packages/engine/src/projects/workspace-registry-repository.test.ts
+  h_46518a29d4dd91 13
+packages/engine/src/pull-request-publication-stack.ts
+  h_46518a29d4dd91 10
+packages/engine/src/pull-request-publication.ts
+  h_46518a29d4dd91 18
+packages/engine/src/pull-request-tool.test.ts
+  h_46518a29d4dd91 7
+packages/engine/src/pull-request-tool.ts
+  h_46518a29d4dd91 7
+packages/engine/src/read-model.ts
+  h_46518a29d4dd91 5
+packages/engine/src/restack-pull-request-tool.ts
+  h_46518a29d4dd91 12
+packages/engine/src/run-access.test.ts
+  h_46518a29d4dd91 15
+packages/engine/src/run-access.ts
+  h_46518a29d4dd91 10
+packages/engine/src/run-plan-resolution.ts
+  h_46518a29d4dd91 48
+packages/engine/src/run-preparation.test.ts
+  h_46518a29d4dd91 41
+packages/engine/src/run-preparation.ts
+  h_46518a29d4dd91 39
+packages/engine/src/scheduler.test.ts
+  h_46518a29d4dd91 17-18
+packages/engine/src/scheduler.ts
+  h_46518a29d4dd91 18
+packages/engine/src/source-control.ts
+  h_46518a29d4dd91 15
+packages/engine/src/stack-state-tool.ts
+  h_46518a29d4dd91 13
+packages/engine/src/stacks/tracker-trigger-source-stack.ts
+  h_46518a29d4dd91 6
+packages/engine/src/start-over-fixtures.ts
+  h_46518a29d4dd91 25
+packages/engine/src/start-over.ts
+  h_46518a29d4dd91 25-26
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  h_46518a29d4dd91 10-11
+packages/engine/src/trigger-observation-eligible.test.ts
+  h_46518a29d4dd91 18-19
+packages/engine/src/triggers/provider-polling-stream.test.ts
+  h_46518a29d4dd91 18
+packages/engine/src/triggers/provider-polling-stream.ts
+  h_46518a29d4dd91 24
+packages/engine/src/triggers/provider-trigger-source.ts
+  h_46518a29d4dd91 12
+packages/engine/src/triggers/tracker-trigger-source-blocked-reads.test.ts
+  h_46518a29d4dd91 10
+packages/engine/src/triggers/tracker-trigger-source-fixtures.ts
+  h_46518a29d4dd91 13
+packages/engine/src/triggers/tracker-trigger-source-reuse.test.ts
+  h_46518a29d4dd91 9
+packages/engine/src/triggers/tracker-trigger-source.ts
+  h_46518a29d4dd91 25
+packages/engine/src/triggers/trigger-observation-admit.ts
+  h_46518a29d4dd91 7
+packages/engine/src/triggers/trigger-observation-assignees.test.ts
+  h_46518a29d4dd91 30-31
+packages/engine/src/triggers/trigger-observation-assignees.ts
+  h_46518a29d4dd91 9-10
+packages/engine/src/triggers/trigger-observation-engine-writes.test.ts
+  h_46518a29d4dd91 17
+packages/engine/src/triggers/trigger-observation-fixtures.ts
+  h_46518a29d4dd91 36-41
+packages/engine/src/triggers/trigger-observation-latency.test.ts
+  h_46518a29d4dd91 11
+packages/engine/src/triggers/trigger-observation-recheck.test.ts
+  h_46518a29d4dd91 16-17
+packages/engine/src/triggers/trigger-observation-source-fibers.ts
+  h_46518a29d4dd91 14-15
+packages/engine/src/triggers/trigger-observation-sources.test.ts
+  h_46518a29d4dd91 30-31
+packages/engine/src/triggers/trigger-observation-sweep.ts
+  h_46518a29d4dd91 18-19
+packages/engine/src/triggers/trigger-observation.test.ts
+  h_46518a29d4dd91 17-18
+packages/engine/src/verify-publication-tool.ts
+  h_46518a29d4dd91 8
+packages/engine/src/workflow-action-entry.ts
+  h_46518a29d4dd91 19
+packages/engine/src/workflow-action-plan-fixtures.ts
+  h_46518a29d4dd91 37-39
+packages/engine/src/workflow-action-plan.ts
+  h_46518a29d4dd91 33-34
+packages/engine/src/workflow-actions-issue.test.ts
+  h_46518a29d4dd91 27
+packages/engine/src/workflow-actions-issue.ts
+  h_46518a29d4dd91 15
+packages/engine/src/workflow-actions-publication.ts
+  h_46518a29d4dd91 7
+packages/engine/src/workflow-actions-source-control.test.ts
+  h_46518a29d4dd91 21
+packages/engine/src/workflow-actions-source-control.ts
+  h_46518a29d4dd91 19
+packages/engine/src/workflow-machine-readiness.test.ts
+  h_46518a29d4dd91 26-27
+packages/engine/src/workflow-machine-readiness.ts
+  h_46518a29d4dd91 30
+packages/engine/src/workflow-run-access.ts
+  h_46518a29d4dd91 4
+packages/engine/src/workflow-run-approval.test.ts
+  h_46518a29d4dd91 19-20
+packages/engine/src/workflow-run-checkout.test.ts
+  h_46518a29d4dd91 26
+packages/engine/src/workflow-run-coding-template.test.ts
+  h_46518a29d4dd91 29-30
+packages/engine/src/workflow-run-documents-fixtures.ts
+  h_46518a29d4dd91 22
+packages/engine/src/workflow-run-engine-tools.ts
+  h_46518a29d4dd91 14
+packages/engine/src/workflow-run-execution-context.ts
+  h_46518a29d4dd91 9
+packages/engine/src/workflow-run-fan-out.test.ts
+  h_46518a29d4dd91 18
+packages/engine/src/workflow-run-fixtures.ts
+  h_46518a29d4dd91 34-39
+packages/engine/src/workflow-run-pending-plan.ts
+  h_46518a29d4dd91 15
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  h_46518a29d4dd91 27
+packages/engine/src/workflow-run-retry.test.ts
+  h_46518a29d4dd91 22-23
+packages/engine/src/workflow-run-run-plan.test.ts
+  h_46518a29d4dd91 23-24
+packages/engine/src/workflow-run-settled-run.test.ts
+  h_46518a29d4dd91 21
+packages/engine/src/workflow-run-settlement.test.ts
+  h_46518a29d4dd91 11
+packages/engine/src/workflow-run-touchpoints.ts
+  h_46518a29d4dd91 20-21
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  h_46518a29d4dd91 19
+packages/engine/src/workflow-run.ts
+  h_46518a29d4dd91 32
+packages/engine/src/worktree-maintenance.ts
+  h_46518a29d4dd91 10-11
+packages/engine/src/worktree-push.ts
+  h_46518a29d4dd91 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "25449d7bfcfa6c73fba551b2df9f62e4a4d6bfc6",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
