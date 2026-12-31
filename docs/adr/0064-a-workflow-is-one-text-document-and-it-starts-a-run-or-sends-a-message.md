@@ -163,3 +163,9 @@ end and the result. The table `run_plans` goes.
 - **Not verified:** the decode of the text form ran on the example documents of the research branch
   `research/workflow-model-examples`. The write of the front matter from a form control did not
   run.
+- **`projects` is each Project or a list of Projects** (PM-27). The list can be empty.
+- **No field of the document assumes a tracker poll or an issue** (PD-16): a schedule, a meeting note, a
+  Slack message or the end of a Run can start a Workflow, and a Run can work on something that is not
+  code.
+
+Proves: PD-16, PM-27

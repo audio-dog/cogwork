@@ -24,6 +24,7 @@ repos:
         # Only files an agent writes are limited. The `pnpm-*` skills are copies that
         # `@tanstack/intent` writes from installed packages; the others are upstream skills.
         # `pnpm patch-commit` writes the files in `patches/`.
+        # A Workflow template is one document with no file beside it, so its text cannot be split.
         exclude: |
           (?x)^(
             pnpm-lock\.yaml
@@ -32,6 +33,7 @@ repos:
             | .*\.generated\.ts
             | configs/lint/anti-slop/.*
             | packages/engine/drizzle/.*
+            | packages/engine/src/workflows/template-(triage|implement|follow-up|stacked-implement|stacked-follow-up)-(github|linear)\.md
             | packages/ui/src/components/sidebar\.tsx
             | \.agents/skills/(pnpm-[^/]+|react-composition-patterns|shadcn|tanstack-ai)/.*
           )$

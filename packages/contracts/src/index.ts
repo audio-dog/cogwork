@@ -36,6 +36,7 @@ export * from "./work-item";
 export * from "./workflow";
 export * from "./workflow-catalog";
 export * from "./workflow-diagnostic";
+export * from "./workflow-document";
 export * from "./workflow-edit";
 export * from "./workflow-operation-result";
 export * from "./workflow-readiness";

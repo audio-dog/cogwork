@@ -76,7 +76,7 @@ The relationship is:
 ```text
 Workflow                         (id and on / off live outside the document)
 └── Workflow document            (working copy → published revision)
-    ├── Workspace selection
+    ├── Project selection
     ├── Triggers
     │   └── Trigger entry + parameters → start Operation
     └── Operations
