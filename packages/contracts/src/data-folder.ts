@@ -16,6 +16,9 @@ export interface DataFolder {
   readonly controlStore: string;
   readonly credentials: string;
   readonly desktop: string;
+  readonly settings: string;
+  readonly keybindings: string;
+  readonly projects: string;
   readonly cache: {
     readonly controlStoreBackups: string;
     readonly crashDumps: string;
@@ -24,6 +27,8 @@ export interface DataFolder {
     readonly diagnostics: string;
     readonly performanceEvidence: string;
     readonly runPlans: string;
+    readonly schemas: string;
+    readonly settings: string;
     readonly telemetryStore: string;
   };
 }
@@ -40,6 +45,8 @@ const cacheAt = (path: Path.Path, cache: string) => ({
   diagnostics: path.join(cache, "diagnostics"),
   performanceEvidence: path.join(cache, "perf"),
   runPlans: path.join(cache, "run-plans"),
+  schemas: path.join(cache, "schemas"),
+  settings: path.join(cache, "settings"),
   telemetryStore: path.join(cache, "telemetry.db"),
 });
 
@@ -49,6 +56,9 @@ const layoutAt = (path: Path.Path, root: string): DataFolder => ({
   controlStore: path.join(root, "control.db"),
   credentials: path.join(root, "credentials.json"),
   desktop: path.join(root, "desktop"),
+  settings: path.join(root, "settings.jsonc"),
+  keybindings: path.join(root, "keybindings.jsonc"),
+  projects: path.join(root, "projects"),
   cache: cacheAt(path, path.join(root, "cache")),
 });
 

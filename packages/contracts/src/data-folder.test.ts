@@ -26,6 +26,9 @@ describe("resolveDataFolder", () => {
         controlStore: "/Users/person/.cogwork/control.db",
         credentials: "/Users/person/.cogwork/credentials.json",
         desktop: "/Users/person/.cogwork/desktop",
+        settings: "/Users/person/.cogwork/settings.jsonc",
+        keybindings: "/Users/person/.cogwork/keybindings.jsonc",
+        projects: "/Users/person/.cogwork/projects",
         cache: {
           controlStoreBackups: "/Users/person/.cogwork/cache/backups",
           crashDumps: "/Users/person/.cogwork/cache/crash-dumps",
@@ -34,6 +37,8 @@ describe("resolveDataFolder", () => {
           diagnostics: "/Users/person/.cogwork/cache/diagnostics",
           performanceEvidence: "/Users/person/.cogwork/cache/perf",
           runPlans: "/Users/person/.cogwork/cache/run-plans",
+          schemas: "/Users/person/.cogwork/cache/schemas",
+          settings: "/Users/person/.cogwork/cache/settings",
           telemetryStore: "/Users/person/.cogwork/cache/telemetry.db",
         },
       });

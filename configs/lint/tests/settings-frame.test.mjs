@@ -6,6 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
 
+import { layers } from "../oxlint/module-table.ts";
 import { repoRoot } from "./rule-test-harness.mjs";
 
 registerHooks({
@@ -86,7 +87,7 @@ const readSettingsModule = (name) => {
 test("[CS-05] contracts holds and exports the Setting definitions, which import only effect and contracts", () => {
   const faults = settingsModuleFaults({
     index: readText("packages/contracts/src/index.ts"),
-    modules: ["definitions", "resolve"].map(readSettingsModule),
+    modules: ["definitions", "resolve", "state"].map(readSettingsModule),
   });
 
   assert.deepEqual(faults, []);
@@ -269,5 +270,63 @@ test("a different version, the language service and a bundle with the default en
     "apps/cli/package.json makes a bundle of the daemon with no module before main",
     "apps/desktop/none.config.ts makes a bundle of the daemon with no module before main",
     "apps/desktop/main-first.config.ts makes a bundle of the daemon with no module before main",
+  ]);
+});
+
+const settingsLocations = [
+  'settings: path.join(root, "settings.jsonc")',
+  'keybindings: path.join(root, "keybindings.jsonc")',
+  'projects: path.join(root, "projects")',
+  'settings: path.join(cache, "settings")',
+  'schemas: path.join(cache, "schemas")',
+];
+
+const missingLocations = (text) => settingsLocations.filter((location) => !text.includes(location));
+
+test("[RD-309, RD-410] data-folder.ts has the five locations of the settings", () => {
+  assert.deepEqual(missingLocations(readText("packages/contracts/src/data-folder.ts")), []);
+});
+
+test("a location that is not there and one in a different folder are faults", () => {
+  const text = settingsLocations.slice(1).join(",\n").replace('cache, "schemas"', 'root, "schemas"');
+
+  assert.deepEqual(missingLocations(text), [
+    'settings: path.join(root, "settings.jsonc")',
+    'schemas: path.join(cache, "schemas")',
+  ]);
+});
+
+const engineSettingsFolder = "packages/engine/src/settings";
+
+const settingsStoreFaults = ({ lowestLayer, files }) => [
+  ...(lowestLayer.includes("settings") ? [] : ["the lowest layer does not have the module settings"]),
+  ...(files.some((file) => file.startsWith(`${engineSettingsFolder}/`))
+    ? []
+    : [`${engineSettingsFolder}/ is not there`]),
+  ...files
+    .filter((file) => path.posix.basename(file) === "settings-store.ts")
+    .filter((file) => path.posix.dirname(file) !== engineSettingsFolder)
+    .map((file) => `${file} is not in the module settings`),
+];
+
+test("[CS-11] the settings store is in the module settings of the lowest layer", () => {
+  const faults = settingsStoreFaults({
+    lowestLayer: layers.at(-1),
+    files: trackedFiles("packages/engine/src/*.ts").map(({ file }) => file),
+  });
+
+  assert.deepEqual(faults, []);
+});
+
+test("a table and an engine with no module settings, and a store in a different folder, are faults", () => {
+  const faults = settingsStoreFaults({
+    lowestLayer: ["events", "projects"],
+    files: ["packages/engine/src/daemon.ts", "packages/engine/src/projects/settings-store.ts"],
+  });
+
+  assert.deepEqual(faults, [
+    "the lowest layer does not have the module settings",
+    `${engineSettingsFolder}/ is not there`,
+    "packages/engine/src/projects/settings-store.ts is not in the module settings",
   ]);
 });

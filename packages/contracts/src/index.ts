@@ -21,6 +21,7 @@ export * from "./run-plan";
 export * from "./scheduler-defaults";
 export * from "./settings";
 export * from "./settings/definitions";
+export * from "./settings/state";
 export * from "./settings/resolve";
 export * from "./thread/cogwork-events";
 export * from "./thread/thread-event";
