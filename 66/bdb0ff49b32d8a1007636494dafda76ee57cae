@@ -1,0 +1,16 @@
+docs/adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md
+  h_46518a29d4dd91 17-18
+docs/spec/customizable-workflows.md
+  h_46518a29d4dd91 10-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66bdb0ff49b32d8a1007636494dafda76ee57cae",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
