@@ -1,0 +1,19 @@
+packages/engine/src/git/turn-diff.test.ts
+  s_fa53d1fdac8a4d::t_a921ab14df0fc6 1-415
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f89de828f9fcae7c54f2c7294edd0e55f75a2f54",
+  "prompts": {},
+  "sessions": {
+    "s_fa53d1fdac8a4d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a60ff1eb-e111-42a1-8123-0bad0d0decef",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
