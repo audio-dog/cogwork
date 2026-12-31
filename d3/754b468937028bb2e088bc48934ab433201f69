@@ -1,0 +1,100 @@
+.pre-commit-config.yaml
+  h_46518a29d4dd91 27,36
+configs/lint/tests/template-instructions.test.mjs
+  h_46518a29d4dd91 1-49
+configs/lint/tests/workflow-document.test.mjs
+  h_46518a29d4dd91 1-71
+docs/adr/0064-a-workflow-is-one-text-document-and-it-starts-a-run-or-sends-a-message.md
+  h_46518a29d4dd91 166-171
+docs/workflow-templates.md
+  h_46518a29d4dd91 1-26
+packages/contracts/GLOSSARY-operations.md
+  h_46518a29d4dd91 79
+packages/contracts/GLOSSARY-workflows.md
+  h_46518a29d4dd91 6,12,36-38
+packages/contracts/GLOSSARY.md
+  h_46518a29d4dd91 19
+packages/contracts/src/index.ts
+  h_46518a29d4dd91 39
+packages/contracts/src/workflow-document.test.ts
+  h_46518a29d4dd91 1-261
+packages/contracts/src/workflow-document.ts
+  h_46518a29d4dd91 1-152
+packages/engine/src/workflows/document-decoder.test.ts
+  h_46518a29d4dd91 1-377
+packages/engine/src/workflows/document-decoder.ts
+  h_46518a29d4dd91 1-263
+packages/engine/src/workflows/example-refused-a-chain-from-a-workflow-that-is-not-there.md
+  h_46518a29d4dd91 1-9
+packages/engine/src/workflows/example-refused-a-match-on-a-field-that-the-result-does-not-have.md
+  h_46518a29d4dd91 1-10
+packages/engine/src/workflows/example-refused-a-match-on-a-value-that-the-field-cannot-have.md
+  h_46518a29d4dd91 1-10
+packages/engine/src/workflows/example-refused-a-transition.md
+  h_46518a29d4dd91 1-12
+packages/engine/src/workflows/example-refused-message-with-a-harness.md
+  h_46518a29d4dd91 1-10
+packages/engine/src/workflows/example-refused-message-with-an-issue-trigger.md
+  h_46518a29d4dd91 1-8
+packages/engine/src/workflows/example-refused-no-instructions.md
+  h_46518a29d4dd91 1-6
+packages/engine/src/workflows/example-refused-started-by-on-a-schedule.md
+  h_46518a29d4dd91 1-10
+packages/engine/src/workflows/example-valid-correct-the-findings.md
+  h_46518a29d4dd91 1-11
+packages/engine/src/workflows/example-valid-follow-up-github.md
+  h_46518a29d4dd91 1-17
+packages/engine/src/workflows/example-valid-granola-to-issue-linear.md
+  h_46518a29d4dd91 1-16
+packages/engine/src/workflows/example-valid-implement-github.md
+  h_46518a29d4dd91 1-27
+packages/engine/src/workflows/example-valid-morning-summary.md
+  h_46518a29d4dd91 1-11
+packages/engine/src/workflows/example-valid-review.md
+  h_46518a29d4dd91 1-20
+packages/engine/src/workflows/example-valid-stacked-follow-up-github.md
+  h_46518a29d4dd91 1-16
+packages/engine/src/workflows/example-valid-stacked-implement-github.md
+  h_46518a29d4dd91 1-16
+packages/engine/src/workflows/example-valid-triage-github.md
+  h_46518a29d4dd91 1-20
+packages/engine/src/workflows/example-valid-verify-a-pull-request.md
+  h_46518a29d4dd91 1-23
+packages/engine/src/workflows/result-check.ts
+  h_46518a29d4dd91 1-34
+packages/engine/src/workflows/template-follow-up-github.md
+  h_46518a29d4dd91 1-199
+packages/engine/src/workflows/template-follow-up-linear.md
+  h_46518a29d4dd91 1-199
+packages/engine/src/workflows/template-granola-to-issue-github.md
+  h_46518a29d4dd91 1-8
+packages/engine/src/workflows/template-granola-to-issue-linear.md
+  h_46518a29d4dd91 1-9
+packages/engine/src/workflows/template-implement-github.md
+  h_46518a29d4dd91 1-268
+packages/engine/src/workflows/template-implement-linear.md
+  h_46518a29d4dd91 1-269
+packages/engine/src/workflows/template-stacked-follow-up-github.md
+  h_46518a29d4dd91 1-274
+packages/engine/src/workflows/template-stacked-follow-up-linear.md
+  h_46518a29d4dd91 1-274
+packages/engine/src/workflows/template-stacked-implement-github.md
+  h_46518a29d4dd91 1-277
+packages/engine/src/workflows/template-stacked-implement-linear.md
+  h_46518a29d4dd91 1-278
+packages/engine/src/workflows/template-triage-github.md
+  h_46518a29d4dd91 1-502
+packages/engine/src/workflows/template-triage-linear.md
+  h_46518a29d4dd91 1-503
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d3754b468937028bb2e088bc48934ab433201f69",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
