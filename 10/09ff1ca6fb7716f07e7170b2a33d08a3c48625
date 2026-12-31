@@ -1,0 +1,23 @@
+docs/adr/0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md
+  s_5065dbcd40410f::t_b6bc4ab4a5303b 150-151
+packages/engine/GLOSSARY-sandbox.md
+  s_5065dbcd40410f::t_d0ae10b6bbc2de 26-29
+packages/engine/GLOSSARY.md
+  s_5065dbcd40410f::t_5be757d17875ef 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1009ff1ca6fb7716f07e7170b2a33d08a3c48625",
+  "prompts": {},
+  "sessions": {
+    "s_5065dbcd40410f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bf896bbd-70e5-4780-8832-76652e27128d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
