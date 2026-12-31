@@ -68,6 +68,18 @@ export const gitOutput = Effect.fn("test.gitOutput")(function* (
   return output.trimEnd();
 });
 
+export const filesOf = (repository: string, commit: string) =>
+  gitOutput(repository, "ls-tree", "-r", "--name-only", commit).pipe(
+    Effect.map((names) => names.split("\n")),
+  );
+
+export const parentsOf = (repository: string, commit: string) =>
+  gitOutput(repository, "log", "--no-walk", "--format=%P", commit).pipe(
+    Effect.map((parents) => parents.split(" ").filter(Boolean)),
+  );
+
+export const refsOf = (repository: string) => gitOutput(repository, "for-each-ref", "refs/cogwork");
+
 export const checkpointFixture = Effect.fn("test.checkpointFixture")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -99,3 +111,7 @@ export const capture = Effect.fn("test.capture")(function* (
 
 export const failureReason = (entry: CheckpointCapture.RepositoryCheckpoint | undefined) =>
   entry !== undefined && Result.isFailure(entry.result) ? entry.result.failure.reason : "no failure";
+
+export const first = "refs/cogwork/checkpoints/thread/0";
+export const second = "refs/cogwork/checkpoints/thread/1";
+export const otherThread = "refs/cogwork/checkpoints/other/0";

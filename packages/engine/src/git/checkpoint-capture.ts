@@ -5,7 +5,6 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
-import type * as PlatformError from "effect/PlatformError";
 import * as Predicate from "effect/Predicate";
 import * as RcMap from "effect/RcMap";
 import type * as Result from "effect/Result";
@@ -22,11 +21,19 @@ import {
   CheckpointGit,
   type GitEnvironment,
   ignoredPaths,
+  isAtOrBelow,
+  isGitFailure,
   layer as checkpointGitLayer,
   nulSeparated,
+  storageFailure,
 } from "./checkpoint-git";
-import { CheckpointIndex, layer as checkpointIndexLayer, StaleKeptIndex } from "./checkpoint-index";
-import { describe } from "./platform-failure";
+import {
+  CheckpointIndex,
+  layer as checkpointIndexLayer,
+  backdateIndex,
+  type KeptIndexKey,
+  StaleKeptIndex,
+} from "./checkpoint-index";
 
 const capturesAtTheSameTime = 6;
 
@@ -59,9 +66,6 @@ interface PrivateStore {
   readonly env: GitEnvironment;
 }
 
-const storageFailure = (cause: PlatformError.PlatformError) =>
-  new CheckpointError({ reason: "storage", message: describe(cause) });
-
 const gitQuoted = (value: string) => `"${value.replaceAll(/["\\]/g, "\\$&")}"`;
 
 const excluding = (paths: ReadonlyArray<string>) => paths.map((entry) => `:(exclude,literal)${entry}`);
@@ -82,6 +86,7 @@ export const make = Effect.gen(function* () {
         "--git-common-dir",
         "--git-path",
         "index",
+        "--is-inside-work-tree",
         "--show-prefix",
         "--verify",
         "--quiet",
@@ -89,8 +94,10 @@ export const make = Effect.gen(function* () {
       ],
       { successfulExitCodes: [0, 1] },
     );
-    const [commonDir = "", personIndex = "", prefix = "", head] = stdout.trimEnd().split("\n");
-    if (prefix !== "") {
+    const [commonDir = "", personIndex = "", insideWorkTree = "", prefix = "", head] = stdout
+      .trimEnd()
+      .split("\n");
+    if (insideWorkTree !== "true" || prefix !== "") {
       return yield* new CheckpointError({
         reason: "git-failed",
         message: `${repository} is not the root of a Repository`,
@@ -111,7 +118,7 @@ export const make = Effect.gen(function* () {
       ])
       .pipe(
         Effect.map(({ stdout }) => nulSeparated(stdout).map((entry) => entry.slice(entry.indexOf("\n") + 1))),
-        Effect.orElseSucceed((): ReadonlyArray<string> => []),
+        Effect.catchIf(isGitFailure, () => Effect.succeed([])),
       );
 
   const realPath = (folder: string) => fs.realPath(folder).pipe(Effect.orElseSucceed(() => folder));
@@ -126,8 +133,10 @@ export const make = Effect.gen(function* () {
       .map((other) => path.relative(root, other));
     if (inside.length === 0) return [];
     const outermost = inside.filter((entry) => !inside.some((other) => entry.startsWith(`${other}/`)));
-    const submodules = new Set(yield* submodulePaths(repository));
-    const nested = outermost.filter((entry) => !submodules.has(entry));
+    const submodules = yield* submodulePaths(repository);
+    const nested = outermost.filter(
+      (entry) => !submodules.some((submodule) => isAtOrBelow(entry, submodule)),
+    );
     // git add refuses a pathspec that names an ignored folder, and it skips that folder without one.
     const ignored = yield* ignoredPaths(git, repository, nested);
     return nested.filter((entry) => !ignored.has(entry));
@@ -167,11 +176,11 @@ export const make = Effect.gen(function* () {
     repository: string,
     { env }: PrivateStore,
   ) {
-    const { stdout } = yield* git.run(repository, ["ls-files", "--stage", "-v", "-z"], { env });
-    const flagged = nulSeparated(stdout).filter((entry) => /^[a-zS] /.test(entry));
+    const { stdout } = yield* git.run(repository, ["ls-files", "--stage", "-v"], { env });
+    const flagged = stdout.split("\n").filter((entry) => /^[a-zS] /.test(entry));
     if (flagged.length === 0) return;
-    yield* git.run(repository, ["update-index", "-z", "--index-info"], {
-      stdin: flagged.map((entry) => `${entry.slice(2)}\0`).join(""),
+    yield* git.run(repository, ["update-index", "--index-info"], {
+      stdin: flagged.map((entry) => `${entry.slice(2)}\n`).join(""),
       env,
     });
   });
@@ -187,9 +196,7 @@ export const make = Effect.gen(function* () {
     yield* fs.copyFile(personIndex, store.indexFile);
     yield* git.run(repository, ["read-tree", "--reset", head], { env: store.env });
     yield* forgetFlags(repository, store);
-    // Git rehashes a file that is not older than the index, so the copy must not be newer than its source.
-    const seconds = Math.floor((modifiedAt.getTime() - 1) / 1000);
-    yield* fs.utimes(store.indexFile, seconds, seconds);
+    yield* backdateIndex(fs, store.indexFile, modifiedAt);
   });
 
   const readHeadIntoIndex = Effect.fn("CheckpointCapture.readHeadIntoIndex")(function* (
@@ -201,18 +208,21 @@ export const make = Effect.gen(function* () {
     yield* git.run(repository, ["read-tree", head], { env });
   });
 
-  const addFiles = (
-    repository: string,
-    excluded: ReadonlyArray<string>,
-    env: GitEnvironment,
-    options: { readonly skipUnreadable: boolean },
-  ) => {
-    const [flags, successfulExitCodes] = options.skipUnreadable ? [["--ignore-errors"], [0, 1]] : [[], [0]];
-    return git.run(repository, ["add", "-A", ...flags, "--", ".", ...excluding(excluded)], {
-      env,
-      successfulExitCodes,
-    });
-  };
+  const fillIndex = Effect.fn("CheckpointCapture.fillIndex")(function* (
+    key: KeptIndexKey,
+    { personIndex, head }: { readonly personIndex: string; readonly head: string | undefined },
+    nestedRepositories: ReadonlyArray<string>,
+    store: PrivateStore,
+  ) {
+    if (head === undefined) return Option.none<string>();
+    const { indexFile, env } = store;
+    const keptTree = yield* keptIndexes.claim({ key, head, nestedRepositories, indexFile, env });
+    if (Option.isSome(keptTree)) return keptTree;
+    yield* copyIndexOfPerson(key.repository, personIndex, head, store).pipe(
+      Effect.catch(() => readHeadIntoIndex(key.repository, head, store)),
+    );
+    return keptTree;
+  });
 
   const repositoriesWithNoCommit = Effect.fn("CheckpointCapture.repositoriesWithNoCommit")(function* (
     repository: string,
@@ -223,9 +233,10 @@ export const make = Effect.gen(function* () {
     });
     const folders = nulSeparated(stdout).filter((entry) => entry.endsWith("/"));
     return yield* Effect.filter(folders, (folder) =>
-      git
-        .run(path.join(repository, folder), ["rev-parse", "--verify", "--quiet", "HEAD"])
-        .pipe(Effect.isFailure),
+      git.run(path.join(repository, folder), ["rev-parse", "--verify", "--quiet", "HEAD"]).pipe(
+        Effect.as(false),
+        Effect.catchIf(isGitFailure, () => Effect.succeed(true)),
+      ),
     );
   });
 
@@ -238,7 +249,14 @@ export const make = Effect.gen(function* () {
     // Recovery keeps the entry of an unreadable file, and that entry must be the one of HEAD.
     if (Option.isSome(keptTree)) return yield* new StaleKeptIndex();
     const empty = yield* repositoriesWithNoCommit(repository, env);
-    yield* addFiles(repository, [...nested, ...empty], env, { skipUnreadable: true });
+    yield* git.run(
+      repository,
+      ["add", "-A", "--ignore-errors", "--", ".", ...excluding([...nested, ...empty])],
+      {
+        env,
+        successfulExitCodes: [0, 1],
+      },
+    );
   });
 
   const moveObjects = Effect.fn("CheckpointCapture.moveObjects")(function* (from: string, to: string) {
@@ -273,10 +291,11 @@ export const make = Effect.gen(function* () {
     repository: string,
     { repositories, ref, previousRef }: CaptureFolderInput,
   ) {
-    const { commonDir, personIndex, head } = yield* openRepository(repository);
+    const opened = yield* openRepository(repository);
+    const { commonDir, head } = opened;
     const [moves, key, nested, previous] = yield* Effect.all(
       [
-        head === undefined ? Effect.succeed([]) : readHeadMoves(git, repository),
+        head === undefined ? Effect.succeed([]) : readHeadMoves(git, repository, head),
         keptIndexes.locate(repository, commonDir, ref),
         nestedRepositoriesOf(repository, repositories),
         previousRef === undefined ? Effect.succeedNone : readPreviousCheckpoint(git, repository, previousRef),
@@ -286,22 +305,10 @@ export const make = Effect.gen(function* () {
     const store = yield* openPrivateStore(commonDir);
     const { env, indexFile } = store;
 
-    const keptTree =
-      head !== undefined
-        ? yield* keptIndexes.claim({ key, head, nestedRepositories: nested, indexFile, env })
-        : Option.none<string>();
-    if (head !== undefined && Option.isNone(keptTree)) {
-      yield* copyIndexOfPerson(repository, personIndex, head, store).pipe(
-        Effect.catch(() => readHeadIntoIndex(repository, head, store)),
-      );
-    }
-
-    yield* addFiles(repository, nested, env, { skipUnreadable: false }).pipe(
-      Effect.catchIf(
-        ({ reason }) => reason === "git-failed",
-        () => recoverAdd(repository, nested, env, keptTree),
-      ),
-    );
+    const keptTree = yield* fillIndex(key, opened, nested, store);
+    yield* git
+      .run(repository, ["add", "-A", "--", ".", ...excluding(nested)], { env })
+      .pipe(Effect.catchIf(isGitFailure, () => recoverAdd(repository, nested, env, keptTree)));
     const tree = (yield* git.run(repository, ["write-tree"], { env })).stdout.trim();
     const isStale =
       Option.isSome(keptTree) &&
@@ -317,7 +324,7 @@ export const make = Effect.gen(function* () {
           env: { ...env, GIT_INDEX_FILE: path.join(store.folder, "start-index") },
         });
     const parents = [...(head === undefined ? [] : [head]), ...Option.toArray(startCommit)];
-    const message = `cogwork checkpoint ${ref}${headMark(moves, head)}`;
+    const message = `cogwork checkpoint ${ref}${headMark(moves)}`;
     const { stdout: commit } = yield* git.run(
       repository,
       ["commit-tree", tree, ...parents.flatMap((parent) => ["-p", parent]), "-m", message],
@@ -344,27 +351,31 @@ export const make = Effect.gen(function* () {
     );
   });
 
-  const captureRepository = Effect.fn("CheckpointCapture.captureRepository")(function* (
-    repository: string,
-    input: CaptureFolderInput,
-    slots: Semaphore.Semaphore,
-  ) {
-    const { limit = Duration.infinity, ref } = input;
-    // The limit ends before the ref: a capture that reports a timeout must not have written it.
-    const { commit, tree, indexFile, keptIndexKey } = yield* prepare(repository, input, slots).pipe(
-      Effect.timeoutOrElse({
-        duration: limit,
-        orElse: () =>
-          new CheckpointError({
-            reason: "timeout",
-            message: `the checkpoint of ${repository} passed its limit of ${Duration.format(limit)}`,
-          }),
-      }),
-    );
-    yield* git.run(repository, ["update-ref", ref, commit]);
-    if (keptIndexKey !== null) yield* keptIndexes.keep(keptIndexKey, indexFile, tree);
-    return { ref, commit } satisfies Checkpoint;
-  }, Effect.scoped);
+  const captureRepository = Effect.fn("CheckpointCapture.captureRepository")(
+    function* (repository: string, input: CaptureFolderInput, slots: Semaphore.Semaphore) {
+      const { limit = Duration.infinity, ref } = input;
+      // The limit ends before the ref: a capture that reports a timeout must not have written it.
+      const { commit, tree, indexFile, keptIndexKey } = yield* prepare(repository, input, slots).pipe(
+        Effect.timeoutOrElse({
+          duration: limit,
+          orElse: () =>
+            new CheckpointError({
+              reason: "timeout",
+              message: `the checkpoint of ${repository} passed its limit of ${Duration.format(limit)}`,
+            }),
+        }),
+      );
+      yield* git.run(repository, ["update-ref", ref, commit]);
+      if (keptIndexKey !== null) yield* keptIndexes.keep(keptIndexKey, indexFile, tree);
+      return { ref, commit } satisfies Checkpoint;
+    },
+    (effect, repository, { ref }) =>
+      effect.pipe(
+        Effect.scoped,
+        Effect.annotateLogs({ repository, ref }),
+        Effect.annotateSpans({ repository, ref }),
+      ),
+  );
 
   const captureFolder = Effect.fn("CheckpointCapture.captureFolder")(function* (input: CaptureFolderInput) {
     const slots = yield* Semaphore.make(capturesAtTheSameTime);

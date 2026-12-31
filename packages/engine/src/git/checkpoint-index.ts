@@ -12,11 +12,18 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { CheckpointGit, type GitEnvironment, ignoredPaths } from "./checkpoint-git";
+import {
+  CheckpointGit,
+  type GitEnvironment,
+  ignoredPaths,
+  isAtOrBelow,
+  storageFailure,
+} from "./checkpoint-git";
 
 const keptIndexesFolder = "cogwork-checkpoint-indexes";
 const keptIndexIdleMillis = Duration.toMillis("14 days");
 const keptIndexesMaximum = 32;
+const keptIndexName = /^[0-9a-f]{8}-[0-9a-f]{8}$/;
 
 const settingsThatChangeBytes =
   "^(core\\.(sparsecheckout|autocrlf|eol|filemode|symlinks|ignorecase|precomposeunicode|checkstat|trustctime|ignorestat|attributesfile|checkroundtripencoding)|filter\\..*)$";
@@ -27,8 +34,6 @@ const undecodableCharacter = "\uFFFD";
 
 const KeptIndexMeta = Schema.fromJsonString(
   Schema.Struct({
-    scope: Schema.String,
-    repository: Schema.String,
     fingerprint: Schema.String,
     tree: Schema.String,
   }),
@@ -40,7 +45,6 @@ export class StaleKeptIndex extends Data.TaggedError("StaleKeptIndex") {}
 
 export interface KeptIndexKey {
   readonly folder: string;
-  readonly scope: string;
   readonly repository: string;
   readonly fingerprint: string;
 }
@@ -70,6 +74,12 @@ const headEntry = (change: TreeChange) =>
 const foldersAbove = (entryPath: string) => {
   const parts = entryPath.split("/");
   return parts.slice(1).map((_, index) => parts.slice(0, index + 1).join("/"));
+};
+
+// Git rehashes a file that is not older than the index, so a changed index must be older than its source.
+export const backdateIndex = (fs: FileSystem.FileSystem, indexFile: string, source: Date) => {
+  const seconds = Math.floor((source.getTime() - 1) / 1000);
+  return fs.utimes(indexFile, seconds, seconds);
 };
 
 export const make = Effect.gen(function* () {
@@ -126,14 +136,22 @@ export const make = Effect.gen(function* () {
       path.join(repository, ".gitattributes"),
       ...Option.toArray(globalAttributes),
     ];
+    const root = path.join(
+      yield* fs.realPath(commonDir).pipe(Effect.mapError(storageFailure)),
+      keptIndexesFolder,
+    );
     const signatures = yield* Effect.forEach(attributeFiles, fileSignature, { concurrency: 1 });
     const scope = ref.slice(0, ref.lastIndexOf("/") + 1);
     return {
-      folder: path.join(commonDir, keptIndexesFolder, `${hex(scope)}-${hex(repository)}`),
-      scope,
+      folder: path.join(root, `${hex(scope)}-${hex(repository)}`),
       repository,
-      fingerprint: [settings, ...signatures].join("\0"),
+      fingerprint: [scope, repository, settings, ...signatures].join("\0"),
     } satisfies KeptIndexKey;
+  });
+
+  // A link here would let a Repository point the removal and the writes at a folder of the person.
+  const requireNoLink = Effect.fn("CheckpointIndex.requireNoLink")(function* (file: string) {
+    if ((yield* fs.realPath(file)) !== file) return yield* new StaleKeptIndex();
   });
 
   const insideNewRepository = Effect.fn("CheckpointIndex.insideNewRepository")(function* (
@@ -169,22 +187,20 @@ export const make = Effect.gen(function* () {
     const { mtime } = yield* fs.stat(indexFile);
     if (Option.isNone(mtime)) return yield* new StaleKeptIndex();
     yield* git.run(key.repository, ["update-index", "-z", "--index-info"], { stdin: entries.join(""), env });
-    // Git rehashes a file that is not older than the index, so the time of the index must not advance.
-    const seconds = Math.floor(mtime.value.getTime() / 1000);
-    yield* fs.utimes(indexFile, seconds, seconds);
+    yield* backdateIndex(fs, indexFile, mtime.value);
   });
 
   const claim = Effect.fn("CheckpointIndex.claim")(function* (input: ClaimInput) {
     const { key, head, nestedRepositories, indexFile } = input;
+    const keptFile = path.join(key.folder, "index");
     const metaFile = path.join(key.folder, "meta.json");
+    yield* Effect.forEach([metaFile, keptFile], requireNoLink, { discard: true, concurrency: 1 });
     const meta = yield* fs.readFileString(metaFile);
     // A capture that stops after this point must leave nothing that the next capture trusts.
     yield* fs.remove(metaFile);
-    const { tree, ...kept } = yield* decodeMeta(meta);
-    yield* fs.rename(path.join(key.folder, "index"), indexFile);
-    const sameKey =
-      kept.scope === key.scope && kept.repository === key.repository && kept.fingerprint === key.fingerprint;
-    if (!sameKey) return yield* new StaleKeptIndex();
+    const { tree, fingerprint } = yield* decodeMeta(meta);
+    yield* fs.rename(keptFile, indexFile);
+    if (fingerprint !== key.fingerprint) return yield* new StaleKeptIndex();
 
     const { stdout } = yield* git.run(key.repository, [
       "diff-tree",
@@ -201,8 +217,7 @@ export const make = Effect.gen(function* () {
       return yield* new StaleKeptIndex();
     }
 
-    const isNested = (entry: string) =>
-      nestedRepositories.some((nested) => entry === nested || entry.startsWith(`${nested}/`));
+    const isNested = (entry: string) => nestedRepositories.some((nested) => isAtOrBelow(entry, nested));
     const takesHead = (change: TreeChange) =>
       isNested(change.path) ||
       change.capturedMode === absentMode ||
@@ -250,6 +265,7 @@ export const make = Effect.gen(function* () {
     const now = yield* Clock.currentTimeMillis;
     const others = yield* Effect.forEach(
       (yield* fs.readDirectory(root))
+        .filter((entry) => keptIndexName.test(entry))
         .map((entry) => path.join(root, entry))
         .filter((it) => it !== keptFolder),
       (folder) => lastUsedAt(folder).pipe(Effect.map((at) => ({ folder, at }))),
@@ -266,16 +282,19 @@ export const make = Effect.gen(function* () {
 
   const keep = Effect.fn("CheckpointIndex.keep")(
     function* (key: KeptIndexKey, indexFile: string, tree: string) {
-      const { folder, scope, repository, fingerprint } = key;
-      yield* fs.makeDirectory(folder, { recursive: true });
-      yield* fs.rename(indexFile, path.join(folder, "index"));
-      yield* fs.writeFileString(
-        path.join(folder, "meta.json"),
-        yield* encodeMeta({ scope, repository, fingerprint, tree }),
+      const { folder, fingerprint } = key;
+      const metaFile = path.join(folder, "meta.json");
+      yield* Effect.forEach(
+        [path.dirname(folder), folder],
+        (it) => fs.makeDirectory(it, { recursive: true }).pipe(Effect.andThen(requireNoLink(it))),
+        { discard: true, concurrency: 1 },
       );
+      yield* fs.remove(metaFile, { force: true });
+      yield* fs.rename(indexFile, path.join(folder, "index"));
+      yield* fs.writeFileString(metaFile, yield* encodeMeta({ fingerprint, tree }), { flag: "wx" });
       yield* removeOldIndexes(folder);
     },
-    (effect) => Effect.ignore(effect),
+    (effect) => Effect.ignore(effect, { log: "Warn" }),
   );
 
   return { locate, claim, attributesChanged, keep } as const;

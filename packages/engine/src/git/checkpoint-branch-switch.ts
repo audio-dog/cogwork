@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
-import type { CheckpointGitService, GitEnvironment } from "./checkpoint-git";
+import { type CheckpointGitService, type GitEnvironment, isGitFailure } from "./checkpoint-git";
 
 const headMovesLimit = 512;
 const headMarkTrailer = "Cogwork-Head-Moved-At";
@@ -39,7 +39,8 @@ const parseHeadMove = (line: string) => {
   return incomplete ? [] : [{ to, at, reason } satisfies HeadMove];
 };
 
-export const readHeadMoves = (git: CheckpointGitService, repository: string) =>
+// The newest move is not the one to `head` when `HEAD` moves during the read, or moved with no reflog entry.
+export const readHeadMoves = (git: CheckpointGitService, repository: string, head: string) =>
   git
     .run(repository, [
       "log",
@@ -53,30 +54,30 @@ export const readHeadMoves = (git: CheckpointGitService, repository: string) =>
     ])
     .pipe(
       Effect.map(({ stdout }): HeadMovesNewestFirst => stdout.split("\n").flatMap(parseHeadMove)),
-      Effect.orElseSucceed((): HeadMovesNewestFirst => []),
+      Effect.map((moves) => (moves[0]?.to === head ? moves : [])),
+      Effect.catchIf(isGitFailure, () => Effect.succeed([])),
     );
 
 // Moves share a second, so the mark also has the count of the moves in that second.
-export const headMark = (moves: HeadMovesNewestFirst, head: string | undefined) => {
+export const headMark = (moves: HeadMovesNewestFirst) => {
   const last = moves[0];
-  if (last === undefined || last.to !== head) return "";
+  if (last === undefined) return "";
   return `\n\n${headMarkTrailer}: ${last.at} ${moves.filter((move) => move.at === last.at).length}`;
 };
 
-export const readPreviousCheckpoint = Effect.fn("CheckpointCapture.readPreviousCheckpoint")(function* (
-  git: CheckpointGitService,
-  repository: string,
-  ref: string,
-) {
-  const { stdout: message } = yield* git.run(repository, [
-    "log",
-    "--no-walk",
-    "--format=%H %T %ct %P%n%B",
-    `${ref}^{commit}`,
-  ]);
-  const [commit = "", tree = "", committedAt = "", head = ""] = (message.split("\n")[0] ?? "").split(" ");
-  return { commit, tree, committedAt, head, message } satisfies PreviousCheckpoint;
-}, Effect.option);
+export const readPreviousCheckpoint = Effect.fn("CheckpointCapture.readPreviousCheckpoint")(
+  function* (git: CheckpointGitService, repository: string, ref: string) {
+    const { stdout: message } = yield* git.run(repository, [
+      "log",
+      "--no-walk",
+      "--format=%H %T %ct %P%n%B",
+      `${ref}^{commit}`,
+    ]);
+    const [commit = "", tree = "", committedAt = "", head = ""] = (message.split("\n")[0] ?? "").split(" ");
+    return Option.some<PreviousCheckpoint>({ commit, tree, committedAt, head, message });
+  },
+  Effect.catchIf(isGitFailure, () => Effect.succeedNone),
+);
 
 const movesAfter = (moves: HeadMovesNewestFirst, previous: PreviousCheckpoint) => {
   const [, markedAt, markedCount] = headMarkPattern.exec(previous.message) ?? [];

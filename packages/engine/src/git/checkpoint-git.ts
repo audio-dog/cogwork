@@ -1,8 +1,10 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import type * as PlatformError from "effect/PlatformError";
 import * as ChildProcess from "effect/process/ChildProcess";
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
+import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -17,7 +19,14 @@ export class CheckpointError extends Schema.TaggedError<CheckpointError, { reado
   },
 ) {}
 
+export const storageFailure = (cause: PlatformError.PlatformError) =>
+  new CheckpointError({ reason: "storage", message: describe(cause) });
+
 const gitCommandDeadline = "5 minutes";
+
+const transientRetries = { times: 2, schedule: Schedule.spaced("75 millis") };
+const transientGitFailure =
+  /unable to create [^\n]*\.lock['"]?: file exists|(?:unable to stat|lstat\(|error: open\()[^\n]+: no such file or directory/i;
 
 // Git runs post-index-change and reference-transaction hooks also for a scratch index and a hidden ref.
 // A split scratch index can expire the shared index files that the index of the person still uses.
@@ -87,6 +96,11 @@ export const make = Effect.gen(function* () {
           orElse: () =>
             new CheckpointError({ reason: "timeout", message: timeoutMessage(command, gitCommandDeadline) }),
         }),
+        Effect.repeat({
+          ...transientRetries,
+          while: ({ exitCode, stderr }) =>
+            !successfulExitCodes.includes(exitCode) && transientGitFailure.test(stderr),
+        }),
         Effect.filterOrFail(
           ({ exitCode }) => successfulExitCodes.includes(exitCode),
           ({ exitCode, stderr }) => fail(stderr.trim() || `exited with code ${exitCode}`),
@@ -101,6 +115,12 @@ export class CheckpointGit extends Context.Service<CheckpointGit, CheckpointGitS
 ) {}
 
 export const layer = Layer.effect(CheckpointGit, make);
+
+// A timeout says nothing about the Repository, so it must not read as the answer of a failed command.
+export const isGitFailure = ({ reason }: CheckpointError) => reason === "git-failed";
+
+export const isAtOrBelow = (entry: string, folder: string) =>
+  entry === folder || entry.startsWith(`${folder}/`);
 
 export const nulSeparated = (stdout: string) => stdout.split("\0").filter(Boolean);
 

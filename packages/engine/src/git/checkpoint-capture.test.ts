@@ -16,25 +16,15 @@ import {
   checkpointFixture,
   checkpointLayer,
   failureReason,
+  filesOf,
+  first,
   gitOutput,
+  otherThread,
+  parentsOf,
+  refsOf,
+  second,
 } from "./checkpoint-fixtures";
 import { executeFixtureCommand, shell } from "./platform-fixtures";
-
-const first = "refs/cogwork/checkpoints/thread/0";
-const second = "refs/cogwork/checkpoints/thread/1";
-const otherThread = "refs/cogwork/checkpoints/other/0";
-
-const filesOf = (repository: string, commit: string) =>
-  gitOutput(repository, "ls-tree", "-r", "--name-only", commit).pipe(
-    Effect.map((names) => names.split("\n")),
-  );
-
-const parentsOf = (repository: string, commit: string) =>
-  gitOutput(repository, "log", "--no-walk", "--format=%P", commit).pipe(
-    Effect.map((parents) => parents.split(" ").filter(Boolean)),
-  );
-
-const refsOf = (repository: string) => gitOutput(repository, "for-each-ref", "refs/cogwork");
 
 const stateOfPerson = Effect.fn("test.stateOfPerson")(function* (repository: string) {
   const fs = yield* FileSystem.FileSystem;
@@ -234,6 +224,44 @@ describe.concurrent("captureFolder", { timeout: 60_000 }, () => {
     }).pipe(Effect.provide(checkpointLayer)),
   );
 
+  it.effect("captures the outer Repository when a Repository of the list is inside a submodule", () =>
+    Effect.gen(function* () {
+      const { root, repository, run } = yield* checkpointFixture();
+      const checkpoints = yield* CheckpointCapture;
+      yield* executeFixtureCommand(root, "git clone -q repository source");
+      yield* run(
+        "git -c protocol.file.allow=always submodule --quiet add ../source module && git commit -qm module",
+      );
+      const deep = `${repository}/module/deep`;
+      yield* executeFixtureCommand(repository, "git init -q module/deep");
+
+      const entries = yield* checkpoints.captureFolder({ repositories: [repository, deep], ref: first });
+
+      assert.deepStrictEqual(entries.map(failureReason), ["no failure", "no failure"]);
+      assert.include(yield* filesOf(repository, first), "module");
+    }).pipe(Effect.provide(checkpointLayer)),
+  );
+
+  it.effect("runs git add again when a file goes away during it", () =>
+    Effect.gen(function* () {
+      const { repository, run } = yield* checkpointFixture();
+      const commands = yield* CaptureCommands;
+      yield* run("echo 'gone.txt filter=gone' > .gitattributes && echo new > gone.txt");
+      yield* run("git config filter.gone.required true");
+      yield* run(
+        `git config filter.gone.clean 'if [ -e ../tried ]; then cat; else touch ../tried; echo "fatal: unable to stat gone.txt: No such file or directory" >&2; exit 1; fi'`,
+      );
+
+      const commit = yield* TestClock.withLive(capture(repository, first));
+
+      assert.include(yield* filesOf(repository, commit), "gone.txt");
+      assert.deepStrictEqual(
+        (yield* SubscriptionRef.get(commands)).filter((call) => call.includes("--ignore-errors")),
+        [],
+      );
+    }).pipe(Effect.provide(checkpointLayer)),
+  );
+
   it.effect("has HEAD as its first parent, and no parent in a Repository with no commit", () =>
     Effect.gen(function* () {
       const { root, repository } = yield* checkpointFixture();
@@ -249,107 +277,6 @@ describe.concurrent("captureFolder", { timeout: 60_000 }, () => {
       ]);
       assert.deepStrictEqual(yield* parentsOf(empty, withNoHead), []);
       assert.deepStrictEqual(yield* filesOf(empty, withNoHead), ["new.txt"]);
-    }).pipe(Effect.provide(checkpointLayer)),
-  );
-
-  it.effect("has a start commit as its second parent after a branch switch", () =>
-    Effect.gen(function* () {
-      const { repository, run } = yield* checkpointFixture();
-      const pinnedSubmodule = yield* gitOutput(repository, "rev-parse", "HEAD");
-      const moveSubmodule = "git update-index --add --cacheinfo 160000,$(git rev-parse HEAD),module";
-      yield* run("echo one > third.txt && echo one > fourth.txt && echo gone > removed.txt && mkdir module");
-      yield* run(`${moveSubmodule} && git add -A && git commit -qm files && git checkout -q -b other`);
-      yield* run("echo other > third.txt && git rm -q removed.txt && mkdir folder && echo x > folder/x.txt");
-      yield* run(`${moveSubmodule} && git add -A && git commit -qm other && git checkout -q main`);
-      yield* run("echo changed > tracked.txt && echo new > untracked.txt");
-
-      yield* capture(repository, first);
-      yield* run(
-        `GIT_COMMITTER_DATE='@1700000000 +0000' git commit-tree ${first}^{tree} -p ${first}^ -m "$(git log -1 --format=%B ${first})" > ../older && git update-ref ${first} $(cat ../older)`,
-      );
-      const before = yield* gitOutput(repository, "rev-parse", first);
-      yield* run("git checkout -q other && echo turn > fourth.txt");
-      const after = yield* capture(repository, second, first);
-
-      const head = yield* gitOutput(repository, "rev-parse", "HEAD");
-      const [firstParent, start = ""] = yield* parentsOf(repository, after);
-      const contentOf = (file: string) => gitOutput(repository, "show", `${start}:${file}`);
-      assert.strictEqual(firstParent, head);
-      assert.deepStrictEqual(yield* parentsOf(repository, start), [head, before]);
-      assert.deepStrictEqual(yield* filesOf(repository, start), [
-        ".gitignore",
-        "folder/x.txt",
-        "fourth.txt",
-        "module",
-        "third.txt",
-        "tracked.txt",
-        "untracked.txt",
-      ]);
-      assert.deepStrictEqual(
-        yield* Effect.forEach(["tracked.txt", "untracked.txt", "third.txt", "fourth.txt"], contentOf, {
-          concurrency: 1,
-        }),
-        ["changed", "new", "other", "one"],
-      );
-      assert.strictEqual(
-        yield* gitOutput(repository, "log", "--no-walk", "--format=%ct", start),
-        "1700000000",
-      );
-      assert.strictEqual(yield* gitOutput(repository, "rev-parse", `${start}:module`), pinnedSubmodule);
-    }).pipe(Effect.provide(checkpointLayer)),
-  );
-
-  const movesWithNoSwitch = [
-    { name: "a commit", script: "echo two > tracked.txt && git commit -qam two", previousRef: first },
-    { name: "a reset", script: "git reset -q --hard HEAD~1", previousRef: first },
-    { name: "a pull", script: "git pull -q --ff-only ../upstream main", previousRef: first },
-    {
-      name: "a switch with no checkpoint before it",
-      script: "git checkout -q other",
-      previousRef: otherThread,
-    },
-  ] as const;
-
-  it.effect.each(movesWithNoSwitch)("has only the parent HEAD after $name", ({ script, previousRef }) =>
-    Effect.gen(function* () {
-      const { root, repository, run } = yield* checkpointFixture();
-      yield* run("git branch other && echo one > one.txt && git add -A && git commit -qm one");
-      yield* executeFixtureCommand(root, "git clone -q repository upstream");
-      yield* shell(root, `${root}/upstream`, "echo up > up.txt && git add -A && git commit -qm up");
-
-      yield* capture(repository, first);
-      const headBefore = yield* gitOutput(repository, "rev-parse", "HEAD");
-      yield* run(script);
-      const after = yield* capture(repository, second, previousRef);
-
-      const head = yield* gitOutput(repository, "rev-parse", "HEAD");
-      assert.notStrictEqual(head, headBefore);
-      assert.deepStrictEqual(yield* parentsOf(repository, after), [head]);
-    }).pipe(Effect.provide(checkpointLayer)),
-  );
-
-  const changesOfTheBytes = [
-    { name: "core.autocrlf", script: "git config core.autocrlf input" },
-    {
-      name: "the .gitattributes file of a folder",
-      script: "echo '*.txt text eol=lf' > folder/.gitattributes",
-    },
-    { name: "info/attributes", script: "echo '*.txt text eol=lf' > .git/info/attributes" },
-  ];
-
-  it.effect.each(changesOfTheBytes)("does not trust the kept index after a change of $name", ({ script }) =>
-    Effect.gen(function* () {
-      const { repository, run } = yield* checkpointFixture();
-      yield* run(
-        "mkdir folder && printf 'a\\r\\nb\\r\\n' > folder/lines.txt && touch -t 202001010000 folder/lines.txt",
-      );
-      const sizeIn = (ref: string) => gitOutput(repository, "cat-file", "-s", `${ref}:folder/lines.txt`);
-
-      yield* capture(repository, first);
-      yield* run(script);
-      yield* capture(repository, second);
-
-      assert.deepStrictEqual([yield* sizeIn(first), yield* sizeIn(second)], ["6", "4"]);
     }).pipe(Effect.provide(checkpointLayer)),
   );
 
@@ -377,60 +304,35 @@ describe.concurrent("captureFolder", { timeout: 60_000 }, () => {
     }).pipe(Effect.provide(checkpointLayer)),
   );
 
-  const keptIndexLimits = [
-    { name: "of more than 14 days", days: [13, 15], left: ["index-13"] },
-    {
-      name: "above the 32 newest ones",
-      days: Array.from({ length: 32 }, (_, n) => (n + 1) / 10),
-      left: Array.from({ length: 31 }, (_, n) => `index-${(n + 1) / 10}`),
-    },
-  ];
-
-  it.effect.each(keptIndexLimits)("removes a kept index $name", ({ days, left }) =>
-    Effect.gen(function* () {
-      const { repository } = yield* checkpointFixture();
-      const fs = yield* FileSystem.FileSystem;
-      const folder = `${repository}/.git/cogwork-checkpoint-indexes`;
-      const now = Date.parse("2027-01-15T00:00:00Z");
-      yield* TestClock.setTime(now);
-      yield* Effect.forEach(
-        days.map((age) => ({ kept: `${folder}/index-${age}`, usedAt: now / 1000 - age * 86_400 })),
-        ({ kept, usedAt }) =>
-          fs.makeDirectory(kept, { recursive: true }).pipe(Effect.andThen(fs.utimes(kept, usedAt, usedAt))),
-        { discard: true, concurrency: 1 },
-      );
-
-      yield* capture(repository, first);
-
-      const names = yield* fs.readDirectory(folder);
-      assert.sameMembers(
-        names.filter((name) => name.startsWith("index-")),
-        left,
-      );
-      assert.strictEqual(names.length, left.length + 1);
-    }).pipe(Effect.provide(checkpointLayer)),
-  );
-
   const foldersWithNoCheckpoint = [
-    { name: "a folder that is no Repository", folder: ".", message: "not a git repository" },
+    { name: "a folder that is no Repository", folder: ".", script: "true", message: "not a git repository" },
     {
       name: "a folder below the root of a Repository",
       folder: "repository/below",
+      script: "mkdir below",
+      message: "is not the root of a Repository",
+    },
+    {
+      name: "a Repository with the files of a different folder",
+      folder: "repository",
+      script: "mkdir ../elsewhere && git config core.worktree ../../elsewhere",
       message: "is not the root of a Repository",
     },
   ];
 
-  it.effect.each(foldersWithNoCheckpoint)("gives a git-failed failure for $name", ({ folder, message }) =>
-    Effect.gen(function* () {
-      const { root, repository, run } = yield* checkpointFixture();
-      const path = yield* Path.Path;
-      yield* run("mkdir below");
+  it.effect.each(foldersWithNoCheckpoint)(
+    "gives a git-failed failure for $name",
+    ({ folder, script, message }) =>
+      Effect.gen(function* () {
+        const { root, repository, run } = yield* checkpointFixture();
+        const path = yield* Path.Path;
+        yield* run(script);
 
-      const failure = yield* Effect.flip(capture(path.join(root, folder), first));
+        const failure = yield* Effect.flip(capture(path.join(root, folder), first));
 
-      assert.strictEqual(failure.reason, "git-failed");
-      assert.include(failure.message, message);
-      assert.strictEqual(yield* refsOf(repository), "");
-    }).pipe(Effect.provide(checkpointLayer)),
+        assert.strictEqual(failure.reason, "git-failed");
+        assert.include(failure.message, message);
+        assert.strictEqual(yield* refsOf(repository), "");
+      }).pipe(Effect.provide(checkpointLayer)),
   );
 });
