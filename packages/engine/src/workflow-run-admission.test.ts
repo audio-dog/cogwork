@@ -6,8 +6,8 @@ import * as Stream from "effect/Stream";
 
 import { HarnessError } from "./harness";
 import { RunLedger } from "./run-ledger";
-import type { TriggerAdmission } from "./trigger-observation-admission";
-import { Recheck, TriggerEventPayload } from "./trigger-source";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
+import { Recheck, TriggerEventPayload } from "./triggers/trigger-source";
 import type { WorkflowsService } from "./workflow";
 import { admission, granolaAdmission } from "./workflow-run-admissions-fixtures";
 import {

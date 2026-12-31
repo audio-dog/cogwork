@@ -3,7 +3,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
 
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import { admission } from "./workflow-run-admissions-fixtures";
 import {
   documentWithProfile,

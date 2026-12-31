@@ -42,7 +42,7 @@ import { RequestCaller } from "./request-budget";
 import { layerMemory as runLedgerLayer } from "./run-ledger-fixtures";
 import { SourceControlProvider, type StackedOnRecord } from "./source-control";
 import { countingFetch, type RoundTrip } from "./testing/provider-request-counting";
-import { AssigneeGate, layer as assigneeGateLayer } from "./trigger-observation-assignees";
+import { AssigneeGate, layer as assigneeGateLayer } from "./triggers/trigger-observation-assignees";
 import { memoryLayer as workflowArtifactStoreLayer, WorkflowArtifactStore } from "./workflow-artifact-store";
 import { recordedManagerLayer, WorktreeRecorder } from "./worktree-fixtures";
 import { maintainWorktrees } from "./worktree-maintenance";

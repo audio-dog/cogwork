@@ -11,7 +11,6 @@ import * as Option from "effect/Option";
 
 import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
-import { workspaceOptionReader } from "../provider-trigger-source";
 import { WorkspaceRegistry } from "../registry-service";
 import * as SharedRead from "../shared-read";
 import type { ReadFreshness } from "../shared-read";
@@ -23,6 +22,7 @@ import {
   SourceControlProvider,
   type SourceControlProviderService,
 } from "../source-control";
+import { workspaceOptionReader } from "../triggers/provider-trigger-source";
 import { sourceControlActionEntries } from "../workflow-actions-source-control";
 import type { WorkflowCatalogContribution } from "../workflow-catalog";
 import { pullClosesWorkItem, pullMatchesLinkKey } from "../worktree-link-key";

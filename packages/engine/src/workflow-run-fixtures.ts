@@ -46,15 +46,15 @@ import type { StackSelection } from "./stack-selection";
 import { engineTestLayer } from "./testing/engine-test-layer";
 import { LogProbe } from "./testing/log-probe";
 import { toolGateTestLayer } from "./tool-gate-fixtures";
-import { TriggerObservation } from "./trigger-observation";
-import type { TriggerAdmissionWithoutProse } from "./trigger-observation-admission";
-import { processedRevisions } from "./trigger-observation-fixtures";
+import { TriggerObservation } from "./triggers/trigger-observation";
+import type { TriggerAdmissionWithoutProse } from "./triggers/trigger-observation-admission";
+import { processedRevisions } from "./triggers/trigger-observation-fixtures";
 import {
   memoryTriggerObservationStoreLayer,
   TriggerObservationStore,
   type TriggerObservationStoreService,
-} from "./trigger-observation-store";
-import { Recheck } from "./trigger-source";
+} from "./triggers/trigger-observation-store";
+import { Recheck } from "./triggers/trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
 import {
   WorkflowActionPlanStore,

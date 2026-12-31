@@ -10,7 +10,12 @@ import * as Stream from "effect/Stream";
 
 import type { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
-import { itemReportOf, providerPollingStream, type WorkspaceConditions } from "../provider-polling-stream";
+import { RequestCaller } from "../request-budget";
+import {
+  itemReportOf,
+  providerPollingStream,
+  type WorkspaceConditions,
+} from "../triggers/provider-polling-stream";
 import {
   catchUpParameter,
   catchUpSince,
@@ -25,8 +30,7 @@ import {
   triggerEntry,
   workspaceOptionReader,
   workspaceSubscriptions,
-} from "../provider-trigger-source";
-import { RequestCaller } from "../request-budget";
+} from "../triggers/provider-trigger-source";
 import {
   ConditionState,
   ItemRead,
@@ -35,7 +39,7 @@ import {
   type TriggerReadPort,
   type TriggerSource,
   type TriggerSubscription,
-} from "../trigger-source";
+} from "../triggers/trigger-source";
 import {
   type AuthorTrust,
   type GitHubClientService,

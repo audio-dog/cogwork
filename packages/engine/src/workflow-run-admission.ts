@@ -13,7 +13,7 @@ import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 
 export const operationKeyOf = (admission: TriggerAdmission, operation: string) => ({
   workflow: admission.subscription.workflow,

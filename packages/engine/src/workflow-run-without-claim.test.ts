@@ -7,7 +7,7 @@ import * as Ref from "effect/Ref";
 
 import { CoordinationError } from "./coordination";
 import { RunLedger } from "./run-ledger";
-import { TriggerObservation, type TriggerObservationService } from "./trigger-observation";
+import { TriggerObservation, type TriggerObservationService } from "./triggers/trigger-observation";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
 

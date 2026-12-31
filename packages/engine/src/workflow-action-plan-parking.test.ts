@@ -12,7 +12,7 @@ import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
-import { TriggerObservationStore } from "./trigger-observation-store";
+import { TriggerObservationStore } from "./triggers/trigger-observation-store";
 import { executeWorkflowActionPlan, WorkflowActionPlanExecution } from "./workflow-action-plan";
 import {
   ActionPlanProbe,

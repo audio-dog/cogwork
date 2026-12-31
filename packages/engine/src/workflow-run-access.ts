@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 
 import type { WorkspaceIssueTrackerBinding } from "./projector";
 import { resolveRunAccess } from "./run-access";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 
 export const admittedRunAccess = (
   admission: TriggerAdmission,

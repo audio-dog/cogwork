@@ -8,10 +8,10 @@ import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 
 import { type CredentialAccount, CredentialStore } from "../credential-store";
-import { sourceFailure } from "../provider-trigger-source";
 import * as RequestBudget from "../request-budget";
 import { RequestCaller } from "../request-budget";
 import { runCriticalCaller } from "../testing/request-caller";
+import { sourceFailure } from "../triggers/provider-trigger-source";
 import { LinearClient, layer } from "./client";
 import type { GraphQlVariables } from "./client-transport";
 

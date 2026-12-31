@@ -4,8 +4,8 @@ import * as Ref from "effect/Ref";
 
 import { Coordination } from "./coordination";
 import type { ManualCancellation } from "./run-control";
-import type { TriggerAdmission } from "./trigger-observation-admission";
-import { TriggerObservationStore } from "./trigger-observation-store";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
+import { TriggerObservationStore } from "./triggers/trigger-observation-store";
 import { actedAdmission } from "./workflow-run-admission";
 import * as RunAttempts from "./workflow-run-attempts";
 

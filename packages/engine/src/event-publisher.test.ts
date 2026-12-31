@@ -24,7 +24,7 @@ import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { RequestCaller } from "./request-budget";
 import { Scheduler } from "./scheduler";
 import { emptyService, SourceControlProvider } from "./source-control";
-import { TriggerObservation } from "./trigger-observation";
+import { TriggerObservation } from "./triggers/trigger-observation";
 import { memoryLayer as workflowArtifactsLayer } from "./workflow-artifact-store";
 
 const workspaceId = WorkspaceId.make("web");

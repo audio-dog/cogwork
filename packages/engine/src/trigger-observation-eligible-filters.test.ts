@@ -9,7 +9,7 @@ import { TestClock } from "effect/testing";
 
 import type { CoordinationService } from "./coordination";
 import { CoordinationWrites, layer as coordinationWritesLayer } from "./coordination-writes";
-import { trackerTriggerEntries } from "./tracker-trigger-source";
+import { trackerTriggerEntries } from "./triggers/tracker-trigger-source";
 import {
   conditionStateOf,
   coordinationService,
@@ -24,7 +24,7 @@ import {
   selectedEvent,
   subscription,
   triggerId,
-} from "./trigger-observation-fixtures";
+} from "./triggers/trigger-observation-fixtures";
 
 const newCommentKey = WorkflowCatalogKey.make("github.new-comment-from-person");
 

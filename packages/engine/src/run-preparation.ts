@@ -47,7 +47,11 @@ import {
 import { SessionStore } from "./session-store";
 import { SourceControlProvider } from "./source-control";
 import { type GatedMcpServer, ToolGate } from "./tool-gate";
-import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
+import {
+  runWorkItemOf,
+  runWorkspaceOf,
+  type TriggerAdmission,
+} from "./triggers/trigger-observation-admission";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
 import type { WorktreeError } from "./worktree-error";

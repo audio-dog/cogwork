@@ -3,7 +3,7 @@ import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import { combineTriggerSources, ItemRead, type TriggerEvent } from "../trigger-source";
+import { combineTriggerSources, ItemRead, type TriggerEvent } from "../triggers/trigger-source";
 import { GitHubClient, type GitHubClientService } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {

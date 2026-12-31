@@ -35,8 +35,8 @@ import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { SlackWrite } from "./slack-write";
 import { SourceControlProvider, type SourceControlProviderService } from "./source-control";
-import type { TriggerAdmission } from "./trigger-observation-admission";
-import { TriggerObservationStore } from "./trigger-observation-store";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
+import { TriggerObservationStore } from "./triggers/trigger-observation-store";
 import {
   decodeFailure,
   invalidTarget,

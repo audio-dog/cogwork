@@ -16,16 +16,16 @@ import * as Semaphore from "effect/Semaphore";
 
 import { publishAfter, publishPluginMutation } from "./commands";
 import { ConnectionStore, type ConnectionStoreService } from "./connections/connection";
+import { GranolaLogin } from "./connections/granola-login";
+import { SlackLogin } from "./connections/slack-login";
 import { ControlStore } from "./control-store";
 import { CredentialStore, type StoredCredential } from "./credential-store";
 import { DaemonEventPublisher } from "./event-publisher";
-import { GranolaLogin } from "./granola-login";
 import { MagicPatternsLogin } from "./magic-patterns-login";
 import { NotionLogin } from "./notion-login";
 import { PluginManager } from "./plugin";
 import type { RegistryState } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
-import { SlackLogin } from "./slack-login";
 
 const connectionFailure = (operation: string, connectionId: ConnectionId | null, cause: unknown) =>
   new ConnectionFailure({

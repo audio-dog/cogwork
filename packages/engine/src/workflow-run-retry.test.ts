@@ -22,7 +22,7 @@ import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
 import { RunLedger } from "./run-ledger";
 import { emptyService as emptySourceControl, SourceControlProvider } from "./source-control";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import type { WorkflowsService } from "./workflow";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { admission } from "./workflow-run-admissions-fixtures";

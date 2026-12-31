@@ -22,9 +22,10 @@ import * as Tracer from "effect/Tracer";
 import { CoordinationGate, type CoordinationService, fold } from "./coordination";
 import { layer as coordinationWritesLayer, withWriteSignals } from "./coordination-writes";
 import { StackSelection } from "./stack-selection";
-import { trackerTriggerEntries } from "./tracker-trigger-source";
-import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import { decideItem, type ItemFacts } from "./trigger-observation-eligibility";
+import { Verdict } from "./trigger-observation-verdict";
+import { trackerTriggerEntries } from "./triggers/tracker-trigger-source";
+import { admittedLineage, type TriggerAdmission } from "./triggers/trigger-observation-admission";
 import {
   conditionStateOf,
   coordinationService,
@@ -37,9 +38,8 @@ import {
   notBlockedVerdict,
   subscription,
   workflowId,
-} from "./trigger-observation-fixtures";
-import { makeMemoryTriggerObservationStore } from "./trigger-observation-store";
-import { Verdict } from "./trigger-observation-verdict";
+} from "./triggers/trigger-observation-fixtures";
+import { makeMemoryTriggerObservationStore } from "./triggers/trigger-observation-store";
 
 class RecordedSpans extends Context.Service<RecordedSpans, Array<Tracer.NativeSpan>>()(
   "@cogwork/engine/trigger-observation-decide.test/RecordedSpans",

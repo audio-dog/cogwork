@@ -5,8 +5,8 @@ import * as Ref from "effect/Ref";
 
 import type { CoordinationService } from "./coordination";
 import { StackSelection } from "./stack-selection";
-import type { TriggerAdmission } from "./trigger-observation-admission";
-import { Recheck } from "./trigger-source";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
+import { Recheck } from "./triggers/trigger-source";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
 

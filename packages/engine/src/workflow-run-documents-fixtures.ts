@@ -19,8 +19,8 @@ import {
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { clockEntries } from "./clock-source";
 import type { RegisteredWorkspace } from "./projector";
+import { clockEntries } from "./triggers/clock-source";
 import type { WorkflowsService } from "./workflow";
 
 export const decodeNode = (id: string) => WorkflowNodeId.make(id);

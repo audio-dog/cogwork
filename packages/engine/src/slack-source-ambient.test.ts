@@ -10,7 +10,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { make } from "./slack-source";
 import { message, SlackClientStateRef, subscription, testLayer } from "./slack-source-fixtures";
-import { SourceFailure } from "./trigger-source";
+import { SourceFailure } from "./triggers/trigger-source";
 
 describe("Slack ambient conversations", () => {
   it.effect("keeps ambient observation moving past an unavailable thread", () =>

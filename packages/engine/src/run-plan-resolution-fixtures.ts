@@ -22,7 +22,7 @@ import {
   RunPlanResolution,
   resolveRunPlan,
 } from "./run-plan-resolution";
-import { TriggerAdmission } from "./trigger-observation-admission";
+import { TriggerAdmission } from "./triggers/trigger-observation-admission";
 
 export const decodeAdmission = Schema.decodeEffect(TriggerAdmission);
 

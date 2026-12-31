@@ -47,8 +47,8 @@ import {
   SourceControlProvider,
 } from "./source-control";
 import { engineTestLayer } from "./testing/engine-test-layer";
-import type { TriggerAdmission } from "./trigger-observation-admission";
-import { memoryTriggerObservationStoreLayer } from "./trigger-observation-store";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
+import { memoryTriggerObservationStoreLayer } from "./triggers/trigger-observation-store";
 import { memoryLayer as workflowActionPlanStoreLayer } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore, memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";

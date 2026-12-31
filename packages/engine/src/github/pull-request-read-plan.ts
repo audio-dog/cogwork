@@ -2,8 +2,8 @@ import type { WorkspaceId } from "@cogwork/contracts";
 import * as Num from "effect/Number";
 
 import { type CheckRun, isFailing, latestFailingCheckAtMillis, withoutReplacedCancellations } from "../ci";
-import { fullPassPolls, providerModifiedSinceGraceMillis } from "../provider-trigger-source";
 import type { PullRequestStack } from "../source-control";
+import { fullPassPolls, providerModifiedSinceGraceMillis } from "../triggers/provider-trigger-source";
 import type { RawPull } from "./client";
 
 interface CheckFacts {

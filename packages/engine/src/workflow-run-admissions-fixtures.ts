@@ -7,8 +7,8 @@ import {
   WorkItemRef,
 } from "@cogwork/contracts";
 
-import type { TriggerAdmission } from "./trigger-observation-admission";
-import { TriggerEventPayload } from "./trigger-source";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
+import { TriggerEventPayload } from "./triggers/trigger-source";
 import { operation, scheduleEntry, trigger, workflow } from "./workflow-run-documents-fixtures";
 
 export const admission: TriggerAdmission = {

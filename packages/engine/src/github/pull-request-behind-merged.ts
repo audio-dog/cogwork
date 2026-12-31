@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
 import type { PullRequestBelow, PullRequestStack } from "../source-control";
-import type { ConditionState, TriggerSubscription } from "../trigger-source";
+import type { ConditionState, TriggerSubscription } from "../triggers/trigger-source";
 import type { GitHubClientService, GitHubRepoRef, RawPull } from "./client";
 import {
   hasPullRequestBelow,

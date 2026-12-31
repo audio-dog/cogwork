@@ -5,8 +5,8 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { Coordination } from "./coordination";
 import { enableGithubCodingPipeline, githubResponse, testLayer } from "./daemon-composition-fixtures";
-import { TriggerObservation } from "./trigger-observation";
-import { TriggerObservationStore } from "./trigger-observation-store";
+import { TriggerObservation } from "./triggers/trigger-observation";
+import { TriggerObservationStore } from "./triggers/trigger-observation-store";
 
 const issue = { open: true };
 const openIssues = githubResponse(["needs-triage"], []);

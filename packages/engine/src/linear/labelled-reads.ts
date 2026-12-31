@@ -5,7 +5,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { fullPassPolls, providerModifiedSinceGraceMillis } from "../provider-trigger-source";
+import { fullPassPolls, providerModifiedSinceGraceMillis } from "../triggers/provider-trigger-source";
 import type { LinearClientService } from "./client";
 import type { LabelledIssue } from "./client-issue-mapping";
 import { isResolvedState, issuePageSize } from "./client-queries";

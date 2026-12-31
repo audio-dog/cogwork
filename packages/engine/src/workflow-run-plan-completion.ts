@@ -4,8 +4,8 @@ import * as Option from "effect/Option";
 
 import { actionPlanCompletion, RunCompletionRoute, stillOpenCompletion } from "./run-completion";
 import { RunLedger } from "./run-ledger";
-import { TriggerObservation } from "./trigger-observation";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import { TriggerObservation } from "./triggers/trigger-observation";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import type { WorkflowActionPlanExecution } from "./workflow-action-plan";
 
 export const make = Effect.gen(function* () {

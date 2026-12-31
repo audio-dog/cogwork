@@ -21,7 +21,7 @@ import type { RegistryState } from "./projector";
 import { readyToMergeByWorkspace, schedulerStatsOf, workspaceStatesOf } from "./read-model";
 import { WorkspaceRegistry } from "./registry-service";
 import { Scheduler } from "./scheduler";
-import { TriggerObservation } from "./trigger-observation";
+import { TriggerObservation } from "./triggers/trigger-observation";
 
 const withoutContributionDiagnostic = ({
   diagnostic: _diagnostic,

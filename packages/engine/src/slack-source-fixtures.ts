@@ -16,7 +16,7 @@ import * as Ref from "effect/Ref";
 import { ConnectionStore, type ConnectionStoreService } from "./connections/connection";
 import type { Credential } from "./credential-store";
 import { SlackClient, type SlackClientService, type SlackMessage, type SlackSession } from "./slack-client";
-import { SourceFailure, type TriggerSubscription } from "./trigger-source";
+import { SourceFailure, type TriggerSubscription } from "./triggers/trigger-source";
 
 const slackConnection = Connection.make({
   id: connectionIdOf("slack", "T123"),

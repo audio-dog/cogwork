@@ -16,18 +16,18 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 
-import { clockEntries, clockSource } from "./clock-source";
 import { bootControlStoreLayer } from "./control-store";
 import * as DaemonEventBus from "./daemon-event-bus";
 import { githubSourceControlActionEntries } from "./github/provider";
 import { slackReviewTemplate } from "./github/provider-slack-review-template";
 import { githubPullRequestEntries } from "./github/pull-request-trigger-source";
-import { granolaWorkflowCatalogContribution } from "./granola-source";
+import { granolaWorkflowCatalogContribution } from "./granola/granola-source";
 import * as Harness from "./harness";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import { slackEntries } from "./slack-source";
-import { trackerTriggerEntries, trackerTriggerFilters } from "./tracker-trigger-source";
-import { SourceFailure } from "./trigger-source";
+import { clockEntries, clockSource } from "./triggers/clock-source";
+import { trackerTriggerEntries, trackerTriggerFilters } from "./triggers/tracker-trigger-source";
+import { SourceFailure } from "./triggers/trigger-source";
 import { Workflows, layer as workflowsLayer } from "./workflow";
 import { registeredActionRowsFor } from "./workflow-action-registry";
 import {

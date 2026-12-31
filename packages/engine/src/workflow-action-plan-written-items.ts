@@ -9,8 +9,8 @@ import {
 import * as Effect from "effect/Effect";
 
 import { pullRequestNumberOf } from "./pull-request-publication";
-import { TriggerObservation } from "./trigger-observation";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import { TriggerObservation } from "./triggers/trigger-observation";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import { executeWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 

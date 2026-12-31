@@ -5,8 +5,8 @@ import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 
 import { enableGithubWorkflow, testLayer } from "./daemon-composition-fixtures";
-import { TriggerObservation } from "./trigger-observation";
-import { Recheck } from "./trigger-source";
+import { TriggerObservation } from "./triggers/trigger-observation";
+import { Recheck } from "./triggers/trigger-source";
 
 const below = { number: 10, head: "1-below" };
 const above = { number: 11, head: "2", closes: 2 };

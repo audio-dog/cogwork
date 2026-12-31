@@ -28,9 +28,12 @@ import type { RegisteredWorkspace } from "./projector";
 import { RequestCaller } from "./request-budget";
 import { SlackWrite } from "./slack-write";
 import { engineTestLayer } from "./testing/engine-test-layer";
-import { trackerTriggerEntries } from "./tracker-trigger-source";
-import type { TriggerAdmission } from "./trigger-observation-admission";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
+import { trackerTriggerEntries } from "./triggers/tracker-trigger-source";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
+import {
+  makeMemoryTriggerObservationStore,
+  TriggerObservationStore,
+} from "./triggers/trigger-observation-store";
 import { buildWorkflowActionPlan, executeWorkflowActionPlan } from "./workflow-action-plan";
 import {
   WorkflowActionPlanStore,

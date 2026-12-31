@@ -45,10 +45,14 @@ import { RunPlanResolution, readyHarness, readyWorktreeSetup, resolveRunPlan } f
 import { CheckoutRefused, make as makeRunPreparation, selectedWorkspaceIds } from "./run-preparation";
 import { RunRecorder } from "./run-recorder";
 import { ToolGate } from "./tool-gate";
-import { TriggerObservation } from "./trigger-observation";
-import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
-import { TriggerObservationStore } from "./trigger-observation-store";
-import { Recheck, TriggerEventPayload } from "./trigger-source";
+import { TriggerObservation } from "./triggers/trigger-observation";
+import {
+  runWorkItemOf,
+  runWorkspaceOf,
+  type TriggerAdmission,
+} from "./triggers/trigger-observation-admission";
+import { TriggerObservationStore } from "./triggers/trigger-observation-store";
+import { Recheck, TriggerEventPayload } from "./triggers/trigger-source";
 import { Workflows } from "./workflow";
 import { itemWorkspaceOf } from "./workflow-action-entry";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
@@ -65,7 +69,6 @@ import * as RunCancel from "./workflow-run-cancel";
 import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import * as RunExecutionContext from "./workflow-run-execution-context";
 import * as ItemsInFlight from "./workflow-run-items-in-flight";
-import { touchpointFailure } from "./workflow-run-pending-plan";
 import * as RunTouchpoints from "./workflow-run-touchpoints";
 
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
@@ -424,20 +427,11 @@ export const make = Effect.gen(function* () {
     pullRequestBuildInput,
   });
 
-  const touchpoint = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-    effect.pipe(
-      Effect.mapError((error) =>
-        Schema.is(WorkflowTouchpointFailure)(error)
-          ? error
-          : touchpointFailure("unavailable", error instanceof Error ? error.message : String(error)),
-      ),
-    );
-
   const runTouchpoint = Effect.fn("WorkflowRun.runTouchpoint")(function* <A, E, R>(
     item: WorkItemRef,
     effect: Effect.Effect<A, E, R>,
   ) {
-    return yield* touchpointGate.withPermit(holding(item, touchpoint(effect)));
+    return yield* touchpointGate.withPermit(holding(item, RunTouchpoints.touchpoint(effect)));
   }, Effect.provide(executionContext));
 
   return {

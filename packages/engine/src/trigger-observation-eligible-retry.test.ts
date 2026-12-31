@@ -9,8 +9,8 @@ import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker/issue-tracker";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
-import { make } from "./trigger-observation";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import { make } from "./triggers/trigger-observation";
+import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import {
   event,
   lineage,
@@ -18,9 +18,12 @@ import {
   record,
   subscription,
   workflowService,
-} from "./trigger-observation-fixtures";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
-import { TriggerSources } from "./trigger-source";
+} from "./triggers/trigger-observation-fixtures";
+import {
+  makeMemoryTriggerObservationStore,
+  TriggerObservationStore,
+} from "./triggers/trigger-observation-store";
+import { TriggerSources } from "./triggers/trigger-source";
 import { Workflows } from "./workflow";
 
 describe("TriggerObservation", () => {

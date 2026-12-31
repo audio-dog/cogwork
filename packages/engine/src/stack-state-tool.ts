@@ -10,7 +10,7 @@ import { IssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { type OpenPullRequest, SourceControlProvider } from "./source-control";
 import { blockerPullRequests, type StackPullRequest } from "./stack-selection";
-import { stackPullRequestOf } from "./tracker-trigger-source-stack";
+import { stackPullRequestOf } from "./stacks/tracker-trigger-source-stack";
 import { WorktreeManager } from "./worktree";
 import { recordForPullRequest } from "./worktree-link-key";
 import { baseBranchOf } from "./worktree-settings";

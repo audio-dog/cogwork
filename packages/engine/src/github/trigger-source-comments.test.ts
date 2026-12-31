@@ -6,8 +6,8 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { isTriggerEvent } from "../tracker-trigger-source-fixtures";
-import { matchTriggerEvent } from "../trigger-observation-subscriptions";
+import { isTriggerEvent } from "../triggers/tracker-trigger-source-fixtures";
+import { matchTriggerEvent } from "../triggers/trigger-observation-subscriptions";
 import { GitHubClient } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {

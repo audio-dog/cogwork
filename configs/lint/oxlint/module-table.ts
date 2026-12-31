@@ -1,4 +1,4 @@
-const layers: ReadonlyArray<ReadonlyArray<string>> = [
+export const layers: ReadonlyArray<ReadonlyArray<string>> = [
   ["cogwork-tools", "performance", "daemon"],
   ["github", "linear", "slack", "granola"],
   ["triggers", "work-item-state", "coordination", "scheduler", "runs", "workflows", "stacks", "start-over"],
@@ -25,12 +25,16 @@ const layers: ReadonlyArray<ReadonlyArray<string>> = [
 export const foldersThatImportTheRoot: ReadonlyArray<string> = [
   "connections",
   "github",
+  "granola",
   "issue-tracker",
   "linear",
+  "slack",
+  "stacks",
   "tools",
+  "triggers",
 ];
 
-const testAndFixtureFiles = ["**/*.test.ts", "**/*-fixtures.ts", "**/fixtures/**", "**/testing/**"];
+export const testAndFixtureFiles = ["**/*.test.ts", "**/*-fixtures.ts", "**/fixtures/**", "**/testing/**"];
 
 const leavingTheFolder = ["..", "../**", "./../**"];
 
@@ -43,7 +47,7 @@ const fixtureImports = [
   "../**/fixtures/**",
 ];
 
-const lowerModulesOf = (module: string) =>
+export const lowerModulesOf = (module: string) =>
   layers.slice(layers.findIndex((modules) => modules.includes(module)) + 1).flat();
 
 const restrictedImports = (group: ReadonlyArray<string>, message: string) => [

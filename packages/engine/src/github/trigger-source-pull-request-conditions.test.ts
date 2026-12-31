@@ -8,7 +8,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import type { PullRequestStack, PullRequestState } from "../source-control";
-import type { ConditionState, TriggerEvent } from "../trigger-source";
+import type { ConditionState, TriggerEvent } from "../triggers/trigger-source";
 import { GitHubClient, type GitHubClientService, type RawPull } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
