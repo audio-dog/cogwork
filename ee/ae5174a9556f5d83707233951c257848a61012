@@ -1,0 +1,27 @@
+packages/engine/src/git/checkpoint-branch-switch.test.ts
+  s_5065dbcd40410f::t_fa911ffeb8abe0 1-113
+packages/engine/src/git/checkpoint-capture.test.ts
+  s_5065dbcd40410f::t_1e201ff38dc4da 19-20,22-25,227,229-236,238,240-241,245,248-250,252,255,257-261,265,267-270,272-273,275-279,308,312-318,323-329,331,333-336
+packages/engine/src/git/checkpoint-fixtures.ts
+  s_5065dbcd40410f::t_754c7c4844a826 71-82,114-117
+packages/engine/src/git/checkpoint-git.ts
+  s_5065dbcd40410f::t_5c329d1f04ae40 4,7,22-24,27-30,99-103,119-124
+packages/engine/src/git/checkpoint-index.test.ts
+  s_5065dbcd40410f::t_3bdb440eec413c 1-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eeae5174a9556f5d83707233951c257848a61012",
+  "prompts": {},
+  "sessions": {
+    "s_5065dbcd40410f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bf896bbd-70e5-4780-8832-76652e27128d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
