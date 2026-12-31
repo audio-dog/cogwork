@@ -1,0 +1,16 @@
+packages/engine/src/triggers/trigger-observation-admit.ts
+  h_46518a29d4dd91 224,227
+packages/engine/src/triggers/trigger-observation-assignees.test.ts
+  h_46518a29d4dd91 40,483-502
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "301ddd085e7f2fbf84f4fe4e3eba24af89b54efa",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
