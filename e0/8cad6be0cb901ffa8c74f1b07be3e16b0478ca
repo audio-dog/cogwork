@@ -1,0 +1,19 @@
+packages/engine/src/git/checkpoint-branch-switch.ts
+  s_5065dbcd40410f::t_b9a7f4892a433d 1-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e08cad6be0cb901ffa8c74f1b07be3e16b0478ca",
+  "prompts": {},
+  "sessions": {
+    "s_5065dbcd40410f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bf896bbd-70e5-4780-8832-76652e27128d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
