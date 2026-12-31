@@ -1,0 +1,25 @@
+configs/lint/tests/git-module.test.mjs
+  s_a62c1e61445231::t_7ee69453804448 20
+packages/engine/src/git/platform-shared-worktree.test.ts
+  s_a62c1e61445231::t_a12e31de087050 8-9
+packages/engine/src/git/worktree-shared.ts
+  s_a62c1e61445231::t_3297bb67d5d0ac 4
+packages/engine/src/worktree-maintenance.test.ts
+  s_a62c1e61445231::t_46b89aac227199 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "32c72e8790555344ff98e43d5296f73d89998d5d",
+  "prompts": {},
+  "sessions": {
+    "s_a62c1e61445231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c8aad86-8277-482f-8bfb-c55a728c8b79",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
