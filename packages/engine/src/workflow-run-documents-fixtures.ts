@@ -19,7 +19,7 @@ import {
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { clockEntries } from "./triggers/clock-source";
 import type { WorkflowsService } from "./workflow";
 

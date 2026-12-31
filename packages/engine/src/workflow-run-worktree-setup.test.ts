@@ -16,7 +16,7 @@ import * as Scope from "effect/Scope";
 
 import { BranchLease } from "./git/branch-lease";
 import { WorktreeManager } from "./git/worktree";
-import { emptyRegistry, type RegisteredWorkspace } from "./projector";
+import { emptyRegistry, type RegisteredWorkspace } from "./projects/projector";
 import { RunLedger } from "./run-ledger";
 import { TriggerObservation } from "./triggers/trigger-observation";
 import type { TriggerAdmission } from "./triggers/trigger-observation-admission";

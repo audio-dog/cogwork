@@ -12,7 +12,7 @@ import {
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import type { RegisteredWorkspace, RegistryState } from "../projector";
+import type { RegisteredWorkspace, RegistryState } from "../projects/projector";
 import { emptyService, type SourceControlProviderService } from "../source-control";
 import { trackerTriggerSourceOf } from "../triggers/tracker-trigger-source";
 import {

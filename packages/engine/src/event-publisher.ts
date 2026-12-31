@@ -17,9 +17,9 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
 import { DaemonEventBus, DaemonEventInput } from "./daemon-event-bus";
-import type { RegistryState } from "./projector";
+import type { RegistryState } from "./projects/projector";
+import { WorkspaceRegistry } from "./projects/registry-service";
 import { readyToMergeByWorkspace, schedulerStatsOf, workspaceStatesOf } from "./read-model";
-import { WorkspaceRegistry } from "./registry-service";
 import { Scheduler } from "./scheduler";
 import { TriggerObservation } from "./triggers/trigger-observation";
 

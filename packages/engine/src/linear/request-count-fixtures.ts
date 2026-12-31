@@ -6,7 +6,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 import { CredentialStore } from "../connections/credential-store";
-import type { RegisteredWorkspace } from "../projector";
+import type { RegisteredWorkspace } from "../projects/projector";
 import * as RequestBudget from "../request-budget";
 import type { ProviderResponder } from "../testing/provider-request-counting";
 import { isoMillis } from "../time";

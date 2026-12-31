@@ -34,9 +34,9 @@ import * as Struct from "effect/Struct";
 import { Coordination, type CoordinationService, fold } from "./coordination";
 import { WorktreeManager } from "./git/worktree";
 import { emptyLayer as emptyIssueTrackerLayer, IssueTracker, IssueTrackerError } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
-import { emptyRegistry } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import type { RegisteredWorkspace } from "./projects/projector";
+import { emptyRegistry } from "./projects/projector";
+import { readOnlyRegistry, WorkspaceRegistry } from "./projects/registry-service";
 import { SlackWrite, SlackWriteError } from "./slack-write";
 import {
   emptyService as emptySourceControl,

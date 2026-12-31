@@ -22,7 +22,7 @@ import { layer as coordinationLayer } from "./coordination-control-store";
 import * as DaemonEventBus from "./daemon-event-bus";
 import { decodeBranchName, recordedManagerLayer, workspaceWith, worktreePath } from "./git/worktree-fixtures";
 import { IssueTracker, type IssueTrackerError } from "./issue-tracker";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { readOnlyRegistry, WorkspaceRegistry } from "./projects/registry-service";
 import * as RunControl from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { layerMemory as runLedgerLayer, record } from "./run-ledger-fixtures";

@@ -4,7 +4,7 @@ import * as Predicate from "effect/Predicate";
 
 import { WorktreeManager } from "./git/worktree";
 import { IssueTracker } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { verifyPullRequest } from "./pull-request-publication";
 import { SourceControlProvider } from "./source-control";
 import { checkPublication } from "./verify-publication-tool";

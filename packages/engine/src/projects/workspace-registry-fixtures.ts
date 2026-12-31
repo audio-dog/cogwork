@@ -9,8 +9,8 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { controlStoreClientLayer } from "./control-store";
-import { Git, type GitService } from "./git/git";
+import { controlStoreClientLayer } from "../control-store";
+import { Git, type GitService } from "../git/git";
 import { layerAt, readOnlyLayerAt } from "./registry";
 
 export const registration = Schema.decodeEffect(WorkspaceRegistration);
@@ -51,7 +51,7 @@ export const gitLayerFor = (remoteUrl: GitService["remoteUrl"]) => Layer.succeed
 export const testGitLayer = gitLayerFor(() => Effect.succeed("git@github.com:acme/repo.git"));
 
 export class RemoteUrls extends Context.Service<RemoteUrls, Ref.Ref<Map<string, string>>>()(
-  "@cogwork/engine/workspace-registry-fixtures/RemoteUrls",
+  "@cogwork/engine/projects/workspace-registry-fixtures/RemoteUrls",
 ) {
   static readonly layer = Layer.effect(RemoteUrls, Ref.make(new Map<string, string>()));
 }

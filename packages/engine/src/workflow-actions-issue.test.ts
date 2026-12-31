@@ -24,7 +24,7 @@ import * as Schema from "effect/Schema";
 import { Coordination, fold } from "./coordination";
 import { IssueTracker, makeEmpty } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { RequestCaller } from "./request-budget";
 import { SlackWrite } from "./slack-write";
 import { engineTestLayer } from "./testing/engine-test-layer";

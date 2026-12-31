@@ -10,7 +10,7 @@ import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
-import { GitError } from "./git/git";
+import { GitError } from "../git/git";
 import { layerAt } from "./registry";
 import { findWorkspace, findWorkspaceIssueTrackerBinding } from "./registry-lookup";
 import { WorkspaceManagement } from "./registry-management";

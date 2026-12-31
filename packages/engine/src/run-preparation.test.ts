@@ -38,7 +38,7 @@ import {
   make as makeHarness,
 } from "./harness";
 import { PluginManager } from "./plugin";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { HarnessPreflight } from "./run-plan-resolution";

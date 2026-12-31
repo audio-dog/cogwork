@@ -36,7 +36,7 @@ import { baseBranchOf } from "./git/worktree-settings";
 import { Harness } from "./harness";
 import { IssueTrackerError } from "./issue-tracker";
 import { PluginManager } from "./plugin";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { resourceReferencesOf } from "./resource-references";
 import { RunLedger } from "./run-ledger";
 import { subagentMembers } from "./run-plan";

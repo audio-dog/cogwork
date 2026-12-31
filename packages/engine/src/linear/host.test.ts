@@ -21,7 +21,7 @@ import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 
 import { CredentialStore } from "../connections/credential-store";
-import type { WorkspaceIssueTrackerBinding } from "../projector";
+import type { WorkspaceIssueTrackerBinding } from "../projects/projector";
 import * as RequestBudget from "../request-budget";
 import { RequestCaller } from "../request-budget";
 import { LinearClient, layer } from "./client";

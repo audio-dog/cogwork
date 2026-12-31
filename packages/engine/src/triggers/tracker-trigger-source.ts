@@ -22,7 +22,7 @@ import {
   type TrackerProse,
   type TrackerTargetRead,
 } from "../issue-tracker";
-import type { RegisteredWorkspace, RegistryState } from "../projector";
+import type { RegisteredWorkspace, RegistryState } from "../projects/projector";
 import { RequestCaller } from "../request-budget";
 import type { OpenPullRequest, SourceControlProviderService } from "../source-control";
 import type { StackSelection } from "../stack-selection";

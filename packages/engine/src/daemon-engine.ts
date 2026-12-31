@@ -45,8 +45,8 @@ import { withParkNotices } from "./park-notice";
 import type { PerformanceHealthSource } from "./performance-health-source";
 import { layer as performanceRegressionSensorLayer } from "./performance-regression-sensor";
 import { pluginManagerLayer } from "./plugin";
-import { layer as workspaceRegistryLayer } from "./registry";
-import { WorkspaceRegistry } from "./registry-service";
+import { layer as workspaceRegistryLayer } from "./projects/registry";
+import { WorkspaceRegistry } from "./projects/registry-service";
 import { layer as requestBudgetLayer } from "./request-budget";
 import { layer as runControlLayer } from "./run-control";
 import {

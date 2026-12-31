@@ -14,7 +14,7 @@ import { TestClock } from "effect/testing";
 
 import { CoordinationWrites, layer as coordinationWritesLayer } from "../coordination-writes";
 import { IssueTracker, type ListedTrackerItem } from "../issue-tracker";
-import type { WorkspaceIssueTrackerBinding } from "../projector";
+import type { WorkspaceIssueTrackerBinding } from "../projects/projector";
 import { emptyService } from "../source-control";
 import { admission, plan, requirements, step, workspace } from "../workflow-action-plan-fixtures";
 import { executeAndReadWrittenItems } from "../workflow-action-plan-written-items";

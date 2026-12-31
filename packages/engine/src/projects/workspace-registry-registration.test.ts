@@ -12,7 +12,7 @@ import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
-import { controlStoreClientLayer } from "./control-store";
+import { controlStoreClientLayer } from "../control-store";
 import { layer as registryLayer } from "./registry";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceManagement } from "./registry-management";

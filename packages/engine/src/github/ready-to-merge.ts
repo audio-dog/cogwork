@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
 import { checkState } from "../ci";
-import type { RegisteredWorkspace } from "../projector";
+import type { RegisteredWorkspace } from "../projects/projector";
 import type { PrSignals } from "../source-control";
 import {
   type GitHubClientService,

@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 
 import { IssueTrackerError } from "../issue-tracker";
-import type { RegisteredWorkspace } from "../projector";
+import type { RegisteredWorkspace } from "../projects/projector";
 import type { OpenPullRequest, PullRequestStack } from "../source-control";
 import { type GitHubClientService, type GitHubRepoRef, type RawPull, trustedAuthor } from "./client";
 import { sourceControlTarget } from "./source-control-target";

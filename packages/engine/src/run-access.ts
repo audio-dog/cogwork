@@ -7,7 +7,7 @@ import { CredentialStore } from "./connections/credential-store";
 import { githubConnectionAccount } from "./github/client-transport";
 import { sourceControlTargetFor } from "./github/source-control-target";
 import { HarnessError } from "./harness";
-import type { WorkspaceIssueTrackerBinding } from "./projector";
+import type { WorkspaceIssueTrackerBinding } from "./projects/projector";
 import { policyForProfile } from "./tools/policy";
 
 export interface RunAccess {

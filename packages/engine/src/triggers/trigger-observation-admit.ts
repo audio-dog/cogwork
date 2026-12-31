@@ -4,7 +4,7 @@ import * as Predicate from "effect/Predicate";
 import * as PubSub from "effect/PubSub";
 
 import { Coordination } from "../coordination";
-import { WorkspaceRegistry } from "../registry-service";
+import { WorkspaceRegistry } from "../projects/registry-service";
 import { RequestCaller } from "../request-budget";
 import type { StackSelection } from "../stack-selection";
 import { Workflows } from "../workflow";

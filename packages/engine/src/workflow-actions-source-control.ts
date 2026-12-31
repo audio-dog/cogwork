@@ -16,7 +16,7 @@ import * as Predicate from "effect/Predicate";
 import { PullRequestReadiness } from "./git/worktree";
 import { baseBranchOf } from "./git/worktree-settings";
 import { IssueTrackerError } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import type { PullRequestContext, PullRequestReviewEvent } from "./source-control";
 import {
   type ActionContext,

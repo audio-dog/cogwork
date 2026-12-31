@@ -23,7 +23,7 @@ import {
   type TrackerComment,
   type TrackerTriggerRead,
 } from "../issue-tracker";
-import type { WorkspaceIssueTrackerBinding } from "../projector";
+import type { WorkspaceIssueTrackerBinding } from "../projects/projector";
 import {
   type AuthorTrust,
   type GitHubClientService,

@@ -7,7 +7,7 @@ import * as Schema from "effect/Schema";
 
 import * as IssueSearchTool from "./issue-search-tool";
 import { makeEmpty } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 
 const workspace = () =>
   Schema.decodeEffect(WorkspaceConfig)({

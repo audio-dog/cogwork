@@ -8,7 +8,7 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
+import { readOnlyRegistry, WorkspaceRegistry } from "../projects/registry-service";
 import { layerMemory as runLedgerLayer } from "../run-ledger-fixtures";
 import { make as makeScheduler } from "../scheduler";
 import { WorkflowRun } from "../workflow-run";

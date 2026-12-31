@@ -7,8 +7,8 @@ import * as Predicate from "effect/Predicate";
 
 import type { CoordinationService } from "./coordination";
 import { IssueTracker, parkNoticeKeyPrefix } from "./issue-tracker";
-import { findWorkspace } from "./registry-lookup";
-import { WorkspaceRegistry } from "./registry-service";
+import { findWorkspace } from "./projects/registry-lookup";
+import { WorkspaceRegistry } from "./projects/registry-service";
 import { RequestCaller } from "./request-budget";
 import { parkCommandsByReason, parkSummary } from "./workflow-attention";
 

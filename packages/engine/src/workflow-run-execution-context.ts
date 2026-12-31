@@ -6,7 +6,7 @@ import { Coordination } from "./coordination";
 import { WorktreeManager } from "./git/worktree";
 import type { HarnessRunnerEnv } from "./harness";
 import { IssueTracker } from "./issue-tracker";
-import { WorkspaceRegistry } from "./registry-service";
+import { WorkspaceRegistry } from "./projects/registry-service";
 import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { SlackWrite } from "./slack-write";

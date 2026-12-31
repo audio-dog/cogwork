@@ -10,7 +10,7 @@ import {
 import * as Effect from "effect/Effect";
 
 import type { ListedTrackerItem, TrackerComment, TrackerTriggerRead } from "../issue-tracker";
-import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "../projector";
+import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "../projects/projector";
 import { emptyService } from "../source-control";
 import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";

@@ -12,7 +12,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { Coordination } from "./coordination";
-import { WorkspaceRegistry } from "./registry-service";
+import { WorkspaceRegistry } from "./projects/registry-service";
 import { actionPlanCompletion, RunCompletionRoute } from "./run-completion";
 import { RunLedger } from "./run-ledger";
 import { RunRecorder } from "./run-recorder";

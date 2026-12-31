@@ -11,7 +11,7 @@ import { BranchLease } from "./git/branch-lease";
 import { WorktreeManager } from "./git/worktree";
 import * as IssueSearchTool from "./issue-search-tool";
 import { IssueTracker } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import * as PublishPullRequestTool from "./publish-pull-request-tool";
 import * as PullRequestPublication from "./pull-request-publication";
 import * as PullRequestTool from "./pull-request-tool";

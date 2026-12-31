@@ -7,7 +7,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import type { WorkspaceIssueTrackerBinding } from "../projector";
+import type { WorkspaceIssueTrackerBinding } from "../projects/projector";
 import {
   comment,
   issueHasLabelKey,

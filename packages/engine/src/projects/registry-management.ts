@@ -30,5 +30,5 @@ export type WorkspaceRegistrationChange =
   | { readonly _tag: "Failed"; readonly failure: RegisteredWorkspaceFailure };
 
 export class WorkspaceManagement extends Context.Service<WorkspaceManagement, WorkspaceManagementService>()(
-  "@cogwork/engine/registry-management/WorkspaceManagement",
+  "@cogwork/engine/projects/registry-management/WorkspaceManagement",
 ) {}

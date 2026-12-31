@@ -12,7 +12,7 @@ import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
-import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
+import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projects/projector";
 import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import {
   type ActionContext,

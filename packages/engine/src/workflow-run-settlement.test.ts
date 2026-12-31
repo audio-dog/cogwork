@@ -8,7 +8,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { CoordinationError } from "./coordination";
-import { emptyRegistry } from "./projector";
+import { emptyRegistry } from "./projects/projector";
 import { defaultRunBudget } from "./provider-runner";
 import { RunLedger } from "./run-ledger";
 import { RunRecorder } from "./run-recorder";

@@ -3,8 +3,8 @@ import * as Option from "effect/Option";
 
 import { Coordination, type CoordinationError } from "./coordination";
 import { IssueTracker, type IssueTrackerError } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
-import { WorkspaceRegistry } from "./registry-service";
+import type { RegisteredWorkspace } from "./projects/projector";
+import { WorkspaceRegistry } from "./projects/registry-service";
 import { type PullRequestState, SourceControlProvider, type StackedOnRecord } from "./source-control";
 
 const logUnchanged = (error: IssueTrackerError | CoordinationError) =>

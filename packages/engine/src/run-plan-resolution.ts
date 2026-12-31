@@ -45,7 +45,7 @@ import type { GitOperationInProgress } from "./git/git";
 import type { EnsureOptions } from "./git/worktree";
 import { worktreeSetupDeclared } from "./git/worktree-settings";
 import type { HarnessCapabilityProfile } from "./harness";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { resourceReferencesOf } from "./resource-references";
 import type { PluginMcpServers } from "./run-plan-mcp";
 import { agentPushRules } from "./stacked-command-rules";

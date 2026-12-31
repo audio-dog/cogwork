@@ -37,9 +37,9 @@ import {
   fakeLinearClientLayer,
   fakeLinearWorkspace,
 } from "./linear/request-count-fixtures";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
+import { readOnlyRegistry, WorkspaceRegistry } from "./projects/registry-service";
 import { readyToMergeByWorkspace } from "./read-model";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { RequestCaller } from "./request-budget";
 import { layerMemory as runLedgerLayer } from "./run-ledger-fixtures";
 import { SourceControlProvider, type StackedOnRecord } from "./source-control";

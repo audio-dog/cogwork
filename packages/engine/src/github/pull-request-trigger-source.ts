@@ -16,7 +16,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
 import type { IssueTrackerError } from "../issue-tracker";
-import type { RegisteredWorkspace, RegistryState } from "../projector";
+import type { RegisteredWorkspace, RegistryState } from "../projects/projector";
 import { RequestCaller } from "../request-budget";
 import {
   itemReportOf,

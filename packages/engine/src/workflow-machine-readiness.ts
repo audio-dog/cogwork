@@ -27,7 +27,7 @@ import { ControlStore } from "./control-store";
 import { worktreeSetupDeclared } from "./git/worktree-settings";
 import { HarnessReadinessCache } from "./harness-readiness";
 import { PluginManager } from "./plugin";
-import { WorkspaceRegistry } from "./registry-service";
+import { WorkspaceRegistry } from "./projects/registry-service";
 import { mcpServerSwitchedOn } from "./run-plan-mcp";
 
 export interface MachineReadinessSourceService {
