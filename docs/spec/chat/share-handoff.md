@@ -97,6 +97,7 @@ gives a Session the part of the conversation that it did not see. This feature a
     - In [mcp-project-skills-8.md](mcp-project-skills-8.md): TO-60
     - In [search-activity-5.md](search-activity-5.md): SS-34
     - In [settings-frame-10.md](settings-frame-10.md): AS-6402
+    - In [share-handoff-6.md](share-handoff-6.md): AS-6408
     - In [issues-8.md](issues-8.md): AS-6504
     - In [projects-settings-11.md](projects-settings-11.md): HA-25
     - In [harness-test-cases-4.md](harness-test-cases-4.md): AS-7701
