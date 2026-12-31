@@ -79,20 +79,6 @@ layer(NodeServices.layer)((it) => {
             ],
           },
           {
-            id: "github-staleness-sweep",
-            trigger: "schedule.sweep",
-            forEach: null,
-            choices: ["keep", "retire", "refresh"],
-            actions: [
-              { choice: "keep", actions: ["cogwork.stop"] },
-              {
-                choice: "retire",
-                actions: ["cogwork.wait-for-approval", "github.comment-this-item", "github.close-this-issue"],
-              },
-              { choice: "refresh", actions: ["github.add-label:label:needs-triage"] },
-            ],
-          },
-          {
             id: "granola-to-linear-issue",
             trigger: "granola.note-generated",
             forEach: "commitment",
@@ -101,20 +87,6 @@ layer(NodeServices.layer)((it) => {
               { choice: "new", actions: ["linear.create-issue:label:state:needs-triage"] },
               { choice: "duplicate", actions: ["linear.comment-issue"] },
               { choice: "related", actions: ["linear.comment-issue"] },
-            ],
-          },
-          {
-            id: "linear-staleness-sweep",
-            trigger: "schedule.sweep",
-            forEach: null,
-            choices: ["keep", "retire", "refresh"],
-            actions: [
-              { choice: "keep", actions: ["cogwork.stop"] },
-              {
-                choice: "retire",
-                actions: ["cogwork.wait-for-approval", "linear.comment-this-item", "linear.close-this-issue"],
-              },
-              { choice: "refresh", actions: ["linear.add-label:label:state:needs-triage"] },
             ],
           },
           {

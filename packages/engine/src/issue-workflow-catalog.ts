@@ -30,90 +30,6 @@ const noCommandRules = { allow: [], deny: [] };
 const roleLabel = (system: "github" | "linear", role: string) =>
   system === "github" ? role : `state:${role}`;
 
-const stalenessSweepTemplate = (system: "github" | "linear") => {
-  const tracker = trackerNames[system];
-  return WorkflowTemplate.make({
-    id: nodeId(`${system}-staleness-sweep`),
-    name: `${tracker} staleness sweep`,
-    description: "Review parked issues and keep, retire, or refresh each one.",
-    document: {
-      name: `${tracker} staleness sweep`,
-      workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
-      triggers: [
-        {
-          id: nodeId("sweep"),
-          entry: catalogKey("schedule.sweep"),
-          parameters: [
-            { id: "hour", value: "9" },
-            { id: "minute", value: "0" },
-            { id: "zone", value: "UTC" },
-            { id: "source", value: "trackers" },
-            { id: "state", value: "parked" },
-            { id: "idle-days", value: "30" },
-          ],
-          start: nodeId("judge"),
-        },
-      ],
-      operations: [
-        {
-          id: nodeId("judge"),
-          name: "Judge",
-          instructionPackage: null,
-          instruction:
-            "Review why this issue is parked. Keep it, retire it with a short explanation, or refresh it for triage.",
-          permissionProfile: "read-only",
-          commands: noCommandRules,
-          connections: [],
-          requires: [],
-          model: { harness: null, model: null, options: [] },
-          forEach: null,
-          questions: [
-            {
-              id: nodeId("verdict"),
-              text: "What should happen to this issue?",
-              choices: [
-                { id: nodeId("keep"), name: "Keep" },
-                { id: nodeId("retire"), name: "Retire" },
-                { id: nodeId("refresh"), name: "Refresh" },
-              ],
-            },
-          ],
-          transitions: [
-            {
-              when: [{ question: nodeId("verdict"), choice: nodeId("keep") }],
-              actions: [{ entry: catalogKey("cogwork.stop"), parameters: [] }],
-              handOff: null,
-            },
-            {
-              when: [{ question: nodeId("verdict"), choice: nodeId("retire") }],
-              actions: [
-                { entry: catalogKey("cogwork.wait-for-approval"), parameters: [] },
-                { entry: catalogKey(`${system}.comment-this-item`), parameters: [] },
-                { entry: catalogKey(`${system}.close-this-issue`), parameters: [] },
-              ],
-              handOff: null,
-            },
-            {
-              when: [{ question: nodeId("verdict"), choice: nodeId("refresh") }],
-              actions: [
-                {
-                  entry: catalogKey(`${system}.add-label`),
-                  parameters: [{ id: "label", value: triageLabels[system] }],
-                },
-              ],
-              handOff: null,
-            },
-          ],
-          hints: [
-            { field: "approval_request", text: "Summarize the proposed retirement for approval." },
-            { field: "comment", text: "Explain briefly why this issue is being retired." },
-          ],
-        },
-      ],
-    },
-  });
-};
-
 const granolaIssueTemplate = (system: "github" | "linear") => {
   const tracker = trackerNames[system];
   return WorkflowTemplate.make({
@@ -362,7 +278,6 @@ export const issueTrackerWorkflowCatalogContribution = (system: IssueTrackerApp)
     entries: registeredActionRowsFor(system),
     templates: [
       granolaIssueTemplate(system),
-      stalenessSweepTemplate(system),
       codingPipelineTemplate(system),
       stackedImplementTemplate(system),
       stackedFollowUpTemplate(system),
