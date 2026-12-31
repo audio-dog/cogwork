@@ -64,6 +64,7 @@ interface GitOptions {
   readonly env?: GitEnvironment;
   readonly stdin?: string;
   readonly successfulExitCodes?: ReadonlyArray<number>;
+  readonly maxStdoutBytes?: number;
 }
 
 export interface CheckpointGitService {
@@ -71,13 +72,13 @@ export interface CheckpointGitService {
     cwd: string,
     args: ReadonlyArray<string>,
     options?: GitOptions,
-  ) => Effect.Effect<{ readonly stdout: string }, CheckpointError>;
+  ) => Effect.Effect<{ readonly stdout: string; readonly stdoutBytes: number }, CheckpointError>;
 }
 
 export const make = Effect.gen(function* () {
   const capture = captureWith(yield* ChildProcessSpawner);
   return {
-    run: (cwd, args, { env, stdin, successfulExitCodes = [0] } = {}) => {
+    run: (cwd, args, { env, stdin, successfulExitCodes = [0], maxStdoutBytes } = {}) => {
       const command = `git ${args.join(" ")}`;
       const fail = (message: string) =>
         new CheckpointError({ reason: "git-failed", message: `${command}: ${message}` });
@@ -89,6 +90,7 @@ export const make = Effect.gen(function* () {
           stdin: stdin === undefined ? "ignore" : Stream.encodeText(Stream.make(stdin)),
           forceKillAfter: "1 second",
         }),
+        maxStdoutBytes,
       ).pipe(
         Effect.mapError((cause) => fail(describe(cause))),
         Effect.timeoutOrElse({
