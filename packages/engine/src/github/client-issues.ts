@@ -4,7 +4,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { IssueTrackerError } from "../issue-tracker";
+import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import type { RequestCaller } from "../request-budget";
 import { isoMillis } from "../time";
 import type {
@@ -424,6 +424,7 @@ export const make = (transport: GitHubTransport) => {
           id: event.id,
           event: event.event,
           labelName: event.label?.name ?? null,
+          actorLogin: event.actor?.login ?? null,
           createdAtMillis: millisFromIso(event.created_at),
         }));
         if (current.length < 100) return current;

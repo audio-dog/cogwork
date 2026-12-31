@@ -5,6 +5,7 @@
   "description": "Scenario tests that start the built desktop app on a new Data folder",
   "type": "module",
   "scripts": {
+    "instance-tests": "vitest run --config vitest.instance.config.ts",
     "live": "node src/live.mjs",
     "open": "node src/open.mjs",
     "prove": "node src/prove.mjs",
@@ -16,8 +17,10 @@
   "devDependencies": {
     "@cogwork/test-config": "workspace:*",
     "@cogwork/types-config": "workspace:*",
+    "@effect/vitest": "catalog:effect",
     "@playwright/test": "1.65.2",
     "@types/node": "catalog:",
+    "effect": "catalog:effect",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

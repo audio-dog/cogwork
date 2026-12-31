@@ -11,7 +11,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { GitError } from "./git";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import {
   failedAt,

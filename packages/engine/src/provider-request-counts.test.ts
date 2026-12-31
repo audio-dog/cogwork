@@ -38,6 +38,7 @@ const changeMillis = pollStartMillis + 120_000;
 const coldReadTimeoutMillis = 30_000;
 const changedItems = [20, 240, 480];
 const label = "ready-for-agent";
+const loginAndPermissionReads = 2;
 
 const isLabelled = (number: number) => number % 20 === 0;
 const everyItem = () => true;
@@ -57,8 +58,13 @@ const githubItem = (number: number): FakeGitHubItem => ({
   comments: 1,
 });
 
-const githubItems = (open: number) =>
-  new Map(itemNumbers(open).map((number) => [number, githubItem(number)] as const));
+const withBlocker = (item: FakeGitHubItem) => ({ ...item, blockers: [item.number + 10_000] });
+const withLabel = (item: FakeGitHubItem) => ({ ...item, labels: [label] });
+const blockedGithubItem = (number: number) => withBlocker(githubItem(number));
+const labelledBlockedGithubItem = (number: number) => withLabel(blockedGithubItem(number));
+
+const githubItems = (open: number, itemOf: (number: number) => FakeGitHubItem) =>
+  new Map(itemNumbers(open).map((number) => [number, itemOf(number)] as const));
 
 const pushedWithComment = (item: FakeGitHubItem): FakeGitHubItem => ({
   ...item,
@@ -130,8 +136,11 @@ const pollCosts = Effect.fn("ProviderRequestCounts.pollCosts")(function* (scenar
   return { quiet, changed };
 });
 
-const githubFake = Effect.fn("ProviderRequestCounts.githubFake")(function* (open: number) {
-  const github: FakeGitHub = { pulls: githubItems(open), issues: githubItems(open) };
+const githubFake = Effect.fn("ProviderRequestCounts.githubFake")(function* (
+  open: number,
+  itemOf: (number: number) => FakeGitHubItem = githubItem,
+) {
+  const github: FakeGitHub = { pulls: githubItems(open, itemOf), issues: githubItems(open, itemOf) };
   const transport = countingFetch(fakeGitHub(github));
   const changeItems = () => {
     changeEach(github.pulls, changedItems, pushedWithComment);
@@ -145,8 +154,9 @@ const githubScenario = Effect.fn("ProviderRequestCounts.githubScenario")(functio
   open: number,
   sourceOf: (client: GitHubClient["Service"]) => TriggerSource,
   subscriptions: ReadonlyArray<TriggerSubscription>,
+  itemOf?: (number: number) => FakeGitHubItem,
 ) {
-  const github = yield* githubFake(open);
+  const github = yield* githubFake(open, itemOf);
   const { nextPoll } = yield* observedPolls(sourceOf(github.client), subscriptions);
   return { nextPoll, counted: github.counted, change: github.change } satisfies Scenario;
 });
@@ -192,6 +202,14 @@ const githubTracker = (filters: ReadonlyArray<WorkflowCatalogKey>) => (open: num
     (client) =>
       githubTrackerInstance(client, Effect.succeed({ ...registryState }), null, openPullRequestsOf(client)),
     trackerSubscriptions("github", filters),
+  );
+
+const githubLabelTrigger = (itemOf: (number: number) => FakeGitHubItem) => (open: number) =>
+  githubScenario(
+    open,
+    (client) => githubTrackerInstance(client, Effect.succeed({ ...registryState })),
+    [subscription("github.issue-has-label", "ready", readyForAgent)],
+    itemOf,
   );
 
 const linearTracker = (filters: ReadonlyArray<WorkflowCatalogKey>) =>
@@ -244,6 +262,12 @@ const budgets: ReadonlyArray<{
     quiet: 2,
     perChange: 4,
   },
+  {
+    source: "the GitHub issue Trigger source with only blocked issues and no comment Trigger",
+    scenario: githubLabelTrigger(blockedGithubItem),
+    quiet: 0,
+    perChange: 1,
+  },
   { source: "the Linear issue Trigger source", scenario: linearTracker([]), quiet: 2, perChange: 2 },
   {
     source: "the Linear issue Trigger source with the blockers filter",
@@ -288,6 +312,23 @@ describe("provider request counts", () => {
           atFiveHundred?.changed.cost ?? Number.POSITIVE_INFINITY,
           quiet + perChange * changedItems.length,
         );
+      }).pipe(Effect.provide(configLayer)),
+    coldReadTimeoutMillis,
+  );
+
+  it.effect.each([
+    { blocked: 510, listPages: 6, batches: 11 },
+    { blocked: 990, listPages: 10, batches: 20 },
+  ])(
+    "the first poll of $blocked blocked GitHub issues costs one request for each 50, and two for who added the labels",
+    ({ blocked, listPages, batches }) =>
+      Effect.gen(function* () {
+        yield* TestClock.setTime(pollStartMillis);
+        const scenario = yield* githubLabelTrigger(labelledBlockedGithubItem)(blocked);
+        const failure = yield* scenario.nextPoll;
+
+        assert.isNull(failure);
+        assert.strictEqual(yield* scenario.counted, listPages + batches + loginAndPermissionReads);
       }).pipe(Effect.provide(configLayer)),
     coldReadTimeoutMillis,
   );

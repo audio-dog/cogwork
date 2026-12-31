@@ -19,7 +19,7 @@ import {
   type TrackerTargetFailure,
   type TrackerTargetRead,
   type TrackerTriggerRead,
-} from "../issue-tracker";
+} from "../issue-tracker/issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import type { RequestCaller } from "../request-budget";
 import { credentialAccountFor } from "./account";
@@ -254,6 +254,7 @@ export const issueReadsOf = (client: LinearClientService) => {
       const issue = yield* client.readTriggerIssue(target, id);
       return issue?.openBlockerIds ?? [];
     }),
+    labelTimesAndBlockers: () => Effect.succeed(new Map()),
     listLabels: Effect.fn("linear.listLabels")(function* (workspace: WorkspaceIssueTrackerBinding) {
       const { reads, failures } = yield* readEachTeam(workspace, client.listLabels);
       yield* Effect.forEach(

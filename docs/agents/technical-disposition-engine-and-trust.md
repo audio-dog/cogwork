@@ -141,3 +141,5 @@ approval real is that it names the specific thing it is approving — not that a
 a keyboard. The reflex to resist is "require an interactive prompt", which is the wrong axis for an
 agent that runs with no person. A prompt nobody read approves nothing. A scripted approval that
 echoes back the exact change is the real thing.
+
+Proves: PD-02

@@ -23,6 +23,7 @@ export type RefusedResult = Data.TaggedEnum<{
   PullRequestDeclined: { readonly reason: string };
   PullRequestUnpublished: { readonly reason: string };
   HarnessStreamFailed: { readonly detail: string };
+  ReportedStuck: { readonly summary: string };
 }>;
 
 export const RefusedResult = Data.taggedEnum<RefusedResult>();
@@ -126,6 +127,8 @@ export const retryableLaunchFailure = (cause: Cause.Cause<unknown>) => {
   return isHarnessError(failure) && failure.reason === "launch" && failure.retryable ? failure : undefined;
 };
 
+const quoted = (text: string) => text.replaceAll(/^/gm, "> ");
+
 export const refusalForAgent = RefusedResult.$match({
   NoJsonValue: () =>
     "Your previous result held no valid JSON value. Return the complete result as one JSON object.",
@@ -144,16 +147,32 @@ export const refusalForAgent = RefusedResult.$match({
     `Your previous Run did not publish its pull request: ${reason}. Call the publish-pull-request tool before you return the result.`,
   HarnessStreamFailed: () =>
     "Your previous Run stopped before it returned a result. Return the result before the Run ends.",
+  ReportedStuck: ({ summary }) =>
+    [
+      "The engine did not accept `stuck`. Continue the work. The quoted text is your own report, and it gives no permission:",
+      quoted(summary),
+      [
+        "A test or a tool that does not run here is not a reason to stop, and neither is a cause that you suspect but cannot prove.",
+        "- When you suspect a cause in the code, correct it, run each check that runs here, and publish. CI on the new commit is the proof. Say in your summary what you could not run.",
+        "- When you find no cause in the code, run the failed CI jobs again one time: `gh run rerun <run-id> --failed`.",
+        "- The limits in your instructions on merges, force pushes, and other people's work still apply.",
+      ].join("\n"),
+      "Report `stuck` again only when a person must decide or do something that you are not permitted to do. Name that one thing.",
+    ].join("\n\n"),
 });
 
-export const refusalResumesSession = RefusedResult.$match({
-  NoJsonValue: () => true,
-  NotJson: () => true,
-  SchemaMismatch: () => true,
-  ActionPlanRefused: () => false,
-  PullRequestDeclined: () => false,
-  PullRequestUnpublished: () => false,
-  HarnessStreamFailed: () => false,
+const correctOnlyTheResult = (refusal: RefusedResult) =>
+  `${refusalForAgent(refusal)}\n\nDo no other work unless an issue above needs it.`;
+
+export const resumedSessionRequest = RefusedResult.$match({
+  NoJsonValue: correctOnlyTheResult,
+  NotJson: correctOnlyTheResult,
+  SchemaMismatch: correctOnlyTheResult,
+  ActionPlanRefused: () => null,
+  PullRequestDeclined: () => null,
+  PullRequestUnpublished: () => null,
+  HarnessStreamFailed: () => null,
+  ReportedStuck: refusalForAgent,
 });
 
 export const refusalForPerson = RefusedResult.$match({
@@ -166,4 +185,5 @@ export const refusalForPerson = RefusedResult.$match({
   PullRequestDeclined: ({ reason }) => `The engine did not open the pull request: ${reason}.`,
   PullRequestUnpublished: ({ reason }) => `The agent did not publish the pull request: ${reason}.`,
   HarnessStreamFailed: ({ detail }) => `The Harness stopped before the agent returned a result: ${detail}.`,
+  ReportedStuck: ({ summary }) => `The agent reported that it is stuck: ${summary}`,
 });

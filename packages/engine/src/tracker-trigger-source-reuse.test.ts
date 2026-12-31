@@ -5,7 +5,11 @@ import * as Fiber from "effect/Fiber";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { IssueTrackerError, type ListedTrackerItem, type TrackerComment } from "./issue-tracker";
+import {
+  IssueTrackerError,
+  type ListedTrackerItem,
+  type TrackerComment,
+} from "./issue-tracker/issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "./projector";
 import { emptyService } from "./source-control";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";

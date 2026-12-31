@@ -13,7 +13,7 @@ import * as Layer from "effect/Layer";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import { PluginManager } from "./plugin";
 import { shippedCatalogLayer, workspaceId } from "./plugin-fixtures";
 import { pluginMcpServers } from "./run-plan-mcp";

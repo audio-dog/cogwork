@@ -15,7 +15,7 @@
     "build": "turbo build",
     "typecheck": "turbo typecheck",
     "test": "turbo test",
-    "scenarios": "pnpm --filter @cogwork/desktop build && pnpm --filter @cogwork/scenarios scenarios",
+    "scenarios": "pnpm --filter @cogwork/desktop build && pnpm --filter @cogwork/scenarios scenarios && pnpm --filter @cogwork/scenarios instance-tests",
     "scenarios:live": "pnpm --filter @cogwork/desktop build && node packages/scenarios/src/live.mjs",
     "scenarios:open": "pnpm --filter @cogwork/desktop build && pnpm --filter @cogwork/scenarios open",
     "scenarios:prove": "node packages/scenarios/src/prove.mjs",

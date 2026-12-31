@@ -7,6 +7,14 @@ import {
 } from "@cogwork/contracts";
 import { ExternalHarnessRuntime, ExternalHarnessSandbox, Harness, HarnessBridge } from "@cogwork/engine";
 import {
+  type CursorModel,
+  CursorNativeModelIdResult,
+  cursorCatalog,
+  cursorModels,
+  cursorNativeModelId,
+  parseCursorModelList,
+} from "@cogwork/harness-cursor";
+import {
   type AcpCompatibleTextAdapter,
   type AcpHarnessContext,
   type AcpJsonRpcStream,
@@ -24,14 +32,6 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
-
-import {
-  CursorNativeModelIdResult,
-  cursorModelFlag,
-  cursorNativeModelId,
-  parseCursorModelList,
-} from "./model";
-import { type CursorModel, cursorCatalog, cursorModels } from "./models.generated";
 
 export interface CursorRunnerOptions {
   readonly name: HarnessName;
@@ -313,6 +313,10 @@ const cursorSessionTransport = (
     stderrTail: bytes.stderrTail,
   } satisfies AcpSessionTransport;
 };
+
+const shellQuote = (value: string) => `'${value.replace(/'/g, `'\\''`)}'`;
+
+export const cursorModelFlag = (model: string) => shellQuote(model);
 
 const openCursorTransport = (agentBin: string) =>
   FiberSet.makeRuntimePromise().pipe(
