@@ -228,6 +228,6 @@ describe("Trigger catalog", () => {
 
   it("finds the entry of a `when` value, and none for a key that is not in the catalog", () => {
     assert.strictEqual(triggerEntryOf("github.new-commit")?.label, "A new commit");
-    assert.isUndefined(triggerEntryOf("schedule.sweep"));
+    assert.isUndefined(triggerEntryOf("schedule.weekly"));
   });
 });
