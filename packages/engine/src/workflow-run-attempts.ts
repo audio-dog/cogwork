@@ -7,12 +7,15 @@ import {
   type TokenUsage,
   WorkflowActionPlan,
   type WorkflowOperationElement,
+  type WorkItemKey,
 } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
 import type * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Metric from "effect/Metric";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
@@ -25,10 +28,9 @@ import {
   RefusedResult,
   refusalForAgent,
   refusalForPerson,
-  refusalResumesSession,
+  resumedSessionRequest,
 } from "./operation-result";
 import {
-  actionPlanCompletion,
   type CompletionAttempt,
   failedAttemptCompletion,
   fanOutCompletion,
@@ -48,6 +50,7 @@ import { buildWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { executeAndReadWrittenItems } from "./workflow-action-plan-written-items";
 import { actedAdmission, handOffAdmission, type operationKeyOf } from "./workflow-run-admission";
+import { make as makePlanCompletion } from "./workflow-run-plan-completion";
 
 const encodeActionPlan = Schema.encodeEffect(Schema.fromJsonString(WorkflowActionPlan));
 
@@ -77,21 +80,29 @@ export const ClaimState = Data.taggedEnum<ClaimState>();
 export type ClaimedWork = Data.TaggedEnum.Value<ClaimState, "Claimed">;
 
 export interface PriorRefusal {
-  readonly agentText: string;
+  readonly refusal: RefusedResult;
+  readonly item: WorkItemKey;
+  readonly revision: TriggerAdmission["event"]["revision"];
   readonly key: ClaimedWork["key"];
   readonly resumableRun: RunId | null;
 }
 
-const sameOperation = (left: ClaimedWork["key"], right: ClaimedWork["key"]) =>
-  left.workflow === right.workflow && left.operation === right.operation;
+export const resendOf = (prior: PriorRefusal | null) => {
+  const run = prior?.resumableRun ?? null;
+  const request = prior && resumedSessionRequest(prior.refusal);
+  const canResume = run !== null && request !== null;
+  return canResume ? { run, request } : null;
+};
 
-export const resendOf = (prior: PriorRefusal | null, key: ClaimedWork["key"]) =>
-  prior?.resumableRun && sameOperation(prior.key, key)
-    ? {
-        run: prior.resumableRun,
-        request: `${prior.agentText}\n\nDo no other work unless an issue above needs it.`,
-      }
-    : null;
+export const continueAfterStuck = (prior: PriorRefusal | null) => {
+  const wasStuck = prior !== null && RefusedResult.$is("ReportedStuck")(prior.refusal);
+  return wasStuck ? refusalForAgent(prior.refusal) : null;
+};
+
+const isRefusalOf = (admission: TriggerAdmission, key: ClaimedWork["key"]) => (prior: PriorRefusal) =>
+  prior.item === keyOf(admission.event.key) &&
+  prior.key.workflow === key.workflow &&
+  prior.key.operation === key.operation;
 
 type BuildInput = Parameters<typeof buildWorkflowActionPlan>[0];
 
@@ -133,10 +144,17 @@ const planRefusal = {
   },
 } as const;
 
-const takeRefusal = (current: ReadonlyMap<string, PriorRefusal>, itemKey: string) => {
-  const prior = current.get(itemKey) ?? null;
-  if (prior === null) return [prior, current] as const;
-  return [prior, new Map(current).set(itemKey, { ...prior, resumableRun: null })] as const;
+const takeRefusal = (
+  current: ReadonlyArray<PriorRefusal>,
+  admission: TriggerAdmission,
+  key: ClaimedWork["key"],
+) => {
+  const isOwn = isRefusalOf(admission, key);
+  const others = current.filter(Predicate.not(isOwn));
+  const own = current.find(isOwn);
+  const prior = own?.revision === admission.event.revision ? own : null;
+  const next = prior === null ? others : [...others, { ...prior, resumableRun: null }];
+  return [prior, next] as const;
 };
 
 export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
@@ -148,13 +166,20 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   const actionPlans = yield* WorkflowActionPlanStore;
   const observationStore = yield* TriggerObservationStore;
   const triggerObservation = yield* TriggerObservation;
-  const previousRefusals = yield* Ref.make<ReadonlyMap<string, PriorRefusal>>(new Map());
+  const planCompletion = yield* makePlanCompletion;
+  const previousRefusals = yield* Ref.make<ReadonlyArray<PriorRefusal>>([]);
 
-  const takePriorRefusal = (itemKey: string) =>
-    Ref.modify(previousRefusals, (current) => takeRefusal(current, itemKey));
+  const takePriorRefusal = (admission: TriggerAdmission, key: ClaimedWork["key"]) =>
+    Ref.modify(previousRefusals, (current) => takeRefusal(current, admission, key));
 
-  const clearRefusal = (itemKey: string) =>
-    Ref.update(previousRefusals, (current) => new Map([...current].filter(([key]) => key !== itemKey)));
+  const clearRefusal = (admission: TriggerAdmission, key: ClaimedWork["key"]) =>
+    Ref.update(previousRefusals, Arr.filter(Predicate.not(isRefusalOf(admission, key))));
+
+  const clearRefusalsOf = (item: WorkItemKey) =>
+    Ref.update(
+      previousRefusals,
+      Arr.filter((prior) => prior.item !== item),
+    );
 
   const settleRun = (attempt: RunId | null, status: RunRecord["status"], usage: TokenUsage | null) =>
     attempt === null
@@ -312,12 +337,16 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     refusal: RefusedResult,
     status: "failed" | "declined" = "failed",
   ) {
+    const { key: item, revision } = admission.event;
     const prior: PriorRefusal = {
-      agentText: refusalForAgent(refusal),
+      refusal,
+      item: keyOf(item),
+      revision,
       key: work.key,
-      resumableRun: refusalResumesSession(refusal) ? work.run : null,
+      resumableRun: work.run,
     };
-    yield* Ref.update(previousRefusals, (current) => new Map(current).set(keyOf(admission.event.key), prior));
+    yield* clearRefusal(admission, work.key);
+    yield* Ref.update(previousRefusals, Arr.append(prior));
     return yield* failAttempt(admission, claimed, work, refusalForPerson(refusal), status);
   });
 
@@ -372,6 +401,13 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
         settleClaimed(claimed, status).pipe(Effect.andThen(() => Effect.failCause(cause))),
     });
   });
+
+  const executePlan = Effect.fn("WorkflowRun.executePlan")(
+    (actionPlan: WorkflowActionPlan, admission: TriggerAdmission) =>
+      Effect.flatMap(executeAndReadWrittenItems(actionPlan, admission), (execution) =>
+        planCompletion(actionPlan, admission, execution),
+      ),
+  );
 
   const settleCompletion = Effect.fn("WorkflowRun.settleCompletion")(function* (
     admission: TriggerAdmission,
@@ -477,7 +513,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
       value: { object: actionPlan, raw: yield* encodeActionPlan(actionPlan).pipe(Effect.orDie) },
     };
     yield* recorder.record(run, actionPlanEvent);
-    const completion = actionPlanCompletion(yield* executeAndReadWrittenItems(actionPlan, admission));
+    const completion = yield* executePlan(actionPlan, admission);
     yield* settleCompletion(admission, claimed, accepted, completion);
     return yield* followCompletion(admission, accepted, completion, run.id);
   });
@@ -485,6 +521,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   return {
     takePriorRefusal,
     clearRefusal,
+    clearRefusalsOf,
     settleClaimed,
     claimItem,
     complete,
@@ -497,6 +534,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     declineLaunch,
     refusePreparation,
     recoverClaimed,
+    executePlan,
     settleCompletion,
     followCompletion,
     actOnResult,

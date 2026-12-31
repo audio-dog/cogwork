@@ -35,7 +35,6 @@ import {
   issueNotBlockedFilter,
   labelsReadEveryPoll,
   liveParameter,
-  parameterValue,
   providerCursorAfterRead,
   providerSubject,
   sourceFailure,
@@ -47,6 +46,7 @@ import { RequestCaller } from "./request-budget";
 import type { OpenPullRequest, SourceControlProviderService } from "./source-control";
 import type { StackSelection } from "./stack-selection";
 import { originCauseOf } from "./tracker-trigger-source-cause";
+import { labelMatchesOf, newlyRefusedLabels, warnOfRefusedLabels } from "./tracker-trigger-source-labels";
 import {
   blockedReadPlanOf,
   emptyPollState,
@@ -54,9 +54,10 @@ import {
   type ItemReads,
   itemReadsOf,
   knownBlockerIds,
-  labelTimeOf,
+  labelApplicationOf,
   modifiedSinceLowerBound,
   settled,
+  type TrackerSystem,
   unchangedReads,
   type WorkspacePollState,
 } from "./tracker-trigger-source-poll-state";
@@ -72,7 +73,6 @@ import {
 } from "./trigger-source";
 import type { WorkflowArtifactStoreService } from "./workflow-artifact-store";
 
-type TrackerSystem = "github" | "linear";
 type TrackerReads = Pick<
   IssueTrackerService,
   | "openItemsChangedSince"
@@ -108,14 +108,6 @@ export const trackerTriggerFilters = (system: TrackerSystem) => [
 const workContextOf = (prose: TrackerProse) => providerWorkContext(prose.body, prose.comments);
 
 const issueRef = (workspace: WorkspaceId, id: WorkItemId) => WorkItemRef.cases.Issue.make({ workspace, id });
-
-const labelMatchesOf = (selected: ReadonlyArray<TriggerSubscription>, item: ListedTrackerItem) => {
-  const labelMatch = (subscription: TriggerSubscription) => {
-    const label = parameterValue(subscription.parameters, "label");
-    return label !== undefined && item.labels.includes(label) ? [{ subscription, label }] : [];
-  };
-  return selected.flatMap(labelMatch);
-};
 
 const uniqueItems = (items: ReadonlyArray<ListedTrackerItem>) => [
   ...new Map(items.map((item) => [item.id, item])).values(),
@@ -194,7 +186,7 @@ export const trackerTriggerSourceOf = (
     const readLabelAppliedAt = (label: string) =>
       Effect.map(
         issueTracker.labelAppliedAt(workspace, item.id, label),
-        (appliedAt) => [label, labelTimeOf(item, appliedAt, now)] as const,
+        (appliedAt) => [label, labelApplicationOf(system, item, appliedAt, now)] as const,
       );
     const labelEntry = (label: string) => {
       const keptAt = kept?.labelAppliedAt.get(label);
@@ -253,16 +245,22 @@ export const trackerTriggerSourceOf = (
     const { passes, failureReasons } = filterResultsOf(filters);
     const shared = { ...described, passes, failureReasons } as const;
     const cause = yield* originCauseOf(artifacts, workspaceId, item.id);
-    const conditions = Option.all(
-      [...reads.labelAppliedAt].map(([label, appliedAt]) =>
-        Option.map(appliedAt, (atMillis) => ({
-          entry: issueHasLabelKey,
-          parameters: [{ id: "label", value: label }],
-          revision: `label:${label}:${atMillis}`,
-          cause,
-          atMillis,
-        })),
+    const labelCondition = (label: string, atMillis: number) => ({
+      entry: issueHasLabelKey,
+      parameters: [{ id: "label", value: label }],
+      revision: `label:${label}:${atMillis}`,
+      cause,
+      atMillis,
+    });
+    const conditions = Option.map(
+      Option.all(
+        [...reads.labelAppliedAt].map(([label, applied]) =>
+          Option.map(applied, (application) =>
+            application === "not-permitted" ? [] : [labelCondition(label, application)],
+          ),
+        ),
       ),
+      Arr.flatten,
     );
     const stackFields = stackSelection === undefined ? {} : { stackSelection };
     const state = Option.map(conditions, (dated) =>
@@ -349,7 +347,7 @@ export const trackerTriggerSourceOf = (
     const blockedPlan = blockedReadPlanOf(plan, readTogether);
     const batchReadsOf = (item: ListedTrackerItem) =>
       Option.fromUndefinedOr(readTogether.get(item.id)).pipe(
-        Option.map((together) => itemReadsOf(item, together, neededFor(item).conditionLabels, now)),
+        Option.map((together) => itemReadsOf(system, item, together, neededFor(item).conditionLabels, now)),
         Option.getOrUndefined,
       );
     const blockedObserved = yield* observeEach(
@@ -358,6 +356,10 @@ export const trackerTriggerSourceOf = (
     );
     const [observed, itemFailures] = Arr.separate([...firstObserved, ...blockedObserved]);
     const observations = observed.flat();
+    yield* warnOfRefusedLabels(
+      { source: system, workspace: workspaceId },
+      newlyRefusedLabels(observations, state, now),
+    );
     const failedItems = new Set(itemFailures.map(({ item }) => item));
     const readEveryItem = ({ items: listed }: TrackerTargetRead) =>
       !listed.some(({ id }) => failedItems.has(id));

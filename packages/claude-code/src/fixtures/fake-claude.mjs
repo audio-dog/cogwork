@@ -159,8 +159,16 @@ const scriptedTurn = process.env.FAKE_HARNESS_TURN
   ? await readScriptedTurn(process.env.FAKE_HARNESS_TURN)
   : null;
 
+// The request of `gh run rerun <run-id> --failed`.
+const rerunFailedJobs = ({ repository, run }) =>
+  fetch(`https://api.github.com/repos/${repository}/actions/runs/${run}/rerun-failed-jobs`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${process.env.GH_TOKEN}` },
+  });
+
 if (scriptedTurn) {
-  const { result } = scriptedTurn;
+  const { result, rerun } = scriptedTurn;
+  if (rerun) await rerunFailedJobs(rerun);
   const turn = [
     init,
     {

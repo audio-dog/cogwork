@@ -104,10 +104,14 @@ export const providerWorkContext = (body: string, comments: ReadonlyArray<Provid
     providerChecks,
   );
 
+// The time at which a label was added. `not-permitted` says that the person who added it cannot start a
+// Run, or that the tracker does not name that person.
+export type LabelApplication = number | "not-permitted";
+
 // A label that is absent from `labelAppliedAt` was never applied. An item that is absent from the read
 // of many items was not read: an adapter leaves out each item that it cannot read whole.
 export interface LabelTimesAndBlockers {
-  readonly labelAppliedAt: ReadonlyMap<string, number>;
+  readonly labelAppliedAt: ReadonlyMap<string, LabelApplication>;
   readonly openBlockerIds: ReadonlyArray<string>;
 }
 
@@ -224,7 +228,7 @@ export const makeEmpty = Effect.succeed({
   readTriggerProse: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId) =>
     emptyRead(emptyTriggerProse)(workspace),
   labelAppliedAt: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId, _label: string) =>
-    emptyRead<number | null>(null)(workspace),
+    emptyRead<LabelApplication | null>(null)(workspace),
   openBlockerIds: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId) =>
     emptyRead<ReadonlyArray<string>>([])(workspace),
   labelTimesAndBlockers: (

@@ -125,6 +125,8 @@ export const RunPlanGitOperationInProgress = Schema.Struct({
 });
 export type RunPlanGitOperationInProgress = typeof RunPlanGitOperationInProgress.Type;
 
+export const RunPlanSharedWorktree = Schema.Struct({ instruction: TrimmedNonEmptyString });
+
 export class RunPlanWorkContextFacts extends Schema.Class<
   RunPlanWorkContextFacts,
   { readonly brand: unique symbol }
@@ -134,6 +136,7 @@ export class RunPlanWorkContextFacts extends Schema.Class<
   claim: Schema.NullOr(Claim),
   priority: Priority,
   gitOperationInProgress: Schema.optionalKey(RunPlanGitOperationInProgress),
+  sharedWorktree: Schema.optionalKey(RunPlanSharedWorktree),
 }) {}
 
 export class RunPlanWorkContextComment extends Schema.Class<

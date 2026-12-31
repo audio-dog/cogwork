@@ -36,6 +36,7 @@ import {
 import { machineAuthored } from "./feedback";
 import { readBlockedIssues } from "./host-blocked-issues";
 import { blockerIdOf, issueNumberOf, itemId } from "./host-item-ids";
+import { labelApplicationOf } from "./label-application";
 import { wireCodec } from "./markers";
 import { type BotAllowlist, sourceControlTargetFor } from "./source-control-target";
 
@@ -274,7 +275,7 @@ export const issueReadsOf = (client: GitHubClientService) => {
       const { target, number } = yield* issueRef(workspace, id);
       const history = yield* client.listIssueEvents(target, number);
       const applied = history.findLast((event) => event.event === "labeled" && event.labelName === label);
-      return applied?.createdAtMillis ?? null;
+      return applied ? yield* labelApplicationOf(client, target, applied) : null;
     }),
     openBlockerIds: Effect.fn("github.openBlockerIds")(function* (
       workspace: WorkspaceIssueTrackerBinding,

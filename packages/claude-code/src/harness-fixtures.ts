@@ -377,19 +377,21 @@ const NativeSettings = Schema.fromJsonString(
       sessionUrl: Schema.Boolean,
     }),
     permissions: Schema.Struct({ allow: Schema.Array(Schema.String), deny: Schema.Array(Schema.String) }),
-    sandbox: Schema.Struct({
-      enabled: Schema.Boolean,
-      failIfUnavailable: Schema.Boolean,
-      allowUnsandboxedCommands: Schema.Boolean,
-      autoAllowBashIfSandboxed: Schema.Boolean,
-      network: Schema.Struct({
-        allowedDomains: Schema.Array(Schema.String),
-        allowMachLookup: Schema.optionalKey(Schema.Array(Schema.String)),
+    sandbox: Schema.optionalKey(
+      Schema.Struct({
+        enabled: Schema.Boolean,
+        failIfUnavailable: Schema.Boolean,
+        allowUnsandboxedCommands: Schema.Boolean,
+        autoAllowBashIfSandboxed: Schema.Boolean,
+        network: Schema.Struct({
+          allowedDomains: Schema.Array(Schema.String),
+          allowLocalBinding: Schema.Boolean,
+        }),
+        credentials: Schema.Struct({
+          envVars: Schema.Array(Schema.Struct({ name: Schema.String, mode: Schema.String })),
+        }),
       }),
-      credentials: Schema.Struct({
-        envVars: Schema.Array(Schema.Struct({ name: Schema.String, mode: Schema.String })),
-      }),
-    }),
+    ),
   }),
 );
 

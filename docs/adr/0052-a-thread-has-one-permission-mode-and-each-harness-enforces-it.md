@@ -37,6 +37,10 @@
   gives the mode to each adapter as data. Each use of the Permission profile as a key goes, and the
   provider runner goes with its three layers: the Owned tool set gate, Path confinement and the
   Worktree sandbox.
+- **On `main` before the rework** (2026-12-28): a `full` Run on Claude Code has no forced native
+  sandbox. The other layers of the deletion list stay until their build tickets close. The default
+  rule of "Who can start a Run through a Trigger" holds for each GitHub Trigger, and a refused label is
+  a warning in the log. A Workflow author cannot change the rule for one Trigger yet.
 
 ## Context
 
