@@ -1,0 +1,14 @@
+packages/engine/src/git/checkpoint-git.ts
+  h_46518a29d4dd91 1-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "092494dfeb2fc6212bc3a6fb93990aec4ca51bc7",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
