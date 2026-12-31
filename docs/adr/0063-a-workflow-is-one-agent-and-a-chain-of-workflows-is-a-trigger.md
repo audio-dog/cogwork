@@ -132,3 +132,5 @@ A list of steps in one Workflow is a later feature. Three things keep it possibl
 - **Not verified:** the chain Trigger did not run. A small test proved the schema part: Effect 4.2.1
   made a check from a JSON Schema, accepted a correct result, and refused three wrong ones with the
   path of the wrong field (ran).
+
+Proves: WM-08
