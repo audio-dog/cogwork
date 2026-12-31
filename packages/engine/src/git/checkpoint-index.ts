@@ -71,7 +71,7 @@ const headEntry = (change: TreeChange) =>
     ? `0 ${change.capturedObject}\t${change.path}\0`
     : `${change.headMode} ${change.headObject}\t${change.path}\0`;
 
-const foldersAbove = (entryPath: string) => {
+export const foldersAbove = (entryPath: string) => {
   const parts = entryPath.split("/");
   return parts.slice(1).map((_, index) => parts.slice(0, index + 1).join("/"));
 };
