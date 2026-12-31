@@ -23,6 +23,10 @@ The stream of file-change events the live run view consumes. One watcher serves 
 _Avoid_: Event log (that's the durable run record), file watcher (that's the mechanism, this is the diff stream on top of it)
 _Note (2026-12-15)_: ADR [0067](../../docs/adr/0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md) removes this feed in the target. Cogwork takes a **checkpoint** of the files at each turn, as a commit on a hidden ref of each Repository, and the diff of a turn is the difference of two checkpoints. This entry describes the code on `main` and changes with the build.
 
+**Checkpoint**:
+The copy of the files of a working folder that Cogwork saves at a turn, as a commit on a hidden ref of each Repository. The ref is below `refs/cogwork/checkpoints/`. The commit holds the tracked and the untracked files, and no file that Git ignores. The capture does not change the index of the person, `HEAD`, the branch or the stash.
+_Avoid_: Snapshot, backup, stash (that is the person's own)
+
 **Policy profile**:
 The allow/ask/deny rules a Run's owned tools are gated by. A Workflow Operation chooses `read-only` or `full`. The Harness request carries the immutable choice, and a Harness declares which profiles it can enforce.
 

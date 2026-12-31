@@ -147,6 +147,8 @@ untracked files and no ignored files.
   hold the changes of a different thread, and the turn says so.
 - Cleanup removes the checkpoints of a deleted thread, and keeps those that a fork needs.
 
+Proves: MA-906
+
 ### Rewind
 
 - A rewind changes the conversation first, then the files. The Session of the Harness uses the call
