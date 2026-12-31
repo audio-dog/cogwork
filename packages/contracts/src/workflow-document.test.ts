@@ -65,6 +65,7 @@ const runTriggers = [
   { when: "github.pull-request-checks-failed", "started-by": "anyone" },
   { when: "github.pull-request-conflicts-with-base", "started-by": { people: ["octocat"] } },
   { when: "github.pull-request-behind-merged-pull-request", "started-by": "anyone" },
+  { when: "github.pull-request-stack-behind-base", "started-by": "anyone" },
   { when: "github.new-pull-request", "started-by": "anyone" },
   { when: "github.new-commit", "started-by": "anyone" },
   { when: "github.new-review-comment-from-person", "started-by": "anyone" },

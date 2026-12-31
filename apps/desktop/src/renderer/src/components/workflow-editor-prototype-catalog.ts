@@ -142,6 +142,13 @@ export const triggerCatalog: ReadonlyArray<TriggerEntry> = [
     "condition",
     gitHub,
   ),
+  entry(
+    "github.pull-request-stack-behind-base",
+    "Pull request",
+    "Behind the base, with a missing check or conflict in the stack",
+    "condition",
+    gitHub,
+  ),
   entry("github.new-pull-request", "Pull request", "A new pull request", "occurrence", gitHub),
   entry("github.new-commit", "Pull request", "A new commit", "occurrence", gitHub),
   entry(

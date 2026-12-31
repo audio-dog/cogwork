@@ -72,6 +72,7 @@ export const WorkflowDocumentTrigger = Schema.Union([
   entry("github.pull-request-checks-failed", startedBy),
   entry("github.pull-request-conflicts-with-base", startedBy),
   entry("github.pull-request-behind-merged-pull-request", startedBy),
+  entry("github.pull-request-stack-behind-base", startedBy),
   entry("github.new-pull-request", startedBy),
   entry("github.new-commit", startedBy),
   entry("github.new-review-comment-from-person", startedBy),

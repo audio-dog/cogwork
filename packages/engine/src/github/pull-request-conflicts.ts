@@ -13,7 +13,12 @@ interface Conflict {
 
 export type SeenConflicts = HashMap.HashMap<WorkItemKey, Conflict | null>;
 
-const conflictStartOf = (seen: SeenConflicts, item: WorkItemKey, firstSeenAtMillis: number, now: number) => {
+export const conflictStartOf = (
+  seen: HashMap.HashMap<WorkItemKey, { readonly atMillis: number } | null>,
+  item: WorkItemKey,
+  firstSeenAtMillis: number,
+  now: number,
+) => {
   // A daemon restart forgets which conflicts it saw; dating them now would wake every parked pull request.
   if (!HashMap.has(seen, item)) return firstSeenAtMillis;
   return Option.getOrNull(HashMap.get(seen, item))?.atMillis ?? now;

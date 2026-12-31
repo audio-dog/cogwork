@@ -141,6 +141,13 @@ export const triggerCatalog: ReadonlyArray<TriggerCatalogEntry> = [
     kind: "condition",
   }),
   entry({
+    key: "github.pull-request-stack-behind-base",
+    group: "Pull request",
+    system: "GitHub",
+    label: "Behind the base, with a missing check or conflict in the stack",
+    kind: "condition",
+  }),
+  entry({
     key: "github.new-pull-request",
     group: "Pull request",
     system: "GitHub",

@@ -43,6 +43,7 @@ export const stackedFollowUpTemplate = (system: IssueTrackerApp) => {
       triggers: [
         ...pullRequestFollowUpTriggers,
         pullRequestTrigger("behind-merged", "github.pull-request-behind-merged-pull-request", []),
+        pullRequestTrigger("stack-behind-base", "github.pull-request-stack-behind-base", []),
       ],
       operations: [
         {

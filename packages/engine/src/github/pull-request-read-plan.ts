@@ -1,15 +1,17 @@
 import type { WorkspaceId } from "@cogwork/contracts";
+import * as Effect from "effect/Effect";
 import * as Num from "effect/Number";
 
 import { type CheckRun, isFailing, latestFailingCheckAtMillis, withoutReplacedCancellations } from "../ci";
 import { fullPassPolls, providerModifiedSinceGraceMillis } from "../provider-trigger-source";
 import type { PullRequestStack } from "../source-control";
-import type { RawPull } from "./client";
+import type { GitHubClientService, GitHubRepoRef, RawPull } from "./client";
 
 interface CheckFacts {
   readonly failed: ReadonlyArray<string>;
   readonly failedAtMillis: number | null;
   readonly settled: boolean;
+  readonly absent: boolean;
 }
 
 export interface KeptRead {
@@ -21,18 +23,13 @@ export interface KeptRead {
   readonly readAtMillis: number;
   readonly checks: CheckFacts;
   readonly mergeableState: string | null;
-  readonly mergedBelow: MergedBelow | undefined;
+  readonly mergedBelow: MergeOfPullRequestBelow | undefined;
 }
 
 export interface MergeOfPullRequestBelow {
   readonly pullRequest: number;
   readonly mergeCommit: string;
   readonly mergedAtMillis: number;
-}
-
-export interface MergedBelow extends MergeOfPullRequestBelow {
-  readonly headSha: string;
-  readonly headHoldsMerge: boolean;
 }
 
 export interface PriorRead {
@@ -64,20 +61,35 @@ export const checkFactsOf = (checks: ReadonlyArray<CheckRun>): CheckFacts => ({
   failed: withoutReplacedCancellations(checks).filter(isFailing).map(failureIdentityOf).toSorted(),
   failedAtMillis: latestFailingCheckAtMillis(checks),
   settled: checks.length > 0 && checks.every(({ status }) => status === "completed"),
+  absent: checks.length === 0,
 });
 
 export const mergeabilityComputed = (mergeableState: string | null) =>
   mergeableState !== null && mergeableState !== "unknown";
 
-export const baseTipReadsOf = (pulls: ReadonlyArray<RawPull>) => [
-  ...new Set(pulls.flatMap(({ baseRef }) => (baseRef === undefined ? [] : [baseRef]))),
-];
+export type BaseTips = ReadonlyMap<string | undefined, string>;
+
+export const readBaseTips = Effect.fn("GitHubPullRequestTriggerSource.readBaseTips")(function* (
+  client: GitHubClientService,
+  target: GitHubRepoRef,
+  pulls: ReadonlyArray<RawPull>,
+) {
+  const baseRefs = new Set(pulls.flatMap(({ baseRef }) => (baseRef === undefined ? [] : [baseRef])));
+  const tips: BaseTips = new Map(
+    yield* Effect.forEach(
+      baseRefs,
+      (baseRef) => Effect.map(client.branchTip(target, baseRef), (tip) => [baseRef, tip] as const),
+      { concurrency: 1 },
+    ),
+  );
+  return tips;
+});
 
 export const hasPullRequestBelow = (stack: PullRequestStack | null | undefined): stack is PullRequestStack =>
   stack != null && stack.position >= 2;
 
 export const stackReadsOf = (pulls: ReadonlyArray<RawPull>) => [
-  ...new Set(pulls.flatMap(({ stack }) => (hasPullRequestBelow(stack) ? [stack.number] : []))),
+  ...new Set(pulls.flatMap(({ stack }) => (stack == null ? [] : [stack.number]))),
 ];
 
 export const reusableReadsOf = (prior: PriorRead | undefined, pull: RawPull) => {
