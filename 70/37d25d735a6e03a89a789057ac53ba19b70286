@@ -1,0 +1,25 @@
+docs/adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md
+  s_b34982db3d4285::t_186b43854675f1 135-136
+packages/contracts/GLOSSARY-coordination.md
+  s_b34982db3d4285::t_25d53196d95e69 23
+packages/contracts/GLOSSARY.md
+  s_b34982db3d4285::t_26b262c53b1400 34
+packages/engine/GLOSSARY.md
+  s_b34982db3d4285::t_0bb73488edca1d 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7037d25d735a6e03a89a789057ac53ba19b70286",
+  "prompts": {},
+  "sessions": {
+    "s_b34982db3d4285": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0c75d8cd-b0e4-4bf5-bcb6-14ac7492cb94",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
