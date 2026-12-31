@@ -7,7 +7,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
-import type { Credential } from "../credential-store";
+import type { Credential } from "../connections/credential-store";
 import { readJsonEventStream } from "../json-event-stream";
 import { retryAfterWait } from "../request-budget";
 

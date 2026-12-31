@@ -2,7 +2,7 @@ import { ConnectionFailure, type ConnectionPerson } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 
-import type { StoredCredential } from "./credential-store";
+import type { StoredCredential } from "./connections/credential-store";
 
 export interface NotionGrant {
   readonly credential: StoredCredential;

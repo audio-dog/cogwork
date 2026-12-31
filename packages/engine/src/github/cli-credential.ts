@@ -11,7 +11,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { CredentialError } from "../credential-store";
+import { CredentialError } from "../connections/credential-store";
 
 const commandDeadline = "10 seconds";
 const successLifetime = Duration.minutes(10);

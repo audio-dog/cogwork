@@ -2,7 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 
-import { CredentialError, type CredentialStoreService } from "./credential-store";
+import { CredentialError, type CredentialStoreService } from "./connections/credential-store";
 import { ProviderResolutionError, resolveModelAdapter } from "./provider-resolve";
 
 const SECRET = "sk-super-secret-value";

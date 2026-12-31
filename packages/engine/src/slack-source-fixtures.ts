@@ -14,7 +14,7 @@ import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 
 import { ConnectionStore, type ConnectionStoreService } from "./connections/connection";
-import type { Credential } from "./credential-store";
+import type { Credential } from "./connections/credential-store";
 import { SlackClient, type SlackClientService, type SlackMessage, type SlackSession } from "./slack-client";
 import { SourceFailure, type TriggerSubscription } from "./triggers/trigger-source";
 

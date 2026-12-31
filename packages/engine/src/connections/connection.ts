@@ -24,7 +24,7 @@ import {
   type CredentialAccount,
   type CredentialError,
   CredentialStore,
-} from "../credential-store";
+} from "./credential-store";
 
 const knownSystems: ReadonlyArray<ConnectionSystem> = ConnectionSystem.literals;
 

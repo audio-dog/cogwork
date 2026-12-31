@@ -19,7 +19,7 @@ import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { vi } from "vitest";
 
-import * as CredentialStore from "./credential-store";
+import * as CredentialStore from "./connections/credential-store";
 import * as Daemon from "./daemon";
 import {
   contextAssemblerLayer,

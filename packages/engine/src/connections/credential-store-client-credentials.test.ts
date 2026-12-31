@@ -26,7 +26,7 @@ interface GrantCalls {
 }
 
 class ClientCredentialsGrantCalls extends Context.Service<ClientCredentialsGrantCalls, GrantCalls>()(
-  "@cogwork/engine/credential-store-client-credentials.test/ClientCredentialsGrantCalls",
+  "@cogwork/engine/connections/credential-store-client-credentials.test/ClientCredentialsGrantCalls",
 ) {
   static readonly layer = Layer.effect(
     ClientCredentialsGrantCalls,

@@ -32,8 +32,8 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { vi } from "vitest";
 
+import * as CredentialStore from "./connections/credential-store";
 import * as ContextAssembler from "./context-assembler";
-import * as CredentialStore from "./credential-store";
 import * as Daemon from "./daemon";
 import { Git, type GitService } from "./git/git";
 import { WorktreeManager, type WorktreeManagerService } from "./git/worktree";

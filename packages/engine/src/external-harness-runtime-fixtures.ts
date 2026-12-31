@@ -38,8 +38,8 @@ import * as Layer from "effect/Layer";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
+import { CredentialStore } from "./connections/credential-store";
 import { ContextAssembler } from "./context-assembler";
-import { CredentialStore } from "./credential-store";
 import {
   type ExternalHarnessAuthentication,
   type ExternalHarnessDescriptor,

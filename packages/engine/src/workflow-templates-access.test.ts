@@ -4,7 +4,7 @@ import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import { CredentialStore } from "./credential-store";
+import { CredentialStore } from "./connections/credential-store";
 import { resolveRunAccess } from "./run-access";
 import { stackedCommandRules } from "./stacked-command-rules";
 import { gateDecision } from "./tools/policy";

@@ -13,7 +13,7 @@ import * as Ref from "effect/Ref";
 
 import { ConnectionVerifier } from "../connection-verify";
 import { ControlStore, type ControlStoreService } from "../control-store";
-import { type CredentialStoreService } from "../credential-store";
+import { type CredentialStoreService } from "./credential-store";
 
 export const github = Connection.make({
   id: connectionIdOf("github", "default"),

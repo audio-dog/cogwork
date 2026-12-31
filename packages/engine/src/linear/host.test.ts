@@ -20,7 +20,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 
-import { CredentialStore } from "../credential-store";
+import { CredentialStore } from "../connections/credential-store";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import * as RequestBudget from "../request-budget";
 import { RequestCaller } from "../request-budget";

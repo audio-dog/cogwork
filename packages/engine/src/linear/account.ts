@@ -5,7 +5,7 @@ import {
   type WorkspaceConfig,
 } from "@cogwork/contracts";
 
-import type { CredentialAccount } from "../credential-store";
+import type { CredentialAccount } from "../connections/credential-store";
 
 type LinearWorkspaceConfig = Pick<WorkspaceConfig, "id" | "issueTracker">;
 

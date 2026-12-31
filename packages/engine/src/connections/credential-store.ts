@@ -201,7 +201,7 @@ export interface CredentialStoreService {
 }
 
 export class CredentialStore extends Context.Service<CredentialStore, CredentialStoreService>()(
-  "@cogwork/engine/credential-store/CredentialStore",
+  "@cogwork/engine/connections/credential-store/CredentialStore",
 ) {}
 
 export const accountOf = (credential: StoredCredential) =>

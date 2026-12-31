@@ -5,7 +5,7 @@ import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import type * as Schema from "effect/Schema";
 
-import type { Credential, CredentialAccount, CredentialStoreService } from "../credential-store";
+import type { Credential, CredentialAccount, CredentialStoreService } from "../connections/credential-store";
 import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import { RequestBudget } from "../request-budget";
 import {

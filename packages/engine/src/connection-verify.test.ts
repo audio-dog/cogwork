@@ -9,7 +9,7 @@ import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 
 import { ConnectionVerifier, layer } from "./connection-verify";
-import type { Credential } from "./credential-store";
+import type { Credential } from "./connections/credential-store";
 import { layer as githubClientLayer } from "./github/client";
 import * as RequestBudget from "./request-budget";
 

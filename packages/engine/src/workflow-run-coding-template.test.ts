@@ -21,7 +21,7 @@ import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Struct from "effect/Struct";
 
-import { CredentialStore } from "./credential-store";
+import { CredentialStore } from "./connections/credential-store";
 import { PullRequestReadiness, WorktreeManager } from "./git/worktree";
 import { githubSourceControlActionEntries } from "./github/provider";
 import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker/issue-tracker";

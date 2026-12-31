@@ -10,7 +10,7 @@ import {
   CredentialError,
   CredentialStore,
   type CredentialStoreService,
-} from "./credential-store";
+} from "./connections/credential-store";
 import { credentialAccountFor as linearCredentialAccountFor } from "./linear/account";
 
 // The bearer rides a `Redacted` so a stray log of the request cannot leak it; the harness runner is

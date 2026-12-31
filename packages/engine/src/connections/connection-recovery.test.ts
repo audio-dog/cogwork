@@ -18,7 +18,6 @@ import * as Struct from "effect/Struct";
 
 import { ConnectionVerifier } from "../connection-verify";
 import { ControlStore, type ControlStoreService } from "../control-store";
-import { CredentialStore, type CredentialStoreService } from "../credential-store";
 import { ConnectionStore, layer } from "./connection";
 import {
   RemovedConnections,
@@ -27,6 +26,7 @@ import {
   controlStoreService,
   unusedCredentialStore,
 } from "./connection-fixtures";
+import { CredentialStore, type CredentialStoreService } from "./credential-store";
 
 class CredentialConfigurationGate extends Context.Service<
   CredentialConfigurationGate,

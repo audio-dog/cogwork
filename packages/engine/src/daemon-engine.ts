@@ -18,12 +18,12 @@ import type { SqlError } from "effect/sql/SqlError";
 
 import { layer as connectionVerifierLayer } from "./connection-verify";
 import { ConnectionStore, layer as connectionStoreLayer } from "./connections/connection";
+import type { CredentialStore } from "./connections/credential-store";
 import type { ContextAssembler } from "./context-assembler";
 import { bootControlStoreLayer, ControlStore } from "./control-store";
 import { Coordination } from "./coordination";
 import { layer as controlStoreCoordinationLayer } from "./coordination-control-store";
 import { layer as coordinationWritesLayer, withWriteSignals } from "./coordination-writes";
-import type { CredentialStore } from "./credential-store";
 import { layer as daemonEventBusLayer } from "./daemon-event-bus";
 import { daemonInfoLayer } from "./daemon-handlers";
 import { layer as eventPublisherLayer } from "./event-publisher";

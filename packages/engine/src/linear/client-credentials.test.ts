@@ -8,7 +8,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import { TestClock } from "effect/testing";
 
-import type { CredentialAccount } from "../credential-store";
+import type { CredentialAccount } from "../connections/credential-store";
 import { make } from "./client-credentials";
 
 const secretEnv = "LINEAR_CLIENT_SECRET";

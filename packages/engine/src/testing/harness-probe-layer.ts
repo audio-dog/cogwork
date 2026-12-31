@@ -3,8 +3,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 
+import * as CredentialStore from "../connections/credential-store";
 import { ContextAssembler, ContextAssemblerError } from "../context-assembler";
-import * as CredentialStore from "../credential-store";
 import * as Harness from "../harness";
 
 /** Probing never assembles a context, so this refuses rather than pretending to. */
