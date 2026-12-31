@@ -117,6 +117,7 @@ const labelEventsJson = (issue: FakeGitHubItem) =>
     id: issue.number * 100 + index,
     event: "labeled",
     label: { name },
+    actor: { login: "maintainer" },
     created_at: isoMillis(issue.createdAtMillis),
   }));
 
@@ -202,6 +203,7 @@ const blockedIssue = (issue: FakeGitHubItem) => ({
     pageInfo: { hasPreviousPage: false },
     nodes: issue.labels.map((name) => ({
       createdAt: isoMillis(issue.createdAtMillis),
+      actor: { __typename: "User", login: "maintainer" },
       label: { name, updatedAt: isoMillis(0) },
     })),
   },

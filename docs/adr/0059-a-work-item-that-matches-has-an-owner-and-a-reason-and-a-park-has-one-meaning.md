@@ -33,6 +33,10 @@
   the conditions of a pull request. When the condition is still true, or when Cogwork cannot read the
   pull request, the item is a Park with the reason `Stuck`. An issue is not read again, because
   its label stays after a good Run.
+- **On `main` before the rework** (2026-12-28): the engine refuses the first `stuck` of a writable Run
+  and continues the same session one time. A second `stuck` makes the Park. This is not a second Run
+  on the same input in the sense of point 3 below: it is one more turn of the same work, and it has a
+  limit of one.
 - **Changes:** the glossary terms **Park**, **Park reason**, **Handback record**, **Claim**,
   **Condition / occurrence** and **Source revision**. Each entry has a dated note. Each mechanism stays on `main` until the
   build ticket that replaces it closes.

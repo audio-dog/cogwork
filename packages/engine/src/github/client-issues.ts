@@ -424,6 +424,7 @@ export const make = (transport: GitHubTransport) => {
           id: event.id,
           event: event.event,
           labelName: event.label?.name ?? null,
+          actorLogin: event.actor?.login ?? null,
           createdAtMillis: millisFromIso(event.created_at),
         }));
         if (current.length < 100) return current;

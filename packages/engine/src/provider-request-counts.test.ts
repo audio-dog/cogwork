@@ -38,6 +38,7 @@ const changeMillis = pollStartMillis + 120_000;
 const coldReadTimeoutMillis = 30_000;
 const changedItems = [20, 240, 480];
 const label = "ready-for-agent";
+const loginAndPermissionReads = 2;
 
 const isLabelled = (number: number) => number % 20 === 0;
 const everyItem = () => true;
@@ -319,7 +320,7 @@ describe("provider request counts", () => {
     { blocked: 510, listPages: 6, batches: 11 },
     { blocked: 990, listPages: 10, batches: 20 },
   ])(
-    "the first poll of $blocked blocked GitHub issues costs one request for each 50",
+    "the first poll of $blocked blocked GitHub issues costs one request for each 50, and two for who added the labels",
     ({ blocked, listPages, batches }) =>
       Effect.gen(function* () {
         yield* TestClock.setTime(pollStartMillis);
@@ -327,7 +328,7 @@ describe("provider request counts", () => {
         const failure = yield* scenario.nextPoll;
 
         assert.isNull(failure);
-        assert.strictEqual(yield* scenario.counted, listPages + batches);
+        assert.strictEqual(yield* scenario.counted, listPages + batches + loginAndPermissionReads);
       }).pipe(Effect.provide(configLayer)),
     coldReadTimeoutMillis,
   );
