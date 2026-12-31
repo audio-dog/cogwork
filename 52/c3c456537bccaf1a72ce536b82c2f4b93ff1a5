@@ -1,0 +1,24 @@
+packages/engine/src/daemon-engine.ts
+  h_46518a29d4dd91 66,124,128-129
+packages/engine/src/triggers/clock-source.test.ts
+  h_46518a29d4dd91 1,9-10,58-71
+packages/engine/src/triggers/clock-source.ts
+  h_46518a29d4dd91 23,54,121-131,262,272,274,276,282-283,287-293,296,300-301,304-305
+packages/engine/src/triggers/trigger-observation-sweep.ts
+  h_46518a29d4dd91 1-7,33-34
+packages/engine/src/triggers/workflow-options.ts
+  h_46518a29d4dd91 22
+packages/engine/src/workflow-catalog.test.ts
+  h_46518a29d4dd91 29,34-35,42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "52c3c456537bccaf1a72ce536b82c2f4b93ff1a5",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
