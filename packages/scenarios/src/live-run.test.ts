@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, assert, describe, expect, it, vi } from "@effect/vitest";
+import { Effect } from "effect";
 
+import { acquireFolder } from "./live-folder.ts";
+import { runLive } from "./live-probe.mjs";
 import {
   buildLiveResult,
   type LiveOutcome,
@@ -10,6 +13,9 @@ import {
   withResultEntry,
 } from "./live-run.ts";
 import type { ReportTest } from "./proof.ts";
+import ProveReporter, { readReport } from "./prove-reporter.mjs";
+
+afterEach(() => vi.unstubAllEnvs());
 
 const harnesses = ["claude", "codex", "cursor"];
 
@@ -68,20 +74,20 @@ describe("a live run", () => {
       status: "failed",
       exitCode: 1,
     },
-  ])("is $status when the journey $name", ({ outcome, status, exitCode }) => {
+  ])("is $status when the journey $name [LJ-07, LJ-08, LJ-15]", ({ outcome, status, exitCode }) => {
     const { result, exitCode: actual } = resultOf(outcome);
 
     expect(result.status).toBe(status);
     expect(actual).toBe(exitCode);
   });
 
-  it("gives the usage limit as the reason, not the failed step", () => {
+  it("gives the usage limit as the reason, not the failed step [LJ-08]", () => {
     const { result } = resultOf(played([failedStep], "You've hit your usage limit"));
 
     expect(result.reason).toBe("You've hit your usage limit");
   });
 
-  it("holds the journey, the Harness, the commit and the pictures", () => {
+  it("holds the journey, the Harness, the commit and the pictures [LJ-07]", () => {
     const { result } = resultOf(played([{ status: "passed" }]));
 
     expect(result).toMatchObject({
@@ -104,6 +110,41 @@ describe("a live run", () => {
   });
 });
 
+describe("the command of a live run", () => {
+  it.live("does not start in CI, and writes no result [LJ-07]", () =>
+    Effect.gen(function* () {
+      const folder = yield* acquireFolder();
+      const { code, stderr, files } = yield* Effect.promise(() => runLive(folder, { CI: "1" }));
+
+      assert.include(stderr, "does not run in CI");
+      assert.strictEqual(code, 3);
+      assert.deepStrictEqual(files, []);
+    }),
+  );
+
+  it.live("writes the result into the folder of the Scenario and the Harness [LJ-07]", () =>
+    Effect.gen(function* () {
+      const folder = yield* acquireFolder();
+      const { code, files, result } = yield* Effect.promise(() => runLive(folder, {}));
+
+      assert.strictEqual(code, 2);
+      assert.deepStrictEqual(files, ["codex/result.json"]);
+      assert.hasAllKeys(result, [
+        "journey",
+        "harness",
+        "commit",
+        "uncommittedChanges",
+        "date",
+        "title",
+        "status",
+        "reason",
+        "pictures",
+      ]);
+      assert.strictEqual(result.reason, "`codex` is not on the PATH. Install Codex.");
+    }),
+  );
+});
+
 describe("a host that a live run reaches", () => {
   it.each([
     { host: "api.openai.com", hostname: "api.openai.com", reached: true },
@@ -111,7 +152,7 @@ describe("a host that a live run reaches", () => {
     { host: ".cursor.sh", hostname: "agentn.us.api5.cursor.sh", reached: true },
     { host: ".cursor.sh", hostname: "evilcursor.sh", reached: false },
     { host: ".cursor.sh", hostname: "cursor.sh.evil.example", reached: false },
-  ])("$host and $hostname: $reached", ({ host, hostname, reached }) => {
+  ])("$host and $hostname: $reached [LJ-05]", ({ host, hostname, reached }) => {
     expect(reachesHost(host, hostname)).toBe(reached);
   });
 });
@@ -125,7 +166,7 @@ const entryOf = (outcome: LiveOutcome, candidate: Partial<typeof run> = {}) =>
   resultEntryOf({ ...run, ...candidate }, outcome, rows);
 
 describe("the entry of a live run in the results of the decisions", () => {
-  it("holds the journey row, the Harness, the commit, the date and the CLI version of a pass", () => {
+  it("holds the journey row, the Harness, the commit, the date and the CLI version of a pass [LJ-11]", () => {
     expect(entryOf(played([{ status: "passed" }]))).toEqual({
       kind: "live-run",
       journey: "JO-01",
@@ -137,32 +178,53 @@ describe("the entry of a live run in the results of the decisions", () => {
     });
   });
 
-  it("holds a failure as a result that did not pass", () => {
+  it("holds a failure as a result that did not pass [LJ-15]", () => {
     expect(entryOf(played([failedStep]))?.passed).toBe(false);
   });
 
   it.each([
     { name: "a usage limit", outcome: played([failedStep], "You've hit your usage limit") },
     { name: "a missing sign-in", outcome: { notRun: "Codex has no sign-in on this machine." } },
-  ])("writes no entry for $name", ({ outcome }) => {
+  ])("writes no entry for $name [LJ-15]", ({ outcome }) => {
     expect(entryOf(outcome)).toBeUndefined();
   });
 
-  it("writes no entry from a checkout with a change", () => {
+  it("writes no entry from a checkout with a change [LJ-14]", () => {
     expect(entryOf(played([{ status: "passed" }]), { uncommittedChanges: true })).toBeUndefined();
   });
 
-  it("writes no entry for a Scenario with no tag of a journey row", () => {
+  it("writes no entry for a Scenario with no tag of a journey row [LJ-12]", () => {
     expect(entryOf(played([{ status: "passed", tags: ["@TH-27"] }]))).toBeUndefined();
   });
 
-  it("marks a Ramp Router pass as Ramp Router, and writes it for Claude Code", () => {
-    const entry = entryOf(played([{ status: "passed" }]), { harness: "claude-ramp-router" });
+  it.live("reads a tag of the Scenario with its @ from the report of Playwright [LJ-12]", () =>
+    Effect.gen(function* () {
+      const reportFile = `${yield* acquireFolder()}/report.json`;
+      vi.stubEnv("COGWORK_PROVE_REPORT", reportFile);
+      const reporter = new ProveReporter();
 
-    expect(entry).toMatchObject({ harness: "claude-code", passed: true, authentication: "ramp-router" });
-  });
+      reporter.onTestEnd(
+        { id: "1", title: "A journey", tags: ["@JO-01"] },
+        { status: "passed", steps: [], attachments: [] },
+      );
+      reporter.onEnd();
 
-  it("writes the Claude Code entry for the Claude sign-in", () => {
+      const report = readReport(reportFile);
+      assert.deepStrictEqual(report.tests[0].tags, ["@JO-01"]);
+      assert.strictEqual(entryOf({ report, usageLimit: undefined })?.journey, "JO-01");
+    }),
+  );
+
+  it.each([{ date: "2026-12-31T00:00:00.000Z" }, { date: "2027-01-01T00:00:00.000Z" }])(
+    "marks a Ramp Router pass of $date as Ramp Router, and writes it for Claude Code [LJ-13]",
+    ({ date }) => {
+      const entry = entryOf(played([{ status: "passed" }]), { harness: "claude-ramp-router", date });
+
+      expect(entry).toMatchObject({ harness: "claude-code", passed: true, authentication: "ramp-router" });
+    },
+  );
+
+  it("writes the Claude Code entry for the Claude sign-in [LJ-13]", () => {
     const entry = entryOf(played([{ status: "passed" }]), { harness: "claude" });
 
     expect(entry?.harness).toBe("claude-code");
@@ -186,14 +248,14 @@ describe("the entries of one journey", () => {
     authentication,
   });
 
-  it("keeps a sign-in pass when a Ramp Router pass of the same Harness is written", () => {
+  it("keeps a sign-in pass when a Ramp Router pass of the same Harness is written [LJ-11, LJ-13]", () => {
     const signIn = entryFor("claude-code", true);
     const rampRouter = entryFor("claude-code", false, "ramp-router");
 
     expect(withResultEntry([signIn], rampRouter)).toEqual([signIn, rampRouter]);
   });
 
-  it("replaces the entry of the same Harness in its place, and adds the entry of a new Harness", () => {
+  it("replaces the entry of the same Harness in its place, and adds the entry of a new Harness [LJ-11]", () => {
     const entries = [entryFor("cursor", true), entryFor("codex", true)];
 
     expect(withResultEntry(entries, entryFor("cursor", false))).toEqual([

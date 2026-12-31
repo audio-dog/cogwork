@@ -1,11 +1,12 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { findLiveHarness, harnesses, usageLimitIn } from "./live-harness.mjs";
-import { buildLiveResult, liveRunRefusal, resultEntryOf, withResultEntry } from "./live-run.ts";
+import { hasUncommittedChanges, writeResultEntry } from "./live-result.mjs";
+import { buildLiveResult, liveRunRefusal, resultEntryOf } from "./live-run.ts";
 import { readReport } from "./prove-reporter.mjs";
 
 const scenarios = path.resolve(import.meta.dirname, "..");
@@ -52,14 +53,6 @@ const rowsOf = async () => {
   return rows.flatMap((text) => JSON.parse(text));
 };
 
-const writeResultEntry = async (entry) => {
-  await mkdir(resultsFolder, { recursive: true });
-  const file = path.join(resultsFolder, `${entry.journey}.json`);
-  const entries = existsSync(file) ? JSON.parse(await readFile(file, "utf8")) : [];
-  await writeFile(file, `${JSON.stringify(withResultEntry(entries, entry), null, 2)}\n`);
-  return file;
-};
-
 const liveRun = async (scenario, harness) => {
   const output = path.join(liveDirectory, path.basename(scenario, ".scenario.mjs"), harness);
   // A result that an earlier run wrote must not look like the result of this run.
@@ -71,8 +64,7 @@ const liveRun = async (scenario, harness) => {
     harness,
     cliVersion: found.harness?.cliVersion,
     commit: git("rev-parse", "HEAD"),
-    // The entries that a run writes are not a change of the code under test.
-    uncommittedChanges: git("status", "--porcelain", "--", ".", ":(exclude)docs/decisions/results") !== "",
+    uncommittedChanges: hasUncommittedChanges(repository),
     date: new Date().toISOString(),
   };
   const outcome = "notRun" in found ? found : await playJourney(scenario, harness, output);
@@ -80,7 +72,7 @@ const liveRun = async (scenario, harness) => {
   const resultFile = path.join(output, "result.json");
   writeFileSync(resultFile, `${JSON.stringify(result, null, 2)}\n`);
   const entry = resultEntryOf(run, outcome, await rowsOf());
-  const entryFile = entry === undefined ? undefined : await writeResultEntry(entry);
+  const entryFile = entry === undefined ? undefined : await writeResultEntry(resultsFolder, entry);
   console.log(
     [
       "",
