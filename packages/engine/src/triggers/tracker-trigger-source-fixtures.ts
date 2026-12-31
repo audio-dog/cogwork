@@ -122,7 +122,7 @@ export const tracker = (options: {
   readItem: () => Effect.succeed(null),
   readTriggerProse: () => Effect.succeed({ body: "Body", comments }),
   labelAppliedAt: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) =>
-    Effect.succeed(id === firstIssueId ? 1_500 : null),
+    Effect.succeed(id === firstIssueId ? 1_500 : Number(id.slice(1))),
   openBlockerIds: () => Effect.succeed([]),
   labelTimesAndBlockers: () => Effect.succeed(new Map()),
   listLabels: () => Effect.succeed([]),

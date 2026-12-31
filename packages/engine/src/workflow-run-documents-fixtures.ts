@@ -272,3 +272,9 @@ export const workflowServiceWith = (publishedCopy: WorkflowDocument): WorkflowsS
   }),
   get: () => Effect.succeed({ ...workflowRecord, workingCopy: publishedCopy, publishedCopy }),
 });
+
+export const documentWithProfile = (permissionProfile: "full" | "read-only") =>
+  WorkflowDocument.make({
+    ...document,
+    operations: document.operations.map((candidate) => ({ ...candidate, permissionProfile })),
+  });

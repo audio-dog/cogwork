@@ -62,6 +62,7 @@ const countingWorktreeLayer = Layer.unwrap(
             branch: BranchName.make("workflow"),
             path: "/worktrees/workflow",
             created: true,
+            shared: false,
             operationInProgress: null,
           }),
         ),

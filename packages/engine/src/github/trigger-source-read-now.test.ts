@@ -18,6 +18,9 @@ import {
   workspaceId,
 } from "./trigger-source-fixtures";
 
+const labeled = [
+  { id: 1, event: "labeled", labelName: "needs-triage", actorLogin: "maintainer", createdAtMillis: 1 },
+];
 const firstIssue = WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId });
 
 describe("GitHub Trigger source, read of one item after an engine write", () => {
@@ -27,6 +30,7 @@ describe("GitHub Trigger source, read of one item after an engine write", () => 
       now: 0,
       listed: [],
       writtenChangedAt: 0,
+      labelReads: [[]],
       reported: [],
     },
     {
@@ -34,16 +38,26 @@ describe("GitHub Trigger source, read of one item after an engine write", () => 
       now: 100_000,
       listed: [],
       writtenChangedAt: 0,
+      labelReads: [labeled],
       reported: [keyOf(firstIssue)],
+    },
+    {
+      case: "reports nothing once the issue has settled and no event names who added its label",
+      now: 100_000,
+      listed: [],
+      writtenChangedAt: 0,
+      labelReads: [[]],
+      reported: [],
     },
     {
       case: "keeps the condition a poll reported while the written issue changed within the grace",
       now: 100_000,
       listed: [1],
       writtenChangedAt: 100_000,
+      labelReads: [labeled, []],
       reported: [keyOf(firstIssue)],
     },
-  ])("$case and no event dates its label", ({ now, listed, writtenChangedAt, reported: expected }) =>
+  ])("$case", ({ now, listed, writtenChangedAt, labelReads, reported: expected }) =>
     Effect.gen(function* () {
       yield* TestClock.setTime(now);
       const source = githubTrackerInstance(yield* GitHubClient, Effect.succeed({ ...registryState }));
@@ -64,13 +78,21 @@ describe("GitHub Trigger source, read of one item after an engine write", () => 
       assert.deepStrictEqual(yield* Ref.get(reported), expected);
     }).pipe(
       Effect.provide(
-        Layer.mock(GitHubClient, {
-          ...issueReads,
-          listIssues: () => Effect.succeed(listed.map((number) => issue(number))),
-          readIssue: (_target, number) =>
-            Effect.succeed(Object.assign(issue(number), { updatedAtMillis: writtenChangedAt })),
-          listIssueEvents: () => Effect.succeed([]),
-        }),
+        Layer.unwrap(
+          Effect.map(Ref.make(0), (reads) =>
+            Layer.mock(GitHubClient, {
+              ...issueReads,
+              listIssues: () => Effect.succeed(listed.map((number) => issue(number))),
+              readIssue: (_target, number) =>
+                Effect.succeed(Object.assign(issue(number), { updatedAtMillis: writtenChangedAt })),
+              listIssueEvents: () =>
+                Effect.map(
+                  Ref.getAndUpdate(reads, (count) => count + 1),
+                  (read) => labelReads[read] ?? [],
+                ),
+            }),
+          ),
+        ),
       ),
     ),
   );

@@ -5,12 +5,14 @@ import {
   type RunId,
   WorkflowActionPlan,
   WorkflowActionPlanStep,
+  WorkflowTouchpointFailure,
   type WorkItemRef,
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
+import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
@@ -25,6 +27,18 @@ import { TriggerObservationStore } from "./triggers/trigger-observation-store";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { operationKeyOf } from "./workflow-run-admission";
 import * as PendingPlan from "./workflow-run-pending-plan";
+
+export const touchpoint = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  effect.pipe(
+    Effect.mapError((error) =>
+      Schema.is(WorkflowTouchpointFailure)(error)
+        ? error
+        : PendingPlan.touchpointFailure(
+            "unavailable",
+            error instanceof Error ? error.message : String(error),
+          ),
+    ),
+  );
 
 type WorktreeBlocked = Extract<ParkReason, { readonly _tag: "WorktreeBlocked" }>;
 

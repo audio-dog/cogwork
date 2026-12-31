@@ -72,7 +72,15 @@ const blockedBy = (blockers: ReadonlyArray<Blocker>, openBlockers = blockers.len
     readIssue: (_target, number) => Effect.succeed(blockedIssue(number, openBlockers)),
     listIssues: () => Effect.succeed([blockedIssue(1, openBlockers)]),
     listIssueEvents: () =>
-      Effect.succeed([{ id: 1, event: "labeled", labelName: "needs-triage", createdAtMillis: 1_500 }]),
+      Effect.succeed([
+        {
+          id: 1,
+          event: "labeled",
+          labelName: "needs-triage",
+          actorLogin: "maintainer",
+          createdAtMillis: 1_500,
+        },
+      ]),
     listOpenBlockers: () => Effect.succeed([...blockers]),
   });
 

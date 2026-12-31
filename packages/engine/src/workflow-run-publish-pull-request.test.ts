@@ -86,6 +86,7 @@ const worktreeLayer = Layer.mock(WorktreeManager, {
       branch: BranchName.make("1445"),
       path: "/worktrees/1445",
       created: true,
+      shared: false,
       operationInProgress: null,
     }),
   pullRequestReadiness: (_workspace, _item, branch = "") =>

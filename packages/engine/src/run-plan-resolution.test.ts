@@ -264,6 +264,16 @@ describe("resolveRunPlan", () => {
     }),
   );
 
+  it.effect("tells the agent that it shares its worktree", () =>
+    Effect.gen(function* () {
+      const plan = yield* encodePlan(resolvedPlan({ ...(yield* issueFacts()), sharesWorktree: true }));
+      assert.include(
+        plan.workContext.facts.sharedWorktree?.instruction ?? "",
+        "Changes that you did not make are theirs",
+      );
+    }),
+  );
+
   it.effect("asks the agent to choose a Workspace when the item names none", () =>
     Effect.gen(function* () {
       const workspaceQuestion = Schema.decodeUnknownEffect(
@@ -323,27 +333,38 @@ describe("resolveRunPlan", () => {
     {
       name: "a writable Run in a Workspace with worktree setup",
       profile: "full" as const,
+      sharesWorktree: false,
       worktreeSetup: ["pnpm install"],
       tools: ["issue-search", "pull-request", "worktree-setup"],
     },
     {
+      name: "a writable Run in a shared worktree",
+      profile: "full" as const,
+      sharesWorktree: true,
+      worktreeSetup: ["pnpm install"],
+      tools: ["issue-search", "pull-request"],
+    },
+    {
       name: "a read-only Run",
       profile: "read-only" as const,
+      sharesWorktree: false,
       worktreeSetup: ["pnpm install"],
       tools: ["issue-search", "pull-request"],
     },
     {
       name: "a Workspace with no worktree setup",
       profile: "full" as const,
+      sharesWorktree: false,
       worktreeSetup: [],
       tools: ["issue-search", "pull-request"],
     },
-  ])("lists $tools for $name", ({ profile, worktreeSetup, tools }) =>
+  ])("lists $tools for $name", ({ profile, sharesWorktree, worktreeSetup, tools }) =>
     Effect.gen(function* () {
       const facts = yield* issueFacts();
       const plan = resolvedPlan({
         ...facts,
         operation: { ...facts.operation, permissionProfile: profile },
+        sharesWorktree,
         worktreeSetup,
       });
       assert.deepStrictEqual(plan.tools, tools);

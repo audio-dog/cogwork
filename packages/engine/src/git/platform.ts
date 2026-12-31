@@ -75,6 +75,14 @@ export const gitLayer = Layer.effect(
       yield* runGit(push.repoPath, ["update-ref", trackingRef(push), head]);
     });
 
+    // During a rebase or a bisect, `git worktree list` gives no branch for the worktree that uses it.
+    const branchInUse = (branch: string, error: Git.GitError) =>
+      new Git.GitError({
+        command: error.command,
+        message: `Another worktree uses branch ${branch}, and a rebase or a bisect can be in progress there. Finish it first. ${error.message}`,
+        retryable: true,
+      });
+
     const staleLease = (branch: string, error: Git.GitError) =>
       new Git.GitError({
         command: error.command,
@@ -247,7 +255,12 @@ export const gitLayer = Layer.effect(
           ),
         ),
       addWorktree: ({ repoPath, worktreePath, branch, startPoint }) =>
-        runGit(repoPath, ["worktree", "add", "-B", branch, worktreePath, startPoint]).pipe(Effect.asVoid),
+        runGit(repoPath, ["worktree", "add", "-B", branch, worktreePath, startPoint]).pipe(
+          Effect.mapError((error) =>
+            error.message.includes("already used by worktree") ? branchInUse(branch, error) : error,
+          ),
+          Effect.asVoid,
+        ),
       removeWorktree: (repoPath, worktreePath, force) =>
         runGit(repoPath, ["worktree", "remove", ...(force ? ["--force"] : []), worktreePath]).pipe(
           Effect.onError(() => pruneWorktrees(repoPath)),

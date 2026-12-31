@@ -78,6 +78,7 @@ const mergeWorktreeLayer = Layer.unwrap(
                 branch: BranchName.make("workflow"),
                 path: "/worktrees/workflow",
                 created: false,
+                shared: false,
                 operationInProgress: null,
               }),
         ),
@@ -222,7 +223,12 @@ const mergedResult = {
 const mergedTurnWithSummary = (summary: string) =>
   resultTurn({ ...mergedResult, summary, inputs: { notification: summary } });
 
+const stuckTurns = [resultTurn(stuckResult), resultTurn(stuckResult)] as const;
+
 type WorkflowRunner = Effect.Success<ReturnType<typeof testProgram>>["runner"];
+
+const executeTurns = (runner: WorkflowRunner, turns: ReadonlyArray<HarnessTurn>) =>
+  Effect.forEach(turns, () => runner.execute(checkoutAdmission), { concurrency: 1 });
 
 const nextRevision = (current: TriggerAdmission): TriggerAdmission => ({
   ...current,
@@ -251,19 +257,19 @@ describe("WorkflowRun", () => {
   const continuations = [
     {
       name: "a retry after a Harness that fails once it starts a merge",
-      firstTurn: failedTurn,
+      turns: [failedTurn],
       next: (runner: WorkflowRunner) => runner.execute(checkoutAdmission),
       session: "fresh",
     },
     {
       name: "the next revision after a valid result while a merge is in progress",
-      firstTurn: resultTurn(mergedResult),
+      turns: [resultTurn(mergedResult)],
       next: (runner: WorkflowRunner) => runner.execute(nextRevision(checkoutAdmission)),
       session: "fresh",
     },
     {
       name: "a handback after a valid result while a merge is in progress",
-      firstTurn: resultTurn(stuckResult),
+      turns: stuckTurns,
       next: (runner: WorkflowRunner) =>
         runner
           .handBack({ item: checkoutAdmission.event.key, note: "Finish the merge" })
@@ -272,17 +278,23 @@ describe("WorkflowRun", () => {
     },
   ] as const;
 
-  continuations.map(({ name, firstTurn, next, session }) =>
+  continuations.map(({ name, turns, next, session }) =>
     it.effect(`gives the merge a Run left to ${name}`, () =>
       Effect.gen(function* () {
         const git = yield* WorktreeGit;
-        const harness = yield* scriptedHarness([afterMerge(git, firstTurn), resultTurn(mergedResult)]);
+        const harness = yield* scriptedHarness([
+          afterMerge(git, turns[0]),
+          ...turns.slice(1),
+          resultTurn(mergedResult),
+        ]);
         const { runner } = yield* checkoutProgram([], { run: harness.run });
 
-        yield* runner.execute(checkoutAdmission);
+        yield* executeTurns(runner, turns);
         yield* next(runner);
 
-        const [first, second] = yield* Ref.get(harness.visits);
+        const visits = yield* Ref.get(harness.visits);
+        const first = visits[0];
+        const second = visits.at(-1);
         assert.deepStrictEqual(
           {
             facts: [first?.gitOperationInProgress, second?.gitOperationInProgress],
@@ -302,37 +314,38 @@ describe("WorkflowRun", () => {
   const unrecordedMerges = [
     {
       name: "a merge a person starts before the next fresh-Session Run",
-      firstTurn: () => resultTurn(mergedResult),
+      turns: () => [resultTurn(mergedResult)],
       personMerge: leftMerge,
       next: (runner: WorkflowRunner) => runner.execute(nextRevision(checkoutAdmission)),
     },
     {
       name: "a merge a person starts before a handback resumes the Session",
-      firstTurn: () => resultTurn(stuckResult),
+      turns: () => stuckTurns,
       personMerge: leftMerge,
       next: handBackAndContinue,
     },
     {
       name: "a different merge a person starts after aborting the recorded one",
-      firstTurn: (git: Ref.Ref<WorktreeGitState>) => afterMerge(git, resultTurn(stuckResult)),
+      turns: (git: Ref.Ref<WorktreeGitState>) => stuckTurns.map((turn) => afterMerge(git, turn)),
       personMerge: otherMerge,
       next: handBackAndContinue,
     },
   ] as const;
 
-  unrecordedMerges.map(({ name, firstTurn, personMerge, next }) =>
+  unrecordedMerges.map(({ name, turns: turnsOf, personMerge, next }) =>
     it.effect(`refuses ${name}`, () =>
       Effect.gen(function* () {
         const git = yield* WorktreeGit;
-        const harness = yield* scriptedHarness([firstTurn(git), resultTurn(mergedResult)]);
+        const turns = turnsOf(git);
+        const harness = yield* scriptedHarness([...turns, resultTurn(mergedResult)]);
         const { runner, coordination } = yield* checkoutProgram([], { run: harness.run });
 
-        yield* runner.execute(checkoutAdmission);
+        yield* executeTurns(runner, turns);
         yield* setOperation(git, personMerge);
         yield* next(runner);
 
         const attempts = yield* Ref.get(coordination.attempts);
-        assert.lengthOf(yield* Ref.get(harness.visits), 1);
+        assert.lengthOf(yield* Ref.get(harness.visits), turns.length);
         assert.include(attempts.at(-1)?.reason ?? "", "has a merge in progress");
       }).pipe(Effect.provide(worktreeTestLayer), Effect.scoped),
     ),
@@ -346,10 +359,11 @@ describe("WorkflowRun", () => {
           mergedTurnWithSummary(`record: ${record?.operation ?? "none"}`),
         ),
       );
-      const harness = yield* scriptedHarness([afterMerge(git, resultTurn(stuckResult)), recordDuringRun]);
+      const turns = stuckTurns.map((turn) => afterMerge(git, turn));
+      const harness = yield* scriptedHarness([...turns, recordDuringRun]);
       const { runner, notifications } = yield* checkoutProgram([], { run: harness.run });
 
-      yield* runner.execute(checkoutAdmission);
+      yield* executeTurns(runner, turns);
       yield* setOperation(git, null);
       yield* runner.handBack({ item: checkoutAdmission.event.key, note: "I finished the merge" });
       yield* runner.execute(checkoutAdmission);

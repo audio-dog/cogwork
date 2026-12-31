@@ -120,6 +120,7 @@ const headFilter = (url) => {
  * @property {string} checkout
  * @property {string} token
  * @property {(pull: { title: string; branch: string; body?: string }) => Promise<FakePullRequest>} openPullRequest
+ * @property {(branch: string) => Promise<void>} checkOutInWorktree
  * @property {(number: number, check: { name: string; summary?: string }) => void} failCheck
  * @property {(number: number, comment: FakeComment) => void} comment
  * @property {(number: number) => ReadonlyArray<FakeComment>} comments
@@ -423,6 +424,9 @@ export const makeFakeGitHub = async (root, home) => {
       };
       items.set(pull.number, pull);
       return { number: pull.number, title, head: branch, headSha: pull.headSha };
+    },
+    checkOutInWorktree: async (branch) => {
+      await git(checkout, "worktree", "add", path.join(root, "worktrees", branch), branch);
     },
     failCheck: (number, check) => report(number, check, "failure"),
     comment: (number, comment) => {

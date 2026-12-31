@@ -57,6 +57,7 @@ export const makeRecorder = Effect.fn("test.makeRecorder")(function* () {
       ReadonlyArray<{ readonly repoPath: string; readonly remoteUrl: string; readonly branch: string }>
     >([]),
     forcePushedBranches: yield* Ref.make<ReadonlyArray<string>>([]),
+    recordedOperations: yield* Ref.make<ReadonlyArray<string>>([]),
     operationProbes: yield* Ref.make<ReadonlyArray<string>>([]),
     divergenceChecks: yield* Ref.make<
       ReadonlyArray<{
@@ -162,7 +163,8 @@ export const fakeGit = (
         Effect.map(() => options.operation ?? null),
       ),
     recordedOperation: () => Effect.succeed(null),
-    recordOperation: () => Effect.void,
+    recordOperation: (worktreePath: string) =>
+      Ref.update(recorder.recordedOperations, (log) => [...log, worktreePath]),
     rebase: (worktreePath: string, _remote: string, _branch: string) =>
       options.rebaseFailure === undefined
         ? Ref.update(recorder.rebased, (log) => [...log, worktreePath])

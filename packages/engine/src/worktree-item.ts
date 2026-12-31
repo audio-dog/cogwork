@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 
 import type { GitService } from "./git/git";
 
-interface ItemWorktreeLocation {
+export interface ItemWorktreeLocation {
   readonly repoPath: string;
   readonly path: string;
   readonly remote: string;
@@ -11,10 +11,21 @@ interface ItemWorktreeLocation {
   readonly branch: BranchName;
 }
 
-const unpushedCommits = Effect.fn("Worktree.unpushedCommits")(function* (
+export const commitsAheadOfRemote = Effect.fn("Worktree.commitsAheadOfRemote")(function* (
   git: GitService,
   { repoPath, remote, baseBranch, branch }: ItemWorktreeLocation,
 ) {
+  const hasRemoteBranch = yield* git.remoteBranchExists(repoPath, remote, branch);
+  const remoteBranch = hasRemoteBranch ? branch : baseBranch;
+  const divergence = yield* git.divergence(repoPath, remote, remoteBranch, { branch });
+  return divergence.ahead;
+});
+
+const unpushedCommits = Effect.fn("Worktree.unpushedCommits")(function* (
+  git: GitService,
+  location: ItemWorktreeLocation,
+) {
+  const { repoPath, remote } = location;
   yield* git.fetch(repoPath, remote).pipe(
     Effect.catchTag("GitError", (error) =>
       Effect.logWarning("failed to refresh remote refs; counting unpushed commits with cached refs", {
@@ -23,10 +34,7 @@ const unpushedCommits = Effect.fn("Worktree.unpushedCommits")(function* (
       }),
     ),
   );
-  const hasRemoteBranch = yield* git.remoteBranchExists(repoPath, remote, branch);
-  const remoteBranch = hasRemoteBranch ? branch : baseBranch;
-  const divergence = yield* git.divergence(repoPath, remote, remoteBranch, { branch });
-  return divergence.ahead;
+  return yield* commitsAheadOfRemote(git, location);
 });
 
 export const itemBranch = Effect.fn("Worktree.itemBranch")(function* (

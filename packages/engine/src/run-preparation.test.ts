@@ -169,6 +169,7 @@ const testLayer = (
                 branch: BranchName.make("42"),
                 path: "/worktrees/42",
                 created: false,
+                shared: false,
                 operationInProgress: null,
               })),
             ),

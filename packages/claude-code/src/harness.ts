@@ -400,7 +400,6 @@ const adapterConfig = (
     claudeExecutable: claudeExecutableFor(executable, request, effort),
     disallowedTools: disallowedToolsFor(request.policy),
     env: claudeChildEnvironment(request, authenticationEnvironment),
-    addDirs: [...request.writablePaths],
   } satisfies ClaudeCodeTextConfig;
 };
 
@@ -432,7 +431,7 @@ const descriptor = (
         authenticationModes: claudeAuthenticationModes,
         session: { affinity: "sandbox-lineage", fork: true, humanAttach: false },
         structuredOutput: "native",
-        policyFidelity: { commands: "profile-only", network: "exact" },
+        policyFidelity: { commands: "profile-only", network: "profile-only" },
         fileEventFidelity: "terminal-only",
         usageQuality: "metered",
         readinessDiagnostics: true,
@@ -444,7 +443,7 @@ const descriptor = (
     signIn: profile.signIn,
     catalog: managedCatalogOptions(profile.modelCatalog),
     readiness: () => claudeReadiness(executable, options.authentication.mode),
-    sharedGit: "required",
+    sharedGit: "none",
     declaredMembers: ["Subagents"],
     modelLevels: claudeModelLevels,
     inheritedEnvironment,

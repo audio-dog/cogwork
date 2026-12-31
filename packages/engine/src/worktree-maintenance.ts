@@ -51,7 +51,10 @@ const ownedWorktreePaths = Effect.fn("WorktreeMaintenance.ownedWorktreePaths")(f
     ({ branch, workspace: runWorkspace }) => retainedRunPaths(workspaceById.get(runWorkspace), branch),
     { concurrency: 1 },
   );
-  return retained.flat();
+  const runningHere = running.filter((run) => run.workspace === workspace.config.id && run.branch !== null);
+  const entries = yield* (yield* WorktreeManager).list(workspace);
+  const held = entries.filter((entry) => runningHere.some(({ branch }) => branch === entry.branch));
+  return [...retained.flat(), ...held.map(({ path }) => path)];
 });
 
 const activeBranches = Effect.fn("WorktreeMaintenance.activeBranches")(function* (
