@@ -2,7 +2,9 @@ import { Cause, keyOf, LineageId, RunId, WorkflowActionOrigin, WorkItemRef } fro
 import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
+import * as TestClock from "effect/testing/TestClock";
 
 import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
@@ -92,6 +94,7 @@ describe("GitHub Trigger sources", () => {
                 id: number,
                 event: "labeled",
                 labelName: "needs-triage",
+                actorLogin: "maintainer",
                 createdAtMillis: number === 2 ? 1_200 : 1_500,
               },
             ]),
@@ -296,6 +299,52 @@ describe("GitHub Trigger sources", () => {
     }).pipe(Effect.provide(Layer.mock(GitHubClient, { ...issueReads, readIssue: () => read }))),
   );
 
+  it.effect.each([
+    { case: "a person with write access", actorLogin: "maintainer", starts: true },
+    { case: "the account that Cogwork uses", actorLogin: "cogwork[bot]", starts: true },
+    { case: "a person with no write access", actorLogin: "outside-user", starts: false },
+    { case: "a person whose permission GitHub does not give", actorLogin: "unreadable", starts: false },
+    { case: "a person that GitHub does not name", actorLogin: null, starts: false },
+  ])("starts a Run only for a permitted label: $case added it", ({ actorLogin, starts }) =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(100_000);
+      const source = githubTrackerInstance(yield* GitHubClient, Effect.succeed({ ...registryState }));
+      const reported = yield* Ref.make(0);
+      yield* source
+        .observe([subscription("github.issue-has-label", "label", [{ id: "label", value: "needs-triage" }])])
+        .pipe(
+          Stream.runForEach(() => Ref.update(reported, (count) => count + 1)),
+          Effect.forkScoped({ startImmediately: true }),
+        );
+      yield* TestClock.adjust("1 second");
+
+      assert.strictEqual(yield* Ref.get(reported), starts ? 1 : 0);
+    }).pipe(
+      Effect.scoped,
+      Effect.provide(
+        Layer.mock(GitHubClient, {
+          ...issueReads,
+          collaboratorPermission: (target, login) =>
+            login === "unreadable"
+              ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" }))
+              : issueReads.collaboratorPermission(target, login),
+          listIssues: () => Effect.succeed([issue(1)]),
+          listIssueEvents: () =>
+            Effect.succeed([
+              {
+                id: 1,
+                event: "labeled",
+                labelName: "needs-triage",
+                actorLogin: "maintainer",
+                createdAtMillis: 1_000,
+              },
+              { id: 2, event: "labeled", labelName: "needs-triage", actorLogin, createdAtMillis: 1_500 },
+            ]),
+        }),
+      ),
+    ),
+  );
+
   it.effect("carries the trimmed issue title and its link on a label event", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
@@ -361,7 +410,15 @@ describe("GitHub Trigger sources", () => {
           ...issueReads,
           listIssues: () => Effect.succeed([issue(1)]),
           listIssueEvents: () =>
-            Effect.succeed([{ id: 1, event: "labeled", labelName: "needs-triage", createdAtMillis: 1_500 }]),
+            Effect.succeed([
+              {
+                id: 1,
+                event: "labeled",
+                labelName: "needs-triage",
+                actorLogin: "maintainer",
+                createdAtMillis: 1_500,
+              },
+            ]),
           listTriggerComments: () => Effect.succeed([]),
         }),
       ),

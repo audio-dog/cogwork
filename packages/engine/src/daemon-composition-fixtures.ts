@@ -191,6 +191,7 @@ const labeledEvent = (name: string, index: number) => ({
   id: index + 1,
   event: "labeled",
   label: { name },
+  actor: { login: "owner" },
   created_at: "2026-11-01T12:00:00Z",
 });
 

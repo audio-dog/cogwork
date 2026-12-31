@@ -9,6 +9,7 @@ import {
   type WorkItemRef,
   workflowOperationResultSchema,
   worktreeSetupCommands,
+  writableOperation,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -28,7 +29,13 @@ import * as Stream from "effect/Stream";
 import { BranchLeaseBusy } from "./branch-lease";
 import { maxLineageHops } from "./coordination";
 import { Harness, type HarnessRequest } from "./harness";
-import { acceptOperationResult, harnessStreamFailed, retryableLaunchFailure } from "./operation-result";
+import {
+  acceptOperationResult,
+  harnessStreamFailed,
+  RefusedResult,
+  refusalForAgent,
+  retryableLaunchFailure,
+} from "./operation-result";
 import { defaultRunBudget } from "./provider-runner";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunCompletionRoute, stuckCompletion } from "./run-completion";
@@ -85,6 +92,7 @@ export const make = Effect.gen(function* () {
   const {
     takePriorRefusal,
     clearRefusal,
+    clearRefusalsOf,
     settleClaimed,
     claimItem,
     complete,
@@ -215,7 +223,8 @@ export const make = Effect.gen(function* () {
     }
     const startedAtMillis = yield* Clock.currentTimeMillis;
     const runWorkspace = runWorkspaceOf(admission);
-    const priorRefusal = yield* takePriorRefusal(keyOf(admission.event.key));
+    const priorRefusal = yield* takePriorRefusal(admission, key);
+    const continueRequest = RunAttempts.continueAfterStuck(priorRefusal);
     const prepared = yield* preparation
       .prepare({
         admission,
@@ -226,7 +235,7 @@ export const make = Effect.gen(function* () {
         catalog: catalogResult.catalog,
         run: { id, workspace: runWorkspace, startedAtMillis },
         pendingPlanAttempt: resumed?.plan.attempt ?? null,
-        resend: RunAttempts.resendOf(priorRefusal, key),
+        resend: RunAttempts.resendOf(priorRefusal),
       })
       .pipe(Effect.catchTag("CheckoutRefused", Effect.succeed));
     if (prepared instanceof CheckoutRefused) {
@@ -244,8 +253,9 @@ export const make = Effect.gen(function* () {
       push: prepared.push,
       worktreeSetup: worktreeSetupCommands(workspace?.config.worktrees?.setup),
       instructions: prepared.instructions,
-      previousResultIssues: priorRefusal?.agentText ?? null,
+      previousResultIssues: priorRefusal && refusalForAgent(priorRefusal.refusal),
       resendRequest: prepared.resendRequest,
+      continueRequest,
       lineageArtifacts: prepared.lineageArtifacts,
       claim,
       handback: prepared.handback,
@@ -321,7 +331,12 @@ export const make = Effect.gen(function* () {
     });
     if (Result.isFailure(decoded)) return yield* refuseResult(admission, claimed, accepted, decoded.failure);
 
-    yield* clearRefusal(keyOf(admission.event.key));
+    yield* clearRefusal(admission, key);
+    const isFirstStuck = decoded.success.stuck && writableOperation(operation) && continueRequest === null;
+    if (isFirstStuck) {
+      const refusal = RefusedResult.ReportedStuck({ summary: decoded.success.summary });
+      return yield* refuseResult(admission, claimed, accepted, refusal);
+    }
     if (decoded.success.stuck) {
       const completion = stuckCompletion(decoded.success.summary);
       yield* settleCompletion(admission, claimed, accepted, completion);
@@ -438,7 +453,7 @@ export const make = Effect.gen(function* () {
       runTouchpoint(payload.item, touchpoints.chooseAnswer(payload)),
     handBack: (payload: Parameters<typeof touchpoints.handBack>[0]) =>
       runTouchpoint(payload.item, touchpoints.handBack(payload)),
-    startOver: (item: WorkItemKey) => clearRefusal(item),
+    startOver: (item: WorkItemKey) => clearRefusalsOf(item),
   } as const;
 });
 

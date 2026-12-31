@@ -30,10 +30,9 @@ import {
   decodeEntry,
   decodeWorkItem,
   document,
+  documentWithProfile,
   harnessName,
-  operation,
   reviewWorkspace,
-  siblingWorkflow,
   workflow,
   workflowRecord,
   workflowService,
@@ -461,12 +460,7 @@ describe("WorkflowRun", () => {
       const { runner } = yield* testProgram(
         [mismatchedResult, acceptedResult],
         { registry: { ...emptyRegistry, workspaces: [reviewWorkspace] } },
-        workflowServiceWith(
-          WorkflowDocument.make({
-            ...document,
-            operations: document.operations.map((candidate) => ({ ...candidate, permissionProfile: "full" })),
-          }),
-        ),
+        workflowServiceWith(documentWithProfile("full")),
       );
 
       const outcomes = yield* Effect.forEach([1, 2, 3], () => runner.execute(checkoutAdmission), {
@@ -481,33 +475,5 @@ describe("WorkflowRun", () => {
         },
       );
     }).pipe(Effect.provide(Layer.merge(requirements, secondCheckoutTimesOut)), Effect.scoped),
-  );
-
-  it.effect("parks a stuck result without blocking a sibling Workflow", () =>
-    Effect.gen(function* () {
-      const siblingAdmission = {
-        ...admission,
-        subscription: { ...admission.subscription, workflow: siblingWorkflow },
-      } satisfies TriggerAdmission;
-      const { runner, coordination, observationStore } = yield* testProgram([
-        {
-          summary: "Needs a decision",
-          stuck: true,
-          answers: { done: "yes" },
-          inputs: { notification: "Needs a decision" },
-        },
-      ]);
-      yield* observationStore.putAll([admission, siblingAdmission]);
-      yield* runner.execute(admission);
-
-      assert.lengthOf(yield* Ref.get(coordination.attempts), 1);
-      assert.strictEqual((yield* Ref.get(coordination.parks)).at(-1)?.reason._tag, "Stuck");
-      assert.isNull(yield* coordination.processed);
-      assert.strictEqual(
-        (yield* coordination.service.read(admission.event.key)).gate({ workflow: siblingWorkflow, operation })
-          ._tag,
-        "Open",
-      );
-    }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 });

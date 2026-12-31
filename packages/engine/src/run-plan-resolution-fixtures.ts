@@ -174,6 +174,7 @@ export const issueFacts = Effect.fn("RunPlanResolutionTest.issueFacts")(function
     },
     previousResultIssues: "The summary was empty.",
     resendRequest: null,
+    continueRequest: null,
     lineageArtifacts: [],
     claim: {
       by: "cogwork",

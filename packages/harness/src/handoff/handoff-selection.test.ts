@@ -117,8 +117,8 @@ describe("the selection", () => {
 
     expect(went).toEqual(["u1", "a1"]);
     expect(text.split("\n\n").slice(1)).toEqual([
-      "[Earlier user message; ref=u1; harness=claude-code; model=claude-opus-5-5]\nAdd a login page",
-      "[Earlier assistant message; ref=a1; harness=claude-code; model=claude-opus-5-5]\nAdded",
+      "[Earlier user message; ref=u1; harness=claude-code; model=claude-opus-5-5]\n> Add a login page",
+      "[Earlier assistant message; ref=a1; harness=claude-code; model=claude-opus-5-5]\n> Added",
     ]);
     expect(sizeBytes).toBeLessThanOrEqual(1_500);
   });
@@ -165,6 +165,28 @@ describe("the budget of the selection", () => {
     expect(
       fits.filter(({ candidates, went, stayed }) => new Set([...went, ...stayed]).size !== candidates),
     ).toEqual([]);
+  });
+
+  it("[AS-6408] leaves out an item that fits only without the marks of its lines", () => {
+    const manyLines = [user("u1", "a\n".repeat(1_000))];
+    const { sizeBytes } = selected(manyLines);
+
+    // The marks of the item have 2,002 bytes, and the room that the header reserves is less than 1,000.
+    expect(selected(manyLines, { budgetBytes: sizeBytes + 1_000 }).went).toEqual(["u1"]);
+    expect(selected(manyLines, { budgetBytes: sizeBytes - 1_000 }).stayed).toEqual(["u1"]);
+  });
+
+  it("[AS-6408, MA-248] keeps the budget when a reference gets shorter in its one line", () => {
+    const fillers = Array.from({ length: 40 }, (_, index) => user(`u${index}`, "a"));
+    const shorter = Array.from({ length: 20 }, (_, index) => `${"\n".repeat(60)}${index}`);
+    const tooLarge = [...shorter, "r".repeat(50)].map((ref) => assistant(ref, "x".repeat(20_000)));
+    const rounds = Array.from({ length: 400 }, (_, index) => 1_300 + index).map((budgetBytes) => ({
+      budgetBytes,
+      selection: selected([...fillers, ...tooLarge], { budgetBytes }),
+    }));
+
+    expect(rounds.filter(({ selection }) => listedIn(selection.text).length === 0)).toEqual([]);
+    expect(rounds.filter(({ budgetBytes, selection }) => selection.sizeBytes > budgetBytes)).toEqual([]);
   });
 
   it("[MA-248] gives DoesNotFit with the size of the header when the header is larger than the budget", () => {

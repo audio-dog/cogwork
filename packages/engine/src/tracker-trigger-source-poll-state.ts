@@ -1,16 +1,23 @@
 import type { WorkItemId } from "@cogwork/contracts";
 import * as Option from "effect/Option";
 
-import type { LabelTimesAndBlockers, ListedTrackerItem, TrackerProse } from "./issue-tracker/issue-tracker";
+import type {
+  LabelApplication,
+  LabelTimesAndBlockers,
+  ListedTrackerItem,
+  TrackerProse,
+} from "./issue-tracker/issue-tracker";
 import { catchUpSince, providerModifiedSinceGraceMillis } from "./provider-trigger-source";
 import type { TriggerSubscription } from "./trigger-source";
+
+export type TrackerSystem = "github" | "linear";
 
 type TargetCursors = ReadonlyMap<string, number>;
 
 export interface ItemReads {
   readonly changedAtMillis: number | undefined;
   readonly prose: TrackerProse | null;
-  readonly labelAppliedAt: ReadonlyMap<string, Option.Option<number>>;
+  readonly labelAppliedAt: ReadonlyMap<string, Option.Option<LabelApplication>>;
   readonly openBlockers: number;
   readonly openBlockerIds: ReadonlyArray<string> | undefined;
 }
@@ -94,14 +101,27 @@ export const settled = ({ changedAtMillis }: Pick<ListedTrackerItem, "changedAtM
 const changedWithinGrace = (item: ListedTrackerItem, now: number) =>
   item.changedAtMillis !== undefined && !settled(item, now);
 
-// A label stays undated while a later read can still date it: a creation-time fallback now and the
-// real time later would be two revisions for one application of the label.
-export const labelTimeOf = (item: ListedTrackerItem, appliedAt: number | null, now: number) =>
-  appliedAt === null && changedWithinGrace(item, now)
-    ? Option.none()
-    : Option.some(appliedAt ?? item.createdAtMillis);
+const applicationWithNoEvent = {
+  github: () => "not-permitted",
+  linear: ({ createdAtMillis }) => createdAtMillis,
+} satisfies Record<TrackerSystem, (item: ListedTrackerItem) => LabelApplication>;
+
+// A label stays undated while a later read can still date it: a fallback now and the real time later
+// would be two revisions for one application of the label.
+export const labelApplicationOf = (
+  system: TrackerSystem,
+  item: ListedTrackerItem,
+  application: LabelApplication | null,
+  now: number,
+) => {
+  const canStillBeDated = application === null && changedWithinGrace(item, now);
+  return canStillBeDated
+    ? Option.none<LabelApplication>()
+    : Option.some(application ?? applicationWithNoEvent[system](item));
+};
 
 export const itemReadsOf = (
+  system: TrackerSystem,
   item: ListedTrackerItem,
   { labelAppliedAt, openBlockerIds }: LabelTimesAndBlockers,
   conditionLabels: ReadonlySet<string>,
@@ -110,7 +130,10 @@ export const itemReadsOf = (
   changedAtMillis: item.changedAtMillis,
   prose: null,
   labelAppliedAt: new Map(
-    [...conditionLabels].map((label) => [label, labelTimeOf(item, labelAppliedAt.get(label) ?? null, now)]),
+    [...conditionLabels].map((label) => [
+      label,
+      labelApplicationOf(system, item, labelAppliedAt.get(label) ?? null, now),
+    ]),
   ),
   openBlockers: item.openBlockers,
   openBlockerIds,
