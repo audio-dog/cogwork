@@ -436,7 +436,7 @@ describe("GitHub pull request Condition state", () => {
   );
 
   it.effect(
-    "reads the merged pull request below once, and whether a head holds its merge commit once for each head",
+    "reads the merged pull request below once, and ends the condition when a new head holds its merge commit",
     () =>
       Effect.gen(function* () {
         const client = yield* GitHubClient;
@@ -460,12 +460,10 @@ describe("GitHub pull request Condition state", () => {
         assert.deepStrictEqual(
           {
             below: readMergedBelow.mock.calls.map(([, number]) => number),
-            contained: readContainment.mock.calls.map(([, headSha]) => headSha),
             conditions: conditionsOf(yield* Ref.get(reports)),
           },
           {
             below: [6],
-            contained: ["head-sha", "head-2"],
             conditions: [[["behind-merged:head-sha:base-sha", 2_000]], []],
           },
         );

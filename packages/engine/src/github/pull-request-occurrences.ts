@@ -7,7 +7,7 @@ import type { feedbackOf } from "./pull-request-prose";
 import { botAllowlistFrom } from "./source-control-target";
 
 export const reviewCommentKey = WorkflowCatalogKey.make("github.new-review-comment-from-person");
-export const botFindingKey = WorkflowCatalogKey.make("github.new-finding-from-bot");
+const botFindingKey = WorkflowCatalogKey.make("github.new-finding-from-bot");
 
 type Feedback = ReturnType<typeof feedbackOf>;
 

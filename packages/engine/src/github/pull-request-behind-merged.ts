@@ -5,12 +5,7 @@ import * as Option from "effect/Option";
 import type { PullRequestBelow, PullRequestStack } from "../source-control";
 import type { ConditionState, TriggerSubscription } from "../trigger-source";
 import type { GitHubClientService, GitHubRepoRef, RawPull } from "./client";
-import {
-  hasPullRequestBelow,
-  type MergedBelow,
-  type MergeOfPullRequestBelow,
-  stackReadsOf,
-} from "./pull-request-read-plan";
+import { hasPullRequestBelow, type MergeOfPullRequestBelow, stackReadsOf } from "./pull-request-read-plan";
 import { headAndBaseRevision } from "./source-control-target";
 
 export const behindMergedKey = WorkflowCatalogKey.make("github.pull-request-behind-merged-pull-request");
@@ -71,7 +66,7 @@ export const pollStackReadsOf = Effect.fn("GitHubPullRequestTriggerSource.pollSt
 
 interface BehindMergedRead {
   readonly conditions: ConditionState["conditions"];
-  readonly mergedBelow: MergedBelow | undefined;
+  readonly mergedBelow: MergeOfPullRequestBelow | undefined;
 }
 
 const noBehindMerged: BehindMergedRead = { conditions: [], mergedBelow: undefined };
@@ -80,25 +75,13 @@ const mergedBelowOf = Effect.fn("GitHubPullRequestTriggerSource.mergedBelowOf")(
   client: GitHubClientService,
   target: GitHubRepoRef,
   pullRequest: number,
-  keptBelow: MergedBelow | undefined,
+  keptBelow: MergeOfPullRequestBelow | undefined,
 ) {
   if (keptBelow?.pullRequest === pullRequest) return Option.some<MergeOfPullRequestBelow>(keptBelow);
   const below = yield* client.getPullState(target, pullRequest);
   if (below.state !== "merged") return Option.none<MergeOfPullRequestBelow>();
   const { mergeCommit, mergedAtMillis } = below;
   return Option.some<MergeOfPullRequestBelow>({ pullRequest, mergeCommit, mergedAtMillis });
-});
-
-const headHoldsMergeOf = Effect.fn("GitHubPullRequestTriggerSource.headHoldsMergeOf")(function* (
-  client: GitHubClientService,
-  target: GitHubRepoRef,
-  headSha: string,
-  below: MergeOfPullRequestBelow,
-  keptBelow: MergedBelow | undefined,
-) {
-  const keptForHead = keptBelow?.pullRequest === below.pullRequest && keptBelow.headSha === headSha;
-  if (keptForHead) return keptBelow.headHoldsMerge;
-  return yield* client.containsCommit(target, headSha, below.mergeCommit);
 });
 
 export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.behindMergedConditions")(
@@ -109,7 +92,7 @@ export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.
     pull: RawPull,
     actorLogin: string,
     stackReads: PollStackReads,
-    keptBelow: MergedBelow | undefined,
+    keptBelow: MergeOfPullRequestBelow | undefined,
   ) {
     const observes =
       selected.some(({ entry }) => entry === behindMergedKey) && pull.authorLogin === actorLogin;
@@ -119,15 +102,8 @@ export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.
     if (belowOpenOrAbsent) return noBehindMerged;
     const below = yield* mergedBelowOf(client, target, found.value, keptBelow);
     if (Option.isNone(below)) return noBehindMerged;
-    const headHoldsMerge = yield* headHoldsMergeOf(client, target, pull.headSha, below.value, keptBelow);
-    const { pullRequest, mergeCommit, mergedAtMillis } = below.value;
-    const mergedBelow: MergedBelow = {
-      pullRequest,
-      mergeCommit,
-      mergedAtMillis,
-      headSha: pull.headSha,
-      headHoldsMerge,
-    };
+    const { mergeCommit, mergedAtMillis } = below.value;
+    const headHoldsMerge = yield* client.containsCommit(target, pull.headSha, mergeCommit);
     return {
       conditions: headHoldsMerge
         ? []
@@ -137,10 +113,10 @@ export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.
               parameters: [],
               revision: headAndBaseRevision("behind-merged", pull),
               cause: Cause.cases.Unknown.make({}),
-              atMillis: mergedBelow.mergedAtMillis,
+              atMillis: mergedAtMillis,
             },
           ],
-      mergedBelow,
+      mergedBelow: below.value,
     } satisfies BehindMergedRead;
   },
 );

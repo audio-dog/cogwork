@@ -1,5 +1,5 @@
 import { Cause, WorkItemRef } from "@cogwork/contracts";
-import { assert, describe, it } from "@effect/vitest";
+import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Ref from "effect/Ref";
@@ -28,7 +28,10 @@ interface Layer {
   readonly author?: string;
   readonly head?: string;
   readonly baseTip?: string;
+  readonly pushedAtMillis?: number;
 }
+
+const settledAtMillis = 600_000;
 
 const baseRefOf = (layers: ReadonlyArray<Layer>, index: number) => {
   const below = layers[index - 1];
@@ -48,12 +51,13 @@ const passingCheck: CheckRun = {
 };
 
 const worldOf = (read: () => ReadonlyArray<Layer>, stacked = true) => {
-  const listed = (): Array<RawPull> =>
-    read().map((layer, index, layers) => ({
+  const listed = () =>
+    read().map<RawPull>((layer, index, layers) => ({
       ...trustedPull,
       number: layer.number,
       authorLogin: layer.author ?? "cogwork[bot]",
       headSha: headOf(layer),
+      updatedAtMillis: layer.pushedAtMillis ?? trustedPull.updatedAtMillis,
       headRef: `branch-${layer.number}`,
       baseRef: baseRefOf(layers, index),
       stack: stacked ? { number: 3, position: index + 1, size: layers.length } : undefined,
@@ -109,6 +113,7 @@ const observedPolls = Effect.fn("test.observedPolls")(function* (polls: number, 
 const noChange = () => undefined;
 
 const waitingPulls = Effect.fn("test.waitingPulls")(function* () {
+  yield* TestClock.setTime(settledAtMillis);
   const conditions = yield* observedPolls(1, noChange);
   return conditions.map(({ pull }) => pull);
 });
@@ -121,12 +126,14 @@ describe("pull request stack behind its base", () => {
       waiting: [5],
     },
     {
-      case: "reports the bottom pull request for a dirty pull request above",
+      case: "reports a pull request above that is behind before the bottom one takes a new trunk tip",
       layers: [
         { number: 5, behind: true },
-        { number: 6, behind: true, mergeableState: "dirty" },
+        { number: 6 },
+        { number: 10, behind: true },
+        { number: 11, checks: "absent" as const },
       ],
-      waiting: [5],
+      waiting: [10],
     },
     {
       case: "reports the lowest pull request that is behind when the ones below hold their base",
@@ -154,10 +161,26 @@ describe("pull request stack behind its base", () => {
       waiting: [],
     },
     {
-      case: "reports nothing while the lowest pull request that is behind is from another person",
+      case: "reports its own pull request above one that another person opened",
       layers: [
         { number: 5, behind: true, author: "maintainer" },
-        { number: 6, behind: true, checks: "absent" as const },
+        { number: 6, behind: true, mergeableState: "dirty" },
+      ],
+      waiting: [6],
+    },
+    {
+      case: "reports nothing for a pull request above with no check that was pushed moments ago",
+      layers: [
+        { number: 5, behind: true },
+        { number: 6, checks: "absent" as const, pushedAtMillis: settledAtMillis - 30_000 },
+      ],
+      waiting: [],
+    },
+    {
+      case: "reports nothing for a stack where no pull request has a check",
+      layers: [
+        { number: 5, behind: true, checks: "absent" as const },
+        { number: 6, checks: "absent" as const },
       ],
       waiting: [],
     },
@@ -165,6 +188,39 @@ describe("pull request stack behind its base", () => {
     Effect.gen(function* () {
       assert.deepStrictEqual(yield* waitingPulls(), waiting);
     }).pipe(Effect.provide(pullClientLayer(worldOf(() => layers)))),
+  );
+
+  it.effect("reports nothing for a Workspace with linear history, where a Run may not merge", () =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(settledAtMillis);
+      const client = yield* GitHubClient;
+      const [workspace] = registryState.workspaces;
+      const source = githubPullRequestTriggerSourceOf(
+        client,
+        Effect.succeed({
+          ...registryState,
+          workspaces: [{ ...workspace!, config: { ...workspace!.config, linearHistory: true } }],
+        }),
+      );
+      const reports = yield* Ref.make<ReadonlyArray<ConditionState | TriggerEvent>>([]);
+      const observing = yield* source.observe([behindBase]).pipe(
+        Stream.runForEach((report) => Ref.update(reports, (current) => [...current, report])),
+        Effect.forkChild({ startImmediately: true }),
+      );
+      yield* Effect.yieldNow;
+      yield* Fiber.interrupt(observing);
+
+      assert.deepStrictEqual(conditionsByPull(yield* Ref.get(reports)), []);
+    }).pipe(
+      Effect.provide(
+        pullClientLayer(
+          worldOf(() => [
+            { number: 5, behind: true },
+            { number: 6, checks: "absent" },
+          ]),
+        ),
+      ),
+    ),
   );
 
   it.effect("reports nothing for a pull request in no stack that has no check run", () =>
@@ -175,27 +231,54 @@ describe("pull request stack behind its base", () => {
     ),
   );
 
-  const waiting: Layer = { number: 5, behind: true, checks: "absent" };
-  const moves: ReadonlyArray<Layer> = [
-    { number: 5, behind: true, checks: "absent", head: "pushed" },
-    { number: 5, behind: true, checks: "absent", head: "pushed", baseTip: "main-2" },
-  ];
+  const waiting: Layer = { number: 5, behind: true };
+  const unchecked: Layer = { number: 6, checks: "absent" };
   const moving: Array<Layer> = [];
+  const conditionsOver = Effect.fn("test.conditionsOver")(function* (
+    polls: ReadonlyArray<ReadonlyArray<Layer>>,
+  ) {
+    yield* TestClock.setTime(settledAtMillis);
+    const [first, ...later] = polls;
+    moving.splice(0, moving.length, ...(first ?? []));
+    return yield* observedPolls(polls.length, () => {
+      moving.splice(0, moving.length, ...(later.shift() ?? []));
+    });
+  });
 
-  it.effect("gives a new revision for a new head, and a newer time only for a new base tip", () =>
+  it.effect(
+    "keeps the first time while a pull request stays behind, and dates it anew after it held its base",
+    () =>
+      Effect.gen(function* () {
+        const conditions = yield* conditionsOver([
+          [waiting, unchecked],
+          [{ ...waiting, baseTip: "main-2" }, unchecked],
+          [{ number: 5, baseTip: "main-2" }, unchecked],
+          [{ ...waiting, baseTip: "main-3" }, unchecked],
+        ]);
+
+        assert.deepStrictEqual(conditions, [
+          { pull: 5, revision: "stack-behind-base:head-5:tip-of-main", atMillis: 3_000 },
+          { pull: 5, revision: "stack-behind-base:head-5:main-2", atMillis: 3_000 },
+          { pull: 5, revision: "stack-behind-base:head-5:main-3", atMillis: settledAtMillis + 180_000 },
+        ]);
+      }).pipe(Effect.provide(pullClientLayer(worldOf(() => moving)))),
+  );
+
+  it.effect("dates a pull request above when the cascade reaches it, so that it ends an older park", () =>
     Effect.gen(function* () {
-      yield* TestClock.setTime(10_000);
-      moving.splice(0, moving.length, waiting);
-      const pending = [...moves];
-      const conditions = yield* observedPolls(3, () => {
-        moving.splice(0, 1, ...pending.splice(0, 1));
-      });
-
-      assert.deepStrictEqual(conditions, [
-        { pull: 5, revision: "stack-behind-base:head-5:tip-of-main", atMillis: 3_000 },
-        { pull: 5, revision: "stack-behind-base:pushed:tip-of-main", atMillis: 3_000 },
-        { pull: 5, revision: "stack-behind-base:pushed:main-2", atMillis: 130_000 },
+      const top: Layer = { number: 10, checks: "absent" };
+      const conditions = yield* conditionsOver([
+        [waiting, { number: 6 }, top],
+        [{ number: 5 }, { number: 6, behind: true }, top],
       ]);
+
+      assert.deepStrictEqual(
+        conditions.map(({ pull, atMillis }) => ({ pull, atMillis })),
+        [
+          { pull: 5, atMillis: 3_000 },
+          { pull: 6, atMillis: settledAtMillis + 60_000 },
+        ],
+      );
     }).pipe(Effect.provide(pullClientLayer(worldOf(() => moving)))),
   );
 
@@ -203,7 +286,8 @@ describe("pull request stack behind its base", () => {
 
   it.effect("keeps the condition in the read of one pull request after an engine write", () =>
     Effect.gen(function* () {
-      written.splice(0, written.length, waiting, { number: 6, checks: "absent" });
+      yield* TestClock.setTime(settledAtMillis);
+      written.splice(0, written.length, waiting, unchecked);
       const client = yield* GitHubClient;
       const reports = yield* Ref.make<ReadonlyArray<ConditionState | TriggerEvent>>([]);
       const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
@@ -212,7 +296,7 @@ describe("pull request stack behind its base", () => {
         Effect.forkChild({ startImmediately: true }),
       );
       yield* Effect.yieldNow;
-      written.splice(0, 1, { number: 5, behind: true, head: "pushed" });
+      written.splice(0, 1, { ...waiting, head: "pushed" });
 
       yield* source.readNow!(
         WorkItemRef.cases.PullRequest.make({
@@ -257,6 +341,42 @@ describe("pull request stack behind its base", () => {
             { number: 5, behind },
             { number: 6, checks: "absent" },
           ]),
+        ),
+      ),
+    ),
+  );
+
+  const readChecks = vi.fn<GitHubClientService["listCheckRuns"]>(() => Effect.succeed([passingCheck]));
+
+  it.effect("reads no pull request above after a Run when the head holds its base tip", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
+      const workspace = registryState.workspaces[0]!.config.id;
+
+      yield* source.stillHolds!(
+        {
+          key: WorkItemRef.cases.PullRequest.make({ workspace, number: 5 }),
+          workspace,
+          entry: behindBase.entry,
+          revision: "stack-behind-base:head-5:tip-of-main",
+          atMillis: 3_000,
+          cause: Cause.cases.Unknown.make({}),
+        },
+        behindBase,
+      );
+
+      assert.deepStrictEqual(
+        readChecks.mock.calls.map(([, sha]) => sha),
+        ["head-5"],
+      );
+    }).pipe(
+      Effect.provide(
+        pullClientLayer(
+          Object.assign(
+            worldOf(() => [{ number: 5 }, { number: 6 }]),
+            { listCheckRuns: readChecks },
+          ),
         ),
       ),
     ),

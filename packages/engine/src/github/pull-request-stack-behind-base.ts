@@ -1,5 +1,6 @@
 import { Cause, keyOf, WorkflowCatalogKey, type WorkItemKey, WorkItemRef } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as HashMap from "effect/HashMap";
 import * as Option from "effect/Option";
@@ -10,181 +11,197 @@ import { isolateProviderItemRead } from "../provider-trigger-source";
 import type { ConditionState, TriggerSubscription } from "../trigger-source";
 import type { GitHubClientService, GitHubRepoRef, RawPull } from "./client";
 import type { PollStackReads } from "./pull-request-behind-merged";
-import { checkFactsOf, type KeptRead, stackReadsOf } from "./pull-request-read-plan";
+import { conflictStartOf } from "./pull-request-conflicts";
+import {
+  type BaseTips,
+  checkFactsOf,
+  type KeptRead,
+  readBaseTips,
+  stackReadsOf,
+} from "./pull-request-read-plan";
 
 export const stackBehindBaseKey = WorkflowCatalogKey.make("github.pull-request-stack-behind-base");
 
-interface SeenBaseTip {
-  readonly baseTip: string;
-  readonly atMillis: number;
-}
+const checkStartGrace = Duration.toMillis("5 minutes");
 
-export type SeenBaseTips = HashMap.HashMap<WorkItemKey, SeenBaseTip>;
+export type SeenWaits = HashMap.HashMap<WorkItemKey, { readonly atMillis: number } | null>;
 
-export type BaseTips = ReadonlyMap<string | undefined, string>;
-
-type StackCondition = ConditionState["conditions"][number];
-
-export interface StackRepository {
+interface StackRepository {
   readonly client: GitHubClientService;
   readonly target: GitHubRepoRef;
-  readonly workspace: RegisteredWorkspace["config"]["id"];
+  readonly workspace: RegisteredWorkspace["config"];
+  readonly actorLogin: string;
   readonly openPulls: ReadonlyArray<RawPull>;
-  readonly baseTips: BaseTips;
   readonly stackPullRequests: PollStackReads["stackPullRequests"];
+  readonly seen: Ref.Ref<SeenWaits>;
 }
 
-export const stopsStack = ({ checks, mergeableState }: Pick<KeptRead, "checks" | "mergeableState">) =>
-  checks.absent || mergeableState === "dirty";
+interface BasedRepository extends StackRepository {
+  readonly baseTips: BaseTips;
+}
 
-export const observesStackBehindBase = (selected: ReadonlyArray<TriggerSubscription>) =>
-  selected.some(({ entry }) => entry === stackBehindBaseKey);
+type CheckedPull = Pick<KeptRead, "number" | "updatedAtMillis" | "checks" | "mergeableState">;
 
-const ownStacked = (actorLogin: string) => (pull: RawPull) =>
-  pull.authorLogin === actorLogin && pull.stack != null;
-
-const lacksBaseTip =
-  ({ client, target, baseTips }: StackRepository) =>
-  (layer: RawPull) => {
-    const baseTip = baseTips.get(layer.baseRef);
-    return baseTip === undefined
-      ? Effect.succeed(false)
-      : Effect.map(client.containsCommit(target, layer.headSha, baseTip), (holds) => !holds);
+const stoppedIn = (line: ReadonlyArray<CheckedPull>, pushedBefore: number) => {
+  const checked = line.some(({ checks }) => !checks.absent);
+  const stops = ({ checks, mergeableState, updatedAtMillis }: CheckedPull) => {
+    const missingCheck = checked && checks.absent && updatedAtMillis <= pushedBefore;
+    return missingCheck || mergeableState === "dirty";
   };
+  return new Set(line.flatMap((pull) => (stops(pull) ? [pull.number] : [])));
+};
 
-// A layer above cannot take a base that has not taken its own base, so only the lowest one that is behind waits.
-export const lowestBehindOfStack = Effect.fn("GitHubPullRequestTriggerSource.lowestBehindOfStack")(function* (
-  repository: StackRepository,
+export const observesStackBehindBase = (
+  selected: ReadonlyArray<TriggerSubscription>,
+  workspace: RegisteredWorkspace["config"],
+) => !workspace.linearHistory && selected.some(({ entry }) => entry === stackBehindBaseKey);
+
+const itemOf = ({ workspace }: StackRepository, number: number) =>
+  keyOf(WorkItemRef.cases.PullRequest.make({ workspace: workspace.id, number }, { disableChecks: true }));
+
+const rememberHeldBase = (seen: Ref.Ref<SeenWaits>, item: WorkItemKey) =>
+  Ref.update(seen, (waits) => HashMap.set(waits, item, null));
+
+const lacksBaseTip = (repository: BasedRepository) => (pull: RawPull) => {
+  const { client, target, baseTips, seen } = repository;
+  const baseTip = baseTips.get(pull.baseRef);
+  if (baseTip === undefined) return Effect.succeed(false);
+  return client.containsCommit(target, pull.headSha, baseTip).pipe(
+    Effect.tap((holds) => (holds ? rememberHeldBase(seen, itemOf(repository, pull.number)) : Effect.void)),
+    Effect.map((holds) => !holds),
+  );
+};
+
+const waitingPullOf = Effect.fn("GitHubPullRequestTriggerSource.waitingPullOf")(function* (
+  repository: BasedRepository,
   stack: number,
   stopped: ReadonlySet<number>,
 ) {
   const open = new Map(repository.openPulls.map((pull) => [pull.number, pull]));
-  const layers = (yield* repository.stackPullRequests(stack)).flatMap((number) => open.get(number) ?? []);
-  const highestStopped = layers.findLastIndex(({ number }) => stopped.has(number));
-  return yield* Effect.findFirst(layers.slice(0, highestStopped + 1), lacksBaseTip(repository));
+  const line = (yield* repository.stackPullRequests(stack)).flatMap((number) => open.get(number) ?? []);
+  const reach = line.slice(0, line.findLastIndex(({ number }) => stopped.has(number)) + 1);
+  const bottomLast = [...reach.slice(1), ...reach.slice(0, 1)];
+  return yield* Effect.findFirst(
+    bottomLast.filter(({ authorLogin }) => authorLogin === repository.actorLogin),
+    lacksBaseTip(repository),
+  );
 });
 
-const baseTipSeenAt =
-  (item: WorkItemKey, baseTip: string, firstSeenAtMillis: number, now: number) => (seen: SeenBaseTips) => {
-    const known = Option.getOrUndefined(HashMap.get(seen, item));
-    if (known?.baseTip === baseTip) return [known.atMillis, seen] as const;
-    // A daemon restart forgets the tips it saw; dating them now would wake every parked pull request.
-    const atMillis = known === undefined ? firstSeenAtMillis : now;
-    return [atMillis, HashMap.set(seen, item, { baseTip, atMillis })] as const;
-  };
+const conditionOf = (pull: RawPull, baseTip: string, atMillis: number) =>
+  ({
+    entry: stackBehindBaseKey,
+    parameters: [],
+    revision: `stack-behind-base:${pull.headSha}:${baseTip}`,
+    cause: Cause.cases.Unknown.make({}),
+    atMillis,
+  }) satisfies ConditionState["conditions"][number];
 
-const datedByBaseTip =
-  ({ workspace, baseTips }: StackRepository, seen: Ref.Ref<SeenBaseTips>, now: number) =>
-  (pull: RawPull) => {
-    const baseTip = baseTips.get(pull.baseRef);
-    if (baseTip === undefined) return Effect.succeed([]);
-    const item = keyOf(
-      WorkItemRef.cases.PullRequest.make({ workspace, number: pull.number }, { disableChecks: true }),
-    );
-    return Ref.modify(seen, baseTipSeenAt(item, baseTip, pull.updatedAtMillis, now)).pipe(
-      Effect.map((atMillis) => [{ pull, baseTip, atMillis }]),
-    );
-  };
+const waitDatedAt = (item: WorkItemKey, firstSeenAtMillis: number, now: number) => (seen: SeenWaits) => {
+  const atMillis = conflictStartOf(seen, item, firstSeenAtMillis, now);
+  return [atMillis, HashMap.set(seen, item, { atMillis })] as const;
+};
 
-const conditionOf = (pull: RawPull, baseTip: string, atMillis: number): StackCondition => ({
-  entry: stackBehindBaseKey,
-  parameters: [],
-  revision: `stack-behind-base:${pull.headSha}:${baseTip}`,
-  cause: Cause.cases.Unknown.make({}),
-  atMillis,
-});
+const notWaiting = (item: WorkItemKey) => (seen: SeenWaits) =>
+  HashMap.has(seen, item) ? seen : HashMap.set(seen, item, null);
 
-export const stackConditionsOf = Effect.fn("GitHubPullRequestTriggerSource.stackConditionsOf")(function* (
-  repository: StackRepository,
-  actorLogin: string,
-  seen: Ref.Ref<SeenBaseTips>,
+const stackConditionOf = (repository: BasedRepository, now: number, waiting: ReadonlySet<number>) =>
+  Effect.fn("GitHubPullRequestTriggerSource.stackConditionOf")(function* (pull: RawPull) {
+    const item = itemOf(repository, pull.number);
+    const awaitedTip = waiting.has(pull.number) ? repository.baseTips.get(pull.baseRef) : undefined;
+    if (awaitedTip === undefined) {
+      yield* Ref.update(repository.seen, notWaiting(item));
+      return [];
+    }
+    const atMillis = yield* Ref.modify(repository.seen, waitDatedAt(item, pull.updatedAtMillis, now));
+    return [{ pull, condition: conditionOf(pull, awaitedTip, atMillis) }];
+  });
+
+const stackConditionsOf = Effect.fn("GitHubPullRequestTriggerSource.stackConditionsOf")(function* (
+  repository: BasedRepository,
   now: number,
   waiting: ReadonlySet<number>,
 ) {
-  const dated = yield* Effect.forEach(
-    repository.openPulls.filter(ownStacked(actorLogin)),
-    datedByBaseTip(repository, seen, now),
+  const added = yield* Effect.forEach(
+    repository.openPulls.filter(
+      ({ authorLogin, stack }) => authorLogin === repository.actorLogin && stack != null,
+    ),
+    stackConditionOf(repository, now, waiting),
     { concurrency: 1 },
   );
-  return dated
-    .flat()
-    .flatMap(({ pull, baseTip, atMillis }) =>
-      waiting.has(pull.number) ? [{ pull, condition: conditionOf(pull, baseTip, atMillis) }] : [],
-    );
-});
-
-const stopsStackNow = Effect.fn("GitHubPullRequestTriggerSource.stopsStackNow")(function* (
-  client: GitHubClientService,
-  target: GitHubRepoRef,
-  pull: RawPull,
-) {
-  const checks = checkFactsOf(yield* client.listCheckRuns(target, pull.headSha));
-  const { mergeableState } = yield* client.getPull(target, pull.number);
-  return stopsStack({ checks, mergeableState });
-});
-
-export const stackConditionNow = Effect.fn("GitHubPullRequestTriggerSource.stackConditionNow")(function* (
-  repository: Omit<StackRepository, "baseTips">,
-  selected: ReadonlyArray<TriggerSubscription>,
-  pull: RawPull,
-  actorLogin: string,
-  seen: Ref.Ref<SeenBaseTips>,
-  now: number,
-) {
-  const applies = observesStackBehindBase(selected) && ownStacked(actorLogin)(pull);
-  if (!applies || pull.stack == null) return [];
-  const { client, target, openPulls } = repository;
-  const layers = openPulls.filter((open) => open.stack?.number === pull.stack?.number);
-  const stopped = yield* Effect.filter(layers, (layer) => stopsStackNow(client, target, layer), {
-    concurrency: 1,
-  });
-  if (stopped.length === 0) return [];
-  const baseTips: BaseTips = new Map(
-    yield* Effect.forEach(
-      layers.flatMap(({ baseRef }) => (baseRef === undefined ? [] : [baseRef])),
-      (baseRef) => Effect.map(client.branchTip(target, baseRef), (tip) => [baseRef, tip] as const),
-      { concurrency: 1 },
-    ),
-  );
-  const reads = { ...repository, baseTips };
-  const lowest = yield* lowestBehindOfStack(
-    reads,
-    pull.stack.number,
-    new Set(stopped.map(({ number }) => number)),
-  );
-  if (Option.getOrUndefined(lowest)?.number !== pull.number) return [];
-  const added = yield* stackConditionsOf(reads, actorLogin, seen, now, new Set([pull.number]));
-  return added.map(({ condition }) => condition);
+  return added.flat();
 });
 
 const stackLabel = (stack: number) => `stack #${stack}`;
 
+const stoppedStackOf =
+  (openPulls: ReadonlyArray<RawPull>, reads: ReadonlyMap<number, KeptRead>, pushedBefore: number) =>
+  (stack: number) => {
+    const line = openPulls.flatMap((pull) =>
+      pull.stack?.number === stack ? (reads.get(pull.number) ?? []) : [],
+    );
+    return { stack, stopped: stoppedIn(line, pushedBefore) };
+  };
+
 export const pollStackConditions = Effect.fn("GitHubPullRequestTriggerSource.pollStackConditions")(function* (
-  repository: StackRepository,
-  actorLogin: string,
-  seen: Ref.Ref<SeenBaseTips>,
+  repository: BasedRepository,
   now: number,
-  facts: ReadonlyArray<KeptRead>,
+  reads: ReadonlyMap<number, KeptRead>,
 ) {
-  const stopped = new Set(facts.flatMap((read) => (stopsStack(read) ? [read.number] : [])));
-  const [lowest, failures] = Arr.separate(
+  const stacks = stackReadsOf(repository.openPulls)
+    .map(stoppedStackOf(repository.openPulls, reads, now - checkStartGrace))
+    .filter(({ stopped }) => stopped.size > 0);
+  const [waiting, failures] = Arr.separate(
     yield* Effect.forEach(
-      stackReadsOf(repository.openPulls.filter(({ number }) => stopped.has(number))),
-      (stack) =>
+      stacks,
+      ({ stack, stopped }) =>
         isolateProviderItemRead(
-          { source: "github", workspace: repository.workspace, item: stackLabel(stack) },
-          Effect.map(lowestBehindOfStack(repository, stack, stopped), Option.toArray),
+          { source: "github", workspace: repository.workspace.id, item: stackLabel(stack) },
+          Effect.map(waitingPullOf(repository, stack, stopped), Option.toArray),
         ),
       { concurrency: 1 },
     ),
   );
-  const waiting = new Set(lowest.flat().map(({ number }) => number));
   const failedStacks = new Set(failures.map(({ item }) => item));
   return {
-    added: yield* stackConditionsOf(repository, actorLogin, seen, now, waiting),
+    added: yield* stackConditionsOf(repository, now, new Set(waiting.flat().map(({ number }) => number))),
     unread: repository.openPulls.filter(
       ({ stack }) => stack != null && failedStacks.has(stackLabel(stack.number)),
     ),
     failures: failures.map(({ message }) => message),
   };
+});
+
+const checkedNow = Effect.fn("GitHubPullRequestTriggerSource.checkedNow")(function* (
+  client: GitHubClientService,
+  target: GitHubRepoRef,
+  { number, headSha, updatedAtMillis }: RawPull,
+) {
+  const checks = checkFactsOf(yield* client.listCheckRuns(target, headSha));
+  const { mergeableState } = yield* client.getPull(target, number);
+  return { number, updatedAtMillis, checks, mergeableState };
+});
+
+export const stackConditionNow = Effect.fn("GitHubPullRequestTriggerSource.stackConditionNow")(function* (
+  repository: StackRepository,
+  selected: ReadonlyArray<TriggerSubscription>,
+  pull: RawPull,
+  now: number,
+  settledOnly: boolean,
+) {
+  const { client, target, workspace, actorLogin, openPulls } = repository;
+  const observed = observesStackBehindBase(selected, workspace) && pull.authorLogin === actorLogin;
+  const stack = observed ? pull.stack : undefined;
+  if (stack == null) return [];
+  const ownTips = yield* readBaseTips(client, target, [pull]);
+  if (!(yield* lacksBaseTip({ ...repository, baseTips: ownTips })(pull))) return [];
+  const line = openPulls.filter((open) => open.stack?.number === stack.number);
+  const checked = yield* Effect.forEach(line, (open) => checkedNow(client, target, open), { concurrency: 1 });
+  const stopped = stoppedIn(checked, settledOnly ? now - checkStartGrace : Number.POSITIVE_INFINITY);
+  if (stopped.size === 0) return [];
+  const baseTips = yield* readBaseTips(client, target, line);
+  const based = { ...repository, baseTips };
+  const waiting = yield* waitingPullOf(based, stack.number, stopped);
+  if (Option.getOrUndefined(waiting)?.number !== pull.number) return [];
+  const added = yield* stackConditionsOf(based, now, new Set([pull.number]));
+  return added.flatMap((entry) => (entry.pull.number === pull.number ? [entry.condition] : []));
 });

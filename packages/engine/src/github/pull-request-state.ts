@@ -5,7 +5,7 @@ import { providerSubject } from "../provider-trigger-source";
 import { ConditionState, type TriggerEvent } from "../trigger-source";
 import type { RawPull } from "./client";
 
-export const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull): WorkItemRef =>
+export const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull) =>
   WorkItemRef.cases.PullRequest.make(
     { workspace: workspace.config.id, number: pull.number },
     { disableChecks: true },

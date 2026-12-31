@@ -144,7 +144,7 @@ export const triggerCatalog: ReadonlyArray<TriggerCatalogEntry> = [
     key: "github.pull-request-stack-behind-base",
     group: "Pull request",
     system: "GitHub",
-    label: "Behind its base and stops its stack",
+    label: "Behind the base, with a missing check or conflict in the stack",
     kind: "condition",
   }),
   entry({

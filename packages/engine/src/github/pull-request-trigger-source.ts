@@ -49,12 +49,12 @@ import { readPullNow } from "./pull-request-now";
 import { occurrenceEventsOf, reviewCommentKey } from "./pull-request-occurrences";
 import { feedbackOf, readPullRequestProse } from "./pull-request-prose";
 import {
-  baseTipReadsOf,
   checkFactsOf,
   type KeptRead,
   keptAfterRead,
   type ObservationReads,
   type PriorRead,
+  readBaseTips,
   reusableReadsOf,
   rollingReadOf,
   type WorkspaceReads,
@@ -62,7 +62,7 @@ import {
 import {
   observesStackBehindBase,
   pollStackConditions,
-  type SeenBaseTips,
+  type SeenWaits,
   stackBehindBaseKey,
   stackConditionNow,
 } from "./pull-request-stack-behind-base";
@@ -99,7 +99,7 @@ export const githubPullRequestEntries = [
   ),
   triggerEntry(
     stackBehindBaseKey,
-    "Pull request is behind its base and stops its stack",
+    "Pull request is behind its base, in a stack with a missing check or a conflict",
     "github",
     "pull-request",
     "condition",
@@ -227,7 +227,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
   seenConflicts: Ref.Ref<SeenConflicts>,
   readPort: TriggerReadPort | undefined,
   reads: Ref.Ref<ObservationReads>,
-  seenBaseTips: Ref.Ref<SeenBaseTips>,
+  seenWaits: Ref.Ref<SeenWaits>,
 ) {
   const workspaceId = workspace.config.id;
   const selected = workspaceSubscriptions(workspaceId, subscriptions);
@@ -249,13 +249,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
   const emptyReads: WorkspaceReads = { kept: new Map(), rollingAfter: null };
   const { kept, rollingAfter } = (yield* Ref.get(reads)).get(workspaceId) ?? emptyReads;
   const rolling = rollingReadOf(openPulls, rollingAfter);
-  const baseTips = new Map<string | undefined, string>(
-    yield* Effect.forEach(
-      baseTipReadsOf(pulls),
-      (baseRef) => Effect.map(client.branchTip(target, baseRef), (tip) => [baseRef, tip] as const),
-      { concurrency: 1 },
-    ),
-  );
+  const baseTips = yield* readBaseTips(client, target, pulls);
   const stackReads = yield* pollStackReadsOf(client, target, openPulls);
   const [observed, failures] = Arr.separate(
     yield* Effect.forEach(
@@ -291,20 +285,20 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
     new Map(current).set(workspaceId, { kept: latest, rollingAfter: rolling.after }),
   );
   const freshNumbers = new Set(fresh.map(({ number }) => number));
-  const stacks = observesStackBehindBase(selected)
+  const stacks = observesStackBehindBase(selected, workspace.config)
     ? yield* pollStackConditions(
         {
           client,
           target,
-          workspace: workspaceId,
+          workspace: workspace.config,
+          actorLogin,
           openPulls,
-          baseTips,
           stackPullRequests: stackReads.stackPullRequests,
+          seen: seenWaits,
+          baseTips,
         },
-        actorLogin,
-        seenBaseTips,
         now,
-        [...latest.values()],
+        latest,
       )
     : { added: [], unread: [], failures: [] };
   const observations = withStackConditions(
@@ -334,7 +328,7 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
   subscriptions: ReadonlyArray<TriggerSubscription>,
   ref: WorkItemRef,
   seenConflicts: Ref.Ref<SeenConflicts>,
-  seenBaseTips: Ref.Ref<SeenBaseTips>,
+  seenWaits: Ref.Ref<SeenWaits>,
   readPort: TriggerReadPort | undefined,
 ) {
   if (!WorkItemRef.guards.PullRequest(ref)) return Option.none();
@@ -370,12 +364,19 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
         );
         if (read === undefined) return reports;
         const conditions = yield* stackConditionNow(
-          { client, target, workspace: ref.workspace, openPulls: pulls, ...stackReads },
+          {
+            client,
+            target,
+            workspace: workspace.config,
+            actorLogin,
+            openPulls: pulls,
+            seen: seenWaits,
+            ...stackReads,
+          },
           selected,
           pull,
-          actorLogin,
-          seenBaseTips,
           now,
+          true,
         );
         return withStackConditions(
           workspace,
@@ -424,7 +425,7 @@ const stillHolds = Effect.fn("GitHubPullRequestTriggerSource.stillHolds")(
     client: GitHubClientService,
     registry: Effect.Effect<RegistryState>,
     seenConflicts: Ref.Ref<SeenConflicts>,
-    seenBaseTips: Ref.Ref<SeenBaseTips>,
+    seenWaits: Ref.Ref<SeenWaits>,
     event: TriggerEvent,
     subscription: TriggerSubscription,
   ) {
@@ -451,14 +452,23 @@ const stillHolds = Effect.fn("GitHubPullRequestTriggerSource.stillHolds")(
       undefined,
       stackReads,
     );
-    const openPulls = observesStackBehindBase([subscription]) ? yield* client.listPulls(target) : [];
+    const openPulls = observesStackBehindBase([subscription], workspace.config)
+      ? yield* client.listPulls(target)
+      : [];
     const stackConditions = yield* stackConditionNow(
-      { client, target, workspace: key.workspace, openPulls, ...stackReads },
+      {
+        client,
+        target,
+        workspace: workspace.config,
+        actorLogin,
+        openPulls,
+        seen: seenWaits,
+        ...stackReads,
+      },
       [subscription],
       pull,
-      actorLogin,
-      seenBaseTips,
       now,
+      false,
     );
     const isReported = [...reports.flatMap(({ state }) => state.conditions), ...stackConditions].some(
       ({ entry, revision }) => entry === event.entry && revision === event.revision,
@@ -481,7 +491,7 @@ export const githubPullRequestTriggerSourceOf = (
 ): TriggerSource => {
   const pollingStream = providerPollingStream<number>("github");
   const seenConflicts = Ref.makeUnsafe<SeenConflicts>(HashMap.empty());
-  const seenBaseTips = Ref.makeUnsafe<SeenBaseTips>(HashMap.empty());
+  const seenWaits = Ref.makeUnsafe<SeenWaits>(HashMap.empty());
   return {
     id: "github",
     entries: githubPullRequestEntries,
@@ -510,10 +520,10 @@ export const githubPullRequestTriggerSourceOf = (
               seenConflicts,
               readPort,
               reads,
-              seenBaseTips,
+              seenWaits,
             ),
           readReport: (item) =>
-            readPullReport(client, registry, subscriptions, item, seenConflicts, seenBaseTips, readPort),
+            readPullReport(client, registry, subscriptions, item, seenConflicts, seenWaits, readPort),
           reportHealth,
         })
         .pipe(Stream.provideService(RequestCaller, "trigger-poll"));
@@ -521,7 +531,7 @@ export const githubPullRequestTriggerSourceOf = (
     readItem: (event) =>
       readItem(client, registry, event).pipe(Effect.provideService(RequestCaller, "live-recheck")),
     stillHolds: (event, subscription) =>
-      stillHolds(client, registry, seenConflicts, seenBaseTips, event, subscription).pipe(
+      stillHolds(client, registry, seenConflicts, seenWaits, event, subscription).pipe(
         Effect.provideService(RequestCaller, "live-recheck"),
       ),
     startOver: pollingStream.startOver,

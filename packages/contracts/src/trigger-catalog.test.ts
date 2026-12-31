@@ -115,7 +115,7 @@ const expectedEntries: ReadonlyArray<Omit<TriggerCatalogEntry, "kind">> = [
     ...gitHub,
     key: "github.pull-request-stack-behind-base",
     group: "Pull request",
-    label: "Behind its base and stops its stack",
+    label: "Behind the base, with a missing check or conflict in the stack",
   },
   { ...gitHub, key: "github.new-pull-request", group: "Pull request", label: "A new pull request" },
   { ...gitHub, key: "github.new-commit", group: "Pull request", label: "A new commit" },
