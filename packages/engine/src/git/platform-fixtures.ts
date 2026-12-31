@@ -43,7 +43,7 @@ const withGitFixtureEnvironment = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) return ChildProcess.setEnv(command, gitFixtureEnvironment);
   return ChildProcess.make(command.command, command.args, {
     ...command.options,
-    env: { ...command.options.env, ...gitFixtureEnvironment },
+    env: { ...gitFixtureEnvironment, ...command.options.env },
     extendEnv: true,
   });
 };
@@ -85,7 +85,7 @@ export const processHandle = (
     unref: Effect.as(Effect.void, Effect.void),
   });
 
-const commandText = (command: ChildProcess.Command) => {
+export const commandText = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) return "unsupported command";
   return [
     command.command,
