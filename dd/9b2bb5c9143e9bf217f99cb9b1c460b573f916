@@ -1,0 +1,26 @@
+packages/engine/src/git/checkpoint-git.ts
+  h_46518a29d4dd91 63
+packages/engine/src/git/checkpoint-index.ts
+  h_46518a29d4dd91 74
+packages/engine/src/git/platform-subprocess.ts
+  h_46518a29d4dd91 8,28
+packages/engine/src/git/turn-diff-fixtures.ts
+  h_46518a29d4dd91 1-65
+packages/engine/src/git/turn-diff-pulled-files.test.ts
+  h_46518a29d4dd91 1-228
+packages/engine/src/git/turn-diff.test.ts
+  h_46518a29d4dd91 4,6-14,26,29,38,46,86,91,95,102-103
+packages/engine/src/git/turn-diff.ts
+  h_46518a29d4dd91 10,12-13,17,20,25-26,60,62-67,77,116-129,140-155,157,164,187-188,191-215,217-235,237-238,240,242-249,252-283,288-294,305-306,314-326,332-336,352,355,374,379,385,428,430,436,444,448-452,463
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd9b2bb5c9143e9bf217f99cb9b1c460b573f916",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
