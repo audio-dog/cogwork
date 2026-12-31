@@ -17,6 +17,7 @@ const filesOfTheModule = {
   "worktree-error.ts": "[GC-04]",
   "worktree-link-key.ts": "[GC-04]",
   "worktree-diagnostics.ts": "[GC-04]",
+  "worktree-shared.ts": "[GC-04]",
   "worktree-fixtures.ts": "[GC-04]",
   "branch-lease.ts": "[GC-04]",
   "platform.ts": "[CS-06, RD-131, RD-201]",

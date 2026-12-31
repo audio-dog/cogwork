@@ -6,13 +6,13 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
 
+import { recordedManagerLayer, WorktreeRecorder, workspaceWith } from "./git/worktree-fixtures";
 import { IssueTracker } from "./issue-tracker/issue-tracker";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { branchName, layerMemory, record } from "./run-ledger-fixtures";
 import { emptyService as emptySourceControl, SourceControlProvider } from "./source-control";
-import { recordedManagerLayer, WorktreeRecorder, workspaceWith } from "./worktree-fixtures";
 import { maintainWorktrees } from "./worktree-maintenance";
 
 const base = workspaceWith();

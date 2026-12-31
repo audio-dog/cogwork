@@ -1,11 +1,12 @@
 import { BranchName, IssueTrackerType, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
-import { Worktree, WorktreeFs } from "@cogwork/engine";
 import { assert, describe, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 
 import { conflictedFixture, fixture, revision, shell, testLayer } from "./platform-fixtures";
+import * as Worktree from "./worktree";
+import * as WorktreeFs from "./worktree-fs";
 
 const ensureBranch = Effect.fn("test.ensureBranch")(function* (checkoutPath: string, branch: string) {
   const manager = yield* Worktree.WorktreeManager;
