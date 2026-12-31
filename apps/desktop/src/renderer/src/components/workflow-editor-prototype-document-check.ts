@@ -106,6 +106,7 @@ const sentences = new Map<string, Sentence>([
   ["github.pull-request-checks-failed", () => "The checks of a pull request failed"],
   ["github.pull-request-conflicts-with-base", () => "A pull request conflicts with the base"],
   ["github.pull-request-behind-merged-pull-request", () => "A pull request is behind a merged pull request"],
+  ["github.pull-request-stack-behind-base", () => "A pull request is behind its base and stops its stack"],
   ["github.new-pull-request", () => "A new pull request"],
   ["github.new-commit", () => "A new commit on a pull request"],
   ["github.new-review-comment-from-person", () => "A person wrote a review comment"],

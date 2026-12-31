@@ -247,6 +247,21 @@ const actionsJobLogCapacity = 200;
 const actionsJobLogTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
   Exit.isSuccess(exit) ? Duration.infinity : Duration.zero;
 
+class ContainmentKey extends Data.Class<{
+  readonly owner: string;
+  readonly name: string;
+  readonly tokenEnv: string;
+  readonly connectionId?: ConnectionId;
+  readonly headSha: string;
+  readonly commit: string;
+}> {}
+
+const containmentCapacity = 2_000;
+
+// Whether one commit holds another never changes, so only a failed read is tried again.
+const containmentTimeToLive = (exit: Exit.Exit<boolean, IssueTrackerError>) =>
+  Exit.isSuccess(exit) ? Duration.infinity : Duration.zero;
+
 const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpClient) {
   const transport = yield* makeTransport(client);
   const { execute, send } = transport;
@@ -297,6 +312,10 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
   const pulls = PullClient.make(transport);
   const stacks = StackClient.make(transport);
   const branches = BranchClient.make(transport);
+  const containments = yield* Cache.makeWith(
+    (key: ContainmentKey) => pulls.containsCommit(key, key.headSha, key.commit),
+    { capacity: containmentCapacity, timeToLive: containmentTimeToLive, requireServicesAt: "lookup" },
+  );
   const actionsJobLogExcerpts = yield* Cache.makeWith(readActionsJobLogExcerpt, {
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
@@ -338,6 +357,12 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     ...issues,
     ...blockedIssues,
     ...pulls,
+    containsCommit: (
+      { owner, name, tokenEnv, connectionId }: GitHubRepoRef,
+      headSha: string,
+      commit: string,
+    ) =>
+      Cache.get(containments, new ContainmentKey({ owner, name, tokenEnv, connectionId, headSha, commit })),
     ...stacks,
     ...branches,
     verifyCredential: (token: Redacted.Redacted<string>) =>

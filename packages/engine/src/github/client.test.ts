@@ -39,8 +39,31 @@ const notUserFetch = vi.fn<typeof globalThis.fetch>(() =>
   Promise.resolve(jsonResponse({ message: "Copilot is not a user" }, 404)),
 );
 
+const compareFetch = vi.fn<typeof globalThis.fetch>(() =>
+  Promise.resolve(jsonResponse({ status: "diverged" })),
+);
+
 describe("GitHub client", () => {
   const tokenEnv = { GITHUB_TOKEN: "test-token" };
+
+  it.effect("compares a head with a commit once, and again for a new head", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      yield* Effect.forEach(
+        ["head", "head", "pushed"],
+        (headSha) => client.containsCommit(repo, headSha, "base-tip"),
+        { concurrency: 1 },
+      );
+
+      assert.deepStrictEqual(
+        compareFetch.mock.calls.map(([input]) => requestUrl(input).pathname),
+        [
+          "/repos/colonylabs/cogwork/compare/base-tip...head",
+          "/repos/colonylabs/cogwork/compare/base-tip...pushed",
+        ],
+      );
+    }).pipe(withFetchClient(compareFetch)),
+  );
 
   it.effect("reads the authenticated account login once for each token", () =>
     Effect.gen(function* () {

@@ -10,6 +10,7 @@ interface CheckFacts {
   readonly failed: ReadonlyArray<string>;
   readonly failedAtMillis: number | null;
   readonly settled: boolean;
+  readonly absent: boolean;
 }
 
 export interface KeptRead {
@@ -64,6 +65,7 @@ export const checkFactsOf = (checks: ReadonlyArray<CheckRun>): CheckFacts => ({
   failed: withoutReplacedCancellations(checks).filter(isFailing).map(failureIdentityOf).toSorted(),
   failedAtMillis: latestFailingCheckAtMillis(checks),
   settled: checks.length > 0 && checks.every(({ status }) => status === "completed"),
+  absent: checks.length === 0,
 });
 
 export const mergeabilityComputed = (mergeableState: string | null) =>
@@ -77,7 +79,7 @@ export const hasPullRequestBelow = (stack: PullRequestStack | null | undefined):
   stack != null && stack.position >= 2;
 
 export const stackReadsOf = (pulls: ReadonlyArray<RawPull>) => [
-  ...new Set(pulls.flatMap(({ stack }) => (hasPullRequestBelow(stack) ? [stack.number] : []))),
+  ...new Set(pulls.flatMap(({ stack }) => (stack == null ? [] : [stack.number]))),
 ];
 
 export const reusableReadsOf = (prior: PriorRead | undefined, pull: RawPull) => {

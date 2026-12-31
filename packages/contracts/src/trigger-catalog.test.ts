@@ -111,6 +111,12 @@ const expectedEntries: ReadonlyArray<Omit<TriggerCatalogEntry, "kind">> = [
     group: "Pull request",
     label: "Behind a merged pull request",
   },
+  {
+    ...gitHub,
+    key: "github.pull-request-stack-behind-base",
+    group: "Pull request",
+    label: "Behind its base and stops its stack",
+  },
   { ...gitHub, key: "github.new-pull-request", group: "Pull request", label: "A new pull request" },
   { ...gitHub, key: "github.new-commit", group: "Pull request", label: "A new commit" },
   {
@@ -204,6 +210,7 @@ describe("Trigger catalog", () => {
       "github.pull-request-checks-failed",
       "github.pull-request-conflicts-with-base",
       "github.pull-request-behind-merged-pull-request",
+      "github.pull-request-stack-behind-base",
     ]);
     assert.deepStrictEqual(keysOfKind("occurrence"), [
       "schedule.every",

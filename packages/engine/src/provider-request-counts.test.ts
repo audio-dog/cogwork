@@ -193,6 +193,7 @@ const githubPullRequests = (open: number) =>
       subscription("github.pull-request-checks-failed", "checks"),
       subscription("github.pull-request-conflicts-with-base", "conflicts"),
       subscription("github.new-review-comment-from-person", "review"),
+      subscription("github.pull-request-stack-behind-base", "stack"),
     ],
   );
 
