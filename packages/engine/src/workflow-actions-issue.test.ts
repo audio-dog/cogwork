@@ -22,7 +22,7 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
 import { Coordination, fold } from "./coordination";
-import { IssueTracker, makeEmpty } from "./issue-tracker";
+import { IssueTracker, makeEmpty } from "./issue-tracker/issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import type { RegisteredWorkspace } from "./projector";
 import { RequestCaller } from "./request-budget";

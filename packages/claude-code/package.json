@@ -10,13 +10,12 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:claude-live": "COGWORK_LIVE_CLAUDE_PROBE=1 vitest run src/harness-host.test.ts",
-    "models:sync": "node --experimental-strip-types scripts/sync-models.ts",
-    "models:check": "node --experimental-strip-types scripts/sync-models.ts --check"
+    "test:claude-live": "COGWORK_LIVE_CLAUDE_PROBE=1 vitest run src/harness-host.test.ts"
   },
   "dependencies": {
     "@cogwork/contracts": "workspace:*",
     "@cogwork/engine": "workspace:*",
+    "@cogwork/harness-claude": "workspace:*",
     "@tanstack/ai": "catalog:",
     "@tanstack/ai-claude-code": "catalog:",
     "@tanstack/ai-sandbox": "catalog:",

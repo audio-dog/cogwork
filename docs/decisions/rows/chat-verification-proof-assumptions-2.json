@@ -121,6 +121,6 @@
     "reason": "UP-14 gives the values for the prototype Scenarios, and says that the Scenario of a built screen needs the same ones for a picture compare (DC-15). `prototype-states.mjs` sets the platform of the window today, and `instance.mjs` sets the time zone for each Scenario (read in source). AS-417 has the test for a different locale. Not ran: the locale.",
     "sources": [],
     "proof": "module-test",
-    "state": "open"
+    "state": "accepted"
   }
 ]

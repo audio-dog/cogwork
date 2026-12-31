@@ -8,7 +8,7 @@ import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { controlStoreLayer } from "./connection-fixtures";
+import { controlStoreLayer } from "./connections/connection-fixtures";
 import * as DaemonEventBus from "./daemon-event-bus";
 import {
   fullHarnessExecution,

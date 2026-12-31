@@ -9,7 +9,7 @@ import {
   acceptOperationResult,
   RefusedResult,
   refusalForAgent,
-  refusalResumesSession,
+  resumedSessionRequest,
 } from "./operation-result";
 
 const workspace = "01a1a28e-b763-7ccb-9208-2b284d962dae";
@@ -124,11 +124,11 @@ describe("acceptOperationResult", () => {
   });
 });
 
-describe("refusalResumesSession", () => {
+describe("resumedSessionRequest", () => {
   it.each([RefusedResult.NoJsonValue(), RefusedResult.NotJson({ end: 1, follows: "," })])(
     "resumes the Session after a $_tag refusal, as after a schema mismatch",
     (refusal) => {
-      assert.isTrue(refusalResumesSession(refusal));
+      assert.include(resumedSessionRequest(refusal) ?? "", "Do no other work");
     },
   );
 });

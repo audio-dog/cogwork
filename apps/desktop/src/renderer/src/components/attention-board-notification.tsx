@@ -13,7 +13,7 @@ import {
 import { RiArrowRightUpLine, RiBellLine } from "@remixicon/react";
 
 import { plural } from "../features/format";
-import { safeHref } from "../features/safe-href";
+import { safeHref } from "../features/thread/safe-href";
 import {
   type Answer,
   type Artifact,

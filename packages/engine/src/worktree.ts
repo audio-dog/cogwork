@@ -32,6 +32,7 @@ import {
 } from "./worktree-naming";
 import { branchPushes } from "./worktree-push";
 import { baseBranchOf, linkPathsFor, remoteOf, type WorktreeSettings } from "./worktree-settings";
+import { sharedWorktree } from "./worktree-shared";
 
 export const worktreeEnsureDuration = Metric.timer("cogwork_worktree_ensure_duration", {
   description: "Time to ensure a worktree is ready for a Run.",
@@ -47,6 +48,7 @@ export interface EnsuredWorktree {
   readonly branch: BranchName;
   readonly path: string;
   readonly created: boolean;
+  readonly shared: boolean;
   readonly operationInProgress: GitOperationInProgress | null;
 }
 
@@ -298,6 +300,8 @@ export const make = Effect.gen(function* () {
 
     yield* git.fetch(repoPath, remote);
     const entries = yield* git.listWorktrees(repoPath);
+    const shared = yield* sharedWorktree(git, itemLocation(workspace, branch), entries);
+    if (Option.isSome(shared)) return shared.value;
     const initiallyRegistered = entries.some((entry) => entry.path === worktreePath);
     const targetState = initiallyRegistered
       ? "registered"
@@ -314,6 +318,7 @@ export const make = Effect.gen(function* () {
         branch,
         path: worktreePath,
         created: false,
+        shared: false,
         operationInProgress: Option.getOrNull(operationInProgress),
       } satisfies EnsuredWorktree;
     }
@@ -337,6 +342,7 @@ export const make = Effect.gen(function* () {
         branch,
         path: worktreePath,
         created: true,
+        shared: false,
         operationInProgress: null,
       } satisfies EnsuredWorktree;
     }
@@ -349,15 +355,17 @@ export const make = Effect.gen(function* () {
       branch,
       path: worktreePath,
       created: false,
+      shared: false,
       operationInProgress: null,
     } satisfies EnsuredWorktree;
   }, Effect.trackDuration(worktreeEnsureDuration));
 
+  const recordOperationUnlessShared = (ensured: EnsuredWorktree) =>
+    ensured.shared ? Effect.void : Effect.addFinalizer(() => recordOperationLeft(ensured.path));
+
   const ensure = (workspace: RegisteredWorkspace, item: WorkItemRef, options?: EnsureOptions) =>
     Effect.uninterruptibleMask((restore) =>
-      restore(acquire(workspace, item, options)).pipe(
-        Effect.tap((ensured) => Effect.addFinalizer(() => recordOperationLeft(ensured.path))),
-      ),
+      restore(acquire(workspace, item, options)).pipe(Effect.tap(recordOperationUnlessShared)),
     );
 
   const pullRequestReadiness = Effect.fn("Worktree.pullRequestReadiness")(function* (

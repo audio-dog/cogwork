@@ -7,7 +7,7 @@ import * as Layer from "effect/Layer";
 import * as BranchLeases from "./branch-lease";
 import { Coordination, fold } from "./coordination";
 import { type BranchDivergence, GitError } from "./git";
-import { IssueTracker, IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { issue, runBranch, workspace } from "./pull-request-publication-fixtures";
 import { record } from "./run-ledger-fixtures";
 import {

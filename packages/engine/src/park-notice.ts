@@ -6,7 +6,7 @@ import * as FiberSet from "effect/FiberSet";
 import * as Predicate from "effect/Predicate";
 
 import type { CoordinationService } from "./coordination";
-import { IssueTracker, parkNoticeKeyPrefix } from "./issue-tracker";
+import { IssueTracker, parkNoticeKeyPrefix } from "./issue-tracker/issue-tracker";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
 import { RequestCaller } from "./request-budget";

@@ -80,7 +80,7 @@ describe("a `rows` part in a second file of a spec", () => {
 });
 
 describe("the report of all rows", () => {
-  it("has no gap when each row is at the end of its chain", () => {
+  it("has no gap when each row is at the end of its chain [DC-01]", () => {
     expect(reportAll(complete, liveRunEvidence)).toEqual([]);
   });
 
@@ -100,7 +100,7 @@ describe("the report of all rows", () => {
       groups: ["spec"],
     },
     {
-      name: "an In feature with no acceptance line",
+      name: "an In feature with no acceptance line [DC-08]",
       evidence: completeEvidence(rowsWithout(renameLine)),
       subject: "TH-27",
       groups: ["spec"],
@@ -142,7 +142,7 @@ describe("the report of all rows", () => {
       groups: ["proof"],
     },
     {
-      name: "an acceptance line that is a tag of a Scenario and not a step",
+      name: "an acceptance line that is a tag of a Scenario and not a step [DC-08]",
       evidence: withChange(complete, {
         proofNames: proofNames.map((name) => (name.id === "TH-27.1" ? { ...name, step: false } : name)),
       }),
@@ -162,19 +162,19 @@ describe("the report of all rows", () => {
       groups: ["ticket-ids"],
     },
     {
-      name: "a decision that no feature lists",
+      name: "a decision that no feature lists [DC-03]",
       evidence: completeEvidence(rowsWith({ ...renameFeature, bears: threeBearingRows })),
       subject: "CM-12",
       groups: ["spec", "unlisted"],
     },
     {
-      name: "a prototype row of behaviour that no acceptance line cites",
+      name: "a prototype row of behaviour that no acceptance line cites [DC-15]",
       evidence: completeEvidence(rowsWith({ ...renameLine, cites: [] })),
       subject: "LP-44",
       groups: ["prototype-line"],
     },
     {
-      name: "a prototype row of words whose picture compare does not agree",
+      name: "a prototype row of words whose picture compare does not agree [DC-15, MA-818]",
       evidence: withChange(complete, { results: [...liveRuns, { ...pictureAgrees, agrees: false }] }),
       subject: "LP-45",
       groups: ["prototype-picture"],
@@ -212,7 +212,7 @@ describe("the report of all rows", () => {
       groups: ["live-run"],
     },
     {
-      name: "a spec file that was printed before a row changed",
+      name: "a spec file that was printed before a row changed [DC-02]",
       evidence: withChange(
         completeEvidence(rowsWith({ ...nameDecision, words: "A thread keeps its name." })),
         {
@@ -238,7 +238,7 @@ describe("the report of all rows", () => {
       groups: ["view"],
     },
     {
-      name: "two rows with one ID",
+      name: "two rows with one ID [DC-17]",
       evidence: completeEvidence([...rows, uiRule]),
       subject: "R-01",
       groups: ["data"],
@@ -259,13 +259,13 @@ describe("the report of all rows", () => {
     expect(groupsFor(reportAll(evidence, liveRunEvidence), subject)).toEqual(groups);
   });
 
-  it("takes a row in `bears` of a named feature as served", () => {
+  it("takes a row in `bears` of a named feature as served [DC-03]", () => {
     const onlyTheFeature = withTicket(complete, 10, { body: "Serves: TH-27\n" });
 
     expect(groupsFor(reportAll(onlyTheFeature, liveRunEvidence), "CM-12")).toEqual([]);
   });
 
-  it("shows only the first broken link of a row", () => {
+  it("shows only the first broken link of a row [DC-01]", () => {
     const nothingBuilt = withChange(complete, { tickets: [], proofNames: [] });
 
     expect(groupsFor(reportAll(nothingBuilt, liveRunEvidence), "TH-27")).toEqual(["ticket"]);
@@ -279,7 +279,7 @@ describe("the report of all rows", () => {
     expect(groupsFor(reportAll(notMerged, liveRunEvidence), "JO-01")).toEqual([]);
   });
 
-  it("does not count a pass on a commit that does not hold each merged pull request of a feature", () => {
+  it("does not count a pass on a commit that does not hold each merged pull request of a feature [LJ-16]", () => {
     const secondTicket: Ticket = {
       number: 16,
       open: false,
@@ -291,7 +291,7 @@ describe("the report of all rows", () => {
     expect(groupsFor(reportAll(evidence, liveRunEvidence), "JO-01")).toEqual(["live-run"]);
   });
 
-  it("counts a pass on Ramp Router for Claude Code only until 2027-01-01", () => {
+  it("counts a pass on Ramp Router for Claude Code only until 2027-01-01 [LJ-13]", () => {
     const evidence = withChange(complete, { results: [rampRouterPass, ...liveRuns.slice(1), pictureAgrees] });
     const after = { ...liveRunEvidence, now: DateTime.makeUnsafe("2027-01-01T00:00:00Z") };
 
@@ -299,7 +299,7 @@ describe("the report of all rows", () => {
     expect(groupsFor(reportAll(evidence, after), "JO-01")).toEqual(["live-run"]);
   });
 
-  it("names the new ID when a ticket names the old ID of a row", () => {
+  it("names the new ID when a ticket names the old ID of a row [DC-17]", () => {
     const renamed = completeEvidence(rowsWith({ ...nameDecision, formerId: "TE-01" }));
     const findings = reportAll(
       withTicket(renamed, 10, { body: "Serves: TH-27, CM-12, TE-01\n" }),

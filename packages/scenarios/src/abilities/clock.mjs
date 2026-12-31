@@ -56,9 +56,7 @@ export const writeClock = async (folder, node, offsetMillis) => {
   const file = clockFileOf(folder);
   writeOffset(file, offsetMillis);
   const wrapper = path.join(folder, "clock-node");
-  // `tsx` gives its own flags of Node to the engine process, and not the flags that it got. So the
-  // script goes in `NODE_OPTIONS`.
-  await writeFile(wrapper, `#!/bin/sh\nNODE_OPTIONS='--import=${preload}' exec '${node}' "$@"\n`);
+  await writeFile(wrapper, `#!/bin/sh\nexec '${node}' '--import=${preload}' "$@"\n`);
   await chmod(wrapper, 0o755);
   return { COGWORK_NODE: wrapper, COGWORK_SCENARIO_CLOCK: file };
 };

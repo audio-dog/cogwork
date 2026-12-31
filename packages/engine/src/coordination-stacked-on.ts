@@ -2,7 +2,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
 import { Coordination, type CoordinationError } from "./coordination";
-import { IssueTracker, type IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, type IssueTrackerError } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { type PullRequestState, SourceControlProvider, type StackedOnRecord } from "./source-control";

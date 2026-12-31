@@ -12,7 +12,7 @@ import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Semaphore from "effect/Semaphore";
 
-import type { IssueTrackerError } from "./issue-tracker";
+import type { IssueTrackerError } from "./issue-tracker/issue-tracker";
 import type { PerformanceHealthSnapshot, ProcessHealthReading } from "./performance-health-source";
 import {
   PerformanceIssueFiler,

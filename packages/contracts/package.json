@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@tanstack/ai": "catalog:",
     "effect": "catalog:effect"
   },
   "devDependencies": {

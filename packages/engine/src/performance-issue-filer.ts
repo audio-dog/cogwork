@@ -7,7 +7,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import type { WireCodec } from "./github/markers";
-import type { IssueTrackerError } from "./issue-tracker";
+import type { IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { RequestCaller } from "./request-budget";
 
 export interface PerformanceIssue {

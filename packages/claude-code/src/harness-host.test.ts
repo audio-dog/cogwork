@@ -33,6 +33,20 @@ import {
   testProcessDeadline,
 } from "./harness-fixtures";
 
+const readOnlySandbox = {
+  enabled: true,
+  failIfUnavailable: true,
+  allowUnsandboxedCommands: false,
+  autoAllowBashIfSandboxed: false,
+  network: { allowedDomains: [], allowLocalBinding: false },
+  credentials: {
+    envVars: [
+      { name: "ANTHROPIC_API_KEY", mode: "deny" },
+      { name: "ANTHROPIC_AUTH_TOKEN", mode: "deny" },
+    ],
+  },
+};
+
 describe("Claude Code host Harness", { timeout: 30_000 }, () => {
   it.layer(harnessLayer)((it) => {
     it.effect("registers an explicit Claude authentication binding", () =>
@@ -54,7 +68,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
           authenticationModes: ["host", "byok"],
           session: { affinity: "sandbox-lineage", fork: true, humanAttach: false },
           structuredOutput: "native",
-          policyFidelity: { commands: "profile-only", network: "exact" },
+          policyFidelity: { commands: "profile-only", network: "profile-only" },
           fileEventFidelity: "terminal-only",
           usageQuality: "metered",
           readinessDiagnostics: true,
@@ -187,7 +201,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
     );
 
     it.effect(
-      "projects every Operation into a non-interactive native Sandbox posture",
+      "runs every Operation with no prompt, and only a read-only one in the native Sandbox",
       () =>
         Effect.gen(function* () {
           const captures = yield* Effect.forEach(
@@ -204,19 +218,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
                     const readOnly = profile === "read-only";
                     const disallowed = capturedDisallowedTools(capture);
 
-                    assert.deepStrictEqual(settings.sandbox, {
-                      enabled: true,
-                      failIfUnavailable: true,
-                      allowUnsandboxedCommands: false,
-                      autoAllowBashIfSandboxed: !readOnly,
-                      network: { allowedDomains: [] },
-                      credentials: {
-                        envVars: [
-                          { name: "ANTHROPIC_API_KEY", mode: "deny" },
-                          { name: "ANTHROPIC_AUTH_TOKEN", mode: "deny" },
-                        ],
-                      },
-                    });
+                    assert.deepStrictEqual(settings.sandbox, readOnly ? readOnlySandbox : undefined);
                     assert.include(settings.permissions.deny, "Bash(*rm*-rf /*)");
                     assert.deepStrictEqual(settings.permissions.allow, []);
                     assert.include(capture.args, "--strict-mcp-config");

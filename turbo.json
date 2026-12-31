@@ -1,6 +1,6 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
-  "globalPassThroughEnv": ["ROOT_WORKTREE_PATH"],
+  "globalPassThroughEnv": ["ROOT_WORKTREE_PATH", "TMPDIR"],
   "tasks": {
     "//#format-and-lint": {},
     "//#format-and-lint:fix": {

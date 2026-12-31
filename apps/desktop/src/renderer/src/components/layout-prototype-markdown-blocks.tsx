@@ -31,7 +31,7 @@ import type {
 } from "@tanstack/markdown";
 import type { ReactNode } from "react";
 
-import { safeHref } from "../features/safe-href";
+import { safeHref } from "../features/thread/safe-href";
 import { ExternalLink, FileChip, SkillChip, ThreadChip } from "./layout-prototype-markdown-chips";
 import { MarkdownCodeBlock, MarkdownFenceBlock } from "./layout-prototype-markdown-code";
 import { InlineMath, MathBlock } from "./layout-prototype-markdown-math";

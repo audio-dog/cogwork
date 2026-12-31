@@ -28,8 +28,8 @@ import {
   workflowTemplatesAtom,
 } from "../daemon/atoms";
 import { useActivitySession } from "./activity-session";
+import { DesktopNotificationCoordinator } from "./app-shell/desktop-notifications";
 import { authorityLabel, type Contribution } from "./configuration-model";
-import { DesktopNotificationCoordinator } from "./desktop-notifications";
 import { reportRendererError } from "./report-error";
 import { type WorkflowSessionValue, WorkflowSessionContext } from "./workflow-session-context";
 import { workspaceStateLabel } from "./workspace-record";
