@@ -1,4 +1,10 @@
-import { type HandoffFileRestore, handoffHeader, handoffItemText, referenceList } from "./handoff-text";
+import {
+  type HandoffFileRestore,
+  handoffHeader,
+  handoffItemText,
+  inOneLine,
+  referenceList,
+} from "./handoff-text";
 
 export type HandoffCause = "harness-change" | "recovery" | "fork" | "side-chat" | "rewind" | "return";
 
@@ -130,7 +136,7 @@ export function selectHandoff(input: HandoffSelectionInput): HandoffSelection {
     .filter((item) => item.kind !== "other")
     .filter(({ ref }) => !input.sessionHas.has(ref))
     .map(sizeItem);
-  const references = items.map(({ ref }) => ref);
+  const references = items.map(({ ref }) => inOneLine(ref));
 
   const reserved = reservedReferences(references, input.budgetBytes);
   const headerBytes = Buffer.byteLength(
