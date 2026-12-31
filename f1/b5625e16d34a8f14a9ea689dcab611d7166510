@@ -1,0 +1,67 @@
+packages/engine/src/github/pull-request-occurrences.ts
+  s_a62c1e61445231::t_9a3e595dc05333 1,17
+  s_a62c1e61445231::t_97dab660f86b2f 2-16,18-63
+packages/engine/src/github/client.test.ts
+  s_a62c1e61445231::t_eba4d7e517e06a 42-45,49-66
+  s_a62c1e61445231::t_e18ee0f7e75558 67
+packages/engine/src/github/pull-request-now.ts
+  s_a62c1e61445231::t_9a3e595dc05333 1-30
+packages/engine/src/github/pull-request-state.ts
+  s_a62c1e61445231::t_9a3e595dc05333 1-41,53-55,57-60,65-66
+  s_a62c1e61445231::t_210fdc113512d0 42-52,56,61-64
+packages/engine/src/github/pull-request-stack-behind-base.ts
+  s_a62c1e61445231::t_889d9a341c0904 1,3-8,10-45,55-56,58-60,63,65-73,87,96-105,107-110,114-159
+  s_a62c1e61445231::t_210fdc113512d0 46-54,57,61-62,64,74-86,88-95,106,111-113
+  s_a62c1e61445231::t_1b58fb0288ffee 169
+  s_a62c1e61445231::t_97dab660f86b2f 2,9,160-168,170-190
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts
+  s_a62c1e61445231::t_946bc12a123ea9 109
+packages/engine/src/stacked-follow-up-template.test.ts
+  s_a62c1e61445231::t_946bc12a123ea9 9,21
+packages/engine/src/github/pull-request-read-plan.ts
+  s_a62c1e61445231::t_97dab660f86b2f 13,68,82
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_a62c1e61445231::t_97dab660f86b2f 38,62-68,70,100-107,144,211-213,215,230,289,291,293-316,326-327,337,357-385,388,427,439-440,447,452-461,484,505-514,516,524
+  s_a62c1e61445231::t_9a3e595dc05333 37,48,69,462-464
+  s_a62c1e61445231::t_210fdc113512d0 49
+packages/engine/src/github/trigger-source-pull-request-stack.test.ts
+  s_a62c1e61445231::t_eba4d7e517e06a 125-128,133-137,142-145,150-153,174,241-244
+  s_a62c1e61445231::t_91dc2ca4d0de67 202-232
+  s_a62c1e61445231::t_1b58fb0288ffee 2-8,10-39,50-62,65-72,74,76-82,88,90-110,115-124,129-132,138-141,146-149,154-165,167-171,173,175-177,183-187,190,192-201,233-240,245-248,250-254,257-259,261-264
+  s_a62c1e61445231::t_75de426b57d22a 63-64,73,255-256,260
+  s_a62c1e61445231::t_1367f83359c8dd 1,9,40-49,75,83-87,89,111-114,166,172,178-182,188-189,191,249
+packages/engine/src/provider-request-counts.test.ts
+  s_a62c1e61445231::t_1b58fb0288ffee 196
+packages/engine/operating-instructions/stacked-follow-up-agent/INTEGRATE-BASE.md
+  s_a62c1e61445231::t_d909913cb09447 39
+packages/engine/src/github/client.ts
+  s_a62c1e61445231::t_9a3e595dc05333 360-365
+  s_a62c1e61445231::t_97dab660f86b2f 250-264,315-318
+packages/contracts/src/trigger-catalog.test.ts
+  s_a62c1e61445231::t_946bc12a123ea9 114-119,213
+packages/contracts/src/trigger-catalog.ts
+  s_a62c1e61445231::t_946bc12a123ea9 144-149
+  s_a62c1e61445231::t_2864d29df8f740 143
+packages/engine/operating-instructions/stacked-follow-up-agent/INSTRUCTIONS.md
+  s_a62c1e61445231::t_d909913cb09447 14,64,121
+packages/engine/src/stacked-follow-up-template.ts
+  s_a62c1e61445231::t_946bc12a123ea9 46
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts
+  s_a62c1e61445231::t_9a3e595dc05333 145-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1b5625e16d34a8f14a9ea689dcab611d7166510",
+  "prompts": {},
+  "sessions": {
+    "s_a62c1e61445231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c8aad86-8277-482f-8bfb-c55a728c8b79",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
