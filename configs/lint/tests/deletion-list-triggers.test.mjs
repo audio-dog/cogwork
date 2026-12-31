@@ -12,6 +12,7 @@ const keptFiles = {
   "[RD-1202]": "triggers/provider-trigger-source.ts",
   "[RD-1203]": "triggers/provider-polling-stream.ts",
   "[RD-1205]": "triggers/tracker-trigger-source-poll-state.ts",
+  "[RD-1206]": "triggers/clock-source.ts",
   "[RD-1207]": "triggers/workflow-options.ts",
   "[RD-1211]": "triggers/trigger-observation-assignees.ts",
   "[RD-1255]": "stacks/tracker-trigger-source-stack.ts",
@@ -37,6 +38,19 @@ for (const [row, file] of Object.entries(keptFiles)) {
     assert.deepEqual(places, [file]);
   });
 }
+
+test("[RD-1206] the clock source, the issue Workflow templates and the contracts do not name schedule.sweep", () => {
+  const files = [
+    "packages/engine/src/triggers/clock-source.ts",
+    "packages/engine/src/issue-workflow-catalog.ts",
+    ...globSync("packages/contracts/src/**/*.ts", { cwd: repoRoot }),
+  ];
+  const faults = files.filter((file) =>
+    readFileSync(path.join(repoRoot, file), "utf8").includes("schedule.sweep"),
+  );
+
+  assert.deepEqual(faults, []);
+});
 
 test("[CS-11] the table has the modules of the Trigger files in their layers", () => {
   const modules = ["slack", "granola", "triggers", "stacks", "connections"];
