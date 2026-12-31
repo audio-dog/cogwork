@@ -174,6 +174,7 @@ export const issueFacts = Effect.fn("RunPlanResolutionTest.issueFacts")(function
     },
     previousResultIssues: "The summary was empty.",
     resendRequest: null,
+    continueRequest: null,
     lineageArtifacts: [],
     claim: {
       by: "cogwork",
@@ -183,6 +184,7 @@ export const issueFacts = Effect.fn("RunPlanResolutionTest.issueFacts")(function
     },
     handback: null,
     gitOperationInProgress: null,
+    sharesWorktree: false,
     skills: [
       RunPlanContributionMember.make({ identity: "skill:tdd", name: "tdd", source: "/skills/tdd/SKILL.md" }),
     ],

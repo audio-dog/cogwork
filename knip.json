@@ -53,6 +53,14 @@
       "project": ["src/**/*.{ts,tsx}"],
       "includeEntryExports": true
     },
+    "packages/harness-claude": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["{scripts,src}/**/*.ts"]
+    },
+    "packages/harness-cursor": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["{scripts,src}/**/*.ts"]
+    },
     "packages/process-diagnostics": {
       "entry": ["src/**/*.test.{ts,tsx}"],
       "project": ["src/**/*.{ts,tsx}"]
@@ -61,6 +69,7 @@
       "entry": [
         "src/**/*.test.{ts,tsx}",
         "src/**/*.scenario.mjs",
+        "src/abilities/*.mjs",
         "src/prove-reporter.mjs",
         "playwright.live.config.mjs"
       ],
@@ -71,6 +80,8 @@
       "project": ["src/**/*.{css,ts,tsx}"]
     },
     "packages/harness": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{ts,tsx}"],
       "ignoreDependencies": ["@cogwork/contracts"]
     }
   },

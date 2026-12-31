@@ -23,7 +23,7 @@ import * as Struct from "effect/Struct";
 
 import { CredentialStore } from "./credential-store";
 import { githubSourceControlActionEntries } from "./github/provider";
-import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
+import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker/issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
@@ -98,6 +98,7 @@ const codingWorktreeLayer = Layer.unwrap(
           branch: BranchName.make(`${item.id.slice(1)}-coding-template`),
           path: `/worktrees/${item.id.slice(1)}`,
           created: true,
+          shared: false,
           operationInProgress: null,
         }),
       pullRequestReadiness: (_workspace, _item, branch) => {

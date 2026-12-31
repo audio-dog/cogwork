@@ -4,26 +4,18 @@ import path from "node:path";
 import { test as base } from "@playwright/test";
 
 import { namedRowsProblem } from "./declared-steps.ts";
-import { prepareInstance } from "./instance.mjs";
-import { fakeHarness, findLiveHarness } from "./live-harness.mjs";
+import { findLiveHarness } from "./live-harness.mjs";
+import { startCogwork } from "./start-cogwork.mjs";
 
 /**
- * @typedef {object} Cogwork
- * @property {import("@playwright/test").Page} window The window of a desktop app that started on a
- *   new Data folder.
+ * @typedef {object} FixtureVerbs
  * @property {(label: string) => Promise<void>} capture Saves a picture of the window. Each scenario
  *   gets a picture with the label `end` when it stops.
  * @property {(rowId: string, body: () => Promise<void>) => Promise<void>} step Runs the part of the
  *   Scenario that shows one row, and saves a picture with the ID of the row as its label.
- * @property {string} dataFolder The Data folder of the instance.
- * @property {import("./fake-github.mjs").FakeGitHub} github
- * @property {(folder: string) => Promise<void>} chooseFolder Playwright cannot operate a native dialog.
- * @property {(turn: { result: object | null }) => Promise<void>} scriptTurn In a live run, the real
- *   model gives the result, and this does nothing.
- * @property {{ name: string, label: string }} harness The Harness that the Scenario drives: its name in
- *   the app, and its label in the window.
- * @property {number} turnTimeout The time in milliseconds that a step can wait for a turn of the Harness.
  */
+
+/** @typedef {import("./start-cogwork.mjs").Cogwork & FixtureVerbs} ScenarioCogwork */
 
 // A crash dump of the app holds its environment, and that can hold a key. So a failed live run keeps
 // only the Control store.
@@ -58,12 +50,14 @@ export const test = base.extend({
   // The name of a real Harness. Only `playwright.live.config.mjs` sets it, so `pnpm scenarios` has
   // no path to a real model call.
   liveHarness: [undefined, { option: true }],
-  /** @type {import("@playwright/test").TestFixture<Cogwork, import("@playwright/test").PlaywrightWorkerArgs>} */
-  cogwork: async ({ playwright, liveHarness, ranSteps }, provide, testInfo) => {
+  /** @type {[import("./start-cogwork.mjs").CogworkOptions, { option: true }]} */
+  cogworkOptions: [{}, { option: true }],
+  /** @type {import("@playwright/test").TestFixture<ScenarioCogwork, import("@playwright/test").PlaywrightWorkerArgs>} */
+  cogwork: async ({ cogworkOptions, liveHarness, ranSteps }, provide, testInfo) => {
     const live = liveHarness === undefined ? undefined : await liveHarnessOf(liveHarness);
-    const instance = await prepareInstance(live);
-    const app = await playwright._electron.launch(instance.launch);
-    const window = await app.firstWindow();
+    const { cogwork, instance, stop } = await startCogwork({ ...cogworkOptions, live });
+    const { window, dataFolder } = cogwork;
+    const failed = () => testInfo.status !== testInfo.expectedStatus;
     const capture = async (label) => {
       const file = testInfo.outputPath(`${label}.png`);
       await window.screenshot({ path: file });
@@ -75,30 +69,7 @@ export const test = base.extend({
         await capture(rowId);
         ranSteps.push(rowId);
       });
-    const { dataFolder } = instance;
-    const chooseFolder = (folder) =>
-      app.evaluate(({ dialog }, chosen) => {
-        dialog.showOpenDialog = () => Promise.resolve({ canceled: false, filePaths: [chosen] });
-      }, folder);
-    const scriptTurn = (turn) => writeFile(instance.turn, JSON.stringify(turn));
-    const settings =
-      live === undefined
-        ? { harness: fakeHarness, turnTimeout: 60_000 }
-        : { harness: { name: live.name, label: live.label }, turnTimeout: 600_000 };
-    await provide({
-      window,
-      capture,
-      step,
-      dataFolder,
-      github: instance.github,
-      chooseFolder,
-      scriptTurn,
-      ...settings,
-    });
-    // `prove` puts the pictures of the base and of the change with the same label in one row.
-    await capture("end");
-    const failed = testInfo.status !== testInfo.expectedStatus;
-    if (failed) {
+    const attachLogs = async () => {
       await testInfo.attach("desktop log", { path: path.join(dataFolder, "cache/logs/main.log") });
       const network = testInfo.outputPath("network.json");
       await writeFile(
@@ -110,17 +81,21 @@ export const test = base.extend({
         ),
       );
       await testInfo.attach("network", { path: network, contentType: "application/json" });
-    }
-    await app.close();
+    };
+    const keepControlStore = async () => {
+      if (!failed() || live === undefined) return;
+      await cp(dataFolder, testInfo.outputPath("data"), {
+        recursive: true,
+        filter: isControlStore(dataFolder),
+      });
+    };
     try {
-      if (failed && live !== undefined) {
-        await cp(dataFolder, testInfo.outputPath("data"), {
-          recursive: true,
-          filter: isControlStore(dataFolder),
-        });
-      }
+      await provide(Object.assign(cogwork, { capture, step }));
+      // `prove` puts the pictures of the base and of the change with the same label in one row.
+      await capture("end");
+      if (failed()) await attachLogs();
     } finally {
-      await instance.remove();
+      await stop({ beforeRemove: keepControlStore });
     }
   },
 });

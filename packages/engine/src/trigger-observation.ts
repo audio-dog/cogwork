@@ -10,6 +10,7 @@ import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
@@ -38,6 +39,7 @@ export interface TriggerObservationService {
     ControlStoreFailure | TriggerObservationStoreError | CoordinationError
   >;
   readonly recheck: (admission: TriggerAdmission) => Effect.Effect<Recheck, ControlStoreFailure>;
+  readonly openReason: (admission: TriggerAdmission) => Effect.Effect<Option.Option<string>>;
   readonly recordRejection: (admission: TriggerAdmission, reason: string) => Effect.Effect<void>;
   readonly clearRejection: (admission: TriggerAdmission) => Effect.Effect<void>;
   readonly changes: Stream.Stream<void>;
@@ -70,7 +72,7 @@ export const make = Effect.gen(function* () {
       (cause) => Effect.logError("unclaimed condition rows were not withdrawn", { cause }),
     ),
   );
-  const { admit, recheck, publishedSubscriptions } = yield* TriggerAdmit.make(
+  const { admit, recheck, openReason, publishedSubscriptions } = yield* TriggerAdmit.make(
     sources,
     conditionEntries,
     admitted,
@@ -109,6 +111,7 @@ export const make = Effect.gen(function* () {
     eligible,
     queue,
     recheck,
+    openReason,
     recordRejection,
     clearRejection,
     changes: Stream.merge(
@@ -129,6 +132,7 @@ const unavailableObservation: TriggerObservationService = {
   eligible: Effect.succeed([]),
   queue: Effect.succeed({ queued: [], waiting: [] }),
   recheck: () => Effect.succeed(Recheck.Matches({ workContext: undefined, stackSelection: undefined })),
+  openReason: () => Effect.succeedNone,
   recordRejection: () => Effect.void,
   clearRejection: () => Effect.void,
   changes: Stream.empty,

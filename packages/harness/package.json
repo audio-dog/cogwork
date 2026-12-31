@@ -4,16 +4,25 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./testing/scripted-adapter": "./src/adapter/scripted-adapter-fixtures.ts",
+    "./testing/chunk-check": "./src/adapter/chunk-check.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@cogwork/contracts": "workspace:*"
+    "@cogwork/contracts": "workspace:*",
+    "@tanstack/ai": "catalog:",
+    "effect": "catalog:effect"
   },
   "devDependencies": {
+    "@cogwork/test-config": "workspace:*",
     "@cogwork/types-config": "workspace:*",
-    "typescript": "catalog:"
+    "@effect/vitest": "catalog:effect",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

@@ -1,8 +1,8 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
-import { type CheckRun, isFailing } from "../ci";
-import { providerWorkContext } from "../issue-tracker";
+import { type CheckRun, isFailing, withoutReplacedCancellations } from "../ci";
+import { providerWorkContext } from "../issue-tracker/issue-tracker";
 import type { PullRequestBelow, PullRequestState } from "../source-control";
 import {
   type AuthorTrust,
@@ -201,7 +201,7 @@ export const readPullRequestProse = Effect.fn("GitHubPullRequestProse.read")(fun
 ) {
   const [checks, issueComments, reviewComments, reviews] = yield* Effect.all(
     [
-      client.listCheckRuns(target, detail.headSha),
+      Effect.map(client.listCheckRuns(target, detail.headSha), withoutReplacedCancellations),
       client.listTriggerComments(target, detail.number),
       client.listReviewComments(target, detail.number),
       client.listReviews(target, detail.number),

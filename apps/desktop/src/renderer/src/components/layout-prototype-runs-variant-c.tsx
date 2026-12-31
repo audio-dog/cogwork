@@ -23,11 +23,13 @@ import {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarSeparator,
+} from "@cogwork/ui/components/sidebar";
+import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-  SidebarSeparator,
-} from "@cogwork/ui/components/sidebar";
+} from "@cogwork/ui/components/sidebar-menu-sub";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@cogwork/ui/components/table";
 import { Tabs, TabsList, TabsTrigger } from "@cogwork/ui/components/tabs";
 import { RiArrowRightSLine, RiFolderLine, RiInbox2Line, RiNodeTree, RiPlayList2Line } from "@remixicon/react";

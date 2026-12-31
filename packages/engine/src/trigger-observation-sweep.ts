@@ -9,7 +9,7 @@ import * as Ref from "effect/Ref";
 
 import { sweepKey } from "./clock-source";
 import { Coordination, type CoordinationView } from "./coordination";
-import { IssueTracker, type TrackerItem } from "./issue-tracker";
+import { IssueTracker, type TrackerItem } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { providerPollInterval, providerSubject } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";

@@ -9,7 +9,7 @@ import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 
 import { makeControlStoreCoordination } from "./coordination-control-store";
-import { IssueTracker, makeEmpty } from "./issue-tracker";
+import { IssueTracker, makeEmpty } from "./issue-tracker/issue-tracker";
 import { withParkNotices } from "./park-notice";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";

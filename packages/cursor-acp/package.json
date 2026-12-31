@@ -10,14 +10,13 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:cursor-live": "COGWORK_LIVE_CURSOR_PROBE=1 vitest run src/harness.test.ts",
-    "models:sync": "tsx scripts/sync-models.ts",
-    "models:check": "tsx scripts/sync-models.ts --check"
+    "test:cursor-live": "COGWORK_LIVE_CURSOR_PROBE=1 vitest run src/harness.test.ts"
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "^0.25.1",
     "@cogwork/contracts": "workspace:*",
     "@cogwork/engine": "workspace:*",
+    "@cogwork/harness-cursor": "workspace:*",
     "@tanstack/ai": "catalog:",
     "@tanstack/ai-acp": "catalog:",
     "@tanstack/ai-sandbox": "catalog:",
