@@ -2,7 +2,7 @@ import type { ReadyToMergeItem, SchedulerStats, WorkspaceId } from "@cogwork/con
 import { workspaceFailureState, workspaceStateFromInfo } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 
-import type { RegisteredWorkspace, RegistryState } from "./projector";
+import type { RegisteredWorkspace, RegistryState } from "./projects/projector";
 import type { SchedulerConfig, SchedulerState } from "./scheduler";
 import { SourceControlProvider } from "./source-control";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";

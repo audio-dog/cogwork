@@ -19,7 +19,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { GitHubClient } from "../github/client";
 import { openPullRequestsOf } from "../github/provider-stacks";
-import type { RegisteredWorkspace } from "../projector";
+import type { RegisteredWorkspace } from "../projects/projector";
 import { emptyService, type OpenPullRequest, type SourceControlProviderService } from "../source-control";
 import { StackSelection } from "../stack-selection";
 import { trackerTriggerSourceOf } from "../triggers/tracker-trigger-source";

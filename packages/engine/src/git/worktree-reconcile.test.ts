@@ -5,7 +5,7 @@ import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 
-import type { RegisteredWorkspace } from "../projector";
+import type { RegisteredWorkspace } from "../projects/projector";
 import type { WorktreeEntry } from "./git";
 import * as Worktree from "./worktree";
 import type { WorktreeManagerService } from "./worktree";

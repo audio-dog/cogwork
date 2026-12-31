@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
 import { IssueTrackerError } from "../issue-tracker";
-import type { WorkspaceIssueTrackerBinding } from "../projector";
+import type { WorkspaceIssueTrackerBinding } from "../projects/projector";
 import { type GitHubRepoRef, type RawPull, repoRefFromRepository } from "./client";
 
 export interface BotWakeMode {

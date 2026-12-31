@@ -33,8 +33,12 @@ import {
   type IssueTrackerService,
   type TrackerItem,
 } from "../issue-tracker";
-import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "../projector";
-import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } from "../registry-service";
+import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "../projects/projector";
+import {
+  readOnlyRegistry,
+  WorkspaceRegistry,
+  type WorkspaceRegistryService,
+} from "../projects/registry-service";
 import { scriptedSource } from "../testing/scripted-source";
 import { Workflows, type WorkflowsService } from "../workflow";
 import { clockEntries } from "./clock-source";

@@ -14,9 +14,9 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import type { RegistryState } from "./projector";
+import type { RegistryState } from "./projects/projector";
+import { readOnlyRegistry, WorkspaceRegistry } from "./projects/registry-service";
 import { schedulerStatsOf } from "./read-model";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { RunLedger, type RunLedgerService } from "./run-ledger";
 import { record, layerMemory as runLedgerLayer } from "./run-ledger-fixtures";
 import { Scheduler, type SchedulerConfig, layer as schedulerLayer } from "./scheduler";

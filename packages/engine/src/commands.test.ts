@@ -19,9 +19,9 @@ import { ControlStore } from "./control-store";
 import { DaemonEventPublisher } from "./event-publisher";
 import { GitHubClient } from "./github/client";
 import { LinearClient } from "./linear/client";
-import { emptyRegistry, type RegisteredWorkspace, type RegistryState } from "./projector";
-import { WorkspaceManagement } from "./registry-management";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { emptyRegistry, type RegisteredWorkspace, type RegistryState } from "./projects/projector";
+import { WorkspaceManagement } from "./projects/registry-management";
+import { readOnlyRegistry, WorkspaceRegistry } from "./projects/registry-service";
 import { runCriticalCaller } from "./testing/request-caller";
 
 const workspaceOf = (name: string, issueTracker: IssueTrackerConfig): RegisteredWorkspace => ({

@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import { IssueTrackerError } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { RequestCaller } from "./request-budget";
 import type { PullRequestContext, SourceControlProviderService } from "./source-control";
 

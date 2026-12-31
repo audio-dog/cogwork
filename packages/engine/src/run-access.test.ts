@@ -12,7 +12,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
 import { CredentialStore } from "./connections/credential-store";
-import type { WorkspaceIssueTrackerBinding } from "./projector";
+import type { WorkspaceIssueTrackerBinding } from "./projects/projector";
 import { type RunAccess, resolveRunAccess } from "./run-access";
 import { gateDecision } from "./tools/policy";
 

@@ -7,7 +7,7 @@ import {
 import * as Effect from "effect/Effect";
 
 import { baseBranchOf } from "./git/worktree-settings";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { failedAt, PublicationFailed, type Reached, reach } from "./pull-request-publication-failure";
 import { type OpenPullRequest, type PullRequestStack, SourceControlProvider } from "./source-control";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";

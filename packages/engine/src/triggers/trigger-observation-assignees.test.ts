@@ -27,8 +27,8 @@ import {
 } from "../github/pull-request-trigger-source";
 import { pullClientLayer } from "../github/trigger-source-fixtures";
 import { IssueTracker, IssueTrackerError, type TrackerItem } from "../issue-tracker";
-import type { RegisteredWorkspace } from "../projector";
-import { WorkspaceRegistry } from "../registry-service";
+import type { RegisteredWorkspace } from "../projects/projector";
+import { WorkspaceRegistry } from "../projects/registry-service";
 import { RequestCaller } from "../request-budget";
 import { emptyService } from "../source-control";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";

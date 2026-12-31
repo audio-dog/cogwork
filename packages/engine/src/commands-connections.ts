@@ -24,8 +24,8 @@ import { DaemonEventPublisher } from "./event-publisher";
 import { MagicPatternsLogin } from "./magic-patterns-login";
 import { NotionLogin } from "./notion-login";
 import { PluginManager } from "./plugin";
-import type { RegistryState } from "./projector";
-import { WorkspaceRegistry } from "./registry-service";
+import type { RegistryState } from "./projects/projector";
+import { WorkspaceRegistry } from "./projects/registry-service";
 
 const connectionFailure = (operation: string, connectionId: ConnectionId | null, cause: unknown) =>
   new ConnectionFailure({

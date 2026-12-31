@@ -15,7 +15,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import { WorkspaceRegistry } from "./registry-service";
+import { WorkspaceRegistry } from "./projects/registry-service";
 import { RunLedger, type RunLedgerError } from "./run-ledger";
 import { StackSelection } from "./stack-selection";
 import { day } from "./time";

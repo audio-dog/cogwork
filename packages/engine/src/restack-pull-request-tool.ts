@@ -9,7 +9,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import { BranchLease, type BranchLeaseHolder, busyReason } from "./git/branch-lease";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import {
   failedAt,
   PublicationFailed,

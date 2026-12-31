@@ -29,8 +29,8 @@ import {
 } from "./coordination-writes";
 import { IssueTracker, IssueTrackerError, makeEmpty } from "./issue-tracker";
 import { withParkNotices } from "./park-notice";
-import type { RegisteredWorkspace } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import type { RegisteredWorkspace } from "./projects/projector";
+import { readOnlyRegistry, WorkspaceRegistry } from "./projects/registry-service";
 import { emptyService, type PullRequestState, SourceControlProvider } from "./source-control";
 import { StackSelection } from "./stack-selection";
 import { runCriticalCaller } from "./testing/request-caller";

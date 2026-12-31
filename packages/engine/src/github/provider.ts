@@ -12,8 +12,8 @@ import * as Option from "effect/Option";
 import { pullClosesWorkItem, pullMatchesLinkKey } from "../git/worktree-link-key";
 import { branchName } from "../git/worktree-naming";
 import { IssueTrackerError } from "../issue-tracker";
-import type { RegisteredWorkspace, RegistryState } from "../projector";
-import { WorkspaceRegistry } from "../registry-service";
+import type { RegisteredWorkspace, RegistryState } from "../projects/projector";
+import { WorkspaceRegistry } from "../projects/registry-service";
 import * as SharedRead from "../shared-read";
 import type { ReadFreshness } from "../shared-read";
 import {

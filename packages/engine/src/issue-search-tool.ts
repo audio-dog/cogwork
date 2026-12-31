@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import type { IssueTrackerService, TrackerItem } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { RequestCaller } from "./request-budget";
 
 export const IssueSearchInput = Schema.Struct({

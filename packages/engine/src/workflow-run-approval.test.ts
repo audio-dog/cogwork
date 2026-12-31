@@ -16,8 +16,8 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { IssueTrackerError } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
-import { emptyRegistry } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
+import { emptyRegistry } from "./projects/projector";
 import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { RunRecorder } from "./run-recorder";

@@ -11,7 +11,7 @@ export interface WorkspaceRegistryService {
 }
 
 export class WorkspaceRegistry extends Context.Service<WorkspaceRegistry, WorkspaceRegistryService>()(
-  "@cogwork/engine/registry-service/WorkspaceRegistry",
+  "@cogwork/engine/projects/registry-service/WorkspaceRegistry",
 ) {}
 
 export const readOnlyRegistry = (state: RegistryState): WorkspaceRegistryService => ({

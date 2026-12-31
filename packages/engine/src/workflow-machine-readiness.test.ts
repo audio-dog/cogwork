@@ -23,8 +23,8 @@ import { ConnectionStore } from "./connection";
 import { ControlStore } from "./control-store";
 import { HarnessReadinessCache } from "./harness-readiness";
 import { PluginManager } from "./plugin";
-import type { RegisteredWorkspace } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import type { RegisteredWorkspace } from "./projects/projector";
+import { readOnlyRegistry, WorkspaceRegistry } from "./projects/registry-service";
 import { MachineReadinessSource, layer as machineReadinessLayer } from "./workflow-machine-readiness";
 
 const decodeOverview = Schema.decodeEffect(ConnectionOverview);

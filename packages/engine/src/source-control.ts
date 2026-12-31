@@ -12,7 +12,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 
 import { IssueTrackerError } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import type { RequestCaller } from "./request-budget";
 import type { ReadFreshness } from "./shared-read";
 import type { TriggerSource } from "./triggers/trigger-source";

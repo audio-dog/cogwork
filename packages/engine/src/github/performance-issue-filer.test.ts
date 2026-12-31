@@ -11,8 +11,8 @@ import {
   PerformanceIssueFingerprint,
   type PerformanceVerdict,
 } from "../performance-issue-filer";
-import type { RegisteredWorkspace } from "../projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
+import type { RegisteredWorkspace } from "../projects/projector";
+import { readOnlyRegistry, WorkspaceRegistry } from "../projects/registry-service";
 import { RequestCaller } from "../request-budget";
 import { GitHubClient, type GitHubClientService, type GitHubRepoRef } from "./client";
 import { wireCodec } from "./markers";

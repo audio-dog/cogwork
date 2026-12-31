@@ -15,7 +15,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { IssueTrackerError } from "../issue-tracker";
-import type { RegisteredWorkspace } from "../projector";
+import type { RegisteredWorkspace } from "../projects/projector";
 import { providerPollingStream, type WorkspaceRead } from "./provider-polling-stream";
 import { registered } from "./tracker-trigger-source-fixtures";
 import { ConditionState, isConditionState, type TriggerEvent } from "./trigger-source";

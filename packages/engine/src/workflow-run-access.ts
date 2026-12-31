@@ -1,7 +1,7 @@
 import { ParkReason, type RunPlanSandbox } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 
-import type { WorkspaceIssueTrackerBinding } from "./projector";
+import type { WorkspaceIssueTrackerBinding } from "./projects/projector";
 import { resolveRunAccess } from "./run-access";
 import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 

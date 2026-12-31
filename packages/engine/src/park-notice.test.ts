@@ -11,7 +11,7 @@ import { TestClock } from "effect/testing";
 import { makeControlStoreCoordination } from "./coordination-control-store";
 import { IssueTracker, makeEmpty } from "./issue-tracker";
 import { withParkNotices } from "./park-notice";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { readOnlyRegistry, WorkspaceRegistry } from "./projects/registry-service";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
 
 interface PostedComment {

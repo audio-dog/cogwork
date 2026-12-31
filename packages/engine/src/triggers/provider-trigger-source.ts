@@ -9,7 +9,7 @@ import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 
 import type { IssueTrackerError, TrackerItem } from "../issue-tracker";
-import type { RegisteredWorkspace, RegistryState } from "../projector";
+import type { RegisteredWorkspace, RegistryState } from "../projects/projector";
 import { RequestCaller } from "../request-budget";
 import { StackSelection } from "../stack-selection";
 import {

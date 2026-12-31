@@ -18,7 +18,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import { PullRequestReadiness, WorktreeManager } from "./git/worktree";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { RequestCaller } from "./request-budget";
 import { emptyService as emptySourceControl, type PullRequestContext } from "./source-control";
 import type { TriggerAdmission } from "./triggers/trigger-observation-admission";

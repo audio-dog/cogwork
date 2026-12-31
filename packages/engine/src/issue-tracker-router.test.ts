@@ -10,7 +10,7 @@ import { GitHubClient, type RawIssue } from "./github/client";
 import { IssueTracker } from "./issue-tracker";
 import { routedLayer } from "./issue-tracker-router";
 import { LinearClient } from "./linear/client";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { runCriticalCaller } from "./testing/request-caller";
 
 const id = (value: string) => WorkItemId.make(value);

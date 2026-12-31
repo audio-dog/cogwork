@@ -21,8 +21,8 @@ import {
   type PerformanceVerdict,
   performanceVerdictFingerprint,
 } from "./performance-issue-filer";
-import type { RegistryState } from "./projector";
-import { WorkspaceRegistry } from "./registry-service";
+import type { RegistryState } from "./projects/projector";
+import { WorkspaceRegistry } from "./projects/registry-service";
 import { Scheduler, type SchedulerState } from "./scheduler";
 
 type HealthSignalPerformanceVerdict = Extract<PerformanceVerdict, { readonly kind: "health-signal" }>;

@@ -20,8 +20,8 @@ import * as Struct from "effect/Struct";
 
 import { externalHarnessDeclaration } from "./external-harness-runtime";
 import type { HarnessRequest, HarnessRunner } from "./harness";
-import type { RegisteredWorkspace } from "./projector";
-import { emptyRegistry } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
+import { emptyRegistry } from "./projects/projector";
 import { RunLedger } from "./run-ledger";
 import { RunRecorder } from "./run-recorder";
 import { emptyService as emptySourceControl } from "./source-control";

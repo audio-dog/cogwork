@@ -13,7 +13,7 @@ import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import type { WorkspaceIssueTrackerBinding } from "./projector";
+import type { WorkspaceIssueTrackerBinding } from "./projects/projector";
 import type { RequestCaller } from "./request-budget";
 import type { ReadFreshness } from "./shared-read";
 

@@ -10,7 +10,7 @@ import { WorktreeManager } from "./git/worktree";
 import { recordForPullRequest } from "./git/worktree-link-key";
 import { baseBranchOf } from "./git/worktree-settings";
 import { IssueTracker } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
+import type { RegisteredWorkspace } from "./projects/projector";
 import { type OpenPullRequest, SourceControlProvider } from "./source-control";
 import { blockerPullRequests, type StackPullRequest } from "./stack-selection";
 import { stackPullRequestOf } from "./stacks/tracker-trigger-source-stack";

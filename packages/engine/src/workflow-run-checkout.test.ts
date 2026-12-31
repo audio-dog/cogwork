@@ -23,7 +23,7 @@ import { managerLayer, WorktreeManager } from "./git/worktree";
 import { WorktreeError } from "./git/worktree-error";
 import { WorktreeFs, type WorktreeFsService } from "./git/worktree-fs";
 import { HarnessError } from "./harness";
-import { emptyRegistry } from "./projector";
+import { emptyRegistry } from "./projects/projector";
 import { RunLedger } from "./run-ledger";
 import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import { admission } from "./workflow-run-admissions-fixtures";

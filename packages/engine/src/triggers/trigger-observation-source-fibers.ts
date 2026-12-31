@@ -11,8 +11,8 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
 import { DaemonEventBus } from "../daemon-event-bus";
-import type { RegistryState } from "../projector";
-import { WorkspaceRegistry } from "../registry-service";
+import type { RegistryState } from "../projects/projector";
+import { WorkspaceRegistry } from "../projects/registry-service";
 import { Workflows } from "../workflow";
 import { providerPollInterval } from "./provider-trigger-source";
 import type { Admit } from "./trigger-observation-admit";

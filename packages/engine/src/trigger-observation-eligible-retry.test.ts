@@ -7,8 +7,8 @@ import { TestClock } from "effect/testing";
 import { Coordination, makeCoordination } from "./coordination";
 import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
-import { emptyRegistry } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { emptyRegistry } from "./projects/projector";
+import { readOnlyRegistry, WorkspaceRegistry } from "./projects/registry-service";
 import { make } from "./triggers/trigger-observation";
 import type { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import {

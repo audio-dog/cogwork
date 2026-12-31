@@ -31,8 +31,12 @@ import {
   type IssueTrackerService,
 } from "./issue-tracker";
 import { PluginManager } from "./plugin";
-import { emptyRegistry, type RegistryState } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } from "./registry-service";
+import { emptyRegistry, type RegistryState } from "./projects/projector";
+import {
+  readOnlyRegistry,
+  WorkspaceRegistry,
+  type WorkspaceRegistryService,
+} from "./projects/registry-service";
 import { layer as runControlLayer } from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { SlackWrite } from "./slack-write";

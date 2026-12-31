@@ -24,7 +24,7 @@ import { PullRequestReadiness, WorktreeManager } from "./git/worktree";
 import type { HarnessRequest } from "./harness";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
-import { emptyRegistry, type RegisteredWorkspace } from "./projector";
+import { emptyRegistry, type RegisteredWorkspace } from "./projects/projector";
 import { belowBranch, openPullRequestIn, stackedOnBelow } from "./pull-request-publication-fixtures";
 import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";

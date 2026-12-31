@@ -15,8 +15,8 @@ import * as Ref from "effect/Ref";
 
 import { Coordination, type CoordinationView } from "../coordination";
 import { IssueTracker, type TrackerItem } from "../issue-tracker";
-import type { RegisteredWorkspace } from "../projector";
-import { WorkspaceRegistry } from "../registry-service";
+import type { RegisteredWorkspace } from "../projects/projector";
+import { WorkspaceRegistry } from "../projects/registry-service";
 import { RequestCaller } from "../request-budget";
 import { Workflows } from "../workflow";
 import { providerPollInterval, providerSubject } from "./provider-trigger-source";

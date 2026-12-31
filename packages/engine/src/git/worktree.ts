@@ -9,7 +9,7 @@ import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
 import * as TxReentrantLock from "effect/TxReentrantLock";
 
-import type { RegisteredWorkspace } from "../projector";
+import type { RegisteredWorkspace } from "../projects/projector";
 import { itemBranch, removeItemWorktree } from "../worktree-item";
 import { branchPushes } from "../worktree-push";
 import { type BranchDivergence, Git, GitError, type GitOperationInProgress, type WorktreeEntry } from "./git";

@@ -17,9 +17,9 @@ import { DaemonEventBus, DaemonEventInput, runActivityStream } from "./daemon-ev
 import { controlStoreWithDiagnostics, DaemonEventPublisher, readyToMergeEvents } from "./event-publisher";
 import { HarnessReadinessCache } from "./harness-readiness";
 import { PluginManager } from "./plugin";
-import type { RegistryState } from "./projector";
+import type { RegistryState } from "./projects/projector";
+import { WorkspaceRegistry } from "./projects/registry-service";
 import { schedulerStatsOf, workspaceStatesOf } from "./read-model";
-import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
 import { RunRecorder } from "./run-recorder";
 import { Scheduler } from "./scheduler";

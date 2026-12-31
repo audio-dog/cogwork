@@ -16,8 +16,8 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 
-import type { RegisteredWorkspace } from "../projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
+import type { RegisteredWorkspace } from "../projects/projector";
+import { readOnlyRegistry, WorkspaceRegistry } from "../projects/registry-service";
 import { SourceControlProvider } from "../source-control";
 import { runCriticalCaller } from "../testing/request-caller";
 import { GitHubClient, type RawIssueComment, type RawPull } from "./client";
