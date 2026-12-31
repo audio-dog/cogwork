@@ -221,10 +221,10 @@ export const make = (
         const published = (yield* publishedSubscriptions()).find((candidate) =>
           startsSamePublishedTrigger(candidate, admission),
         );
-        if (source === undefined || published === undefined) return notRead;
+        if (published === undefined) return notRead;
         const lapse = yield* ownershipLapse(admission);
         if (lapse !== null) return Recheck.Waiting({ reason: lapse });
-        if (!source.readItem) return notRead;
+        if (!source?.readItem) return notRead;
         return yield* source.readItem(admission.event, published).pipe(
           Effect.flatMap((read) => recheckRead(published, admission, read)),
           Effect.catchTag("SourceFailure", waitingAfterFailedRead),
