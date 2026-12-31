@@ -1,0 +1,19 @@
+configs/lint/tests/deletion-list-triggers.test.mjs
+  s_b34982db3d4285::t_cec184ea4f0658 15,42-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ba87f6321d7a15fa13671d12ae032db347c2de9a",
+  "prompts": {},
+  "sessions": {
+    "s_b34982db3d4285": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0c75d8cd-b0e4-4bf5-bcb6-14ac7492cb94",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
