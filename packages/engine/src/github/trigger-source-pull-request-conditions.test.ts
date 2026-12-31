@@ -107,6 +107,38 @@ describe("GitHub pull request Condition state", () => {
       ),
   );
 
+  const checkRun = (name: string, conclusion: string, startedAtMillis: number) => ({
+    name,
+    status: "completed",
+    conclusion,
+    startedAtMillis,
+    completedAtMillis: startedAtMillis + 1,
+  });
+
+  it.effect("does not report a cancelled check that a later run of the same check replaced", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const reports = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
+        .observe(conditionSubscriptions)
+        .pipe(Stream.take(1), Stream.runCollect);
+
+      assert.deepStrictEqual(conditionsOf(reports), [[["checks:head-sha:test:failure", 11]]]);
+    }).pipe(
+      Effect.provide(
+        pullClientLayer({
+          listPulls: () => Effect.succeed([trustedPull]),
+          getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),
+          listCheckRuns: () =>
+            Effect.succeed([
+              checkRun("prototype-states", "success", 20),
+              checkRun("prototype-states", "cancelled", 1),
+              checkRun("test", "failure", 10),
+            ]),
+        }),
+      ),
+    ),
+  );
+
   const getPullCleanThenDirty: Mock<GetPull> = vi.fn<GetPull>((_target, number) =>
     Effect.succeed(pullDetail(number, getPullCleanThenDirty.mock.calls.length > 1 ? "dirty" : "clean")),
   );

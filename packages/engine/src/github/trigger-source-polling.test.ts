@@ -88,7 +88,15 @@ describe("GitHub Trigger sources", () => {
     query?.label === undefined ? changedOnce(target, query) : Effect.succeed([issue(1), issue(2)]);
   const labelEventsFailingOnce = vi
     .fn<GitHubClientService["listIssueEvents"]>((_target, number) =>
-      Effect.succeed([{ id: number, event: "labeled", labelName: "needs-triage", createdAtMillis: number }]),
+      Effect.succeed([
+        {
+          id: number,
+          event: "labeled",
+          labelName: "needs-triage",
+          actorLogin: "maintainer",
+          createdAtMillis: number,
+        },
+      ]),
     )
     .mockReturnValueOnce(
       Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "issue read failed" })),
@@ -242,7 +250,15 @@ describe("GitHub Trigger sources", () => {
           ...issueReads,
           listIssues: () => Effect.succeed([issue(1), issue(2)]),
           listIssueEvents: () =>
-            Effect.succeed([{ id: 1, event: "labeled", labelName: "needs-triage", createdAtMillis: 1_500 }]),
+            Effect.succeed([
+              {
+                id: 1,
+                event: "labeled",
+                labelName: "needs-triage",
+                actorLogin: "maintainer",
+                createdAtMillis: 1_500,
+              },
+            ]),
           listTriggerComments: () => Effect.succeed([]),
         }),
       ),

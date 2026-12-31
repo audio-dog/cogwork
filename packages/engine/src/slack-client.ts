@@ -12,7 +12,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import type { ConnectionStoreService } from "./connection";
+import type { ConnectionStoreService } from "./connections/connection";
 import { readJsonEventStream } from "./json-event-stream";
 import { retryAfterWait } from "./request-budget";
 import { SourceFailure } from "./trigger-source";

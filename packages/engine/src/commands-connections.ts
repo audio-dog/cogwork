@@ -15,7 +15,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import { publishAfter, publishPluginMutation } from "./commands";
-import { ConnectionStore, type ConnectionStoreService } from "./connection";
+import { ConnectionStore, type ConnectionStoreService } from "./connections/connection";
 import { ControlStore } from "./control-store";
 import { CredentialStore, type StoredCredential } from "./credential-store";
 import { DaemonEventPublisher } from "./event-publisher";

@@ -14,7 +14,7 @@ import * as Schema from "effect/Schema";
 
 import { Coordination, type CoordinationService, fold } from "./coordination";
 import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
-import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
+import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker/issue-tracker";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { make } from "./trigger-observation";

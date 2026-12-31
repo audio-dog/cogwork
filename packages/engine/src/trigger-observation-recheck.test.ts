@@ -13,7 +13,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { clockEntries } from "./clock-source";
 import { make as makeDaemonEventBus } from "./daemon-event-bus";
-import { makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
+import { makeEmpty as makeEmptyIssueTracker } from "./issue-tracker/issue-tracker";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry } from "./registry-service";
 import { scriptedSource } from "./scripted-source";

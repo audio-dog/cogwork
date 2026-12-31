@@ -1,5 +1,6 @@
 import { keyOf, ParkReason, type WorkflowCatalogKey, type WorkItemKey } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as PubSub from "effect/PubSub";
 
@@ -233,7 +234,19 @@ export const make = (
       Effect.provideService(RequestCaller, "live-recheck"),
     );
 
-    return { admit, recheck, publishedSubscriptions };
+    const openReason = Effect.fn("TriggerObservation.openReason")(
+      function* ({ event, subscription }: TriggerAdmission) {
+        if (!conditionEntries.has(event.entry)) return Option.none<string>();
+        const source = sources.find((candidate) => ownsEntry(candidate, event.entry));
+        const holds = yield* source?.stillHolds?.(event, subscription) ?? Effect.succeed(false);
+        return holds ? Option.some("the condition is still true") : Option.none<string>();
+      },
+      Effect.catchTag("SourceFailure", ({ message }) =>
+        Effect.succeedSome(`Cogwork could not read the item after the Run: ${message}`),
+      ),
+    );
+
+    return { admit, recheck, openReason, publishedSubscriptions };
   });
 
 export type Admit = Effect.Success<ReturnType<typeof make>>["admit"];

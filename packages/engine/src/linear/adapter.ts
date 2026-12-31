@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import { IssueTracker, type IssueTrackerService } from "../issue-tracker";
+import { IssueTracker, type IssueTrackerService } from "../issue-tracker/issue-tracker";
 import { LinearClient, type LinearClientService } from "./client";
 import { issueActionsOf, issueReadsOf } from "./host";
 
@@ -17,6 +17,7 @@ const make = (client: LinearClientService) => {
     readTriggerProse: reads.readTriggerProse,
     labelAppliedAt: reads.labelAppliedAt,
     openBlockerIds: reads.openBlockerIds,
+    labelTimesAndBlockers: reads.labelTimesAndBlockers,
     listLabels: reads.listLabels,
     assignees: reads.assignees,
     createIssue: actions.createIssue,

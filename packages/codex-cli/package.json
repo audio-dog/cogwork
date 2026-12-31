@@ -15,6 +15,7 @@
   "dependencies": {
     "@cogwork/contracts": "workspace:*",
     "@cogwork/engine": "workspace:*",
+    "@cogwork/harness-codex": "workspace:*",
     "@tanstack/ai": "catalog:",
     "@tanstack/ai-codex": "catalog:",
     "@tanstack/ai-sandbox": "catalog:",

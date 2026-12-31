@@ -17,7 +17,7 @@ import {
   IssueTrackerError,
   type IssueTrackerService,
   makeEmpty as makeEmptyIssueTracker,
-} from "./issue-tracker";
+} from "./issue-tracker/issue-tracker";
 import { emptyRegistry } from "./projector";
 import { RunLedger, type RunLedgerService } from "./run-ledger";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";

@@ -93,19 +93,15 @@ Attach to the real Electron window over the Chrome DevTools Protocol instead.
    - **Read the main process and the engine daemon in `<Data folder>/desktop/logs/main.log`.** The
      MCP server reaches only the window.
 
-   `.mcp.json` pins the version and sets `--no-page-id-routing` for the two servers: the app has
-   one window, so a call needs no page id. Keep the two lines the same, except the port. With `@latest`, version 1.8.0 made the page id necessary on each call, and
-   nothing in this repository changed. Read the release notes before you change the version.
+   `.mcp.json` pins the version for the two servers and sets two flags. `--no-page-id-routing`: the
+   app has one window, so a call needs no page id. `--no-usage-statistics`: the tool sends no usage
+   statistics to Google. Keep the two entries the same, except the port. With `@latest`, version
+   1.8.0 made the page id necessary on each call, and nothing in this repository changed. Read the
+   release notes before you change the version, and change it in
+   `configs/lint/tests/agent-check-mcp.test.mjs` too.
 
-   The server is declared once per harness, in each harness's own project scope. Only
-   `<repo>/.mcp.json` exists, for Claude Code. `<repo>/.codex/config.toml` is the place for Codex,
-   and that file does not exist yet. When a second harness gets the server, keep the files in
-   step — there is no shared location, and `.agents/` is not one: nothing scans that tree for an
-   MCP server yet.
-
-   `.mcp.json` cannot move into `.claude/`. Project scope is that one path, no setting relocates it,
-   and the `.claude` directory reference states the constraint outright: "Lives at the project root,
-   not inside `.claude/`".
+   [`docs/agents/agent-check.md`](../../docs/agents/agent-check.md) says where the servers are
+   declared for each Harness.
 
 `chrome-devtools-mcp` supports Chrome officially, not Electron. It works here because Electron 43
 ships Chromium 150, well clear of the Chromium 144 floor that its `Target.getDevToolsTarget` call

@@ -24,7 +24,11 @@ import * as TestClock from "effect/testing/TestClock";
 import { clockSource } from "./clock-source";
 import { type CoordinationService, fold } from "./coordination";
 import { make as makeDaemonEventBus } from "./daemon-event-bus";
-import { IssueTrackerError, makeEmpty as makeEmptyIssueTracker, type TrackerItem } from "./issue-tracker";
+import {
+  IssueTrackerError,
+  makeEmpty as makeEmptyIssueTracker,
+  type TrackerItem,
+} from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { readOnlyRegistry } from "./registry-service";
 import type { TriggerAdmission } from "./trigger-observation-admission";

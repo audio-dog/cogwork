@@ -14,7 +14,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
-import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
+import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { RunLedger } from "./run-ledger";
 import type { TriggerAdmission } from "./trigger-observation-admission";
