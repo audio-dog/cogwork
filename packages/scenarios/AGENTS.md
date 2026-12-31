@@ -24,9 +24,13 @@ cannot reach the app or the data of the person.
 - **GitHub.** `github` (the fixture) is a fake GitHub that holds one repository, `acme/example`. The
   instance reaches it through an HTTPS proxy with a Scenario certificate authority: the app runs its
   real GitHub adapter and sees only HTTP answers. The fake sits at the network edge, not at the
-  Engine ports (ADR 0004), so the built app carries no fake code path. Every other host is refused.
+  Engine ports (ADR 0004), so the built app carries no fake code path.
   Use `github.openPullRequest`, `github.failCheck`, and `github.comment` to change the repository,
   and `github.comments` to read what Cogwork wrote.
+- **Other hosts.** `api2.cursor.sh` is a fake too (`src/fake-cursor-api.mjs`): each key is a Cursor
+  account that is signed in, with no limit. A different provider gets its fake in the same way, as a
+  handler that an ability adds for its host. The proxy refuses each host with no fake, and
+  `cogwork.refusedRequests()` gives the list of the refused requests.
 - **Harness CLIs.** `claude`, `codex`, and `agent` are the fake CLIs of the Harness packages
   (`packages/*/src/fixtures/fake-*.mjs`). `PATH` holds only the fake CLIs and the system folders, so
   a Scenario makes no model call. `COGWORK_SKIP_LOGIN_SHELL=1` tells the desktop app to keep that
@@ -214,9 +218,10 @@ folder is new, the home is empty, and GitHub is the fake one.
   holds the sign-in. The CLI reads and renews the sign-in in its own place, and the command reads no
   credential of a Harness. The agent does not get the settings, the MCP servers, the hooks, the Git
   settings or the `gh` login of the person.
-- **The network.** The proxy of the instance also lets the hosts of the model through. Each other
-  host stays refused for Claude Code and Cursor. The Engine does not give Codex the proxy variables,
-  so in a live run the real `codex` and its commands reach each host directly.
+- **The network.** The proxy of the instance also lets the hosts of the model through, and it has no
+  fake `api2.cursor.sh`. Each other host stays refused for Claude Code and Cursor. The Engine does not
+  give Codex the proxy variables, so in a live run the real `codex` and its commands reach each host
+  directly.
 
 | `--harness`          | The sign-in                                                                           | Hosts                                      |
 | -------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------ |
