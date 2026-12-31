@@ -18,7 +18,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
-import { ConnectionStore, type ConnectionStoreService } from "./connection";
+import { ConnectionStore, type ConnectionStoreService } from "./connections/connection";
 import { readJsonEventStream } from "./json-event-stream";
 import {
   SlackClient,

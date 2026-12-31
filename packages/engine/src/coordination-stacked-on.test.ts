@@ -27,7 +27,7 @@ import {
   layer as coordinationWritesLayer,
   withWriteSignals,
 } from "./coordination-writes";
-import { IssueTracker, IssueTrackerError, makeEmpty } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError, makeEmpty } from "./issue-tracker/issue-tracker";
 import { withParkNotices } from "./park-notice";
 import type { RegisteredWorkspace } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";

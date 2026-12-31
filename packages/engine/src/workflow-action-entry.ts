@@ -14,7 +14,11 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { Coordination } from "./coordination";
-import { type IssueTrackerActionService, IssueTrackerError, type IssueTrackerService } from "./issue-tracker";
+import {
+  type IssueTrackerActionService,
+  IssueTrackerError,
+  type IssueTrackerService,
+} from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
 import type { RequestCaller } from "./request-budget";
 import type { RunLedger } from "./run-ledger";

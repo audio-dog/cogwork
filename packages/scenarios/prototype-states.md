@@ -14,8 +14,8 @@ pnpm --filter @cogwork/scenarios prototype-states src/prototype-states-settings-
 ```
 
 - `pnpm scenarios` does not run the prototype Scenarios: they take about 12 minutes. The CI workflow
-  "Prototype States" runs them when the desktop app, this package, `packages/ui` or the lockfile
-  changes, and it uploads the pictures.
+  "Prototype States" runs them on one commit when a person or an agent starts it, and it uploads the
+  pictures: `gh workflow run prototype-states.yml -f commit=<full SHA>`. No pull request starts it.
 - The pictures are in `packages/scenarios/test-results/<Scenario>/<state ID>.png`. Each run erases that
   folder; give a run its own folder with `--output=<folder>`.
 - One entry of a prototype Scenario is one state:

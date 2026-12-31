@@ -177,3 +177,5 @@ A claim here gists a decision; the decision itself lives in exactly one place.
 - The issue tracker — every live map and its decision tickets. See
   [`docs/agents/issue-tracker.md`](./issue-tracker.md). The live map of the rework is
   [Wayfinder map: chat-first Cogwork and agent-driven Workflows](https://github.com/audio-dog/cogwork/issues/1510).
+
+Proves: PD-01, PD-15, PD-17, PD-18, PD-19, PD-20, PD-21, PD-22

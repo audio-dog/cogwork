@@ -1,8 +1,6 @@
 import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Result from "effect/Result";
 
-import type { PullRequestState } from "../source-control";
 import { GitHubClient } from "./client";
 import { fetchLayer, jsonResponse, repo } from "./client-fixtures";
 
@@ -179,56 +177,6 @@ describe("GitHub pull request reads", () => {
     }).pipe(Effect.provide(fetchLayer(pullDetailFetch))),
   );
 
-  const respondingWith = (response: Response) =>
-    vi.fn<typeof globalThis.fetch>(() => Promise.resolve(response));
-
-  const pullState = (fields: { readonly state: string; readonly merged: boolean }) => ({
-    head: { ref: "1451-work-item" },
-    base: { ref: "main" },
-    merge_commit_sha: "test-merge-sha",
-    merged_at: "2026-12-02T10:00:00Z",
-    ...fields,
-  });
-  const branches = { headBranch: "1451-work-item", baseBranch: "main" };
-
-  it.effect.each([
-    {
-      case: "reads an open pull request as open",
-      response: jsonResponse(pullState({ state: "open", merged: false })),
-      outcome: Result.succeed<PullRequestState>({ ...branches, state: "open" }),
-    },
-    {
-      case: "reads a pull request closed without a merge as closed",
-      response: jsonResponse(pullState({ state: "closed", merged: false })),
-      outcome: Result.succeed<PullRequestState>({ ...branches, state: "closed" }),
-    },
-    {
-      case: "reads a merged pull request as merged, with its merge commit",
-      response: jsonResponse(pullState({ state: "closed", merged: true })),
-      outcome: Result.succeed<PullRequestState>({
-        ...branches,
-        state: "merged",
-        mergeCommit: "test-merge-sha",
-        mergedAtMillis: Date.parse("2026-12-02T10:00:00Z"),
-      }),
-    },
-    {
-      case: "fails a failed read of a pull request state, and does not report closed",
-      response: jsonResponse({ message: "Not Found" }, 404),
-      outcome: Result.fail("unavailable: GitHub request failed (404)"),
-    },
-  ])("$case", ({ response, outcome }) =>
-    Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      const result = yield* Effect.result(client.getPullState(repo, 1451));
-
-      assert.deepStrictEqual(
-        Result.mapError(result, ({ reason, message }) => `${reason}: ${message}`),
-        outcome,
-      );
-    }).pipe(Effect.provide(fetchLayer(respondingWith(response)))),
-  );
-
   it.effect.each([
     { status: "ahead", contains: true },
     { status: "identical", contains: true },
@@ -307,6 +255,31 @@ describe("GitHub pull request states", () => {
         ["POST https://api.github.com/graphql"],
       );
     }).pipe(Effect.provide(fetchLayer(statesFetch))),
+  );
+
+  it.effect("reads one merged pull request with its merge commit", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+
+      assert.deepStrictEqual(yield* client.getPullState(repo, 1452), {
+        headBranch: "1452-work-item",
+        baseBranch: "main",
+        state: "merged",
+        mergeCommit: "test-merge-sha",
+        mergedAtMillis: Date.parse("2026-12-02T10:00:00Z"),
+      });
+    }).pipe(Effect.provide(fetchLayer(statesFetch))),
+  );
+
+  it.effect(
+    "fails the read of one pull request that GitHub does not give, and does not report it closed",
+    () =>
+      Effect.gen(function* () {
+        const client = yield* GitHubClient;
+        const failure = yield* Effect.flip(client.getPullState(repo, 1453));
+
+        assert.strictEqual(failure.reason, "unavailable");
+      }).pipe(Effect.provide(fetchLayer(statesFetch))),
   );
 
   const emptyStatesFetch = vi.fn<typeof globalThis.fetch>(() =>

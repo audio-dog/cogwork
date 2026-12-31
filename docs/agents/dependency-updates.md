@@ -149,3 +149,5 @@ When TanStack AI releases the live turn, do not make the patches again. Delete e
 
 Done when the four patches name the installed versions and the proof passes, or when each item of the
 list is deleted.
+
+Proves: PT-03

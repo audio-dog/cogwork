@@ -6,7 +6,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 
-import { IssueTrackerError, type TrackerItem } from "../issue-tracker";
+import { IssueTrackerError, type TrackerItem } from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "../projector";
 import {
   makeWorkspaceObservation,

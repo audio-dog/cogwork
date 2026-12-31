@@ -32,7 +32,7 @@ import {
 } from "electron";
 
 import appIdentity from "../../app-identity.json";
-import { adoptDataFolder } from "./data-folder";
+import { lockDataFolder } from "./data-folder";
 import { resolveDesktopEnvironment } from "./desktop-environment";
 import {
   createDesktopNotifications,
@@ -60,7 +60,7 @@ import {
   type WindowPreferencesStoreService,
 } from "./window-preferences";
 
-const dataFolder = adoptDataFolder();
+const { dataFolder, hasSingleInstanceLock } = lockDataFolder(app);
 const path: Path.Path = Path.Path.pipe(Effect.provide(NodePath.layer), Effect.runSync);
 startMainLogging(dataFolder.cache.desktopLog);
 
@@ -368,7 +368,7 @@ const bootstrap = () => {
   void app.whenReady().then(startShell);
 };
 
-if (app.requestSingleInstanceLock()) {
+if (hasSingleInstanceLock) {
   bootstrap();
 } else {
   app.quit();

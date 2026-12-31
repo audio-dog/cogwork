@@ -161,22 +161,27 @@ query ClosingReferences($owner: String!, $name: String!, $cursor: String) {
 
 export const pullAliasesPerQuery = 100;
 
-const pullRequestAliasesQuery = (operation: string, selection: string, count: number) => {
+export const numberAliasesQuery = (
+  operation: string,
+  field: "issue" | "pullRequest",
+  selection: string,
+  count: number,
+) => {
   const indexes = Array.from({ length: count }, (_, index) => index);
   const variables = indexes.map((index) => `, $number${index}: Int!`).join("");
-  const pulls = indexes
-    .map((index) => `    pull${index}: pullRequest(number: $number${index}) {${selection}\n    }`)
+  const items = indexes
+    .map((index) => `    ${field}${index}: ${field}(number: $number${index}) {${selection}\n    }`)
     .join("\n");
   return `
 query ${operation}($owner: String!, $name: String!${variables}) {
   repository(owner: $owner, name: $name) {
-${pulls}
+${items}
   }
 }`;
 };
 
 export const pullClosingReferencesQuery = (count: number) =>
-  pullRequestAliasesQuery("PullClosingReferences", closingReferencesFields, count);
+  numberAliasesQuery("PullClosingReferences", "pullRequest", closingReferencesFields, count);
 
 const pullStateFields = `
       number
@@ -187,9 +192,9 @@ const pullStateFields = `
       mergeCommit { oid }`;
 
 export const pullStatesQuery = (count: number) =>
-  pullRequestAliasesQuery("PullStates", pullStateFields, count);
+  numberAliasesQuery("PullStates", "pullRequest", pullStateFields, count);
 
-export const pullNumbersVariables = (repo: GitHubRepoRef, numbers: ReadonlyArray<number>) =>
+export const numberAliasesVariables = (repo: GitHubRepoRef, numbers: ReadonlyArray<number>) =>
   Object.fromEntries([
     ["owner", repo.owner],
     ["name", repo.name],

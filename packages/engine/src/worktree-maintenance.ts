@@ -4,7 +4,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
@@ -51,7 +51,10 @@ const ownedWorktreePaths = Effect.fn("WorktreeMaintenance.ownedWorktreePaths")(f
     ({ branch, workspace: runWorkspace }) => retainedRunPaths(workspaceById.get(runWorkspace), branch),
     { concurrency: 1 },
   );
-  return retained.flat();
+  const runningHere = running.filter((run) => run.workspace === workspace.config.id && run.branch !== null);
+  const entries = yield* (yield* WorktreeManager).list(workspace);
+  const held = entries.filter((entry) => runningHere.some(({ branch }) => branch === entry.branch));
+  return [...retained.flat(), ...held.map(({ path }) => path)];
 });
 
 const activeBranches = Effect.fn("WorktreeMaintenance.activeBranches")(function* (

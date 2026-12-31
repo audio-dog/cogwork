@@ -128,7 +128,7 @@ const fillInstance = async (folder, live, options) => {
         ? symlink(live.cliPath, path.join(bin, name))
         : writeExecutable(
             path.join(bin, name),
-            `#!/bin/sh\nFAKE_HARNESS_TURN='${turn}' exec '${process.execPath}' '${path.join(repository, cli)}' "$@"\n`,
+            `#!/bin/sh\nFAKE_HARNESS_TURN='${turn}' exec '${process.execPath}' --use-env-proxy '${path.join(repository, cli)}' "$@"\n`,
           ),
     ),
   );

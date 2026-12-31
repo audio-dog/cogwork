@@ -13,6 +13,16 @@ describe("harness registration", () => {
           runners.map((runner) => runner.name),
           ["provider", "cursor", "claude", "claude-ramp-router", "codex"],
         );
+      }),
+    );
+
+    it.effect("[AS-7601] registers each external Harness, and Ramp Router names its stored key", () =>
+      Effect.gen(function* () {
+        const runners = yield* harnessRunners;
+        assert.includeMembers(
+          runners.map((runner) => runner.name),
+          ["cursor", "claude", "claude-ramp-router", "codex"],
+        );
         assert.deepStrictEqual(
           runners.find((runner) => runner.name === "claude-ramp-router")?.authentication,
           { mode: "byok", reference: "Ramp Router key in the Credential store" },
