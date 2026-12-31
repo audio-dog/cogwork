@@ -11,7 +11,9 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
+import { CogworkThreadEvent, cogworkPlugin } from "./cogwork-events";
 import type { ThreadCursor, ThreadEvent } from "./thread-event";
+import { InputOutcome, OperationEnd, type ThreadTurn, trackTurns } from "./thread-turns";
 
 type InputMessage = string | Array<ContentPart>;
 
@@ -28,8 +30,20 @@ export interface ThreadFailedInput {
   readonly reason: string;
 }
 
+export interface ThreadFact {
+  readonly cursor: ThreadCursor;
+  readonly turnId: string | null;
+  readonly at: Date | null;
+  readonly source: "plugin" | "adapter";
+  readonly name: string;
+  readonly value: unknown;
+}
+
 export interface ThreadTimeline {
   readonly messages: ReadonlyArray<UIMessage>;
+  readonly turns: ReadonlyArray<ThreadTurn>;
+  readonly runningOperations: ReadonlyArray<string>;
+  readonly facts: ReadonlyArray<ThreadFact>;
   readonly pendingInputs: ReadonlyArray<ThreadPendingInput>;
   readonly failedInputs: ReadonlyArray<ThreadFailedInput>;
   readonly cursor: ThreadCursor | null;
@@ -41,24 +55,56 @@ const harnessEvent = <const Name extends string, const Fields extends Schema.Str
 ) =>
   Schema.Struct({
     name: Schema.tag(name),
-    value: Schema.Struct({ inputId: Schema.String, ...value }),
+    value: Schema.Struct(value),
     timestamp: Schema.optional(Schema.Finite),
   });
 
-const HarnessInputEvent = Schema.Union([
+const HarnessThreadEvent = Schema.Union([
   harnessEvent("harness.input.accepted", {
+    inputId: Schema.String,
     op: Schema.String,
     message: Schema.optional(Schema.Union([Schema.String, Schema.Array(Schema.Unknown)])),
   }),
-  harnessEvent("harness.input.applied", {}),
+  harnessEvent("harness.input.applied", { inputId: Schema.String, operationId: Schema.String }),
   harnessEvent("harness.input.rejected", {
+    inputId: Schema.String,
     reason: Schema.String,
     offered: Schema.optional(Schema.Boolean),
   }),
-  harnessEvent("harness.input.settled", { outcome: Schema.String }),
+  harnessEvent("harness.input.settled", { inputId: Schema.String, outcome: InputOutcome }),
+  harnessEvent("harness.operation.started", { operationId: Schema.String }),
+  harnessEvent("harness.operation.finished", { operationId: Schema.String, status: OperationEnd }),
+  harnessEvent("harness.operation.resumed", {
+    operationId: Schema.String,
+    resumedFrom: Schema.optional(Schema.String),
+  }),
+  harnessEvent("harness.plugin.event", {
+    plugin: Schema.String,
+    name: Schema.String,
+    value: Schema.optional(Schema.Unknown),
+  }),
 ]).pipe(Schema.toTaggedUnion("name"));
 
-const decodeHarnessInputEvent = Schema.decodeUnknownOption(HarnessInputEvent);
+const decodeHarnessThreadEvent = Schema.decodeUnknownOption(HarnessThreadEvent);
+
+const AdapterFact = Schema.Struct({
+  name: Schema.String.check(Schema.isStartingWith("cogwork.")),
+  value: Schema.optional(Schema.Unknown),
+  timestamp: Schema.optional(Schema.Finite),
+});
+const decodeAdapterFact = Schema.decodeUnknownOption(AdapterFact);
+const decodeCogworkThreadEvent = Schema.decodeUnknownOption(CogworkThreadEvent);
+
+const RunChunk = Schema.Union([
+  Schema.Struct({ type: Schema.tag("RUN_STARTED") }),
+  Schema.Struct({ type: Schema.tag("RUN_FINISHED") }),
+  Schema.Struct({
+    type: Schema.tag("RUN_ERROR"),
+    message: Schema.String,
+    code: Schema.optional(Schema.String),
+  }),
+]).pipe(Schema.toTaggedUnion("type"));
+const decodeRunChunk = Schema.decodeUnknownOption(RunChunk);
 
 const ChunkOrigin = Schema.Struct({
   timestamp: Schema.optional(Schema.Finite),
@@ -76,9 +122,13 @@ const dateOf = (timestamp: number | undefined) =>
     Option.getOrUndefined,
   );
 
-interface MessageOrigin {
-  readonly id: string;
+interface EventOrigin {
   readonly createdAt: Date | undefined;
+  readonly operationId: string;
+}
+
+interface MessageOrigin extends EventOrigin {
+  readonly id: string;
 }
 
 interface ShownMessage {
@@ -86,8 +136,9 @@ interface ShownMessage {
   readonly view: UIMessage;
 }
 
-interface FoldPosition {
+interface FoldState {
   cursor: ThreadCursor | null;
+  processor: StreamProcessor;
 }
 
 // `StreamProcessor` copies each message of its list at a tool result, but it keeps the parts of a message
@@ -103,17 +154,26 @@ const isUnchanged = (before: UIMessage, after: UIMessage) => {
 
 const childKey = (runId: string, messageId: string | undefined) => `${runId}/${messageId}`;
 
+const makeProcessor = (initialMessages: Array<UIMessage>) =>
+  new StreamProcessor({
+    initialMessages,
+    // The default parser reads all the arguments of a tool call again at each delta, and no message shows
+    // the result: `input` comes from a separate parse at the end of the call.
+    jsonParser: { parse: () => undefined },
+  });
+
 export function makeThreadFold() {
-  // The default parser reads all the arguments of a tool call again at each delta, and no message shows
-  // the result: `input` comes from a separate parse at the end of the call.
-  const processor = new StreamProcessor({ jsonParser: { parse: () => undefined } });
+  const state: FoldState = { cursor: null, processor: makeProcessor([]) };
+  const turns = trackTurns();
   const operations = new Set<string>();
   const origins = new Map<string, MessageOrigin>();
-  const subagentTimes = new Map<string, Date | undefined>();
+  const subagentOrigins = new Map<string, EventOrigin>();
   const shown = new WeakMap<MessagePart, ShownMessage>();
   const pending = new Map<string, ThreadPendingInput>();
   const failed: Array<ThreadFailedInput> = [];
-  const position: FoldPosition = { cursor: null };
+  const runningOperations = new Set<string>();
+  const facts: Array<ThreadFact> = [];
+  const takenInputs = new Set<string>();
 
   function takePending(inputId: string) {
     const input = pending.get(inputId);
@@ -127,10 +187,44 @@ export function makeThreadFold() {
     failed.push({ inputId, message: input.message, reason });
   }
 
-  function foldCustom(chunk: ThreadEvent["chunk"]) {
-    const event = Option.getOrUndefined(decodeHarnessInputEvent(chunk));
+  function addFact(
+    { cursor, operationId }: ThreadEvent,
+    fact: Pick<ThreadFact, "source" | "name" | "value">,
+    timestamp: number | undefined,
+  ) {
+    const turnId = turns.turnIdOfFact(operationId) ?? null;
+    facts.push({ cursor, turnId, at: dateOf(timestamp) ?? null, ...fact });
+    const event = Option.getOrUndefined(decodeCogworkThreadEvent(fact));
     if (event === undefined) return;
-    HarnessInputEvent.match(event, {
+    CogworkThreadEvent.match(event, {
+      "turn-stopped": ({ value }) => turns.stopByPerson(value.turnId),
+      "cogwork.input.taken": ({ value }) => takenInputs.add(value.inputId),
+      "cogwork.reply.final": ({ value }) => turns.markFinalReply(operationId, value.messageId),
+    });
+  }
+
+  function removeOutput(operationId: string) {
+    const isOutput = ({ id, role }: UIMessage) =>
+      role !== "user" && origins.get(id)?.operationId === operationId;
+    const messages = state.processor.getMessages();
+    state.processor = makeProcessor(messages.filter((message) => !isOutput(message)));
+    // A turn that runs again can use the same ids again.
+    messages.filter(isOutput).forEach(({ id }) => origins.delete(id));
+    subagentOrigins.forEach((origin, key) => {
+      if (origin.operationId === operationId) subagentOrigins.delete(key);
+    });
+  }
+
+  function foldCustom(threadEvent: ThreadEvent) {
+    const adapterFact = Option.getOrUndefined(decodeAdapterFact(threadEvent.chunk));
+    if (adapterFact !== undefined) {
+      const { name, value, timestamp } = adapterFact;
+      addFact(threadEvent, { source: "adapter", name, value }, timestamp);
+      return;
+    }
+    const event = Option.getOrUndefined(decodeHarnessThreadEvent(threadEvent.chunk));
+    if (event === undefined) return;
+    HarnessThreadEvent.match(event, {
       "harness.input.accepted": ({ value: { inputId, op, message }, timestamp }) => {
         if (message === undefined) return;
         pending.set(inputId, {
@@ -141,63 +235,95 @@ export function makeThreadFold() {
           acceptedAt: dateOf(timestamp),
         });
       },
-      "harness.input.applied": ({ value: { inputId }, timestamp }) => {
+      "harness.input.applied": ({ value: { inputId, operationId }, timestamp }) => {
+        turns.start(operationId, inputId);
         const input = takePending(inputId);
         if (input === undefined) return;
-        processor.addUserMessage(input.message, inputId);
-        origins.set(inputId, { id: inputId, createdAt: dateOf(timestamp) });
+        state.processor.addUserMessage(input.message, inputId);
+        origins.set(inputId, { id: inputId, createdAt: dateOf(timestamp), operationId });
       },
       "harness.input.rejected": ({ value: { inputId, reason, offered } }) => {
         if (offered) return;
         fail(inputId, reason);
       },
-      "harness.input.settled": ({ value: { inputId, outcome } }) => fail(inputId, outcome),
+      "harness.input.settled": ({ value: { inputId, outcome }, timestamp }) => {
+        fail(inputId, outcome);
+        turns.settle(inputId, outcome, dateOf(timestamp));
+      },
+      "harness.operation.started": ({ value: { operationId } }) => runningOperations.add(operationId),
+      "harness.operation.finished": ({ value: { operationId, status }, timestamp }) => {
+        runningOperations.delete(operationId);
+        turns.finish(operationId, status, dateOf(timestamp));
+      },
+      "harness.operation.resumed": ({ value: { operationId, resumedFrom } }) => {
+        if (resumedFrom === undefined) return;
+        runningOperations.delete(resumedFrom);
+        const inputId = turns.resume(operationId, resumedFrom);
+        const keepsOutput = inputId === undefined || takenInputs.has(inputId);
+        if (keepsOutput) return;
+        removeOutput(resumedFrom);
+      },
+      "harness.plugin.event": ({ value: { plugin, name, value }, timestamp }) => {
+        if (plugin !== cogworkPlugin) return;
+        addFact(threadEvent, { source: "plugin", name, value }, timestamp);
+      },
     });
-  }
-
-  function keepFirstOrigin(id: string, origin: MessageOrigin) {
-    if (origins.has(id)) return;
-    origins.set(id, origin);
   }
 
   function startOperation(operationId: string) {
     if (operations.has(operationId)) return;
     operations.add(operationId);
     // Without this, output before `RUN_STARTED` goes into the last message of the operation before.
-    processor.prepareAssistantMessage();
+    state.processor.prepareAssistantMessage();
   }
 
-  function foldChunk({ chunk, cursor, operationId }: ThreadEvent) {
+  function foldRun({ chunk, cursor, operationId }: ThreadEvent, at: Date | undefined) {
+    const run = Option.getOrUndefined(decodeRunChunk(chunk));
+    if (run === undefined) return;
+    RunChunk.match(run, {
+      RUN_STARTED: () => turns.runStarted(operationId, at),
+      RUN_FINISHED: () => turns.runFinished(operationId, at),
+      RUN_ERROR: ({ message, code = null }) => turns.runFailed(operationId, { message, code, cursor }),
+    });
+  }
+
+  function foldChunk(event: ThreadEvent) {
+    const { chunk, cursor, operationId } = event;
     startOperation(operationId);
     const origin = Option.getOrElse(decodeChunkOrigin(chunk), (): typeof ChunkOrigin.Type => ({}));
     const at = dateOf(origin.timestamp);
     const { messageId, parentMessageId, subagentRunId, messages = [] } = origin;
-    if (subagentRunId !== undefined) {
+    if (subagentRunId === undefined) {
+      foldRun(event, at);
+    } else {
       [subagentRunId, childKey(subagentRunId, messageId), childKey(subagentRunId, parentMessageId)]
-        .filter((key) => !subagentTimes.has(key))
-        .forEach((key) => subagentTimes.set(key, at));
+        .filter((key) => !subagentOrigins.has(key))
+        .forEach((key) => subagentOrigins.set(key, { createdAt: at, operationId }));
     }
 
     const namedIds = [messageId, parentMessageId, ...messages.map(({ id }) => id)];
-    const before = processor.getMessages();
+    const before = state.processor.getMessages();
     // SAFETY: the host wrote a `StreamChunk` into the log. `StreamProcessor` ignores an unknown type.
-    processor.processChunk(chunk as StreamChunk);
-    processor.getMessages().forEach(({ id }, index) => {
-      // `StreamProcessor` gives a random id to a message that no chunk names, and a later chunk can
-      // rename that message in its place.
-      const renamed = before[index];
-      keepFirstOrigin(id, {
-        id: namedIds.includes(id) ? id : cursor,
-        createdAt: renamed ? origins.get(renamed.id)?.createdAt : at,
-      });
+    state.processor.processChunk(chunk as StreamChunk);
+    state.processor.getMessages().forEach(({ id }, index) => {
+      if (!origins.has(id)) {
+        // `StreamProcessor` gives a random id to a message that no chunk names, and a later chunk can
+        // rename that message in its place.
+        const renamed = before[index];
+        const first = renamed && origins.get(renamed.id);
+        origins.set(id, {
+          ...(first ?? { createdAt: at, operationId }),
+          id: namedIds.includes(id) ? id : cursor,
+        });
+      }
     });
   }
 
   function subagentOrigin(runId: string, id: string, index: number) {
-    const key = childKey(runId, id);
-    return subagentTimes.has(key)
-      ? { id, createdAt: subagentTimes.get(key) }
-      : { id: `${runId}-${index}`, createdAt: subagentTimes.get(runId) };
+    const named = subagentOrigins.get(childKey(runId, id));
+    return named
+      ? { id, createdAt: named.createdAt }
+      : { id: `${runId}-${index}`, createdAt: subagentOrigins.get(runId)?.createdAt };
   }
 
   function showPart(part: MessagePart): MessagePart {
@@ -209,7 +335,10 @@ export function makeThreadFold() {
     return { ...part, subagent: { ...part.subagent, messages: shownMessages } };
   }
 
-  function show(source: UIMessage, origin: MessageOrigin | undefined): ReadonlyArray<UIMessage> {
+  function show(
+    source: UIMessage,
+    origin: Pick<MessageOrigin, "id" | "createdAt"> | undefined,
+  ): ReadonlyArray<UIMessage> {
     const [firstPart] = source.parts;
     if (firstPart === undefined) return [];
     const known = shown.get(firstPart);
@@ -225,21 +354,35 @@ export function makeThreadFold() {
   }
 
   const carry = (event: ThreadEvent) =>
-    event.chunk.type === EventType.CUSTOM ? foldCustom(event.chunk) : foldChunk(event);
+    event.chunk.type === EventType.CUSTOM ? foldCustom(event) : foldChunk(event);
+
+  function showWithTurn(message: UIMessage) {
+    const origin = origins.get(message.id);
+    const turnId = origin && turns.turnIdOf(origin.operationId);
+    return show(message, origin).map((view) => ({ turnId, view }));
+  }
+
+  function timeline() {
+    const rows = state.processor.getMessages().flatMap(showWithTurn);
+    const rowsByTurn = Map.groupBy(rows, ({ turnId }) => turnId);
+    return {
+      messages: rows.map(({ view }) => view),
+      turns: turns.timeline((turnId) => rowsByTurn.get(turnId)?.map(({ view }) => view) ?? []),
+      runningOperations: [...runningOperations],
+      facts: [...facts],
+      pendingInputs: [...pending.values()],
+      failedInputs: [...failed],
+      cursor: state.cursor,
+    } satisfies ThreadTimeline;
+  }
 
   return {
     carry,
     apply: (event: ThreadEvent) => {
       carry(event);
-      position.cursor = event.cursor;
+      state.cursor = event.cursor;
     },
-    timeline: () =>
-      ({
-        messages: processor.getMessages().flatMap((message) => show(message, origins.get(message.id))),
-        pendingInputs: [...pending.values()],
-        failedInputs: [...failed],
-        cursor: position.cursor,
-      }) satisfies ThreadTimeline,
+    timeline,
   };
 }
 

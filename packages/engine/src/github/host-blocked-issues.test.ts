@@ -20,8 +20,16 @@ interface Answer {
   readonly moreEvents?: boolean;
 }
 
-const labeled = (name: string, createdAt: string, updatedAt = "2026-08-13T17:02:17Z") => ({
+const maintainer = { __typename: "User", login: "maintainer" };
+
+const labeled = (
+  name: string,
+  createdAt: string,
+  updatedAt = "2026-08-13T17:02:17Z",
+  actor = maintainer,
+) => ({
   createdAt,
+  actor,
   label: { name, updatedAt },
 });
 
@@ -48,7 +56,11 @@ const numbersIn = (body: string) =>
 
 const respondWith =
   (answerOf: (number: number) => Answer | "bad request"): ProviderResponder =>
-  (_request, body) => {
+  ({ url }, body) => {
+    if (url.endsWith("/user")) return Response.json({ login: "cogwork-account" });
+    if (url.endsWith("/permission")) {
+      return Response.json({ permission: url.includes("/maintainer/") ? "write" : "none" });
+    }
     const answers = numbersIn(body).map((number) => [number, answerOf(number)] as const);
     const issues = answers.flatMap(([number, answer]) =>
       answer === "bad request" ? [] : [[`issue${number}`, issueJson(number, answer)] as const],
@@ -64,7 +76,8 @@ const read = (issues: ReadonlyArray<number>, answerOf: (number: number) => Answe
     const reads = issueReadsOf(yield* GitHubClient);
     const ids = issues.map((number) => WorkItemId.make(`#${number}`));
     const found = yield* reads.labelTimesAndBlockers(workspace, ids, [label]);
-    return { found, requests: yield* transport.counted };
+    const sent = yield* transport.roundTrips;
+    return { found, requests: sent.filter(({ url }) => url.endsWith("/graphql")).length };
   }).pipe(Effect.provide(fetchLayer(transport.fetch)));
 };
 
@@ -86,10 +99,7 @@ describe("GitHub label times and blockers of many issues", () => {
           [
             WorkItemId.make("#1"),
             {
-              labelAppliedAt: new Map([
-                [label, appliedAtMillis],
-                ["bug", appliedAtMillis],
-              ]),
+              labelAppliedAt: new Map([[label, appliedAtMillis]]),
               openBlockerIds: ["#7", "acme/other#3"],
             },
           ],
@@ -112,6 +122,22 @@ describe("GitHub label times and blockers of many issues", () => {
       const { found } = yield* read([1, 2], (number) => (number === 1 ? answer : {}));
 
       assert.deepStrictEqual([...found.keys()], [WorkItemId.make("#2")]);
+    }),
+  );
+
+  it.effect.each([
+    { case: "a person with no write access", actor: { __typename: "User", login: "outside-user" } },
+    { case: "a bot with the login of a person", actor: { __typename: "Bot", login: "maintainer" } },
+  ])("does not permit a label that $case added last", ({ actor }) =>
+    Effect.gen(function* () {
+      const { found } = yield* read([1], () => ({
+        events: [labeled(label, "2026-12-01T10:00:00Z"), labeled(label, appliedAt, undefined, actor)],
+      }));
+
+      assert.deepStrictEqual(
+        found.get(WorkItemId.make("#1"))?.labelAppliedAt,
+        new Map([[label, "not-permitted"]]),
+      );
     }),
   );
 

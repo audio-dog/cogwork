@@ -36,8 +36,14 @@ When a failing required check that woke this follow-up turns out to be a baselin
 
 ## A CI-only failure
 
-Run the failing check's exact test or command at the head, with `<base>` integrated. If it passes, run it twice more. If it passes every time, the failure is **CI-only**: CI saw it, and this code does not produce it here. A timeout on a slow runner is the usual case. A test that fails here only because the Run sandbox blocks it (for example `listen EPERM`) is a sandbox limit, not a pass and not a fail: name it, and judge the check on the tests you could run.
+Run the failing check's exact test or command at the head, with `<base>` integrated. If it passes, run it twice more. If it passes every time, the failure is **CI-only**: CI saw it, and this code does not produce it here. A timeout on a slow runner is the usual case. A test that fails here only because the Run sandbox blocks it (for example `listen EPERM`) is a sandbox limit, not a pass and not a fail: name it, and judge the check on the tests you could run. When the sandbox blocks the failing test itself, and you find no cause in this PR's diff, a fresh CI run is the test: follow the steps below, and say that you could not run the test here.
 
-A CI-only failure is not this PR's defect, and it is not a baseline failure. Do not change code or raise a timeout to make it go away. Report it in the round summary: the check, the test, its CI duration or error, and your local result. Then commit whatever the round needs — at least the merge of `<base>` when the branch was behind — and publish it, so the push starts a fresh CI run. If you have nothing to commit, the round is a no-op that speaks: say that the check is CI-only, and ask a maintainer to re-run the job, with its link.
+A CI-only failure is not this PR's defect, and it is not a baseline failure. Do not change code or raise a timeout to make it go away. Report it in the round summary: the check, the test, its CI duration or error, and your local result. Then commit whatever the round needs — at least the merge of `<base>` when the branch was behind — and publish it, so the push starts a fresh CI run. If you have nothing to commit, start the fresh CI run yourself:
 
-A CI-only failure is **not** `stuck`. The one exception is a repeat: your previous round already reported this check as CI-only, a fresh CI run since then failed it the same way, and it still passes here. That failure needs a human. Report `stuck` and name both CI runs.
+1. Wait until the workflow run of the failed check has ended. GitHub refuses a re-run before that.
+2. Run `gh run rerun <run-id> --failed` one time.
+3. End the round as a no-op that speaks: say that the check is CI-only and that you re-ran its failed jobs, with the link. Do not wait for the result. If the check fails again, the engine starts a new round.
+
+If GitHub refuses the re-run for a different reason, report `stuck` with that reason.
+
+A CI-only failure is **not** `stuck`. The one exception is a repeat: an earlier round already called this check CI-only, and a CI run since then failed the same test, or failed the check again on the same head. A round in between, such as one that only answered a comment, does not reset this. That failure needs a human. Report `stuck` and name both CI runs.

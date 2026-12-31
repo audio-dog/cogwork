@@ -123,10 +123,12 @@ export interface RunPlanFacts {
   readonly instructions: AssembledContext;
   readonly previousResultIssues: string | null;
   readonly resendRequest: string | null;
+  readonly continueRequest: string | null;
   readonly lineageArtifacts: ReadonlyArray<Pick<WorkflowActionArtifact, "workspace" | "issue" | "url">>;
   readonly claim: Claim;
   readonly handback: HandbackRecord | null;
   readonly gitOperationInProgress: GitOperationInProgress | null;
+  readonly sharesWorktree: boolean;
   readonly skills: RunPlan["skills"];
   readonly mcp: Omit<PluginMcpServers, "gated">;
   readonly subagents: RunPlan["subagents"];
@@ -152,9 +154,13 @@ export const pushOwnerOf = (
   return publishes && enforcesCommands ? "agent" : "engine";
 };
 
-const worktreeToolsFor = ({ operation, worktreeSetup }: RunPlanFacts): ReadonlyArray<EngineToolName> => {
-  const writableRunWithSetup = writableOperation(operation) && worktreeSetup.length > 0;
-  return writableRunWithSetup ? ["worktree-setup"] : [];
+const worktreeToolsFor = ({
+  operation,
+  worktreeSetup,
+  sharesWorktree,
+}: RunPlanFacts): ReadonlyArray<EngineToolName> => {
+  const canRunSetup = writableOperation(operation) && worktreeSetup.length > 0 && !sharesWorktree;
+  return canRunSetup ? ["worktree-setup"] : [];
 };
 
 const engineToolsFor = (facts: RunPlanFacts) =>
@@ -245,20 +251,31 @@ const gitOperationFact = ({ operation, unmergedPaths }: GitOperationInProgress) 
   instruction: `This ${operation} was in progress in the worktree when the last Run of this work item ended. Finish or abort it before any other work.`,
 });
 
+const sharedWorktreeFact = {
+  instruction:
+    "Cogwork did not make this worktree. A person or another agent has this branch checked out here and can work in it now. Changes that you did not make are theirs: do not commit, stash, or discard them. Commit only your own changes. Stay on this branch: do not check out another branch or an older commit here. Cogwork did not sync the branch, so compare it with its remote before you change it. Cogwork did not run the Worktree setup, and the `worktree-setup` tool is not available here. Nothing blocks a push from the shell here, so follow the push rules of your instructions.",
+};
+
 const workContextFacts = (
   facts: ConstructorParameters<typeof RunPlanWorkContextFacts>[0],
-  inProgress: GitOperationInProgress | null,
-) =>
-  RunPlanWorkContextFacts.make(
-    inProgress === null
+  { gitOperationInProgress, sharesWorktree }: RunPlanFacts,
+) => {
+  const withOperation =
+    gitOperationInProgress === null
       ? facts
-      : Struct.assign(facts, { gitOperationInProgress: gitOperationFact(inProgress) }),
+      : Struct.assign(facts, { gitOperationInProgress: gitOperationFact(gitOperationInProgress) });
+  return RunPlanWorkContextFacts.make(
+    sharesWorktree ? Struct.assign(withOperation, { sharedWorktree: sharedWorktreeFact }) : withOperation,
   );
+};
 
-const operationMessage = (operation: WorkflowOperation, handback: HandbackRecord | null) => {
-  const request = `Run Workflow Operation: ${operation.name}`;
+const operationMessage = ({ operation, handback, continueRequest }: RunPlanFacts) => {
   const note = handback?.note?.trim();
-  return note ? `${request}\n\nPerson's note: ${note}` : request;
+  return [
+    `Run Workflow Operation: ${operation.name}`,
+    ...(note ? [`Person's note: ${note}`] : []),
+    ...(continueRequest === null ? [] : [continueRequest]),
+  ].join("\n\n");
 };
 
 export const readyHarness = HarnessPreflight.$match({
@@ -322,7 +339,7 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
     messages: [
       RunPlanMessage.make({
         role: "user",
-        content: facts.resendRequest ?? operationMessage(operation, facts.handback),
+        content: facts.resendRequest ?? operationMessage(facts),
       }),
     ],
     tools: harness.projectedMembers.includes("Tools")
@@ -352,7 +369,7 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
           claim: facts.claim,
           priority: admission.event.priority ?? defaultPriority,
         },
-        facts.gitOperationInProgress,
+        facts,
       ),
       prose,
       resourceReferences: resourceReferencesOf(prose),

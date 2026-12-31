@@ -358,6 +358,7 @@ export interface CoordinationService {
       readonly outcome: AttemptOutcome;
       readonly lineage: Lineage;
       readonly reason?: string;
+      readonly atMillis?: number | undefined;
     },
   ) => Effect.Effect<CoordinationView, CoordinationError>;
   readonly park: (
@@ -429,9 +430,10 @@ export const makeCoordination = (
       readonly outcome: AttemptOutcome;
       readonly lineage: Lineage;
       readonly reason?: string;
+      readonly atMillis?: number | undefined;
     },
   ) {
-    const atMillis = yield* Clock.currentTimeMillis;
+    const atMillis = input.atMillis ?? (yield* Clock.currentTimeMillis);
     const attempt = AttemptRecord.make({
       operation: input.operation,
       outcome: input.outcome,

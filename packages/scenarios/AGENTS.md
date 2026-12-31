@@ -31,7 +31,8 @@ cannot reach the app or the data of the person.
   (`packages/*/src/fixtures/fake-*.mjs`). `PATH` holds only the fake CLIs and the system folders, so
   a Scenario makes no model call. `COGWORK_SKIP_LOGIN_SHELL=1` tells the desktop app to keep that
   `PATH` and not to add the `PATH` of a login shell. `cogwork.scriptTurn({ result })` makes the next
-  turns of the fake `claude` end with that result; `result: null` ends a turn with no result.
+  turns of the fake `claude` end with that result; `result: null` ends a turn with no result. With
+  `rerun: { repository, run }`, the turn first runs the failed jobs of that CI run again, and they pass.
 - **App.** The app is the build in `apps/desktop/out`. `pnpm scenarios` builds it first. If you run
   Playwright directly (`pnpm --filter @cogwork/scenarios scenarios <file>`), build first:
   `pnpm --filter @cogwork/desktop build`.

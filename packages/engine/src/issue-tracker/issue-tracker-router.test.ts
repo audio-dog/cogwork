@@ -60,9 +60,27 @@ const githubClient = Layer.mock(GitHubClient, {
     Effect.succeed(query?.since === 5_000 ? [githubIssue(3)] : [githubIssue(1), githubIssue(2, true)]),
   listIssueEvents: () =>
     Effect.succeed([
-      { id: 1, event: "labeled", labelName: "needs-triage", createdAtMillis: 1_100 },
-      { id: 2, event: "labeled", labelName: "ready-for-agent", createdAtMillis: 1_200 },
-      { id: 3, event: "labeled", labelName: "needs-triage", createdAtMillis: 1_300 },
+      {
+        id: 1,
+        event: "labeled",
+        labelName: "needs-triage",
+        actorLogin: "maintainer",
+        createdAtMillis: 1_100,
+      },
+      {
+        id: 2,
+        event: "labeled",
+        labelName: "ready-for-agent",
+        actorLogin: "maintainer",
+        createdAtMillis: 1_200,
+      },
+      {
+        id: 3,
+        event: "labeled",
+        labelName: "needs-triage",
+        actorLogin: "maintainer",
+        createdAtMillis: 1_300,
+      },
     ]),
   listTriggerComments: () =>
     Effect.succeed([
