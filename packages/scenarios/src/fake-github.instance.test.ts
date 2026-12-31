@@ -82,6 +82,8 @@ describe("the fake GitHub of an instance", () => {
       yield* Effect.promise(() => github.holdClone({ after: "part" }));
       const clone = yield* acquireClone(homeFolder, `${instanceFolder}/scenario/clone`);
       assert.isBelow(yield* receivedPercent(clone), 100);
+      // The window can show before the daemon records its start time, and the uptime then misses the move.
+      yield* Effect.promise(() => send("GetStatus"));
 
       yield* Effect.promise(() => moveClock({ seconds: 21 }));
       const { health, uptimeMillis } = yield* Effect.promise(() => send("GetStatus"));
