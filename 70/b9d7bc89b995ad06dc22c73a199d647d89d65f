@@ -1,0 +1,19 @@
+configs/lint/tests/deletion-list-projects.test.mjs
+  s_45676d2b556db3::t_1241f9e3033689 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "70b9d7bc89b995ad06dc22c73a199d647d89d65f",
+  "prompts": {},
+  "sessions": {
+    "s_45676d2b556db3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "34fadb5b-e377-40f8-9e73-71b8a79c00f1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
