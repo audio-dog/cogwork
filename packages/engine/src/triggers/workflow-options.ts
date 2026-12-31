@@ -19,7 +19,7 @@ export interface SystemOptions {
 
 const namespaceOf = (entry: WorkflowCatalogEntry) => entry.key.split(".", 1)[0] ?? "";
 
-export const mergeOptions = (listed: ReadonlyArray<ReadonlyArray<WorkflowOption>>) => [
+const mergeOptions = (listed: ReadonlyArray<ReadonlyArray<WorkflowOption>>) => [
   ...listed
     .flat()
     .reduce(

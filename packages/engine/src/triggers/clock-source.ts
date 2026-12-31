@@ -1,10 +1,8 @@
 import {
   Cause,
-  keyOf,
   WorkflowAvailability,
   type WorkflowCatalogEntry,
   WorkflowCatalogKey,
-  type WorkflowOption,
   type WorkflowParameterValue,
   WorkItemRef,
 } from "@cogwork/contracts";
@@ -19,22 +17,19 @@ import {
   SourceFailure,
   type TriggerEntry,
   type TriggerEvent,
-  type TriggerReadPort,
   type TriggerSource,
   type TriggerSubscription,
 } from "./trigger-source";
-import { mergeOptions, type OptionReader } from "./workflow-options";
+import type { OptionReader } from "./workflow-options";
 
 const hourlyKey = WorkflowCatalogKey.make("schedule.hourly");
 const dailyKey = WorkflowCatalogKey.make("schedule.daily");
 const weeklyKey = WorkflowCatalogKey.make("schedule.weekly");
-export const sweepKey = WorkflowCatalogKey.make("schedule.sweep");
 
 const numberValues = (end: number) => Array.from({ length: end }, (_, value) => String(value));
 const minutes = numberValues(60);
 const hours = numberValues(24);
 const weekdays = numberValues(7);
-const idleDays = ["1", "7", "14", "30", "60", "90"];
 
 const parameter = (id: string, source: "fixed" | "live", values: ReadonlyArray<string>) => ({
   id,
@@ -47,7 +42,6 @@ const scheduleEntry = (
   key: typeof hourlyKey,
   name: string,
   parameters: WorkflowCatalogEntry["parameters"],
-  itemKind = "schedule",
 ): TriggerEntry => ({
   key,
   name,
@@ -57,7 +51,7 @@ const scheduleEntry = (
   connection: null,
   requires: [],
   parameters,
-  itemKind,
+  itemKind: "schedule",
   actsOn: [],
   requiresWorkspace: false,
   workspaceSource: null,
@@ -82,19 +76,6 @@ export const clockEntries: ReadonlyArray<TriggerEntry> = [
     parameter("minute", "fixed", minutes),
     parameter("zone", "live", []),
   ]),
-  scheduleEntry(
-    sweepKey,
-    "Sweep idle items",
-    [
-      parameter("hour", "fixed", hours),
-      parameter("minute", "fixed", minutes),
-      parameter("zone", "live", []),
-      parameter("source", "fixed", ["trackers", "workflow"]),
-      parameter("state", "live", []),
-      parameter("idle-days", "live", []),
-    ],
-    "issue",
-  ),
 ];
 
 type ClockSchedule = Data.TaggedEnum<{
@@ -128,15 +109,6 @@ const zoneOf = (parameters: ReadonlyArray<WorkflowParameterValue>) => {
 
 type ScheduleParser = (parameters: ReadonlyArray<WorkflowParameterValue>) => ClockSchedule | null;
 
-const dailyParser: ScheduleParser = (parameters) => {
-  const hour = integerOf(parameters, "hour", 24);
-  const minute = integerOf(parameters, "minute", 60);
-  const zone = zoneOf(parameters);
-  return hour === null || minute === null || zone === null
-    ? null
-    : ClockSchedule.Daily({ hour, minute, zone });
-};
-
 const scheduleParsers = new Map<WorkflowCatalogKey, ScheduleParser>([
   [
     hourlyKey,
@@ -146,8 +118,17 @@ const scheduleParsers = new Map<WorkflowCatalogKey, ScheduleParser>([
       return minute === null || zone === null ? null : ClockSchedule.Hourly({ minute, zone });
     },
   ],
-  [dailyKey, dailyParser],
-  [sweepKey, dailyParser],
+  [
+    dailyKey,
+    (parameters) => {
+      const hour = integerOf(parameters, "hour", 24);
+      const minute = integerOf(parameters, "minute", 60);
+      const zone = zoneOf(parameters);
+      return hour === null || minute === null || zone === null
+        ? null
+        : ClockSchedule.Daily({ hour, minute, zone });
+    },
+  ],
   [
     weeklyKey,
     (parameters) => {
@@ -270,59 +251,6 @@ const eventOf = (
   workspace: null,
 });
 
-const sweepIdleMillis = (subscription: TriggerSubscription) => {
-  const days = Number(firstValue(subscription.parameters, "idle-days"));
-  return Number.isInteger(days) && days > 0 ? days * 86_400_000 : null;
-};
-
-const sweepEventsAt = Effect.fn("ClockSource.sweepEventsAt")(function* (
-  subscription: TriggerSubscription,
-  instant: number,
-  readPort: TriggerReadPort | undefined,
-) {
-  const idleMillis = sweepIdleMillis(subscription);
-  if (idleMillis === null) return yield* invalidSchedule(subscription);
-  if (readPort === undefined) {
-    return yield* new SourceFailure({
-      source: "clock",
-      reason: "unavailable",
-      retryAfterMillis: null,
-      message: "Sweep item reader is unavailable",
-    });
-  }
-  const candidates = yield* readPort.sweep(subscription, instant);
-  const selected = candidates
-    .filter(({ lastTouchedAtMillis }) => lastTouchedAtMillis <= instant - idleMillis)
-    .toSorted(
-      (left, right) =>
-        left.lastTouchedAtMillis - right.lastTouchedAtMillis ||
-        keyOf(left.key).localeCompare(keyOf(right.key)),
-    )
-    .slice(0, 50);
-  return yield* Effect.forEach(
-    selected,
-    (candidate) =>
-      Effect.gen(function* () {
-        const loadWorkContext = candidate.loadWorkContext ?? Effect.undefined;
-        const workContext = yield* loadWorkContext;
-        return {
-          key: candidate.key,
-          revision: `${subscription.workflow}:${instant}`,
-          cause: Cause.cases.Clock.make({}),
-          atMillis: instant,
-          entry: subscription.entry,
-          workspace: candidate.workspace,
-          subject: candidate.subject,
-          target: { workflow: subscription.workflow, trigger: subscription.trigger },
-          workContext,
-          pullRequest: candidate.pullRequest,
-          assignees: candidate.assignees,
-        } satisfies TriggerEvent;
-      }),
-    { concurrency: 1 },
-  );
-});
-
 const invalidSchedule = (subscription: TriggerSubscription) =>
   new SourceFailure({
     source: "clock",
@@ -331,21 +259,7 @@ const invalidSchedule = (subscription: TriggerSubscription) =>
     message: `Invalid ${subscription.entry} schedule`,
   });
 
-const eventsAt = (
-  subscription: TriggerSubscription,
-  instant: number,
-  firedAtMillis: number,
-  readPort: TriggerReadPort | undefined,
-) =>
-  subscription.entry === sweepKey
-    ? sweepEventsAt(subscription, instant, readPort)
-    : Effect.succeed([eventOf(subscription, instant, firedAtMillis)]);
-
-const futureEvents = (
-  subscription: TriggerSubscription,
-  afterMillis: number,
-  readPort: TriggerReadPort | undefined,
-) =>
+const futureEvents = (subscription: TriggerSubscription, afterMillis: number) =>
   Stream.unfold(afterMillis, (previous) =>
     Effect.gen(function* () {
       const next = nextScheduledInstant(subscription, previous);
@@ -355,69 +269,37 @@ const futureEvents = (
       const firedAtMillis = yield* Clock.currentTimeMillis;
       const latest = latestScheduledInstant(subscription, firedAtMillis);
       if (latest === null) return yield* invalidSchedule(subscription);
-      return [yield* eventsAt(subscription, latest, firedAtMillis, readPort), latest] as const;
+      return [eventOf(subscription, latest, firedAtMillis), latest] as const;
     }),
-  ).pipe(Stream.flatMap(Stream.fromIterable));
+  );
 
-const observeSubscription = (subscription: TriggerSubscription, readPort: TriggerReadPort | undefined) =>
+const observeSubscription = (subscription: TriggerSubscription) =>
   Stream.unwrap(
     Effect.gen(function* () {
       const now = yield* Clock.currentTimeMillis;
       const latest = latestScheduledInstant(subscription, now);
       const shouldCatchUp = latest !== null && latest > (subscription.catchUp?.since ?? now);
-      const catchUp = shouldCatchUp
-        ? Stream.fromEffect(eventsAt(subscription, latest, now, readPort)).pipe(
-            Stream.flatMap(Stream.fromIterable),
-          )
-        : Stream.empty;
-      return Stream.concat(catchUp, futureEvents(subscription, latest ?? now, readPort));
+      const catchUp = shouldCatchUp ? Stream.succeed(eventOf(subscription, latest, now)) : Stream.empty;
+      return Stream.concat(catchUp, futureEvents(subscription, latest ?? now));
     }),
   );
 
-const valueOptions = (values: ReadonlyArray<string>) =>
-  Effect.succeed(values.map((value) => ({ value, name: value, listedIn: [] }) satisfies WorkflowOption));
-
-const sweepStateReader =
-  (labelReaders: ReadonlyArray<OptionReader>): OptionReader =>
-  (workspace) =>
-    Effect.forEach(
-      labelReaders,
-      (reader) => reader(workspace).pipe(Effect.catchTag("SourceFailure", () => Effect.succeed([]))),
-      { concurrency: 1 },
-    ).pipe(
-      Effect.map((listed) =>
-        mergeOptions([
-          [{ value: "parked", name: "parked", listedIn: workspace === undefined ? [] : [workspace] }],
-          ...listed,
-        ]),
-      ),
-    );
-
-const clockReaders = (sources: ReadonlyArray<TriggerSource>) => {
-  const labelReaders = sources.flatMap(({ options = [] }) =>
-    options.flatMap(({ readers }) => (readers.label ? [readers.label] : [])),
+const zoneReader: OptionReader = () =>
+  Effect.succeed(
+    [...new Set(["UTC", ...Intl.supportedValuesOf("timeZone")])].map((zone) => ({
+      value: zone,
+      name: zone,
+      listedIn: [],
+    })),
   );
-  return {
-    zone: () => valueOptions([...new Set(["UTC", ...Intl.supportedValuesOf("timeZone")])]),
-    "idle-days": () => valueOptions(idleDays),
-    state: sweepStateReader(labelReaders),
-  };
-};
 
-export const clockSourceOf = (
-  sweepStateSources: ReadonlyArray<TriggerSource> = [],
-): TriggerSource<TriggerEvent> => ({
+export const clockSource: TriggerSource<TriggerEvent> = {
   id: "clock",
   entries: clockEntries,
   availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),
-  options: [{ system: "schedule", readers: clockReaders(sweepStateSources) }],
-  observe: (subscriptions, readPort) =>
+  options: [{ system: "schedule", readers: { zone: zoneReader } }],
+  observe: (subscriptions) =>
     subscriptions.length === 0
       ? Stream.empty
-      : Stream.mergeAll(
-          subscriptions.map((subscription) => observeSubscription(subscription, readPort)),
-          { concurrency: "unbounded" },
-        ),
-});
-
-export const clockSource = clockSourceOf();
+      : Stream.mergeAll(subscriptions.map(observeSubscription), { concurrency: "unbounded" }),
+};
