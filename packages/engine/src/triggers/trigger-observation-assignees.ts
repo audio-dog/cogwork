@@ -4,12 +4,12 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
+import { pullMatchesLinkKey } from "../git/worktree-link-key";
 import { IssueTracker, type IssueTrackerError, type TrackerItem } from "../issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "../projector";
 import { WorkspaceRegistry } from "../registry-service";
 import type { RequestCaller } from "../request-budget";
 import * as SharedRead from "../shared-read";
-import { pullMatchesLinkKey } from "../worktree-link-key";
 import type { TriggerEvent } from "./trigger-source";
 
 type AssigneeGateItem = Pick<TriggerEvent, "key" | "workspace" | "assignees" | "pullRequest">;

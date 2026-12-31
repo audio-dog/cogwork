@@ -20,6 +20,7 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
+import { PullRequestReadiness, WorktreeManager } from "./git/worktree";
 import type { HarnessRequest } from "./harness";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
@@ -34,7 +35,6 @@ import { temporaryStore, withWorkflows } from "./workflow-fixtures";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { decodeWorkItem, document, workflowServiceFor } from "./workflow-run-documents-fixtures";
 import { previousResultIssues, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
-import { PullRequestReadiness, WorktreeManager } from "./worktree";
 
 const publishEntry = WorkflowCatalogKey.make("github.agent-publishes-pull-request");
 

@@ -20,8 +20,8 @@ import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
-import { type BranchLeaseBusy, busyReason } from "./branch-lease";
 import { Coordination } from "./coordination";
+import { type BranchLeaseBusy, busyReason } from "./git/branch-lease";
 import type { HarnessError } from "./harness";
 import {
   failureDetail,

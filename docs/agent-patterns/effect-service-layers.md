@@ -164,9 +164,10 @@ then `yield*` the service directly.
 ## Cogwork conventions
 
 - One service module exports the shape, the tag class, `make`, and `layer` — in that order.
-- A port module may export only the shape and the tag; its `make`/`layer` live in the host adapter
-  that implements it (`git.ts` with `apps/cli/src/platform.ts`'s `gitLayer`, `issue-tracker.ts` with
-  the routed tracker layers). The four-part shape applies to modules that own their implementation.
+- A port module may export only the shape and the tag; its `make`/`layer` live in the adapter that
+  implements it (`packages/engine/src/git/git.ts` with `packages/engine/src/git/platform.ts`'s
+  `gitLayer`, `issue-tracker.ts` with the routed tracker layers). The four-part shape applies to
+  modules that own their implementation.
 - Tag strings follow `@cogwork/<package>/<module-path>/<ClassName>`; test doubles add a `.test`
   segment.
 - `layer` is a module-level const (or config-taking function), not a `static` class member.

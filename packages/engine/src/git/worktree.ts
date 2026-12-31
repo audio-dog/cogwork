@@ -9,8 +9,10 @@ import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
 import * as TxReentrantLock from "effect/TxReentrantLock";
 
+import type { RegisteredWorkspace } from "../projector";
+import { itemBranch, removeItemWorktree } from "../worktree-item";
+import { branchPushes } from "../worktree-push";
 import { type BranchDivergence, Git, GitError, type GitOperationInProgress, type WorktreeEntry } from "./git";
-import type { RegisteredWorkspace } from "./projector";
 import {
   isSameOperation,
   logMissingRemote,
@@ -21,7 +23,6 @@ import {
 } from "./worktree-diagnostics";
 import { WorktreeError } from "./worktree-error";
 import { WorktreeFs } from "./worktree-fs";
-import { itemBranch, removeItemWorktree } from "./worktree-item";
 import {
   branchBelongsToTicketSlug,
   branchName,
@@ -30,7 +31,6 @@ import {
   worktreePathFor,
   worktreeRoot,
 } from "./worktree-naming";
-import { branchPushes } from "./worktree-push";
 import { baseBranchOf, linkPathsFor, remoteOf, type WorktreeSettings } from "./worktree-settings";
 import { sharedWorktree } from "./worktree-shared";
 
@@ -536,7 +536,7 @@ export const make = Effect.gen(function* () {
 export type WorktreeManagerService = Effect.Success<typeof make>;
 
 export class WorktreeManager extends Context.Service<WorktreeManager, WorktreeManagerService>()(
-  "@cogwork/engine/worktree/WorktreeManager",
+  "@cogwork/engine/git/worktree/WorktreeManager",
 ) {}
 
 export const managerLayer = Layer.effect(WorktreeManager, make);

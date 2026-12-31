@@ -1,8 +1,8 @@
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 
+import { LogProbe } from "../testing/log-probe";
 import { type GitService, withTransitionLogging } from "./git";
-import { LogProbe } from "./testing/log-probe";
 
 const baseGit = {
   fetch: () => Effect.void,

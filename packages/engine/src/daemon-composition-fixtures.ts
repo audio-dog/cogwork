@@ -35,12 +35,12 @@ import { vi } from "vitest";
 import * as ContextAssembler from "./context-assembler";
 import * as CredentialStore from "./credential-store";
 import * as Daemon from "./daemon";
-import { Git, type GitService } from "./git";
+import { Git, type GitService } from "./git/git";
+import { WorktreeManager, type WorktreeManagerService } from "./git/worktree";
 import { fullHarnessExecution, type HarnessRunner } from "./harness";
 import { PerformanceHealthSource } from "./performance-health-source";
 import * as RunLedger from "./run-ledger";
 import { inMemoryGateServer } from "./tool-gate-fixtures";
-import { WorktreeManager, type WorktreeManagerService } from "./worktree";
 
 export const harnessName = HarnessName.make("scripted");
 export const githubType = IssueTrackerType.make("github");

@@ -136,7 +136,7 @@ Hand-written `Math.min(base * 2 ** attempt, max)` inside a retry or wait loop si
 - `node_modules/effect/src/Schedule.ts` and `node_modules/effect/ai-docs/src/06_schedule/10_schedules.ts`: schedule composition.
 - `packages/engine/src/linear/client.ts`: `isTransient`, `transientBackoff`, the retry options form, and `withTransientAttemptDeadline` — the per-attempt bound inside the retry.
 - `packages/engine/src/github/client.ts`: the same discipline as `withTransientRetry` and `withPaginationDeadline`, with the attempt deadline inlined in `execute`.
-- `apps/cli/src/platform.ts`: `runGit` and `worktreeFs.runCommand`, the bounded subprocess ports (`packages/engine/src/git.ts` is the port interface only).
+- `packages/engine/src/git/platform.ts`: `runGit`, and `packages/engine/src/git/platform-worktree-fs.ts`: `runCommand`, the bounded subprocess ports (`packages/engine/src/git/git.ts` is the port interface only).
 - `.repos/t3code/apps/server/src/server.ts`: retry with a capped exponential schedule and named permanent failures.
 - `.repos/opencode/packages/core/src/util/effect-flock.ts`: deadline-bounded backoff via `Schedule.while` on elapsed time (note: its `Schedule.either` cap is from an older beta).
 - `.repos/opencode/packages/opencode/src/session/retry.ts`: a `Retry-After`-aware schedule built with `Schedule.fromStepWithMetadata`.

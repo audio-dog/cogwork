@@ -1,8 +1,8 @@
 import * as Effect from "effect/Effect";
 
-import type { GitService } from "./git";
+import type { GitService } from "./git/git";
+import { remoteOf } from "./git/worktree-settings";
 import type { RegisteredWorkspace } from "./projector";
-import { remoteOf } from "./worktree-settings";
 
 export const branchPushes = (git: GitService) => {
   const branchPush = Effect.fn("Worktree.branchPush")(function* (

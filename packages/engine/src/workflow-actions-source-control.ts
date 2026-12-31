@@ -13,6 +13,8 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 
+import { PullRequestReadiness } from "./git/worktree";
+import { baseBranchOf } from "./git/worktree-settings";
 import { IssueTrackerError } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import type { PullRequestContext, PullRequestReviewEvent } from "./source-control";
@@ -30,8 +32,6 @@ import {
   targetWorkspaceOf,
   WorkflowActionPlanDecodeError,
 } from "./workflow-action-entry";
-import { PullRequestReadiness } from "./worktree";
-import { baseBranchOf } from "./worktree-settings";
 
 type FrozenSourceControlTarget = Pick<RegisteredWorkspace, "repository"> & {
   readonly app: SourceControlType;

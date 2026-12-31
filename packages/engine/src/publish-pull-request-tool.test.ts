@@ -7,7 +7,7 @@ import * as Fiber from "effect/Fiber";
 import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 
-import { GitError } from "./git";
+import { GitError } from "./git/git";
 import {
   blocker,
   blockerBranch,

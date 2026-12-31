@@ -1,4 +1,4 @@
-import type { Git } from "@cogwork/engine";
+import type * as Git from "./git";
 
 const parseWorktreeBlock = (block: string) => {
   const fields = block.split("\0");

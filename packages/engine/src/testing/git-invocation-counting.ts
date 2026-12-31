@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
-import { Git, type GitService } from "../git";
+import { Git, type GitService } from "../git/git";
 
 export type GitInvocationCounts = Readonly<Record<keyof GitService, number>>;
 

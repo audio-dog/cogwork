@@ -1,11 +1,13 @@
 import type { DataFolder } from "@cogwork/contracts";
 import {
   type Git,
+  gitLayer,
   type Projector,
   Registry,
   RegistryLookup,
   RegistryService,
   Worktree,
+  worktreeManagerLayer,
 } from "@cogwork/engine";
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
@@ -15,7 +17,6 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import { withDataFolder } from "./commands";
-import { gitLayer, worktreeManagerLayer } from "./platform";
 
 class WorktreeWorkspaceNotFound extends Data.TaggedError("WorktreeWorkspaceNotFound")<{
   readonly detail: string;

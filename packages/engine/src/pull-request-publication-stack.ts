@@ -6,11 +6,11 @@ import {
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 
+import { baseBranchOf } from "./git/worktree-settings";
 import type { RegisteredWorkspace } from "./projector";
 import { failedAt, PublicationFailed, type Reached, reach } from "./pull-request-publication-failure";
 import { type OpenPullRequest, type PullRequestStack, SourceControlProvider } from "./source-control";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
-import { baseBranchOf } from "./worktree-settings";
 
 export const openedByAnotherPerson = (pull: OpenPullRequest, action: string) =>
   new PublicationFailed({

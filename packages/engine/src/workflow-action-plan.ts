@@ -28,6 +28,7 @@ import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
+import { WorktreeManager, type WorktreeManagerService } from "./git/worktree";
 import { IssueTracker, type IssueTrackerService } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
@@ -47,7 +48,6 @@ import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { actionEntryFor, compareActionPhase } from "./workflow-action-registry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorkflowNotifications } from "./workflow-notification";
-import { WorktreeManager, type WorktreeManagerService } from "./worktree";
 
 const encodePlanPreview = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 

@@ -26,8 +26,8 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import { BranchLeaseBusy } from "./branch-lease";
 import { maxLineageHops } from "./coordination";
+import { BranchLeaseBusy } from "./git/branch-lease";
 import { Harness, type HarnessRequest } from "./harness";
 import {
   acceptOperationResult,

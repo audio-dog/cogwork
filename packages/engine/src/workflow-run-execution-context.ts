@@ -3,6 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
 import { Coordination } from "./coordination";
+import { WorktreeManager } from "./git/worktree";
 import type { HarnessRunnerEnv } from "./harness";
 import { IssueTracker } from "./issue-tracker/issue-tracker";
 import { WorkspaceRegistry } from "./registry-service";
@@ -14,7 +15,6 @@ import { TriggerObservationStore } from "./triggers/trigger-observation-store";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorkflowNotifications } from "./workflow-notification";
-import { WorktreeManager } from "./worktree";
 
 export const make = Effect.fn("WorkflowRun.makeExecutionContext")(function* () {
   const coordination = yield* Coordination;

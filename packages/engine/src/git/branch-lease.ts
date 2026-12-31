@@ -67,7 +67,7 @@ export const make = Effect.gen(function* () {
 });
 
 export class BranchLease extends Context.Service<BranchLease, Effect.Success<typeof make>>()(
-  "@cogwork/engine/branch-lease/BranchLease",
+  "@cogwork/engine/git/branch-lease/BranchLease",
 ) {}
 
 export const layer = Layer.effect(BranchLease, make);

@@ -1,10 +1,10 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
+import { commitsAheadOfRemote, type ItemWorktreeLocation } from "../worktree-item";
 import type { GitService, WorktreeEntry } from "./git";
 import type { EnsuredWorktree } from "./worktree";
 import { branchInProjectFolder, busyWorktree } from "./worktree-diagnostics";
-import { commitsAheadOfRemote, type ItemWorktreeLocation } from "./worktree-item";
 
 export const sharedWorktree = Effect.fn("Worktree.sharedWorktree")(function* (
   git: GitService,

@@ -1,4 +1,3 @@
-import { Git, WorktreeFs } from "@cogwork/engine";
 import { assert, describe, it, layer } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -9,6 +8,7 @@ import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
 import { TestClock } from "effect/testing";
 
+import * as Git from "./git";
 import { gitLayer } from "./platform";
 import {
   GitCommands,
@@ -22,6 +22,7 @@ import {
   shell,
   testLayer,
 } from "./platform-fixtures";
+import * as WorktreeFs from "./worktree-fs";
 
 describe("real git fixture confinement", { timeout: 30_000 }, () => {
   it.effect("rejects a repository outside the fixture root before running its script", () =>

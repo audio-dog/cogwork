@@ -23,6 +23,8 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { Coordination, fold } from "./coordination";
 import { checkStackedOnPullRequests } from "./coordination-stacked-on";
+import { recordedManagerLayer, WorktreeRecorder } from "./git/worktree-fixtures";
+import { worktreePathFor, worktreeRoot } from "./git/worktree-naming";
 import { fetchLayer } from "./github/client-fixtures";
 import { layer as githubProviderLayer } from "./github/provider";
 import { type FakeGitHub, type FakeGitHubItem, fakeGitHub } from "./github/request-count-fixtures";
@@ -44,9 +46,7 @@ import { SourceControlProvider, type StackedOnRecord } from "./source-control";
 import { countingFetch, type RoundTrip } from "./testing/provider-request-counting";
 import { AssigneeGate, layer as assigneeGateLayer } from "./triggers/trigger-observation-assignees";
 import { memoryLayer as workflowArtifactStoreLayer, WorkflowArtifactStore } from "./workflow-artifact-store";
-import { recordedManagerLayer, WorktreeRecorder } from "./worktree-fixtures";
 import { maintainWorktrees } from "./worktree-maintenance";
-import { worktreePathFor, worktreeRoot } from "./worktree-naming";
 
 const openItems = 500;
 const startMillis = Date.UTC(2026, 11, 1);

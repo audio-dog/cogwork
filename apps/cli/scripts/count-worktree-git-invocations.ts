@@ -1,5 +1,11 @@
 import { WorkspaceConfig } from "@cogwork/contracts";
-import { type Projector, Worktree } from "@cogwork/engine";
+import {
+  gitLayer,
+  type Projector,
+  seatbeltSetupSandboxLayer,
+  Worktree,
+  worktreeFsLayer,
+} from "@cogwork/engine";
 import { countingLayer, GitInvocationCounter } from "@cogwork/engine/testing/git-invocation-counting";
 import * as NodeChildProcessSpawner from "@effect/platform-node/NodeChildProcessSpawner";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
@@ -15,9 +21,6 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
 import { dataFolder } from "../src/data-folder";
-import { gitLayer } from "../src/platform";
-import { seatbeltSetupSandboxLayer } from "../src/platform-setup-sandbox";
-import { worktreeFsLayer } from "../src/platform-worktree-fs";
 
 const gitEnvironment = {
   GIT_CONFIG_GLOBAL: "/dev/null",

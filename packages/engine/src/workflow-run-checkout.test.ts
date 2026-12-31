@@ -12,7 +12,16 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { Git, GitError, type GitOperationInProgress, type GitOperationRecord, type GitService } from "./git";
+import {
+  Git,
+  GitError,
+  type GitOperationInProgress,
+  type GitOperationRecord,
+  type GitService,
+} from "./git/git";
+import { managerLayer, WorktreeManager } from "./git/worktree";
+import { WorktreeError } from "./git/worktree-error";
+import { WorktreeFs, type WorktreeFsService } from "./git/worktree-fs";
 import { HarnessError } from "./harness";
 import { emptyRegistry } from "./projector";
 import { RunLedger } from "./run-ledger";
@@ -20,9 +29,6 @@ import type { TriggerAdmission } from "./triggers/trigger-observation-admission"
 import { admission } from "./workflow-run-admissions-fixtures";
 import { document, reviewWorkspace, workflowServiceWith } from "./workflow-run-documents-fixtures";
 import { type HarnessBehavior, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
-import { managerLayer, WorktreeManager } from "./worktree";
-import { WorktreeError } from "./worktree-error";
-import { WorktreeFs, type WorktreeFsService } from "./worktree-fs";
 
 const checkoutAdmission: TriggerAdmission = {
   ...admission,

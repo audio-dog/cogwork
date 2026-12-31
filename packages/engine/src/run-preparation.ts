@@ -25,10 +25,14 @@ import * as Match from "effect/Match";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 
-import { BranchLease, BranchLeaseBusy } from "./branch-lease";
 import { ContextAssembler } from "./context-assembler";
 import { ControlStore } from "./control-store";
 import { Coordination } from "./coordination";
+import { BranchLease, BranchLeaseBusy } from "./git/branch-lease";
+import { WorktreeManager } from "./git/worktree";
+import type { WorktreeError } from "./git/worktree-error";
+import { ticketSlug } from "./git/worktree-naming";
+import { baseBranchOf } from "./git/worktree-settings";
 import { Harness } from "./harness";
 import { IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { PluginManager } from "./plugin";
@@ -53,10 +57,6 @@ import {
   type TriggerAdmission,
 } from "./triggers/trigger-observation-admission";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
-import { WorktreeManager } from "./worktree";
-import type { WorktreeError } from "./worktree-error";
-import { ticketSlug } from "./worktree-naming";
-import { baseBranchOf } from "./worktree-settings";
 
 const fallbackBranch = WorkItemRef.match({
   Issue: ({ id }) => ticketSlug(id),

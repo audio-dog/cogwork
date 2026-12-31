@@ -14,7 +14,8 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 
-import { BranchLease } from "./branch-lease";
+import { BranchLease } from "./git/branch-lease";
+import { WorktreeManager } from "./git/worktree";
 import { emptyRegistry, type RegisteredWorkspace } from "./projector";
 import { RunLedger } from "./run-ledger";
 import { TriggerObservation } from "./triggers/trigger-observation";
@@ -22,7 +23,6 @@ import type { TriggerAdmission } from "./triggers/trigger-observation-admission"
 import { admission } from "./workflow-run-admissions-fixtures";
 import { document, reviewWorkspace, workflowServiceWith } from "./workflow-run-documents-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
-import { WorktreeManager } from "./worktree";
 
 const workspaceWith = (worktrees: WorktreeConfig | undefined): RegisteredWorkspace => ({
   ...reviewWorkspace,

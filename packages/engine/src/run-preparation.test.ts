@@ -25,10 +25,11 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as BranchLease from "./branch-lease";
 import { ContextAssembler } from "./context-assembler";
 import { Coordination, fold } from "./coordination";
 import * as CredentialStore from "./credential-store";
+import * as BranchLease from "./git/branch-lease";
+import { type EnsureOptions, WorktreeManager } from "./git/worktree";
 import {
   fullHarnessExecution,
   Harness,
@@ -52,7 +53,6 @@ import {
 } from "./tool-gate-fixtures";
 import { TriggerAdmission } from "./triggers/trigger-observation-admission";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
-import { type EnsureOptions, WorktreeManager } from "./worktree";
 
 const harnessName = HarnessName.make("scripted");
 const signedOutHarness = HarnessName.make("signed-out");

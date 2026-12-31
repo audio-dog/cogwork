@@ -16,7 +16,6 @@ import type * as RpcSerialization from "effect/rpc/RpcSerialization";
 import type * as RpcServer from "effect/rpc/RpcServer";
 import type { SqlError } from "effect/sql/SqlError";
 
-import * as BranchLease from "./branch-lease";
 import { layer as connectionVerifierLayer } from "./connection-verify";
 import { ConnectionStore, layer as connectionStoreLayer } from "./connections/connection";
 import type { ContextAssembler } from "./context-assembler";
@@ -28,7 +27,9 @@ import type { CredentialStore } from "./credential-store";
 import { layer as daemonEventBusLayer } from "./daemon-event-bus";
 import { daemonInfoLayer } from "./daemon-handlers";
 import { layer as eventPublisherLayer } from "./event-publisher";
-import type { Git } from "./git";
+import * as BranchLease from "./git/branch-lease";
+import type { Git } from "./git/git";
+import type { WorktreeManager } from "./git/worktree";
 import { layer as githubClientLayer } from "./github/client";
 import { layer as performanceIssueFilerLayer } from "./github/performance-issue-filer";
 import { layer as githubProviderLayer } from "./github/provider";
@@ -78,7 +79,6 @@ import { workflowCatalogContributionsLayer } from "./workflow-catalog";
 import { layer as machineReadinessLayer } from "./workflow-machine-readiness";
 import { layer as workflowNotificationsLayer } from "./workflow-notification";
 import { layer as workflowRunLayer } from "./workflow-run";
-import type { WorktreeManager } from "./worktree";
 
 export interface HostAdapters<E = never, R = never> {
   readonly transport: Layer.Layer<RpcServer.Protocol, E, RpcSerialization.RpcSerialization | R>;

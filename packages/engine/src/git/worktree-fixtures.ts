@@ -79,13 +79,13 @@ export const makeRecorder = Effect.fn("test.makeRecorder")(function* () {
 type Recorder = Effect.Success<ReturnType<typeof makeRecorder>>;
 
 export class WorktreeRecorder extends Context.Service<WorktreeRecorder, Recorder>()(
-  "@cogwork/engine/worktree-fixtures/WorktreeRecorder",
+  "@cogwork/engine/git/worktree-fixtures/WorktreeRecorder",
 ) {
   static readonly layer = Layer.effect(WorktreeRecorder, makeRecorder());
 }
 
 export class LayeredWorktree extends Context.Service<LayeredWorktree, Worktree.WorktreeManagerService>()(
-  "@cogwork/engine/worktree-fixtures/LayeredWorktree",
+  "@cogwork/engine/git/worktree-fixtures/LayeredWorktree",
 ) {}
 
 const inSync: BranchDivergence = { ahead: 0, behind: 0 };

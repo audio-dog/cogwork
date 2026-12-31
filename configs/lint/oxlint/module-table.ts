@@ -24,6 +24,7 @@ export const layers: ReadonlyArray<ReadonlyArray<string>> = [
 
 export const foldersThatImportTheRoot: ReadonlyArray<string> = [
   "connections",
+  "git",
   "github",
   "granola",
   "issue-tracker",

@@ -1,4 +1,3 @@
-import { WorktreeFs } from "@cogwork/engine";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -6,6 +5,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 
 import { unconfinedWorktreeFsLayer } from "./platform-fixtures";
+import * as WorktreeFs from "./worktree-fs";
 
 describe("worktree setup command", () => {
   layer(unconfinedWorktreeFsLayer.pipe(Layer.provideMerge(NodeServices.layer)))((it) => {

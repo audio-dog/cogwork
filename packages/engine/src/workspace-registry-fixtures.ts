@@ -10,7 +10,7 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { controlStoreClientLayer } from "./control-store";
-import { Git, type GitService } from "./git";
+import { Git, type GitService } from "./git/git";
 import { layerAt, readOnlyLayerAt } from "./registry";
 
 export const registration = Schema.decodeEffect(WorkspaceRegistration);

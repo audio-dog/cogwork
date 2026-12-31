@@ -1,5 +1,6 @@
-import type { Git } from "@cogwork/engine";
 import * as Record from "effect/Record";
+
+import type * as Git from "./git";
 
 interface GitOperationState {
   readonly marker: string;

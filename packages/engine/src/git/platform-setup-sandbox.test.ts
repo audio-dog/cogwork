@@ -1,4 +1,3 @@
-import { WorktreeFs } from "@cogwork/engine";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeSocketServer from "@effect/platform-node/NodeSocketServer";
 import { assert, describe, it } from "@effect/vitest";
@@ -16,11 +15,12 @@ import { exitedProcess } from "./platform-fixtures";
 import { seatbeltSetupSandboxLayer } from "./platform-setup-sandbox";
 import { captureWith } from "./platform-subprocess";
 import { worktreeFsLayer } from "./platform-worktree-fs";
+import * as WorktreeFs from "./worktree-fs";
 
 class SpawnedCommands extends Context.Service<
   SpawnedCommands,
   Ref.Ref<ReadonlyArray<ChildProcess.StandardCommand>>
->()("@cogwork/cli/platform-setup-sandbox.test/SpawnedCommands") {
+>()("@cogwork/engine/git/platform-setup-sandbox.test/SpawnedCommands") {
   static readonly layer = Layer.effect(
     SpawnedCommands,
     Ref.make<ReadonlyArray<ChildProcess.StandardCommand>>([]),
