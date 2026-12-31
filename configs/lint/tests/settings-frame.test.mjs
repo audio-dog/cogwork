@@ -24,14 +24,13 @@ const { settingDefinitions, settingFamilies } = await import(
 
 const readText = (file) => readFileSync(path.join(repoRoot, file), "utf8");
 
-const sourceFiles = () =>
-  execFileSync("git", ["ls-files", "--", "apps/*.ts", "apps/*.tsx", "packages/*.ts", "packages/*.tsx"], {
-    cwd: repoRoot,
-    encoding: "utf8",
-  })
+const trackedFiles = (...patterns) =>
+  execFileSync("git", ["ls-files", "--", ...patterns], { cwd: repoRoot, encoding: "utf8" })
     .split("\n")
     .filter(Boolean)
     .map((file) => ({ file, text: readText(file) }));
+
+const sourceFiles = () => trackedFiles("apps/*.ts", "apps/*.tsx", "packages/*.ts", "packages/*.tsx");
 
 const makesTestDefinitions = (file) => /(?:\.test\.tsx?|-fixtures\.ts)$/.test(file);
 
@@ -150,5 +149,125 @@ test("a different key, a second Scope and a key of the family worktree are fault
     "project.icon is not a key of only the Project file",
     "worktrees.layout.create has a Scope that is not the Project file",
     "worktree.defaultMode is not in the family worktrees",
+  ]);
+});
+
+const callsModifyOfJsoncParser = (text) => /["']jsonc-parser["']/.test(text) && /\bmodify\b/.test(text);
+
+const modifyCalls = (files) =>
+  files
+    .filter(({ file, text }) => !/\.test\.tsx?$/.test(file) && callsModifyOfJsoncParser(text))
+    .map(({ file }) => file);
+
+test("[SF-03] no source file of the engine calls modify of jsonc-parser", () => {
+  assert.deepEqual(modifyCalls(trackedFiles("packages/engine/src/*.ts")), []);
+});
+
+test("a call of modify in a source file is a fault, and one of a test is not", () => {
+  const files = [
+    { file: "a.ts", text: 'import * as Jsonc from "jsonc-parser";\nJsonc.modify(text, [key], 1, {});' },
+    { file: "b.ts", text: 'import { applyEdits, modify as edit } from "jsonc-parser";\nedit(text);' },
+    { file: "c.ts", text: 'import * as Jsonc from "jsonc-parser";\nJsonc.applyEdits(text, edits);' },
+    { file: "d.ts", text: 'import * as Ref from "effect/Ref";\nRef.modify(ref, change);' },
+    { file: "a.test.ts", text: 'import * as Jsonc from "jsonc-parser";\nJsonc.modify(text, [key], 1, {});' },
+  ];
+
+  assert.deepEqual(modifyCalls(files), ["a.ts", "b.ts"]);
+});
+
+const bundler =
+  /(?<![\w-])(?:esbuild|rollup|rolldown|tsup|tsdown|webpack|rspack|ncc|electron-vite|vite|bun\s+build)(?![\w-])/;
+
+const isDaemonEntry = (file) => file === "apps/cli/src/main.ts" || file.startsWith("packages/engine/src");
+
+const namesDaemonEntry = ({ file, text }) =>
+  [...text.matchAll(/[\w@./-]+/g)].some(
+    ([name]) =>
+      isDaemonEntry(path.posix.normalize(name)) ||
+      isDaemonEntry(path.posix.join(path.posix.dirname(file), name)),
+  );
+
+const putsModuleBeforeMain = (text) => {
+  const fields = /main-?fields["']?\s*[=:]\s*(\[[^\]]*\]|[\w,]+)/i.exec(text)?.[1].match(/\w+/g) ?? [];
+  return fields.includes("module") && !fields.slice(0, fields.indexOf("module")).includes("main");
+};
+
+const bundleFaults = (bundles) =>
+  bundles
+    .filter((bundle) => bundler.test(bundle.text) && namesDaemonEntry(bundle))
+    .filter(({ text }) => !putsModuleBeforeMain(text))
+    .map(({ file }) => `${file} makes a bundle of the daemon with no module before main`);
+
+const jsoncParserFaults = ({ manifests, configurations }) => [
+  ...manifests.flatMap(({ file, manifest }) => [
+    ...(file === "packages/engine/package.json" && manifest.dependencies?.["jsonc-parser"] !== "3.3.1"
+      ? [`${file} does not have jsonc-parser 3.3.1`]
+      : []),
+    ...(manifest.dependencies?.["vscode-json-languageservice"] === undefined
+      ? []
+      : [`${file} has vscode-json-languageservice in dependencies`]),
+  ]),
+  ...bundleFaults([
+    ...manifests.flatMap(({ file, manifest }) =>
+      Object.values(manifest.scripts ?? {}).map((text) => ({ file, text })),
+    ),
+    ...configurations,
+  ]),
+];
+
+test("[MA-1118] the engine has jsonc-parser 3.3.1, and a bundle of the daemon takes its module entry", () => {
+  const faults = jsoncParserFaults({
+    manifests: trackedFiles("package.json", "*/package.json").map(({ file, text }) => ({
+      file,
+      manifest: JSON.parse(text),
+    })),
+    configurations: trackedFiles(
+      "*.config.ts",
+      "*.config.mts",
+      "*.config.js",
+      "*.config.mjs",
+      "*.config.cjs",
+    ),
+  });
+
+  assert.deepEqual(faults, []);
+});
+
+test("a different version, the language service and a bundle with the default entry are faults", () => {
+  const script = (build) => ({ file: "apps/cli/package.json", manifest: { scripts: { build } } });
+  const configuration = (file, mainFields) => ({
+    file,
+    text: `import { build } from "esbuild";\nbuild({ entryPoints: ["../cli/src/main.ts"], ${mainFields} });`,
+  });
+
+  const faults = jsoncParserFaults({
+    manifests: [
+      { file: "packages/engine/package.json", manifest: { dependencies: { "jsonc-parser": "^3.3.1" } } },
+      {
+        file: "packages/contracts/package.json",
+        manifest: { dependencies: { "vscode-json-languageservice": "5.6.1" } },
+      },
+      {
+        file: "configs/lint/package.json",
+        manifest: { devDependencies: { "vscode-json-languageservice": "5.6.1" } },
+      },
+      script("tsx src/main.ts"),
+      script("esbuild src/main.ts --bundle"),
+      script("esbuild src/main.ts --bundle --main-fields=module,main"),
+    ],
+    configurations: [
+      configuration("apps/desktop/none.config.ts", ""),
+      configuration("apps/desktop/main-first.config.ts", 'mainFields: ["main", "module"]'),
+      configuration("apps/desktop/module-first.config.ts", 'mainFields: ["module", "main"]'),
+      { file: "apps/desktop/vite.config.ts", text: 'import { defineConfig } from "vite";' },
+    ],
+  });
+
+  assert.deepEqual(faults, [
+    "packages/engine/package.json does not have jsonc-parser 3.3.1",
+    "packages/contracts/package.json has vscode-json-languageservice in dependencies",
+    "apps/cli/package.json makes a bundle of the daemon with no module before main",
+    "apps/desktop/none.config.ts makes a bundle of the daemon with no module before main",
+    "apps/desktop/main-first.config.ts makes a bundle of the daemon with no module before main",
   ]);
 });
