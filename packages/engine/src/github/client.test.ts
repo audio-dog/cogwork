@@ -31,9 +31,13 @@ const permissionPath = (login: string) => `/repos/colonylabs/cogwork/collaborato
 const permissionFetch = vi
   .fn<typeof globalThis.fetch>()
   .mockResolvedValueOnce(jsonResponse({ permission: "write" }))
-  .mockResolvedValueOnce(jsonResponse({}, 404))
+  .mockResolvedValueOnce(jsonResponse({}, 422))
   .mockResolvedValueOnce(jsonResponse({ permission: "admin" }))
   .mockResolvedValueOnce(jsonResponse({ permission: "write" }));
+
+const notUserFetch = vi.fn<typeof globalThis.fetch>(() =>
+  Promise.resolve(jsonResponse({ message: "Copilot is not a user" }, 404)),
+);
 
 describe("GitHub client", () => {
   const tokenEnv = { GITHUB_TOKEN: "test-token" };
@@ -88,7 +92,7 @@ describe("GitHub client", () => {
       const expired = yield* client.collaboratorPermission(repo, "maintainer");
 
       assert.deepStrictEqual([first, cached, retried, expired], ["write", "write", "admin", "write"]);
-      assert.deepStrictEqual([failed.reason, failed.message], ["unavailable", "GitHub request failed (404)"]);
+      assert.deepStrictEqual([failed.reason, failed.message], ["unavailable", "GitHub request failed (422)"]);
       assert.deepStrictEqual(
         permissionFetch.mock.calls.map(([input]) => requestUrl(input).pathname),
         [
@@ -99,5 +103,13 @@ describe("GitHub client", () => {
         ],
       );
     }).pipe(withFetchClient(permissionFetch)),
+  );
+
+  it.effect("gives no permission to an actor that is not a user", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+
+      assert.strictEqual(yield* client.collaboratorPermission(repo, "Copilot"), "none");
+    }).pipe(withFetchClient(notUserFetch)),
   );
 });

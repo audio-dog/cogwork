@@ -12,7 +12,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import type { TrackerComment } from "./issue-tracker";
+import type { TrackerComment } from "./issue-tracker/issue-tracker";
 import {
   firstIssueId,
   issueHasLabelKey,

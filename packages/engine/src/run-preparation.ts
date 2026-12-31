@@ -30,7 +30,7 @@ import { ContextAssembler } from "./context-assembler";
 import { ControlStore } from "./control-store";
 import { Coordination } from "./coordination";
 import { Harness } from "./harness";
-import { IssueTrackerError } from "./issue-tracker";
+import { IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { PluginManager } from "./plugin";
 import type { RegisteredWorkspace } from "./projector";
 import { resourceReferencesOf } from "./resource-references";
@@ -281,10 +281,15 @@ export const make = Effect.gen(function* () {
   ) {
     if (workspace === null) {
       const path = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-workflow-" });
-      return { path, branch: null, operationInProgress: null } as const;
+      return { path, branch: null, shared: false, operationInProgress: null } as const;
     }
     if (branch === null) {
-      return { path: workspace.config.checkoutPath, branch: null, operationInProgress: null } as const;
+      return {
+        path: workspace.config.checkoutPath,
+        branch: null,
+        shared: false,
+        operationInProgress: null,
+      } as const;
     }
     const item = { id: runItemId(admission.event.key), title: "" };
     if (worktrees === null) {
@@ -300,7 +305,12 @@ export const make = Effect.gen(function* () {
       pushOwner,
       resume,
     });
-    return { path: checkout.path, branch, operationInProgress: checkout.operationInProgress } as const;
+    return {
+      path: checkout.path,
+      branch,
+      shared: checkout.shared,
+      operationInProgress: checkout.operationInProgress,
+    } as const;
   });
 
   const checkoutPark = (error: Effect.Error<ReturnType<typeof ensureCheckout>>) =>

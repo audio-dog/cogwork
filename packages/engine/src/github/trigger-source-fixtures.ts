@@ -127,7 +127,15 @@ export const collaboratorPermission = (_target: GitHubRepoRef, login: string) =>
   Effect.succeed(login === "maintainer" ? "write" : "read");
 
 export const labelEvents: GitHubClientService["listIssueEvents"] = (_target, number) =>
-  Effect.succeed([{ id: number, event: "labeled", labelName: "needs-triage", createdAtMillis: number }]);
+  Effect.succeed([
+    {
+      id: number,
+      event: "labeled",
+      labelName: "needs-triage",
+      actorLogin: "maintainer",
+      createdAtMillis: number,
+    },
+  ]);
 
 export const issueReads = {
   authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
@@ -135,6 +143,7 @@ export const issueReads = {
   readIssue: (_target: GitHubRepoRef, number: number) => Effect.succeed(issue(number)),
   listTriggerComments: () => Effect.succeed([]),
   listOpenBlockers: () => Effect.succeed([]),
+  listBlockedIssues: () => Effect.succeed([]),
 } satisfies Partial<GitHubClientService>;
 
 export const trustedPull: RawPull = {

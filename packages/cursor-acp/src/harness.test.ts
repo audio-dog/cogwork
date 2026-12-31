@@ -22,7 +22,7 @@ import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import * as Struct from "effect/Struct";
 
-import { cursorRunner, estimatedUsage } from "./harness";
+import { cursorModelFlag, cursorRunner, estimatedUsage } from "./harness";
 import {
   cursorEnvironmentProbe,
   cursorName,
@@ -49,6 +49,12 @@ const sandboxCheckout = () =>
 
 const grantedGhTokenSha256 = "ea77fda7312a3386923dc2fecea0db0469fc6e215d90d714dfa3009b2d090624";
 const gateBearerSha256 = "87fc04473be44ecc1ff3122b2025b713049fd4658b7d171012105817496246bc";
+
+describe("cursorModelFlag", () => {
+  it("shell-quotes the translated native model for agent --model", () => {
+    assert.strictEqual(cursorModelFlag("claude-opus-4-8-high"), "'claude-opus-4-8-high'");
+  });
+});
 
 layer(harnessRunnerLayer)("cursorRunner", (it) => {
   it("declares programmatic resume, Tools and Skills, and Cursor's lower runtime fidelity", () => {

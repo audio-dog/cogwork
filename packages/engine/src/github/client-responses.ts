@@ -5,7 +5,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SchemaGetter from "effect/SchemaGetter";
 
-import type { OpenedPullRequest, PullRequestState } from "../source-control";
+import type { OpenedPullRequest } from "../source-control";
 import type { GitHubRepoRef, RawIssue, RawReviewComment } from "./client";
 import { toUnavailable } from "./client-transport";
 
@@ -94,25 +94,6 @@ const PullDetailSchema = Schema.Struct({
   state: Schema.optional(Schema.Literals(["open", "closed"])),
   merged: Schema.optional(Schema.Boolean),
 });
-const PullBranchesFields = {
-  head: Schema.Struct({ ref: Schema.String }),
-  base: Schema.Struct({ ref: Schema.String }),
-};
-
-const PullStateSchema = Schema.Union([
-  Schema.Struct({
-    ...PullBranchesFields,
-    merged: Schema.Literal(true),
-    merge_commit_sha: Schema.String,
-    merged_at: Schema.String,
-  }),
-  Schema.Struct({
-    ...PullBranchesFields,
-    merged: Schema.Literal(false),
-    state: Schema.Literals(["open", "closed"]),
-  }),
-]);
-
 export const PullMergeableStateSchema = Schema.Struct({
   mergeable_state: Schema.optional(Schema.NullOr(Schema.String)),
 });
@@ -148,6 +129,7 @@ export const IssueEventSchema = Schema.Struct({
   id: Schema.Finite,
   event: Schema.String,
   label: Schema.optional(Schema.NullOr(Schema.Struct({ name: Schema.String }))),
+  actor: Schema.optional(Schema.NullOr(Schema.Struct({ login: Schema.String }))),
   created_at: Schema.String,
 });
 
@@ -233,7 +215,6 @@ export const decodeRateLimit = Schema.decodeUnknownEffect(RateLimitSchema);
 export const decodeCreatedPull = Schema.decodeUnknownEffect(CreatedPullSchema);
 export const decodeCreatedPulls = Schema.decodeUnknownEffect(Schema.Array(CreatedPullSchema));
 export const decodePulls = Schema.decodeUnknownEffect(Schema.Array(PullSchema));
-export const decodePullState = Schema.decodeUnknownEffect(PullStateSchema);
 export const decodePullDetail = Schema.decodeUnknownEffect(PullDetailSchema);
 export const decodeCompare = Schema.decodeUnknownEffect(CompareSchema);
 export const decodeCompareStatus = Schema.decodeUnknownEffect(CompareStatusSchema);
@@ -271,18 +252,6 @@ export const toRawIssue = (repo: GitHubRepoRef, issue: typeof IssueSchema.Type):
 
 export const openedPull = (created: typeof CreatedPullSchema.Type) =>
   ({ number: created.number, url: created.html_url }) satisfies OpenedPullRequest;
-
-export const pullRequestStateOf = (pull: typeof PullStateSchema.Type): PullRequestState => {
-  const branches = { headBranch: pull.head.ref, baseBranch: pull.base.ref };
-  return pull.merged
-    ? {
-        ...branches,
-        state: "merged",
-        mergeCommit: pull.merge_commit_sha,
-        mergedAtMillis: millisFromIso(pull.merged_at),
-      }
-    : { ...branches, state: pull.state };
-};
 
 export const parseIssues = Effect.fn("github.parseIssues")(function* (
   repo: GitHubRepoRef,
