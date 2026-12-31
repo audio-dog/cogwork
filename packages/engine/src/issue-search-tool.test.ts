@@ -6,7 +6,7 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
 import * as IssueSearchTool from "./issue-search-tool";
-import { makeEmpty } from "./issue-tracker";
+import { makeEmpty } from "./issue-tracker/issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 
 const workspace = () =>

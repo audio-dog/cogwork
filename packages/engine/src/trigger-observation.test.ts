@@ -14,7 +14,7 @@ import { clockEntries } from "./clock-source";
 import { Coordination, type CoordinationService } from "./coordination";
 import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { granolaEntries } from "./granola-source";
-import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
+import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker/issue-tracker";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { scriptedSource } from "./scripted-source";

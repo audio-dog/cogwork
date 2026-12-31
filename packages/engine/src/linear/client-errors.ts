@@ -3,7 +3,7 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schedule from "effect/Schedule";
 
-import { IssueTrackerError } from "../issue-tracker";
+import { IssueTrackerError } from "../issue-tracker/issue-tracker";
 
 export const unavailable = (message: string) => new IssueTrackerError({ reason: "unavailable", message });
 export const toUnavailable = (error: { readonly message: string }) => unavailable(error.message);

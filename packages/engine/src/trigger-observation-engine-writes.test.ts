@@ -13,7 +13,7 @@ import * as Struct from "effect/Struct";
 import { TestClock } from "effect/testing";
 
 import { CoordinationWrites, layer as coordinationWritesLayer } from "./coordination-writes";
-import { IssueTracker, type ListedTrackerItem } from "./issue-tracker";
+import { IssueTracker, type ListedTrackerItem } from "./issue-tracker/issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "./projector";
 import { emptyService } from "./source-control";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
@@ -60,6 +60,7 @@ const trackerOf = (items: Ref.Ref<ReadonlyArray<ListedTrackerItem>>) => ({
   labelAppliedAt: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) =>
     Effect.succeed(id === undatedLabel ? null : 2_000),
   openBlockerIds: () => Effect.succeed([]),
+  labelTimesAndBlockers: () => Effect.succeed(new Map()),
   listLabels: () => Effect.succeed([]),
 });
 

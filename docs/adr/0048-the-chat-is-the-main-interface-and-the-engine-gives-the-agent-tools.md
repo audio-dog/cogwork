@@ -23,6 +23,11 @@
   (2026-12-14). Decision 3 gets a narrower meaning: what the Engine does after a Run becomes work
   that the agent does during the Run. The agent uses a general tool first (`gh`, or the MCP server
   of the vendor), and a Cogwork Tool only for what Cogwork alone can do or know.
+- **Note (2026-12-28), the name "mission control":** the name leaves `README.md`,
+  `GLOSSARY-MAP.md` and `apps/desktop/GLOSSARY.md` with the ticket that makes the chat the home
+  screen ([#3612](https://github.com/audio-dog/cogwork/issues/3612)). They then say "the desktop
+  app". Before that ticket, the three documents do not change. An ADR and an old spec keep the
+  name, because they are records.
 
 ## Context
 
@@ -167,3 +172,24 @@ built now, and no design may block either.
   by doing the write itself now needs a Tool that enforces it, or a decision in
   [#1524](https://github.com/audio-dog/cogwork/issues/1524) to drop it.
 - **A stable branch** keeps a usable Cogwork during the rework. The maintainer makes it.
+
+## Documents outside `docs/`
+
+The `Proves:` line below also names the rows of four documents that are not below `docs/`. Each
+document now says:
+
+- **Engine ADR [0005](../../packages/engine/docs/adr/0005-mcp-skills-engine-assembles-harness-runner-renders.md)
+  (MCP).** The boundary that it relies on, that writes to a shared system stay with the Engine, is
+  reversed. The split stands: the Engine assembles, and the Harness runner renders.
+- **Engine ADR [0006](../../packages/engine/docs/adr/0006-first-party-runtime-behind-the-harness-seam.md).**
+  The chat runs on the external Harnesses first, and a Harness session is no longer second-class.
+  The first-party runner stays a later capability.
+- **Engine ADR [0010](../../packages/engine/docs/adr/0010-codex-cli-is-an-external-harness.md).**
+  Codex moves to `codex app-server`, the option that the ADR rejected for the first slice.
+  [#1520](https://github.com/audio-dog/cogwork/issues/1520) owns the change.
+- **The entry Feed of [`GLOSSARY-surfaces.md`](../../apps/desktop/GLOSSARY-surfaces.md)** in
+  `apps/desktop`. The entry no longer refuses a chat home. It is provisional: the chat becomes the
+  main interface, and [#1535](https://github.com/audio-dog/cogwork/issues/1535) decides where the
+  Feed goes.
+
+Proves: PD-03, PD-08, PD-09, PD-10, PD-14, AS-7901

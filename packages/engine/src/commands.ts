@@ -39,7 +39,7 @@ import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import { ControlStore, type ControlStoreService } from "./control-store";
 import { DaemonEventPublisher } from "./event-publisher";
 import { GitHubClient } from "./github/client";

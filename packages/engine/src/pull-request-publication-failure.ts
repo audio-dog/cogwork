@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
-import { IssueTrackerError } from "./issue-tracker";
+import { IssueTrackerError } from "./issue-tracker/issue-tracker";
 import { isoMillis } from "./time";
 
 export type PublicationStep =

@@ -1,3 +1,9 @@
+export {
+  type ClaudeCatalogModel,
+  type ClaudeNativeSelectionResult,
+  claudeEfforts,
+  claudeModelCatalog,
+  claudeNativeSelection,
+} from "@cogwork/harness-claude";
+
 export { claudeCodeRunner } from "./harness";
-export { type ClaudeNativeSelectionResult, claudeNativeSelection } from "./model";
-export { type ClaudeCatalogModel, claudeEfforts, claudeModelCatalog } from "./models.generated";

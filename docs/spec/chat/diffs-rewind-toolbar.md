@@ -53,6 +53,7 @@ conversation, and maybe the files, as they were before it.
     - In [harness-test-cases-5.md](harness-test-cases-5.md): HM-34, AS-7712
     - In [composer-commands-drafts-2.md](composer-commands-drafts-2.md): PO-04
     - In [diffs-files-13.md](diffs-files-13.md): MA-Q10
+    - In [share-handoff-6.md](share-handoff-6.md): AS-6408
     - In [harness-test-recordings.md](harness-test-recordings.md): TS-05, MA-101
     - In [harness-test-cases-4.md](harness-test-cases-4.md): AS-7701
 <!-- prettier-ignore-end -->

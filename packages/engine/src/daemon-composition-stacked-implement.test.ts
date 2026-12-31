@@ -8,7 +8,7 @@ import * as Stream from "effect/Stream";
 
 import { Coordination } from "./coordination";
 import { enableGithubWorkflow, resultEvent, runner, testLayer } from "./daemon-composition-fixtures";
-import { pullRequestAliases } from "./github/request-count-fixtures";
+import { numberAliases } from "./github/request-count-fixtures";
 import type { HarnessRunner } from "./harness";
 import { RunLedger } from "./run-ledger";
 import { Scheduler } from "./scheduler";
@@ -103,10 +103,7 @@ const githubRepository = () => {
 
   const namedClosingReferences = ({ query, variables }: typeof GraphqlRequest.Type) =>
     Object.fromEntries(
-      pullRequestAliases(query, variables).map(([alias, number]) => [
-        alias,
-        closingReferencesOfNumber(number),
-      ]),
+      numberAliases(query, variables).map(([alias, number]) => [alias, closingReferencesOfNumber(number)]),
     );
 
   const closingReferences = (graphql: typeof GraphqlRequest.Type) => ({
@@ -172,7 +169,13 @@ const githubRepository = () => {
       path: /\/issues\/(\d+)\/events$/,
       respond: () =>
         json([
-          { id: 1, event: "labeled", label: { name: "ready-for-agent" }, created_at: "2026-11-01T12:00:00Z" },
+          {
+            id: 1,
+            event: "labeled",
+            label: { name: "ready-for-agent" },
+            actor: { login: "maintainer" },
+            created_at: "2026-11-01T12:00:00Z",
+          },
         ]),
     },
     {
@@ -240,6 +243,7 @@ const stackedScenario = () => {
         branch: options?.branch ?? BranchName.make("unnamed"),
         path: "/worktrees/2",
         created: true,
+        shared: false,
         operationInProgress: null,
       });
     },

@@ -1,5 +1,6 @@
 import { HarnessCatalogChoice, RunPlan } from "@cogwork/contracts";
 import { Harness } from "@cogwork/engine";
+import { cursorCatalog } from "@cogwork/harness-cursor";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -12,7 +13,6 @@ import { TestClock } from "effect/testing";
 
 import { cursorRunner } from "./harness";
 import { cursorName, directoryInfo, fakeCursorAgent, harnessRunnerLayer, request } from "./harness-fixtures";
-import { cursorCatalog } from "./models.generated";
 
 const makeProbedRunners = Effect.fn("CursorTest.makeProbedRunners")(
   function* () {

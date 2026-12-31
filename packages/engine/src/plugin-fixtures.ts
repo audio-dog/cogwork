@@ -10,7 +10,7 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { ConnectionStore } from "./connection";
+import { ConnectionStore } from "./connections/connection";
 import { bootControlStoreLayer, ControlStore } from "./control-store";
 import { PluginManager, pluginManagerLayer } from "./plugin";
 

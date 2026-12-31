@@ -150,8 +150,8 @@ const resolveGitWritablePaths = Effect.fn("ExternalHarnessRuntime.resolveGitWrit
 
 // A read-only Operation writes nothing outside its checkout, so it is granted nothing: Codex protects
 // `<checkout>/.git` on its own, and an `--add-dir` over that path overrides the protection. The cache
-// directory is granted even though it sits in the engine's `TMPDIR`: Claude Code gives its commands a
-// `TMPDIR` of its own and does not let them write the engine's.
+// directory is granted even though it sits in the engine's `TMPDIR`: a native sandbox can refuse a
+// write there.
 const runWritablePaths = Effect.fn("ExternalHarnessRuntime.runWritablePaths")(function* (
   descriptor: { readonly sharedGit: ExternalHarnessDescriptor<AnyTextAdapter>["sharedGit"] },
   profile: OperationPolicyProfile,
