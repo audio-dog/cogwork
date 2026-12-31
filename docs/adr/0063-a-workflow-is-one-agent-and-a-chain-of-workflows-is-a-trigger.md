@@ -14,8 +14,8 @@
   [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) and
   [0059](./0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md).
 - **Changes:** the glossary terms **Workflow**, **Operation**, **Transition**, **Hand-off**,
-  **Fan-out**, **Lineage**, **Hop** and **Sweep**. Each entry has a dated note. Each mechanism stays on `main`
-  until the build ticket that replaces it closes.
+  **Fan-out**, **Lineage**, **Hop** and **Sweep**. Each entry has a dated note. Each mechanism and its entry
+  stay on `main` until the build ticket that replaces the mechanism closes. **Sweep** is gone.
 
 ## Context
 

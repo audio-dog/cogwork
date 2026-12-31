@@ -7,6 +7,10 @@
 > for new design. [Wayfinder map: chat-first Cogwork and agent-driven Workflows](https://github.com/audio-dog/cogwork/issues/1510)
 > holds the open decisions, and [Write the Workflows spec](https://github.com/audio-dog/cogwork/issues/1538)
 > replaces this spec.
+>
+> **The sweep is gone (2026-12-31).** The Trigger entry `schedule.sweep` and the Staleness sweep template
+> that the parts of this spec describe are not on `main`
+> ([ADR 0063](../adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md)).
 
 The product and architecture spec for Workflows: a person's reusable automations, authored as data, over Triggers, Operations, Transitions, output actions, and human touchpoints. It is the destination artifact of [Wayfinder map: Customizable Workflows](https://github.com/taylorfsteele/cogwork/issues/656), settled between 2026-09-11 and 2026-10-28, and it resolves [Write the Workflows spec](https://github.com/taylorfsteele/cogwork/issues/660). The tracker copy is [Spec: Customizable Workflows (#797)](https://github.com/taylorfsteele/cogwork/issues/797), labelled `ready-for-agent`; this file is the same spec in full. Where the two differ, this file is current.
 
