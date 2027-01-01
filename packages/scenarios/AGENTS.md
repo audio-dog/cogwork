@@ -106,6 +106,16 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   - `node:timers/promises` in the daemon keeps the real time.
   - The main process of the desktop app keeps the real time, and so does the instance of a live run and of
     `pnpm scenarios:open`. `moveClock` rejects in a live run.
+- Each instance has the same window, so two pictures of one state agree on each machine: a page of 1440 by 1000,
+  the light colour scheme, reduced motion, the scroll bar beside the content, the locale `en-US`, the time zone
+  UTC, and macOS as the platform that the window reads.
+  - `test.use({ cogworkOptions: { windowSize: { width: 600, height: 1000 }, colorScheme: "dark" } })` gives a
+    different size and colour scheme from the start.
+  - `await cogwork.resizeWindow({ width, height })` and `await cogwork.setColorScheme("dark")` change them while the
+    app runs. `setColorScheme` changes the scheme of the system, for the window and for `nativeTheme`.
+  - Press `Meta` for the modifier key, and not `ControlOrMeta`: that is `Control` on Linux.
+  - No option changes the locale, the time zone or the platform. The main process has the platform of the machine.
+  - An instance of `pnpm scenarios:open` has only the scroll bar, the locale and the time zone of this list.
 - No file dialog of the system shows on the screen. Call `cogwork.chooseFiles([paths])`,
   `cogwork.chooseSavePath(path)` or `cogwork.chooseFolder(folder)` before the act that opens the dialog. A
   dialog with no answer is cancelled. `cogwork.fileDialogs()` lists the dialogs that opened. The typedefs
@@ -118,54 +128,10 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   to `.ts` files.
 - When a Scenario fails, its pictures and the desktop log are in `packages/scenarios/test-results/`.
 
-## Add an ability
+## Change the fixture
 
-An ability is one file `src/abilities/<name>.mjs` whose default export comes from `ability({ ... })`.
-`startCogwork` takes each file of the folder, in the order of the names, so a new ability changes no
-other file. `src/ability.mjs` holds the typedef of the six parts (`prepare`, `onStart`, `onWindow`,
-`verbs`, `onReady`, `stop`) and of their `context`. `abilities/choose-folder.mjs` is the example.
-
-- Each file of `abilities/` holds the typedef of its verbs. The typedefs `Cogwork`
-  (`src/start-cogwork.mjs`) and `FakeGitHub` list the verbs that each test gets: those of the fixture
-  itself, and `now` and `moveClock` of `abilities/clock.mjs`.
-- An ability calls `context.cogwork.send`. It does not import `src/daemon-client.ts`: plain Node loads
-  each ability, and it cannot load `@cogwork/contracts`.
-- A fake takes each time from `now(file)` of `src/clock.mjs`. `file` is the variable
-  `COGWORK_SCENARIO_CLOCK` in the environment of a fake that is a process.
-- Keep the state of an ability for each `context.instance`: one process starts many instances.
-
-## Write a test with an instance
-
-A test of this package that needs the running app has the file name `<name>.instance.test.ts`.
-
-```sh
-pnpm --filter @cogwork/desktop build                  # the tests use this build
-pnpm --filter @cogwork/scenarios instance-tests       # run only these tests, one file at a time
-```
-
-The script `test` leaves them out: its CI job has no built app and no display.
-
-```ts
-it.live("answers the folder dialog", () =>
-  Effect.gen(function* () {
-    const cogwork = yield* acquireCogwork<ChooseFolderVerbs>();
-    yield* Effect.promise(() => cogwork.chooseFolder("/tmp"));
-  }),
-);
-```
-
-- `acquireCogwork(options)` gives the object `cogwork` of a Scenario, without `capture` and `step`. The
-  instance stops when the Scope closes. A Scenario gives the same options with
-  `test.use({ cogworkOptions: { ... } })`.
-- A test can read the window (`cogwork.window`), the files of the instance (`cogwork.dataFolder`), the
-  daemon, and the main process: `applicationOf(cogwork)` of `src/start-cogwork.mjs` gives the
-  `ElectronApplication` of Playwright, and `evaluate` runs in the main process. Its `process.env` is
-  the environment of the instance. A Scenario does what a person does, so it does not use `applicationOf`.
-- `daemonClient(cogwork.dataFolder)` of `src/daemon-client.ts` reads an RPC that gives a stream. Its
-  connection closes with the Scope.
-- Use one instance for the file where you can. The CI job has 15 minutes.
-- Put code that needs files, processes or HTTP in a `.mjs` module beside the test: the Effect lint rules
-  apply to `.ts` files.
+[fixture.md](fixture.md) tells how to add an ability to the object `cogwork`, and how to write a test of this
+package that starts an instance.
 
 ## Prove a change
 

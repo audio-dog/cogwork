@@ -87,20 +87,10 @@ export const prototypeStatesScenario = ({ title, viewport, ready, states }) =>
   test(title, async ({ cogwork }) => {
     test.setTimeout(millisecondsForStart + states.length * millisecondsForOneState);
     const { window } = cogwork;
-    // A jump to a setting scrolls with motion, and a picture in the middle of it is different on each
-    // run. The theme of the app follows the system, and a picture must not.
-    await window.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
     // Without this, a focus ring shows only while the window has the focus of the screen, and a
     // second window takes that focus at any moment.
     const devtools = await window.context().newCDPSession(window);
     await devtools.send("Emulation.setFocusEmulationEnabled", { enabled: true });
-    // A prototype reads the platform: a row for font smoothing and the ⌘ key show only on macOS.
-    // The maintainer accepted the prototypes on macOS, so a picture shows that form on each machine.
-    const userAgent = await window.evaluate(() => navigator.userAgent);
-    await devtools.send("Emulation.setUserAgentOverride", {
-      userAgent: userAgent.replace(/\([^)]*\)/, "(Macintosh; Intel Mac OS X 10_15_7)"),
-      platform: "MacIntel",
-    });
     const errors = [];
     window.on("pageerror", (error) => errors.push(error.message));
     window.on("console", (message) => {
@@ -111,7 +101,7 @@ export const prototypeStatesScenario = ({ title, viewport, ready, states }) =>
 
     for (const state of states) {
       await test.step(state.id, async () => {
-        await window.setViewportSize(state.viewport ?? viewport);
+        await cogwork.resizeWindow(state.viewport ?? viewport);
         await window.clock.setFixedTime(timeOfEachPicture);
         await openPlace(window, state.place);
         await ready(window).waitFor();
