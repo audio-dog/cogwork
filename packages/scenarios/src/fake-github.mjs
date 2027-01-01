@@ -1,11 +1,8 @@
-import { execFile } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { promisify } from "node:util";
 
 import { clockFileOf, now } from "./clock.mjs";
-
-const run = promisify(execFile);
+import { gitOf } from "./instance-git.mjs";
 
 const owner = "acme";
 const name = "example";
@@ -138,10 +135,7 @@ export const makeFakeGitHub = async (root, home) => {
   const remotes = path.join(root, "github");
   const remote = path.join(remotes, owner, `${name}.git`);
   const checkout = path.join(root, "projects", name);
-  const git = (cwd, ...args) =>
-    run("git", args, { cwd, env: { HOME: home, PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: "1" } }).then(
-      ({ stdout }) => stdout.trim(),
-    );
+  const git = gitOf(home);
 
   const gitConfig = [
     "[user]",

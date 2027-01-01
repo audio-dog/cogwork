@@ -20,7 +20,7 @@ fixture in `src/cogwork.mjs` calls `startCogwork` for each Scenario. `pnpm scena
 (`COGWORK_HOME`), so it has its own single-instance lock, daemon, socket, and Control store. It
 cannot reach the app or the data of the person.
 
-- **Home.** `HOME` is an empty folder: no `~/.agents`, no `gh` login, no Harness login.
+- **Home.** `HOME` is a new folder that holds only `.gitconfig`: no `~/.agents`, no `gh` login, no Harness login.
 - **GitHub.** `github` (the fixture) is a fake GitHub that holds one repository, `acme/example`. The
   instance reaches it through an HTTPS proxy with a Scenario certificate authority: the app runs its
   real GitHub adapter and sees only HTTP answers. The fake sits at the network edge, not at the
@@ -85,8 +85,15 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
     with the ID as its label.
   - Declare each step in the details of the test: `annotation: [{ type: "step", description: "TH-27.1" }]`.
   - The Scenario fails when the declared steps and the steps that ran are not the same.
-- `cogwork.dataFolder` is the path of the Data folder of the instance. Use it for a change to the
-  files that the app writes.
+- A Scenario writes, changes, deletes and reads a file with Node, as a person does with an editor: in a Project
+  folder, below `cogwork.dataFolder` or below `cogwork.homeFolder`. It opens no database of the app. It makes
+  its own folders only below `scenario/` of `cogwork.instanceFolder`.
+  - `test.use({ cogworkOptions: { dataFiles: { "settings.jsonc": "{" } } })` writes files into the Data folder
+    before the app starts. `homeFiles` does the same for the home folder: `{ ".zshrc": "..." }`.
+  - `cogwork.git(folder, ...args)` runs Git with the home folder of the instance.
+  - In a live run, the home folder has links to the sign-in of the person. Do not write, change or delete at or
+    below one.
+  - The typedefs in `src/start-cogwork.mjs` hold the rules, and the way to read if a process runs.
 - `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
   Use it for a change that comes from a different place than the window: the CLI, an agent, a second
   client.
@@ -203,7 +210,7 @@ The command and that file stop with an error when `CI` is set.
 ### The instance of a live run
 
 The instance is the instance of a Scenario, with three changes. Each other part stays: the Data
-folder is new, the home is empty, and GitHub is the fake one.
+folder and the home are new, and GitHub is the fake one.
 
 - **The CLI.** The CLI of the Harness on `PATH` is a link to the real CLI of the person. The two
   other CLIs stay fake.

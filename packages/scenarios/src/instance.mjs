@@ -1,4 +1,4 @@
-import { access, chmod, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { access, chmod, lstat, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 
@@ -72,6 +72,49 @@ const makeHosts = (realHosts = []) => {
   return { hosts, addHosts, hostsOf };
 };
 
+const isLink = (file) =>
+  lstat(file).then(
+    (found) => found.isSymbolicLink(),
+    () => false,
+  );
+
+const crossesLink = async (folder, key) => {
+  const parts = path.normalize(key).split("/");
+  const files = parts.map((_part, index) => path.join(folder, ...parts.slice(0, index + 1)));
+  return (await Promise.all(files.map(isLink))).includes(true);
+};
+
+const outsideFolder = {
+  holds: (_folder, key) => path.isAbsolute(key) || key.split("/").includes(".."),
+  reason: "A key is a path below the folder, and it has no `..`.",
+};
+
+const homeKeyRefusals = [
+  outsideFolder,
+  {
+    // A write through the link changes the sign-in of the person.
+    holds: crossesLink,
+    reason: "In a live run, the fixture links that path to the sign-in of the person.",
+  },
+  {
+    // The file system of macOS reads `.GitConfig` as the same file.
+    holds: (_folder, key) => path.normalize(key).toLowerCase() === ".gitconfig",
+    reason: "The fixture writes that file. Change it with Node after the start.",
+  },
+];
+
+const writeTexts = async ({ option, folder, texts = {}, refusals }) => {
+  for (const [key, text] of Object.entries(texts)) {
+    for (const { holds, reason } of refusals) {
+      if (await holds(folder, key))
+        throw new Error(`The option \`${option}\` cannot have the key ${JSON.stringify(key)}. ${reason}`);
+    }
+    const file = path.join(folder, key);
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, text);
+  }
+};
+
 const fillInstance = async (folder, live, options) => {
   const bin = path.join(folder, "bin");
   const home = path.join(folder, "home");
@@ -134,6 +177,18 @@ const fillInstance = async (folder, live, options) => {
   };
   for (const ability of await loadAbilities(options.abilityFolder))
     await ability.prepare?.(instance, options);
+  await writeTexts({
+    option: "dataFiles",
+    folder: instance.dataFolder,
+    texts: options.dataFiles,
+    refusals: [outsideFolder],
+  });
+  await writeTexts({
+    option: "homeFiles",
+    folder: instance.home,
+    texts: options.homeFiles,
+    refusals: homeKeyRefusals,
+  });
   const executablePath = electronBinary();
   const network = await startFakeNetwork(path.join(folder, "network"), hosts, live?.hosts);
   return Object.assign(instance, {
@@ -160,8 +215,8 @@ const fillInstance = async (folder, live, options) => {
 };
 
 /**
- * Makes the folders of one instance: a new Data folder, an empty home, and the fake Harness CLIs. Then
- * it runs the part `prepare` of each ability.
+ * Makes the folders of one instance: a new Data folder, a new home, and the fake Harness CLIs. Then
+ * it runs the part `prepare` of each ability, and writes the files of `dataFiles` and `homeFiles`.
  *
  * @param {import("./live-harness.mjs").LiveHarness} [live]
  * @param {import("./start-cogwork.mjs").CogworkOptions} [options]
