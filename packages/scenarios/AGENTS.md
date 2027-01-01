@@ -90,6 +90,15 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
 - `cogwork.send("GetStatus")` sends an RPC of the daemon as a second client does, and gives the answer.
   Use it for a change that comes from a different place than the window: the CLI, an agent, a second
   client.
+- An instance has one clock, and it runs on from the time at the start: 16 December 2026, 10:00 UTC.
+  `test.use({ cogworkOptions: { startTime: "2026-12-14T09:51:00Z" } })` gives a different start.
+  `await cogwork.moveClock({ minutes: 61 })` moves the daemon, the window and the fakes forward together, and
+  each timer that is then due ends one time. `cogwork.now()` gives the time.
+  - The system gives a file the real time. For a line about the age of a file, set the time of the file with
+    `utimes` of Node.
+  - `node:timers/promises` in the daemon keeps the real time.
+  - The main process of the desktop app keeps the real time, and so does the instance of a live run and of
+    `pnpm scenarios:open`. `moveClock` rejects in a live run.
 - No file dialog of the system shows on the screen. Call `cogwork.chooseFiles([paths])`,
   `cogwork.chooseSavePath(path)` or `cogwork.chooseFolder(folder)` before the act that opens the dialog. A
   dialog with no answer is cancelled. `cogwork.fileDialogs()` lists the dialogs that opened. The typedefs
@@ -106,9 +115,12 @@ other file. `src/ability.mjs` holds the typedef of the six parts (`prepare`, `on
 `verbs`, `onReady`, `stop`) and of their `context`. `abilities/choose-folder.mjs` is the example.
 
 - Each file of `abilities/` holds the typedef of its verbs. The typedefs `Cogwork`
-  (`src/start-cogwork.mjs`) and `FakeGitHub` list the verbs of the fixture itself.
+  (`src/start-cogwork.mjs`) and `FakeGitHub` list the verbs that each test gets: those of the fixture
+  itself, and `now` and `moveClock` of `abilities/clock.mjs`.
 - An ability calls `context.cogwork.send`. It does not import `src/daemon-client.ts`: plain Node loads
   each ability, and it cannot load `@cogwork/contracts`.
+- A fake takes each time from `now(file)` of `src/clock.mjs`. `file` is the variable
+  `COGWORK_SCENARIO_CLOCK` in the environment of a fake that is a process.
 - Keep the state of an ability for each `context.instance`: one process starts many instances.
 
 ## Write a test with an instance
@@ -166,39 +178,9 @@ is the base of the pull request. The proofs are in the artifact `scenario-proofs
 
 ## The states of a UI prototype
 
-A UI prototype is a throwaway route of the desktop renderer that the maintainer accepted by sight
-(`docs/spec/rework-deletion-list-prototypes-1.md`). A state is one arrangement of its window that
-its catalog names: a page, an open menu, a dialog, an error banner. A prototype Scenario
-(`src/prototype-states-*.scenario.mjs`) opens each state of one part of a prototype and saves a picture
-with the ID of the state as its name. The reviewer of a built screen compares the picture of the
-built screen with the picture of the prototype in the same state (DC-15 of
-[#1714](https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138)).
-
-```sh
-pnpm scenarios:states                                                         # build the app, run all prototype Scenarios
-pnpm --filter @cogwork/scenarios prototype-states src/prototype-states-settings-tools.scenario.mjs   # one file, no build
-```
-
-- `pnpm scenarios` does not run the prototype Scenarios: they take about 12 minutes. The CI workflow
-  "Prototype States" runs them on one commit when a person or an agent starts it, and it uploads the
-  pictures: `gh workflow run prototype-states.yml -f commit=<full SHA>`. No pull request starts it.
-- The pictures are in `packages/scenarios/test-results/<Scenario>/<state ID>.png`. Each run erases that
-  folder; give a run its own folder with `--output=<folder>`.
-- One entry of a prototype Scenario is one state:
-  - `id`: the name of the picture. The Scenario of the built screen saves its picture with the same name.
-  - `rows`: the catalog rows that the state shows.
-  - `place`: the address of the state, which is the route and the search params of the prototype. The
-    route files list the params (`apps/desktop/src/renderer/src/routes/*-prototype.tsx`).
-  - `reach`: the acts of a person that the place does not hold, such as the click that opens a menu.
-- To look at one state, open an instance (`pnpm scenarios:open`), write the place to the hash of the
-  window (`location.hash = "/settings-prototype?page=tools"`, then reload), and do the acts of `reach`.
-- The harness (`src/prototype-states.mjs`) makes a picture the same on each run: it reloads the window
-  for each state, sets the clock to 16 December 2026, 10:00 UTC, puts the pointer in a corner, and stops
-  each animation. A Scenario of a built screen needs the same clock for a picture that shows a time.
-- `docs/spec/prototype-states-with-no-picture.md` lists the states that a catalog names and that have
-  no picture, with the reason.
-- Two runs give pictures that are different in some pixels at round corners and shadows. Compare two
-  pictures with a small tolerance, not byte for byte.
+A prototype Scenario saves one picture of each state of a UI prototype, and a built screen is compared
+with it. [prototype-states.md](prototype-states.md) gives the commands, the parts of an entry, and what
+makes a picture the same on each run.
 
 ## Run a journey on a real Harness
 

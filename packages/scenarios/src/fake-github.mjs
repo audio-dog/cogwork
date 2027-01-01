@@ -3,6 +3,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 
+import { clockFileOf, now } from "./clock.mjs";
+
 const run = promisify(execFile);
 
 const owner = "acme";
@@ -18,8 +20,6 @@ const compareStatuses = [
   { status: "ahead", holds: (ahead) => ahead > 0 },
   { status: "behind", holds: (_ahead, behind) => behind > 0 },
 ];
-
-const isoNow = () => new Date().toISOString();
 
 const isPullRequest = (item) => item.head !== undefined;
 const isOpenPullRequest = (item) => isPullRequest(item) && item.state === "open";
@@ -133,6 +133,8 @@ const headFilter = (url) => {
  * @param {string} home
  */
 export const makeFakeGitHub = async (root, home) => {
+  const clock = clockFileOf(root);
+  const isoNow = () => new Date(now(clock)).toISOString();
   const remotes = path.join(root, "github");
   const remote = path.join(remotes, owner, `${name}.git`);
   const checkout = path.join(root, "projects", name);
@@ -270,7 +272,7 @@ export const makeFakeGitHub = async (root, home) => {
       method: "GET",
       pattern: /^\/rate_limit$/,
       answer: () => ({
-        resources: { core: { remaining: 5000, reset: Math.floor(Date.now() / 1000) + 3600 } },
+        resources: { core: { remaining: 5000, reset: Math.floor(now(clock) / 1000) + 3600 } },
       }),
     },
     { method: "GET", pattern: new RegExp(`^/orgs/${owner}/issue-fields$`), answer: () => [] },
@@ -406,7 +408,7 @@ export const makeFakeGitHub = async (root, home) => {
       await git(checkout, "push", "origin", branch);
       await git(checkout, "switch", "main");
       counters.item += 1;
-      const now = isoNow();
+      const openedAt = isoNow();
       const pull = {
         number: counters.item,
         title,
@@ -419,8 +421,8 @@ export const makeFakeGitHub = async (root, home) => {
         state: "open",
         labels: [],
         comments: [],
-        createdAt: now,
-        updatedAt: now,
+        createdAt: openedAt,
+        updatedAt: openedAt,
       };
       items.set(pull.number, pull);
       return { number: pull.number, title, head: branch, headSha: pull.headSha };

@@ -4,6 +4,7 @@ import { Effect, Schedule } from "effect";
 import { acquireCogwork } from "./acquire-cogwork.ts";
 import {
   exists,
+  liveHarness,
   probeHost,
   type ProbeVerbs,
   processTree,
@@ -45,18 +46,6 @@ const checkRunningInstance = Effect.fn("checkRunningInstance")(function* (abilit
   return processes;
 });
 
-const liveHarness = {
-  name: "claude",
-  label: "Claude Code",
-  cli: "claude",
-  cliPath: "/usr/bin/true",
-  cliVersion: "1.0.0",
-  home: "/nonexistent",
-  signIn: [],
-  hosts: [".example"],
-  variables: {},
-};
-
 const failedStarts = [
   {
     reason: "a verb that cogwork has",
@@ -73,7 +62,7 @@ const failedStarts = [
   {
     reason: "a real host of a live run",
     names: ["probe.mjs"],
-    live: liveHarness,
+    live: { ...liveHarness, hosts: [".example"] },
     message: `The proxy of the instance has the host ${probeHost} already.`,
   },
   {
